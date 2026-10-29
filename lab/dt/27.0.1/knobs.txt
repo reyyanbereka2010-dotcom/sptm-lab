@@ -1,0 +1,306 @@
+# DeviceTree knobs — dtree.raw
+blob 243868 B, parsed 243868 B, 338 nodes -> lab/dt/27.0.1/dtree.dtree.json
+
+## chosen
+- name = chosen
+- txm-secure-channel = {'u32': 1, 'hex': '0x1'}
+
+## arm-io
+- compatible = arm-io,t8110
+- iommu-present = 
+- name = arm-io
+- reg = [{'hex': '0x210f00000'}, {'hex': '0x2000'}, {'hex': '0x211f00000'}, {'hex': '0x2000'}, {'hex': '0x210050000'}, {'hex': '0x2000'}, {'hex': '0x210150000'}, {'hex': '0x2000'}, {'hex': '0x210250000'}, {'hex': '0x2000'}, {'hex': '0x210350000'}, {'hex': '0x2000'}, {'hex': '0x211050000'}, {'hex': '0x2000'}, {'hex': '0x211150000'}, {'hex': '0x2000'}]
+
+## {'u32': 7562593, 'hex': '0x736561'}
+- compatible = aes,s8000
+- iommu-parent = {'u32': 111, 'hex': '0x6f'}
+- name = {'u32': 7562593, 'hex': '0x736561'}
+- reg = [{'hex': '0x3500c000'}, {'hex': '0x4000'}, {'hex': '0x3d2dc000'}, {'hex': '0x8000'}]
+
+## {'u32': 7368545, 'hex': '0x706f61'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 89, 'hex': '0x59'}
+- name = {'u32': 7368545, 'hex': '0x706f61'}
+- reg = [{'hex': '0x4a400000'}, {'hex': '0x6c000'}, {'hex': '0x4a050000'}, {'hex': '0x4000'}, {'hex': '0x4ac00000'}, {'hex': '0x1e0000'}, {'hex': '0x3d2a8000'}, {'hex': '0x8'}]
+
+## dart-aop
+- compatible = dart,t8110
+- dapf-instance-0 = [{'hex': '0x23d240000'}, {'hex': '0x23d240373'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x2b45c00000010300'}, {'hex': '0x2b45c00300000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x23d284000'}, {'hex': '0x23d284103'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x3d29c05400010300'}, {'hex': '0x3d29c0df00000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x23d2b4000'}, {'hex': '0x23d2b442f'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x3d2d001000010300'}, {'hex': '0x3d2d002300000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x23e440000'}, {'hex': '0x23e440003'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x3d1f000000010300'}, {'hex': '0x3d1f0c4b00000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x231c14100'}, {'hex': '0x231c1481f'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x31c5800000010300'}, {'hex': '0x31c5800300000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x24e40c100'}, {'hex': '0x24e40c81f'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x4e44000000010300'}, {'hex': '0x4e44000300000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}]
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-aop
+- reg = [{'hex': '0x4a808000'}, {'hex': '0x4000'}, {'hex': '0x4a80c000'}, {'hex': '0x4000'}]
+
+## {'u32': 7368048, 'hex': '0x706d70'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 99, 'hex': '0x63'}
+- name = {'u32': 7368048, 'hex': '0x706d70'}
+- reg = [{'hex': '0x3bc00000'}, {'hex': '0x6c000'}, {'hex': '0x3b850000'}, {'hex': '0x4000'}, {'hex': '0x3b500000'}, {'hex': '0x80000'}, {'hex': '0x3b3d0000'}, {'hex': '0x4000'}, {'hex': '0x24000'}, {'hex': '0x4000'}, {'hex': '0x64000'}, {'hex': '0x4000'}, {'hex': '0xa4000'}, {'hex': '0x4000'}, {'hex': '0xe4000'}, {'hex': '0x4000'}, {'hex': '0x158000'}, {'hex': '0x4000'}, {'hex': '0x204000'}, {'hex': '0x4000'}, {'hex': '0x244000'}, {'hex': '0x4000'}, {'hex': '0x284000'}, {'hex': '0x4000'}, {'hex': '0x2c4000'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x10058000'}, {'hex': '0x4000'}, {'hex': '0x10158000'}, {'hex': '0x4000'}, {'hex': '0x10258000'}, {'hex': '0x4000'}, {'hex': '0x10358000'}, {'hex': '0x4000'}, {'hex': '0x10e20000'}, {'hex': '0x60000'}, {'hex': '0x10e48000'}, {'hex': '0x4000'}, {'hex': '0x11058000'}, {'hex': '0x4000'}, {'hex': '0x11158000'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x11e20000'}, {'hex': '0x60000'}, {'hex': '0x11e48000'}, {'hex': '0x4000'}, {'hex': '0x3d100000'}, {'hex': '0x14000'}, {'hex': '0x3d128000'}, {'hex': '0x30000'}, {'hex': '0x3d0d8000'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x170000'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x3c100000'}, {'hex': '0x4000'}]
+
+## dart-pmp
+- compatible = dart,t8110
+- dapf-instance-0 = {'bytes': 780, 'hex64': '00c0010002000000001005000200000001000000000000000000000000000000000000000000000000000000000000000003010000c005000200000000100900'}
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-pmp
+- reg = [{'hex': '0x3b300000'}, {'hex': '0x4000'}, {'hex': '0x3b304000'}, {'hex': '0x4000'}]
+
+## {'u32': 7366003, 'hex': '0x706573'}
+- compatible = iop-sep,ascwrap-v4
+- iommu-parent = {'u32': 105, 'hex': '0x69'}
+- name = {'u32': 7366003, 'hex': '0x706573'}
+- reg = [{'hex': '0x5e400000'}, {'hex': '0x6c000'}, {'hex': '0x5e050000'}, {'hex': '0x60000'}]
+
+## dart-sep
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-sep
+- reg = [{'hex': '0x5d2c0000'}, {'hex': '0x4000'}]
+- txm-secure-channel-base = {'u64': 16384, 'hex': '0x4000'}
+- txm-secure-channel-size = {'u64': 16384, 'hex': '0x4000'}
+
+## {'u32': 7301491, 'hex': '0x6f6973'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 110, 'hex': '0x6e'}
+- name = {'u32': 7301491, 'hex': '0x6f6973'}
+- reg = [{'hex': '0x36400000'}, {'hex': '0x6c000'}, {'hex': '0x36050000'}, {'hex': '0x4000'}]
+
+## dart-sio
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-sio
+- reg = [{'hex': '0x35004000'}, {'hex': '0x4000'}]
+
+## {'u32': 7564897, 'hex': '0x736e61'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 115, 'hex': '0x73'}
+- name = {'u32': 7564897, 'hex': '0x736e61'}
+- reg = [{'hex': '0x77400000'}, {'hex': '0x6c000'}, {'hex': '0x77050000'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x7bcc0000'}, {'hex': '0x60000'}, {'hex': '0x79000000'}, {'hex': '0x1000000'}, {'hex': '0x7bb90000'}, {'hex': '0xc000'}, {'hex': '0x7bd47c00'}, {'hex': '0x4000'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x7b100000'}, {'hex': '0x44000'}]
+
+## {'u32': 7172978, 'hex': '0x6d7372'}
+- compatible = rsm,t8101
+- iommu-parent = {'u32': 125, 'hex': '0x7d'}
+- name = {'u32': 7172978, 'hex': '0x6d7372'}
+- reg = [{'hex': '0x3d325000'}, {'hex': '0x4000'}, {'hex': '0x3d3c0000'}, {'hex': '0x4'}]
+- rsm-suppress-dart-panic = true
+
+## dart-rsm
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-rsm
+- reg = [{'hex': '0x3d33c000'}, {'hex': '0x4000'}]
+
+## dart-usb
+- compatible = dart,t8110
+- dart-options = {'u32': 39, 'hex': '0x27'}
+- name = dart-usb
+- reg = [{'hex': '0x61030000'}, {'hex': '0x4000'}]
+
+## {'u64': 28273272254788469, 'hex': '0x6472642d627375'}
+- compatible = [{'hex': '0x2c6472642d627375'}, {'hex': '0x7375003031313874'}, {'hex': '0x38742c6472642d62'}, {'hex': '0x2d62737500313031'}, {'hex': '0x333038742c647264'}, {'hex': '0x72642d6273750030'}, {'hex': '0x37323038742c64'}]
+- iommu-parent = {'u32': 164, 'hex': '0xa4'}
+- name = {'u64': 28273272254788469, 'hex': '0x6472642d627375'}
+- reg = [{'hex': '0x61010000'}, {'hex': '0x10000'}, {'hex': '0x61020000'}, {'hex': '0x4000'}, {'hex': '0x6101c000'}, {'hex': '0x4000'}]
+
+## {'u32': 7365476, 'hex': '0x706364'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 173, 'hex': '0xad'}
+- name = {'u32': 7365476, 'hex': '0x706364'}
+- reg = [{'hex': '0x31c00000'}, {'hex': '0x6c000'}, {'hex': '0x31850000'}, {'hex': '0x4000'}]
+
+## disp0
+- compatible = disp0,t8110
+- iommu-parent = {'u64': 755914244271, 'hex': '0xb0000000af'}
+- name = disp0
+- reg = [{'hex': '0x30000000'}, {'hex': '0x1e0000'}, {'hex': '0x30800000'}, {'hex': '0x1e0000'}, {'hex': '0x31320000'}, {'hex': '0x4000'}, {'hex': '0x31340000'}, {'hex': '0x4000'}, {'hex': '0x31344000'}, {'hex': '0x4000'}, {'hex': '0x31800000'}, {'hex': '0x800000'}, {'hex': '0x3b3d0000'}, {'hex': '0x4000'}]
+
+## dart-dcp
+- compatible = dart,t8110
+- dart-options = {'u32': 101, 'hex': '0x65'}
+- name = dart-dcp
+- reg = [{'hex': '0x3130c000'}, {'hex': '0x4000'}]
+
+## dart-disp0
+- compatible = dart,t8110
+- dart-options = {'u32': 101, 'hex': '0x65'}
+- name = dart-disp0
+- reg = [{'hex': '0x31304000'}, {'hex': '0x4000'}, {'hex': '0x31300000'}, {'hex': '0x4000'}]
+
+## dart-dispgrt
+- compatible = dart,t8110
+- dart-options = {'u32': 101, 'hex': '0x65'}
+- name = dart-dispgrt
+- reg = [{'hex': '0x31350000'}, {'hex': '0x4000'}, {'hex': '0x3134c000'}, {'hex': '0x4000'}]
+
+## {'u64': 13636578817696627, 'hex': '0x3072656c616373'}
+- compatible = {'bytes': 29, 'hex64': '7363616c65722c7438313031007363616c65722c73356c383936307800'}
+- iommu-parent = {'u64': 790273982647, 'hex': '0xb8000000b7'}
+- name = {'u64': 13636578817696627, 'hex': '0x3072656c616373'}
+- reg = [{'hex': '0x63000000'}, {'hex': '0x28000'}, {'hex': '0x63210000'}, {'hex': '0x4000'}, {'hex': '0x63204000'}, {'hex': '0x4000'}]
+
+## dart-scaler
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-scaler
+- reg = [{'hex': '0x63200000'}, {'hex': '0x4000'}]
+
+## jpeg0
+- compatible = {'bytes': 25, 'hex64': '6a7065672c7438313031006a7065672c73356c383932307800'}
+- iommu-parent = {'u32': 187, 'hex': '0xbb'}
+- name = jpeg0
+- reg = [{'hex': '0x65000000'}, {'hex': '0x4000'}]
+
+## dart-jpeg0
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-jpeg0
+- reg = [{'hex': '0x65004000'}, {'hex': '0x4000'}]
+
+## jpeg1
+- compatible = {'bytes': 25, 'hex64': '6a7065672c7438313031006a7065672c73356c383932307800'}
+- iommu-parent = {'u32': 190, 'hex': '0xbe'}
+- name = jpeg1
+- reg = [{'hex': '0x65008000'}, {'hex': '0x4000'}]
+
+## dart-jpeg1
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-jpeg1
+- reg = [{'hex': '0x6500c000'}, {'hex': '0x4000'}]
+
+## {'u32': 7369577, 'hex': '0x707369'}
+- compatible = {'bytes': 23, 'hex64': '6973702c7438313031006973702c73356c383936307800'}
+- iommu-parent = {'u32': 193, 'hex': '0xc1'}
+- name = {'u32': 7369577, 'hex': '0x707369'}
+- reg = [{'hex': '0x2a000000'}, {'hex': '0x4000000'}, {'hex': '0x3b700000'}, {'hex': '0x18000'}, {'hex': '0x3b724000'}, {'hex': '0x4000'}]
+
+## dart-isp
+- compatible = dart,t8110
+- dapf-instance-0 = {'bytes': 676, 'hex64': '000000000f000000ffffffff0f0000000100000000000000000000000000000000000000000000000000000000000000000303000040703b020000005b40703b'}
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-isp
+- reg = [{'hex': '0x2c4a8000'}, {'hex': '0x4000'}, {'hex': '0x2c4b4000'}, {'hex': '0x4000'}, {'hex': '0x2c4bc000'}, {'hex': '0x4000'}, {'hex': '0x2c4b0000'}, {'hex': '0x4000'}, {'hex': '0x2c4b8000'}, {'hex': '0x4000'}, {'hex': '0x2c4ac000'}, {'hex': '0x4000'}]
+
+## {'u32': 6649441, 'hex': '0x657661'}
+- compatible = ave2
+- iommu-parent = {'u32': 196, 'hex': '0xc4'}
+- name = {'u32': 6649441, 'hex': '0x657661'}
+- reg = [{'hex': '0x67100000'}, {'hex': '0x45c000'}, {'hex': '0x67800000'}, {'hex': '0x800000'}, {'hex': '0x67050000'}, {'hex': '0x8000'}, {'hex': '0x3b708000'}, {'hex': '0x4000'}, {'hex': '0x66000000'}, {'hex': '0x1000000'}]
+
+## dart-ave
+- compatible = dart,t8110
+- dapf-instance-1 = {'bytes': 52, 'hex64': '000000000f000000ffffffff0f000000010000000000000000000000000000000000000000000000000000000000000000030300'}
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-ave
+- reg = [{'hex': '0x67030000'}, {'hex': '0x4000'}, {'hex': '0x67040000'}, {'hex': '0x4000'}, {'hex': '0x67020000'}, {'hex': '0x4000'}, {'hex': '0x67044000'}, {'hex': '0x4000'}]
+
+## {'u32': 6583905, 'hex': '0x647661'}
+- compatible = avd,t8103
+- iommu-parent = {'bytes': 12, 'hex64': 'c7000000c8000000c9000000'}
+- name = {'u32': 6583905, 'hex': '0x647661'}
+- reg = [{'hex': '0x68000000'}, {'hex': '0x1404000'}]
+
+## dart-avd
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-avd
+- reg = [{'hex': '0x69010000'}, {'hex': '0x4000'}]
+
+## {'u32': 7499873, 'hex': '0x727061'}
+- compatible = apr,b0
+- iommu-parent = {'u32': 204, 'hex': '0xcc'}
+- name = {'u32': 7499873, 'hex': '0x727061'}
+- reg = [{'hex': '0x6d000000'}, {'hex': '0x4000'}, {'hex': '0x6c000000'}, {'hex': '0x4000'}]
+
+## dart-apr
+- compatible = dart,t8110
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-apr
+- reg = [{'hex': '0x6d008000'}, {'hex': '0x4000'}]
+
+## {'u32': 6647393, 'hex': '0x656e61'}
+- compatible = ane,t8020
+- iommu-parent = {'u32': 207, 'hex': '0xcf'}
+- name = {'u32': 6647393, 'hex': '0x656e61'}
+- reg = [{'hex': '0x6a000000'}, {'hex': '0x2000000'}, {'hex': '0x3b700000'}, {'hex': '0x18000'}, {'hex': '0x3b724000'}, {'hex': '0x4000'}]
+
+## dart-ane
+- compatible = dart,t8110
+- dapf-instance-0 = [{'hex': '0x22b45c000'}, {'hex': '0x22b45c003'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x3b70c00000010300'}, {'hex': '0x3b70c03b00000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}, {'hex': '0x23b7003f0'}, {'hex': '0x23b7003f3'}, {'hex': '0x1'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x646800000010300'}, {'hex': '0x646800300000002'}, {'hex': '0x100000002'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x0'}, {'hex': '0x1030000000000'}]
+- dart-options = {'u32': 37, 'hex': '0x25'}
+- name = dart-ane
+- reg = [{'hex': '0x6b800000'}, {'hex': '0x4000'}, {'hex': '0x6b810000'}, {'hex': '0x4000'}, {'hex': '0x6b820000'}, {'hex': '0x4000'}, {'hex': '0x6b804000'}, {'hex': '0x4000'}]
+
+## {'u64': 27992883906242151, 'hex': '0x6373612d786667'}
+- compatible = iop,ascwrap-v4
+- iommu-parent = {'u32': 211, 'hex': '0xd3'}
+- name = {'u64': 27992883906242151, 'hex': '0x6373612d786667'}
+- reg = [{'hex': '0x6400000'}, {'hex': '0x6c000'}, {'hex': '0x6050000'}, {'hex': '0x8'}]
+
+## admac-sio
+- compatible = admac,t8110
+- iommu-parent = {'u32': 112, 'hex': '0x70'}
+- name = admac-sio
+- reg = [{'hex': '0x38200000'}, {'hex': '0x34000'}, {'hex': '0x3d2a8000'}, {'hex': '0x8'}]
+
+## [{'hex': '0x6f612d63616d6461'}, {'hex': '0x6f696475612d70'}]
+- compatible = admac,t8110
+- iommu-parent = {'u32': 91, 'hex': '0x5b'}
+- name = [{'hex': '0x6f612d63616d6461'}, {'hex': '0x6f696475612d70'}]
+- reg = [{'hex': '0x4a980000'}, {'hex': '0x34000'}, {'hex': '0x3d2a8000'}, {'hex': '0x8'}]
+
+## admac-aop-base
+- compatible = admac,t8110
+- iommu-parent = {'u32': 90, 'hex': '0x5a'}
+- name = admac-aop-base
+- reg = [{'hex': '0x4a900000'}, {'hex': '0x34000'}, {'hex': '0x3d2a8000'}, {'hex': '0x8'}]
+
+## pci-bridge0
+- compatible = apcie-bridge
+- function-dart_force_active = {'u64': 5071444005263245557, 'hex': '0x46616374000000f5'}
+- function-dart_release_sid = {'u64': 6003972767769166069, 'hex': '0x5352656c000000f5'}
+- function-dart_request_sid = {'u64': 6003972789244002549, 'hex': '0x53526571000000f5'}
+- function-dart_self = {'u64': 6009328463138259189, 'hex': '0x53656c66000000f5'}
+- name = pci-bridge0
+
+## baseband-pcie
+- iommu-parent = {'u32': 246, 'hex': '0xf6'}
+- name = baseband-pcie
+
+## pci-bridge1
+- compatible = apcie-bridge
+- function-dart_force_active = {'u64': 5071444005263245559, 'hex': '0x46616374000000f7'}
+- function-dart_release_sid = {'u64': 6003972767769166071, 'hex': '0x5352656c000000f7'}
+- function-dart_request_sid = {'u64': 6003972789244002551, 'hex': '0x53526571000000f7'}
+- function-dart_self = {'u64': 6009328463138259191, 'hex': '0x53656c66000000f7'}
+- name = pci-bridge1
+
+## wlan
+- compatible = [{'hex': '0x6963702d6e616c77'}, {'hex': '0x3833346d63622c65'}, {'hex': '0x702d6e616c770037'}, {'hex': '0x6d63622c656963'}]
+- iommu-parent = {'u32': 248, 'hex': '0xf8'}
+- name = wlan
+
+## bluetooth-pcie
+- compatible = [{'hex': '0x6963702d6e616c77'}, {'hex': '0x3833346d63622c65'}, {'hex': '0x702d6e616c770037'}, {'hex': '0x6d63622c656963'}]
+- iommu-parent = {'u32': 249, 'hex': '0xf9'}
+- name = bluetooth-pcie
+
+## dart-apcie0
+- compatible = dart,t8110
+- dart-options = {'u32': 55, 'hex': '0x37'}
+- name = dart-apcie0
+- reg = [{'hex': '0x601008000'}, {'hex': '0x4000'}]
+
+## dart-apcie1
+- compatible = dart,t8110
+- dart-options = {'u32': 55, 'hex': '0x37'}
+- name = dart-apcie1
+- reg = [{'hex': '0x602008000'}, {'hex': '0x4000'}]
+
+## defaults
+- name = defaults
+- nvme-iboot-sptm-security = 
+
+## {'u64': 32760453145784944, 'hex': '0x746375646f7270'}
+- exclaves-enabled = {'u32': 0, 'hex': '0x0'}
+- has-exclaves = {'u32': 0, 'hex': '0x0'}
+- name = {'u64': 32760453145784944, 'hex': '0x746375646f7270'}
+

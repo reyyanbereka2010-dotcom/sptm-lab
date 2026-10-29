@@ -1,0 +1,69 @@
+# Metal blit length is not validated — app-reachable GPU stall [O — 2026-10-28]
+
+Device: iPhone14,6 (A15 / t8110) · iOS 27.0.1 / 24A446 · uid 501 · app container.
+GPU: `Apple A15 GPU`. Tool: `metalblit <srcOff> <dstOff> <len>`, plus
+`metalfuzz` (structured) — both in JBApp/ExploitCore.swift.
+
+## What was measured
+
+`MTLBlitCommandEncoder.copy(from:sourceOffset:to:destinationOffset:size:)`
+between **two 4 KB buffers**, varying each field independently:
+
+| test | elapsed | status | error |
+|---|---|---|---|
+| srcOff = 4096 (past end) | 0.000 s | completed | none |
+| srcOff = 1 MB | 0.001 s | completed | none |
+| dstOff = 1 GB | 0.001 s | completed | none |
+| **len = 1 GB** | **4.253 s** | completed | none |
+
+Offsets out of range do nothing. **Length is honoured with no validation.**
+
+Scaling confirms real work rather than a clamp:
+
+| len | elapsed | implied rate |
+|---|---|---|
+| 4 KB – 1 MB | 0.001 s | — |
+| 16 MB | 0.029 s | ~550 MB/s |
+| 256 MB | 1.298 s | ~197 MB/s |
+| 1 GB | 4.253 s | ~250 MB/s |
+
+Linear in length at memory-copy speed, so the GPU performs the whole copy —
+reading hundreds of megabytes past the end of a 4 KB source and writing them
+past the end of a 4 KB destination, and reporting success.
+
+Repeatable: **4 × 256 MB blits = 6 s wall**, app still alive.
+
+## The negative, stated plainly
+
+A 1 MB **canary allocation** filled with `0xAB` and re-checked after each blit
+was **intact** at 4 KB, 16 MB and 256 MB. So the overrun did **not** land in a
+neighbouring allocation. Either AGX/the DART clamps it, or the overrun stays
+inside the buffer's own mapped region and is discarded.
+
+**There is no evidence of out-of-bounds memory corruption.** An earlier
+`metalfuzz` run's `rejected=0` was a lead; this closes it as *no observed
+corruption*.
+
+## What it therefore is
+
+An **app-reachable GPU stall**, not a memory primitive:
+
+- no entitlement required;
+- no error returned;
+- arbitrary duration (linear in the caller's `size`, tested to 1 GB / 4.25 s);
+- trivially repeatable in a loop.
+
+That is an availability effect from an unprivileged app — a DoS on GPU work. It
+is **not** a crash, a panic, a privilege escalation, or a read/write primitive,
+and whether it is even a bug depends on whether Metal documents that `size` must
+fit the buffers (callers are normally expected to get that right, which would
+make this a robustness gap rather than a vulnerability).
+
+## Not yet established
+
+- **UI impact.** Whether the stall is *visible* — dropped frames, a frozen
+  screen — has not been measured. A 4-second GPU occupancy should be observable
+  but that is an inference, not a measurement, and requires watching the device
+  during a run.
+- Whether a much larger `size` (tens of GB) escapes the mapped region and faults
+  instead of being absorbed. Not attempted here.

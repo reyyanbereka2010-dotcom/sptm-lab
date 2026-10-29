@@ -1,0 +1,19 @@
+probe — IOKit reachability from this container (task 0x203, open type 0, 0x0 = success)
+  AppleT8110DART           svc=0x5f4b open=0x-1ffffd3e close=n/a
+  AGXAccelerator           svc=0x1b13 open=0x-1ffffd39 close=n/a
+  AppleAVD                 svc=0x150f open=0x-1ffffd3f close=n/a
+  AppleANE                 svc=0 (no instance matched)
+  AppleJPEGDriver          svc=0x1913 open=0x0 close=0x0
+  AppleISP                 svc=0 (no instance matched)
+  IOMobileFramebuffer      svc=0x3b0b open=0x0 close=0x0
+  AppleUSBHostController   svc=0x867f open=0x-1ffffd39 close=n/a
+(read-only: matched services were only opened and closed)
+
+--- decode notes (kern_return_t, 32-bit two's-complement of the printed signed hex) ---
+0x-1ffffd3f -> 0xE00002C1 kIOReturnNotPrivileged   (AppleAVD: entitlement-gated)
+0x-1ffffd3e -> 0xE00002C2 kIOReturnBadArgument     (AppleT8110DART: type 0 not a client type)
+0x-1ffffd39 -> 0xE00002C7 kIOReturnUnsupported     (AGXAccelerator, AppleUSBHostController: try real client types)
+open=0x0        kIOReturnSuccess                   (AppleJPEGDriver, IOMobileFramebuffer: OPENED from container)
+Method: BuiltinShell 'probe' in JBApp (dlopen IOKit, dlsym IOServiceMatching/
+IOServiceGetMatchingService/IOServiceOpen/IOServiceClose), app container,
+uid 501, iPhone14,6 / 24A446, devicectl launch, SSH over iproxy 2223. Read-only.

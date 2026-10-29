@@ -1,0 +1,391 @@
+
+==== full ctor: 0xfffffff008c7ba04..0xfffffff008c7be00 ====
+  fffffff008c7ba04: bl       #0xfffffff008c94ea8                      TansyFunctions::TansyFunctions+0x1ea8
+  fffffff008c7ba08: adrp     x16, #0xfffffff007e2f000                 
+  fffffff008c7ba0c: add      x16, x16, #0x770                         -> 0xfffffff007e2f770  [0xfffffff007e2f770]=0000000000000000 dec=0x0
+  fffffff008c7ba10: add      x16, x16, #0x10                          -> 0xfffffff007e2f780  [0xfffffff007e2f780]=8011377101c76d08 dec=0xfffffff008c7ad08
+  fffffff008c7ba14: mov      x17, x0                                  
+  fffffff008c7ba18: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7ba1c: pacda    x16, x17                                 
+  fffffff008c7ba20: str      x16, [x0]                                
+  fffffff008c7ba24: ldp      x29, x30, [sp], #0x10                    
+  fffffff008c7ba28: retab                                             
+  fffffff008c7ba2c: bti      c                                        
+  fffffff008c7ba30: adrp     x0, #0xfffffff00ae73000                  
+  fffffff008c7ba34: add      x0, x0, #0x710                           -> 0xfffffff00ae73710  [0xfffffff00ae73710]=0000000000000000 dec=0x0
+  fffffff008c7ba38: b        #0xfffffff008c94eb8                      
+  fffffff008c7ba3c: bti      c                                        
+  fffffff008c7ba40: pacibsp                                           
+  fffffff008c7ba44: stp      x29, x30, [sp, #-0x10]!                  
+  fffffff008c7ba48: mov      x29, sp                                  
+  fffffff008c7ba4c: cmp      w1, #4                                   
+  fffffff008c7ba50: b.hs     #0xfffffff008c7baf0                      
+  fffffff008c7ba54: mov      x10, #0                                  
+  fffffff008c7ba58: ubfiz    x8, x1, #3, #0x20                        
+  fffffff008c7ba5c: adrp     x9, #0xfffffff007524000                  
+  fffffff008c7ba60: add      x9, x9, #0x108                           -> 0xfffffff007524108  [0xfffffff007524108]=0000000000001200 dec=0xfffffff007005200
+  fffffff008c7ba64: ldr      x11, [x9, w1, uxtw #3]                   
+  fffffff008c7ba68: adrp     x9, #0xfffffff007524000                  
+  fffffff008c7ba6c: add      x9, x9, #0x128                           -> 0xfffffff007524128  [0xfffffff007524128]=0000000000001210 dec=0xfffffff007005210
+  fffffff008c7ba70: ldr      x12, [x9, w1, uxtw #3]                   
+  fffffff008c7ba74: adrp     x9, #0xfffffff007524000                  
+  fffffff008c7ba78: add      x9, x9, #0x148                           -> 0xfffffff007524148  [0xfffffff007524148]=000000000000000c dec=0xfffffff00700400c
+  fffffff008c7ba7c: cmp      x8, w8, sxtw                             
+  fffffff008c7ba80: add      x13, x9, w8, sxtw                        
+  fffffff008c7ba84: add      x16, x9, x8                              
+  fffffff008c7ba88: movk     x16, #0x2bad, lsl #48                    
+  fffffff008c7ba8c: csel     x13, x13, x16, eq                        
+  fffffff008c7ba90: ldr      x9, [x13]                                
+  fffffff008c7ba94: ldr      x8, [x0, #0x18]                          
+  fffffff008c7ba98: add      x11, x8, x11                             
+  fffffff008c7ba9c: add      x8, x8, x12                              
+  fffffff008c7baa0: mov      w12, #0x10                               
+  fffffff008c7baa4: cbz      x3, #0xfffffff008c7bb48                  -> 0xfffffff008c7bb48
+  fffffff008c7baa8: ldrb     w13, [x2, x10]                           
+  fffffff008c7baac: strb     w13, [x11, x10]                          
+  fffffff008c7bab0: add      x10, x10, #1                             
+  fffffff008c7bab4: sub      x3, x3, #1                               
+  fffffff008c7bab8: subs     x12, x12, #1                             
+  fffffff008c7babc: b.ne     #0xfffffff008c7baa4                      
+  fffffff008c7bac0: cmp      w1, #2                                   
+  fffffff008c7bac4: b.ge     #0xfffffff008c7bb14                      
+  fffffff008c7bac8: mov      x9, #0                                   
+  fffffff008c7bacc: mov      w10, #0xc                                
+  fffffff008c7bad0: cbz      x5, #0xfffffff008c7bb48                  -> 0xfffffff008c7bb48
+  fffffff008c7bad4: ldrb     w11, [x4, x9]                            
+  fffffff008c7bad8: strb     w11, [x8, x9]                            
+  fffffff008c7badc: add      x9, x9, #1                               -> 0xfffffff007524149  [0xfffffff007524149]=0c00000000000000 dec=0xfffffff007004000
+  fffffff008c7bae0: sub      x5, x5, #1                               
+  fffffff008c7bae4: subs     x10, x10, #1                             
+  fffffff008c7bae8: b.ne     #0xfffffff008c7bad0                      
+  fffffff008c7baec: b        #0xfffffff008c7bb40                      
+  fffffff008c7baf0: adrp     x0, #0xfffffff007515000                  
+  fffffff008c7baf4: add      x0, x0, #0x8c0                           -> 0xfffffff0075158c0  [0xfffffff0075158c0]=0100000cfeedfacf dec=0xfffffff105ee3acf
+  fffffff008c7baf8: adrp     x1, #0xfffffff007e33000                  
+  fffffff008c7bafc: ldr      x1, [x1, #0x6b0]                         
+  fffffff008c7bb00: adrp     x3, #0xfffffff00751d000                  
+  fffffff008c7bb04: add      x3, x3, #0x142                           -> 0xfffffff00751d142  "AppleJPEGDriver: jpeg_huffman_set() - Invalid input
+"
+  fffffff008c7bb08: mov      w2, #0                                   
+  fffffff008c7bb0c: bl       #0xfffffff008c952f8                      TansyFunctions::TansyFunctions+0x22f8
+  fffffff008c7bb10: b        #0xfffffff008c7bb40                      
+  fffffff008c7bb14: mov      x10, #0                                  
+  fffffff008c7bb18: mov      w11, #0xa2                               
+  fffffff008c7bb1c: cbz      x5, #0xfffffff008c7bb48                  -> 0xfffffff008c7bb48
+  fffffff008c7bb20: cbz      x9, #0xfffffff008c7bb48                  -> 0xfffffff008c7bb48
+  fffffff008c7bb24: ldrb     w12, [x4, x10]                           
+  fffffff008c7bb28: strb     w12, [x8, x10]                           
+  fffffff008c7bb2c: add      x10, x10, #1                             
+  fffffff008c7bb30: sub      x9, x9, #1                               
+  fffffff008c7bb34: sub      x5, x5, #1                               
+  fffffff008c7bb38: subs     x11, x11, #1                             
+  fffffff008c7bb3c: b.ne     #0xfffffff008c7bb1c                      
+  fffffff008c7bb40: ldp      x29, x30, [sp], #0x10                    
+  fffffff008c7bb44: retab                                             
+  fffffff008c7bb48: brk      #0x800                                   
+  fffffff008c7bb4c: bti      c                                        
+  fffffff008c7bb50: sub      x0, x0, #0x10                            
+  fffffff008c7bb54: b        #0xfffffff008c7ba3c                      
+  fffffff008c7bb58: bti      c                                        
+  fffffff008c7bb5c: pacibsp                                           
+  fffffff008c7bb60: stp      x29, x30, [sp, #-0x10]!                  
+  fffffff008c7bb64: mov      x29, sp                                  
+  fffffff008c7bb68: cmp      w1, #4                                   
+  fffffff008c7bb6c: b.hs     #0xfffffff008c7bbec                      
+  fffffff008c7bb70: mov      x8, #0                                   
+  fffffff008c7bb74: mov      x9, #0                                   
+  fffffff008c7bb78: mov      x10, #0                                  
+  fffffff008c7bb7c: mov      w11, #0                                  
+  fffffff008c7bb80: lsl      w12, w1, #6                              
+  fffffff008c7bb84: ldr      x13, [x0, #0x18]                         
+  fffffff008c7bb88: mov      w14, #0x1100                             
+  fffffff008c7bb8c: add      x12, x12, x14                            
+  fffffff008c7bb90: add      x12, x13, x12                            
+  fffffff008c7bb94: cmp      x3, x10                                  
+  fffffff008c7bb98: csel     x13, x3, x10, hi                         
+  fffffff008c7bb9c: add      x13, x13, x9                             
+  fffffff008c7bba0: cmp      x13, #4                                  
+  fffffff008c7bba4: b.lo     #0xfffffff008c7bc14                      
+  fffffff008c7bba8: mov      x13, #0                                  
+  fffffff008c7bbac: lsl      x14, x8, #2                              
+  fffffff008c7bbb0: mov      w15, #4                                  
+  fffffff008c7bbb4: add      x16, x13, x14                            
+  fffffff008c7bbb8: lsl      x16, x16, #1                             
+  fffffff008c7bbbc: ldrb     w16, [x2, x16]                           
+  fffffff008c7bbc0: orr      w11, w16, w11, lsl #8                    
+  fffffff008c7bbc4: add      x13, x13, #1                             
+  fffffff008c7bbc8: subs     x15, x15, #1                             
+  fffffff008c7bbcc: b.ne     #0xfffffff008c7bbb4                      
+  fffffff008c7bbd0: str      w11, [x12, x8, lsl #2]                   
+  fffffff008c7bbd4: add      x8, x8, #1                               
+  fffffff008c7bbd8: add      x10, x10, #4                             
+  fffffff008c7bbdc: sub      x9, x9, #4                               
+  fffffff008c7bbe0: cmp      x8, #0x10                                
+  fffffff008c7bbe4: b.ne     #0xfffffff008c7bb94                      
+  fffffff008c7bbe8: b        #0xfffffff008c7bc0c                      
+  fffffff008c7bbec: adrp     x0, #0xfffffff007515000                  
+  fffffff008c7bbf0: add      x0, x0, #0x8c0                           -> 0xfffffff0075158c0  [0xfffffff0075158c0]=0100000cfeedfacf dec=0xfffffff105ee3acf
+  fffffff008c7bbf4: adrp     x1, #0xfffffff007e33000                  
+  fffffff008c7bbf8: ldr      x1, [x1, #0x6b0]                         
+  fffffff008c7bbfc: adrp     x3, #0xfffffff00751d000                  
+  fffffff008c7bc00: add      x3, x3, #0x177                           -> 0xfffffff00751d177  "AppleJPEGDriver: jpeg_qtbl_set() - Invalid input
+"
+  fffffff008c7bc04: mov      w2, #0                                   
+  fffffff008c7bc08: bl       #0xfffffff008c952f8                      TansyFunctions::TansyFunctions+0x22f8
+  fffffff008c7bc0c: ldp      x29, x30, [sp], #0x10                    
+  fffffff008c7bc10: retab                                             
+  fffffff008c7bc14: brk      #0x800                                   
+  fffffff008c7bc18: bti      c                                        
+  fffffff008c7bc1c: sub      x0, x0, #0x10                            
+  fffffff008c7bc20: b        #0xfffffff008c7bb58                      
+  fffffff008c7bc24: bti      c                                        
+  fffffff008c7bc28: pacibsp                                           
+  fffffff008c7bc2c: stp      x22, x21, [sp, #-0x30]!                  
+  fffffff008c7bc30: stp      x20, x19, [sp, #0x10]                    
+  fffffff008c7bc34: stp      x29, x30, [sp, #0x20]                    
+  fffffff008c7bc38: add      x29, sp, #0x20                           
+  fffffff008c7bc3c: mov      x20, x1                                  
+  fffffff008c7bc40: mov      x19, x0                                  
+  fffffff008c7bc44: add      x0, x0, #0x10                            -> 0xfffffff0075158d0  [0xfffffff0075158d0]=000006680000000a dec=0xfffffff00700400a
+  fffffff008c7bc48: bl       #0xfffffff008c92520                      LegacyFunctions::LegacyFunctions+0x1014
+  fffffff008c7bc4c: ldr      x2, [x20, #0x18]                         
+  fffffff008c7bc50: ldr      x16, [x19]                               
+  fffffff008c7bc54: mov      x17, x19                                 
+  fffffff008c7bc58: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7bc5c: autda    x16, x17                                 
+  fffffff008c7bc60: mov      x17, #0x320                              
+  fffffff008c7bc64: add      x16, x16, x17                            
+  fffffff008c7bc68: ldr      x8, [x16]                                
+  fffffff008c7bc6c: mov      x0, x19                                  
+  fffffff008c7bc70: mov      w1, #0                                   
+  fffffff008c7bc74: mov      w3, #0x40                                
+  fffffff008c7bc78: movk     x16, #0x2177, lsl #48                    
+  fffffff008c7bc7c: blraa    x8, x16                                  
+  fffffff008c7bc80: mov      x17, x19                                 
+  fffffff008c7bc84: ldr      x2, [x20, #0x20]                         
+  fffffff008c7bc88: ldr      x16, [x19]                               
+  fffffff008c7bc8c: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7bc90: autda    x16, x17                                 
+  fffffff008c7bc94: mov      x17, x16                                 
+  fffffff008c7bc98: xpacd    x17                                      
+  fffffff008c7bc9c: cmp      x16, x17                                 
+  fffffff008c7bca0: b.eq     #0xfffffff008c7bca8                      
+  fffffff008c7bca4: brk      #0xc472                                  
+  fffffff008c7bca8: add      x8, x16, #0x320                          
+  fffffff008c7bcac: ldr      x9, [x16, #0x320]                        
+  fffffff008c7bcb0: mov      x0, x19                                  
+  fffffff008c7bcb4: mov      w1, #1                                   
+  fffffff008c7bcb8: mov      w3, #0x40                                
+  fffffff008c7bcbc: mov      x17, x8                                  
+  fffffff008c7bcc0: movk     x17, #0x2177, lsl #48                    
+  fffffff008c7bcc4: blraa    x9, x17                                  
+  fffffff008c7bcc8: mov      x17, x19                                 
+  fffffff008c7bccc: ldr      x16, [x19]                               
+  fffffff008c7bcd0: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7bcd4: autda    x16, x17                                 
+  fffffff008c7bcd8: mov      x17, x16                                 
+  fffffff008c7bcdc: xpacd    x17                                      
+  fffffff008c7bce0: cmp      x16, x17                                 
+  fffffff008c7bce4: b.eq     #0xfffffff008c7bcec                      
+  fffffff008c7bce8: brk      #0xc472                                  
+  fffffff008c7bcec: add      x8, x16, #0x320                          
+  fffffff008c7bcf0: ldr      x9, [x16, #0x320]                        
+  fffffff008c7bcf4: adrp     x2, #0xfffffff00ae70000                  
+  fffffff008c7bcf8: add      x2, x2, #0xcc4                           -> 0xfffffff00ae70cc4  [0xfffffff00ae70cc4]=0001000200010001 dec=0xfffffff007014001
+  fffffff008c7bcfc: mov      x0, x19                                  
+  fffffff008c7bd00: mov      w1, #2                                   
+  fffffff008c7bd04: mov      w3, #0x40                                
+  fffffff008c7bd08: mov      x17, x8                                  
+  fffffff008c7bd0c: movk     x17, #0x2177, lsl #48                    
+  fffffff008c7bd10: blraa    x9, x17                                  
+  fffffff008c7bd14: mov      x17, x19                                 
+  fffffff008c7bd18: ldr      x16, [x19]                               
+  fffffff008c7bd1c: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7bd20: autda    x16, x17                                 
+  fffffff008c7bd24: mov      x17, x16                                 
+  fffffff008c7bd28: xpacd    x17                                      
+  fffffff008c7bd2c: cmp      x16, x17                                 
+  fffffff008c7bd30: b.eq     #0xfffffff008c7bd38                      
+  fffffff008c7bd34: brk      #0xc472                                  
+  fffffff008c7bd38: add      x8, x16, #0x320                          
+  fffffff008c7bd3c: ldr      x9, [x16, #0x320]                        
+  fffffff008c7bd40: adrp     x2, #0xfffffff00ae70000                  
+  fffffff008c7bd44: add      x2, x2, #0xd44                           -> 0xfffffff00ae70d44  [0xfffffff00ae70d44]=0005000400040004 dec=0xfffffff007044004
+  fffffff008c7bd48: mov      x0, x19                                  
+  fffffff008c7bd4c: mov      w1, #3                                   
+  fffffff008c7bd50: mov      w3, #0x40                                
+  fffffff008c7bd54: mov      x17, x8                                  
+  fffffff008c7bd58: movk     x17, #0x2177, lsl #48                    
+  fffffff008c7bd5c: blraa    x9, x17                                  
+  fffffff008c7bd60: add      x0, x19, #0x10                           
+  fffffff008c7bd64: bl       #0xfffffff008c92328                      LegacyFunctions::LegacyFunctions+0xe1c
+  fffffff008c7bd68: cbz      w0, #0xfffffff008c7beac                  -> 0xfffffff008c7beac
+  fffffff008c7bd6c: mov      x21, x19                                 
+  fffffff008c7bd70: movk     x21, #0xcda1, lsl #48                    
+  fffffff008c7bd74: ldr      x16, [x19]                               
+  fffffff008c7bd78: autda    x16, x21                                 
+  fffffff008c7bd7c: mov      x17, #0x318                              
+  fffffff008c7bd80: add      x16, x16, x17                            
+  fffffff008c7bd84: ldr      x8, [x16]                                
+  fffffff008c7bd88: adrp     x2, #0xfffffff00ae70000                  
+  fffffff008c7bd8c: add      x2, x2, #0xdc4                           -> 0xfffffff00ae70dc4  [0xfffffff00ae70dc4]=0101010103060000 dec=0xfffffff00a064000
+  fffffff008c7bd90: adrp     x4, #0xfffffff00ae70000                  
+  fffffff008c7bd94: add      x4, x4, #0xdd4                           -> 0xfffffff00ae70dd4  [0xfffffff00ae70dd4]=040b0506070a0809 dec=0xfffffff00e0a4809
+  fffffff008c7bd98: mov      x0, x19                                  
+  fffffff008c7bd9c: mov      w1, #0                                   
+  fffffff008c7bda0: mov      w3, #0x10                                
+  fffffff008c7bda4: mov      w5, #0x10                                
+  fffffff008c7bda8: movk     x16, #0xfa92, lsl #48                    
+  fffffff008c7bdac: blraa    x8, x16                                  
+  fffffff008c7bdb0: mov      x17, x21                                 
+  fffffff008c7bdb4: ldr      x16, [x19]                               
+  fffffff008c7bdb8: autda    x16, x17                                 
+  fffffff008c7bdbc: mov      x17, x16                                 
+  fffffff008c7bdc0: xpacd    x17                                      
+  fffffff008c7bdc4: cmp      x16, x17                                 
+  fffffff008c7bdc8: b.eq     #0xfffffff008c7bdd0                      
+  fffffff008c7bdcc: brk      #0xc472                                  
+  fffffff008c7bdd0: add      x8, x16, #0x318                          
+  fffffff008c7bdd4: ldr      x9, [x16, #0x318]                        
+  fffffff008c7bdd8: adrp     x2, #0xfffffff00ae70000                  
+  fffffff008c7bddc: add      x2, x2, #0xde4                           -> 0xfffffff00ae70de4  [0xfffffff00ae70de4]=0404020303030100 dec=0xfffffff00a034100
+  fffffff008c7bde0: adrp     x4, #0xfffffff00ae70000                  
+  fffffff008c7bde4: add      x4, x4, #0xdf4                           -> 0xfffffff00ae70df4  [0xfffffff00ae70df4]=1107060504010302 dec=0xfffffff00b014302
+  fffffff008c7bde8: mov      x0, x19                                  
+  fffffff008c7bdec: mov      w1, #2                                   
+  fffffff008c7bdf0: mov      w3, #0x10                                
+  fffffff008c7bdf4: mov      w5, #0xe2                                
+  fffffff008c7bdf8: mov      x17, x8                                  
+  fffffff008c7bdfc: movk     x17, #0xfa92, lsl #48                    
+
+==== thunk handler A: 0xfffffff008c710b0..0xfffffff008c71200 ====
+  fffffff008c710b0: bti      c                                        
+  fffffff008c710b4: pacibsp                                           
+  fffffff008c710b8: sub      sp, sp, #0x80                            
+  fffffff008c710bc: stp      x28, x27, [sp, #0x20]                    
+  fffffff008c710c0: stp      x26, x25, [sp, #0x30]                    
+  fffffff008c710c4: stp      x24, x23, [sp, #0x40]                    
+  fffffff008c710c8: stp      x22, x21, [sp, #0x50]                    
+  fffffff008c710cc: stp      x20, x19, [sp, #0x60]                    
+  fffffff008c710d0: stp      x29, x30, [sp, #0x70]                    
+  fffffff008c710d4: add      x29, sp, #0x70                           
+  fffffff008c710d8: mov      x20, x2                                  
+  fffffff008c710dc: mov      w23, #0x2bc                              
+  fffffff008c710e0: movk     w23, #0xe000, lsl #16                    
+  fffffff008c710e4: cbz      x1, #0xfffffff008c71210                  -> 0xfffffff008c71210
+  fffffff008c710e8: mov      x25, x4                                  
+  fffffff008c710ec: mov      x24, x3                                  
+  fffffff008c710f0: mov      x19, x1                                  
+  fffffff008c710f4: mov      x22, x0                                  
+  fffffff008c710f8: mov      w26, #0x448                              
+  fffffff008c710fc: movk     w26, #0x2bc7, lsl #16                    
+  fffffff008c71100: ldr      w2, [x1, #0x48]                          
+  fffffff008c71104: ldr      x8, [x1, #0x30]                          
+  fffffff008c71108: cmp      x8, #0                                   
+  fffffff008c7110c: cset     w3, ne                                   
+  fffffff008c71110: ldr      w8, [x1, #0x14]                          
+  fffffff008c71114: ldrh     w9, [x1, #0x18]                          
+  fffffff008c71118: orr      w4, w9, w8, lsl #16                      
+  fffffff008c7111c: mov      w0, #0x448                               
+  fffffff008c71120: movk     w0, #0x2bc7, lsl #16                     
+  fffffff008c71124: mov      x1, #0                                   
+  fffffff008c71128: mov      x5, #0                                   
+  fffffff008c7112c: bl       #0xfffffff008c95358                      TansyFunctions::TansyFunctions+0x2358
+  fffffff008c71130: adrp     x0, #0xfffffff007e32000                  
+  fffffff008c71134: add      x0, x0, #0x8d0                           -> 0xfffffff007e328d0  [0xfffffff007e328d0]=0000000000000000 dec=0x0
+  fffffff008c71138: bl       #0xfffffff008c94e08                      TansyFunctions::TansyFunctions+0x1e08
+  fffffff008c7113c: cbz      x0, #0xfffffff008c71244                  -> 0xfffffff008c71244
+  fffffff008c71140: mov      x21, x0                                  
+  fffffff008c71144: add      x28, x0, #0x428                          
+  fffffff008c71148: mov      w27, #0x805                              
+  fffffff008c7114c: movk     w27, #0x6c7, lsl #16                     
+  fffffff008c71150: bl       #0xfffffff008c70c2c                      0xfffffff008c70c2c
+  fffffff008c71154: ldr      w2, [x19, #0x48]                         
+  fffffff008c71158: mov      w0, #0x805                               
+  fffffff008c7115c: movk     w0, #0x6c7, lsl #16                      
+  fffffff008c71160: mov      x1, #0                                   
+  fffffff008c71164: mov      x3, #0                                   
+  fffffff008c71168: mov      x4, #0                                   
+  fffffff008c7116c: mov      x5, #0                                   
+  fffffff008c71170: bl       #0xfffffff008c95358                      TansyFunctions::TansyFunctions+0x2358
+  fffffff008c71174: stp      x25, x24, [x21]                          
+  fffffff008c71178: ldr      q0, [x19, #0x30]                         
+  fffffff008c7117c: str      q0, [x21, #0x10]                         
+  fffffff008c71180: ldr      x8, [x19, #0x40]                         
+  fffffff008c71184: str      x8, [x21, #0x20]                         
+  fffffff008c71188: ldp      w8, w9, [x19]                            
+  fffffff008c7118c: str      w8, [x21, #0x2ac]                        
+  fffffff008c71190: ldp      w8, w10, [x19, #8]                       
+  fffffff008c71194: str      w8, [x21, #0x2b0]                        
+  fffffff008c71198: ldrb     w8, [x19, #0x20]                         
+  fffffff008c7119c: and      w11, w8, #1                              
+  fffffff008c711a0: strb     w11, [x21, #0x310]                       
+  fffffff008c711a4: ubfx     w11, w8, #1, #1                          
+  fffffff008c711a8: strb     w11, [x21, #0x312]                       
+  fffffff008c711ac: ubfx     w8, w8, #2, #1                           
+  fffffff008c711b0: strb     w8, [x21, #0x314]                        
+  fffffff008c711b4: str      wzr, [x21, #0x2a8]                       
+  fffffff008c711b8: str      w9, [x21, #0x420]                        
+  fffffff008c711bc: str      w10, [x21, #0x424]                       
+  fffffff008c711c0: ldur     d0, [x19, #0x4c]                         
+  fffffff008c711c4: stur     d0, [x28, #0x54]                         
+  fffffff008c711c8: ldur     d0, [x19, #0x24]                         
+  fffffff008c711cc: str      d0, [x21, #0x450]                        
+  fffffff008c711d0: ldr      w8, [x19, #0x48]                         
+  fffffff008c711d4: str      w8, [x21, #0x538]                        
+  fffffff008c711d8: ldur     d0, [x19, #0x14]                         
+  fffffff008c711dc: mov      v0.d[1], v0.d[0]                         
+  fffffff008c711e0: str      q0, [x28]                                
+  fffffff008c711e4: ldr      w8, [x19, #0x2c]                         
+  fffffff008c711e8: cmp      w8, #1                                   
+  fffffff008c711ec: b.le     #0xfffffff008c7124c                      
+  fffffff008c711f0: cmp      w8, #4                                   
+  fffffff008c711f4: b.eq     #0xfffffff008c71260                      
+  fffffff008c711f8: cmp      w8, #3                                   
+  fffffff008c711fc: b.eq     #0xfffffff008c71274                      
+
+==== thunk handler B: 0xfffffff008c72350..0xfffffff008c72400 ====
+  fffffff008c72350: bti      c                                        
+  fffffff008c72354: pacibsp                                           
+  fffffff008c72358: sub      sp, sp, #0x80                            
+  fffffff008c7235c: stp      x28, x27, [sp, #0x20]                    
+  fffffff008c72360: stp      x26, x25, [sp, #0x30]                    
+  fffffff008c72364: stp      x24, x23, [sp, #0x40]                    
+  fffffff008c72368: stp      x22, x21, [sp, #0x50]                    
+  fffffff008c7236c: stp      x20, x19, [sp, #0x60]                    
+  fffffff008c72370: stp      x29, x30, [sp, #0x70]                    
+  fffffff008c72374: add      x29, sp, #0x70                           
+  fffffff008c72378: mov      x20, x2                                  
+  fffffff008c7237c: mov      x19, x1                                  
+  fffffff008c72380: mov      w21, #0x2bc                              
+  fffffff008c72384: movk     w21, #0xe000, lsl #16                    
+  fffffff008c72388: mov      w26, #0xc40                              
+  fffffff008c7238c: movk     w26, #0x2bc7, lsl #16                    
+  fffffff008c72390: adrp     x27, #0xfffffff007516000                 
+  fffffff008c72394: add      x27, x27, #0x914                         -> 0xfffffff007516914  "IOReturn AppleJPEGDriver::startEncoder(AppleJPEGDriverIOStruct *, AppleJPEGDriverIOStruct *, mach_port_t, IOUserClient *, task_t)"
+  fffffff008c72398: cbz      x1, #0xfffffff008c72414                  -> 0xfffffff008c72414
+  fffffff008c7239c: mov      x25, x4                                  
+  fffffff008c723a0: mov      x24, x3                                  
+  fffffff008c723a4: mov      x23, x0                                  
+  fffffff008c723a8: ldr      w2, [x19, #0x48]                         
+  fffffff008c723ac: ldr      x8, [x19, #0x30]                         
+  fffffff008c723b0: cmp      x8, #0                                   
+  fffffff008c723b4: cset     w3, ne                                   
+  fffffff008c723b8: ldr      w8, [x19, #0x14]                         
+  fffffff008c723bc: ldrh     w9, [x19, #0x18]                         
+  fffffff008c723c0: orr      w4, w9, w8, lsl #16                      
+  fffffff008c723c4: sub      w0, w26, #0x7f8                          
+  fffffff008c723c8: mov      w1, #1                                   
+  fffffff008c723cc: mov      x5, #0                                   
+  fffffff008c723d0: bl       #0xfffffff008c95358                      TansyFunctions::TansyFunctions+0x2358
+  fffffff008c723d4: ldr      w8, [x19, #0x1c]                         
+  fffffff008c723d8: and      w9, w8, #0xfffe                          
+  fffffff008c723dc: cmp      w9, #0xa                                 
+  fffffff008c723e0: b.lo     #0xfffffff008c72440                      
+  fffffff008c723e4: mov      w9, #9                                   
+  fffffff008c723e8: stp      x8, x9, [sp, #8]                         
+  fffffff008c723ec: str      x27, [sp]                                
+  fffffff008c723f0: adrp     x0, #0xfffffff007515000                  
+  fffffff008c723f4: add      x0, x0, #0x8c0                           -> 0xfffffff0075158c0  [0xfffffff0075158c0]=0100000cfeedfacf dec=0xfffffff105ee3acf
+  fffffff008c723f8: adrp     x1, #0xfffffff007e33000                  
+  fffffff008c723fc: ldr      x1, [x1, #0x6b0]                         

@@ -1,0 +1,29 @@
+# IPSW firmware archives (~11 GB each — never commit)
+*.ipsw
+
+# Extracted kernel cache binaries (>50 MB — GitHub will reject/warn)
+lab/kc/kernel.decompressed
+lab/kc/kernel.bvx2
+lab/kc/kernelcache.release.iphone14c
+
+# macOS metadata
+.DS_Store
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+
+# Locally extracted firmware and large analysis intermediates
+lab/kc/kernel-*.bvx2
+lab/kc/kernel-*.decompressed
+lab/kc/kernel-*.payload
+lab/kc/kernel-*.dkc
+lab/kc/kernel-*.symbols.json
+lab/tmp_work/
+
+# Aider editor artifacts
+.aider.chat.history.md
+.aider.input.history
+
+# Editor/tool backup files
+*.bak

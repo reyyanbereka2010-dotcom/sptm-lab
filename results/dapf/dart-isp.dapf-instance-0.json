@@ -1,0 +1,66 @@
+{
+ "dart": "dart-isp",
+ "slices": [
+  {
+   "start": "0xf00000000",
+   "end": "0x1000000000"
+  },
+  {
+   "start": "0x23b704000",
+   "end": "0x23b70405c"
+  },
+  {
+   "start": "0x23b730000",
+   "end": "0x23b734000"
+  },
+  {
+   "start": "0x23bc3c000",
+   "end": "0x23bc3c004"
+  },
+  {
+   "start": "0x24a42c000",
+   "end": "0x24a42c004"
+  },
+  {
+   "start": "0x24a448000",
+   "end": "0x24a448004"
+  },
+  {
+   "start": "0x26b460000",
+   "end": "0x26b460004"
+  },
+  {
+   "start": "0x200014000",
+   "end": "0x2000163fc"
+  },
+  {
+   "start": "0x200054000",
+   "end": "0x2000563fc"
+  },
+  {
+   "start": "0x200094000",
+   "end": "0x2000963fc"
+  },
+  {
+   "start": "0x2000d4000",
+   "end": "0x2000d63fc"
+  },
+  {
+   "start": "0x200f14000",
+   "end": "0x200f163fc"
+  },
+  {
+   "start": "0x23b3d0000",
+   "end": "0x23b3d3ffd"
+  }
+ ],
+ "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+ "prop": "dapf-instance-0",
+ "flags": [
+  1
+ ],
+ "perms": [
+  66304,
+  197376
+ ]
+}

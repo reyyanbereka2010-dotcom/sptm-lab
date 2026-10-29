@@ -1,0 +1,1322 @@
+profile does not have a UUID
+profile UUID is not a string
+profile does not have a standard length UUID
+fbe71da1-0834-4d49-9b41-d3fa7f9e4d4f
+9c0fab7e-93cf-4d83-8340-9ea33b5846cc
+d9d5fa63-7084-4346-bada-96e463ad1771
+c7854afa-6894-4864-8d3c-15f6ccc6728d
+3d2a1eea-d1f8-42ab-af5a-545ce51054a7
+85255e8b-352b-4d58-8e09-81203580f434
+8f327bd3-89e8-46e5-bcf5-72a260f6dd36
+8c9a3b2d-c2a3-47f5-b7fc-ae7bcdc79cbf
+e09bc661-bd16-4be0-9800-5235640f3392
+91c408d9-0fbe-44c4-aa74-37c7f734e159
+2bd82cb4-9549-4f99-b578-506b4a05b00c
+b9e61602-b1a2-4b73-b0f9-54cc3fff4244
+d1576fca-f736-46eb-8ac5-d5b4db7503ac
+8ae887e0-8d30-448a-b10d-0312c5b71f05
+3d98340d-a43f-4263-8645-51937b4bffd0
+4a20c45a-2a99-4ad8-bdd2-c7ab4b0c1a8d
+bee84af7-d2ca-44e9-992b-54db447d20fc
+294be08b-487f-4020-a986-011dbc7a4fc8
+65033b0b-6071-4ad2-8509-f8e087b74d5b
+48988f8b-9b77-4165-8eb1-038a0745dc87
+97b12f3c-1687-4883-93e0-f3ac1292a654
+09fcf192-750c-4a39-9a0e-cfe6faa82275
+cbfd2102-86b1-4895-990f-dbaece4c63f2
+1cf29dc4-4f08-457d-b9a7-512c89f0e142
+2f319679-66b9-44cf-9cf0-723471de0db9
+adaea588-c074-4b87-b8ea-26cb685b3443
+attempted to initialize boot-args again
+allowing executable comm-page mapping
+page enforcement failed (%u | %u): (%p | %u) --> %u | 0x%016llX
+disallowed executable debug mapping
+disallowed writable debug mapping due to developer mode
+com.apple.private.cs.debugger
+disallowed writable debug mapping due to address space
+attempted to initialize ASID table again
+com.apple.oah.runtime_arm_internal
+com.apple.runtime_arm_internal
+%s: association spans outside of code limit
+%s: disallowed due to restricted execution mode
+%s: disallowed due to secure channel constraints
+dynamic-codesigning
+com.apple.developer.cs.allow-jit
+disallowed non-debugger initiated debug mapping
+research.com.apple.license-to-operate
+get-task-allow
+attempted to initialize secure channel again
+secure channel not supported on this platform
+setup the shared page for the secure channel
+SecureChannel: SCRD | Magic: 0x%04X
+SecureChannel: SCRD |  xART: %u
+system SecureUI state: %u
+developer mode enabled due to system policy configuration
+developer mode enabled due to PCC research build
+developer mode disabled due to PCC release build
+developer mode disabled due to platform code strict policy
+developer mode enabled due to non-availability of xART
+developer mode enabled based on user configuration
+developer mode disabled based on user configuration
+SecureChannel: Lockdown Mode | %u
+SecureChannel: Demo Mode | %u
+SCVerifySignature for developer authorization: %u
+com.apple.PreBoard
+com.apple.springboard
+com.apple.darwin-init
+com.apple.amfid
+security boot mode without SEP load: %u
+build variant: %s
+fusing: 0x%08X
+virtualized: %u
+build type: %u
+device type: %u
+research configuration: %u
+extended research configuration: %u
+entered lockdown mode for the read-only system policy
+unable to decelerate entitlements: %u
+%s: unable to evaluate for acceleration: %d
+%s: unable to accelerate entitlements: %d
+%s: entitlements not marked as accelerated
+com.apple.private.enable-swift-playgrounds-validation
+com.apple.private.amfi.can-load-cdhash
+unassignable system policy: %u
+platform code only policy: %u
+restricted execution mode support: %u
+attempted to initialize logging again
+setup logging: %u bytes (%u | %u)
+TXM [Log]: 
+TXM [Log]: error adding log for this slot: %d
+disallowed loading ERM trust cache on the system
+com.apple.private.pmap.load-trust-cache
+com.apple.private.unload-trust-cache
+missing trust cache range from device tree
+trust cache range is 0 length
+failed to load external trust cache module: %u
+loaded external trust cache modules: %u/%u
+personalized.engineering-root
+personalized.pdi
+personalized.ddi
+personalized.cryptex-research
+global.ota-update-brain
+global.bootability-brain
+cryptex1.boot.os
+cryptex1.boot.app
+cryptex1.preboot.app
+global.pdi
+personalized.mobile-asset-brain
+cryptex1.safari-downlevel
+cryptex1.preboot.os
+personalized.supplemental-persistent
+personalized.supplemental-ephemeral
+cryptex1.generic
+cryptex1.generic.supplemental
+personalized.mobile-asset-code
+personalized.cryptex1.update-brain
+cryptex1.boot.rosetta
+attempted to initialize boot memory again
+system supports DIT feature
+unsupported device type: %u
+resolved system platform identity: %u
+denying security-research-device configuration: %u | %u
+txm.iphoneos.release.TrustedExecutionMonitor_Guarded-217.0.2
+fatal abort condition issued from liblibc
+trapped due to a sanitizer runtime violation: %d | %p
+[code: 0x%08X | %u]
+TXM [Panic]: 
+Exception occurred at pc: 0x%016llx, lr: 0x%016llx
+  x0:  0x%016llx  x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx
+  x4:  0x%016llx  x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx
+  x8:  0x%016llx  x9:  0x%016llx  x10: 0x%016llx  x11: 0x%016llx
+  x12: 0x%016llx  x13: 0x%016llx  x14: 0x%016llx  x15: 0x%016llx
+  x16: 0x%016llx  x17: 0x%016llx  x18: 0x%016llx  x19: 0x%016llx
+  x20: 0x%016llx  x21: 0x%016llx  x22: 0x%016llx  x23: 0x%016llx
+  x24: 0x%016llx  x25: 0x%016llx  x26: 0x%016llx  x27: 0x%016llx
+  x28: 0x%016llx  fp:  0x%016llx  lr:  0x%016llx  sp:  0x%016llx
+  pc:  0x%016llx  cpsr:0x%08llx          esr: 0x%016llx  far: 0x%016llx
+setup device tree range
+/chosen
+debug-enabled
+unable to find debug-enabled property in /chosen
+invalid length for debug-enabled property: %u
+esdm-fuses
+unable to find esdm-fuses property in /chosen
+invalid length for esdm-fuses property: %u
+acquired valid /chosen/esdm-fuses node: %u
+PlatformCode-Strict
+model
+unable to find /model property in device-tree
+chip-id
+unable to find chip-id property in /chosen
+invalid length for chip-id property: %u
+darwinos-security-environment
+invalid length for darwinos-security-environment property: %u
+darwinOS variant from device tree: %u
+cs-system-policy
+unable to find cs-system-policy property in /chosen
+missing data for cs-system-policy property
+cs-system-policy property is not a NULL terminated string
+security-mode-change-enable
+invalid length for security-mode-change-enable property: %u
+security boot mode environment: %u
+amfi-only-platform-code
+unable to find amfi-only-platform-code property in /chosen
+invalid length for amfi-only-platform-code property: %u
+research-enabled
+unable to find research-enabled property in /chosen
+invalid length for research-enabled property: %u
+sec-research-device-erm-enabled
+unable to find research ERM property in /chosen
+invalid length for ERM property: %u
+/defaults
+vmm-present
+unable to find vmm-present property in /defaults
+invalid length for vmm-present property: %u
+sepfw-load-at-boot
+unable to find sepfw-load-at-boot property in /chosen
+invalid length for sepfw-load-at-boot property: %u
+system is configured to not start the SEP at system boot
+sepfw-never-boot
+unable to find sepfw-never-boot property in /chosen
+invalid length for sepfw-never-boot property: %u
+system is configured never to boot SEP
+osenvironment
+unable to find osenvironment property in /chosen
+device-recovery
+system is booted in device recovery environment
+resolving to internal device variant due to fusing state
+/chosen/memory-map
+unable to find /chosen/memory-map in device tree
+TrustCache
+unable to find TrustCache property in /chosen/memory-map
+invalid length for TrustCache property: %u
+/chosen/iBoot
+unable to find /chosen/iBoot in device tree
+iboot-build-variant
+unable to find iboot-build-variant property in /chosen/iBoot
+missing data for iboot-build-variant property
+development
+debug
+/product
+udid-version
+unable to find udid-version property in /product
+invalid length for udid-version property: %u
+unsupported UniqueDeviceID version: %u
+unique-chip-id
+unable to find unique-chip-id property in /chosen
+invalid length for unique-chip-id property: %u
+%08X-%016llX
+successfully queried the UniqueDeviceIDv2 from the device tree
+invalid return from snprintf for UniqueDeviceIDv2: %d
+unique-device-id-string
+unable to find unique-device-id-string property in /chosen
+invalid length for for UniqueDeviceIDv3: %u
+denying executable mapping as the kernel has panicked
+completed security boot mode: %u
+system does not support restricted execution mode
+successfully enabled restricted execution mode
+image4 dispatch: handler: %llu
+image4 dispatch: input size: %llu | %lu
+image4 dispatch: pin root not supported on this variant
+image4 dispatch: evaluate trust not supported on this variant
+TXM [Panic]: provided stack is not page-aligned
+TXM [Panic]: provided thread stack is already in use
+TXM [Panic]: provided thread stack cannot be resumed
+Assertion failed: %s, function %s, file %s, line %d.
+(null)
+fmt->flags & FLAG_HAS_PRECISION
+src/libc/stdio/format.c
+write_integer
+0123456789abcdef
+0123456789ABCDEF
+unknown scanf conversion
+Security assertion failed: %s, function %s, file %s, line %d.
+(len) <= (dstlen)
+__vsnprintf_chk
+src/libc/stdio/vsnprintf.c
+__memcpy_chk
+src/libc/string/memcpy.c
+__memmove_chk
+src/libc/string/memmove.c
+__memset_chk
+src/libc/string/memset.c
+(smax) <= (obj_size)
+__memset_s_chk
+src/libc/string/memset_s.c
+__strlcpy_chk
+src/libc/string/strlcpy.c
+(!cpylen && !cpylen) || (cpylen == ~((size_t)0)) || !((uintptr_t)src < (uintptr_t)dst + cpylen && (uintptr_t)dst < (uintptr_t)src + cpylen)
+stack check fail
+[entitlements: %u] CEContextInitWithType: %d
+failed CTAmfiInitializeContextWithOptions: %d
+failed CTAmfiVerifyCMS: %d
+failed CTAmfiVerifyCertificateChain: %d
+[profile] CEContextInitWithType: %d
+com.apple.developer.web-browser-engine.host
+com.apple.developer.web-browser-engine.webcontent
+TeamIdentifier
+DeveloperCertificates
+HW8W63F6SA
+859WDYTPW2
+BDFWW8L6QE
+8HPC9RB4KE
+B32K2C2Y92
+DK9N2M2GK6
+CTL9M94Q8X
+64UH4UY526
+5YE77W7KK6
+J7YC8MX52C
+J465JVPK26
+5L582GG73E
+243LU875E5
+9JA89QQLNQ
+4GDX6FKXZ3
+XPSUQMMH5W
+WWDCDEMO14
+C294W6Q7VB
+ZL6BUSYGB3
+9B9BMM756K
+59GAB85EFG
+DUMMYTEAM
+Developer
+TestFlight
+Universal
+DemoMode
+InternalBuild
+NoExecute
+[%s] removing apple-internal capability
+[%s] unknown apple-internal team
+/private/var/containers/Bundle/
+ProvisionedDevices
+AppleInternalProfile
+beta-reports-active
+ProvisionsAllDevices
+Entitlements
+AppAudience
+LOCALSPKEY
+com.apple.private.oop-jit.loader
+com.apple.private.oop-jit.runner
+com.apple.private.security-research-device.extended-research-mode
+com.apple.private.security-research-device
+task_for_pid-allow
+com.apple.system-task-ports
+com.apple.system-task-ports.control
+com.apple.system-task-ports.token.control
+previews
+ml-compiler
+com.apple.private.amfi.can-execute-cdhash
+com.apple.developer.swift-playgrounds-app.development-build
+com.apple.security.get-task-allow
+alloc ws
+free ws
+Bad tailq head %p first->prev != head @%d
+DeviceTree overflow: %p, size %#zx
+Device tree pointer outside of device tree region: pointer %p, region [0x%lx, 0x%lx]
+Device tree property overflow: prop %p, length 0x%x
+CHIP_AP_PDI_SHA2_384
+CHIP_CRYPTEX1_MOBILE_ASSET_CODE_INSTALL_AP
+Cryptex1 mobile asset code install [AP host]
+chained manifest hash
+CHIP_AP_SHA2_384
+CHIP_AP_SOFTWARE_FF00
+AP [software ff00]
+CHIP_CRYPTEX1_BOOT_AP_VERIFICATION
+Cryptex1 boot verification [AP host]
+CHIP_AP_SOFTWARE_FF01
+AP [software ff01]
+CHIP_CRYPTEX1_MOBILE_ASSET_CODE_LOAD_AP
+Cryptex1 mobile asset code load [AP host]
+CHIP_AP_SOFTWARE_FF06
+AP [software ff06]
+CHIP_CRYPTEX1_GENERIC_AP
+Cryptex1 generic content [AP host]
+CHIP_VMA2
+CHIP_CRYPTEX1_BOOT_VMA2_VERIFICATION
+Cryptex1 boot verification [VMA2 host]
+CHIP_VMA2_CLONE
+CHIP_CRYPTEX1_ASSET_BRAIN_AP
+Cryptex1 asset brain [AP host]
+CHIP_CRYPTEX1_BOOT_AP
+Cryptex1 boot [AP host]
+panic: bogus digest length: %lu
+CHIP_VMA3
+panic: failed to boot expert: %d
+libimage4
+CHIP_CRYPTEX1_BOOT_VMA2
+Cryptex1 boot [vma2 host]
+CHIP_CRYPTEX1_BOOT_VMA2_CLONE
+Cryptex1 boot [vma2 host clone]
+panic: should never be called
+set specialist
+generic
+panic: unreachable case: %s = 0x%llx
+p->p_type->pt_switchable
+panic: failed to query expert: expert = %s, p = %s, fourcc = %s, code = %llu: %d
+panic: failed to read property: %s: %d
+non-executable privilege level
+secureboot key scheme
+cryptex1 key scheme
+virtual machine monitor present
+use AVP secure boot
+panic: writing anti-replay state not supported in this environment
+default
+panic
+panic: nonce slot prefix overflow: actual = %lu, expected <= %lu
+magazine[%s]: failed to query boot manifest hash: %d
+panic: failed to query mix-n-match policy: %d
+panic: optional not set
+magazine[%s]: failed to query storage for nonce magazine: %d
+magazine[%s]: magazine data too small for version: actual = %lu, expected >= %lu
+magazine[%s]: future magazine is bogus: version = %u, actual = %lu, expected >= %lu
+magazine[%s]: magazine data has incorrect length: version = %u, actual = %lu, expected = %lu
+magazine[%s]: magazine data has invalid manifest hash length: actual = %u, expected <= %lu
+magazine[%s]: failed to read nonce slot data: %d
+magazine[%s]: invalid nonce slot data: %d
+panic: error not set to valid posix code: %d
+slot[%s]: slot data too small for slot version: actual = %lu, expected >= %lu
+slot[%s]: future slot is bogus: version = %u, actual = %lu, expected >= %lu
+slot[%s]: slot data has incorrect length: version = %u, actual = %lu, expected = %lu
+failed to derive nonce digest: nonce = %s: %d
+cryptex1 boot nonce
+cryptex1 product class
+cryptex1 boot nonce hash
+extended security domain
+CHIP_CRYPTEX1_MOBILE_ASSET_DFU_VMA2
+Cryptex1 mobile asset [VMA2 host]
+secureboot certificate format
+cryptex1 certificate format
+cryptex1 chip identifier
+nonce domain
+research mode
+cryptex1 chip subtype
+cryptex1 chip type
+long os version
+boot uuid
+boot manifest hash
+CHIP_CRYPTEX1_MOBILE_ASSET_DFU_AP
+Cryptex1 mobile asset [AP host]
+certificate production status
+certificate security mode
+effective production status
+failed to set release type: %d
+trap input has unexpected length: actual = %lu, expected = %lu, trap = 0x%llx: %d
+no slot for handle: %llx: %d
+slot[%s]: caller not entitled to roll nonce: %d
+failed to set boot uuid: %d
+effective security mode
+panic: illegal nonce descriptor configuration
+magazine pseudo-descriptor
+CHIP_CRYPTEX1_MOBILE_ASSET_VMA2
+pdi nonce hash
+CHIP_CRYPTEX1_MOBILE_ASSET_AP
+personalized disk image
+com.apple.private.img4.nonce.pdi
+srdp cryptex
+com.apple.private.img4.nonce.cryptex
+developer disk image
+com.apple.private.img4.nonce.ddi
+cryptex1 boot
+com.apple.private.img4.nonce.cryptex1.boot
+cryptex1 asset brain
+com.apple.private.img4.nonce.cryptex1.asset
+cryptex1 generic
+com.apple.private.img4.nonce.cryptex1.generic
+cryptex1 simulator
+com.apple.private.img4.nonce.cryptex1.simulator
+cryptex1 mobile asset dfu
+com.apple.private.image4.nonce.propose.mobile-asset
+cryptex1 generic ephemeral
+cryptex1 generic erm
+com.apple.private.img4.nonce.cryptex1.generic.erm
+cryptex1 mobile asset code install
+com.apple.private.img4.nonce.cryptex1.mobile-asset.code-install
+cryptex1 mobile asset code load
+com.apple.private.img4.nonce.cryptex1.mobile-asset.code-load
+slot[%s]: failed to query production fuse: %d
+slot[%s]: failed to query research fuse: %d
+allow mix-n-match
+boot nonce hash
+board identifier
+set release type
+set boot uuid
+lock entry lock
+unlock entry lock
+lock subsystem lock
+unlock subsystem lock
+Trusted Execution Monitor
+/chosen/manifest-properties
+/chosen/asmb
+panic: failed to get chosen node: %d
+panic: failed to get product node: %d
+panic: failed to get defaults node: %d
+panic: failed to get manifest properties: %d
+40A0DDD2-77F8-4392-B4A3-1E7304206516:krn.
+%s: %s
+%6s  %-36s : 0x%llx
+lp-smb0
+lp-smb1
+panic: invalid secure boot state: %#x
+use-ddi-secure-boot
+allow-ecid-mismatch
+uses-avp-root-ca
+tx monitor has no boot nonce: %d
+magazine[%s]: could not find nonce slot: chip = %s, domain = 0x%x: %d
+magazine[%s]: failed to get nonce: %d
+kernel supervisor has no boot nonce: %d
+magazine[%s]: cannot entangle nonce; cleartext inconsistent: %d
+certificate-production-status
+certificate-security-mode
+effective-production-status-ap
+effective-security-mode-ap
+mix-n-match-prevention-status
+internal-use-only-unit
+engineering-use-only-unit
+factory-prerelease-global-trust
+panic: illegal %s property: %s
+chip-epoch
+board-id
+security-domain
+cryptex1-product-class
+pqc-validation-flags
+boot-manifest-hash
+apfs-preboot-uuid
+lp-spih
+failed to copy kcinstall nonce hash: %d
+magazine[%s]: failed to compute nonce digest for sideload chip: %s: %d
+no boot uuid set
+secureboot-certificate-format
+cryptex1-certificate-format
+secureboot-key-scheme
+cryptex1-key-scheme
+failed to read from boot manifest: p = %s, name = %s: %d
+panic: integer cast overflow: v = %s, actual = %llu, expected <= %llu
+boot nonce
+certificate epoch
+chip identifier
+CHIP_AP_SRDP
+object digest
+unique chip identifier
+CHIP_CRYPTEX1_BOOT_VMA2_CLONE_VERIFICATION
+Cryptex1 boot verification [VMA2 clone host]
+cryptex1 live nonce hash
+security domain
+universal device identifier
+panic: iteration underflow: idx = 0x%lx, %ld
+panic: iteration overflow: idx = 0x%lx, %lu
+panic: illegal chip definition: provided static decode implementation: %s
+panic: illegal chip definition: invalid manifest type for dynamic selection: %s
+rsa4096
+panic: illegal chip definition: no dynamic decode implementation: %s | %d
+panic: illegal chip definition: no static decode implementation: %s
+chp->chp_type
+rsa1024
+rsa3072
+hybridscheme3
+panic: illegal property definition: %s
+panic: non-%s property set: property = %s, type = %s
+panic: property not present in chip instance: %s
+CHIP_AP_DDI_SHA2_384
+kcinstall nonce hash
+CHIP_AP_KCINSTALL
+TXM module
+panic: function should never be called: %s
+_txm_runtime_log
+_txm_runtime_log_handle
+_txm_runtime_get_identifier_bool
+_txm_runtime_get_identifier_uint32
+_txm_runtime_get_identifier_uint64
+_txm_runtime_get_identifier_digest
+_txm_runtime_get_identifier_cstr
+_txm_runtime_alloc_type
+_txm_runtime_dealloc_type
+_txm_runtime_set_nonce
+_txm_runtime_roll_nonce
+_txm_runtime_copy_nonce
+0x%llx
+panic: digest length overflow: actual = %lu, expected <= %lu
+panic: digest length overflow: actual = %lu, expected >= %lu
+panic: unexpected expert: op = %s, actual = %s, expected = %s
+%6s  %-36s : %s
+expert
+expert magic
+%s %-36s : 0x%x
+bounds safety
+debug level
+diagnostic level
+secure boot
+boot chip
+exception level
+unprivileged limit
+%#llx
+pi->p_type->pt_switchable
+%s %-36s
+expert state
+level
+failed to query property: %s: %d
+manifest
+panic: nonce too large: actual = %lu, expected <= %ld
+uint32
+uint64
+digest
+version
+panic: buffer not large enough for digest: actual = %lu, expected >= %lu
+failed to entangle nonce: %d
+srd nonce hash
+0.0.0.0.0,0
+panic: invalid min/max: min = %u, max = %u
+pqc validation flags
+Code Signing Monitor Image4 Module Version 7.0.0: Sat Sep 26 02:44:04 PDT 2026; root:AppleImage4_txm-374~8481/libimage4_TXM/RELEASE_ARM64E
+RELEASE
+@(#)VERSION:Code Signing Monitor Image4 Module Version 7.0.0: Sat Sep 26 02:44:04 PDT 2026; root:AppleImage4_txm-374~8481/libimage4_TXM/RELEASE_ARM64E
+/Library/Caches/com.apple.xbs/AD2E19B8-BDAE-4772-A12E-5D65990EEE6B/TemporaryDirectory.jkhAVm/Binaries/AppleImage4_txm/install/Symbols/image4_TXM
+Image4: supplementary Root CA already exists: %u
+boot-command
+Image4: darwin pseudo-expert: unable to provide UniqueDeviceID [ChipID]
+Image4: darwin pseudo-expert: unable to provide UniqueDeviceID [UniqueChipID]
+Image4: darwin pseudo-expert: invalid VolumeUuid [Length]
+Image4: darwin pseudo-expert: invalid VolumeUuid [Termination]
+Image4: darwin pseudo-expert: invalid VolumeUuid [Encoding]
+cryptex1-chip-id
+lp-stng
+LocalPolicy|AntiReplayNone
+AP|Global
+AP|PDI
+AP|DDI
+AP|SRDP
+Cryptex1|Splat
+Cryptex1|SplatGlobal
+Cryptex1|SemiSplat
+Cryptex1|SemiSplatGlobal
+Cryptex1|UpdateBrain
+Cryptex1|SafariDownlevel
+Cryptex1|SecureMobileAssetBrain
+Cryptex1|Generic
+Cryptex1|SecureMobileAssetInstall
+Cryptex1|SecureMobileAssetLoad
+Cryptex1|SecureMobileAssetWithCodeInstall
+Cryptex1|SecureMobileAssetWithCodeLoad
+Software|FF00
+Software|FF01
+Software|FF06
+Ap|EphemeralDiavlo
+Ap|PersistentDiavlo
+Cryptex1|GenericDiavlo
+Image4: unable to acquire Diavlo Root CA from expert: %u
+Image4: unable to build decode implementation for Diavlo: %u
+Image4: invalid nonce type for setting digest: %u
+Image4: nonce digest too large for TXM: %lu
+Image4: attempted to set nonce digest again: %u
+Image4: invalid nonce type for rolling: %u
+Image4: unable to setup /chosen node in TXM
+Image4: unable to setup /product node in TXM
+Image4: unable to setup /defaults node in TXM
+Image4: unable to setup /chosen/manifest-properties node in TXM
+Image4: unable to setup /chosen/asmb node in TXM
+%u.%u.%u.%u.%u,%u
+Image4: manifest evaluation: attempting 'rpnh' policy
+Image4: manifest evaluation: attempting 'vnum' policy
+Image4: manifest evaluation: 'vnum' ignored for satellite evaluation
+Image4: manifest evaluation: unable to obtain environment OS version: %u
+Image4: manifest evaluation: unable to obtain manifest version: %u
+Image4: manifest evaluation: 'vnum' mismatch: build tuple %u
+environment
+Image4: manifest evaluation: 'EPRO' and 'ESEC' ignored for satellite evaluation
+Image4: payload evaluation: failed to get payload type: %d
+Image4: payload evaluation: failed production status check: %u
+Image4: payload evaluation: failed security mode check: %u
+Image4: payload evaluation: attempting fusing policy: '%c%c%c%c'
+Image4: payload evaluation: '%c%c%c%c' mismtch
+AP|SubsequentStage
+Image4: manifest evaluation: no policy for first stage anti-replay
+Image4: manifest evaluation: attempting first stage anti-replay policy: %u
+Image4: manifest evaluation: enforcing boot nonce
+Image4: manifest evaluation: nonce tag: '%c%c%c%c'
+Image4: manifest evaluation: nonce type: %u
+Image4: manifest evaluation: manifest does not have anti-replay nonce
+Image4: manifest evaluation: unable to get nonce from manifest: %u
+Image4: manifest evaluation: unable to get nonce from expert: %u
+Image4: manifest evaluation: '%c%c%c%c' mismatch
+Image4: manifest evaluation: enforcing cryptex1 nonce
+Image4: manifest evaluation: domain tag: '%c%c%c%c'
+Image4: manifest evaluation: nonce tag:  '%c%c%c%c'
+Image4: manifest evaluation: unable to get domain from manifest: %u
+Image4: manifest evaluation: unable to get type from domain: %u
+Image4: manifest evaluation: using nonce type:  %u
+Image4: manifest evaluation: enforcing restore-info nonce
+Image4: manifest evaluation: signing-authority: %u
+Image4: manifest evaluation: restore-info tag: '%c%c%c%c'
+Image4: manifest evaluation: manifest tag: '%c%c%c%c'
+Image4: manifest evaluation: manifest does not have an attached restore-info
+Image4: manifest evaluation: unable to get seed from restore-info: %u
+Image4: manifest evaluation: restore-info seed too large: %lu
+Image4: manifest evaluation: unable to compute nonce with expert: %u
+Image4: manifest evaluation: no policy for subsequent stage anti-replay
+Image4: manifest evaluation: attempting subsequent stage anti-replay policy: %u
+Image4: manifest evaluation: enforcing subsequent stage policy: %u
+Image4: manifest evaluation: unable to obtain previous stage digest: %u
+Image4: manifest evaluation: previous stage digest mismatch
+Image4: manifest evaluation: manifest enables mix-and-match
+Image4: manifest evaluation: environment enables mix-and-match
+Image4: manifest evaluation: starting signature and identity evaluation: %s
+Image4: manifest evaluation: unable to resolve a valid decode implementation
+Image4: manifest evaluation: starting auxiliary evaluation
+Image4: manifest evaluation: no environment specific auxiliary policy
+Image4: manifest evaluation: failed environment specific policy: %u
+Image4: manifest evaluation: auxiliary evaluation successful
+Image4: manifest evaluation: starting anti-replay evaluation
+Image4: manifest evaluation: failed first stage anti-replay: %u
+Image4: manifest evaluation: failed subsequent stage anti-replay: %u
+Image4: manifest evaluation: anti-replay evaluation successful
+Image4: payload evaluation: starting signature evaluation: %s
+Image4: payload evaluation: unable to resolve a valid decode implementation
+Image4: payload evaluation: starting auxiliary evaluation
+Image4: payload evaluation: failed fusing policy: %u
+Image4: payload evaluation: auxiliary evaluation successful
+Image4: manifest evaluation: insufficient space for manifest hash
+Image4: manifest evaluation: failed: %d, %u
+Image4: manifest evaluation: failed to compute manifest digest: %d
+Image4: manifest evaluation: signature and identity evaluation successful
+Image4: manifest evaluation: '%c%c%c%c'
+Image4: manifest evaluation: unexpected property
+Image4: manifest evaluation: 'vuid' ignored for satellite evaluation
+Image4: manifest evaluation: 'stng' ignored for satellite evaluation
+Image4: manifest evaluation: 'lobo' ignored for satellite evaluation
+Image4: manifest evaluation: 'iuob' ignored for satellite evaluation
+Image4: manifest evaluation: 'data' ignored for satellite evaluation
+Image4: manifest evaluation: property ignored
+Image4: manifest evaluation: property matched
+Image4: manifest evaluation: property mismatch: %u
+Image4: manifest evaluation: coreTrustVerifyChain failure: 0x%0X
+Image4: manifest evaluation: coreTrustVerifySignature failure: 0x%0X
+Image4: payload evaluation: payload type: '%c%c%c%c'
+Image4: payload evaluation: insufficient space for payload hash
+Image4: payload evaluation: failed to compute payload digest: %d
+Image4: payload evaluation: failed: %d, %u
+Image4: payload evaluation: signature evaluation successful
+Image4: payload evaluation: '%c%c%c%c'
+Image4: payload evaluation: property ignored
+Image4: payload evaluation: property matched
+Image4: payload evaluation: property mismatch: %u
+Image4: manifest evaluation: starting trust evaluation
+Image4: manifest evaluation: trust evaluation successful
+Image4: payload evaluation: starting trust evaluation
+Image4: payload evaluation: trust evaluation successful
+Image4: satellite trust evaluation disallowed with type: 0x%08X
+rsa2048
+CoreEntitlements: subset | %.*s: 0x%04X
+CoreEntitlements: validation | %.*s: 0x%04X
+application-identifier
+LOCALSPKEY.swift-playgrounds-*0?)com.apple.developer.app-management-domain
+swift-playgrounds*0.)com.apple.developer.swift-playgrounds-app
+0@;com.apple.developer.swift-playgrounds-app.development-build
+*01#com.apple.developer.team-identifier
+LOCALSPKEY
+AGKCTS
+0123456789ABCDEF
+
+COMPSIG-MLDSA87-RSA3072-PSS-SHA512
+D7q/;M
+chocolate stroob
+^4%>?
+wQan#O
+Cw0mj
+8 zJ?
+a0Kg/
+Mu'HJ5
+3&B+U
+j{4rO
+O@{~7
+P>l_;
+I)6 4
+CompositeAlgorithmSignatures2025
+COMPSIG-MLDSA87-RSA3072-PSS-SHA512
+}Ut]
+D7q/;M
+0K1'0%
+Apple Secure Boot Root CA - G61
+Apple Inc.1
+190821182918Z
+440821182918Z0K1'0%
+Apple Secure Boot Root CA - G61
+Apple Inc.1
+N2|sn
+n/wyo2
+QgQ$"
+Fe,.o
+f(:i<
+QWvy
+o#GK1
+(-pom
+At\FT
+ql3GU
+C8Uu;e
+v5?MY
+%-Bm[V
+::,N/n
+_LW0!
+,dF#S
+~qh\8
+7J*x!
+ Bm0G
+IliWo
+^;%[G
+$2a4.
+~3sJV
+D.is{
+Apple Inc.1&0$
+Apple Certification Authority1
+Apple Root CA0
+060425214036Z
+350209214036Z0b1
+Apple Inc.1&0$
+Apple Certification Authority1
+Apple Root CA0
+https://www.apple.com/appleca/0
+Reliance on this certificate by any party assumes acceptance of the then applicable standard terms and conditions of use, certificate policy and certification practice statements.0
+<8E;:
+3c=U)9
+!+(y.
+6CCuvY
+dHlN,
+C\lmJ,
+3;W^t
+xAmj3
+O*R3;
+sc!B;
+sLnsp
+('b4f
+((2|qO
+0R1&0$
+TEST UCRT ATTESTATION ROOT CA1
+Apple Inc.1
+California0
+170317184723Z
+320317184723Z0R1&0$
+TEST UCRT ATTESTATION ROOT CA1
+Apple Inc.1
+California0v0
+WD`r0
+0Q1%0#
+AVP Secure Boot Root CA - G11
+Apple Inc.1
+California0
+230119194337Z
+480116000000Z0Q1%0#
+AVP Secure Boot Root CA - G11
+Apple Inc.1
+California0
+lH##"$
+VR2YD
+9I>"
+9I>"
+J<{8?
+seUW}
+)Apple Secure Boot Certification Authority
+0T100.
+'Apple Extra Content Global Root CA - G11
+Apple Inc.1
+211117190012Z
+461114000000Z0T100.
+'Apple Extra Content Global Root CA - G11
+Apple Inc.1
+myX0_Ny="
+T;0ZV
+&(7do
+x)%#=
+5.x}_,
+<wa1
+Ab8;R
+UsW;uKu
+hMI*}
+/pdNe%
+w~wN (U
+S2){B$n
+H9RH1YS#
+;Dw)D
+/!A&f
+k02Uh
+R5Ze.
+jBb@.b6
+DZhi(
+V"{p5[
+NIhnY
+D{+,u3)
+]AO{?A
+og"~
+Z*:s)
+?v2<i*
+0K1'0%
+Apple Secure Boot Root CA - G21
+Apple Inc.1
+141219201310Z
+341214201310Z0K1'0%
+Apple Secure Boot Root CA - G21
+Apple Inc.1
+I-ix_'
+_l`.q_
+P2ff?
+0d1705
+.img4 test secp384r1 Root Certificate Authority1
+Apple, Inc.1
+California0
+150827041952Z
+250824041952Z0d1705
+.img4 test secp384r1 Root Certificate Authority1
+Apple, Inc.1
+California0v0
+fU&%N
+~0/>*
+0K1'0%
+Apple Secure Boot Root CA - G31
+Apple Inc.1
+160816223803Z
+360811223803Z0K1'0%
+Apple Secure Boot Root CA - G31
+Apple Inc.1
+gFZ^,
+-DWq|
+MRZv{
+Pg`Ek
+8MI,:{
+K&zo"L
+K,EN(
+,*mGB
+#>~2q
+,qckD.
+CXzSy
+\yIY6
+Df S{c
+$SR*A
+%Wp j
+B>K(P
+4|X,.
+W2V\\
+KS{xO
+?Sfy.r=
+\e1J=
+slg5I
+tvo8~
+Xii[:e&
+i`dbW
+wAzl1
+:<w*?4
+!t^Bs0
+h"xb
+y0F(s
+FoB{$
+7`;gM
+BF4S=
+EHmswO
+Bjc0f
+v LGB
+fg&X.
+=)`-n*
+0S1'0%
+Basic Attestation User Root CA1
+Apple Inc.1
+California0
+170419214156Z
+320322000000Z0S1'0%
+Basic Attestation User Root CA1
+Apple Inc.1
+California0v0
+0O1+0)
+"Apple DDI Secure Boot Root CA - G11
+Apple Inc.1
+201118193306Z
+451115000000Z0O1+0)
+"Apple DDI Secure Boot Root CA - G11
+Apple Inc.1
+<C'7S
+1]W~.
+m*5]j5
+plwFt
+xu\7]
+0O1+0)
+"Apple X86 Secure Boot Root CA - G11
+Apple Inc.1
+170322214243Z
+170323214243Z0O1+0)
+"Apple X86 Secure Boot Root CA - G11
+Apple Inc.1
+w&]Be
+`/-E7
+C \x=>
+p%OR&
+Apple iPhone Certification Authority
+Apple Code Signing Certification Authority
+Apple Accessories Certification Authority - 
+Apple Accessory Host Attestation Authority - 
+Apple Accessories Provisioning Authority - 
+qH,lH#
+A zvj
+w.M|o/
+H3dMO
+H3dMO
+fCP?na
+*wd{_N8
+jT)jI
+M2NN|
+st.:V
+j~&7i
+B3]S_,%
+J~2H02
+8&j$'
+q; Xb1K
+`@AwHxea
+I$chZ
+s`y2m
+RMOpHjv{
+$b[e#%
+G'LFu s
+nflr.
+0~?6
+26.|wy
+PS`OS
+#6Srg
+TH1p2To|c
+kN\=*
+pUX!C
+a7()H
+>Yo25J
+'c(|81i'QV3
+_5`Yj@
+cLI0x2{ui
+aL]=H
+~:]9Wn
+<eIlU
+p?bK3
+"\xP7r
+Z"+zeE(
+1w}[6
+uBy@P*
+3 8#f9
+\2H?T
+%g Kz
+W9Hv^
+"GnxF
+k@:hf~
+MnN5/WZ
+L?0sDMQ
+rc-`qFK
+@.hU^U
+\*3lF
+&d}N+
+.9"BGR
+k?!cn
+jsVc_C
+.rT"bz|
+n4"Fm
+A64It
+oGGX*
+;e33_
+o}lp}
+M_k+@gw
+WA&((
+rOoqwl
+L=T'X5
+pOaHL%$
+S,oC[V7*
+=.`b{;r
+x):T5n$8VE
+"L9IO
+S_u6s
+0btEr
+Tt2<V
+J?>WL
+dsQJk
+$M*/f
+KO:*Z
+Z|QJP
+Tji9'
+p2*{PO
+m$I\3(
+/w4M`
+Aa^&Fy
+$kzu$
+X2C0v0
+LpI=!fO
+m[cb.
+9C8_4
+NsOR}
+Hfh&)8
+fZqF9
+Frv.; 
+'8V ICBE
+Q-!Hs
+F{eHm
+_bk$f$
+T:o9?
+']Dt+r&
+W2^\0
+IA|^b
+CoxrD[
+:=V5_'
+Kd|EE
+Q+=Wxw
+r%`$%
+d`F^T
+F!OSI
+_&f@l~tsZ-
+QiRp"r
+$?y_F<
+^}{r*n
+` PxW
+kQ2lW
+z)V04
+3jxs.
+aMJ~R
+d`d/@
+"*LL@V
+~gy~\
+(gaw\d
+>` ]
+2N9A_8
+t|Ni!
+U4"Rz
+i(I`_
+rR6Ur
+~0|\.
+AUT:
+yjM(0
+%Ip$g
+E#6UKl
+Oz5U3U(
+<'R-tF&
+f~4,_v.
+*IjgzP&"
+|K?E[oo
+hMV:D
+00000000-0000-0000-0000-000000000000
+ORPEORPDCESECESD
+txm.iphoneos.release
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
+<key>CFBundleDisplayName</key>
+<string>Code Signing Monitor Image4 Module</string>
+<key>CFBundleExecutable</key>
+<string>libimage4_TXM.a</string>
+<key>CFBundleIdentifier</key>
+<string>com.apple.security.libimage4.TXMonitor</string>
+<key>CFBundleInfoDictionaryVersion</key>
+<string>6.0</string>
+<key>CFBundleName</key>
+<string>image4_TXM</string>
+<key>CFBundleShortVersionString</key>
+<string>7.0.0</string>
+<key>CFBundleVersion</key>
+<string>374</string>
+<key>DTCompiler</key>
+<string>com.apple.compilers.llvm.clang.1_0</string>
+<key>DTPlatformName</key>
+<string>iphoneos</string>
+<key>DTPlatformVersion</key>
+<string>27.2</string>
+<key>DTSDKBuild</key>
+<string></string>
+<key>DTSDKName</key>
+<string>iphoneos27.2.internal</string>
+<key>DTXcode</key>
+<string>2700</string>
+<key>DTXcodeBuild</key>
+<string>27A225b</string>
+<key>DarwinBuilderBuild</key>
+<string>23A344017</string>
+<key>DarwinBuilderVersion</key>
+<string>14.0</string>
+<key>DarwinVariant</key>
+<string>RELEASE</string>
+<key>NSHumanReadableCopyright</key>
+<string>Copyright 
+ 2017-2024 Apple Inc. All rights reserved.</string></dict></plist>
+=*\\E)
+}Q_iz
+^1kW3
+vr8^T:l)U
+h&(z[
+HMHCCHMH
+ataddata
+skbssbks
+sk1cc1ks
+pmmvvmmp
+bsauuasb
+ncnccncn
+salcclas
+hcnccnch
+hcnccnch
+mdseesdm
+fcbssbcf
+fc1cc1cf
+phcffchp
+modnndom
+hcsrrsch
+pytsstyp
+pytsstyp
+epyttype
+munvvnum
+munvvnum
+diobboid
+hfmbbmfh
+mdnllndm
+ORPCCPRO
+CESCCSEC
+ORPEEPRO
+CESEESEC
+enizzine
+HCNBBNCH
+gmdppdmg
+xtpccptx
+idvddvdi
+tb1cc1bt
+ba1cc1ab
+ng1cc1gn
+ms1cc1sm
+am1dd1ma
+eg1cc1ge
+re1cc1er
+ia1cc1ai
+la1cc1al
+MNMAAMNM
+evollove
+HCNBBNCH
+HCNBBNCH
+DROBBORD
+NCNBBNCN
+OPECCEPO
+PIHCCHIP
+ORPCCPRO
+CESCCSEC
+TSGDDGST
+DICEECID
+DICEECID
+hcnllnch
+ORPEEPRO
+CESEESEC
+MODSSDOM
+DIDUUDID
+DIDUUDID
+HCNBBNCH
+HCNBBNCH
+fvqppqvf
+j1K9)
+*!A9J
+R)!A9i
+@9 YA
+*@9?!
+)@9?!
+#@9hJ
+hb@9h
+j~b9_
+Rh~b9
+9H+@9
+)!A9)
+`~&Hf
+`~&Hf
+`~&Hf
+hD@9H
+`~&Hf
+hD@9(
+`~&Hf
+hD@9H
+`~ H!
+`~&Hf
+t~tH5
+`~ H!
+`~&Hf
+t~tH5
+`~ H!
+`~&Hf
+t~tH5
+`~ Ha
+`~&Hf
+t~tH5
+!@9a
+!@9a
+B@9b
+B@9b
+hc8!hc8
+hc8%hc8
+hc8%hc8
+'@y(!
+D9@z 
+Jii8)
+R?!(k
+h&@9h
+T?@@q
+@9k}
+$9@z@
+@9iB@
+*-A9j
+*5A9j
+)9A9i
+?@9hB
+TU5C9
+T_@@q
+@9K!
+@9JA
+(h`8Ih`8(
+.hn8.
+KNi+8k
+,hk8-hj8
+-hl8+hk8k}
+-hk8,hl8
+*hj8+hk8k}
+,hk8m
+/ho8p
+0hp8k
+kki8Lki8
+TIkh8
+jkh8I
+lkh8Mkh8
+JLk*8J
+jk8k]
+J+hi8J
+hh8hi8j
+}Ut]
+= ((^v
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v$
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v4
+NA((^rB
+Nb((^rB
+((^rB
+1VjOk
+1VjO)
+1TCO-
+uVxOk
+uVxO)
+1VjOk
+1VjO)
+uVxOk
+uVxO)
+r4@)
+o2:an1:a.
+-A)5B)
+/2:a.
+:a.1:anT
+_h(8Hhi
+_h+8K
+I!@yI
+9iR@9)
+4I@B9
+@9k!
+'D9("
+#D9h"
+R*hh8
+@9h"@
+R_aUjZ
+R_aUj
+R_aUj
+R_!Uj
+tR@9`
+=)@G9i
+)@G9i
+&@)(}

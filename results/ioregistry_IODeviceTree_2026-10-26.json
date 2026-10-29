@@ -1,0 +1,2349 @@
+{
+    "children": [
+        {
+            "children": [
+                {
+                    "children": [
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "manifest-properties",
+                            "regEntry": 14339,
+                            "state": "!registered, !matched, active, busy 0, retain 6"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "manifest-object-properties",
+                            "regEntry": 14355,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "boot-object-manifests",
+                            "regEntry": 14371,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "secure-boot-hashes",
+                            "regEntry": 14387,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "dynamic-object-map",
+                            "regEntry": 14403,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "memory-map",
+                            "regEntry": 14419,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "carveout-memory-map",
+                            "regEntry": 14435,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "amcc-ctrr-a",
+                                            "regEntry": 13571,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "amcc-ctrr-b",
+                                            "regEntry": 13587,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "amcc-ctrr-c",
+                                            "regEntry": 13603,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "amcc-ctrr-d",
+                                            "regEntry": 13619,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        }
+                                    ],
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "amcc",
+                                    "regEntry": 13827,
+                                    "state": "!registered, !matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "lock-regs",
+                            "regEntry": 14451,
+                            "state": "!registered, !matched, active, busy 0, retain 5"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "iBoot",
+                            "regEntry": 14467,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "zeroization-report",
+                                    "regEntry": 13831,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "memory-report",
+                            "regEntry": 14483,
+                            "state": "!registered, !matched, active, busy 0, retain 5"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "asmb",
+                            "regEntry": 14499,
+                            "state": "!registered, !matched, active, busy 0, retain 6"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "handoff",
+                            "regEntry": 14515,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "ExclaveOSIntegrityCatalog",
+                                    "regEntry": 13835,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "ExclaveOSTrustCache",
+                                    "regEntry": 13839,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "exclave-memory-map",
+                            "regEntry": 14531,
+                            "state": "!registered, !matched, active, busy 0, retain 6"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "exclave-misc",
+                            "regEntry": 14547,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        }
+                    ],
+                    "className": "IOService",
+                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                    "name": "chosen",
+                    "regEntry": 11523,
+                    "state": "!registered, !matched, active, busy 0, retain 26"
+                },
+                {
+                    "className": "IOService",
+                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                    "name": "aliases",
+                    "regEntry": 11535,
+                    "state": "!registered, !matched, active, busy 0, retain 4"
+                },
+                {
+                    "className": "IOService",
+                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                    "name": "memory",
+                    "regEntry": 11547,
+                    "state": "!registered, !matched, active, busy 0, retain 4"
+                },
+                {
+                    "className": "IODTNVRAM",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IODTNVRAM",
+                    "name": "options",
+                    "regEntry": 11559,
+                    "state": "registered, matched, active, busy 0, retain 16"
+                },
+                {
+                    "children": [
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu0",
+                            "regEntry": 14563,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu1",
+                            "regEntry": 14579,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu2",
+                            "regEntry": 14339,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu3",
+                            "regEntry": 14351,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu4",
+                            "regEntry": 14363,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "IOPlatformDevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                            "name": "cpu5",
+                            "regEntry": 14375,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "cpus",
+                    "regEntry": 11571,
+                    "state": "registered, matched, active, busy 0, retain 12"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "pram",
+                    "regEntry": 11583,
+                    "state": "registered, matched, active, busy 0, retain 6"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "vram",
+                    "regEntry": 11595,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "socd-trace-ram",
+                    "regEntry": 11607,
+                    "state": "registered, matched, active, busy 0, retain 6"
+                },
+                {
+                    "children": [
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPIDevice",
+                                    "name": "multi-touch",
+                                    "regEntry": 13843,
+                                    "state": "registered, matched, active, busy 0, retain 10"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "spi2",
+                            "regEntry": 14387,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPIDevice",
+                                    "name": "mesa",
+                                    "regEntry": 13847,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "spi1",
+                            "regEntry": 14399,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIISDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                    "name": "audio-speaker-top",
+                                    "regEntry": 13851,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "alc1",
+                            "regEntry": 14411,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "temp-sens-exchange",
+                            "regEntry": 14423,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aic",
+                            "regEntry": 14435,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aic-timebase",
+                            "regEntry": 14447,
+                            "state": "registered, matched, active, busy 0, retain 7"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "ApplePMGRNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : ApplePMGRNub",
+                                    "name": "soc-tuner",
+                                    "regEntry": 13855,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "ApplePMGRNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : ApplePMGRNub",
+                                    "name": "clpc",
+                                    "regEntry": 13859,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "ApplePMGRNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : ApplePMGRNub",
+                                    "name": "ppm",
+                                    "regEntry": 13863,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "pmgr",
+                            "regEntry": 14459,
+                            "state": "registered, matched, active, busy 0, retain 12"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "nco",
+                            "regEntry": 14471,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "wdt",
+                            "regEntry": 14483,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "gpio",
+                            "regEntry": 14495,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mcc",
+                            "regEntry": 14507,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "error-handler",
+                            "regEntry": 14519,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dwi",
+                            "regEntry": 14531,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "pwm",
+                            "regEntry": 14543,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "event-log-handler",
+                            "regEntry": 14555,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aes",
+                            "regEntry": 14567,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "compass_1",
+                                            "regEntry": 13635,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "aop-smart-cover",
+                                            "regEntry": 13651,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "dcp-control",
+                                            "regEntry": 13667,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "eclipse",
+                                            "regEntry": 13683,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "mesa",
+                                            "regEntry": 13699,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "aop-button",
+                                            "regEntry": 13715,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "accel",
+                                            "regEntry": 13731,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "gyro",
+                                            "regEntry": 13747,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "compass",
+                                            "regEntry": 13763,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "pressure",
+                                            "regEntry": 13779,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "cma",
+                                            "regEntry": 13795,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "prox",
+                                            "regEntry": 13811,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        },
+                                        {
+                                            "className": "AppleSPUHIDInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUHIDInterface",
+                                            "name": "turtle",
+                                            "regEntry": 13571,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "children": [
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-codecmclkmgr",
+                                                    "regEntry": 13059,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-speaker",
+                                                    "regEntry": 13063,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-hall",
+                                                    "regEntry": 13067,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "aop-ad5860-config",
+                                                    "regEntry": 13071,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-haptic-leap",
+                                                    "regEntry": 13075,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-hapticmgr",
+                                                    "regEntry": 13079,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-haptic",
+                                                    "regEntry": 13083,
+                                                    "state": "registered, matched, active, busy 0, retain 10"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-hpdbg",
+                                                    "regEntry": 13087,
+                                                    "state": "registered, matched, active, busy 0, retain 10"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-bhap",
+                                                    "regEntry": 13091,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-aop-speaker-manager",
+                                                    "regEntry": 13095,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-leap-mca-loopback",
+                                                    "regEntry": 13099,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-lp-mic-in",
+                                                    "regEntry": 13103,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-aop-edt-config",
+                                                    "regEntry": 13107,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                },
+                                                {
+                                                    "className": "AppleAOPAudioDeviceNode",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleAOPAudioDeviceNode",
+                                                    "name": "audio-hw-pcm-audiomgr",
+                                                    "regEntry": 13111,
+                                                    "state": "registered, matched, active, busy 0, retain 9"
+                                                }
+                                            ],
+                                            "className": "AppleSPUAppInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUAppInterface",
+                                            "name": "aop-audio",
+                                            "regEntry": 13587,
+                                            "state": "registered, matched, active, busy 0, retain 25"
+                                        },
+                                        {
+                                            "className": "AppleSPUAppInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUAppInterface",
+                                            "name": "SPUApp",
+                                            "regEntry": 13603,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUAppInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUAppInterface",
+                                            "name": "AOP_spherecontrol",
+                                            "regEntry": 13619,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        },
+                                        {
+                                            "className": "AppleSPUAppInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSPUInterface : AppleSPUAppInterface",
+                                            "name": "smc-control",
+                                            "regEntry": 13635,
+                                            "state": "registered, matched, active, busy 0, retain 10"
+                                        }
+                                    ],
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-aop-nub",
+                                    "regEntry": 13867,
+                                    "state": "registered, matched, active, busy 0, retain 25"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aop",
+                            "regEntry": 14579,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-aop",
+                                    "regEntry": 13871,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-aop-base-admac",
+                                    "regEntry": 13875,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-aop-audio-admac",
+                                    "regEntry": 13879,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-scm",
+                                    "regEntry": 13883,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-aop",
+                            "regEntry": 14591,
+                            "state": "registered, matched, active, busy 0, retain 12"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aop-gpio",
+                            "regEntry": 14339,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "nub-gpio",
+                            "regEntry": 14351,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "smc-gpio",
+                            "regEntry": 14363,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-pmp-nub",
+                                    "regEntry": 13887,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "pmp",
+                            "regEntry": 14375,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-pmp",
+                                    "regEntry": 13891,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-pmp",
+                            "regEntry": 14387,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "Ocelot",
+                                            "regEntry": 13651,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "xART",
+                                            "regEntry": 13667,
+                                            "state": "!registered, !matched, active, busy 0, retain 4"
+                                        }
+                                    ],
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-sep-nub",
+                                    "regEntry": 13895,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "sep",
+                            "regEntry": 14399,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-sep",
+                                    "regEntry": 13899,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-sep",
+                            "regEntry": 14411,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleSmartIODMANub",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSmartIODMANub",
+                                            "name": "sio-dma",
+                                            "regEntry": 13683,
+                                            "state": "registered, matched, active, busy 0, retain 8"
+                                        }
+                                    ],
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-sio-nub",
+                                    "regEntry": 13903,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "sio",
+                            "regEntry": 14423,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-sio",
+                                    "regEntry": 13907,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-aes",
+                                    "regEntry": 13911,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-admac",
+                                    "regEntry": 13915,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-sio",
+                            "regEntry": 14435,
+                            "state": "registered, matched, active, busy 0, retain 11"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "children": [
+                                                {
+                                                    "className": "IOMedia",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOStorage : IOMedia",
+                                                    "name": "",
+                                                    "regEntry": 13115,
+                                                    "state": "registered, matched, active, busy 0, retain 30"
+                                                },
+                                                {
+                                                    "className": "IOMedia",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOStorage : IOMedia",
+                                                    "name": "",
+                                                    "regEntry": 13119,
+                                                    "state": "registered, matched, active, busy 0, retain 22"
+                                                },
+                                                {
+                                                    "className": "IOMedia",
+                                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOStorage : IOMedia",
+                                                    "name": "",
+                                                    "regEntry": 13123,
+                                                    "state": "registered, matched, active, busy 0, retain 12"
+                                                }
+                                            ],
+                                            "className": "AppleANS3CGv2Controller",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : IONVMeController : AppleNVMeController : AppleEmbeddedNVMeController : AppleANS2NVMeController : AppleANS2CGv2Controller : AppleANS3CGv2Controller",
+                                            "name": "AppleANS3CGv2Controller",
+                                            "regEntry": 13699,
+                                            "state": "registered, matched, active, busy 0, retain 27"
+                                        }
+                                    ],
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-ans-nub",
+                                    "regEntry": 13919,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "ans",
+                            "regEntry": 14447,
+                            "state": "registered, matched, active, busy 0, retain 3638"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "sart-ans",
+                            "regEntry": 14459,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleSMCInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSMCInterface",
+                                            "name": "smc-pmu",
+                                            "regEntry": 13715,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        },
+                                        {
+                                            "className": "AppleSMCInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSMCInterface",
+                                            "name": "smc-charger",
+                                            "regEntry": 13731,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        },
+                                        {
+                                            "className": "AppleSMCInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSMCInterface",
+                                            "name": "smc-ext-charger",
+                                            "regEntry": 13747,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        },
+                                        {
+                                            "className": "AppleSMCInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSMCInterface",
+                                            "name": "portmicro",
+                                            "regEntry": 13763,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        },
+                                        {
+                                            "className": "AppleSMCInterface",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleSMCInterface",
+                                            "name": "smc-aop",
+                                            "regEntry": 13779,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-smc-nub",
+                                    "regEntry": 13923,
+                                    "state": "registered, matched, active, busy 0, retain 12"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "smc",
+                            "regEntry": 14471,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dockchannel-uart",
+                            "regEntry": 14483,
+                            "state": "registered, matched, active, busy 0, retain 7"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "debug-console",
+                                    "regEntry": 13927,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "uart0",
+                            "regEntry": 14495,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleSimpleUARTSync",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOSerialStreamSync : AppleOnboardSerialSync : AppleSimpleUARTSync",
+                                    "name": "iap-uart-1",
+                                    "regEntry": 13931,
+                                    "state": "registered, matched, active, busy 0, retain 13"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "uart4",
+                            "regEntry": 14507,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPIDevice",
+                                    "name": "audio-codec",
+                                    "regEntry": 13935,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "spi3",
+                            "regEntry": 14519,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "audio-speaker-top",
+                                    "regEntry": 13939,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "i2c2",
+                            "regEntry": 14531,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMNORFlashDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMNORFlashDevice",
+                                            "name": "display-eeprom-data",
+                                            "regEntry": 13795,
+                                            "state": "registered, matched, active, busy 0, retain 8"
+                                        },
+                                        {
+                                            "className": "AppleARMNORFlashDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMNORFlashDevice",
+                                            "name": "display-eeprom-generic-data",
+                                            "regEntry": 13811,
+                                            "state": "registered, matched, active, busy 0, retain 7"
+                                        }
+                                    ],
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "display-eeprom",
+                                    "regEntry": 13943,
+                                    "state": "registered, matched, active, busy 0, retain 10"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "lm3539",
+                                    "regEntry": 13947,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "display-pmu",
+                                    "regEntry": 13951,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "arc-eeprom",
+                                    "regEntry": 13955,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "audio-convoy",
+                                    "regEntry": 13959,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "i2c3",
+                            "regEntry": 14543,
+                            "state": "registered, matched, active, busy 0, retain 13"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "mic-temp-sens1",
+                                    "regEntry": 13963,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "mic-temp-sens2",
+                                    "regEntry": 13967,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "i2c4",
+                            "regEntry": 14555,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "parrot",
+                                    "regEntry": 13971,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "tristar",
+                                    "regEntry": 13975,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                },
+                                {
+                                    "className": "AppleARMIICDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIICDevice",
+                                    "name": "accbuck",
+                                    "regEntry": 13979,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "smc-i2c1",
+                            "regEntry": 14567,
+                            "state": "registered, matched, active, busy 0, retain 11"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "aintreeE",
+                                    "regEntry": 13983,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "btm",
+                                    "regEntry": 13987,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "nub-spmi0",
+                            "regEntry": 14579,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "thelonious-heb",
+                                    "regEntry": 13991,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleStockholmControlConfig",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleStockholmControlConfig",
+                                            "name": "stockholm",
+                                            "regEntry": 13571,
+                                            "state": "registered, matched, active, busy 0, retain 8"
+                                        }
+                                    ],
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "stockholm-spmi",
+                                    "regEntry": 13995,
+                                    "state": "registered, matched, active, busy 0, retain 10"
+                                },
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "baseband-heb",
+                                    "regEntry": 13999,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aop-spmi0",
+                            "regEntry": 14591,
+                            "state": "registered, matched, active, busy 0, retain 11"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "thelonious-coex",
+                                    "regEntry": 14003,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                },
+                                {
+                                    "className": "AppleARMSPMIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMSPMIDevice",
+                                    "name": "baseband-idc",
+                                    "regEntry": 14007,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aop-spmi1",
+                            "regEntry": 14339,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "atc-phy",
+                            "regEntry": 14351,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-usbdev",
+                                    "regEntry": 14011,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-usb31drd",
+                                    "regEntry": 14015,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-usb",
+                            "regEntry": 14363,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleT8101USB20XHCILightningPort",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleUSBHostPort : AppleUSBXHCIPort : AppleUSB20XHCIPort : AppleUSB20XHCITypeCPort : AppleUSB20XHCILightningPort : AppleT8101USB20XHCILightningPort",
+                                    "name": "usb-drd-port-hs",
+                                    "regEntry": 14019,
+                                    "state": "registered, matched, active, busy 0, retain 10"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "usb-drd",
+                            "regEntry": 14375,
+                            "state": "registered, matched, active, busy 0, retain 13"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-dcp-nub",
+                                    "regEntry": 14023,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dcp",
+                            "regEntry": 14387,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dcp0-expert",
+                            "regEntry": 14399,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "hilo",
+                                    "regEntry": 14027,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "disp0",
+                            "regEntry": 14411,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-dcp",
+                                    "regEntry": 14031,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-dcp",
+                            "regEntry": 14423,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-disp0",
+                                    "regEntry": 14035,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-disp0-piodma",
+                                    "regEntry": 14039,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-disp0",
+                            "regEntry": 14435,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-dispgrt",
+                                    "regEntry": 14043,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-dispgrt",
+                            "regEntry": 14447,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dcp-sac-controller",
+                            "regEntry": 14459,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dcp-mipi-power-controller",
+                            "regEntry": 14471,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "scaler0",
+                            "regEntry": 14483,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-scaler",
+                                    "regEntry": 14047,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-scaler-piodma",
+                                    "regEntry": 14051,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-scaler",
+                            "regEntry": 14495,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "jpeg0",
+                            "regEntry": 14507,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-jpeg0",
+                                    "regEntry": 14055,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-jpeg0",
+                            "regEntry": 14519,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "jpeg1",
+                            "regEntry": 14531,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-jpeg1",
+                                    "regEntry": 14059,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-jpeg1",
+                            "regEntry": 14543,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "isp",
+                            "regEntry": 14555,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-isp",
+                                    "regEntry": 14063,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-isp",
+                            "regEntry": 14567,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "ave",
+                            "regEntry": 14579,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-ave",
+                                    "regEntry": 14067,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-ave",
+                            "regEntry": 14591,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "avd",
+                            "regEntry": 14339,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-avd",
+                                    "regEntry": 14071,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-avd-piodma",
+                                    "regEntry": 14075,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-avd-adsbuf",
+                                    "regEntry": 14079,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-avd",
+                            "regEntry": 14351,
+                            "state": "registered, matched, active, busy 0, retain 11"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "apr",
+                            "regEntry": 14363,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-apr",
+                                    "regEntry": 13827,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-apr",
+                            "regEntry": 14375,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "ane",
+                            "regEntry": 14387,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-ane",
+                                    "regEntry": 13835,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-ane",
+                            "regEntry": 14399,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "sgx",
+                            "regEntry": 14411,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleA7IOPNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleA7IOPNub",
+                                    "name": "iop-gfx-nub",
+                                    "regEntry": 13843,
+                                    "state": "registered, matched, active, busy 0, retain 7"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "gfx-asc",
+                            "regEntry": 14423,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mapper-gfx-asc",
+                            "regEntry": 14435,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "admac-sio",
+                            "regEntry": 14447,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "admac-aop-audio",
+                            "regEntry": 14459,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "admac-aop-base",
+                            "regEntry": 14471,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca-switch",
+                            "regEntry": 14483,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-codec-voice",
+                                            "regEntry": 13575,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca0a",
+                                    "regEntry": 13851,
+                                    "state": "registered, matched, active, busy 0, retain 15"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca0",
+                            "regEntry": 14495,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-codec",
+                                            "regEntry": 13579,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca1a",
+                                    "regEntry": 13859,
+                                    "state": "registered, matched, active, busy 0, retain 16"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-dsp-debug1",
+                                            "regEntry": 13583,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca1b",
+                                    "regEntry": 13867,
+                                    "state": "registered, matched, active, busy 0, retain 15"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca1",
+                            "regEntry": 14507,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-loopback",
+                                            "regEntry": 13587,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca2a",
+                                    "regEntry": 13875,
+                                    "state": "registered, matched, active, busy 0, retain 15"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca2",
+                            "regEntry": 14519,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-halogen",
+                                            "regEntry": 13591,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca4a",
+                                    "regEntry": 13883,
+                                    "state": "registered, matched, active, busy 0, retain 15"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "AppleARMIISDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                            "name": "audio-codec-hawking",
+                                            "regEntry": 13595,
+                                            "state": "registered, matched, active, busy 0, retain 9"
+                                        }
+                                    ],
+                                    "className": "AppleMCA2Controller_T8110",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISController : AppleMCA : AppleMCA2Controller : AppleMCA2Controller_T8110",
+                                    "name": "mca4b",
+                                    "regEntry": 13891,
+                                    "state": "registered, matched, active, busy 0, retain 15"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca4",
+                            "regEntry": 14531,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "mca5",
+                            "regEntry": 14543,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIISDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                    "name": "audio-hpdbg",
+                                    "regEntry": 13899,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "alc0",
+                            "regEntry": 14555,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIISDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                    "name": "audio-haptic",
+                                    "regEntry": 13907,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "alc2",
+                            "regEntry": 14567,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "AppleARMIISDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIISDevice",
+                                    "name": "audio-leap-mca-loopback",
+                                    "regEntry": 13915,
+                                    "state": "registered, matched, active, busy 0, retain 9"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "alc4",
+                            "regEntry": 14579,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "baseband-pcie",
+                                            "regEntry": 13599,
+                                            "state": "!registered, !matched, active, busy 0, retain 5"
+                                        }
+                                    ],
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "pci-bridge0",
+                                    "regEntry": 13923,
+                                    "state": "!registered, !matched, active, busy 0, retain 6"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "wlan",
+                                            "regEntry": 13603,
+                                            "state": "!registered, !matched, active, busy 0, retain 5"
+                                        },
+                                        {
+                                            "className": "IOService",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                                            "name": "bluetooth-pcie",
+                                            "regEntry": 13607,
+                                            "state": "!registered, !matched, active, busy 0, retain 5"
+                                        }
+                                    ],
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "pci-bridge1",
+                                    "regEntry": 13931,
+                                    "state": "!registered, !matched, active, busy 0, retain 7"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOPCIDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPCIDevice",
+                                            "name": "baseband-pcie",
+                                            "regEntry": 13611,
+                                            "state": "registered, matched, active, busy 0, retain 16"
+                                        }
+                                    ],
+                                    "className": "IOPCIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPCIDevice",
+                                    "name": "pci-bridge0",
+                                    "regEntry": 13939,
+                                    "state": "registered, matched, active, busy 0, retain 11"
+                                },
+                                {
+                                    "children": [
+                                        {
+                                            "className": "IOPCIDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPCIDevice",
+                                            "name": "wlan",
+                                            "regEntry": 13615,
+                                            "state": "registered, matched, active, busy 0, retain 20"
+                                        },
+                                        {
+                                            "className": "IOPCIDevice",
+                                            "inheritance": "OSObject : IORegistryEntry : IOService : IOPCIDevice",
+                                            "name": "bluetooth-pcie",
+                                            "regEntry": 13619,
+                                            "state": "registered, matched, active, busy 0, retain 16"
+                                        }
+                                    ],
+                                    "className": "IOPCIDevice",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPCIDevice",
+                                    "name": "pci-bridge1",
+                                    "regEntry": 13947,
+                                    "state": "registered, matched, active, busy 0, retain 12"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "apcie",
+                            "regEntry": 14591,
+                            "state": "registered, matched, active, busy 0, retain 12"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-apcie0",
+                                    "regEntry": 13955,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-apcie0",
+                            "regEntry": 14339,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-apcie1-wlan",
+                                    "regEntry": 13963,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                },
+                                {
+                                    "className": "IODARTMapperNub",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService : IODARTMapperNub",
+                                    "name": "mapper-apcie1-bt",
+                                    "regEntry": 13971,
+                                    "state": "registered, matched, active, busy 0, retain 8"
+                                }
+                            ],
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "dart-apcie1",
+                            "regEntry": 14351,
+                            "state": "registered, matched, active, busy 0, retain 10"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "smctempsensor0",
+                            "regEntry": 14363,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "cpu-debug-interface",
+                            "regEntry": 14375,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "aod2",
+                            "regEntry": 14387,
+                            "state": "registered, matched, active, busy 0, retain 7"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "haptics-support-interface",
+                            "regEntry": 14399,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "audio-resource-manager",
+                            "regEntry": 14411,
+                            "state": "registered, matched, active, busy 0, retain 8"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "wlan",
+                            "regEntry": 14423,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "bluetooth",
+                            "regEntry": 14435,
+                            "state": "registered, matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "className": "AppleARMIODevice",
+                            "inheritance": "OSObject : IORegistryEntry : IOService : AppleARMIODevice",
+                            "name": "apple-processor-trace",
+                            "regEntry": 14447,
+                            "state": "registered, matched, active, busy 0, retain 7"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "arm-io",
+                    "regEntry": 11619,
+                    "state": "registered, matched, active, busy 0, retain 101"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "buttons",
+                    "regEntry": 11631,
+                    "state": "registered, matched, active, busy 0, retain 8"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "port-lightning-1",
+                    "regEntry": 11643,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "port-magsafe-1",
+                    "regEntry": 11655,
+                    "state": "registered, matched, active, busy 0, retain 8"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "backlight",
+                    "regEntry": 11667,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                },
+                {
+                    "children": [
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "gps",
+                            "regEntry": 14459,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "baseband",
+                    "regEntry": 11679,
+                    "state": "registered, matched, active, busy 0, retain 8"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "amfm",
+                    "regEntry": 11691,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "sacm-general",
+                    "regEntry": 11703,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                },
+                {
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "defaults",
+                    "regEntry": 11715,
+                    "state": "registered, matched, active, busy 0, retain 9"
+                },
+                {
+                    "children": [
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "camera",
+                            "regEntry": 14471,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "facetime",
+                            "regEntry": 14483,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "maps",
+                            "regEntry": 14495,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "haptics",
+                            "regEntry": 14507,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        },
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "audio",
+                            "regEntry": 14519,
+                            "state": "!registered, !matched, active, busy 0, retain 30"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "product",
+                    "regEntry": 11727,
+                    "state": "registered, matched, active, busy 0, retain 16"
+                },
+                {
+                    "children": [
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "xart-vol",
+                                    "regEntry": 13979,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "system-vol",
+                                    "regEntry": 13987,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "preboot-vol",
+                                    "regEntry": 13995,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "data-vol",
+                                    "regEntry": 14003,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "baseband-vol",
+                                    "regEntry": 14011,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "update-vol",
+                                    "regEntry": 14019,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "hardware-vol",
+                                    "regEntry": 14027,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "fstab",
+                            "regEntry": 14531,
+                            "state": "!registered, !matched, active, busy 0, retain 11"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "ephemeral-recovery-data-vol",
+                                    "regEntry": 14035,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "preboot-vol",
+                                    "regEntry": 14043,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "hardware-vol",
+                                    "regEntry": 14051,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "fstab-ephemeral-recovery-data",
+                            "regEntry": 14543,
+                            "state": "!registered, !matched, active, busy 0, retain 7"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "ephemeral-diag-data-vol",
+                                    "regEntry": 14059,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "baseband-vol",
+                                    "regEntry": 14067,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "update-vol",
+                                    "regEntry": 14075,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "preboot-vol",
+                                    "regEntry": 13827,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "hardware-vol",
+                                    "regEntry": 13835,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "fstab-ephemeral-diag-data",
+                            "regEntry": 14555,
+                            "state": "!registered, !matched, active, busy 0, retain 9"
+                        },
+                        {
+                            "children": [
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "xart-vol",
+                                    "regEntry": 13843,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "ephemeral-diag-data-vol",
+                                    "regEntry": 13851,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "preboot-vol",
+                                    "regEntry": 13859,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                },
+                                {
+                                    "className": "IOService",
+                                    "inheritance": "OSObject : IORegistryEntry : IOService",
+                                    "name": "hardware-vol",
+                                    "regEntry": 13867,
+                                    "state": "!registered, !matched, active, busy 0, retain 4"
+                                }
+                            ],
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "fstab-ephemeral-devrecov-data",
+                            "regEntry": 14567,
+                            "state": "!registered, !matched, active, busy 0, retain 8"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "filesystems",
+                    "regEntry": 11739,
+                    "state": "registered, matched, active, busy 0, retain 10"
+                },
+                {
+                    "children": [
+                        {
+                            "className": "IOService",
+                            "inheritance": "OSObject : IORegistryEntry : IOService",
+                            "name": "manifest-entitlements",
+                            "regEntry": 14579,
+                            "state": "!registered, !matched, active, busy 0, retain 4"
+                        }
+                    ],
+                    "className": "IOPlatformDevice",
+                    "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformDevice",
+                    "name": "iboot-syscfg",
+                    "regEntry": 11751,
+                    "state": "registered, matched, active, busy 0, retain 7"
+                }
+            ],
+            "className": "IOPlatformExpertDevice",
+            "inheritance": "OSObject : IORegistryEntry : IOService : IOPlatformExpertDevice",
+            "name": "device-tree",
+            "regEntry": 15667,
+            "state": "registered, matched, active, busy 0, retain 32"
+        }
+    ],
+    "className": "IORegistryEntry",
+    "inheritance": "OSObject : IORegistryEntry",
+    "name": "Root",
+    "regEntry": 11283,
+    "state": "retain 1468"
+}

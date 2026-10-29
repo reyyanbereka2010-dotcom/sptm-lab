@@ -1,0 +1,89 @@
+## ASPCarryLog
+
+> `/usr/libexec/ASPCarryLog`
+
+### Sections with Same Size but Changed Content
+
+- `__TEXT.__gcc_except_tab`
+- `__TEXT.__objc_methtype`
+- `__DATA_CONST.__objc_classlist`
+- `__DATA_CONST.__objc_protolist`
+- `__DATA_CONST.__objc_superrefs`
+- `__DATA_CONST.__objc_intobj`
+- `__DATA_CONST.__objc_arraydata`
+- `__DATA_CONST.__objc_dictobj`
+- `__DATA_CONST.__objc_arrayobj`
+- `__DATA_CONST.__auth_ptr`
+- `__DATA.__objc_const`
+- `__DATA.__objc_data`
+- `__DATA.__data`
+
+```diff
+
+-849.0.11.0.0
+-  __TEXT.__text: 0x27524
+-  __TEXT.__auth_stubs: 0xb90
+-  __TEXT.__objc_stubs: 0x2d20
+-  __TEXT.__objc_methlist: 0x14a0
++849.40.17.0.0
++  __TEXT.__text: 0x2a1f4
++  __TEXT.__auth_stubs: 0xbf0
++  __TEXT.__objc_stubs: 0x2fa0
++  __TEXT.__objc_methlist: 0x14d8
+   __TEXT.__gcc_except_tab: 0x4b0
+-  __TEXT.__cstring: 0x8e3f
+-  __TEXT.__const: 0x1f4
+-  __TEXT.__objc_methname: 0x30e0
+-  __TEXT.__oslogstring: 0x1637
++  __TEXT.__cstring: 0x943a
++  __TEXT.__const: 0x2d4
++  __TEXT.__objc_methname: 0x324e
++  __TEXT.__oslogstring: 0x1b12
+   __TEXT.__objc_classname: 0x23e
+   __TEXT.__objc_methtype: 0xa0b
+-  __TEXT.__info_plist: 0x429
+-  __TEXT.__unwind_info: 0x528
+-  __DATA_CONST.__const: 0x348
+-  __DATA_CONST.__cfstring: 0x15c0
++  __TEXT.__info_plist: 0x42b
++  __TEXT.__unwind_info: 0x580
++  __DATA_CONST.__const: 0x430
++  __DATA_CONST.__cfstring: 0x1a60
+   __DATA_CONST.__objc_classlist: 0x88
+   __DATA_CONST.__objc_protolist: 0x50
+   __DATA_CONST.__objc_imageinfo: 0x8
+
+   __DATA_CONST.__objc_arraydata: 0x5b0
+   __DATA_CONST.__objc_dictobj: 0x78
+   __DATA_CONST.__objc_arrayobj: 0x78
+-  __DATA_CONST.__auth_got: 0x5e0
+-  __DATA_CONST.__got: 0x1c0
++  __DATA_CONST.__auth_got: 0x610
++  __DATA_CONST.__got: 0x1d0
+   __DATA_CONST.__auth_ptr: 0x48
+   __DATA.__objc_const: 0x1e18
+-  __DATA.__objc_selrefs: 0xdc0
++  __DATA.__objc_selrefs: 0xe60
+   __DATA.__objc_ivar: 0x118
+   __DATA.__objc_data: 0x550
+   __DATA.__data: 0x868
+
+   - /usr/lib/libc++.1.dylib
+   - /usr/lib/libobjc.A.dylib
+   - /usr/local/lib/libNVMeCTL.dylib
+-  Functions: 526
+-  Symbols:   253
++  Functions: 556
++  Symbols:   261
+   CStrings:  0
+ 
+Symbols:
++ _OBJC_CLASS_$_NSData
++ _OBJC_CLASS_$_NSMutableData
++ ___memcpy_chk
++ _archive_read_data
++ _archive_read_open_memory
++ _archive_read_support_filter_gzip
++ _archive_read_support_format_raw
++ _strnlen
+```

@@ -1,0 +1,112 @@
+==== selector 0 thunk 0xfffffff008c7b618 (NerineFunctions::NerineFunctions+0x994)
+  fffffff008c7b618 bti     c
+  fffffff008c7b61c ldr     x0, [x0, #0xe0]
+  fffffff008c7b620 b       #0xfffffff008c6f9fc ; ?
+  fffffff008c7b624 bti     c
+  fffffff008c7b628 mov     x4, x0
+  fffffff008c7b62c ldr     x0, [x0, #0xe0]
+  fffffff008c7b630 cbz     x0, #0xfffffff008c7b64c
+  fffffff008c7b634 ldr     x8, [x2, #0x58]
+  fffffff008c7b638 ldr     x1, [x2, #0x30]
+  fffffff008c7b63c ldr     x3, [x4, #0xf0]
+  fffffff008c7b640 ldr     x5, [x4, #0x100]
+  fffffff008c7b644 mov     x2, x8
+  fffffff008c7b648 b       #0xfffffff008c710b0 ; ?
+==== selector 1 thunk 0xfffffff008c7b624 (NerineFunctions::NerineFunctions+0x9a0)
+  fffffff008c7b624 bti     c
+  fffffff008c7b628 mov     x4, x0
+  fffffff008c7b62c ldr     x0, [x0, #0xe0]
+  fffffff008c7b630 cbz     x0, #0xfffffff008c7b64c
+  fffffff008c7b634 ldr     x8, [x2, #0x58]
+  fffffff008c7b638 ldr     x1, [x2, #0x30]
+  fffffff008c7b63c ldr     x3, [x4, #0xf0]
+  fffffff008c7b640 ldr     x5, [x4, #0x100]
+  fffffff008c7b644 mov     x2, x8
+  fffffff008c7b648 b       #0xfffffff008c710b0 ; ?
+==== selector 2 thunk 0xfffffff008c7b658 (NerineFunctions::NerineFunctions+0x9d4)
+  fffffff008c7b658 bti     c
+  fffffff008c7b65c ldr     x0, [x0, #0xe0]
+  fffffff008c7b660 b       #0xfffffff008c6fa08 ; ?
+  fffffff008c7b664 bti     c
+  fffffff008c7b668 mov     x4, x0
+  fffffff008c7b66c ldr     x0, [x0, #0xe0]
+  fffffff008c7b670 cbz     x0, #0xfffffff008c7b68c
+  fffffff008c7b674 ldr     x8, [x2, #0x58]
+  fffffff008c7b678 ldr     x1, [x2, #0x30]
+  fffffff008c7b67c ldr     x3, [x4, #0xf0]
+  fffffff008c7b680 ldr     x5, [x4, #0x100]
+  fffffff008c7b684 mov     x2, x8
+  fffffff008c7b688 b       #0xfffffff008c72350 ; ?
+==== selector 3 thunk 0xfffffff008c7b664 (NerineFunctions::NerineFunctions+0x9e0)
+  fffffff008c7b664 bti     c
+  fffffff008c7b668 mov     x4, x0
+  fffffff008c7b66c ldr     x0, [x0, #0xe0]
+  fffffff008c7b670 cbz     x0, #0xfffffff008c7b68c
+  fffffff008c7b674 ldr     x8, [x2, #0x58]
+  fffffff008c7b678 ldr     x1, [x2, #0x30]
+  fffffff008c7b67c ldr     x3, [x4, #0xf0]
+  fffffff008c7b680 ldr     x5, [x4, #0x100]
+  fffffff008c7b684 mov     x2, x8
+  fffffff008c7b688 b       #0xfffffff008c72350 ; ?
+==== selector 4 thunk 0xfffffff008c7b698 (NerineFunctions::NerineFunctions+0xa14)
+  fffffff008c7b698 bti     c
+  fffffff008c7b69c mov     x4, x0
+  fffffff008c7b6a0 ldr     x0, [x0, #0xe0]
+  fffffff008c7b6a4 cbz     x0, #0xfffffff008c7b6c0
+  fffffff008c7b6a8 ldr     x8, [x2, #0x58]
+  fffffff008c7b6ac ldr     x1, [x2, #0x30]
+  fffffff008c7b6b0 ldr     x3, [x4, #0xf0]
+  fffffff008c7b6b4 ldr     x5, [x4, #0x100]
+  fffffff008c7b6b8 mov     x2, x8
+  fffffff008c7b6bc b       #0xfffffff008c72764 ; ?
+==== selector 5 thunk 0xfffffff008c7b6cc (NerineFunctions::NerineFunctions+0xa48)
+  fffffff008c7b6cc bti     c
+  fffffff008c7b6d0 mov     x4, x0
+  fffffff008c7b6d4 ldr     x0, [x0, #0xe0]
+  fffffff008c7b6d8 cbz     x0, #0xfffffff008c7b6f4
+  fffffff008c7b6dc ldr     x8, [x2, #0x58]
+  fffffff008c7b6e0 ldr     x1, [x2, #0x30]
+  fffffff008c7b6e4 ldr     x3, [x4, #0xf0]
+  fffffff008c7b6e8 ldr     x5, [x4, #0x100]
+  fffffff008c7b6ec mov     x2, x8
+  fffffff008c7b6f0 b       #0xfffffff008c71bb4 ; ?
+==== selector 6 thunk 0xfffffff008c7b700 (NerineFunctions::NerineFunctions+0xa7c)
+  fffffff008c7b700 bti     c
+  fffffff008c7b704 mov     x4, x0
+  fffffff008c7b708 ldr     x0, [x0, #0xe0]
+  fffffff008c7b70c cbz     x0, #0xfffffff008c7b728
+  fffffff008c7b710 ldr     x8, [x2, #0x58]
+  fffffff008c7b714 ldr     x1, [x2, #0x30]
+  fffffff008c7b718 ldr     x3, [x4, #0xf0]
+  fffffff008c7b71c ldr     x5, [x4, #0x100]
+  fffffff008c7b720 mov     x2, x8
+  fffffff008c7b724 b       #0xfffffff008c73268 ; ?
+==== selector 7 thunk 0xfffffff008c7b734 (NerineFunctions::NerineFunctions+0xab0)
+  fffffff008c7b734 bti     c
+  fffffff008c7b738 mov     x4, x0
+  fffffff008c7b73c ldr     x0, [x0, #0xe0]
+  fffffff008c7b740 cbz     x0, #0xfffffff008c7b75c
+  fffffff008c7b744 ldr     x8, [x2, #0x58]
+  fffffff008c7b748 ldr     x1, [x2, #0x30]
+  fffffff008c7b74c ldr     x3, [x4, #0xf0]
+  fffffff008c7b750 ldr     x5, [x4, #0x100]
+  fffffff008c7b754 mov     x2, x8
+  fffffff008c7b758 b       #0xfffffff008c72bc8 ; ?
+==== selector 8 thunk 0xfffffff008c7b768 (NerineFunctions::NerineFunctions+0xae4)
+  fffffff008c7b768 bti     c
+  fffffff008c7b76c mov     x1, x0
+  fffffff008c7b770 ldr     x0, [x0, #0xe0]
+  fffffff008c7b774 cbz     x0, #0xfffffff008c7b78c
+  fffffff008c7b778 ldrb    w8, [x1, #0x108]
+  fffffff008c7b77c tbz     w8, #0, #0xfffffff008c7b78c
+  fffffff008c7b780 ldr     x8, [x2, #0x30]
+  fffffff008c7b784 ldr     w2, [x8]
+  fffffff008c7b788 b       #0xfffffff008c6ee64 ; ?
+==== selector 9 thunk 0xfffffff008c7b798 (NerineFunctions::NerineFunctions+0xb14)
+  fffffff008c7b798 bti     c
+  fffffff008c7b79c mov     x1, x0
+  fffffff008c7b7a0 ldr     x0, [x0, #0xe0]
+  fffffff008c7b7a4 cbz     x0, #0xfffffff008c7b7b4
+  fffffff008c7b7a8 ldrb    w8, [x1, #0x108]
+  fffffff008c7b7ac tbz     w8, #0, #0xfffffff008c7b7b4
+  fffffff008c7b7b0 b       #0xfffffff008c6eefc ; ?

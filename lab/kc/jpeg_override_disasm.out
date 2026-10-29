@@ -1,0 +1,373 @@
+
+==== slot86 dispatch entry: 0xfffffff008c7af98..0xfffffff008c7b0b4 ====
+  fffffff008c7af98: bti      c                                        
+  fffffff008c7af9c: pacibsp                                           
+  fffffff008c7afa0: stp      x22, x21, [sp, #-0x30]!                  
+  fffffff008c7afa4: stp      x20, x19, [sp, #0x10]                    
+  fffffff008c7afa8: stp      x29, x30, [sp, #0x20]                    
+  fffffff008c7afac: add      x29, sp, #0x20                           
+  fffffff008c7afb0: mov      x19, x0                                  
+  fffffff008c7afb4: adrp     x8, #0xfffffff007e33000                  
+  fffffff008c7afb8: ldr      x8, [x8, #0x690]                         
+  fffffff008c7afbc: add      x9, x8, #0x2c0                           
+  fffffff008c7afc0: ldr      x8, [x8, #0x2c0]                         
+  fffffff008c7afc4: mov      x17, x9                                  
+  fffffff008c7afc8: movk     x17, #0x3c68, lsl #48                    
+  fffffff008c7afcc: blraa    x8, x17                                  
+  fffffff008c7afd0: mov      x20, x0                                  
+  fffffff008c7afd4: cbz      w0, #0xfffffff008c7b0a0                  -> 0xfffffff008c7b0a0
+  fffffff008c7afd8: adrp     x8, #0xfffffff007e33000                  
+  fffffff008c7afdc: ldr      x8, [x8, #0x6d8]                         
+  fffffff008c7afe0: ldr      x21, [x8]                                
+  fffffff008c7afe4: ldr      x2, [x21]                                
+  fffffff008c7afe8: ldr      x16, [x19]                               
+  fffffff008c7afec: mov      x17, x19                                 
+  fffffff008c7aff0: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7aff4: autda    x16, x17                                 
+  fffffff008c7aff8: ldr      x8, [x16, #0xc8]!                        
+  fffffff008c7affc: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b000: add      x1, x1, #0xc1d                           -> 0xfffffff007517c1d  "IOUserClientDefaultLocking"
+  fffffff008c7b004: mov      x0, x19                                  
+  fffffff008c7b008: movk     x16, #0xff53, lsl #48                    
+  fffffff008c7b00c: blraa    x8, x16                                  
+  fffffff008c7b010: ldr      x2, [x21]                                
+  fffffff008c7b014: ldr      x16, [x19]                               
+  fffffff008c7b018: mov      x17, x19                                 
+  fffffff008c7b01c: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b020: autda    x16, x17                                 
+  fffffff008c7b024: ldr      x8, [x16, #0xc8]!                        
+  fffffff008c7b028: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b02c: add      x1, x1, #0xc38                           -> 0xfffffff007517c38  "IOUserClientDefaultLockingSetProperties"
+  fffffff008c7b030: mov      x0, x19                                  
+  fffffff008c7b034: movk     x16, #0xff53, lsl #48                    
+  fffffff008c7b038: blraa    x8, x16                                  
+  fffffff008c7b03c: ldr      x2, [x21]                                
+  fffffff008c7b040: ldr      x16, [x19]                               
+  fffffff008c7b044: mov      x17, x19                                 
+  fffffff008c7b048: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b04c: autda    x16, x17                                 
+  fffffff008c7b050: ldr      x8, [x16, #0xc8]!                        
+  fffffff008c7b054: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b058: add      x1, x1, #0xc60                           -> 0xfffffff007517c60  "IOUserClientDefaultLockingSingleThreadExternalMethod"
+  fffffff008c7b05c: mov      x0, x19                                  
+  fffffff008c7b060: movk     x16, #0xff53, lsl #48                    
+  fffffff008c7b064: blraa    x8, x16                                  
+  fffffff008c7b068: adrp     x8, #0xfffffff007e33000                  
+  fffffff008c7b06c: ldr      x8, [x8, #0x6d0]                         
+  fffffff008c7b070: ldr      x8, [x8]                                 
+  fffffff008c7b074: ldr      x2, [x8]                                 
+  fffffff008c7b078: ldr      x16, [x19]                               
+  fffffff008c7b07c: mov      x17, x19                                 
+  fffffff008c7b080: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b084: autda    x16, x17                                 
+  fffffff008c7b088: ldr      x8, [x16, #0xc8]!                        
+  fffffff008c7b08c: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b090: add      x1, x1, #0xc95                           -> 0xfffffff007517c95  "IOUserClientEntitlements"
+  fffffff008c7b094: mov      x0, x19                                  
+  fffffff008c7b098: movk     x16, #0xff53, lsl #48                    
+  fffffff008c7b09c: blraa    x8, x16                                  
+  fffffff008c7b0a0: mov      x0, x20                                  
+  fffffff008c7b0a4: ldp      x29, x30, [sp, #0x20]                    
+  fffffff008c7b0a8: ldp      x20, x19, [sp, #0x10]                    
+  fffffff008c7b0ac: ldp      x22, x21, [sp], #0x30                    
+  fffffff008c7b0b0: retab                                             
+
+==== slot187 initWithTask: 0xfffffff008c7b0b4..0xfffffff008c7b410 ====
+  fffffff008c7b0b4: bti      c                                        
+  fffffff008c7b0b8: pacibsp                                           
+  fffffff008c7b0bc: stp      x26, x25, [sp, #-0x50]!                  
+  fffffff008c7b0c0: stp      x24, x23, [sp, #0x10]                    
+  fffffff008c7b0c4: stp      x22, x21, [sp, #0x20]                    
+  fffffff008c7b0c8: stp      x20, x19, [sp, #0x30]                    
+  fffffff008c7b0cc: stp      x29, x30, [sp, #0x40]                    
+  fffffff008c7b0d0: add      x29, sp, #0x40                           
+  fffffff008c7b0d4: mov      x22, x5                                  
+  fffffff008c7b0d8: mov      x23, x4                                  
+  fffffff008c7b0dc: mov      x24, x3                                  
+  fffffff008c7b0e0: mov      x21, x2                                  
+  fffffff008c7b0e4: mov      x20, x1                                  
+  fffffff008c7b0e8: mov      x19, x0                                  
+  fffffff008c7b0ec: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b0f0: add      x1, x1, #0xcae                           -> 0xfffffff007517cae  "com.apple.applejpegdriver.poweron"
+  fffffff008c7b0f4: mov      x0, x2                                   
+  fffffff008c7b0f8: bl       #0xfffffff008c94f18                      TansyFunctions::TansyFunctions+0x1f18
+  fffffff008c7b0fc: adrp     x25, #0xfffffff007e33000                 
+  fffffff008c7b100: ldr      x25, [x25, #0x6d8]                       
+  fffffff008c7b104: cbz      x0, #0xfffffff008c7b138                  -> 0xfffffff008c7b138
+  fffffff008c7b108: ldr      x8, [x25]                                
+  fffffff008c7b10c: ldr      x8, [x8]                                 
+  fffffff008c7b110: cmp      x0, x8                                   
+  fffffff008c7b114: cset     w8, eq                                   
+  fffffff008c7b118: strb     w8, [x19, #0x108]                        
+  fffffff008c7b11c: ldr      x16, [x0]                                
+  fffffff008c7b120: mov      x17, x0                                  
+  fffffff008c7b124: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b128: autda    x16, x17                                 
+  fffffff008c7b12c: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b130: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b134: blraa    x8, x16                                  
+  fffffff008c7b138: adrp     x1, #0xfffffff007517000                  
+  fffffff008c7b13c: add      x1, x1, #0xcd0                           -> 0xfffffff007517cd0  "com.apple.applejpegdriver.ajpegtestapp"
+  fffffff008c7b140: mov      x0, x21                                  
+  fffffff008c7b144: bl       #0xfffffff008c94f18                      TansyFunctions::TansyFunctions+0x1f18
+  fffffff008c7b148: cbz      x0, #0xfffffff008c7b17c                  -> 0xfffffff008c7b17c
+  fffffff008c7b14c: ldr      x8, [x25]                                
+  fffffff008c7b150: ldr      x8, [x8]                                 
+  fffffff008c7b154: cmp      x0, x8                                   
+  fffffff008c7b158: cset     w8, eq                                   
+  fffffff008c7b15c: strb     w8, [x19, #0x109]                        
+  fffffff008c7b160: ldr      x16, [x0]                                
+  fffffff008c7b164: mov      x17, x0                                  
+  fffffff008c7b168: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b16c: autda    x16, x17                                 
+  fffffff008c7b170: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b174: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b178: blraa    x8, x16                                  
+  fffffff008c7b17c: cbz      x20, #0xfffffff008c7b2d4                 -> 0xfffffff008c7b2d4
+  fffffff008c7b180: ldr      x16, [x19]                               
+  fffffff008c7b184: mov      x17, x19                                 
+  fffffff008c7b188: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b18c: autda    x16, x17                                 
+  fffffff008c7b190: mov      x17, #0x550                              
+  fffffff008c7b194: add      x16, x16, x17                            
+  fffffff008c7b198: ldr      x8, [x16]                                
+  fffffff008c7b19c: mov      x0, x19                                  
+  fffffff008c7b1a0: mov      x1, x21                                  
+  fffffff008c7b1a4: mov      x2, x24                                  
+  fffffff008c7b1a8: mov      x3, x23                                  
+  fffffff008c7b1ac: mov      x4, x22                                  
+  fffffff008c7b1b0: movk     x16, #0xbde5, lsl #48                    
+  fffffff008c7b1b4: blraa    x8, x16                                  
+  fffffff008c7b1b8: cbz      w0, #0xfffffff008c7b314                  -> 0xfffffff008c7b314
+  fffffff008c7b1bc: str      x21, [x19, #0x100]                       
+  fffffff008c7b1c0: str      x20, [x19, #0xe0]                        
+  fffffff008c7b1c4: ldr      x16, [x20]                               
+  fffffff008c7b1c8: mov      x17, x20                                 
+  fffffff008c7b1cc: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b1d0: autda    x16, x17                                 
+  fffffff008c7b1d4: ldr      x8, [x16, #0x20]!                        
+  fffffff008c7b1d8: mov      x0, x20                                  
+  fffffff008c7b1dc: movk     x16, #0x2e4a, lsl #48                    
+  fffffff008c7b1e0: blraa    x8, x16                                  
+  fffffff008c7b1e4: ldr      x0, [x19, #0xe0]                         
+  fffffff008c7b1e8: mov      x17, x0                                  
+  fffffff008c7b1ec: ldr      x16, [x0]                                
+  fffffff008c7b1f0: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b1f4: autda    x16, x17                                 
+  fffffff008c7b1f8: mov      x17, x16                                 
+  fffffff008c7b1fc: xpacd    x17                                      
+  fffffff008c7b200: cmp      x16, x17                                 
+  fffffff008c7b204: b.eq     #0xfffffff008c7b20c                      
+  fffffff008c7b208: brk      #0xc472                                  
+  fffffff008c7b20c: add      x8, x16, #0x378                          
+  fffffff008c7b210: ldr      x9, [x16, #0x378]                        
+  fffffff008c7b214: mov      x17, x8                                  
+  fffffff008c7b218: movk     x17, #0x638e, lsl #48                    
+  fffffff008c7b21c: blraa    x9, x17                                  
+  fffffff008c7b220: str      x0, [x19, #0xd8]                         
+  fffffff008c7b224: cbz      x0, #0xfffffff008c7b2ec                  -> 0xfffffff008c7b2ec
+  fffffff008c7b228: ldr      x16, [x0]                                
+  fffffff008c7b22c: mov      x17, x0                                  
+  fffffff008c7b230: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b234: autda    x16, x17                                 
+  fffffff008c7b238: ldr      x8, [x16, #0x20]!                        
+  fffffff008c7b23c: movk     x16, #0x2e4a, lsl #48                    
+  fffffff008c7b240: blraa    x8, x16                                  
+  fffffff008c7b244: mov      x0, x19                                  
+  fffffff008c7b248: mov      x1, #0                                   
+  fffffff008c7b24c: bl       #0xfffffff008c94f48                      TansyFunctions::TansyFunctions+0x1f48
+  fffffff008c7b250: mov      x1, x0                                   
+  fffffff008c7b254: str      x0, [x19, #0xe8]                         
+  fffffff008c7b258: ldr      x0, [x19, #0xd8]                         
+  fffffff008c7b25c: ldr      x16, [x0]                                
+  fffffff008c7b260: mov      x17, x0                                  
+  fffffff008c7b264: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b268: autda    x16, x17                                 
+  fffffff008c7b26c: mov      x17, x16                                 
+  fffffff008c7b270: xpacd    x17                                      
+  fffffff008c7b274: cmp      x16, x17                                 
+  fffffff008c7b278: b.eq     #0xfffffff008c7b280                      
+  fffffff008c7b27c: brk      #0xc472                                  
+  fffffff008c7b280: cbz      x1, #0xfffffff008c7b2dc                  -> 0xfffffff008c7b2dc
+  fffffff008c7b284: ldr      x8, [x16, #0xa0]!                        
+  fffffff008c7b288: movk     x16, #0x11e8, lsl #48                    
+  fffffff008c7b28c: blraa    x8, x16                                  
+  fffffff008c7b290: cbz      w0, #0xfffffff008c7b32c                  -> 0xfffffff008c7b32c
+  fffffff008c7b294: ldr      x0, [x19, #0xe8]                         
+  fffffff008c7b298: ldr      x16, [x0]                                
+  fffffff008c7b29c: mov      x17, x0                                  
+  fffffff008c7b2a0: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b2a4: autda    x16, x17                                 
+  fffffff008c7b2a8: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b2ac: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b2b0: blraa    x8, x16                                  
+  fffffff008c7b2b4: str      xzr, [x19, #0xe8]                        
+  fffffff008c7b2b8: ldr      x0, [x19, #0xd8]                         
+  fffffff008c7b2bc: ldr      x16, [x0]                                
+  fffffff008c7b2c0: mov      x17, x0                                  
+  fffffff008c7b2c4: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b2c8: autda    x16, x17                                 
+  fffffff008c7b2cc: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b2d0: b        #0xfffffff008c7b2e0                      
+  fffffff008c7b2d4: mov      w0, #0                                   
+  fffffff008c7b2d8: b        #0xfffffff008c7b314                      
+  fffffff008c7b2dc: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b2e0: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b2e4: blraa    x8, x16                                  
+  fffffff008c7b2e8: str      xzr, [x19, #0xd8]                        
+  fffffff008c7b2ec: ldr      x0, [x19, #0xe0]                         
+  fffffff008c7b2f0: ldr      x16, [x0]                                
+  fffffff008c7b2f4: mov      x17, x0                                  
+  fffffff008c7b2f8: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b2fc: autda    x16, x17                                 
+  fffffff008c7b300: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b304: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b308: blraa    x8, x16                                  
+  fffffff008c7b30c: mov      w0, #0                                   
+  fffffff008c7b310: str      xzr, [x19, #0xe0]                        
+  fffffff008c7b314: ldp      x29, x30, [sp, #0x40]                    
+  fffffff008c7b318: ldp      x20, x19, [sp, #0x30]                    
+  fffffff008c7b31c: ldp      x22, x21, [sp, #0x20]                    
+  fffffff008c7b320: ldp      x24, x23, [sp, #0x10]                    
+  fffffff008c7b324: ldp      x26, x25, [sp], #0x50                    
+  fffffff008c7b328: retab                                             
+  fffffff008c7b32c: str      xzr, [x19, #0xf0]                        
+  fffffff008c7b330: mov      w0, #1                                   
+  fffffff008c7b334: b        #0xfffffff008c7b314                      
+  fffffff008c7b338: bti      c                                        
+  fffffff008c7b33c: pacibsp                                           
+  fffffff008c7b340: stp      x20, x19, [sp, #-0x20]!                  
+  fffffff008c7b344: stp      x29, x30, [sp, #0x10]                    
+  fffffff008c7b348: add      x29, sp, #0x10                           
+  fffffff008c7b34c: mov      x19, x0                                  
+  fffffff008c7b350: ldr      x0, [x0, #0xd8]                          
+  fffffff008c7b354: cbz      x0, #0xfffffff008c7b37c                  -> 0xfffffff008c7b37c
+  fffffff008c7b358: ldr      x1, [x19, #0xe8]                         
+  fffffff008c7b35c: cbz      x1, #0xfffffff008c7b37c                  -> 0xfffffff008c7b37c
+  fffffff008c7b360: ldr      x16, [x0]                                
+  fffffff008c7b364: mov      x17, x0                                  
+  fffffff008c7b368: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b36c: autda    x16, x17                                 
+  fffffff008c7b370: ldr      x8, [x16, #0xa8]!                        
+  fffffff008c7b374: movk     x16, #0xa255, lsl #48                    
+  fffffff008c7b378: blraa    x8, x16                                  
+  fffffff008c7b37c: ldr      x0, [x19, #0xe8]                         
+  fffffff008c7b380: cbz      x0, #0xfffffff008c7b3a4                  -> 0xfffffff008c7b3a4
+  fffffff008c7b384: ldr      x16, [x0]                                
+  fffffff008c7b388: mov      x17, x0                                  
+  fffffff008c7b38c: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b390: autda    x16, x17                                 
+  fffffff008c7b394: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b398: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b39c: blraa    x8, x16                                  
+  fffffff008c7b3a0: str      xzr, [x19, #0xe8]                        
+  fffffff008c7b3a4: ldr      x0, [x19, #0xd8]                         
+  fffffff008c7b3a8: cbz      x0, #0xfffffff008c7b3cc                  -> 0xfffffff008c7b3cc
+  fffffff008c7b3ac: ldr      x16, [x0]                                
+  fffffff008c7b3b0: mov      x17, x0                                  
+  fffffff008c7b3b4: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b3b8: autda    x16, x17                                 
+  fffffff008c7b3bc: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b3c0: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b3c4: blraa    x8, x16                                  
+  fffffff008c7b3c8: str      xzr, [x19, #0xd8]                        
+  fffffff008c7b3cc: ldr      x0, [x19, #0xe0]                         
+  fffffff008c7b3d0: cbz      x0, #0xfffffff008c7b3f4                  -> 0xfffffff008c7b3f4
+  fffffff008c7b3d4: ldr      x16, [x0]                                
+  fffffff008c7b3d8: mov      x17, x0                                  
+  fffffff008c7b3dc: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7b3e0: autda    x16, x17                                 
+  fffffff008c7b3e4: ldr      x8, [x16, #0x28]!                        
+  fffffff008c7b3e8: movk     x16, #0x3a87, lsl #48                    
+  fffffff008c7b3ec: blraa    x8, x16                                  
+  fffffff008c7b3f0: str      xzr, [x19, #0xe0]                        
+  fffffff008c7b3f4: ldr      x0, [x19, #0xf0]                         
+  fffffff008c7b3f8: cbz      x0, #0xfffffff008c7b404                  -> 0xfffffff008c7b404
+  fffffff008c7b3fc: bl       #0xfffffff008c94f28                      TansyFunctions::TansyFunctions+0x1f28
+  fffffff008c7b400: str      xzr, [x19, #0xf0]                        
+  fffffff008c7b404: ldp      x29, x30, [sp, #0x10]                    
+  fffffff008c7b408: ldp      x20, x19, [sp], #0x20                    
+  fffffff008c7b40c: retab                                             
+
+==== slot204: 0xfffffff008c7ae54..0xfffffff008c7af98 ====
+  fffffff008c7ae54: bti      c                                        
+  fffffff008c7ae58: pacibsp                                           
+  fffffff008c7ae5c: stp      x20, x19, [sp, #-0x20]!                  
+  fffffff008c7ae60: stp      x29, x30, [sp, #0x10]                    
+  fffffff008c7ae64: add      x29, sp, #0x10                           
+  fffffff008c7ae68: adrp     x0, #0xfffffff007e32000                  
+  fffffff008c7ae6c: add      x0, x0, #0xed0                           -> 0xfffffff007e32ed0  [0xfffffff007e32ed0]=0000000000000000 dec=0x0
+  fffffff008c7ae70: mov      w1, #0x110                               
+  fffffff008c7ae74: bl       #0xfffffff008c94e48                      TansyFunctions::TansyFunctions+0x1e48
+  fffffff008c7ae78: mov      x19, x0                                  
+  fffffff008c7ae7c: adrp     x20, #0xfffffff00ae73000                 
+  fffffff008c7ae80: add      x20, x20, #0x710                         -> 0xfffffff00ae73710  [0xfffffff00ae73710]=0000000000000000 dec=0x0
+  fffffff008c7ae84: mov      x1, x20                                  
+  fffffff008c7ae88: bl       #0xfffffff008c94ff8                      TansyFunctions::TansyFunctions+0x1ff8
+  fffffff008c7ae8c: adrp     x16, #0xfffffff007e2f000                 
+  fffffff008c7ae90: add      x16, x16, #0x178                         -> 0xfffffff007e2f178  [0xfffffff007e2f178]=0000000000000000 dec=0x0
+  fffffff008c7ae94: add      x16, x16, #0x10                          -> 0xfffffff007e2f188  [0xfffffff007e2f188]=8011377101c76d90 dec=0xfffffff008c7ad90
+  fffffff008c7ae98: mov      x17, x0                                  
+  fffffff008c7ae9c: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7aea0: pacda    x16, x17                                 
+  fffffff008c7aea4: str      x16, [x0]                                
+  fffffff008c7aea8: strh     wzr, [x0, #0x108]                        
+  fffffff008c7aeac: mov      x0, x20                                  
+  fffffff008c7aeb0: bl       #0xfffffff008c95158                      TansyFunctions::TansyFunctions+0x2158
+  fffffff008c7aeb4: mov      x0, x19                                  
+  fffffff008c7aeb8: ldp      x29, x30, [sp, #0x10]                    
+  fffffff008c7aebc: ldp      x20, x19, [sp], #0x20                    
+  fffffff008c7aec0: retab                                             
+  fffffff008c7aec4: bti      c                                        
+  fffffff008c7aec8: mov      x1, x0                                   
+  fffffff008c7aecc: adrp     x0, #0xfffffff007e32000                  
+  fffffff008c7aed0: add      x0, x0, #0xed0                           -> 0xfffffff007e32ed0  [0xfffffff007e32ed0]=0000000000000000 dec=0x0
+  fffffff008c7aed4: b        #0xfffffff008c94e48                      
+  fffffff008c7aed8: bti      c                                        
+  fffffff008c7aedc: pacibsp                                           
+  fffffff008c7aee0: stp      x20, x19, [sp, #-0x20]!                  
+  fffffff008c7aee4: stp      x29, x30, [sp, #0x10]                    
+  fffffff008c7aee8: add      x29, sp, #0x10                           
+  fffffff008c7aeec: mov      x19, x0                                  
+  fffffff008c7aef0: adrp     x20, #0xfffffff00ae73000                 
+  fffffff008c7aef4: add      x20, x20, #0x710                         -> 0xfffffff00ae73710  [0xfffffff00ae73710]=0000000000000000 dec=0x0
+  fffffff008c7aef8: mov      x1, x20                                  
+  fffffff008c7aefc: bl       #0xfffffff008c94ff8                      TansyFunctions::TansyFunctions+0x1ff8
+  fffffff008c7af00: adrp     x16, #0xfffffff007e2f000                 
+  fffffff008c7af04: add      x16, x16, #0x178                         -> 0xfffffff007e2f178  [0xfffffff007e2f178]=0000000000000000 dec=0x0
+  fffffff008c7af08: add      x16, x16, #0x10                          -> 0xfffffff007e2f188  [0xfffffff007e2f188]=8011377101c76d90 dec=0xfffffff008c7ad90
+  fffffff008c7af0c: mov      x17, x0                                  
+  fffffff008c7af10: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7af14: pacda    x16, x17                                 
+  fffffff008c7af18: str      x16, [x0]                                
+  fffffff008c7af1c: strh     wzr, [x0, #0x108]                        
+  fffffff008c7af20: mov      x0, x20                                  
+  fffffff008c7af24: bl       #0xfffffff008c95158                      TansyFunctions::TansyFunctions+0x2158
+  fffffff008c7af28: mov      x0, x19                                  
+  fffffff008c7af2c: ldp      x29, x30, [sp, #0x10]                    
+  fffffff008c7af30: ldp      x20, x19, [sp], #0x20                    
+  fffffff008c7af34: retab                                             
+  fffffff008c7af38: bti      c                                        
+  fffffff008c7af3c: pacibsp                                           
+  fffffff008c7af40: stp      x20, x19, [sp, #-0x20]!                  
+  fffffff008c7af44: stp      x29, x30, [sp, #0x10]                    
+  fffffff008c7af48: add      x29, sp, #0x10                           
+  fffffff008c7af4c: mov      x19, x0                                  
+  fffffff008c7af50: adrp     x20, #0xfffffff00ae73000                 
+  fffffff008c7af54: add      x20, x20, #0x710                         -> 0xfffffff00ae73710  [0xfffffff00ae73710]=0000000000000000 dec=0x0
+  fffffff008c7af58: mov      x1, x20                                  
+  fffffff008c7af5c: bl       #0xfffffff008c94ff8                      TansyFunctions::TansyFunctions+0x1ff8
+  fffffff008c7af60: adrp     x16, #0xfffffff007e2f000                 
+  fffffff008c7af64: add      x16, x16, #0x178                         -> 0xfffffff007e2f178  [0xfffffff007e2f178]=0000000000000000 dec=0x0
+  fffffff008c7af68: add      x16, x16, #0x10                          -> 0xfffffff007e2f188  [0xfffffff007e2f188]=8011377101c76d90 dec=0xfffffff008c7ad90
+  fffffff008c7af6c: mov      x17, x0                                  
+  fffffff008c7af70: movk     x17, #0xcda1, lsl #48                    
+  fffffff008c7af74: pacda    x16, x17                                 
+  fffffff008c7af78: str      x16, [x0]                                
+  fffffff008c7af7c: strh     wzr, [x0, #0x108]                        
+  fffffff008c7af80: mov      x0, x20                                  
+  fffffff008c7af84: bl       #0xfffffff008c95158                      TansyFunctions::TansyFunctions+0x2158
+  fffffff008c7af88: mov      x0, x19                                  
+  fffffff008c7af8c: ldp      x29, x30, [sp, #0x10]                    
+  fffffff008c7af90: ldp      x20, x19, [sp], #0x20                    
+  fffffff008c7af94: retab                                             

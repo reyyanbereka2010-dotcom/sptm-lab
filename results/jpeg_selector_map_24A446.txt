@@ -1,0 +1,35 @@
+# AppleJPEGDriverUserClient - IOExternalMethodDispatch2022 selector -> handler map
+#
+# Host-side static analysis only; no device interaction.
+# source : lab/kc/kernel-24A446.decompressed
+# table  : 0xfffffff007e2f7f8 (10 entries x 40 bytes)
+# decode : va = 0xfffffff007004000 + (word & 0xFFFFFFFF)  [dyld chained fixup;
+#          low 32 bits image-relative, hi32 is chain metadata]
+# tools  : lab/kc/jpeg_thunk_map.py, lab/kc/jpeg_selector_map.py
+#
+# Each thunk loads the delegate at [this+0xe0], the two struct pointers
+# from IOExternalMethodArguments ([args+0x30] in, [args+0x58] out), and
+# tail-calls the handler. Delegate unset => 0xe00002bc (NotOpen).
+#
+# window = thunk byte span, bounded by the NEXT thunk. The no-arg
+# selectors are short stubs while the struct selectors are longer (they
+# load both pointers), which independently corroborates the per-selector
+# shapes claimed in reports/jpeg_userclient_audit_24A446.md.
+
+sel  thunk                window  handler              documented shape
+---  -------------------  ------  -------------------  ---------------------------------
+0    0xfffffff008c7b618      12  0xfffffff008c6f9fc   no-args
+1    0xfffffff008c7b624      52  0xfffffff008c710b0   struct 88 in / 88 out
+2    0xfffffff008c7b658      12  0xfffffff008c6fa08   no-args
+3    0xfffffff008c7b664      52  0xfffffff008c72350   struct 88 in / 88 out -> startEncoder
+4    0xfffffff008c7b698      52  0xfffffff008c72764   struct 4096 / 4096
+5    0xfffffff008c7b6cc      52  0xfffffff008c71bb4   struct 4096 / 4096
+6    0xfffffff008c7b700      52  0xfffffff008c73268   struct 3488 / 3488 (async)
+7    0xfffffff008c7b734      52  0xfffffff008c72bc8   struct 3488 / 3488 (async)
+8    0xfffffff008c7b768      48  0xfffffff008c6ee64   4-byte struct in (poweron-gated)
+9    0xfffffff008c7b798     160  0xfffffff008c6eefc   no-args (poweron-gated)
+
+selectors resolved      : 10/10
+all handlers resolved   : True
+short stubs (<=16 B)    : [0, 2]
+full thunks (>=48 B)    : [1, 3, 4, 5, 6, 7, 8, 9]

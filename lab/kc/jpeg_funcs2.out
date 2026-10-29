@@ -1,0 +1,43 @@
+
+== func 0xfffffff008c7ad90 (fileoff 0x1c76d90)
+    d90: .word d503245f
+    d94: b 0xfff008c95008
+    d98: .word d503245f
+    d9c: .word d503237f
+    da0: .word a9be4ff4
+    da4: .word a9017bfd
+    da8: x29 = xzr + 0x10
+    dac: .word aa0003f3
+    db0: bl 0xfff008c95008
+    db4: x0 = adrp 0xfffffff007e32000
+    db8: x0 = x0 + 0xed0   ; -> 0xfffffff007e32ed0 (word=0000000000000000 dec=0x0)
+    dbc: .word aa1303e1
+    dc0: .word 52802202
+    dc4: .word a9417bfd
+    dc8: .word a8c24ff4
+    dcc: .word d50323ff
+    dd0: .word ca1e07d0
+    dd4: .word b6f00050
+    dd8: .word d4388e20
+    ddc: b 0xfff008c94e38
+    de0: .word d503245f
+    de4: .word aa0103e2
+    de8: .word aa0003e1
+    dec: x0 = adrp 0xfffffff007e32000
+    df0: x0 = x0 + 0xed0   ; -> 0xfffffff007e32ed0 (word=0000000000000000 dec=0x0)
+    df4: b 0xfff008c94e38
+    df8: .word d503245f
+    dfc: x0 = adrp 0xfffffff00ae73000
+    e00: x0 = x0 + 0x710   ; -> 0xfffffff00ae73710 (word=0000000000000000 dec=0x0)
+    e04: RET
+    e08: .word d503245f
+    e0c: .word d503237f
+    e10: .word a9bf7bfd
+    e14: x29 = xzr + 0x0
+    e18: x1 = adrp 0xfffffff007517000
+    e1c: x1 = x1 + 0xbc1   ; -> 0xfffffff007517bc1 (word=45504a656c707041 dec=0xfffffff07370b041)
+    e20: x2 = adrp 0xfffffff007e33000
+Traceback (most recent call last):
+  File "/Users/USER/sptm-lab/lab/kc/jpeg_funcs.py", line 136, in <module>
+    rn = int(rnp[1:])
+ValueError: invalid literal for int() with base 10: 'x2'

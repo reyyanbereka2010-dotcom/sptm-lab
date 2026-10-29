@@ -1,0 +1,17 @@
+{
+ "dart": "dart-ave",
+ "slices": [
+  {
+   "start": "0xf00000000",
+   "end": "0x1000000000"
+  }
+ ],
+ "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+ "prop": "dapf-instance-1",
+ "flags": [
+  1
+ ],
+ "perms": [
+  197376
+ ]
+}

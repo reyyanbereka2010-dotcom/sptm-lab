@@ -1,0 +1,2929 @@
+[SK] Unhandled synchronous exception taken from GL1
+[SK] Unhandled synchronous exception taken from GL0
+[TXM] Unhandled synchronous exception taken from GL0
+[SPTM] Synchronous exception taken while SP0 selected
+[SPTM Dispatch] Synchronous exception taken while SP1 selected
+[PANIC DURING BOOTSTRAP] 
+[SK BOOTSTRAP PANIC] 
+[SK HIB PANIC] SK panic during SPTM hibernation hook
+[SPTM] Synchronous exception taken from guest before XNU bootstrap
+[SPTM] Synchronous External Abort
+Assertion failed: %s, function %s, file %s, line %d.
+(null)
+fmt->flags & FLAG_HAS_PRECISION
+src/libc/stdio/format.c
+write_integer
+0123456789abcdef
+0123456789ABCDEF
+Security assertion failed: %s, function %s, file %s, line %d.
+(len) <= (dstlen)
+__vsnprintf_chk
+src/libc/stdio/vsnprintf.c
+__memcpy_chk
+src/libc/string/memcpy.c
+(smax) <= (obj_size)
+__memset_s_chk
+src/libc/string/memset_s.c
+__strlcpy_chk
+src/libc/string/strlcpy.c
+(!cpylen && !cpylen) || (cpylen == ~((size_t)0)) || !((uintptr_t)src < (uintptr_t)dst + cpylen && (uintptr_t)dst < (uintptr_t)src + cpylen)
+(len) <= (obj_size)
+__bzero_chk
+src/libc/strings/bzero.c
+stack check fail
+SPTM_UAT_ENDPOINT_INIT_STATE
+SPTM_UAT_ENDPOINT_DESTROY_STATE
+SPTM_UAT_ENDPOINT_MAP_TABLE
+SPTM_UAT_ENDPOINT_UNMAP_TABLE
+SPTM_UAT_ENDPOINT_MAP_BEGIN
+SPTM_UAT_ENDPOINT_MAP_CONTINUE
+SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_BEGIN
+SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_CONTINUE
+SPTM_UAT_ENDPOINT_UNMAP_BEGIN
+SPTM_UAT_ENDPOINT_UNMAP_CONTINUE
+SPTM_UAT_ENDPOINT_SET_CTX_ID
+SPTM_UAT_ENDPOINT_REMOVE_CTX_ID
+SPTM_UAT_ENDPOINT_GET_INFO
+SPTM_UAT_ENDPOINT_REVOKE_SAPT_MULTIPAGE
+VIOLATION_UAT_INVALID_SUBTYPE
+VIOLATION_UAT_INVALID_TYPE
+VIOLATION_UAT_ILLEGAL_STATE_OBJECT_TYPE
+VIOLATION_UAT_INVALID_ROOT_TABLE
+VIOLATION_UAT_ILLEGAL_OBJECT_STATE
+VIOLATION_UAT_INVALID_OBJECT_OFFSET
+VIOLATION_UAT_INVALID_CONTEXT_ID
+VIOLATION_UAT_INVALID_REFCNT
+VIOLATION_UAT_INVALID_VADDR
+VIOLATION_UAT_INVALID_PADDR
+VIOLATION_UAT_INVALID_PT_LEVEL
+VIOLATION_UAT_ILLEGAL_FW_TABLE
+VIOLATION_UAT_ILLEGAL_TTE
+VIOLATION_UAT_ILLEGAL_MAP_FOUND_OCCUPIED_PTE
+VIOLATION_UAT_ILLEGAL_UNMAP_FOUND_FREE_PTE
+VIOLATION_UAT_ILLEGAL_PAGE_TABLE
+VIOLATION_UAT_INVALID_NUM_SEGS
+VIOLATION_UAT_INVALID_SEGMENT
+VIOLATION_UAT_ILLEGAL_TTBAT_MAPPING
+VIOLATION_UAT_INVALID_NUM_MAPPINGS
+VIOLATION_UAT_ILLEGAL_PREPARE_FW_UNMAP
+VIOLATION_UAT_ILLEGAL_CACHED_MAPPING
+VIOLATION_UAT_ILLEGAL_CACHE_FLUSH
+VIOLATION_UAT_INVALID_CTX_ID
+VIOLATION_UAT_ILLEGAL_SET_CTX_ID
+VIOLATION_UAT_ILLEGAL_REMOVE_CTX_ID
+VIOLATION_UAT_ILLEGAL_TTBAT_LOCK
+VIOLATION_UAT_INVALID_INFO_TYPE
+VIOLATION_UAT_ILLEGAL_CONTINUE_FW_UNMAP
+VIOLATION_UAT_ILLEGAL_ACTIVE_CTX_ID
+VIOLATION_UAT_ILLEGAL_MAP_OPTION
+VIOLATION_UAT_ILLEGAL_HW_FW_PERMS
+VIOLATION_UAT_INVALID_MICROPPL_MAGIC_VALUE
+VIOLATION_UAT_SAPT_REVOKE_PAGE_WAS_PERM_NA
+VIOLATION_UAT_SAPT_REVOKE_FRAME_HELD_SHARED
+VIOLATION_UAT_SAPT_INVALID_REFCNT
+%s: FTE %p should be held exclusive by sptm_retype()
+perform_gmmu_tlbi_if_needed
+%s: Only CPU pages may need a GMMU TLBI on retype
+%s: Failed to verify TLBI
+uat_sync_outer_tlb_sapt_flush
+%s: error %d looking up %s
+uat_get_dt_prop
+%s: %s is not %zu bytes wide (%d)
+iommu-mapper,gfx
+sptm_uat_init_state
+uat.c
+sanitize_integer(ttbr1_root_table_paddr_U.UNSAFE_VALUE)
+%s: Non-zero root table paddr in state object %p %#llx
+sptm_uat_destroy_state
+state_object
+ttbr0_root_table_paddr
+ttbr0_refcnt
+ttbr1_root_table_paddr
+ttbr1_refcnt
+state_object->context_id
+sptm_uat_map_table
+*ttep
+prev_refcnt
+sptm_uat_unmap_table
+%s: Parent page table has a zero refcnt
+child_pt_paddr
+%s: Corrupted map_data, current segment greater than number of segments %p %zu %zu
+sptm_uat_map_continue
+%s: Invalid cur_seg_offset %zu %zu
+sptm_uat_prepare_fw_unmap_begin
+0x4B1D000000000003ULL
+uat_instance->handoff_region->micro_magic
+total_size
+sptm_uat_prepare_fw_unmap_continue
+%s: Corrupted prepare_fw_unmap_data, cur_mapping greater than num_mappings %p %zu %zu
+flush
+flush->flush_state
+sptm_uat_unmap_begin
+%s: Context ID not set despite cache flush maybe being needed
+sptm_uat_unmap_continue
+uat_instance->handoff_region->powered_off
+sptm_uat_set_ctx_id
+(&uat_instance->ttbat_lock)
+ttba0_entry
+ttba1_entry
+sptm_uat_remove_ctx_id
+flush_state
+%s: Valid context ID but the TTBAT already contains invalid entries %p %d
+%s: SAPT Revocation is not supported (no SAPT).
+sptm_uat_revoke_sapt_multipage
+sptm_uat_get_info
+uat_instance->mode
+%s: Could not get devicetree
+uat_is_enabled
+/arm-io/sgx
+%s: The /chosen devicetree node should always exist
+gpu-iouat
+%s: The `gpu-iouat` property should be %lu bytes not %d
+%s: new type not XNU_IOMMU
+uat_retype_in
+retype_params.type
+%s: retyping from XNU_IOMMU but not to XNU_DEFAULT %s
+uat_retype_out
+%s: UAT Dekker lock acquisition timed out after %llu ns (spun for %llu cycles)
+uat_dekkerlock_lock
+%s: UAT Dekker gate acquisition timed out after %llu ns (spun for %llu cycles)
+uat_dekker_gate_lock
+UAT Global
+%s: uat_instance is NULL
+uat_bootstrap_parse_dt
+%s: error %d looking up /arm-io/sgx
+agx-address-space-mgmt-mode
+issue-gmmu-tlbis-at-retype
+verify-gmmu-tlbis-at-sync
+gmmu-tlbi-verification-reg
+%s: verify-gmmu-tlbis-at-sync is enabled but gmmu-tlbi-verification-reg is not set
+%s: The GMMU TLBI verification register should be 8B-aligned
+gmmu-tlbi-verification-bit
+%s: gmmu-tlbi-verification-bit (%llu) is unset or out of range [0, 63]
+gfx-shared-region-base
+gfx-shared-region-size
+%s: The ASC carveout region is smaller than a page in size or not a multiple of the SPTM_PAGE_SIZE %llu
+gfx-shared-l2-region-base
+gfx-shared-l2-region-size
+%s: The TTBR1 shared L2 region size (0x%llx) is not equal to the SPTM_PAGE_SIZE
+gpu-region-base
+gpu-region-size
+%s: The TTBAT is smaller than a page in size or not a multiple of the SPTM_PAGE_SIZE %llu
+gfx-handoff-base
+gfx-handoff-size
+%s: The Handoff region is smaller than a page in size or not a multiple of the SPTM_PAGE_SIZE %llu
+%s: error %d looking up /defaults
+uat-enforce-gpu-carveout
+%s: uat-enforce-gpu-carveout is not %zu bytes wide (%d)
+uat-vaddr-size
+%s: uat-vaddr-size is %zu bytes wide (%d)
+%s: Invalid vaddr size specified in device tree (%d). Valid values are %d to %d inclusive
+uat-segment-limit
+uat-mapping-limit
+-shared-ro
+-shared-rw
+%s-data%s-base
+%s: The %s data%s segment base(%#llx) is not page-aligned
+uat_register_gfx_data_segment
+%s-data%s-size
+%s: The %s data%s segment size(%#llx) is not a multiple of the page size
+uat_atomically_change_subtype
+uat_page_paddr
+old_subtype
+new_subtype
+uat_state_get_root_table_paddr
+%s: %d is not a valid UAT state object type when getting TTBR%d
+uat_state_set_root_table_paddr
+uat_walk_tables
+root_table_paddr
+%s: Invalid UAT mode found %llu
+uat_get_table_ttep
+%s: Found an unmanaged page table which should not be possible; page table corruption? table_paddr(%#llx) vaddr(%#llx) level(%u)
+%s: Invalid page table level specified %#llx %u.
+uat_vaddr_tt_index
+%s: Attempted a TLB flush on a TTBR%d address but UAT state object type %d has no TTBR%d
+issue_tlbi_by_addr
+%s: Copying segments into %p will overflow the state object page %zu
+uat_copy_segments_locally
+uat_validate_map_segment
+segment
+segment->start_paddr
+segment->num_mappings
+seg_size
+last_paddr
+uat_map_segment
+cur_vaddr
+*ptep
+cur_paddr
+uat_instance->ttbat_region.paddr
+hw_fw_perms_to_dprr_index
+fw_write
+fw_read
+hw_write
+hw_read
+lut_index
+%s: Corrupted unmap_data, current segment greater than number of segments %p %zu %zu
+uuc_segment_walker
+uat_validate_unmap_segment
+segment->start_vaddr
+uuc_unmap_pte_update
+%s: Provided CTXID %d does not fit in the ASID field
+tlbi_info_for_tlbi_asid
+%s: Attempted a TLB Invalidate by ASID on a UAT state object with type %d
+issue_tlbi_by_asid
+%s: invalid context ID %p %u
+%s: Execution Modes cannot be supported by more than one domain
+populate_execution_modes
+%s: Invalid Execution Mode permissions for type %s
+populate_overlay_indices
+%s: Invalid permissions found for the PAPT mapping (type_id = %d)
+AAPL,phandle
+%s: didn't skip late PIO lockdown for non cluster master.
+cpu_lock_system_registers
+configure_late_apple_regs
+die-id
+%s: unsupported entry, bind: %d
+sptm_fixup
+%s: unsupported auth_rebase key %d
+%s: fixup ptr format is unsupported %d
+SPTMDebug
+BootKC-rs
+AuxKC-ro
+AuxKC-rx
+sptm_register_cpu
+sptm_init.c
+physical_id
+sptm_n_cpus
+%s: CPU not found in the device tree %p
+%s: Error looking up image region
+sptm_slide_region
+target_papt_start
+%s: Number of supported PAPT ranges has been exhausted
+sptm_cpu_id
+sptm_output_area
+%s: Logical ID for cpu %p (%d) does not match array index %d
+%s: Scratch page not configured for cpu %p (ID %d)
+random-seed
+cl4-entropy
+%s: Not enough SK entropy
+sptm_init
+SPTM-rw
+TXM-bx
+TXM-rw
+TXM-le
+BootKC-bx
+BootKC-rw
+BootKC-le
+AuxKC-rw
+AuxKC-le
+TrustCache
+CL4-rx
+CL4-ro
+CL4-rw
+CL4-le
+CL4-dummypage
+RAMDisk
+RTBuddySeg
+SEPFW
+SEPPatches
+uStuff
+preoslog
+ExclaveOSIntegrityCatalog
+ExclaveOSTrustCache
+PHYS_SLIDE
+slide
+CL4-entry
+CL4-virt
+TXM-entry
+TXM-virt
+BootKC-entry
+BootKC-virt
+exclaves-enabled
+POE2 is disabled.
+Starting SK...
+Starting TXM...
+SK bootstrap complete.
+%s: TXM not yet fixed up
+sptm_init_txm_bootstrap_complete
+TXM bootstrap complete.
+Bootstrapping XNU...
+%s: Too many handoff pages!
+sptm_resume_cpu
+%s: DT memory-map is NULL
+init_get_image_region
+%s: error %d looking up image region '%s'
+%s: error %d looking up chosen/memory-map
+init_dt
+validate_papt_address_range
+base_addr
+copy_and_clear_random_seed
+%s: Error looking up /chosen/%s
+%s: random-seed (%p) size mismatch (%d) or NULL
+kernel-ctrr-to-be-enabled
+%s: unexpected size %xu for bool property 'kernel-ctrr-to-be-enabled'
+sptm_determine_kernel_ctrr
+%s: BootKC rs region does not fit xnu_ro_data (needed: %zu, have: %zu)
+init_xnu_ro_data
+%s: xnu ro pagetables don't begin on page boundary
+%s: xnu ro pagetables don't end on page boundary
+%s: %s not fully within BootKC ro region
+xnu_el2_exception_vector
+xnu_exc_return_handler
+xnu_ctrr_dispatch_table
+xnu_ro_pagetables_begin
+xnu_ro_pagetables_end - 1
+internal-isa-vm-allowed
+/chosen/asmb
+lp-sip0
+%s: unexpected size %u for property '%s'
+sptm_allow_vm_isa_internal_guests
+internal-use-only-unit
+sptm_is_iuou_or_iuos_device
+/chosen/manifest-properties
+%s: init_get_image_region returned NULL for a non-optional region
+validate_region_order
+%s: region '%s' beginning [%p] or end [%p] is invalid
+%s: region '%s' [%p-%p] not immediately after region '%s' [ending at %p]
+%s: CTRR-A already enabled! %#llx
+ctrr_lock_boot
+SPTM_CPUTRACE_ENDPOINTID_IS_MODE
+SPTM_CPUTRACE_ENDPOINTID_PA_CRV_ADDR
+SPTM_CPUTRACE_ENDPOINTID_PA_CRV_SIZE
+SPTM_CPUTRACE_ENDPOINTID_PA_SET_BASE
+SPTM_CPUTRACE_ENDPOINTID_PA_START
+SPTM_CPUTRACE_ENDPOINTID_PA_STOP
+SPTM_CPUTRACE_ENDPOINTID_VA_FRM_LOCK
+SPTM_CPUTRACE_ENDPOINTID_VA_FRM_UNLOCK
+SPTM_CPUTRACE_ENDPOINTID_VA_INIT
+SPTM_CPUTRACE_ENDPOINTID_VA_DEINIT
+SPTM_CPUTRACE_ENDPOINTID_VA_SET_BASE
+SPTM_CPUTRACE_ENDPOINTID_VA_START
+SPTM_CPUTRACE_ENDPOINTID_VA_STOP
+CPUTRACE
+VIOLATION_CPUTRACE_MODE_MISMATCH
+VIOLATION_CPUTRACE_STRM_BASE
+VIOLATION_CPUTRACE_PA_BUFFER
+VIOLATION_CPUTRACE_VA_REGION
+VIOLATION_CPUTRACE_VA_FRAME
+VIOLATION_CPUTRACE_VA_BUFFER
+VIOLATION_CPUTRACE_VA_TYPE
+VIOLATION_CPUTRACE_VA_UNMAPPED
+VIOLATION_CPUTRACE_VA_RACE
+VIOLATION_CPUTRACE_VA_INITIALIZED
+VIOLATION_CPUTRACE_VA_DEINITIALIZED
+%s: clusters not deinitialized before hibernating.
+sptm_cputrace_hib_wake
+%s: cluster not deinitialized before hibernating.
+sptm_cputrace_set_base
+cputrace.c
+cputrace_mode_bits()
+sptm_cputrace_start
+sptm_cputrace_stop
+sptm_cputrace_va_frame_lock
+(&cputrace_instance->va_guard)
+cputrace_instance->initialized_count
+sptm_cputrace_va_frame_unlock
+va_region_id
+frame_vaddr
+sptm_cputrace_va_init
+cputrace_get_cluster_id()
+%s: assert '!__builtin_add_overflow(cputrace_instance->initialized_count, 1, &cputrace_instance->initialized_count)' failed.
+sptm_cputrace_va_deinit
+%s: assert '!__builtin_sub_overflow(cputrace_instance->initialized_count, 1, &cputrace_instance->initialized_count)' failed.
+sptm_cputrace_va_set_base
+sptm_cputrace_va_start
+sptm_cputrace_va_stop
+%s: carveout_nb_frames %#llx %#llx does not fit in an unsigned int.
+cputrace_bootstrap
+cputrace_get_carveout_size_mib
+apt-carveout-size-mb
+cputrace_va_locked_frame_lock
+frame_paddr
+new_frame_paddr
+cputrace_va_locked_region_add
+%s: assert '(!region_start) == (!region_size)' failed.
+%s: assert '!(region_start & SPTM_PAGE_MASK)' failed.
+%s: assert '!(region_size & SPTM_PAGE_MASK)' failed.
+%s: assert '!__builtin_add_overflow(region_start, region_size, &region_end)' failed.
+region_start
+region_size
+%s: assert '!__builtin_add_overflow(region_size, SPTM_PAGE_SIZE, &region_size)' failed.
+cputrace_va_locked_region_remove
+%s: assert 'region_size >= SPTM_PAGE_SIZE' failed.
+cputrace_va_locked_frame_unlock
+%s: assert 'cluster_id < CPUTRACE_NB_CLUSTERS' failed.
+cputrace_get_cluster_id
+%s: Error getting SecureDT
+hib_bootstrap_determine_support
+/hibernate
+%s: Number of hibernation segments passed by iBoot is larger than NUM_HIBSEGINFO_SEGMENTS %zu
+%s: address (%#llx) or size (%zu) of iBoot loaded range is not page aligned
+hib_bootstrap_register_iboot_loaded_range
+%s: Reached the maximum number of iBoot loaded ranges %d (%#llx %zu)
+chosen/hibernation
+/Library/Caches/com.apple.xbs/0208AC2F-7AB9-4D84-A3C6-2BF5A5ED7872/TemporaryDirectory.6Os0u7/Sources/SPTM/sptm/core/sptm_hibentry.c
+chosen/hibernation node not found in DT for key
+key has unexpected size
+key property found but key is NULL
+key not found in DT
+key is all-zero
+%s: %s:%u: %s (%#llx/%s)
+hib_sptm_panic_func
+SPTM-ro
+SPTM-rm
+SPTM-le
+BootKC-ro
+TXM-ro
+%s: Error looking up /hibernate
+hib_bootstrap_cold
+%s: Error looking up /hibernate/hmac-reg-base
+%s: hmac-reg-base (%p) size mismatch (%d) or NULL
+/chosen/hibernation
+key-exclave-entropy
+%s: dt /chosen/hibernation/key-exclave-entropy length mismatch (%zu != %zu)
+%s: SK_HIB_patchup() returned error (%llu)
+hib_bootstrap_patchup
+%s: SPTM HIB: Seed and Keys for key0 haven't been programmed yet
+compute_hardware_hmac
+%s: SPTM HIB: Error occurred while hashing data, IRQ: %#x
+sptm_hib_begin
+sptm_hibentry.c
+is_hib_supported()
+interrupts_enabled()
+%s(%s:%d) - scratch_io_buffer_pages[%d](%#llx), fte(%p), fte->type(%s)
+%s: Hibernation is supported, but there's no hibernation segments. That shouldn't be possible.
+%s: SK_HIB_start() returned error (%llu)
+%s: Invalid current hibseg %zu
+sptm_hib_hash_hibseg_page
+%s: The current hibseg page is out of the bounds of the hibernation segment %d %d %d
+%s: Found non-DRAM hibernation segment page %#llx
+%s: attempting to hibernate immutable page %p
+sptm_hib_hash_page
+%s: SK_HIB_finish() returned error (%llu)
+sptm_hib_finalize_sk
+%s: Finalizing the image but the SHA context is not set correctly %d.
+sptm_hib_finalize_image
+sptm_hib_verify_hash_non_wired_page
+%s: Somehow we're in the verify non-wired mem state, but the SHA context isn't correct %d
+sptm_hib_verify_finalize_non_wired_hash
+%s: region marked as both needing hibernation and forbidden for write during hib restore: addr %p, size %zu, wimg %#x
+parse_hibernate_io_ranges
+%s: Attempted to register more than %d pmap-io-ranges as needing hibernating. The MAX_HIB_IO_RANGES limit probably needs increasing.
+%s: Attempted to register a managed memory region as an IO range that needs to be hibernated %p %p
+%s: Attempted to register an unaligned IO range that needs to be hibernated %p %p
+%s: %p length is greater than the maximum allowed for a 32-bit integer (%llu)
+hib_init_sha_context
+%s: Unexpected current SHA context type %d %d
+hib_acquire_state
+&hib_state.current_state
+HIB_STATE_LOCKED
+hib_release_state
+%s: Found SK-owned memory in non-wired memory
+hib_copy_and_hash_page
+%s: SK_HIB_encrypt(0x%llu) returned error (%llu)
+hib_mark_page_as_hibernated
+old_flags
+validate_page
+hib_enforce_required_mem_was_hibernated
+was_hibernated
+iboot_loaded_range
+range
+range->first_page
+range->page_count
+last_page
+range->next_page_to_hash
+SPTM_NVME_ENDPOINTID_ENABLE_CG
+SPTM_NVME_ENDPOINTID_MAP_PAGES
+SPTM_NVME_ENDPOINTID_UNMAP_PAGES
+SPTM_NVME_ENDPOINTID_INIT
+SPTM_NVME_ENDPOINTID_ADMIN_QUEUE_REGS
+SPTM_NVME_ENDPOINTID_IOQA_REG
+SPTM_NVME_ENDPOINTID_IOSQ_REG
+SPTM_NVME_ENDPOINTID_IOCQ_REG
+SPTM_NVME_ENDPOINTID_SHA_REG
+SPTM_NVME_ENDPOINTID_SET_SQ_ENTRY
+VIOLATION_NVME_INVALID_QID
+VIOLATION_NVME_INVALID_CID
+VIOLATION_NVME_INVALID_QTAIL
+VIOLATION_NVME_INVALID_PAGE_COUNT
+VIOLATION_NVME_INVALID_NVME_PAGE
+VIOLATION_NVME_INVALID_NLB
+VIOLATION_NVME_ILLEGAL_CALL
+VIOLATION_NVME_ILLEGAL_CID_STATE_TRANSITION
+VIOLATION_NVME_ILLEGAL_QTAIL_STATE_TRANSITION
+VIOLATION_NVME_ILLEGAL_FUNC_CALL_STATE
+VIOLATION_NVME_ILLEGAL_QUEUE_ADDRESS
+VIOLATION_NVME_ILLEGAL_QUEUE_LENGTH
+VIOLATION_NVME_ILLEGAL_NVMe_QUEUEING_PROTOCOL_VERSION
+VIOLATION_NVME_ILLEGAL_NVMe_QUEUE_ENTRIES_MISMATCH
+VIOLATION_NVME_ILLEGAL_ANS_SHA_ADDRESS
+VIOLATION_NVME_ILLEGAL_ANS_SHA_PACKED_WRITES_CONFIG
+VIOLATION_NVME_ILLEGAL_ANS_SHA_BUFFER_SIZE
+VIOLATION_NVME_ILLEGAL_SEG_COUNT
+VIOLATION_NVME_ILLEGAL_HIBERNATION_QUEUE_LATCH
+%s: Zero TCB entries per queue is not supported
+nvme_bootstrap
+%s: Too many TCB entries per queue:%u
+%s: iommu_bootstrap_alloc_frames() returns 0
+sptm_nvme_map_pages
+nvme.c
+&nvme_instance->cid_mode[c_id]
+CID_EMPTY
+CID_BUSY
+%s: TCB entry %d is not invalidated in DRAM for qid %d cid %d
+%s: TCB entry: %d NLB is not zero
+%s: Both WR bits are set !
+seg_cnt
+template->NLB
+sptm_nvme_unmap_pages
+(nvme_cid_mode_t)(((uint8_t)(q_id) << 4) | CID_FILLED_q)
+(nvme_cid_mode_t)(((uint8_t)(q_id) << 4) | CID_FILLED_RETRY_q)
+%s: SET_SQ_ENTRY called in linear queueing mode
+sptm_nvme_set_sq_entry
+(nvme_cid_mode_t)(((uint8_t)(q_id) << 4) | CID_SHADOW_q)
+&nvme_instance->qtail_state[q_id][q_tail]
+QTAIL_LIVE
+QTAIL_BUSY
+%s: CID %u already mapped to slotID %u
+sptm_nvme_bar_admin_queue_regs
+&nvme_instance->func_state[4]
+FUNC_CALLABLE
+FUNC_BUSY
+%s: AQA doesnt match the previously cached value !
+sptm_nvme_bar_ioqa_reg
+&nvme_instance->func_state[5]
+%s: IOQA doesnt match the previously cached value !
+sptm_nvme_bar_iosq_reg
+&nvme_instance->func_state[6]
+sptm_nvme_bar_iocq_reg
+&nvme_instance->func_state[7]
+%s: ANS SHA flag was not set
+sptm_nvme_ans_sha_reg
+&nvme_instance->func_state[8]
+validate_nvme_call_allowed
+nvme_instance->allowed_functions
+%s: Could not find /defaults
+read_edt_properties
+nvme-iboot-sptm-security
+%s: Could not find /arm-io/ans
+nvme-secure-bar
+nvme-secure-reg-layout
+nvme-linear-sq
+nvme-prp-flush-wa
+nvme-queue-entries
+%s: Couldn't find nvme-queue-entries
+nvme-tl-wa
+nvme-vdma-wa
+%s: Could not find /arm-io/ans.reg
+%s: /arm-io/ans.reg bad size
+%s: Unexpected ANS register size
+nvme-num-sl
+%s: Could not find nvme-num-sl
+nvme-ans-sha-present
+chosen/carveout-memory-map
+region-id-%d
+%s: Unexpected size of region id %d
+validate_qid
+nvme_validation.h
+validate_cid
+validate_nvme_page
+%s: f2h and h2f bits are set !
+invalidate_tcb_entry
+%s: ANS invalidation failed with state: %u
+validate_qtail
+qTail
+validate_nvme_queue_entries
+queue_entries
+validate_nvme_protocol_version
+protocol_version
+validate_nvme_queue_len
+nvme_queue_len
+validate_nvme_queue_addr
+nvme_queue_addr
+validate_nvme_sha_buffer_size
+nvme_ans_sha_buffer_size
+validate_nvme_sha_base_addr
+nvme_ans_sha_addr
+validated_nvme_ans_sha_addr
+enforce_no_hib_latch
+validate_nvme_sha_packed_write_config
+packed_writes_config
+/chosen/lock-regs
+%s: /chosen/lock-regs not found
+ctrr_amcc_find_lock_group_data
+amcc-ctrr-a
+assert_ctrr_group_region_unlocked
+%s: lock group %u %s region has been locked unexpectedly (write_disabled=%d locked=%d)
+assert_amcc_cache_disabled
+%s: AMCC cache enabled unexpectedly: lock_group=%u aperture=%u plane=%u addr=%#llx read=%#x masked=%#x expected=%#x
+%s: Malformed %s memory region %p %p
+ctrr_map_lock_group
+%s: /chosen/lock-regs/%s not found
+ctrr_dt_get_lock_group
+aperture-count
+%s: %s %s %u exceeds maximum %u
+aperture-size
+%s: %s have %u apertures, but 0 size
+plane-count
+plane-stride
+%s: %s plane-count (%u) > 1, but stride is 0/missing
+%s: %s aperture-size (%#x) is insufficent to cover plane-count (%#x) of plane-stride (%#x) bytes
+aperture-phys-addr
+%s: %s missing required %s
+%s: %s aperture-phys-addr size (%#x) != (aperture-count (%#x) * PA size (%#zx) = %#lx)
+cache-status
+%s: Could not find required property '%s'
+ctrr_dt_get_uint32
+%s: Found unexpected size for property %s %u
+%s-reg-offset
+%s-reg-mask
+%s-reg-value
+%s: /chosen/lock-regs/%s/%s not found
+ctrr_dt_get_lock_type
+page-size-shift
+lower-limit
+upper-limit
+enable
+write-disable
+CTRR-A
+%s: /chosen/lock-regs not found (your iBoot or EDT may be too old)
+ctrr_dt_get_memcache_enable_status
+early-memcache-enable
+ctrr_dt_get_force_flush_offset
+force-flush-offset
+acquire_uat_state_object
+uat_validation.c
+state_object_handle
+offset
+uat_instance->state_object_size
+*iommu_frame_tsd(state_object_handle)
+state_object->type
+allowed_types
+&state_object->current_state
+expected_state
+UAT_STATE_LOCKED
+release_uat_state_object
+acquire_uat_translation_table
+*iommu_frame_tsd(pt_paddr)
+expected_subtype
+validate_uat_table_descriptor_level
+validate_uat_vaddr_range
+ttbr_index
+_range_start
+_range_size
+validate_uat_context_id
+context_id
+validate_uat_get_info_type
+info_type
+acquire_uat_segments_page
+segments_page
+validate_uat_segment_number
+num_segments
+validate_uat_map_options
+map_options
+%s: Accessing Shared Mode global data outside Shared Mode
+uat_shared_mode_global_data
+%s: Accessing Private Mode global data outside Private Mode
+uat_private_mode_global_data
+uat_validate_paddr
+uat_utils.h
+((-1UL) >> (64 - (40)))
+(0x0)
+SPTM PANIC:
+PANIC_BUF_SIZE(%u) and CONSISTENT_DEBUG_PANIC_LEN(%zu) is less than panic_string_buf size(%d)
+TRUNCATED ORIGINAL PANIC:
+SPTM PANIC:
+[SPTM]: somehow a violation was triggered in early boot. That shouldn't be possible, %s: %s
+[SPTM] %s: %s
+dart_check_restrictions
+dart_common.c
+metadata->iommu_id
+iommu
+metadata->dva_base
+range_base_paddr
+device_type
+dart-mapper
+%s: SID missing or invalid size for dart-mapper
+dart_register_iommu_restriction
+%s: SID %x out of range
+%s: dart-id missing or invalid size for dart-mapper
+%s: DART id %x out of range
+%s: dart is missing the "compatible" property for dart-mapper
+dart,gen3
+dart,t8020
+dart,t6000
+%s: Unable to set up DART restriction for unsupported DART type "%s"
+dart_compatible_to_iommu_id
+SPTM_SART_SET_STATE
+SPTM_SART_MAP_REGION
+SPTM_SART_UNMAP_REGION
+VIOLATION_SART_INVALID_PT
+VIOLATION_SART_INVALID_PADDR
+VIOLATION_SART_INVALID_N_OPS
+VIOLATION_SART_INVALID_SIZE
+VIOLATION_SART_INVALID_PERM
+VIOLATION_SART_INVALID_OPTIONS
+VIOLATION_SART_ILLEGAL_STATE
+VIOLATION_SART_NO_SPACE
+VIOLATION_SART_ILLEGAL_MAP
+VIOLATION_SART_ILLEGAL_UNMAP
+VIOLATION_SART_CPU_RACE
+VIOLATION_SART_INVALID_CONFIG
+VIOLATION_SART_POWER
+VIOLATION_SART_INVALID_STATE
+sptm_sart_unmap_region
+sart.c
+%s: Invalid SART version %d from EDT
+sart_bootstrap
+%s: error %d looking up '%s'
+sart_bootstrap_parse_edt
+arm-io/sart-ans
+%s: error %d looking up '%s' - SPTM/EDT misconfiguration
+sart-version
+sart-ans/sart-version
+%s: DT property '%s' has illegal size %zu
+sart-throttle-version
+sart-ans/sart-throttle-version
+sart-throttle-offset
+sart-ans/sart-throttle-offset
+sart-throttle-disable
+power-canary-offset
+sart-ans/regs
+%s: Illegal SART Register Size %d
+%s: %s: invalid papt returned by iommu_bootstrap_register_io_range
+sart-ans/power-canary-offset
+exclusive-bounds
+validate_sart_address_range
+sart_validation.h
+validate_size
+maximum
+enforce_paddr_managed
+sptm_internal.h
+validate_sart_mapping_perms
+sart_instance->iommu_instance.iommu_id
+perms
+validate_sart_mapping_options
+sart_instance_acquire
+(&sart_instance->mtx_guard)
+%s: overflow
+sart_assert_power_canary
+sart_add_region
+region_id
+%s: n_region overflow
+sart_instance_release
+%s: Invalid SART size region %d
+sart_get_registers
+%s: Invalid SART offset %x
+sart_read_reg
+%s: n_region underflow
+sart_remove_region_cache
+%s: Invalid Region ID %d
+sart_remove_region_hw
+%s: could not zero sart region
+sart_write_reg
+%s: power canary underflow
+sart_deassert_power_canary
+sart_instance->powerCanaryRefCnt
+validate_sart_state
+%s: Invalid bootloader mapping covers managed memory %llx
+sart_bootstrap_register_bootloader_mappings
+%s: Sart invalid throttle regs.
+sart_sanity_check_throttles
+%s: Sart invalid throttle cfg [%d] = 0x%x
+sart_set_registers
+SPTM-exception
+BootKC-exception
+TXM-exception
+EXEC_MODE_SPTM_DEFAULT
+EXEC_MODE_SK_DEFAULT
+EXEC_MODE_TXM_DEFAULT
+EXEC_MODE_XNU_DEFAULT
+EXEC_MODE_XNU_ROZONE_RW
+EXEC_MODE_XNU_USER_DEFAULT
+EXEC_MODE_XNU_USER_JIT_RW
+EXEC_MODE_XNU_USER_TPRO_RW
+SPTM_T8110_DART_MAP_TABLE
+SPTM_T8110_DART_UNMAP_TABLE
+SPTM_T8110_DART_MAP
+SPTM_T8110_DART_UNMAP
+SPTM_T8110_DART_POWERDOWN
+SPTM_T8110_DART_POWERUP
+SPTM_T8110_DART_INIT
+SPTM_T8110_DART_DISABLE_TRANSLATION
+SPTM_T8110_DART_ENABLE_TRANSLATION
+SPTM_T8110_DART_CLEAR_ERR
+SPTM_T8110_DART_CLEAR_PERF_INTERRUPTS
+SPTM_T8110_DART_CLEAR_ALL_INTERRUPTS
+SPTM_T8110_DART_QUERY_TLB
+SPTM_T8110_DART_SET_SMMU_WINDOW
+SPTM_T8110_DART_READ_SMMU_STT_INDEX
+SPTM_T8110_DART_CLAMP_TLIMITS
+SPTM_T8110_DART_CLEAR_EXCEPTION
+SPTM_T8110_DART_DISABLE_ALL_INTERRUPTS
+SPTM_T8110_DART_SK_TLBI_REQUEST
+SPTM_T8110_DART_SK_TLBI_BARRIER
+SPTM_T8110_DART_SK_POWER_ASSERT
+SPTM_T8110_DART_SK_POWER_RELEASE
+t8110dart
+VIOLATION_T8110_DART_RACE
+VIOLATION_T8110_DART_SID_RACE
+VIOLATION_T8110_DART_INVALID_RETYPE_NEW_TYPE
+VIOLATION_T8110_DART_INVALID_LEVEL
+VIOLATION_T8110_DART_INVALID_RETYPE_LEVEL
+VIOLATION_T8110_DART_INVALID_TSD_LEVEL
+VIOLATION_T8110_DART_INVALID_DART_ID
+VIOLATION_T8110_DART_INVALID_RETYPE_DART_ID
+VIOLATION_T8110_DART_INVALID_TSD_DART_ID
+VIOLATION_T8110_DART_INVALID_SID
+VIOLATION_T8110_DART_INVALID_RETYPE_SID
+VIOLATION_T8110_DART_INVALID_TSD_SID
+VIOLATION_T8110_DART_INVALID_NBYTES
+VIOLATION_T8110_DART_INVALID_MAP_OPTION
+VIOLATION_T8110_DART_INVALID_DVA
+VIOLATION_T8110_DART_INVALID_DVA_END
+VIOLATION_T8110_DART_INVALID_FTE_TYPE
+VIOLATION_T8110_DART_INVALID_TARGET_LEVEL_TTE
+VIOLATION_T8110_DART_INVALID_INTERMEDIATE_LEVEL_TTE
+VIOLATION_T8110_DART_INVALID_PTE_REMAP
+VIOLATION_T8110_DART_PROT_MISMATCH
+VIOLATION_T8110_DART_INVALID_DART_INSTANCE
+VIOLATION_T8110_DART_INVALID_POWER_STATE
+VIOLATION_T8110_DART_INVALID_ERR_MASK
+VIOLATION_T8110_DART_INVALID_HARDWARE_VERSION
+VIOLATION_T8110_DART_INVALID_SMMU_WINDOW
+VIOLATION_T8110_DART_INVALID_STT_DEPTH
+VIOLATION_T8110_DART_INVALID_STT_INDEX
+VIOLATION_T8110_DART_FREE_TABLE_IN_USE
+VIOLATION_T8110_DART_UNPERMITTED_TLIMIT_CLAMP
+VIOLATION_T8110_DART_MULTIPLE_MAP_TABLE
+VIOLATION_T8110_DART_SID_ACCESS_DENIED
+VIOLATION_T8110_DART_INVALID_SK_POLLER
+VIOLATION_T8110_DART_INVALID_ADDRESS
+VIOLATION_T8110_DART_INVALID_PTE
+VIOLATION_T8110_DART_INVALID_MAPPING
+VIOLATION_T8110_DART_INVALID_UNMAP
+VIOLATION_T8110_DART_INVALID_TLB_OP_INDEX
+VIOLATION_T8110_DART_PS_WR_DIS_RACE
+VIOLATION_T8110_DART_SID_TRANSLATION_DISABLED
+VIOLATION_T8110_DART_UNGANG_GAPF_RACE
+/Library/Caches/com.apple.xbs/0208AC2F-7AB9-4D84-A3C6-2BF5A5ED7872/TemporaryDirectory.6Os0u7/Sources/SPTM/sptm/iommu/dart/t8110dart.c
+%s(%s:%d) - new_type(%s)
+t8110dart_retype_in
+t8110dart.c
+dart_id
+%s: dart %s:%s:%d: %s == NULL
+outargsp
+%s: dart %s:%s:%d: alloc size must be greater than 0
+t8110dart_bootstrap_allocate
+%s: dart %s:%s:%d: allocation requests must not have a size greater than one page (%#llx)
+t8110dart_bootstrap_tz
+state
+entry
+inclusive-tz-range
+%s: dart %p (%s:%u): TZ select greater than max
+%s: dart %p (%s:%u): TZ config greater than max
+%s: dart %p (%s:%u): Disabled TZT region %u invalid %#x %#x %#x
+%s: dart %p (%s:%u): Enabled TZT region %u invalid %#x %#x %#x
+t8110dart_bootstrap_sid
+%s: dart %p (%s:%u): SID %u is greater than the maximum
+%s: dart %p (%s:%u): SID 0 is invalid with Dynamic SID Assignment
+apf-bypass
+%s: dart %p (%s:%u): APF bypass and Dynamic SIDs are mutually exclusive
+%s: dart %p (%s:%u): overflow
+vm-base
+%s: dart %p (%s:%u): vm-base-%u must be of size %zu
+vm-size
+%s: dart %p (%s:%u): vm-size-%u must be of size %zu
+%s: dart %p (%s:%u): %hu: Per-SID vm-base/vm-size override not supported for this class of DART
+%s: dart %p (%s:%u): SID %u: per-sid vm-base/vm-size override unsupported for Dynamic SID Assignment
+%s: dart %p (%s:%u): Per-SID (%u) vm-base/vm-size override may increase VM limits
+%s: dart %p (%s:%u): Per-SID (%u) vm-size must be within global range
+%s: dart %p (%s:%u): SID %u end page %llu is greater than maximum
+bypass
+%s: dart %p (%s:%u): Invalid SID (%u) configured as bypass
+%s: dart %p (%s:%u): SID %u: remap and bypass are mutually exclusive 
+%s: dart %p (%s:%u): SID %u: remap and translation are mutually exclusive 
+pt-region
+%s: dart %p (%s:%u): pt-region-%d incorrectly sized
+%s: dart %p (%s:%u): SID %u: page table carveout not page-aligned
+%s: dart %p (%s:%u): SID %u: page table carveout size not page-aligned
+%s: dart %p (%s:%u): carveout pages %zu must be < %u
+%s: dart %p (%s:%u): %s: invalid papt returned by iommu_bootstrap_register_io_range
+real-time
+%s: dart %p (%s:%u): Cannot specify Per-SID (%u) realtime with global realtime
+t8110dart_bootstrap_sids
+sid-count
+%s: dart %p (%s:%u): sid-count %u is greater than max permitted sids %u
+sid-trace
+sid-mcw
+sid-ocla
+sid-lft
+ignore-sid-count-mismatch
+max-sids-in-mismatch
+remap
+%s: dart %p (%s:%u): SID Remap incompatible with Dynamic SID Assignment
+%s: dart %p (%s:%u): Malformed 'remap' property
+%s: dart %p (%s:%u): remap %u -> %u is greater than max SID %u
+%s: dart %p (%s:%u): Remap src SID %u already remapped to %u
+%s: dart %p (%s:%u): Remap dst SID %u already remapped to %u
+%s: dart %p (%s:%u): SID %u: SID remapped to itself: %#x
+exclave-sids-only
+%s: dart %p (%s:%u): missing %s property
+%s: dart %p (%s:%u): sid count %u greater than maximum
+%s: dart %p (%s:%u): SID count (%u) must be greater than 0
+%s: dart %p (%s:%u): malformed %s property
+%s: dart %p (%s:%u): mismatch between 'sid-count' (%u) and 'sid' (%u) property length
+exclave-sid
+%s: dart %p (%s:%u): exclave sid count %u greater than maximum
+%s: dart %p (%s:%u): SID %u: Not initialized
+%s: dart %p (%s:%u): SID remap %u->%u invalid target
+%s: dart %s:%s:%d: error getting SecureDT
+t8110dart_bootstrap
+%s: dart %s:%s:%d: error %d looking up %s
+debug-enabled
+%s: dart %s:%s:%d: unexpected size for 'debug-enabled'
+dart-clock-protection
+dart-ps-wr-dis-entries
+%s: dart %s:%s:%d: unexpected size for 'dart-ps-wr-dis-entries'
+dart-clock-gapf-ungang-count
+%s: dart %s:%s:%d: unexpected size for 'dart-clock-gapf-ungang-count'
+dart-gapf-sr-region
+%s: dart %s:%s:%d: unexpected size for 'dart-gapf-sr-region'
+dart-clock-gapf-ungang-entries
+%s: dart %s:%s:%d: unexpected size for 'dart-clock-gapf-ungang-entries'
+compatible
+dart,t8110
+sptm_t8110dart_map_table
+state->power_state
+(&state->sids[sid]->lock)
+_mga_lock
+pt_paddr
+tte->raw
+%s: state_guard_release - %#llx, %#llx
+sptm_t8110dart_unmap_table
+ttes[level]->raw
+nested_level
+refcnt
+sptm_t8110dart_map
+nbytes
+%s: dart %p (%s:%u): The scratch size requested must be <= T8110_DART_PAGE_SIZE
+cur_dva
+physaddr
+pte->raw
+new_pte.raw
+pte->wrprot
+unregister_wrprot
+sptm_t8110dart_unmap
+phys_addr
+sptm_t8110dart_init
+(&state->lock)
+sptm_t8110dart_powerup
+sptm_t8110dart_powerdown
+%s: dart %p (%s:%u): power down not permitted as SK still using the DART
+sptm_t8110dart_query_tlb
+sptm_t8110dart_set_smmu_window
+sptm_t8110dart_read_smmu_stt_index
+sptm_t8110dart_clamp_tlimits
+sptm_t8110dart_clear_err
+instance
+%s: dart %p (%s:%u): DART instance %u: Unrecoverable secondary error 0x%08x
+sptm_t8110dart_clear_exception
+sptm_t8110dart_disable_translation
+sptm_t8110dart_enable_translation
+t8110dart_read_dart_reg
+%s: dart %p (%s:%u): Invalid DART instance %u
+t8110dart_read_smmu_reg
+%s: dart %p (%s:%u): Invalid SMMU instance %u
+t8110dart_read_dapf_reg
+%s: dart %p (%s:%u): Invalid DAPF instance %u
+t8110dart_read_gapf_reg
+%s: dart %p (%s:%u): Invalid GAPF instance %u
+state->gapfs[instance].register_base
+t8110dart_write_dart_reg
+t8110dart_write_dapf_reg
+%s: dart %p (%s:%u): DART instance %u: Attempt to modify locked reg at offset %x 0x%08x->0x%08x
+t8110dart_verify_dapf_reg
+t8110dart_verify_dart_reg
+t8110dart_sid_is_valid
+t8110dart_sid_is_valid_apf_remap
+t8110dart_addr_to_te_phy
+t8110dart_addr_to_page
+sptm_t8110dart_sk_tlbi_request
+dart_assert_prop_size
+%s: dart %s:%s:%d: state %p (%s:%u): expected size %u for '%s', but it is %u
+t8110dart_new_sid
+%s: dart %p (%s:%u): invalid SID %u
+%s: dart %p (%s:%u): SID %u already allocated
+t8110dart_get_sid_property
+%s-%d
+%s: dart %s:%s:%d: invalid %s size %u
+t8110dart_validate_carveout_table
+%s: dart %p (%s:%u): SID %u level %hhu table PA %#llx falls outside carveout region
+%s: dart %p (%s:%u): SID %u TZ Dead Page only permitted in 3 level translation STEs
+%s: dart %p (%s:%u): SID %u dead page must be zero
+%s: dart %p (%s:%u): SID %u TZ Dead Page not in TZ REGION at STE %zu
+%s: dart %p (%s:%u): SID %u leaf page table flags present in level %hhu page table entry %#zx: 0x%016llx
+t8110dart_carveout_phys_to_papt
+%s: dart %p (%s:%u): Unable to convert secure carveout physical address %llx to a PAPT
+%s: dart %p (%s:%u): Number of %s props (%u) is greater than max permitted sids (%u)
+t8110dart_bootstrap_preconfig_exception_sid
+%s: dart %p (%s:%u): %s (%u) must be less than sid-count (%u)
+t8110dart_bootstrap_instance
+dart-id
+%s: dart %s:%s:%d: error %d getting dart-id
+%s: dart %s:%s:%d: expected size %zu for '%s', but it is %u
+%s: dart %s:%s:%d: error %d invalid DART ID: %u
+%s: dart %s:%s:%d: DART ID %u used twice
+%s: dart %s:%s:%d: error %d getting name
+dart-sep
+txm-secure-channel-base
+txm-secure-channel-size
+allow-vm-reserve-mapping
+vm-reserve
+%s: dart %p (%s:%u): Start of the VM reserve space must be less than the end.
+dart-options
+retention
+no-sleep
+%s: dart %p (%s:%u): %s and %s are mutually exclusive
+enable-perf-counters
+ioa-parent
+allow-mixed-bypass-mode
+flush-by-dva
+avoid-tlbi-in-map
+noncompliant-dead-mappings
+clamp-tlimits
+%s: dart %p (%s:%u): vm-size must be non-zero, but it is %#llx
+%s: dart %p (%s:%u): invalid vm-size %#llx
+%s: dart %p (%s:%u): vm-base %#llx is greater than the maximum DVA %#llx
+%s: dart %p (%s:%u): vm-size %#llx is less than the maximum size %#llx
+%s: dart %p (%s:%u): end of vm range %#llx is greater than the maximum DVA %#llx
+vm-alignment
+%s: dart %p (%s:%u): invalid size %u for vm-alignment
+%s: dart %p (%s:%u): invalid vm_alignment
+ignore-secondary
+allow-apf-sid-remap
+relaxed-rw-protections
+t8110dart_bootstrap_dart_instances
+%s: dart %p (%s:%u): malformed 'instances' property
+%s: dart %p (%s:%u): invalid 'instance' size %u
+%s: dart %p (%s:%u): max %s instances exceeded
+PIOGW
+PSWRDIS
+%s: dart %p (%s:%u): invalid instance type: 0x%08x
+%s: dart %p (%s:%u): missing '%s' property
+%s: dart %p (%s:%u): incorrect size for 'reg'
+%s: dart %p (%s:%u): 'instance'/'reg' property count mismatch
+%s: dart %p (%s:%u): mis-aligned DART register size %#llx
+t8110dart_bootstrap_dart_instance_properties
+%s: dart %p (%s:%u): mis-aligned DART register base %#llx
+dart-tunables-instance-%d
+%s: dart %p (%s:%u): Malformed dart-tunables-instance-%u
+t8110dart_validate_tunable
+tunable
+%s: dart %p (%s:%u): DART instance %u: invalid tunable offset %#x
+%s: dart %p (%s:%u): Invalid DART instance (%u) for SMMU instance (%u)
+t8110dart_bootstrap_smmu_instance_properties
+%s: dart %p (%s:%u): smmu instance %u 'reg' not page sized
+%s: dart %p (%s:%u): mis-aligned SMMU register base %#llx
+allow-pte-remap
+%s: dart %p (%s:%u): PTE remap not permitted
+pte-remap-carveout-only
+%s: dart %p (%s:%u): PTE remap from carveout is present but remap itself isn't allowed
+%s: dart %p (%s:%u): relaxed_rw_protections and allow_pte_remap are not supported together
+%s: dart %p (%s:%u): unexpected dram base
+t8110dart_bootstrap_dapf_instance_properties
+%s: dart %p (%s:%u): APF is incompatible with Dynamic SID Assignment
+dual-vc-llt-workaround-%d
+%s: dart %p (%s:%u): Multiple instances using dual vc limits
+%s: dart %p (%s:%u): invalid dual-vc-llt-workaround size
+%s: dart %p (%s:%u): num_dual_vc_limits %u exceed maximum %u
+%s: dart %p (%s:%u): dual VC LLT limit %d is invalid: [%#llx,%#llx]
+dapf-instance-%d
+%s: dart %p (%s:%u): malformed dapf-instance-%u
+%s: dart %p (%s:%u): dapf-instance-%d must have at least one slice
+%s: dart %p (%s:%u): number of apf slices %u greater than max %u
+%s: dart %p (%s:%u): Invalid DART instance (%u) for APF instance (%u)
+%s: dart %p (%s:%u): apf instance %u 'reg' not page sized
+%s: dart %p (%s:%u): mis-aligned APF register base %#llx
+allow-dram-apf-slices-%d
+%s: dart %p (%s:%u): malformed allow-dram-apf-slices-%d
+%s: dart %p (%s:%u): allow-dram-apf-slices-%d must have at least one slice
+%s: dart %p (%s:%u): allow-dram-apf-slices-%d[%zu] = %u can not index dapf-instance-%d length %u
+%s: dart %p (%s:%u): end(%#llx) < start(%#llx) for slice %d instance %u
+%s: dart %p (%s:%u): APF slice %u instance %u is in managed DRAM: [%#llx, %#llx]
+%s: dart %p (%s:%u): APF slice %u instance %u can not have both dual-vc-llt-workaround and alllow-dram-apf-slices properties
+%s: dart %p (%s:%u): Invalid limits for APF slice %u instance %u: [%#llx,%#llx]
+%s: dart %p (%s:%u): APF slice %d instance %u has DRAM permissions and is not in DRAM: [%#llx,%#llx]
+%s: dart %p (%s:%u): PS write disable: %s GAPF configuration
+t8110dart_bootstrap_gapf_instance_properties
+Inconsistent
+%s: dart %p (%s:%u): %s clock protection configuration
+dart-ungang-shared-ps
+clock-protection-slice-index
+%s: dart %p (%s:%u): GAPF instance %u 'reg' not page sized
+%s: dart %p (%s:%u): mis-aligned GAPF register base %#llx
+%s: dart %p (%s:%u): Invalid GAPF_CFG: %#x
+%s: dart %p (%s:%u): Invalid GAPF_LOCK: %#x
+%s: dart %p (%s:%u): Invalid '%s': %#x
+%s: dart %p (%s:%u): Invalid '%s': %#x max %x
+GAPF slice ctrl
+%s: dart %p (%s:%u): Invalid slice address range: %#x..%x
+Missing
+%s: dart %p (%s:%u): '%s' property not permitted
+piogw-ps-protection
+%s: dart %p (%s:%u): Invalid 'piogw_ps_protection' size (%d)
+t8110dart_bootstrap_piogw_instance_properties
+%s: dart %p (%s:%u): Invalid PIOGW slice (%d) or address (%#llx)
+clock-protection-wr-dis-id
+t8110dart_bootstrap_ps_wr_dis_instance_properties
+clock-protection-dart-state
+validate_t8110dart_dart_id
+t8110dart_validation.h
+validate_t8110dart_sid
+state->dart_id
+validate_t8110dart_dva
+validate_t8110dart_target_level
+t8110dart_update_ttbr
+%s: dart %p (%s:%u): (DART instance %u): Locked register update: 0x%08x -> 0x%08x
+%s: dart %p (%s:%u): (DART instance %u): Failed to write TTBR for SID %d
+%s: dart %p (%s:%u): DART instance %u: SID_CONFIG[%u] 0x%08x does not match shadow 0x%08x
+t8110dart_verify_sid_config
+%s: dart %p (%s:%u): (DART instance %u): Inconsistent write disable set and lock 0x%08x
+t8110dart_dart_regs_are_locked
+t8110dart_invalidate_tlb
+t8110dart_invalidate_tlb_by_dva
+%s: dart %p (%s:%u): Invalid flush-by-DVA range [%#llx,%#llx]
+t8110dart_invalidate_tlb_by_sid
+validate_t8110dart_map_options
+validate_t8110dart_map_nbytes
+t8110dart_walk_tables
+%s: dart %p (%s:%u): table_pa==0
+%s: dart %p (%s:%u): table==0
+validate_t8110dart_unmap_options
+t8110dart_init_instance
+%s: dart %p (%s:%u): DART instance %u: Unsupported hardware version %u.%u
+%s: dart %p (%s:%u): DART instance %u: hardware version mismatch %u.%u
+%s: dart %p (%s:%u): DART instance %u: max_pa %#llx doesn't match with the rest %#llx
+%s: dart %p (%s:%u): DART instance %u: Incorrect max_pa %#llx
+%s: dart %p (%s:%u): flush-by-dva not supported
+%s: dart %p (%s:%u): Non-compliant dead page mapping not supported
+%s: dart %p (%s:%u): DART instance %u: Inconsistent hardware definition: min_page %#llx hw %#x
+%s: dart %p (%s:%u): DART instance %u: HW reported num_sids %u exceeds T8110_DART_MAX_SIDS %u
+%s: dart %p (%s:%u): DART instance %u: Max SID is %u
+%s: dart %p (%s:%u): DART instance %u: max_sid %#x doesn't match with the rest %#x
+%s: dart %p (%s:%u): DART instance %u: Invalid VM page limits [%#x,%#x)
+%s: dart %p (%s:%u): DART instance %u: invalid SID %u
+%s: dart %p (%s:%u): DART instance %u: invalid SID %u full bypass addr %#llx
+%s: dart %p (%s:%u): DART instance %d: invalid SID %u legacy bypass addr 0x%llx
+%s: dart %p (%s:%u): DART instance %u: SID %u translation disabled
+%s: dart %p (%s:%u): DART instance %u: SID %u page limits not set [%#llx..%#llx)
+%s: dart %p (%s:%u): DART instance %u: SID %u page limits [%#llx..%#llx) outside required limits [%#llx..%#llx)
+%s: dart %p (%s:%u): DART instance %u: 4-level translation not supported for SID %u
+%s: dart %p (%s:%u): DART instance %u: SID %u: 3-level translation with noncompliant dead mappings and flush-by-DVA is unsupported on pre-Gen3 DARTs
+%s: dart %p (%s:%u): DART instance %u uses dual-vc-llt-workaround, but has no APF
+%s: dart %p (%s:%u): DART instance %u: Too many APF slices, max %u configured %u
+%s: dart %p (%s:%u): DART instance %u: Invalid APF slice %u range [%#llx,%#llx]
+%s: dart %p (%s:%u): DART instance %u: APF slice %u uses invalid SID %u
+%s: dart %p (%s:%u): DART instance %u: DART not locked
+t8110dart_verify_sid_preconfiguration
+%s: dart %p (%s:%u): DART instance %u: Unconfigured SID %u differs from reset value: 0x%08x
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent remap_enable configuration: actual %#x expected %#x
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent remap configuration: actual %#x expected %#x
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent remap ttbr configuration: actual %#llx expected %#x
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent translation_enable configuration: actual %#x expected %#x
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent ttbr configuration: actual %#llx expected %#llx
+%s: dart %p (%s:%u): DART instance %u: SID %u unexpected ttbr valid with bypass: actual ttbr %#llx expected %#llx
+%s: dart %p (%s:%u): DART instance %u: SID %u unexpected non-zero TTBR for full bypass %#llx
+%s: dart %p (%s:%u): DART instance %u: SID %u unexpected zero TTBR for legacy bypass %#llx
+%s: dart %p (%s:%u): DART instance %u: SID %u inconsistent APF bypass configuration: actual %#x expected %#x
+t8110dart_verify_bypass
+%s: dart %p (%s:%u): DART instance %u SID %u invalid translation setting
+%s: dart %p (%s:%u): DART instance %u: APF not locked
+t8110dart_verify_dapf_preconfiguration
+t8110dart_read_piogw_reg
+%s: dart %p (%s:%u): Invalid PIOGW instance %u
+state->piogws[instance].register_base
+t8110dart_write_piogw_reg
+%s: dart %p (%s:%u): Client partitions not supported
+t8110dart_powerup_instance
+%s: dart %p (%s:%u): DART instance %u: Locked register update SID_CONFIG[%u] 0x%08x->0x%08x
+%s: dart %p (%s:%u): DART instance %u: TTBR must be invalid for remapped SID(%u)
+%s: dart %p (%s:%u): DART instance %u: Locked register update TTBR[%u] 0x%08x->0x%08x
+%s: dart %p (%s:%u): Inconsistent clock protection configuration
+sptm_t8110dart_enable_clock_protection
+slice_index
+%s: dart %p (%s:%u): Inconsistent %s GAPF filter slice control: %#x
+power up
+%s: dart %p (%s:%u): Inconsistent power %s GAPF slice_ctrl: %#x
+t8110dart_ps_wr_dis_increment_refcount
+(&ps_wr_dis_lock)
+dart_ps_wr_dis_map
+%s: dart %s:%s:%d: Invalid ps wr_dis id
+%s: dart %s:%s:%d: ps refcount overflow
+t8110dart_set_ps_wr_dis
+%s: dart %s:%s:%d: Failed to set WR_DIS bit
+%s: dart %s:%s:%d: Failed to clear WR_DIS bit
+sptm_t8110dart_skip_enable_clock_protection_write
+%s: dart %p (%s:%u): Inconsistent unganged clock protection counter
+%s: dart %p (%s:%u): instance %u WRITE_DISABLE_LOCK unlocked expected 0x%08x actual 0x%08x
+t8110dart_verify_tz_tagger
+%s: dart %p (%s:%u): instance %u WRITE_DISABLE enabled expected 0x%08x actual 0x%08x
+%s: dart %p (%s:%u): instance %u %s changed expected 0x%08x actual 0x%08x
+(TZ_SELECT)
+(TZ_CONFIG)
+(TZ_REGION0_START)
+(TZ_REGION0_END)
+(TZ_REGION0_OFFSET)
+(TZ_REGION1_START)
+(TZ_REGION1_END)
+(TZ_REGION1_OFFSET)
+(TZ_REGION2_START)
+(TZ_REGION2_END)
+(TZ_REGION2_OFFSET)
+%s: dart %p (%s:%u): TZ Dead Page is not supported for hw version: %#hx
+%s: dart %p (%s:%u): TZ Dead Page must be zero with build_params2.trustzone_tagger_supported
+sptm_t8110dart_disable_clock_protection
+t8110dart_ps_wr_dis_decrement_refcount
+%s: dart %s:%s:%d: ps refcount underflow
+validate_t8110dart_dart_instance
+validate_t8110dart_tlb_op_index
+validate_t8110dart_smmu_instance
+validate_t8110dart_smmu_window
+window
+validate_t8110dart_smmu_stt_index
+index
+t8110dart_poll
+%s: dart %p (%s:%u): Invalid poller type %d
+%s: dart %p (%s:%u): Invalid poller type: %u
+%s: dart %p (%s:%u): DART instance %u: %s still busy after %zu polls, OP=%#x
+validate_t8110dart_err_mask
+err_mask
+%s: dart %p (%s:%u): Flush Unlock not supported
+t8110dart_tlb_flush_unlock
+t8110dart_clear_all_interrupts_instance
+t8110dart_enable_translation
+%s: dart %p (%s:%u): DART instance %u: TTBR[%u] 0x%08x does not match shadow 0x%08x
+t8110dart_verify_sid_shadow_config
+validate_t8110dart_tlb_op
+start_page
+end_page
+validate_t8110dart_poller
+poller
+%s: dart %p (%s:%u): Not serialized request from %s
+t8110dart_tlbi_request
+%s: dart %p (%s:%u): Unsupported TLB operation %#x
+t8110dart_tlbi_start
+SPTM_UNTYPED
+SPTM_UNUSED
+SPTM_DEFAULT
+SPTM_RO
+SPTM_CODE
+SPTM_TXM_CODE
+SPTM_XNU_CODE
+SPTM_XNU_CODE_DBG_RW
+SPTM_KERNEL_ROOT_TABLE
+SPTM_PAGE_TABLE
+SPTM_IOMMU_BOOTSTRAP
+XNU_DEFAULT
+XNU_RO
+XNU_RO_DBG_RW
+XNU_USER_EXEC
+XNU_USER_DEBUG
+XNU_USER_JIT
+XNU_USER_TPRO
+XNU_USER_ROOT_TABLE
+XNU_SHARED_ROOT_TABLE
+XNU_PAGE_TABLE
+XNU_PAGE_TABLE_SHARED
+XNU_PAGE_TABLE_ROZONE
+XNU_PAGE_TABLE_COMMPAGE
+XNU_IOMMU
+XNU_ROZONE
+XNU_IO
+XNU_PROTECTED_IO
+XNU_COPROCESSOR_RO_IO
+XNU_COMMPAGE_RW
+XNU_COMMPAGE_RO
+XNU_COMMPAGE_RX
+XNU_TAG_STORAGE
+XNU_STAGE2_ROOT_TABLE
+XNU_STAGE2_PAGE_TABLE
+XNU_KERNEL_RESTRICTED
+XNU_CPUTRACE_PA_BUFFER
+XNU_CPUTRACE_VA_BUFFER
+XNU_RESTRICTED_IO
+XNU_RESTRICTED_IO_RO
+XNU_RESTRICTED_IO_TELEMETRY
+XNU_SUBPAGE_USER_ROOT_TABLES
+TXM_DEFAULT
+TXM_RO
+TXM_RW
+TXM_CPU_STACK
+TXM_THREAD_STACK
+TXM_ADDRESS_SPACE_TABLE
+TXM_MALLOC_PAGE
+TXM_FREE_LIST
+TXM_SLAB_TRUST_CACHE
+TXM_SLAB_PROFILE
+TXM_SLAB_CODE_SIGNATURE
+TXM_SLAB_CODE_REGION
+TXM_SLAB_ADDRESS_SPACE
+TXM_BUCKET_1024
+TXM_BUCKET_2048
+TXM_BUCKET_4096
+TXM_BUCKET_8192
+TXM_BULK_DATA
+TXM_BULK_DATA_READ_ONLY
+TXM_LOG
+TXM_SEP_SECURE_CHANNEL
+SK_DEFAULT
+SK_SHARED_RO
+SK_SHARED_RW
+SK_IO
+SK_XNU_CONTENT
+INVALID_FRAME_TYPE
+%s: Invalid element_size/num_elements %zd %lld
+copy_array_to_scratch
+%s(%s:%d) - array_fte(%p), array_pa(%#llx), array_fte->type(%s), in_flight_ops(%u)
+sptm_misc.c
+%s(%s:%d) - array_fte->type(%s), array_pa(%#llx)
+array_pa
+element_size
+num_elements
+%s: Offset into scratch page crosses page boundary %zu %zu
+%s: core file region name too long: %zu > %zu
+register_core_file_region
+%s: core file regions list full (max capacity %llu)
+%s: core file region not found: %s
+slide_core_file_region
+%s: core file region size overflow: %s
+adjust_core_file_region
+%s: core file region size underflow: %s
+VIOLATION_INVALID_PT
+VIOLATION_INVALID_LEVEL
+VIOLATION_INVALID_GEOMETRY_ID
+VIOLATION_INVALID_IOMMU_ID
+VIOLATION_INVALID_ASID
+VIOLATION_INVALID_VMID
+VIOLATION_INVALID_PADDR
+VIOLATION_INVALID_VADDR
+VIOLATION_INVALID_VADDR_RANGE
+VIOLATION_INVALID_TYPE
+VIOLATION_INVALID_N_OPS
+VIOLATION_INVALID_ARRAY
+VIOLATION_INVALID_SHARED_RT
+VIOLATION_INVALID_USER_RT
+VIOLATION_INVALID_OPTIONS
+VIOLATION_INVALID_INSTANCE_ID
+VIOLATION_INVALID_FLAG
+VIOLATION_INVALID_CPU_PHYSICAL_ID
+VIOLATION_INVALID_CPU_LOGICAL_ID
+VIOLATION_CPU_NOT_INITIALIZED
+VIOLATION_INVALID_SIZE
+VIOLATION_INVALID_TAG_STORAGE_FRAME
+VIOLATION_INVALID_PAPT_RANGE
+VIOLATION_INVALID_IO_FILTER_ENTRY
+VIOLATION_ILLEGAL_CPU_REGISTRATION
+VIOLATION_ILLEGAL_RETYPE
+VIOLATION_ILLEGAL_RETYPE_PINNED
+VIOLATION_ILLEGAL_MAP
+VIOLATION_ILLEGAL_NEST
+VIOLATION_ILLEGAL_UNNEST
+VIOLATION_ILLEGAL_UPDATE
+VIOLATION_ILLEGAL_UNMAP
+VIOLATION_ILLEGAL_UNMAP_PINNED
+VIOLATION_ILLEGAL_UPGRADE
+VIOLATION_ILLEGAL_DOWNGRADE
+VIOLATION_ILLEGAL_UNCONDEMN
+VIOLATION_ILLEGAL_PTE
+VIOLATION_ILLEGAL_TTE
+VIOLATION_ILLEGAL_PERMS
+VIOLATION_ILLEGAL_NG_FIELD
+VIOLATION_ILLEGAL_PTE_WRITABLE
+VIOLATION_ILLEGAL_SPANS_TABLES
+VIOLATION_ILLEGAL_MAPPING_TYPE
+VIOLATION_ILLEGAL_DISPATCH_CMD
+VIOLATION_ILLEGAL_DISPATCH_DOMAIN
+VIOLATION_ILLEGAL_DISPATCH_TABLE
+VIOLATION_ILLEGAL_DISPATCH_PERMISSION
+VIOLATION_ILLEGAL_DISPATCH_ENTRY_POINT
+VIOLATION_ILLEGAL_DISPATCH_TXM_STACK
+VIOLATION_ILLEGAL_SPTM_ENDPOINT
+VIOLATION_ILLEGAL_SPTM_DISPATCH_TABLE
+VIOLATION_ILLEGAL_SPTM_EXC_RETURN
+VIOLATION_SIGN_ILLEGAL_KEY
+VIOLATION_AUTH_ILLEGAL_KEY
+VIOLATION_ILLEGAL_SLIDE
+VIOLATION_ILLEGAL_TAG_FRAME
+VIOLATION_ILLEGAL_UNTAG_FRAME
+VIOLATION_ILLEGAL_TAGGED_MAPPING
+VIOLATION_DANGLING_PAPT_TAG
+VIOLATION_ILLEGAL_IOMMU_UNREGISTER
+VIOLATION_IOMMU_RESTRICTED_IO_RANGE
+VIOLATION_ILLEGAL_IO_RANGE_SIZE
+VIOLATION_DOUBLE_NEST
+VIOLATION_MISMATCHED_PT_GEOMETRIES
+VIOLATION_FRAME_HELD_EXCLUSIVE
+VIOLATION_FRAME_HELD_SHARED
+VIOLATION_FRAME_HELD_SHARED_MULTIPLE
+VIOLATION_FRAME_OWNER
+VIOLATION_FRAME_PROTECTED
+VIOLATION_FRAME_TYPE
+VIOLATION_OVERFLOW_RO_REFCNT
+VIOLATION_OVERFLOW_WX_REFCNT
+VIOLATION_OVERFLOW_NESTED_REFCNT
+VIOLATION_OVERFLOW_USER_REFCNT
+VIOLATION_SHARED_REGIONS_EXHAUSTED
+VIOLATION_SHARED_REGIONS_ALREADY_CONFIGURED
+VIOLATION_SHARED_REGIONS_MISMATCH
+VIOLATION_SHARED_REGIONS_NOT_CONFIGURED
+VIOLATION_ASID_IN_USE
+VIOLATION_VMID_IN_USE
+VIOLATION_POSSIBLE_PENDING_TLBI
+VIOLATION_TABLE_NOT_EMPTY
+VIOLATION_ILLEGAL_COMMPAGE_VADDR
+VIOLATION_REG_ID_INVALID
+VIOLATION_REG_DENIED_BITS
+VIOLATION_POSSIBLE_PENDING_CACHE_FLUSH
+VIOLATION_INCONSISTENT_PAGING_HIERARCHY
+VIOLATION_GUEST_ENTER_INTERRUPTS_ENABLED
+VIOLATION_GUEST_INVALID_S1_TLB_OP
+VIOLATION_GUEST_ILLEGAL_NV2_BADDR
+VIOLATION_ILLEGAL_HIBERNATION_CALL
+VIOLATION_ILLEGAL_HIBERNATION_STATE
+VIOLATION_ILLEGAL_HIBERNATION_IO_BUFFER
+VIOLATION_ILLEGAL_HIBERNATION_PAGE
+VIOLATION_HIB_MISSING_REQUIRED_MANAGED_PAGE
+VIOLATION_HIB_MISSING_REQUIRED_UNMANAGED_PAGE
+VIOLATION_ILLEGAL_VIRTUALIZATION_CALL
+VIOLATION_ILLEGAL_SPTM_REENTRY_CALL
+VIOLATION_INVALID_IOFILTER_WRITE_SIZE
+VIOLATION_UNALIGNED_IOFILTER_WRITE_PADDR_AND_SIZE
+VIOLATION_OUT_OF_BOUNDS_IOFILTER
+VIOLATION_OOB_MULTIPAGE_OPS
+VIOLATION_ILLEGAL_SPTM_SYSCTL_SELECTOR
+VIOLATION_ILLEGAL_SPTM_SYSCTL_OP
+VIOLATION_INVALID_PINNING_POLICY
+VIOLATION_ILLEGAL_PINNING_OPERATION
+VIOLATION_ILLEGAL_SUBPAGE_USER_ROOT_TABLE_INDEX
+VIOLATION_INVALID_SUBPAGE_USER_ROOT_TABLE_FRAME
+VIOLATION_ILLEGAL_SUBPAGE_USER_ROOT_TABLE_ALLOC
+VIOLATION_ILLEGAL_SUBPAGE_USER_ROOT_TABLE_FREE
+VIOLATION_OPERATING_ON_FREE_SUBPAGE_USER_ROOT_TABLE
+VIOLATION_ILLEGAL_SPTM_CALL_IN_PANIC
+VIOLATION_INVALID_IO_PADDR
+VIOLATION_INVALID_DT_RANGE
+VIOLATION_INVALID_RESTRICTED_IO_PADDR
+%s: failed to get DT
+sptm_parse_io_ranges
+sptm_parse_io_filters
+sptm_iofilter_protected_write
+sptm_io.c
+width
+pa_offset
+pa_length
+io_filter_entry->offset
+io_filter_entry->length
+sptm_init_parse_io_space
+DeviceTree
+%s: DeviceTree PAPT range not found.
+%s: Error while reading property %s
+prop_name
+prop_offset
+propSize
+num_pages
+%s: /defaults node doesn't exist in DT
+sptm_compute_io_ranges
+%s: Total size of pmap-io-ranges (%u) is not a multiple of pmap_io_range_t size (%zu)
+dynamic iboot
+static edt
+%s: pmap-io-range %u (%s) has an address (0x%llx) that is not page-aligned. sig: %c%c%c%c, len: 0x%llx, wimg: 0x%x
+%s: pmap-io-range %u (%s) has a length (0x%llx) that is not page-aligned. sig: %c%c%c%c, addr: 0x%llx, wimg: 0x%x
+%s: pmap-io-range %u (%s) wraps around. sig: %c%c%c%c, addr: 0x%llx, len: 0x%llx, wimg: 0x%x
+%s: pmap-io-range %u (%s) overlaps with managed physical memory. sig: %c%c%c%c, addr: 0x%llx, len: 0x%llx, wimg: 0x%x
+%s: Failed to get defaults node from EDT
+sptm_load_io_ranges
+%s: Failed to get pmap-io-ranges property from the defaults node
+%s: pmap-io-range (%s) sig: %c%c%c%c, addr: 0x%llx, length 0x%llx is greater than %u pages
+sptm_register_io_frame
+%s: Number of IO ranges exhausted registering (%s) sig: %c%c%c%c, addr: 0x%llx
+%s: Attempted to register managed page as an IO range (%s) sig: %c%c%c%c, addr: 0x%llx, len: 0x%llx
+%s: Attempted to register an empty IO range (%s) sig: %c%c%c%c, addr: 0x%llx
+%s: Attempted to register unaligned IO range (%s) sig: %c%c%c%c, addr: 0x%llx, len: 0x%llx
+%s: Attempted to register IO range (%s) sig: %c%c%c%c, addr: 0x%llx with invalid type %s
+%s: Number of IO pages exhausted registering (%s) sig: %c%c%c%c, addr: 0x%llx
+%s: sptm_pmap_io_ranges %u (%s, sig: %c%c%c%c, addr: %#llx len: %#llx) and %u (%s, sig: %c%c%c%c, addr: %#llx len: %#llx) overlap.
+sptm_validate_io_ranges
+sptm_compute_io_filters
+pmap-io-filters
+%s: io filter entry %u offset 0x%hx length 0x%hx crosses page boundary
+%s: failed to get the /defaults node from EDT
+sptm_load_io_filters
+%s: failed to get the pmap-io-filters property
+%s: io filter entry %u and %u overlap.
+sptm_validate_io_filters
+validate_sptm_io_filter_protected_write_size
+sptm_io_filter_protected_write_size
+validate_sptm_io_filter_protected_paddr
+sptm_io_filter_protected_paddr
+sptm_find_io_filter_entry
+io_range
+io_range->len
+-internal-reg
+sptm_init_register_allow_io_range
+%s: Number of IO ranges exhausted
+get_ptep
+sptm_page_tables.c
+table_paddr
+%s: paddr isn't managed %#llx
+papt_update_mapping
+%s: invalid flag found while updating PAPT mapping %u
+%s: Attempted to update PAPT permissions outside of a retype() operation, this is unsafe.
+%s: invalid cache attribute index found while updating PAPT mapping %p %hhuu %hhu
+%s: expected %#llx <= npages <= %#llx but got npages=%#llx
+generate_rtlbi_param
+%s: invalid root table type %s for PA 0x%llx
+sptm_broadcast_tlbi
+%s: VA 0x%llx not aligned to root table page size
+%s: unsupported full TLBI flavor 0x%x
+%s: unsupported RTLBI flavor 0x%x
+%s: unsupported TLBI flavor 0x%x
+sptm_bootstrap_tlbi
+%s: Attempted to announce bootstrap stage that has already been reached %p %p
+bootstrap_stage_announce
+%s: Expected bootstrap stages not reached. Expected: %p, Actual: %p
+bootstrap_stage_enforce_after
+%s: Unexpected bootstrap stages reached. Expected: %p, Actual: %p
+bootstrap_stage_enforce_before
+SPTM Boot Pages
+%s: Exceeded available number of bootstrap SPTM CTRR-protected frames, dram_size=%#llx
+bootstrap_alloc_frames
+%s: Exceeded available number of xnu CTRR-protected frames, dram_size=%#llx
+%s: Called with [num_frames] of zero
+bootstrap_retype_frames
+%s: Attempted to retype a non-managed frame %p %u
+%s: Range overflow while attempting to retype frames %p %u
+%s: Invalid new type %u
+%s: wrong frame type for SPTM CTRR protected page tables: %s
+bootstrap_expand_page_tables
+%s: wrong frame type for page tables: %s
+%s: PAPT PTE could not be reached %p
+bootstrap_map_region
+%s: Valid PTE found while attempting to create mapping %p
+bootstrap_unmap_page
+%s: Invalid PTE found while attempting to unmap page %p
+bootstrap_map_io_region
+%s: request for %u mappings exceeds %u late I/O limit (current: %u), max needed %u, dram_size=%#llx
+%s: Attempted to unmap non-existent IO region %p %u
+bootstrap_unmap_io_region
+%s: Name is NULL
+bootstrap_register_papt_range
+%s: (range %s): Required PAPT range has no mappings.
+%s: (range %s): Invalid bootstrap type %u
+%s: (range %s): Attempted to go over the maximum number of PAPT ranges
+%s: (range %s): PAPT_RANGE_ALLOCATE_BACKWARD cannot coexist with other flags
+bootstrap_retype_papt_range
+%s: attempt to bootstrap-retype via alias PAPT range %s
+%s: Unable to find requested range %s
+%s: %s PAPT range not found.
+papt_range_find
+%s: () No PAPT ranges have been registered
+papt_ranges_update
+/chosen
+certificate-production-status
+%s: failed to determine if device is prod-fused
+device_is_prod_fused_init
+%s: () invalid virt_base: %llx
+sptm_bootstrap_early
+%s: () invalid phys_base: %llx
+%s: () invalid first_avail_phys: %llx
+%s: () invalid mem_size: %zx
+%s: () page count overflows 32 bits: %zx
+%s: Error looking up /chosen
+dram-base
+%s: Error looking up /chosen/dram-base
+%s: dram-base (%p) size mismatch (%d) or NULL
+dram-size
+%s: Error looking up /chosen/dram-size
+%s: dram-size (%p) size mismatch (%d) or NULL
+%s: sptm_first_dram is not page-aligned
+%s: sptm_last_dram is not page-aligned
+%s: PAPT range is in multiple SPTM domains
+%s: [current_contiguous] set on the first PAPT range
+%s: Two or more PAPT ranges overlap in VA space %s
+%s: xnu ro pagetable page #%d is not SPTM owned, but %s
+%s: Could not find /arm-io
+mapping-enforcement-mode
+sptm_bootstrap_late
+%s: IO Ranges %u and %u overlap
+%s: NULL device tree
+%s: Error looking up /defaults
+pmap-max-asids
+%s: pmap-max-asids DT property is not a 32-bit integer
+%s: pmap-max-asids DT property is greater than 1 << 16
+%s: pmap-max-asids DT property is zero
+AVAILABLE
+%s: Frame has been left untyped during bootstrap %p
+sptm_bootstrap_finalize
+%s: %p in alias papt range %u has mismatched physical mapping (%p != %p)
+sptm_bootstrap_validate_alias_ranges
+%s: %p in alias papt range %u has mismatched PTE (%#llx != %#llx)
+%s: papt_to_phys(0) encountered.
+papt_to_phys
+%s: %s: No leaf table present for PAPT va %p
+%s: No valid PAPT mapping found while traversing the page tables
+%s: Trying to run on more CPUs than MAX_CPUS %d >= %d
+sptm_cpu_init
+%s: Re-initializing already started CPU %d
+%s: non-canonical or unaligned output address %#llx
+cpu_temp_aperture_map
+cpu_temp_aperture_unmap
+rc16_inc
+/cpus
+%s: Error looking up /cpus
+sptm_parse_cpu_ranges
+%s: Error obtaining CPU node
+cpu-impl-reg
+%s: Error looking up `cpu-impl-reg` region
+%s: DT property has illegal size %zu
+acc-impl-reg
+%s: Error looking up `acc-impl-reg` region
+cpm-impl-reg
+%s: Error looking up `cpm-impl-reg` region
+/product
+%s: Error looking up /product
+bootstrap_determine_virtualization_support
+has-virtualization
+%s: Type %s is not a CPU root table.
+cpu_root_table_fte_to_paddr
+%s: PA %p is not associated with a Subpage User Root Tables typed frame.
+%s: Frame %p not acquired, in_flight_ops: %hu
+%s: Type %s is not a CPU root table or XNU_SUBPAGE_USER_ROOT_TABLES.
+cpu_root_table_paddr_to_fte
+%s(%s:%d) - fte(%p), paddr(%#llx), fte->type(%s), fte->in_flight_ops(%u)
+frame_acquire
+sptm_types.c
+frame_release
+%s: NULL ptep pointer
+table_acquire_if_present
+%s(%s:%d) - pt_fte(%p), pt_fte->type(%s), pt_fte->in_flight_ops(%u), vaddr(%#llx), level(%u)
+%s(%s:%d) - tte(%#llx), level(%u), pt_paddr(%#llx), vaddr(%#llx), pt_fte->type(%s), root_pt_fte->type(%s)
+%s: Non-PT frame found in page tables %p
+%s(%s:%d) - pt_fte(%p), pt_fte->type(%s), level(%u), root_pt_fte->type(%s), vaddr(%#llx)
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), pt_fte(%p), pt_fte->type(%s), vaddr(%#llx), level(%u)
+%s: XNU_PAGE_TABLE frame found while walking Shared Region page tables %p
+%s: Incorrect level set in page table FTE
+table_release
+%s: FTE type is not of a CPU page table
+refcounts_update_table_op
+refcounts_update_page_op
+%s: NULL FTE with at least one valid PTE (%#llx or %#llx)
+%s: Attempted to update refcnts on a non-cpu-page: %s
+%s(%s:%d) - pt_fte(%p), fte(%p), fte->type(%s), prev_perms(%u), new_perms(%u)
+%s(%s:%d) - pt_fte(%p), fte(%p), fte->type(%s), old_wx_refcnt(%d)
+%s(%s:%d) - pt_fte(%p), fte(%p), fte->type(%s), old_wx_refcnt(%d), ro_refcnt(%u)
+%s(%s:%d) - pt_fte(%p), fte(%p), fte->type(%s), old_ro_refcnt(%d)
+%s(%s:%d) - pt_fte(%p), fte(%p), fte->type(%s), old_ro_refcnt(%d), wx_refcnt(%u)
+%s: Parent table FTE has not been acquired %p %s %u
+sptm_drop_table_refcnts
+%s: Child table FTE has not been acquired %p %s %u
+%s(%s:%d) - child_pt_fte(%p), child_pt_fte->type(%s), mapping_refcnt(%u), nested_refcnt(%u)
+shared_region_alloc
+%s: Shared region ID does not exist %d
+shared_region_free
+shared_region_configure
+expected_shared_region_state
+%s: Unexpected failure while attempting to configure a shared region
+%s: Frame expected to have been acquired has not been acquired %p %s %u
+is_page_pinned
+%s: Frame expected to have been acquired shared has not been acquired shared %p %s %u
+set_page_pinned_state
+%s(%s:%d) - fte(%p), fte->type(%s), policy(%u), action(%u)
+%s(%s:%d) - fte(%p), fte->type(%s), fte->in_flight_ops(%u), action(%u)
+%s(%s:%d) - fte(%p), fte->type(%s), flags(%u), action(%u)
+%s(%s:%d) - fte(%p), fte->type(%s), asid(%u)
+cpu_root_table_user_address_space_set_up
+%s(%s:%d) - fte(%p), fte->type(%s), mapping_refcnt(%u)
+cpu_root_table_user_address_space_tear_down
+%s: ASID 0x%hx was already clear in sptm_asid_bitmap
+cpt_mapcnt_dec
+rc16_dec
+rc16_try_dec_from
+expected
+cpu_root_table_retype_in
+%s: Unexpected [new_type] while retyping page: %s
+validate_vmid
+%s(%s:%d) - fte(%p), fte->type(%s), new_type(%s), mapping_refcnt(%u)
+cpu_root_table_retype_out
+%s: VMID 0x%hx was already clear in sptm_vmid_bitmap
+%s(%s:%d) - fte(%p), new_type(%s), user_refcnt(%u)
+%s: Unexpected [fte->type] while retyping page: %s
+%s(%s:%d) - fte(%p), new_type(%s), allocated(%u)
+xnu_subpage_user_root_tables_retype_out
+validate_iommu_id
+SPTM_IOMMUS_N_IDS
+%s(%s:%d) - fte(%p), new_type(%s), fte_tsd->iommu_id(%u), iommu_refcnt(%u)
+xnu_iommu_retype_out
+%s: Type %s is not available on this system
+xnu_tag_storage_retype_in
+xnu_tag_storage_retype_out
+validate_pt_level
+level
+%s(%s:%d) - fte(%p), fte->type(%s), new_type(%s), mapping_refcnt(%u), nested_refcnt(%u)
+cpu_page_table_retype_out
+%s: %s: iommu_read_refcnt (0x%hhx) > read_refcnt(0x%x) for FTE %p
+xnu_generic_retype_out
+%s(%s:%d) - fte(%p), new_type(%s), page_flags(%u), read_refcnt(%d) iommu_read_refcnt(%u)
+%s(%s:%d) - fte(%p), new_type(%s), write_exec_refcnt(%d)
+%s: called on unsupported configuration
+sptm_flush_noncoherent_caches_for_page
+%s: Unexpected write/exec refcount found while retyping an XNU_ROZONE frame (fte = %p)
+xnu_rozone_retype_out
+%s(%s:%d) - fte(%p), new_type(%s), read_refcnt(%d)
+%s(%s:%d) - fte(%p), fte->type(%s), new_type(%s), write_exec_refcnt(%d)
+xnu_exec_retype_out
+%s(%s:%d) - sk_flags(%u), new_type(%s)
+validate_sk_flags
+sk_types_retype_out
+%s(%s:%d) - fte(%p), fte->type(%s), new_type(%s), read_refcnt(%d)
+%s: IO PADDR could not be found %p
+io_range_get_papt
+%s: IO PADDR does not have an associated PAPT address %p %s
+%s: invalid bootstrap frames type %s, expected SPTM_IOMMU_BOOTSTRAP or XNU_CPUTRACE_PA_BUFFER.
+iommu_bootstrap_alloc_frames_type
+%s: IOMMU %s (%d): State objects exhausted
+iommu_bootstrap_alloc_instance
+%s: IOMMU %s (%d): Attempted to register managed page as an IO range %p %zu
+iommu_bootstrap_register_io_range
+%s: IOMMU %s (%d): Attempted to register an empty IO range %p %zu
+%s: IOMMU %s (%d): Attempted to register unaligned IO range %p %zu
+%s: IOMMU %s (%d): %#llx length is greater than 64K pages (%zu)
+%s: IOMMU %s (%d): IO frame does not have a valid type for IO range %p %u
+%s: IOMMU %s (%d): IO frame starting index %llu does not match IO range starting index %u
+%s: IOMMU %s (%d): IO frame number of pages %llu does not match IO range number of pages %u
+%s: IOMMU %s (%d): pmap-io-ranges does not exist for IO range %p %u
+%s: IOMMU %s (%d): cache mode (%u) does not match with pmap-io-ranges (%u) for IO range %p %u
+%s: IOMMU %s (%d): Number of IO ranges exhausted
+%s: Number of IO pages exhausted
+%s(%s:%d) - fte->type(%s), type(%s)
+iommu_frame_acquire_type
+sptm_iommus.c
+iommu_id
+fte->iommu_page.iommu_id
+%s(%s:%d) - iommu_id(%u), fte(%p), fte->type(%s)
+%s: IOMMU %s (%d): attempted to release unexpected frame %p
+iommu_frame_release
+%s: Tried releasing a frame that should not have been acquired to begin with %d
+%s: IOMMU %s (%d): attempted to increment refcnt of unexpected frame %p
+iommu_page_refcnt_update
+%s(%s:%d) - paddr(%#llx), fte(%p), fte->type(%s), current_iommu(%u), allowed_permissions(%u), mapping_type(%u)
+iommu_register_mapping
+mapping_type
+restriction->type
+current_iommu()
+%s: IOMMU %s (%d): attempted to unregister illegal mapping
+iommu_unregister_mapping
+%s(%s:%d) - fte(%p), fte->type(%s), paddr(%#llx), current_iommu(%u), mapping_type(%u)
+%s: Only CPUTrace is allowed to call %s() with type %u - %s/%s
+iommu_set_page_pinned_state
+%s: Unable to get root device tree node.
+sptm_iommu_reg_base
+arm-io
+%s: Could not find /arm-io device tree node!
+%s: Overflow while calculating register end address (0x%llx + 0x%llx)
+#address-cells
+%s: Unable to get expected value for #address-cells property from the root device tree node: prop_value = 0x%llx *prop_value = 0x%x.
+#size-cells
+%s: Unable to get expected value for #size-cells property from the root device tree node.
+ranges
+%s: Invalid ranges property found.
+%s: Overflow while calculating parent range  end address (0x%llx + 0x%llx)
+%s: Overflow while calculating translated address (0x%llx + 0x%llx)
+%s: Unable to locate matching range for register range [0x%llx, 0x%llx]
+%s: Only IO ranges support restrictions
+iommu_register_range_restriction
+%s: Requested metadata storage but none passed
+%s: Attempting to re-register restriction (existing index %d type %d)
+%s: Overflow when attempting to add a new IO range restriction
+%s: IO range restriction (%d) out of bounds
+iommu_get_restriction
+/arm-io
+%s: Error looking up /arm-io
+sptm_register_iommu_restrictions
+%s: Error initializing DT iterator
+segment-ranges
+iommu-parent
+%s: Invalid iommu-parent size
+%s: Could not look up IOMMU mapper by phandle 0x%x
+%s: Attempted to register a pmap-io-range that is restricted, but could not identify mapper restrictions.
+%s: IOMMU with id %d not supported
+enforce_iommu_id_valid
+io_range_tsd
+io_range_tsd_const
+%s: Unexpected Dispatch ID %llu
+current_iommu
+iommu_page_tsd
+iommu_validate_instance
+instance_id
+next_instance_idx
+%s: Frame expected to have been acquired has not been acquired %p %s %u %u
+iommu_assert_frame_in_flight
+iommu_refcnt_add
+iommu_refcnt_sub
+hib_validate_io_buffer_page
+%s: IOMMU %s (%d): Unexpected frame found while attempting to modify refcnt %p %s
+iommu_update_page_refcount
+%s: IOMMU %s (%d): Non-refcounted frame found while attempting to modify refcnt %p %s
+%s(%s:%d) - fte(%p), fte->type(%s), current_iommu(%u)
+%s: IOMMU "%s" does not provide an XNU-facing dispatch table
+iommu_init_driver
+%s: IOMMU "%s" bootstrap failure
+%s(%s:%d) - caller_domain(%s), table_permissions(%#llx), domain(%s), table(%s), endpoint_id(%s)
+dispatch_table_lookup
+dispatch.c
+%s: [SPTM Dispatch] Found illegal dispatch entry point. caller_domain: %s, entry_point: %#llx, domain: %s, table: %s, endpoint_id: %s
+%s: invalid state: %s
+dispatch_state_machine
+%s: invalid event type: %s
+%s: invalid next state: %s
+%s: invalid state transition - no action set for the transition. current_state: %s, event_type: %s, event_metadata: %#llx
+%s(%s:%d) - cpu_id(%u), event_type(%s), event_metadata(%#llx), current_state(%s), next_state(%s)
+%s: Invalid hop detected when transitioning XNU->TXM %llu
+%s(%s:%d) - txm_stack(%#llx), phys_type(%u), domain(%s), table(%s), endpoint_id(%s)
+%s(%s:%d) - caller_domain(%s), table(%s), dispatch_entry_addr(%#llx), permissions(%#llx)
+sptm_register_dispatch_table
+%s(%s:%d) - caller_domain(%s), table(%s), existing_entry_point(%#llx)
+sptm_register_xnu_exc_return
+return_addr
+*xnu_exc_return_handler
+register_sptm_iommu_dispatch_table
+%s: tried registering the same dispatch table twice %d
+%s(%s:%d) - caller_domain(%s), domain(%s), table(%s), endpoint_id(%s)
+dispatch_cmd_call_from_xnu_handler
+%s(%s:%d) - caller_domain(%s), domain_id(%u), table(%s), endpoint_id(%s)
+sptm_dispatch
+%s: vector_type not valid
+handle_exception_action
+%s: xnu_exc_return_handler not registered
+%s: [%s] %s at pc 0x%016llx, lr 0x%016llx
+  x0:  0x%016llx x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx
+  x4:  0x%016llx x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx
+  x8:  0x%016llx x9:  0x%016llx  x10: 0x%016llx  x11: 0x%016llx
+  x12: 0x%016llx x13: 0x%016llx  x14: 0x%016llx  x15: 0x%016llx
+  x16: 0x%016llx x17: 0x%016llx  x18: 0x%016llx  x19: 0x%016llx
+  x20: 0x%016llx x21: 0x%016llx  x22: 0x%016llx  x23: 0x%016llx
+  x24: 0x%016llx x25: 0x%016llx  x26: 0x%016llx  x27: 0x%016llx
+  x28: 0x%016llx fp:  0x%016llx  lr:  0x%016llx  sp:  0x%016llx
+  pc:  0x%016llx cpsr: 0x%08x         esr: 0x%016llx          far: 0x%016llx
+  LLC_ERR_STS: 0x%016llx  LLC_ERR_ADR: 0x%016llx  LLC_ERR_INF: 0x%016llx
+panic_with_register_state
+%s: [SPTM Dispatch] Invalid Dispatch Command value %u in dispatch_cmd_handler (current CPU: %u, panicking CPU: %u).
+nested_panic_bad_dispatch_cmd
+%s: [SPTM Dispatch] Invalid hop count in get_callee_state. hop_count: %lld
+get_callee_state
+%s: Invalid calling_exec_mode %u
+dispatch_cmd_handler
+%s: [SPTM Dispatch] Invalid calling domain in dispatch_cmd_handler. calling_domain: %s, calling_exec_mode: %d, domain: %s, table: %s, endpoint_id: %s
+%s(%s:%d) - calling_domain(%s), calling_exec_mode(%u), dispatch_cmd_id(%u), domain(%s), table(%s), endpoint_id(%s)
+validate_dispatch_target
+caller_domain
+domain_id
+table_id
+endpoint_id
+INVALID_DOMAIN_ID
+SPTM_DOMAIN
+XNU_DOMAIN
+TXM_DOMAIN
+SK_DOMAIN
+XNU_HIB_DOMAIN
+INVALID_DISPATCH_TABLE_ID
+SPTM_DISPATCH_TABLE_XNU_BOOTSTRAP
+SPTM_DISPATCH_TABLE_TXM_BOOTSTRAP
+SPTM_DISPATCH_TABLE_SK_BOOTSTRAP
+SPTM_DISPATCH_TABLE_T8110_DART_XNU
+SPTM_DISPATCH_TABLE_T8110_DART_SK
+SPTM_DISPATCH_TABLE_SART
+SPTM_DISPATCH_TABLE_NVME
+SPTM_DISPATCH_TABLE_UAT
+SPTM_DISPATCH_TABLE_SHART
+SPTM_DISPATCH_TABLE_CPUTRACE
+SPTM_DISPATCH_TABLE_HIB
+SPTM_DISPATCH_TABLE_GEN3_DART_XNU
+SPTM_DISPATCH_TABLE_GEN3_DART_SK
+SPTM_DISPATCH_TABLE_T6000_DART_XNU
+SPTM_DISPATCH_TABLE_T8020_DART_XNU
+SPTM_DISPATCH_TABLE_RESERVED2
+INVALID_DISPATCH_STATE
+STATE_SPTM_BOOTSTRAP
+STATE_SK_BOOTSTRAP
+STATE_TXM_BOOTSTRAP
+STATE_SPTM_CALLED_BY_TXM_BOOTSTRAP
+STATE_SPTM_CALLED_BY_SK_BOOTSTRAP
+STATE_XNU
+STATE_XNU_GUEST
+STATE_XNU_HIB
+STATE_TXM_CALLED_BY_XNU
+STATE_TXM_SAVE_CONTEXT
+STATE_TXM_CALLED_BY_SPTM
+STATE_SPTM_CALLED_BY_XNU
+STATE_SPTM_CALLED_BY_XNU_HIB
+STATE_XNU_HANDLE_SPTM_EXCEPTION
+STATE_SPTM_CALLED_BY_TXM
+STATE_SPTM_CALLED_BY_SK
+STATE_SK_CALLED_BY_XNU
+STATE_SK_CALLED_BY_SPTM_HIB
+STATE_SK_EXCEPTION
+STATE_XNU_PANIC
+STATE_PANIC_SPTM_CALLED_BY_XNU
+STATE_DISPATCH_PANIC_SPIN
+STATE_SPTM_REENTERED_BY_XNU
+INVALID_EVENT_TYPE
+EVENT_BOOTSTRAP_TXM
+EVENT_BOOTSTRAP_SK
+EVENT_CALL_SPTM
+EVENT_CALL_TXM
+EVENT_CALL_SK
+EVENT_RETURN
+EVENT_EXCEPTION
+EVENT_CONTEXT_SAVED
+EVENT_RESUME_SPTM
+EVENT_PANIC
+EVENT_RESUME_TO_PANIC_CALL
+EVENT_PANIC_SPIN
+EVENT_ENTER_GUEST
+EVENT_EXIT_GUEST
+EVENT_CALL_SPTM_HIB
+validate_sptm_dispatch_table_id
+SPTM-rx
+BootKC-rx
+TXM-rx
+%s: Caller domain exceeds array dimensions %d
+validate_dispatch_entry_addr
+entry_addr
+SPTM_FUNCTIONID_LOCKDOWN
+SPTM_FUNCTIONID_RETYPE
+SPTM_FUNCTIONID_MAP_PAGE
+SPTM_FUNCTIONID_MAP_TABLE
+SPTM_FUNCTIONID_UNMAP_TABLE
+SPTM_FUNCTIONID_UPDATE_REGION
+SPTM_FUNCTIONID_UPDATE_DISJOINT
+SPTM_FUNCTIONID_UNMAP_REGION
+SPTM_FUNCTIONID_UNMAP_DISJOINT
+SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION
+SPTM_FUNCTIONID_NEST_REGION
+SPTM_FUNCTIONID_UNNEST_REGION
+SPTM_FUNCTIONID_CONFIGURE_ROOT
+SPTM_FUNCTIONID_SWITCH_ROOT
+SPTM_FUNCTIONID_REGISTER_CPU
+SPTM_FUNCTIONID_FIXUPS_COMPLETE
+SPTM_FUNCTIONID_SIGN_USER_POINTER
+SPTM_FUNCTIONID_AUTH_USER_POINTER
+SPTM_FUNCTIONID_REGISTER_EXC_RETURN
+SPTM_FUNCTIONID_CPU_ID
+SPTM_FUNCTIONID_SLIDE_REGION
+SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE
+SPTM_FUNCTIONID_GUEST_VA_TO_IPA
+SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP
+SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP
+SPTM_FUNCTIONID_GUEST_DISPATCH
+SPTM_FUNCTIONID_GUEST_EXIT
+SPTM_FUNCTIONID_HIB_BEGIN
+SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED
+SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED
+SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE
+SPTM_FUNCTIONID_SET_SHARED_REGION
+SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER
+SPTM_FUNCTIONID_SURT_ALLOC
+SPTM_FUNCTIONID_SURT_FREE
+SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE
+SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE
+SPTM_FUNCTIONID_SPTM_SERIAL_PUTC
+SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE
+SPTM_FUNCTIONID_OUTPUT_AREA
+TXM_TO_SPTM_ENDPOINTID_FIXUPS_COMPLETE
+TXM_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE
+TXM_TO_SPTM_ENDPOINTID_RETYPE
+TXM_TO_SPTM_ENDPOINTID_USER_ASID
+SK_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE
+SK_TO_SPTM_ENDPOINTID_RETYPE
+SK_TO_SPTM_ENDPOINTID_PHYS_TO_TYPE
+SPTM_HIB_ENDPOINTID_HASH_HIBSEG_PAGE
+SPTM_HIB_ENDPOINTID_HASH_PAGE
+SPTM_HIB_ENDPOINTID_FINALIZE_HASH
+SPTM_HIB_ENDPOINTID_FINALIZE_SK
+SPTM_HIB_ENDPOINTID_FINALIZE_IMAGE
+SPTM_HIB_ENDPOINTID_IOFILTER_PROTECTED_WRITE
+INVALID_ENDPOINT_ID
+validate_dispatch_endpoint_id
+DISPATCH_ID_SPTM_CORE
+INVALID_DISPATCH_ID
+IOMMU_ID_SHART
+IOMMU_ID_SART
+IOMMU_ID_NVME
+IOMMU_ID_UAT
+IOMMU_ID_DART_T8020
+IOMMU_ID_DART_T8110
+IOMMU_ID_DART_T6000
+IOMMU_ID_CPUTRACE
+IOMMU_ID_DART_GEN3
+%s: Invalid exception vector type: %s (%u) (current_hop=%llu, dispatch_state=%s)
+dispatch_cmd_exception_saved_from_sk
+%s: Unexpected current_hop %llu (vector_type=%s (%u), dispatch_state=%s)
+INVALID_VECTOR_TYPE
+SPTM_VECTOR_IRQ
+SPTM_VECTOR_FIQ
+SPTM_VECTOR_SERROR
+SPTM_VECTOR_SYNC
+/Library/Caches/com.apple.xbs/0208AC2F-7AB9-4D84-A3C6-2BF5A5ED7872/TemporaryDirectory.6Os0u7/Sources/SPTM/sptm/boot/hib/hibernate_restore.c
+header->image1Size > (uintptr_t)page_list_end_paddr - (uintptr_t)header_paddr
+Invalid image1 size
+bitmap_page_is_valid(first_free_paddr, header, &temp_dt)
+managed_phys_start != 0
+managed_phys_end != 0
+IS_BIT_SET(header->kernelSlide, 63)
+header->handoffPageCount < HIB_HANDOFF_PAGECOUNT_LIMIT
+arg.limit_upper > arg.limit_lower
+memcmp(hib_header_copy->imageHeaderHMAC, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->handoffHMAC, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->image1PagesHMAC, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->image2PagesHMAC, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->protected_metadata_hmac, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->hib_segs_hmac, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+memcmp(hib_header_copy->xnu_rorgn_hmac, zeroHMAC, HIBERNATE_HMAC_SIZE) != 0
+hib_header_copy->handoffPageCount < HIB_HANDOFF_PAGECOUNT_LIMIT
+!sptm_add_overflow(src_paddr, (0), &assert_end_paddr) && assert_end_paddr <= hib_image_end_paddr
+preview_list_paddr != 0
+!sptm_add_overflow(src_paddr, (2 * sizeof(uint32_t)), &assert_end_paddr) && assert_end_paddr <= hib_image_end_paddr
+__probable((dst_raddr >= hib_ctx->restore_slide) && (dst_raddr < hib_ctx->hibtext_slide))
+attempting to restore immutable page
+!sptm_add_overflow(src_paddr, (sizeof(uint32_t)), &assert_end_paddr) && assert_end_paddr <= hib_image_end_paddr
+(tag & kIOHibernateTagSigMask) == kIOHibernateTagSignature
+compressed_size <= SPTM_PAGE_SIZE
+__probable(hib_page_bitmap(hib_ctx->page_list, dst_ppnum) == NULL || !hib_page_bitget(hib_ctx->page_list, dst_ppnum))
+!sptm_add_overflow(src_paddr, (compressed_size), &assert_end_paddr) && assert_end_paddr <= hib_image_end_paddr
+hib_header_copy->protected_metadata.exclave_key_phys != 0
+io_range == NULL || !(io_range->flags & HIB_PHYS_RANGE_FLAG_PROHIBITED)
+ccgcm_finalize(gcm, ctx, sizeof(hib_header_copy->exclave_iv.tag), hib_header_copy->exclave_iv.tag) == 0
+hib_ctx->restore_slide != 0
+hib_ctx->hibtext_slide != 0
+hib_ctx->hibtext_fixup_slide != 0
+ Hibernation Exit Panic: 
+ Assertion failed: 
+hdr_page_list_length >= sizeof(hibernate_page_list_t)
+list->list_size <= hdr_page_list_length
+(end - ptr) >= (sizeof(hibernate_page_list_t))
+(end - ptr) >= (sizeof(hibernate_bitmap_t))
+bank->last_page >= bank->first_page
+bank->first_page > last_page_seen
+bank_page_count > 0
+!sptm_add_overflow(bank_page_count, bitmapword_bits - 1, &roundup)
+bank->bitmapwords == (roundup / bitmapword_bits)
+!sptm_add_overflow(pages_seen, bank_page_count, &pages_seen)
+pages_seen <= list->page_count
+(end - ptr) >= (bank->bitmapwords * sizeof(bank->bitmap[0]))
+pages_seen == list->page_count
+Could not find device tree in handoff region
+(header != NULL) && (list != NULL)
+list != NULL
+(list != NULL) && (next_free_page != NULL)
+!sptm_add_overflow(next_free_in_bank, bitmap_count, &total_count)
+bitmap != NULL
+!sptm_add_overflow(count, zero_count, &total_count)
+!sptm_add_overflow(count, offset, &total_count)
+!sptm_add_overflow(page, count, &total_count)
+!sptm_add_overflow(bitmap->last_page, 1, &total_count)
+dt != NULL
+!((uint64_t)sptm_hib_unaligned_read_uint32(&range->flags) & (uint64_t)(HIB_PHYS_RANGE_FLAG_PROHIBITED | HIB_PHYS_RANGE_FLAG_DEV_MEM))
+src != NULL
+size > 0
+/defaults
+err == kSuccess
+pmap-io-ranges
+upper != NULL
+(addr & SPTM_PAGE_MASK) == 0
+(len >> SPTM_PAGE_SHIFT) <= UINT32_MAX
+!(wimg & (PMAP_IO_RANGE_NOT_IO | PMAP_IO_RANGE_PROHIBIT_HIB_WRITE))
+hib_ctx->num_hib_io_ranges < MAX_HIB_IO_RANGES
+(hib_ctx->page_list != NULL) && (hib_ctx->next_free_page != 0)
+Invalid bitmap page attempted to be allocated
+end_paddr >= start_paddr
+IS_BIT_SET(start_vaddr, 63)
+bank_start <= bank_end
+(bank_start >= data->limit_lower) && (bank_start <= data->limit_upper) && (bank_end <= data->limit_upper)
+io_range != NULL
+io_range->flags & HIB_PHYS_RANGE_FLAG_NEEDS_HIB
+!(io_range->flags & HIB_PHYS_RANGE_FLAG_PROHIBITED)
+hib_ctx != NULL
+(size & SPTM_PAGE_MASK) == 0
+hib_ctx->restore_slide == 0
+root_table_paddr != 0
+IS_PTE_INVALID(table_base[index + i])
+level < LEAF_TABLE_LEVEL
+(entry & (ARM_TTE_VALID | ARM_TTE_TYPE_MASK)) != (ARM_TTE_VALID | ARM_TTE_TYPE_BLOCK)
+(child_pt_paddr & SPTM_PAGE_MASK) == 0
+chosen/memory-map
+Failed to locate chosen/memory-map node in device tree
+BootArgs
+Failed to read /chosen/memory-map/BootArgs property.
+Wrong property length on /chosen/memory-map/BootArgs.
+hibernate
+Failed to locate hibernate node in device tree
+hmac-reg-base
+Failed to read hmac-reg-base property.
+hmac-reg-base property size is incorrect.
+pmgr-reg-base
+Failed to read pmgr-reg-base property.
+pmgr-reg-base property size is incorrect.
+pmgr-reg-base is 0.
+pmgr-aes-offset
+Failed to read pmgr-aes-offset property.
+pmgr-aes-offset property size is incorrect.
+arm-io/aop/iop-aop-nub/aop-gapf-filters
+sptm-gapf-enable-reg
+Failed to read sptm-gapf-enable-reg property.
+sptm-gapf-enable-reg property size is incorrect.
+sptm-gapf-lock-reg
+Failed to read sptm-gapf-lock-reg property.
+sptm-gapf-lock-reg property size is incorrect.
+((uintptr_t)hib_ctx->aop_gapf_lock_reg & ~SPTM_PAGE_MASK) == reg_page
+memcmp(hib_ctx->hmac_buf, hib_header->handoffHMAC, sizeof(hib_ctx->hmac_buf)) == 0
+key-sptm-ctrr
+key-xnu-ctrr
+key-exclave-original
+key-exclave
+(serialize != NULL) && (buffer != NULL)
+size != 0
+(serialize->bytes_accessed + size) <= serialize->total_length
+cur_page_pos <= max_page_size
+*next_page_ptr != NULL
+(src != NULL) && (wkdm_scratch != NULL)
+compressed_size > 0
+!is_immutable(dst_paddr)
+dst_paddr != hib_ctx->hibtext_stack_paddr
+io_range != NULL && (io_range->flags & HIB_PHYS_RANGE_FLAG_NEEDS_HIB)
+(src != NULL) && (dst != NULL) && (scratch != NULL)
+(((uintptr_t)wkdm_src) & 63) == 0
+(((uintptr_t)dst) & SPTM_PAGE_MASK) == 0
+result.status == 0
+memcmp(hib_ctx->hmac_buf, hib_header->image1PagesHMAC, sizeof(hib_ctx->hmac_buf)) == 0
+memory region HMAC mismatch!
+%s(%s:%d) - fte(%p), fte->type(%s), new_type(%s), retype_params(%#llx)
+sptm_retype
+sptm.c
+%s(%s:%d) - fte(%p), fte->type(%s), current_type(%s), calling_domain(%u), owner_domain(%u)
+%s(%s:%d) - paddr(%#llx), fte->type(%s), current_type(%s), new_type(%s)
+%s(%s:%d) - paddr(%#llx), fte->type(%s), new_type(%s)
+%s(%s:%d) - paddr(%#llx), fte(%p), fte->type(%s), new_type(%s)
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), attr_idx(%u), vaddr(%#llx), pagezero_size(%#llx)
+sptm_map_page
+%s(%s:%d) - %s(%#llx)
+page_paddr
+%s(%s:%d) - %s(%#llx), %s(%#llx), %s(%#llx)
+new_pte
+vaddr
+%s(%s:%d) - page_paddr(%#llx), page_fte(%p), page_fte->type(%s), root_pt_fte->type(%s), vaddr(%#llx)
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), leaf_pt_fte->type(%s), page_fte->type(%s), vaddr(%#llx), new_pte(%#llx)
+%s(%s:%d) - page_fte(%p), page_fte->type(%s), new_perms(%u), new_pte(%#llx), vaddr(%#llx)
+%s(%s:%d) - root_pt_fte->type(%s), leaf_pt_fte->type(%s), page_fte->type(%s), new_pte(%#llx)
+%s(%s:%d) - is_user_mapping(%u), new_perms(%u), page_fte->type(%s)
+%s(%s:%d) - prev_perms(%u), new_perms(%u), prev_pte(%#llx), new_pte(%#llx), page_fte->type(%s)
+sptm_map_table
+child_pt_fte
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), vaddr(%#llx), commpage_region_start(%#llx), commpage_region_size(%#llx), root_table_flags(%#x)
+%s(%s:%d) - root_pt_fte(%p), child_pt_paddr(%#llx), root_pt_fte->type(%s), child_pt_fte->type(%s)
+%s(%s:%d) - root_pt_fte(%p), child_pt_paddr(%#llx), parent_pt_fte->type(%s), child_pt_fte->type(%s)
+child_pt_tsd->level
+target_level
+%s(%s:%d) - child_pt_fte(%p), child_pt_fte->type(%s), mapping_refcnt(%d), nested_refcnt(%d)
+%s(%s:%d) - %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx)
+root_pt_fte
+expected_tte
+%s: rw_guard_release_shared: %p
+%s(%s:%d) - root_pt_fte(%p), sptm_root_table_paddr(%#llx), root_pt_fte->type(%s), vaddr(%#llx), target_level(%u)
+sptm_unmap_table
+%s(%s:%d) - %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx)
+parent_ttep
+parent_tte
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), child_pt_fte(%p), child_pt_fte->type(%s)
+%s: incompatible page table type %s found in page table %p
+%s(%s:%d) - %s(%#llx), %s(%#llx)
+sptm_surt_alloc
+sanitize_integer(surt_frame_U.UNSAFE_VALUE)
+surt_index
+metadata->fte.in_flight_ops
+attr_idx
+sptm_surt_free
+%s: preflight or finalize mapping operation function pointers are NULL
+sptm_region_op
+start_vaddr
+cur_mapping
+*prev_pte
+mapping_data->page_fte->type
+%s: Page FTE does not match the validity of the previous PTE %#llx %p
+%s(%s:%d) - leaf_pt_fte(%p), leaf_pt_fte->type(%s), prev_pte(%#llx), pte_template(%#llx)
+unmap_preflight_op
+%s(%s:%d) - page_fte(%p), page_fte->type(%s), prev_pte(%#llx), pte_template(%#llx)
+cur_mapping_data
+prev_pte
+pte_template
+options
+%s: PTEP is somehow NULL
+unmap_finalize_op
+%s: prev_pte is somehow empty
+%s: Leaf page table FTE is somehow NULL
+update_preflight_op
+%s(%s:%d) - cur_mapping_data(%p), page_fte->type(%s), prev_pte(%#llx), pte_template(%#llx), new_perms(%u), current_perms(%u)
+%s(%s:%d) - cur_mapping_data(%p), page_fte->type(%s), prev_pte(%#llx), pte_template(%#llx), options(%#x)
+%s: prev_pte is somehow empty in the final pass
+update_finalize_op
+sptm_update_region
+sanitize_integer(root_pt_U.UNSAFE_VALUE)
+sanitize_integer(start_vaddr_U.UNSAFE_VALUE)
+sptm_disjoint_op
+%s(%s:%d) - paddr(%#llx), page_fte(%p), page_fte->type(%s)
+%s: Leaf page table FTE is somehow NULL even though prev_pte is valid
+sptm_update_disjoint
+sanitize_integer(paddr_U.UNSAFE_VALUE)
+sanitize_integer(disjoint_ops_U.UNSAFE_VALUE)
+%s(%s:%d) - %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx)
+sptm_update_disjoint_multipage
+cur_entry_idx
+num_mappings
+num_entries
+multipage_ops_pa
+cur_entry
+sptm_configure_shared_region
+shared_root_fte
+%s: Unexpected shared region state
+sptm_set_shared_region
+user_root_fte
+user_root_fte->cpu_root_table.attr_idx
+shared_root_fte->cpu_root_table.attr_idx
+shared_region_id
+expected_shared_region
+sptm_nest_region
+user_root_fte->cpu_root_table.shared_region_id
+shared_region_start_vaddr
+shared_region_end_vaddr
+user_ttep
+new_user_tte
+sanitize_integer(user_root_pt_U.UNSAFE_VALUE)
+sanitize_integer(shared_root_pt_U.UNSAFE_VALUE)
+shared_tte
+leaf_pt_fte->type
+user_tt_fte->type
+sptm_unnest_region
+prev_shared_region_id
+shared_region_size
+user_tt_fte
+user_tte
+sptm_switch_root
+override_flags
+override_mask
+%s: user root table ASID aliases kernel ASID
+sptm_guest_stage1_tlb_op
+%s(%s:%d) - stage2_root_pt_fte(%p), stage2_root_pt_fte->type(%s), vmid(%u), current_vmid(%u)
+sptm_guest_exit
+stashed_vncr_paddr
+vncr_paddr
+stashed_avncr_paddr
+avncr_paddr
+sptm_batch_sign_user_pointer
+user_pointer_ops_pa
+ops_count
+jop_key
+sptm_guest_dispatch
+sanitize_integer(guest_state_paddr_U.UNSAFE_VALUE)
+%s(%s:%d) - vncr_paddr(%#llx), avncr_paddr(%#llx), vncr_fte(%p), vncr_fte->type(%s), avncr_fte(%p), avncr_fte->type(%s)
+%s: per-cpu last_vncr_paddr already set (%llx)
+%s: per-cpu last_avncr_paddr already set (%llx)
+%s: interrupts must be disabled by caller
+sptm_guest_va_to_ipa
+validate_managed_page
+sptm_validation.h
+paddr
+sptm_first_phys
+sptm_last_phys
+validate_frame_type
+frame_type
+N_FRAME_TYPES
+acquire_root_pt
+root_pt
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), in_flight_ops(%u)
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s)
+validate_aligned_vaddr
+aligned_vaddr
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), aligned_vaddr(%#llx), target_level(%u), va_size(%#llx)
+cpu_root_table_tsd
+validate_pte
+helper_enforce_paddr_mappable
+40ULL
+release_root_pt
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), level(%u), attr_idx(%u), root_level(%u), max_level(%u)
+validate_pt_level_intermediate
+validate_tte
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), ptep(%p), *ptep(%#llx), vaddr(%#llx)
+table_acquire
+sptm_types.h
+cpu_page_table_tsd
+rc16_try_inc_from
+sptm_concurrency.h
+param
+%s: refcnt overflow: rc %p old_value %lld value %lld
+crt_mapcnt_inc
+cpt_mapcnt_inc
+sptm_leaf_table_condemn_op
+new_tte
+acquire_surt_frame
+surt_frame
+%s(%s:%d) - surt_frame_fte(%p), surt_frame_fte->type(%s), in_flight_ops(%u)
+%s(%s:%d) - surt_frame(%#llx), surt_frame_fte->type(%s)
+validate_surt_index
+subpage_user_root_tables_tsd
+validate_attribute_index
+stage
+supported_geometries[stage]
+validate_root_flags
+root_flags
+validate_asid
+sptm_num_asids
+release_surt_frame
+validate_vaddr_range_leaf
+end_vaddr
+helper_validate_aligned_vaddr_range
+page_count
+page_size
+%s(%s:%d) - root_pt_fte(%p), root_pt_fte->type(%s), attr_idx(%u), va_size(%#llx), start_vaddr(%#llx), end_vaddr(%#llx)
+cpu_page_tsd
+validate_managed_addr
+validate_page_count
+max_page_count
+validate_multipage_ops_entries
+max_entry_count
+entry_size
+sptm_update_papt
+acquire_shared_root_pt
+shared_root_pt
+%s(%s:%d) - shared_root_pt_fte(%p), shared_root_pt_fte->type(%s), in_flight_ops(%u)
+%s(%s:%d) - shared_root_pt_fte(%p), shared_root_pt_fte->type(%s)
+%s: Unexpected shared region ID
+shared_region_get_state
+acquire_user_root_pt
+user_root_pt
+%s(%s:%d) - page_fte(%p), page_fte->type(%s), in_flight_ops(%u)
+%s(%s:%d) - metadata->fte(%p), metadata->fte.type(%s), in_flight_ops(%u)
+%s(%s:%d) - page_fte(%p), page_fte->type(%s)
+user_root_pt_fte
+user_root_pt_fte->cpu_root_table.flags
+shared_region_get_start_vaddr
+rc16_try_inc
+old_value
+rc->_value
+release_shared_root_pt
+release_user_root_pt
+validate_vaddr_range_twig
+validate_root_config
+root_config
+%s: refcnt underflow: rc %p old_value %lld value %lld
+crt_mapcnt_dec
+acquire_stage2_root_pt
+stage2_root_pt
+%s(%s:%d) - stage2_root_pt_fte(%p), stage2_root_pt_fte->type(%s), in_flight_ops(%u)
+%s(%s:%d) - stage2_root_pt_fte(%p), stage2_root_pt_fte->type(%s)
+sptm_guest_enter
+sanitize_integer(stage2_root_pt_U.UNSAFE_VALUE)
+rc32_dec
+validate_sptm_ptrauth_user_key
+value
+discriminator
+validate_user_pointer_ops_count
+max_ops_count
+rc32_inc
+SPTM-820.40.23|2026-09-27:19:59:11.633384|
+%s(%s:%d)
+validate_sptm_cputrace_mode
+cputrace_validation.c
+validate_cputrace_strm_base_id
+%s: assert 'carveout_start_paddr' failed.
+validate_cputrace_pa_buffer
+%s: assert 'carveout_size' failed.
+%s: assert '!__builtin_add_overflow(carveout_start_paddr, carveout_size, &carveout_end_paddr)' failed.
+validate_cputrace_va_buffer
+validate_cputrace_va_region_id
+validate_cputrace_va_frame_vaddr
+%s: assert 'nb_units' failed.
+cputrace_pa_get_stream_base
+%s: assert '!(size_limit >> PROD_TRC_STRM_BASE_VALID_BASE)' failed.
+%s: assert '!(paddr >> PROD_TRC_STRM_BASE_ADDR_SIZE)' failed.
+cputrace_va_get_stream_base
+%s: Type (%s) class of FTE (%p) does not match the type class of the type-specific-data trying to be retrieved: actual (%d) != requested (%d).
+cpu_root_table_tsd_const
+D7q/;M
+randseed
+GESH1GAP2GAPFFUB2GAP
+?4TRS
+sptm.t8110.release
+(%Em*-Fm,5Gm.=Hm*Y@
+(%Em*-Fm,5Gm.=Hm+Y@
+(%Em*-Fm,5Gm.=Hm*Y@
+(%Em*-Fm,5Gm.=Hm*Y@
+(%Em*-Fm,5Gm.=Hm*Q@
+)Qiy*
+JQiy+
+*9@9_
+&@9&
+hc8!hc8
+hc8%hc8
+hc8%hc8
+'@y(!
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+J(N9k(N
+J(NZk(ND
+J(N{k(N
+j(N$@
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+J(N9k(Ne
+J(NZk(N
+J(N{k(N
+j(N$@
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+J(N9k(N
+J(NZk(N
+J(N{k(N
+(h`8Ih`8(
+Jli(8
+Kih8k
+JKi(8
+RRRRRRRRRRRRRRRR
+oCh@LB
+nAH(N!
+oCh@L 
+nAH(N!
+oCh@L 
+nAH(N!
+NGH(N
+x(N!x(N 
+}Ut]
+= ((^v
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v$
+NA((^rB
+Nb((^rB
+((^rB
+= ((^v4
+NA((^rB
+Nb((^rB
+((^rB
+1VjOk
+1VjO)
+1TCO-
+uVxOk
+uVxO)
+1VjOk
+1VjO)
+uVxOk
+uVxO)
+AoBTAO
+_h(8Hhi
+_h+8K
+H(N!h(N
+H(NBh(N
+H(Nch(N
+T-E@9-
+JAB9j%
+TNE@9.
+Th2@y
+H?",k
+@)CzA'
+T-E@9-
+JAB9j%
+T-E@9-
+JAB9j%
+L#@9 
+*Qiy_
+)aR9)
+,4@)/8Y)0DZ) 
+l5@)n
+M@80"
+N@8q 
+M@80b
+#N@8p 
+M@8-"
+Sc`*c
+A8nE@9
+M@80"
+l%@9m5@9n
+@9.M@8/-@81
+@9.M@8/-@81
+@9OM@8Q-@8@
+@9OM@8P-@8Q
+@9OM@8P-@8Q
+@9/@9
+@9-M@8.-@8/
+*0$@9
+@9-M@8.-@8/
+*0D@9
+@9.M@8/-@80
+@9.M@8/-@80
+@9.M@8/-@80
+k"!Wz
+Th1@9
+l9@)o
+T*)w9
+JyvxL
+dx6x!
+y6x(A%
+()79d
+?!*kH
+Tj1@9L}
+4oa@9
+4ka@9h9
+4a@94
+ME@9.
+*N9@9n!
+O=@9o!
+*J5@9j!
+@9Q!@
+4Ja@9
+4h*p9
+4h*p9
+4?!7kam
+TiFp9
+/9`b0
+R)k(8>
+6hBp9
+@y?!*k
+TB%@)J
+ qB Yz@;@z
+@9){v
+@9(yh
+Th:p9hI
+(M@8( 
+6hBp9H
+4h+p9
+Th#p9H
+Np9*,
+5*%@9_
+T*-@9)
+7 {xx
+Th>p9
+ThNp9
+V09uA
+Th*p9
+h"09a
+h&09a
+Th"p9
+6hVp9h
+6h"p9
+@8.%@9
+RhB09
+ylZ09,m
+%@9NM@8
+@9J!
+@9J!
+Ska*k
+Mii8.
+TjFp9j
+09h{z
+M@8j!
+M@8j!
+@y*@y
+(ihx(
+0@9*yj
+1@9*yj
+@9iM+
+G6ic@8
+9ib@8
+@9IM*
+@9IM*
+)x?= q#
+@9IM*
+*PD,
+Ska*j
+*-@8+
+jN@8k
+l-@8m
+hKA6h
+he8!x
+Oio8O
+(@6H
+"@9I|
+M@8j!
+M@8j!
+h_I6H
+@9IM*
+9@)/:
+9@)/:
+9@)/:
+9@)/:
+9@)/:
+9@)/:
+5)@9)
+5) @9
+5)$@9
+5)(@9i
+5),@9)
+5)0@9
+5)4@9
+5)8@9i
+5)<@9)
+5)@@9
+5)D@9
+5)H@9i
+5)L@9)
+5)P@9
+5)T@9
+5)X@9i
+5)\@9)
+5)`@9
+5)d@9
+5)h@9i
+5)l@9)
+5)p@9
+5)t@9
+5)x@9i
+5)|@9
+9(@9
+9( @9
+9($@9
+9((@9
+9(,@9
+9(0@9
+9(4@9
+9(8@9
+9(<@9
+9(@@9
+9(D@9
+9(H@9
+9(L@9
+9(P@9
+9(T@9
+9(X@9
+9(\@9
+9(`@9
+9(d@9
+9(h@9
+9(l@9
+9(p@9
+9(t@9
+9(x@9
+9(|@9
+9(x@9
+9(t@9
+9(p@9
+9(l@9
+9(h@9
+9(d@9
+9(`@9
+9(\@9
+9(X@9
+9(T@9
+9(P@9
+9(L@9
+9(H@9
+9(D@9
+9(@@9
+9(<@9
+9(8@9
+9(4@9
+9(0@9
+9(,@9
+9((@9
+9($@9
+9( @9
+9(@9
+)hh8i
+R+hi8
+lM@8-
+I%@9K5@9L
+SJa*J
+=)D@9
+I%@9K5@9L
+SJa*J
+*@9+
+Ska*j
++4@9LM@8
+SJa*J
+*@9+
+Ska*j
++4@9LM@8
+SJa*J
+=)D@9
+I%@9K5@9L
+SJa*J
+*%@9+5@9,
+S)a*)
+R+hi8
+lM@8-
+I%@9K5@9L
+SJa*J
+=)D@9
+I%@9K5@9L
+SJa*J
+*@9+
+Ska*j
++4@9LM@8
+SJa*J
+*@9+
+Ska*j
++4@9LM@8
+SJa*J
+=)D@9
+I%@9K5@9L
+SJa*J
+*%@9+5@9,
+S)a*)
+hE87H
+T-A)k]
+@9(M)
+@9(M)
+@9(M)
+@9(M)
+5h"@9i
+@9)=P
+*x_= q
+@y*@y
+T($A)*]
+@yH1@y
+I1@y)
+b*+1
+6*1@y
+@9,M)
+,A@9.E@9/I@90M@91Q@9 U@9!Y@9"]@9!<P
+(!@9*%@9+)@9--@9.1@9/5@909@9)=@9
+(!@9*%@9+)@9--@9.1@9/5@909@9)=@9
+H?!@q!
+RJkh8
+M@80"
+N@8/"
+M@8"*
+]8mQ]8n
+l%@9m5@9n
+A8ME@9
+l%@9m5@9n
+@9pM@8
+K%@9L5@9M
+)@9-@9k=
+Ska*j!
+=@9k=
+%@9)@9
+5@99@9
+Kih8)
+TIA@9
+@91>P
+L5@9M9@9N=@9
+M-@9N)@9
+M%@9N!@9
+TLQ@9MU@9NY@9J]@9
+0A)K1
+@9@9k
+TH)@)
+TK1@9
+7L1@9
+TIE@9I
+TIE@9
+AB9(%
+AB9(%
+@9(M)
+@9+M)
+T`yqx
+*0@9*yj
+*-@8H
+i2@9j{i
+h2@9i{h
+)x?= q
+Th2@9h{h
+ @9j{h
+i2@9J{i
+Th2@9H{h
+Th2@9
+@9*M)
+s0@9Kys
+@9+M)
+@9(M)
+@9(M)
+Th2@9
+Th"@9
+Tj2@9
+Th"@9
+Th3@983@9
+Th#@9*
+T)#@9
+2@9h{h
+)x?= q
+2@9h{h
+)x?= qB
+Th2@9
+M@8j!
+AGKCTS

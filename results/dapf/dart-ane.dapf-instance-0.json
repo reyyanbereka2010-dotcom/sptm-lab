@@ -1,0 +1,29 @@
+{
+ "dart": "dart-ane",
+ "slices": [
+  {
+   "start": "0x22b45c000",
+   "end": "0x22b45c004"
+  },
+  {
+   "start": "0x23b70c000",
+   "end": "0x23b70c03c"
+  },
+  {
+   "start": "0x23b7003f0",
+   "end": "0x23b7003f4"
+  },
+  {
+   "start": "0x206468000",
+   "end": "0x206468004"
+  }
+ ],
+ "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+ "prop": "dapf-instance-0",
+ "flags": [
+  1
+ ],
+ "perms": [
+  66304
+ ]
+}

@@ -1,0 +1,67 @@
+## MPSNDArray
+
+> `/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSNDArray.framework/MPSNDArray`
+
+```diff
+
+-130.0.19.0.0
+-  __TEXT.__text: 0x1131a4
++130.1.3.0.0
++  __TEXT.__text: 0x113508
+   __TEXT.__objc_methlist: 0x7274
+   __TEXT.__const: 0x9c9b0
+-  __TEXT.__gcc_except_tab: 0x4ed8
+-  __TEXT.__cstring: 0x126c1
++  __TEXT.__gcc_except_tab: 0x4f24
++  __TEXT.__cstring: 0x125cb
+   __TEXT.__oslogstring: 0x27
+   __TEXT.__unwind_info: 0x1b78
+   __TEXT.__eh_frame: 0xb8
+
+   __TEXT.__objc_classname: 0x0
+   __TEXT.__objc_methname: 0x0
+   __TEXT.__objc_methtype: 0x0
+-  __DATA_CONST.__const: 0x20c68
++  __DATA_CONST.__const: 0x20db8
+   __DATA_CONST.__objc_classlist: 0x880
+   __DATA_CONST.__objc_protolist: 0x48
+   __DATA_CONST.__objc_imageinfo: 0x8
+
+   __DATA_CONST.__objc_protorefs: 0x10
+   __DATA_CONST.__objc_superrefs: 0x858
+   __DATA_CONST.__got: 0x350
+-  __AUTH_CONST.__const: 0x4800
+-  __AUTH_CONST.__cfstring: 0x9520
++  __AUTH_CONST.__const: 0x4878
++  __AUTH_CONST.__cfstring: 0x9500
+   __AUTH_CONST.__objc_const: 0xf7d0
+   __AUTH_CONST.__weak_auth_got: 0x28
+   __AUTH_CONST.__auth_got: 0x5b0
+   __AUTH_CONST.__auth_ptr: 0x0
+-  __AUTH.__objc_data: 0x50
+   __AUTH.__thread_vars: 0x30
+   __AUTH.__thread_bss: 0x20
+   __DATA.__objc_ivar: 0x7a4
+-  __DATA.__data: 0x9ec
++  __DATA.__data: 0x68c
+   __DATA.__bss: 0x650
+-  __DATA_DIRTY.__objc_data: 0x54b0
++  __DATA_DIRTY.__objc_data: 0x5500
++  __DATA_DIRTY.__data: 0x360
+   __DATA_DIRTY.__bss: 0x88
+   - /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+   - /System/Library/Frameworks/Foundation.framework/Foundation
+
+   - /usr/lib/libSystem.B.dylib
+   - /usr/lib/libc++.1.dylib
+   - /usr/lib/libobjc.A.dylib
+-  Functions: 2477
+-  Symbols:   5103
++  Functions: 2478
++  Symbols:   5105
+   CStrings:  0
+ 
+Symbols:
++ __ZNSt3__16vectorINS_4pairIPKiPKjEENS_9allocatorIS6_EEE20__throw_length_errorB9fqe220106Ev
++ __ZNSt3__16vectorINS_4pairIPKiPKjEENS_9allocatorIS6_EEE24__emplace_back_slow_pathIJS6_EEEPS6_DpOT_
+```

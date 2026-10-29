@@ -1,0 +1,20 @@
+{
+  "build": "27.0.1",
+  "kernelcache_sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+  "resolved_at": "2026-10-25T17:18:52",
+  "source": "kc_offsets.py",
+  "proc_ucred_offset": 24,
+  "proc_ucred_source": "built-in verified DB (27.x two-step proc->p_proc_ro->p_ucred)",
+  "proc_proc_ro_offset": 24,
+  "proc_proc_ro_source": "built-in verified DB",
+  "proc_ro_ucred_offset": 40,
+  "proc_ro_ucred_source": "built-in verified DB",
+  "ucred_uid_offset": 24,
+  "ucred_uid_offset_source": "built-in verified DB",
+  "ucred_ruid_offset": 28,
+  "ucred_ruid_offset_source": "built-in verified DB",
+  "ucred_svuid_offset": 32,
+  "ucred_svuid_offset_source": "built-in verified DB",
+  "ucred_direct": 1,
+  "ucred_direct_source": "stage B extended payload writes ucred at scratch[8] via tpidr_el1→thread_ro→tro_cred [O 24A446]"
+}

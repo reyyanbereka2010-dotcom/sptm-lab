@@ -1,0 +1,253 @@
+{
+ "dart-aop": {
+  "dapf-instance-0": {
+   "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+   "prop": "dapf-instance-0",
+   "flags": [
+    1
+   ],
+   "perms": [
+    66304
+   ],
+   "slices": [
+    {
+     "start": "0x23d240000",
+     "end": "0x23d240374"
+    },
+    {
+     "start": "0x22b45c000",
+     "end": "0x22b45c004"
+    },
+    {
+     "start": "0x23d284000",
+     "end": "0x23d284104"
+    },
+    {
+     "start": "0x23d29c054",
+     "end": "0x23d29c0e0"
+    },
+    {
+     "start": "0x23d2b4000",
+     "end": "0x23d2b4430"
+    },
+    {
+     "start": "0x23d2d0010",
+     "end": "0x23d2d0024"
+    },
+    {
+     "start": "0x23e440000",
+     "end": "0x23e440004"
+    },
+    {
+     "start": "0x23d1f0000",
+     "end": "0x23d1f0c4c"
+    },
+    {
+     "start": "0x231c14100",
+     "end": "0x231c14820"
+    },
+    {
+     "start": "0x231c58000",
+     "end": "0x231c58004"
+    },
+    {
+     "start": "0x24e40c100",
+     "end": "0x24e40c820"
+    },
+    {
+     "start": "0x24e440000",
+     "end": "0x24e440004"
+    }
+   ]
+  }
+ },
+ "dart-pmp": {
+  "dapf-instance-0": {
+   "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+   "prop": "dapf-instance-0",
+   "flags": [
+    1
+   ],
+   "perms": [
+    66304
+   ],
+   "slices": [
+    {
+     "start": "0x20001c000",
+     "end": "0x200051001"
+    },
+    {
+     "start": "0x20005c000",
+     "end": "0x200091001"
+    },
+    {
+     "start": "0x20009c000",
+     "end": "0x2000d1001"
+    },
+    {
+     "start": "0x2000dc000",
+     "end": "0x200111001"
+    },
+    {
+     "start": "0x200150000",
+     "end": "0x200180401"
+    },
+    {
+     "start": "0x200204000",
+     "end": "0x200204061"
+    },
+    {
+     "start": "0x200244000",
+     "end": "0x200244061"
+    },
+    {
+     "start": "0x200284000",
+     "end": "0x200284061"
+    },
+    {
+     "start": "0x2002c4000",
+     "end": "0x200f1c001"
+    },
+    {
+     "start": "0x210e40000",
+     "end": "0x210e7ffff"
+    },
+    {
+     "start": "0x211e40000",
+     "end": "0x211e7ffff"
+    },
+    {
+     "start": "0x26b904000",
+     "end": "0x26b914000"
+    },
+    {
+     "start": "0x204d14000",
+     "end": "0x204e24001"
+    },
+    {
+     "start": "0x210ee0000",
+     "end": "0x210ee5f08"
+    },
+    {
+     "start": "0x211ee0000",
+     "end": "0x211eedf08"
+    }
+   ]
+  }
+ },
+ "dart-isp": {
+  "dapf-instance-0": {
+   "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+   "prop": "dapf-instance-0",
+   "flags": [
+    1
+   ],
+   "perms": [
+    66304,
+    197376
+   ],
+   "slices": [
+    {
+     "start": "0xf00000000",
+     "end": "0x1000000000"
+    },
+    {
+     "start": "0x23b704000",
+     "end": "0x23b70405c"
+    },
+    {
+     "start": "0x23b730000",
+     "end": "0x23b734000"
+    },
+    {
+     "start": "0x23bc3c000",
+     "end": "0x23bc3c004"
+    },
+    {
+     "start": "0x24a42c000",
+     "end": "0x24a42c004"
+    },
+    {
+     "start": "0x24a448000",
+     "end": "0x24a448004"
+    },
+    {
+     "start": "0x26b460000",
+     "end": "0x26b460004"
+    },
+    {
+     "start": "0x200014000",
+     "end": "0x2000163fc"
+    },
+    {
+     "start": "0x200054000",
+     "end": "0x2000563fc"
+    },
+    {
+     "start": "0x200094000",
+     "end": "0x2000963fc"
+    },
+    {
+     "start": "0x2000d4000",
+     "end": "0x2000d63fc"
+    },
+    {
+     "start": "0x200f14000",
+     "end": "0x200f163fc"
+    },
+    {
+     "start": "0x23b3d0000",
+     "end": "0x23b3d3ffd"
+    }
+   ]
+  }
+ },
+ "dart-ave": {
+  "dapf-instance-1": {
+   "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+   "prop": "dapf-instance-1",
+   "flags": [
+    1
+   ],
+   "perms": [
+    197376
+   ],
+   "slices": [
+    {
+     "start": "0xf00000000",
+     "end": "0x1000000000"
+    }
+   ]
+  }
+ },
+ "dart-ane": {
+  "dapf-instance-0": {
+   "source": "reports/recon-24A446/DeviceTree.24B5099f.dtree",
+   "prop": "dapf-instance-0",
+   "flags": [
+    1
+   ],
+   "perms": [
+    66304
+   ],
+   "slices": [
+    {
+     "start": "0x22b45c000",
+     "end": "0x22b45c004"
+    },
+    {
+     "start": "0x23b70c000",
+     "end": "0x23b70c03c"
+    },
+    {
+     "start": "0x23b7003f0",
+     "end": "0x23b7003f4"
+    },
+    {
+     "start": "0x206468000",
+     "end": "0x206468004"
+    }
+   ]
+  }
+ }
+}

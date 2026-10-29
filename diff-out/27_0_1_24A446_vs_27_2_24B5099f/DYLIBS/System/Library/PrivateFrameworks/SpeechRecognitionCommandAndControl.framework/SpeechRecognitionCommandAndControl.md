@@ -1,0 +1,219 @@
+## SpeechRecognitionCommandAndControl
+
+> `/System/Library/PrivateFrameworks/SpeechRecognitionCommandAndControl.framework/SpeechRecognitionCommandAndControl`
+
+```diff
+
+-188.1.0.0.0
+-  __TEXT.__text: 0x12315c
+-  __TEXT.__objc_methlist: 0xc0b4
+-  __TEXT.__const: 0x4844
++191.2.3.0.0
++  __TEXT.__text: 0x126304
++  __TEXT.__objc_methlist: 0xc174
++  __TEXT.__const: 0x4874
+   __TEXT.__oslogstring: 0x442a
+-  __TEXT.__cstring: 0x9667
+-  __TEXT.__gcc_except_tab: 0x252c
++  __TEXT.__cstring: 0x98d7
++  __TEXT.__gcc_except_tab: 0x2588
+   __TEXT.__ustring: 0x96
+   __TEXT.__dlopen_cstrs: 0x5e
+-  __TEXT.__constg_swiftt: 0x20e8
+-  __TEXT.__swift5_typeref: 0x92cc
++  __TEXT.__constg_swiftt: 0x2128
++  __TEXT.__swift5_typeref: 0x930a
+   __TEXT.__swift5_builtin: 0x104
+-  __TEXT.__swift5_reflstr: 0xdb8
+-  __TEXT.__swift5_fieldmd: 0x1014
++  __TEXT.__swift5_reflstr: 0xdc8
++  __TEXT.__swift5_fieldmd: 0x1020
+   __TEXT.__swift5_assocty: 0x458
+-  __TEXT.__swift5_capture: 0xaa8
++  __TEXT.__swift5_capture: 0xab8
+   __TEXT.__swift5_proto: 0x164
+   __TEXT.__swift5_types: 0x158
+   __TEXT.__swift_as_entry: 0x3c
+   __TEXT.__swift_as_ret: 0x4c
+   __TEXT.__swift_as_cont: 0x74
+-  __TEXT.__unwind_info: 0x43e0
+-  __TEXT.__eh_frame: 0x1220
++  __TEXT.__unwind_info: 0x4438
++  __TEXT.__eh_frame: 0x11c0
+   __TEXT.__objc_stubs: 0x0
+   __TEXT.__auth_stubs: 0x0
+   __TEXT.__objc_classname: 0x0
+   __TEXT.__objc_methname: 0x0
+   __TEXT.__objc_methtype: 0x0
+-  __DATA_CONST.__const: 0x2348
++  __DATA_CONST.__const: 0x2368
+   __DATA_CONST.__objc_classlist: 0x540
+   __DATA_CONST.__objc_catlist: 0x40
+   __DATA_CONST.__objc_protolist: 0x1d8
+   __DATA_CONST.__objc_imageinfo: 0x8
+-  __DATA_CONST.__objc_selrefs: 0x7f50
++  __DATA_CONST.__objc_selrefs: 0x7fd8
+   __DATA_CONST.__objc_protorefs: 0x30
+   __DATA_CONST.__objc_superrefs: 0x2b0
+-  __DATA_CONST.__objc_arraydata: 0x8a0
+-  __DATA_CONST.__got: 0x1550
+-  __AUTH_CONST.__const: 0x4e20
+-  __AUTH_CONST.__cfstring: 0x9960
+-  __AUTH_CONST.__objc_const: 0x11a88
++  __DATA_CONST.__objc_arraydata: 0x8b8
++  __DATA_CONST.__got: 0x1580
++  __AUTH_CONST.__const: 0x4e98
++  __AUTH_CONST.__cfstring: 0x9b40
++  __AUTH_CONST.__objc_const: 0x11aa8
+   __AUTH_CONST.__objc_intobj: 0x390
+   __AUTH_CONST.__objc_doubleobj: 0x70
+-  __AUTH_CONST.__objc_arrayobj: 0x120
++  __AUTH_CONST.__objc_arrayobj: 0x138
+   __AUTH_CONST.__objc_dictobj: 0xf0
+-  __AUTH_CONST.__auth_got: 0x1f18
+-  __AUTH_CONST.__auth_ptr: 0x880
+-  __AUTH.__objc_data: 0x47f8
++  __AUTH_CONST.__auth_got: 0x1f60
++  __AUTH_CONST.__auth_ptr: 0x890
++  __AUTH.__objc_data: 0x4840
+   __AUTH.__data: 0x1710
+   __DATA.__objc_ivar: 0xabc
+-  __DATA.__data: 0x32f8
++  __DATA.__data: 0x3338
+   __DATA.__objc_stublist: 0x10
+   __DATA.__bss: 0x32f0
+   __DATA.__common: 0x298
+
+   - /usr/lib/swift/libswift_StringProcessing.dylib
+   - /usr/lib/swift/libswiftos.dylib
+   - /usr/lib/swift/libswiftsimd.dylib
+-  Functions: 7366
+-  Symbols:   14844
++  Functions: 7403
++  Symbols:   14926
+   CStrings:  0
+ 
+Symbols:
++ -[CACCorrectionPresentationManager insertReplacementText:]
++ -[CACCorrectionPresentationManager selectCorrectionWithLabelNumber:]
++ -[CACDisplayManager _sceneManagerForModalAlerts]
++ -[CACDisplayManager labeledElementsForNames]
++ -[CACDisplayManager selectCorrectionWithLabelNumber:]
++ -[CACElementNamesOverlayManager labeledElements]
++ -[CACSceneManager selectCorrectionWithLabelNumber:]
++ -[CACSpokenCommandGestureManager prepare]
++ -[CACUtilityToolServer disambiguationLabelDetails]
++ -[CACUtilityToolServer gridCellDetails]
++ -[CACUtilityToolServer labelDetailsForLabeledElements:]
++ -[CACUtilityToolServer launchableApps]
++ -[CACUtilityToolServer nameLabelDetails]
++ -[CACUtilityToolServer numberedLabelDetails]
++ GCC_except_table129
++ GCC_except_table175
++ GCC_except_table35
++ GCC_except_table77
++ _$s12VoiceControl10VCSettingsC27vciScreenshotStorageEnabledSbvg
++ _$s14VoiceControlUI20VCScrollElementModelC5frame5state16scrollDirections6number15layoutDirection12screenBounds0N11CornerRadiiACSo6CGRectV_AC5StateOShyAA0D0V0M0OGSi05SwiftC006LayoutM0OAlT09RectanglepQ0VSgtcfc
++ _$s14VoiceControlUI20VCScrollElementModelC5frameSo6CGRectVvgTj
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonO15assetIsNotReadyyA2ImFWC
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOAISHAAWL
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOAISQAAWL
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOMa
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOMn
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOSHAAMc
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV0D6ReasonOSQAAMc
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV11descriptionSSvg
++ _$s16GenerativeModels0aB12AvailabilityV0C0O14RestrictedInfoV7reasonsShyAG0D6ReasonOGvg
++ _$s16GenerativeModels0aB12AvailabilityV0C0O15UnavailableInfoV11descriptionSSvg
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZ
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZTf4d_n
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZTj
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZTo
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZToTm
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZTq
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE25IntelligencePrerequisitesSDySSSbGyFZTv_r
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZ
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZTf4d_n
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZTj
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZTo
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZTq
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE32IntelligenceSettingsPresentationSo014CACVCISettingsK0VyFZTv_r
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZ
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZTf4d_n
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZTj
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZTo
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZTq
++ _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE46IntelligencePrerequisiteAdditionalDescriptionsSDyS2SGyFZTv_r
++ _$s34SpeechRecognitionCommandAndControl29CACDebugOverlayViewControllerC11viewDidLoadyyFy10Foundation12NotificationVYbcfU0_Tm
++ _$s34SpeechRecognitionCommandAndControl29CACDebugOverlayViewControllerC11viewDidLoadyyFy10Foundation12NotificationVYbcfU_
++ _$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC021startDelayedDimmingOfgH033_E0ABF0E32BFDEA5F715ABE5D1599EC8ALLyyFyyXEfU_yyScMYccfU_yyXEfU_
++ _$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC021startDelayedDimmingOfgH033_E0ABF0E32BFDEA5F715ABE5D1599EC8ALLyyFyyXEfU_yyScMYccfU_yyXEfU_TA
++ _$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC04showgH0yyFSo17CACViewController_So06UIViewL0CXcycfU_TA
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowScene33_133984795F26B76EAEB42E1349C7DCDFLLSo08UIWindowL0CvpWvd
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowSceneACSo08UIWindowL0C_tcfC
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowSceneACSo08UIWindowL0C_tcfCTj
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowSceneACSo08UIWindowL0C_tcfCTq
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowSceneACSo08UIWindowL0C_tcfc
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC11windowSceneACSo08UIWindowL0C_tcfcTo
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC22overlayCoordinateSpace33_133984795F26B76EAEB42E1349C7DCDFLLSo012UICoordinateM0_pvg
++ _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC24overlayScreenCornerRadii33_133984795F26B76EAEB42E1349C7DCDFLL7SwiftUI09RectanglemN0VSgvg
++ _$s7SwiftUI20RectangleCornerRadiiV7topLeft0F5Right06bottomH00iG0AC12CoreGraphics7CGFloatV_A3JtcfC
++ _$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_SbTt0g5Tf4g_n
++ _$sSMsSkRzrlE4sort2byySb7ElementSTQz_ADtKXE_tKFySryADGzKXEfU_s15ContiguousArrayVy14VoiceControlUI08VCScrollC5ModelCG_Tg50115$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC17scrollViewDetailsSaySDySSypGGyFyyXEfU_Sb05f6E2UI20icJ10C_AItXEfU_Tf1nnc_n
++ _$sSMsSkRzrlE4sort2byySb7ElementSTQz_ADtKXE_tKFySryADGzKXEfU_s15ContiguousArrayVy34SpeechRecognitionCommandAndControl21CACElementNumberGroupCG_Tg504$s34fghi9Control26kl42StabilizerC17stabilizeElementsSbyFSbAA0fG5M10C_AFtXEfU_Tf1nnc_n
++ _$sSMsSkRzrlE4sort2byySb7ElementSTQz_ADtKXE_tKFySryADGzKXEfU_s15ContiguousArrayVySo9AXElementCG_Tg5
++ _$sSS_SbtMR
++ _$sSS_SbtMd
++ _$sScT6cancelyyF
++ _$sSh21_nonEmptyArrayLiteralShyxGSayxG_tcfC16GenerativeModels0eF12AvailabilityV0G0O14RestrictedInfoV0H6ReasonO_Tt0g5Tf4g_n
++ _$sSh2eeoiySbShyxG_ABtFZ16GenerativeModels0bC12AvailabilityV0D0O14RestrictedInfoV0E6ReasonO_Tt1g5
++ _$ss11_SetStorageC8allocate8capacityAByxGSi_tFZ
++ _$ss11_SetStorageCMn
++ _$ss11_SetStorageCy16GenerativeModels0cD12AvailabilityV0E0O14RestrictedInfoV0F6ReasonOGMR
++ _$ss11_SetStorageCy16GenerativeModels0cD12AvailabilityV0E0O14RestrictedInfoV0F6ReasonOGMd
++ _$ss17_NativeDictionaryV20_copyOrMoveAndResize8capacity12moveElementsySi_SbtFSS_SSTg5
++ _$ss17_NativeDictionaryV4copyyyFSS_SSTg5
++ _$ss17_NativeDictionaryV8setValue_6forKey8isUniqueyq_n_xSbtFSS_SSTg5
++ _$ss18_DictionaryStorageCySSSbGMR
++ _$ss18_DictionaryStorageCySSSbGMd
++ _$ss23_ContiguousArrayStorageCy16GenerativeModels0dE12AvailabilityV0F0O14RestrictedInfoV0G6ReasonOGMR
++ _$ss23_ContiguousArrayStorageCy16GenerativeModels0dE12AvailabilityV0F0O14RestrictedInfoV0G6ReasonOGMd
++ _$ss23_ContiguousArrayStorageCySS_SbtGMR
++ _$ss23_ContiguousArrayStorageCySS_SbtGMd
++ _$ss5NeverON
++ _$ss5NeverOs5ErrorsWP
++ _CACVCIGetSettingsPresentation
++ _NSStringFromRect
++ ___40-[CACUtilityToolServer nameLabelDetails]_block_invoke
++ ___49-[CACDisplayManager _initializeWindowsWithScene:]_block_invoke
++ ___55-[CACUtilityToolServer labelDetailsForLabeledElements:]_block_invoke
++ ___58-[CACCorrectionPresentationManager insertReplacementText:]_block_invoke
++ ___68-[CACCorrectionPresentationManager selectCorrectionWithLabelNumber:]_block_invoke
++ ___block_descriptor_32_e49_q24?0"CACLabeledElement"8"CACLabeledElement"16l
++ ___block_descriptor_57_e8_32s40r48r_e5_v8?0ls32l8r40l8r48l8
++ _symbolic SS_Sbt
++ _symbolic _____ySSSbG s18_DictionaryStorageC
++ _symbolic _____ySS_SbtG s23_ContiguousArrayStorageC
++ _symbolic _____y_____G s11_SetStorageC 16GenerativeModels0cD12AvailabilityV0E0O14RestrictedInfoV0F6ReasonO
++ _symbolic _____y_____G s23_ContiguousArrayStorageC 16GenerativeModels0dE12AvailabilityV0F0O14RestrictedInfoV0G6ReasonO
+- -[CACDisplayManager _sceneForModalAlerts]
+- GCC_except_table127
+- GCC_except_table173
+- GCC_except_table32
+- GCC_except_table75
+- _$s12VoiceControl10VCSettingsC05voiceB31IntelligenceScreenshotDebuggingSbvg
+- _$s14VoiceControlUI20VCScrollElementModelC5frame5state16scrollDirections6number15layoutDirectionACSo6CGRectV_AC5StateOShyAA0D0V0M0OGSi05SwiftC006LayoutM0Otcfc
+- _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE19IntelligenceEnabledSbyFZ05appleijD5ReadyL_SbyF
+- _$s34SpeechRecognitionCommandAndControl21CACUIGroundingMatcherC05voiceE19IntelligenceEnabledSbyFZ05appleijD5ReadyL_SbyFTv_r
+- _$s34SpeechRecognitionCommandAndControl29CACDebugOverlayViewControllerC11viewDidLoadyyFy10Foundation12NotificationVYbcfU_Tm
+- _$s34SpeechRecognitionCommandAndControl29CACDebugOverlayViewControllerC18updateVCIIndicator33_419C9782E5D1B4A887E369CEAD972F6ELLyyF
+- _$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC021startDelayedDimmingOfgH033_E0ABF0E32BFDEA5F715ABE5D1599EC8ALLyyFyyXEfU_yyScMYccfU_yycfU_
+- _$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC021startDelayedDimmingOfgH033_E0ABF0E32BFDEA5F715ABE5D1599EC8ALLyyFyyXEfU_yyScMYccfU_yycfU_TA
+- _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC011setNumberedgI8ElementsyySayAA011CACNumberedgI7ElementCGF05VoiceE2UI08VCScrollO5ModelCAFXEfU_
+- _$s34SpeechRecognitionCommandAndControl37CACLabeledScrollOverlayViewControllerC18screenOrientedRect33_133984795F26B76EAEB42E1349C7DCDFLL4fromSo6CGRectVAH_tF
+- _$sSr15_stableSortImpl2byySbx_xtKXE_tKF14VoiceControlUI20VCScrollElementModelC_Tg50115$s34SpeechRecognitionCommandAndControl30CACLabeledScrollOverlayManagerC17scrollViewDetailsSaySDySSypGGyFyyXEfU_Sb05e6E2UI20hiJ10C_AItXEfU_Tf1cn_n
+- _$sSr15_stableSortImpl2byySbx_xtKXE_tKF34SpeechRecognitionCommandAndControl21CACElementNumberGroupC_Tg504$s34efgh9Control26jk42StabilizerC17stabilizeElementsSbyFSbAA0fG5L10C_AFtXEfU_Tf1cn_n
+- _$sSr15_stableSortImpl2byySbx_xtKXE_tKFSo9AXElementC_Tg5
+- ___96-[CACCorrectionPresentationManager correctionsPresentationViewController:didSelectItemWithText:]_block_invoke
+- ___block_descriptor_50_e8_32s40r_e5_v8?0ls32l8r40l8
+```

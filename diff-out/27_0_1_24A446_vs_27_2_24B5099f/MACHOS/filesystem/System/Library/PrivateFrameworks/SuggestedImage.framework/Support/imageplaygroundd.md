@@ -1,0 +1,187 @@
+## imageplaygroundd
+
+> `/System/Library/PrivateFrameworks/SuggestedImage.framework/Support/imageplaygroundd`
+
+### Sections with Same Size but Changed Content
+
+- `__TEXT.__swift5_entry`
+- `__TEXT.__swift5_protos`
+
+```diff
+
+-198.1.102.0.0
+-  __TEXT.__text: 0x10fe8
+-  __TEXT.__auth_stubs: 0xef0
+-  __TEXT.__objc_stubs: 0x260
+-  __TEXT.__objc_methlist: 0x104
+-  __TEXT.__const: 0x8e0
+-  __TEXT.__objc_classname: 0x1cb
+-  __TEXT.__objc_methname: 0x469
+-  __TEXT.__objc_methtype: 0xfd
+-  __TEXT.__constg_swiftt: 0x3dc
+-  __TEXT.__swift5_typeref: 0x347
+-  __TEXT.__swift5_reflstr: 0x1a7
+-  __TEXT.__swift5_fieldmd: 0x24c
+-  __TEXT.__oslogstring: 0x89e
+-  __TEXT.__swift5_proto: 0x40
+-  __TEXT.__swift5_types: 0x38
+-  __TEXT.__swift_as_entry: 0x9c
+-  __TEXT.__swift_as_ret: 0x78
+-  __TEXT.__swift_as_cont: 0xa4
+-  __TEXT.__swift5_capture: 0x94
+-  __TEXT.__cstring: 0x38c
++198.2.11.0.0
++  __TEXT.__text: 0x15924
++  __TEXT.__auth_stubs: 0x1100
++  __TEXT.__objc_stubs: 0x3c0
++  __TEXT.__objc_methlist: 0x154
++  __TEXT.__const: 0xba0
++  __TEXT.__objc_classname: 0x21b
++  __TEXT.__objc_methname: 0x660
++  __TEXT.__objc_methtype: 0x1a6
++  __TEXT.__constg_swiftt: 0x4d4
++  __TEXT.__swift5_typeref: 0x44d
++  __TEXT.__swift5_reflstr: 0x23a
++  __TEXT.__swift5_fieldmd: 0x2d0
++  __TEXT.__oslogstring: 0xb5e
++  __TEXT.__swift5_builtin: 0x28
++  __TEXT.__swift5_assocty: 0x30
++  __TEXT.__swift5_proto: 0x5c
++  __TEXT.__swift5_types: 0x44
++  __TEXT.__swift_as_entry: 0xac
++  __TEXT.__swift_as_ret: 0x84
++  __TEXT.__swift_as_cont: 0x98
++  __TEXT.__swift5_capture: 0xe8
++  __TEXT.__cstring: 0x45c
+   __TEXT.__swift5_entry: 0x8
+   __TEXT.__swift5_protos: 0x4
+-  __TEXT.__info_plist: 0x59d
+-  __TEXT.__unwind_info: 0x510
+-  __TEXT.__eh_frame: 0xe38
+-  __DATA_CONST.__const: 0x4a0
+-  __DATA_CONST.__objc_classlist: 0x38
+-  __DATA_CONST.__objc_protolist: 0x30
++  __TEXT.__info_plist: 0x599
++  __TEXT.__unwind_info: 0x5b8
++  __TEXT.__eh_frame: 0xf20
++  __DATA_CONST.__const: 0x648
++  __DATA_CONST.__objc_classlist: 0x40
++  __DATA_CONST.__objc_protolist: 0x50
+   __DATA_CONST.__objc_imageinfo: 0x8
+-  __DATA_CONST.__objc_protorefs: 0x18
+-  __DATA_CONST.__auth_got: 0x780
+-  __DATA_CONST.__got: 0x200
+-  __DATA_CONST.__auth_ptr: 0x170
+-  __DATA.__objc_const: 0x5b0
+-  __DATA.__objc_selrefs: 0x138
+-  __DATA.__objc_data: 0x1e0
+-  __DATA.__data: 0xab0
+-  __DATA.__bss: 0x600
+-  __DATA.__common: 0x28
++  __DATA_CONST.__objc_protorefs: 0x28
++  __DATA_CONST.__auth_got: 0x888
++  __DATA_CONST.__got: 0x268
++  __DATA_CONST.__auth_ptr: 0x228
++  __DATA.__objc_const: 0x780
++  __DATA.__objc_selrefs: 0x1a8
++  __DATA.__objc_data: 0x190
++  __DATA.__data: 0xd60
++  __DATA.__bss: 0x900
++  __DATA.__common: 0x40
+   - /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+   - /System/Library/Frameworks/CoreServices.framework/CoreServices
+   - /System/Library/Frameworks/Foundation.framework/Foundation
+   - /System/Library/Frameworks/UserNotifications.framework/UserNotifications
+   - /System/Library/PrivateFrameworks/BackgroundSystemTasks.framework/BackgroundSystemTasks
++  - /System/Library/PrivateFrameworks/BiomeLibrary.framework/BiomeLibrary
++  - /System/Library/PrivateFrameworks/BiomeStreams.framework/BiomeStreams
+   - /System/Library/PrivateFrameworks/SuggestedImage.framework/SuggestedImage
+   - /usr/lib/libSystem.B.dylib
+   - /usr/lib/libobjc.A.dylib
+
+   - /usr/lib/swift/libswift_Concurrency.dylib
+   - /usr/lib/swift/libswift_DarwinFoundation3.dylib
+   - /usr/lib/swift/libswiftos.dylib
+-  Functions: 282
+-  Symbols:   364
++  Functions: 335
++  Symbols:   429
+   CStrings:  0
+ 
+Symbols:
++ _$s10Foundation10CocoaErrorV4CodeV14fileNoSuchFileAEvgZ
++ _$s10Foundation10CocoaErrorV4CodeVMa
++ _$s10Foundation10CocoaErrorV4CodeVSQAAMc
++ _$s10Foundation10CocoaErrorVAA21_BridgedStoredNSErrorAAMc
++ _$s10Foundation10CocoaErrorVMa
++ _$s10Foundation17URLResourceValuesV23contentModificationDateAA0F0VSgvg
++ _$s10Foundation17URLResourceValuesVMa
++ _$s10Foundation21_BridgedStoredNSErrorPAAE4code4CodeQzvg
++ _$s10Foundation3URLV13DirectoryHintO02isC0yA2EmFWC
++ _$s10Foundation3URLV13DirectoryHintO03notC0yA2EmFWC
++ _$s10Foundation3URLV13DirectoryHintOMa
++ _$s10Foundation3URLV14resourceValues7forKeysAA011URLResourceD0VShySo16NSURLResourceKeyaG_tKF
++ _$s10Foundation3URLV9appending4path13directoryHintACx_AC09DirectoryF0OtSyRzlF
++ _$s10Foundation3URLVMn
++ _$s10Foundation4DateV17timeIntervalSinceySdACF
++ _$s14SuggestedImage15SecureContainerV17excludeFromBackupyyKFZ
++ _$s14SuggestedImage22PhotosDeleteWakePolicyO14allowsPruneNow3now8defaultsSb10Foundation4DateV_So14NSUserDefaultsCtFZ
++ _$s14SuggestedImage22PhotosDeleteWakePolicyO20recordPruneCompleted3now8defaultsy10Foundation4DateV_So14NSUserDefaultsCtFZ
++ _$s14SuggestedImage30DefaultPersonalizationProducerC24pruneDeletedSourceAssets3forySayAA7UseCaseOG_tYaFTjTu
++ _$s14SuggestedImage7UseCaseO19sourceAssetPrunableSayACGvgZ
++ _$s15_ObjectiveCTypes01_A11CBridgeablePTl
++ _$s2os21OSAllocatedUnfairLockVMn
++ _$s8RawValueSYTl
++ _$sBOWV
++ _$sSS10FoundationE26_forceBridgeFromObjectiveC_6resultySo8NSStringC_SSSgztFZ
++ _$sSS10FoundationE34_conditionallyBridgeFromObjectiveC_6resultSbSo8NSStringC_SSSgztFZ
++ _$sSS10describingSSx_tclufC
++ _$sSS4hash4intoys6HasherVz_tF
++ _$sSS9hashValueSivg
++ _$sSSSysMc
++ _$sSY8rawValue03RawB0QzvgTq
++ _$sSY8rawValuexSg03RawB0Qz_tcfCTq
++ _$sSYMp
++ _$sSa10FoundationE36_unconditionallyBridgeFromObjectiveCySayxGSo7NSArrayCSgFZ
++ _$sScP10backgroundScPvgZ
++ _$sSo14NSUserDefaultsC14SuggestedImageE06daemonB0ABvgZ
++ _$ss11_SetStorageC8allocate8capacityAByxGSi_tFZ
++ _$ss11_SetStorageCMn
++ _$ss13ManagedBufferCMn
++ _$ss20_SwiftNewtypeWrapperMp
++ _$ss20_SwiftNewtypeWrapperPSYTb
++ _$ss20_SwiftNewtypeWrapperPs35_HasCustomAnyHashableRepresentationTb
++ _$ss20_SwiftNewtypeWrapperPsSHRzSH8RawValueSYRpzrlE20_toCustomAnyHashables0hI0VSgyF
++ _$ss21_ObjectiveCBridgeableMp
++ _$ss21_ObjectiveCBridgeableP016_forceBridgeFromA1C_6resulty01_A5CTypeQz_xSgztFZTq
++ _$ss21_ObjectiveCBridgeableP024_conditionallyBridgeFromA1C_6resultSb01_A5CTypeQz_xSgztFZTq
++ _$ss21_ObjectiveCBridgeableP026_unconditionallyBridgeFromA1Cyx01_A5CTypeQzSgFZTq
++ _$ss21_ObjectiveCBridgeableP09_bridgeToA1C01_A5CTypeQzyFTq
++ _$ss35_HasCustomAnyHashableRepresentationMp
++ _$ss35_HasCustomAnyHashableRepresentationP03_tobcD0s0cD0VSgyFTq
++ _$ss6UInt32VMn
++ _BiomeLibrary
++ _NSURLContentModificationDateKey
++ _OBJC_CLASS_$_BMBiomeScheduler
++ _OBJC_CLASS_$_BMPhotosDelete
++ _OBJC_CLASS_$_NSUserDefaults
++ __swiftEmptySetSingleton
++ _objc_retain_x20
++ _objc_retain_x21
++ _os_transaction_create
++ _os_unfair_lock_lock
++ _os_unfair_lock_unlock
++ _swift_dynamicCastObjCClass
++ _swift_dynamicCastObjCProtocolConditional
++ _swift_getForeignTypeMetadata
++ _swift_getMetatypeMetadata
++ _swift_makeBoxUnique
++ _swift_release_x25
++ _swift_retain_x22
++ _swift_retain_x23
+- _$s10Foundation3URLV22appendingPathComponentyACSSF
+- _objc_retain_x24
+- _swift_asyncLet_begin
+- _swift_asyncLet_finish
+- _swift_asyncLet_get
+```

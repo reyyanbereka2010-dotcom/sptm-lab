@@ -1,0 +1,44 @@
+# probe -types: IOServiceOpen type sweep 0-7 from the app container (uid 501)
+# iPhone14,6 / iOS 27.0.1 / 24A446 - 2026-10-26, read-only (open+close only).
+# Method: in-app SSH builtin "probe -types [NAME...]" (dlopen/dlsym IOKit;
+# IOServiceMatching -> GetMatchingService -> IOServiceOpen(type 0..7) -> close).
+# Return codes decoded in-tool (signed kern_return -> 32-bit twos-complement + IOKit name).
+
+== section 1: default candidates ==
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2223 tester@localhost probe -types
+Warning: Permanently added '[localhost]:2223' (ED25519) to the list of known hosts.
+
+SPBY debug shell on iPhone14,6 — uid=501 (NOT root — stage C's ucred patch has not landed)
+No public-key verification, no PTY. Not a security boundary.
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleT8110DART           svc=0x3833 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0xe00002c2(BadArgument) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+  AGXAccelerator           svc=0xff43 t0=0xe00002c7(Unsupported) t1=0x0(success) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+  AppleAVD                 svc=0x941b t0=0xe00002c1(NotPrivileged) t1=0xe00002c1(NotPrivileged) t2=0xe00002c1(NotPrivileged) t3=0xe00002c1(NotPrivileged) t4=0xe00002c1(NotPrivileged) t5=0xe00002c1(NotPrivileged) t6=0xe00002c1(NotPrivileged) t7=0xe00002c1(NotPrivileged)
+  AppleANE                 svc=0 (no instance matched)
+  AppleJPEGDriver          svc=0xaa03 t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+  AppleISP                 svc=0 (no instance matched)
+  IOMobileFramebuffer      svc=0xab43 t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+  AppleUSBHostController   svc=0x951b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)
+Connection to localhost closed by remote host.
+
+
+
+== section 2: dart-usb stack names ==
+
+spawn ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2223 tester@localhost probe -types AppleUSBHostController AppleUSB20XHCILightningPort AppleUSB20XHCITypeCPort AppleUSBHostPort
+Warning: Permanently added '[localhost]:2223' (ED25519) to the list of known hosts.
+
+SPBY debug shell on iPhone14,6 — uid=501 (NOT root — stage C's ucred patch has not landed)
+No public-key verification, no PTY. Not a security boundary.
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleUSBHostController   svc=0x951b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+  AppleUSB20XHCILightningP svc=0x720b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+  AppleUSB20XHCITypeCPort  svc=0x720b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+  AppleUSBHostPort         svc=0x720b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)
+Connection to localhost closed by remote host.
+

@@ -1,0 +1,387 @@
+## AuthKitUI
+
+> `/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI`
+
+```diff
+
+-559.0.0.0.0
+-  __TEXT.__text: 0xde0ac
+-  __TEXT.__objc_methlist: 0x88c4
+-  __TEXT.__const: 0x1514
+-  __TEXT.__cstring: 0x57ed
+-  __TEXT.__oslogstring: 0x5949
+-  __TEXT.__gcc_except_tab: 0x1118
+-  __TEXT.__ustring: 0x2c
++560.125.6.0.0
++  __TEXT.__text: 0xec718
++  __TEXT.__objc_methlist: 0x8b7c
++  __TEXT.__const: 0x20d4
++  __TEXT.__gcc_except_tab: 0x11f8
++  __TEXT.__cstring: 0x592d
+   __TEXT.__dlopen_cstrs: 0x179
+-  __TEXT.__constg_swiftt: 0x3f4
+-  __TEXT.__swift5_typeref: 0xdc2
+-  __TEXT.__swift5_builtin: 0x78
+-  __TEXT.__swift5_reflstr: 0x1da
+-  __TEXT.__swift5_fieldmd: 0x274
+-  __TEXT.__swift5_assocty: 0x1c8
+-  __TEXT.__swift5_proto: 0xd4
+-  __TEXT.__swift5_types: 0x4c
+-  __TEXT.__swift5_capture: 0xb4
+-  __TEXT.__swift_as_entry: 0x3c
+-  __TEXT.__swift_as_ret: 0x40
+-  __TEXT.__swift_as_cont: 0x90
+-  __TEXT.__unwind_info: 0x1c98
+-  __TEXT.__eh_frame: 0xb18
++  __TEXT.__oslogstring: 0x5d29
++  __TEXT.__ustring: 0x2c
++  __TEXT.__swift5_typeref: 0x13c6
++  __TEXT.__constg_swiftt: 0x7ac
++  __TEXT.__swift5_reflstr: 0x2ea
++  __TEXT.__swift5_assocty: 0x288
++  __TEXT.__swift5_fieldmd: 0x4d8
++  __TEXT.__swift5_builtin: 0x8c
++  __TEXT.__swift5_protos: 0x1c
++  __TEXT.__swift5_proto: 0x150
++  __TEXT.__swift5_types: 0x88
++  __TEXT.__swift5_capture: 0x29c
++  __TEXT.__swift_as_entry: 0x68
++  __TEXT.__swift_as_ret: 0x68
++  __TEXT.__swift_as_cont: 0xd4
++  __TEXT.__unwind_info: 0x2138
++  __TEXT.__eh_frame: 0x1390
+   __TEXT.__objc_stubs: 0x0
+   __TEXT.__auth_stubs: 0x0
+   __TEXT.__objc_classname: 0x0
+   __TEXT.__objc_methname: 0x0
+   __TEXT.__objc_methtype: 0x0
+-  __DATA_CONST.__const: 0x2fa8
+-  __DATA_CONST.__objc_classlist: 0x3e8
++  __DATA_CONST.__const: 0x3078
++  __DATA_CONST.__objc_classlist: 0x418
+   __DATA_CONST.__objc_catlist: 0x60
+-  __DATA_CONST.__objc_protolist: 0x240
++  __DATA_CONST.__objc_protolist: 0x2a8
+   __DATA_CONST.__objc_imageinfo: 0x8
+-  __DATA_CONST.__objc_selrefs: 0x6068
+-  __DATA_CONST.__objc_protorefs: 0x30
+-  __DATA_CONST.__objc_superrefs: 0x2c0
++  __DATA_CONST.__objc_selrefs: 0x6178
++  __DATA_CONST.__objc_protorefs: 0x70
++  __DATA_CONST.__objc_superrefs: 0x2c8
+   __DATA_CONST.__objc_arraydata: 0x2b8
+-  __DATA_CONST.__got: 0xec0
+-  __AUTH_CONST.__const: 0x898
+-  __AUTH_CONST.__cfstring: 0x5100
+-  __AUTH_CONST.__objc_const: 0x18768
++  __DATA_CONST.__got: 0xf70
++  __AUTH_CONST.__const: 0x10b0
++  __AUTH_CONST.__cfstring: 0x51a0
++  __AUTH_CONST.__objc_const: 0x1a150
+   __AUTH_CONST.__objc_doubleobj: 0x40
+   __AUTH_CONST.__objc_dictobj: 0x78
+   __AUTH_CONST.__objc_intobj: 0x2a0
+   __AUTH_CONST.__objc_arrayobj: 0x90
+-  __AUTH_CONST.__auth_got: 0xdc0
+-  __AUTH_CONST.__auth_ptr: 0x608
+-  __AUTH.__objc_data: 0x23d0
+-  __AUTH.__data: 0x270
+-  __DATA.__objc_ivar: 0x770
+-  __DATA.__data: 0x2018
+-  __DATA.__bss: 0x1ca8
+-  __DATA.__common: 0x30
+-  __DATA_DIRTY.__objc_data: 0x410
++  __AUTH_CONST.__auth_got: 0xee8
++  __AUTH_CONST.__auth_ptr: 0x6e0
++  __AUTH.__objc_data: 0x25b0
++  __AUTH.__data: 0x5b0
++  __DATA.__objc_ivar: 0x774
++  __DATA.__data: 0x24a0
++  __DATA.__bss: 0x28a8
++  __DATA.__common: 0x70
++  __DATA_DIRTY.__objc_data: 0x438
++  __DATA_DIRTY.__data: 0x28
+   - /System/Library/Frameworks/AVFAudio.framework/AVFAudio
+   - /System/Library/Frameworks/AVFoundation.framework/AVFoundation
++  - /System/Library/Frameworks/Contacts.framework/Contacts
+   - /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+   - /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+   - /System/Library/Frameworks/CoreMedia.framework/CoreMedia
+
+   - /System/Library/PrivateFrameworks/ManagedConfiguration.framework/ManagedConfiguration
+   - /System/Library/PrivateFrameworks/MobileIcons.framework/MobileIcons
+   - /System/Library/PrivateFrameworks/OnBoardingKit.framework/OnBoardingKit
++  - /System/Library/PrivateFrameworks/ProxCardKit.framework/ProxCardKit
+   - /System/Library/PrivateFrameworks/RemoteUI.framework/RemoteUI
+   - /System/Library/PrivateFrameworks/SoftLinking.framework/SoftLinking
+   - /System/Library/PrivateFrameworks/SpringBoardServices.framework/SpringBoardServices
++  - /System/Library/PrivateFrameworks/TelephonyUtilities.framework/TelephonyUtilities
+   - /System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation
+   - /usr/lib/libMobileGestalt.dylib
+   - /usr/lib/libSystem.B.dylib
+   - /usr/lib/libobjc.A.dylib
++  - /usr/lib/swift/libswiftAVFoundation.dylib
+   - /usr/lib/swift/libswiftAccelerate.dylib
+   - /usr/lib/swift/libswiftCompression.dylib
+   - /usr/lib/swift/libswiftCore.dylib
+
+   - /usr/lib/swift/libswiftCoreFoundation.dylib
+   - /usr/lib/swift/libswiftCoreImage.dylib
+   - /usr/lib/swift/libswiftCoreLocation.dylib
++  - /usr/lib/swift/libswiftCoreMIDI.dylib
+   - /usr/lib/swift/libswiftDispatch.dylib
++  - /usr/lib/swift/libswiftIntents.dylib
+   - /usr/lib/swift/libswiftMetal.dylib
+   - /usr/lib/swift/libswiftOSLog.dylib
+   - /usr/lib/swift/libswiftObjectiveC.dylib
+
+   - /usr/lib/swift/libswift_Concurrency.dylib
+   - /usr/lib/swift/libswiftos.dylib
+   - /usr/lib/swift/libswiftsimd.dylib
+-  Functions: 3374
+-  Symbols:   5824
++  Functions: 3791
++  Symbols:   6035
+   CStrings:  0
+ 
+Symbols:
++ -[AKAppleIDServerUIContextController _additionalDataByAddingContinuationHeaders:]
++ -[AKApprovalFlowRemoteUICoordinator _setupServerHooksOnController:]
++ -[AKApprovalFlowRemoteUICoordinator dealloc]
++ -[AKApprovalFlowRemoteUICoordinator pushInfo]
++ -[AKApprovalFlowRemoteUICoordinator remoteUIController:didReceiveObjectModel:actionSignal:]
++ -[AKApprovalFlowRemoteUICoordinator serverHookHandler:isUserCancelError:]
++ -[AKApprovalFlowRemoteUICoordinator serverHookHandler]
++ -[AKApprovalFlowRemoteUICoordinator setPushInfo:]
++ -[AKApprovalFlowRemoteUICoordinator setServerHookHandler:]
++ -[AKInAppAuthenticationRemoteUIDelegate _addBackButtonForController:inheritsPushBackButton:]
++ -[AKPDPBlobGenerationHook _injectPDPPayloadWithContext:pdpBlob:transparencyString:objectModel:]
++ -[AKPDPBlobGenerationHook _injectTransparencyString:objectModel:]
++ -[AKPDPBlobGenerationHook _mergePayload:intoObjectModel:]
++ -[AKPDPBlobGenerationHook _shouldIncludeTransparencyDataForClientInfo:]
++ -[AKPDPBlobGenerationHook initWithAccount:telemetryFlowID:]
++ -[AKPDPBlobGenerationHook initWithAccount:telemetryFlowID:ruiParser:]
++ -[AKPDPBlobGenerationHook setTelemetryFlowID:]
++ -[AKPDPBlobGenerationHook telemetryFlowID]
++ GCC_except_table48
++ _AKGenericErrorDomain
++ _AKHarvestedContinuationHeadersKey
++ _AKIDMSAppleIDContinuationData
++ _AKIncludeTransparencyDataKey
++ _AKRiskingSignalsActionKey
++ _AKRiskingSignalsPostbackKey
++ _AKTransparencyDataKey
++ _CNContactCreationDateKey
++ _CNContactModificationDateKey
++ _OBJC_CLASS_$_AKLocalAuthenticationHook
++ _OBJC_CLASS_$_AKRiskingSignalsHook
++ _OBJC_CLASS_$_AKTransparencyController
++ _OBJC_CLASS_$_AKTransparencyMetadataHook
++ _OBJC_CLASS_$_CNContact
++ _OBJC_CLASS_$_CNContactStore
++ _OBJC_CLASS_$_NSJSONSerialization
++ _OBJC_CLASS_$_RUIServerHookHandler
++ _OBJC_IVAR_$_AKApprovalFlowRemoteUICoordinator._pushInfo
++ _OBJC_IVAR_$_AKApprovalFlowRemoteUICoordinator._serverHookHandler
++ _OBJC_IVAR_$_AKPDPBlobGenerationHook._telemetryFlowID
++ _OBJC_METACLASS_$_AKLocalAuthenticationHook
++ _OBJC_METACLASS_$_AKRiskingSignalsHook
++ _OBJC_METACLASS_$_AKTransparencyMetadataHook
++ __DATA_AKLocalAuthenticationHook
++ __DATA_AKRiskingSignalsHook
++ __DATA_AKTransparencyMetadataHook
++ __DATA__TtC9AuthKitUI15ContactsWrapper
++ __DATA__TtC9AuthKitUI25TelephonyUtilitiesWrapper
++ __DATA__TtC9AuthKitUI26LocalAuthenticationWrapper
++ __INSTANCE_METHODS_AKLocalAuthenticationHook
++ __INSTANCE_METHODS_AKRiskingSignalsHook
++ __INSTANCE_METHODS_AKTransparencyMetadataHook
++ __IVARS_AKLocalAuthenticationHook
++ __IVARS_AKRiskingSignalsHook
++ __IVARS_AKTransparencyMetadataHook
++ __METACLASS_DATA_AKLocalAuthenticationHook
++ __METACLASS_DATA_AKRiskingSignalsHook
++ __METACLASS_DATA_AKTransparencyMetadataHook
++ __METACLASS_DATA__TtC9AuthKitUI15ContactsWrapper
++ __METACLASS_DATA__TtC9AuthKitUI25TelephonyUtilitiesWrapper
++ __METACLASS_DATA__TtC9AuthKitUI26LocalAuthenticationWrapper
++ __OBJC_$_PROTOCOL_INSTANCE_METHODS_AKFeatureProtocol
++ __OBJC_$_PROTOCOL_INSTANCE_METHODS_AKTransparencyInterface
++ __OBJC_$_PROTOCOL_INSTANCE_METHODS_RUIServerHookDelegate
++ __OBJC_$_PROTOCOL_INSTANCE_METHODS_RUIServerHookHandlerDelegate
++ __OBJC_$_PROTOCOL_METHOD_TYPES_AKFeatureProtocol
++ __OBJC_$_PROTOCOL_METHOD_TYPES_AKTransparencyInterface
++ __OBJC_$_PROTOCOL_METHOD_TYPES_RUIServerHookDelegate
++ __OBJC_$_PROTOCOL_METHOD_TYPES_RUIServerHookHandlerDelegate
++ __OBJC_$_PROTOCOL_REFS_AKFeatureProtocol
++ __OBJC_$_PROTOCOL_REFS_AKTransparencyInterface
++ __OBJC_$_PROTOCOL_REFS_CNKeyDescriptor
++ __OBJC_$_PROTOCOL_REFS_RUIServerHookDelegate
++ __OBJC_$_PROTOCOL_REFS_RUIServerHookHandlerDelegate
++ __OBJC_LABEL_PROTOCOL_$_AKFeatureProtocol
++ __OBJC_LABEL_PROTOCOL_$_AKTransparencyInterface
++ __OBJC_LABEL_PROTOCOL_$_CNKeyDescriptor
++ __OBJC_LABEL_PROTOCOL_$_RUIServerHookDelegate
++ __OBJC_LABEL_PROTOCOL_$_RUIServerHookHandlerDelegate
++ __OBJC_PROTOCOL_$_AKFeatureProtocol
++ __OBJC_PROTOCOL_$_AKTransparencyInterface
++ __OBJC_PROTOCOL_$_CNKeyDescriptor
++ __OBJC_PROTOCOL_$_RUIServerHookDelegate
++ __OBJC_PROTOCOL_$_RUIServerHookHandlerDelegate
++ __PROPERTIES_AKLocalAuthenticationHook
++ __PROPERTIES_AKRiskingSignalsHook
++ __PROPERTIES_AKTransparencyMetadataHook
++ __PROTOCOLS_AKLocalAuthenticationHook
++ __PROTOCOLS_AKRiskingSignalsHook
++ __PROTOCOLS_AKTransparencyMetadataHook
++ ___76-[AKPDPBlobGenerationHook processElement:attributes:objectModel:completion:]_block_invoke_2
++ ___91-[AKApprovalFlowRemoteUICoordinator remoteUIController:didReceiveObjectModel:actionSignal:]_block_invoke
++ ___NSArray0__struct
++ ___block_descriptor_32_e20_v20?0B8"NSError"12l
++ ___block_descriptor_48_e8_32s40r_e30_v24?0"NSString"8"NSError"16lr40l8s32l8
++ ___block_descriptor_56_e8_32s40r48r_e28_v24?0"NSData"8"NSError"16lr40l8r48l8s32l8
++ ___block_descriptor_88_e8_32s40s48s56bs64r72r80r_e5_v8?0lr64l8r72l8s32l8s40l8r80l8s48l8s56l8
++ ___swift_allocate_boxed_opaque_existential_0
++ ___swift_closure_destructor.5Tm
++ ___swift_closure_destructorTm
++ ___swift_destroy_boxed_opaque_existential_1Tm
++ ___swift_exist.box.addr_destructor
++ ___swift_memcpy48_8
++ ___swift_memcpy80_8
++ ___swift_mutable_project_boxed_opaque_existential_1
++ __swift_FORCE_LOAD_$_swiftAVFoundation
++ __swift_FORCE_LOAD_$_swiftAVFoundation_$_AuthKitUI
++ __swift_FORCE_LOAD_$_swiftCoreMIDI
++ __swift_FORCE_LOAD_$_swiftCoreMIDI_$_AuthKitUI
++ __swift_FORCE_LOAD_$_swiftIntents
++ __swift_FORCE_LOAD_$_swiftIntents_$_AuthKitUI
++ _associated conformance 9AuthKitUI20CallerContactRecencyOSHAASQ
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV05SwiftC00G0AA4BodyAdEP_AdE
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV06RemoteC007ElementG0AA05SwiftC00G0
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV06RemoteC007ElementG0AASe
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV06RemoteC007ElementG0AAs12Identifiable
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV10CodingKeys33_056BE87712348CEA3668746E310D6476LLOSHAASQ
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV10CodingKeys33_056BE87712348CEA3668746E310D6476LLOs0H3KeyAAs23CustomStringConvertible
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewV10CodingKeys33_056BE87712348CEA3668746E310D6476LLOs0H3KeyAAs28CustomDebugStringConvertible
++ _associated conformance 9AuthKitUI22AppleAccountAvatarViewVs12IdentifiableAA2IDsADP_SH
++ _associated conformance SC7LAErrorLeV10Foundation13CustomNSErrorSCs5Error
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSC4CodeAcDP_8RawValueSYs17FixedWidthInteger
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSC4CodeAcDP_AC06_ErrorF8Protocol
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSC4CodeAcDP_SY
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSCAC06CustomE0
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSCAC26_ObjectiveCBridgeableError
++ _associated conformance SC7LAErrorLeV10Foundation21_BridgedStoredNSErrorSCSH
++ _associated conformance SC7LAErrorLeV10Foundation26_ObjectiveCBridgeableErrorSCs0E0
++ _associated conformance SC7LAErrorLeVSHSCSQ
++ _associated conformance So7LAErrorV10Foundation18_ErrorCodeProtocolSC01_C4TypeAcDP_AC21_BridgedStoredNSError
++ _associated conformance So7LAErrorV10Foundation18_ErrorCodeProtocolSCSQ
++ _bzero
++ _flat unique So15CNKeyDescriptor_p
++ _flat unique So17AKFeatureProtocol_p
++ _flat unique So21RUIServerHookDelegate_p
++ _flat unique So23AKTransparencyInterface_p
++ _get_witness_table qd__7SwiftUI4ViewHD2_AaBPAAE4task4name8priority4file4line_QrSSSg_ScPSSSiyyYaYAcntFQOyAA15ModifiedContentVyAKyAA012_ConditionalJ0VyAKyAA5ImageVAA18_AspectRatioLayoutVGAKyAoA24_ForegroundStyleModifierVyAA5ColorVGGGAQGAA11_ClipEffectVyAA6CircleVGG_Qo_HO
++ _kAKPushCommandHeaderKey
++ _kApprovalFlowAppleAccountAvatarViewRemoteUITag
++ _objc_retain_x23
++ _objc_retain_x25
++ _objc_retain_x26
++ _swift_allocBox
++ _swift_coroFrameAlloc
++ _swift_deallocPartialClassInstance
++ _swift_deletedAsyncMethodErrorTu
++ _swift_endAccess
++ _swift_getExistentialTypeMetadata
++ _swift_makeBoxUnique
++ _swift_release_x1
++ _swift_release_x19
++ _swift_retain_x1
++ _swift_unknownObjectWeakAssign
++ _swift_unknownObjectWeakDestroy
++ _swift_unknownObjectWeakInit
++ _swift_unknownObjectWeakLoadStrong
++ _symbolic $s9AuthKitUI20ActiveCallDescribingP
++ _symbolic $s9AuthKitUI20RiskSignalCollectingP
++ _symbolic $s9AuthKitUI23ContactsWrapperProtocolP
++ _symbolic $s9AuthKitUI26AppleAccountAvatarFetchingP
++ _symbolic $s9AuthKitUI28ContactRecencyReaderProtocolP
++ _symbolic $s9AuthKitUI33TelephonyUtilitiesWrapperProtocolP
++ _symbolic $s9AuthKitUI34LocalAuthenticationWrapperProtocolP
++ _symbolic SDy_____ypG s11AnyHashableV
++ _symbolic SS_ypt
++ _symbolic Sb______pSgIegyg_ s5ErrorP
++ _symbolic Sb______pSgIegyg_Sg s5ErrorP
++ _symbolic SccySSSg_____G s5NeverO
++ _symbolic SccySSSg______pG s5ErrorP
++ _symbolic Sd
++ _symbolic So14RUIObjectModelC
++ _symbolic So26AKTransparencyMetadataHookC
++ _symbolic So26AKTransparencyMetadataHookCXDXMT
++ _symbolic So8NSStringCSg
++ _symbolic So8NSStringCSgIeyBy_
++ _symbolic _____ 9AuthKitUI15ContactsWrapperC
++ _symbolic _____ 9AuthKitUI18RiskingSignalsHookC
++ _symbolic _____ 9AuthKitUI19RiskSignalCollectorV
++ _symbolic _____ 9AuthKitUI20CallerContactRecencyO
++ _symbolic _____ 9AuthKitUI20ContactRecencyReaderV
++ _symbolic _____ 9AuthKitUI22AppleAccountAvatarViewV
++ _symbolic _____ 9AuthKitUI22AppleAccountAvatarViewV10CodingKeys33_056BE87712348CEA3668746E310D6476LLO
++ _symbolic _____ 9AuthKitUI22ContactRecencySnapshotV
++ _symbolic _____ 9AuthKitUI23LocalAuthenticationHookC
++ _symbolic _____ 9AuthKitUI25TelephonyUtilitiesWrapperC
++ _symbolic _____ 9AuthKitUI26LocalAuthenticationWrapperC
++ _symbolic _____ 9AuthKitUI28AppleAccountAvatarFetcherKeyV
++ _symbolic _____ 9AuthKitUI30AppleAccountAvatarImageFetcher33_056BE87712348CEA3668746E310D6476LLV
++ _symbolic _____ SC7LAErrorLeV
++ _symbolic _____ So7LAErrorV
++ _symbolic _____Sg 10Foundation4DateV
++ _symbolic _____Sg 7SwiftUI5ImageV
++ _symbolic _____Sg 9AuthKitUI22ContactRecencySnapshotV
++ _symbolic _____Sg_ABt 10Foundation4DateV
++ _symbolic _____So7NSErrorCSgIeyByy_ 10ObjectiveC8ObjCBoolV
++ _symbolic _____XDXMT 9AuthKitUI18RiskingSignalsHookC
++ _symbolic _____XDXMT 9AuthKitUI23LocalAuthenticationHookC
++ _symbolic ______p 9AuthKitUI20RiskSignalCollectingP
++ _symbolic ______p 9AuthKitUI23ContactsWrapperProtocolP
++ _symbolic ______p 9AuthKitUI26AppleAccountAvatarFetchingP
++ _symbolic ______p 9AuthKitUI28ContactRecencyReaderProtocolP
++ _symbolic ______p 9AuthKitUI33TelephonyUtilitiesWrapperProtocolP
++ _symbolic ______p 9AuthKitUI34LocalAuthenticationWrapperProtocolP
++ _symbolic ______p So15CNKeyDescriptorP
++ _symbolic ______p So17AKFeatureProtocolP
++ _symbolic ______p So23AKTransparencyInterfaceP
++ _symbolic ______pSgXw So21RUIServerHookDelegateP
++ _symbolic ______p______t s9CodingKeyP s13DecodingErrorO7ContextV
++ _symbolic _____yAAyAAy_____yAAy__________GAAyAC_____y_____GGGADG_____y_____GG_____G 7SwiftUI15ModifiedContentV AA012_ConditionalD0V AA5ImageV AA18_AspectRatioLayoutV AA24_ForegroundStyleModifierV AA5ColorV AA11_ClipEffectV AA6CircleV AA14_TaskModifier2V
++ _symbolic _____yAAy_____yAAy__________GAAyAC_____y_____GGGADG_____y_____GG 7SwiftUI15ModifiedContentV AA012_ConditionalD0V AA5ImageV AA18_AspectRatioLayoutV AA24_ForegroundStyleModifierV AA5ColorV AA11_ClipEffectV AA6CircleV
++ _symbolic _____ySSG s23_ContiguousArrayStorageC
++ _symbolic _____ySSSiG s18_DictionaryStorageC
++ _symbolic _____ySS_yptG s23_ContiguousArrayStorageC
++ _symbolic _____y_____G 7SwiftUI11_ClipEffectV AA6CircleV
++ _symbolic _____y_____G 7SwiftUI24_ForegroundStyleModifierV AA5ColorV
++ _symbolic _____y_____G s22KeyedDecodingContainerV 9AuthKitUI22AppleAccountAvatarViewV10CodingKeys33_056BE87712348CEA3668746E310D6476LLO
++ _symbolic _____y_____SgG 15AAAFoundationUI16AAFTestableStateV 05SwiftB05ImageV
++ _symbolic _____y__________G 7SwiftUI15ModifiedContentV AA5ImageV AA18_AspectRatioLayoutV
++ _symbolic _____y__________y_____GG 7SwiftUI15ModifiedContentV AA5ImageV AA24_ForegroundStyleModifierV AA5ColorV
++ _symbolic _____y_____yAAy__________GAAyAC_____y_____GGGADG 7SwiftUI15ModifiedContentV AA012_ConditionalD0V AA5ImageV AA18_AspectRatioLayoutV AA24_ForegroundStyleModifierV AA5ColorV
++ _symbolic _____y_____yAAy_____yAAy__________GAAyAC_____y_____GGGADG_____y_____GG_Qo_ 7SwiftUI4ViewPAAE4task4name8priority4file4line_QrSSSg_ScPSSSiyyYaYAcntFQO AA15ModifiedContentV AA012_ConditionalJ0V AA5ImageV AA18_AspectRatioLayoutV AA24_ForegroundStyleModifierV AA5ColorV AA11_ClipEffectV AA6CircleV
++ _symbolic _____y_____y__________GAByAC_____y_____GGG 7SwiftUI19_ConditionalContentV AA08ModifiedD0V AA5ImageV AA18_AspectRatioLayoutV AA24_ForegroundStyleModifierV AA5ColorV
++ _symbolic _____y_____ypG s18_DictionaryStorageC s11AnyHashableV
++ _symbolic ypSg
++ _type_layout_string 9AuthKitUI19RiskSignalCollectorV
++ _type_layout_string 9AuthKitUI20ContactRecencyReaderV
+- -[AKInAppAuthenticationRemoteUIDelegate _addBackButtonForController:]
+- -[AKPDPBlobGenerationHook _injectPDPPayloadWithContext:pdpBlob:objectModel:]
+- -[AKPDPBlobGenerationHook initWithAccount:ruiParser:]
+- -[AKRemoteViewSessionController newApprovalFlowViewController]
+- -[AKRemoteViewSessionController setNewApprovalFlowViewController:]
+- -[_AKRemoteViewService _onmainqueue_presentApprovalFlow:usingHost:completionHandler:]
+- -[_AKRemoteViewService newApprovalFlowViewController]
+- -[_AKRemoteViewService presentApprovalFlowWithContext:usingHost:completionHandler:]
+- -[_AKRemoteViewService setNewApprovalFlowViewController:]
+- GCC_except_table50
+- _OBJC_IVAR_$_AKRemoteViewSessionController._newApprovalFlowViewController
+- _OBJC_IVAR_$__AKRemoteViewService._newApprovalFlowViewController
+- ___83-[_AKRemoteViewService presentApprovalFlowWithContext:usingHost:completionHandler:]_block_invoke
+- ___block_descriptor_64_e8_32s40s48s56bs_e28_v24?0"NSData"8"NSError"16ls32l8s40l8s48l8s56l8
+```
