@@ -327,10 +327,136 @@ the affected object and its methods are located — but nothing in this toolchai
 has shown a way for a uid-501 app to reach them, statically or dynamically.
 
 
+### 5d — Dispatch-table correction (2026-11-03): the table is 60 entries, and the patched handler is **selector 17**, not 5
+
+**The §5b/§5c "selector 5" is a selector-numbering artifact, and it is why the
+live route returned BadArgument for everything.** `IOSurfaceRootUserClient`'s
+`externalMethod` (vtable slot 186 @ `0xfffffff009c65768`) does **not** use the
+7-entry object at `0x8077800` that §5b parsed. It selects between **two 60-entry**
+`IOExternalMethodDispatch2022` tables on a mode flag and tail-calls the framework
+checker with `count = 0x3c` [O]:
+
+```
+0x9c65768  adrp x8, 0x8077000 ; add x8,x8,#0x620      ; table flag==0
+0x9c65774  ldrb w9,[x0,#0x127]
+0x9c65778  adrp x10,0x8077000 ; add x10,x10,#0xf80    ; table flag!=0
+0x9c65780  tst  w9,#1
+0x9c65784  csel x3, x10, x8, ne                       ; x3 = chosen table
+0x9c65788  mov  w4, #0x3c                             ; 60 entries
+0x9c6578c  mov  x5, x0                                ; target = the client
+0x9c65790  mov  x6, #0
+0x9c65794  b    0x9c7024c                             ; framework checker (import stub)
+```
+
+Two independent checks make this the real table, not a shape coincidence [O]:
+
+1. **Arithmetic closure:** `tableA = 0xfffffff008077620`, and
+   `0x8077620 + 60*0x28 = 0x8077f80 = tableB` exactly — 60 is the only count that
+   makes the two tables abut.
+2. **`0x8077800` is entry 12 of tableA** (`(0x8077800-0x8077620)/0x28 = 12`), so
+   every selector index in §5b/§5c is off by +12 (the "7-entry" slice was a
+   sub-slice of a 60-entry table).
+
+Under the correct numbering, the function §5 called "the slot-100 caller that
+reaches the refusal" — `0xfffffff009c5f9c4` — is **selector 17**, and it is a
+direct tail-call to the `+0xf1` gate [O]:
+
+```
+; sel 17 = 0xfffffff009c5f9c4   (tableA entry 17: scalarIn=0, structIn=0x18,
+;                                 scalarOut=0, structOut=0, flags=0x1 async)
+0x9c5f9c4  ldr  x1,[x2,#0x10]          ; args->structureInput
+0x9c5f9cc  cbz  x1, -> 0xe00002c2      ; BadArgument if the struct pointer is null
+0x9c5f9d0  mov  x3, x0                 ; arg4 = the user client
+0x9c5f9d4  ldr  x2,[x2,#0x30]
+0x9c5f9d8  ldr  x0,[x0,#0xe8]
+0x9c5f9dc  b    0xfffffff009c5c1c0    ; the +0xf1 gate / list lookup-or-insert
+```
+
+So the app-reachable call on 24A446 is
+`IOConnectCallMethod(uc, selector=17, scalarIn=0, structIn=24, scalarOut=0,
+structOut=0)`. The 24A446 gate `0x9c5c1c0` contains **no `+0xf1` read** (it goes
+straight from the `w20 = 0xe00002bd` setup at `0x9c5c1f0` to
+`ldr x0,[x0,#0x150]` at `0x9c5c1f8`) — i.e. §2's Insert A lands here in 27.2 and
+**the vulnerability is present in 24A446** [O], confirming the build mapping.
+
+Two further facts fall out of the corrected table [O]:
+
+- **TableB (flag `[uc+0x127]&1` set) disables almost everything**, including sel 17,
+  by pointing sels 4–8/16–19/21–22/24–26/28–30/33 at a single stub
+  `0xfffffff009c60b34 = mov w0,#0x2e2 ; movk w0,#0xe000 ; ret` =
+  **`kIOReturnNotWritable`** (`0xe00002e2`). That flag is a read-only/paravirt mode,
+  not an entitlement gate.
+- **Selector 40** also carries `flags=0x1` (async), so it is the only other
+  async-capable selector beside 17 — relevant when choosing a co-raceable op.
+
+**Consequence — the §5c wall is withdrawn as a numbering artifact.** The live
+shape sweep (§5c) drew its `(sel,si,st,so,sto)` shapes from the 14 mis-parsed
+tables, so the shape it labelled "sel 5" is really sel 17's, and it fired each
+shape at the table's own (wrong) index. The correct `(17, 0, 0x18, 0, 0)` shape
+was therefore never driven with the right selector. **The raw-selector route is
+not closed; it was mis-addressed.** The single decisive next measurement is one
+`ioscall 17, structIn=24` (sync, non-null 24-byte struct) against a type-0
+`IOSurfaceRoot` connection — the exact test the report's §8 step 2 was aiming at.
+
+
+## 5e — On-device result (2026-11-03, MiPhone, iPhone14,6 / 24A446)
+
+**Selector 17 is reachable and the gate runs [O].** Via the built-in `ioscall`
+command (`IOSurfaceRoot`, type-0 connection, `IOConnectCallAsyncMethod`):
+
+```
+ioscall 17 async  si=0 st=24 so=0 sto=0  ->  0x00000000   (dispatch OK; gate ran)
+ioscall 17 async  si=0 st=8  so=0 sto=0  ->  0xe00002c2   (size check)
+ioscall 17 sync   si=0 st=24 so=0 sto=0  ->  0xe00002c2   (sync leaves asyncReference NULL)
+```
+
+Only the async path reaches the handler, because the handler's first test is
+`ldr x1,[x2,#0x10]; cbz x1` on `args->asyncReference`.
+
+**The selector→function map, decoded from the two 60-entry tables [O].**
+`IOSurfaceRootUserClient::externalMethod` selects tableA `0x8077620` (flag 0) or
+tableB `0x8077f80` (`[uc+0x127]` bit0); `0x8077620 + 60*0x28 = 0x8077f80`.
+
+| sel | handler | shape | role |
+|---|---|---|---|
+| 17 | `0x9c5f9c4` | si0 st0x18 async | tail-calls **gate** `0x9c5c1c0` (register `(key,client)` into shared ctx list) |
+| 18 | `0x9c5f9ec` | si0 st0x18 | tail-calls **consume-A** `0x9c5c2c4` (unregister one key) |
+
+The sel-17 handler does `ldr x0,[x0,#0xe8]` → **ctx** and `mov x3,x0` → **client
+(uc)**, so the registry is shared (per `IOSurfaceRoot`) while the client is
+per-connection. The patch's `+0xf1` is a field of the **client**, and helper3's
+sweep runs under the same `ctx+0x150` lock as the gate.
+
+**Race campaign [O].** `iosclirace` hammers async sel-17 registrations on a
+connection while `IOServiceClose` tears that connection down; stormers create
+and drop IOSurfaces (which invoke `notify-all-walk 0x9c4999c` → `consume-B
+0x9c5c3c0`, the consumer that dereferences each node's stored client). Longest
+run: **2,621,681 inserts** across 74,339 open/close cycles, `ok=1,960,755`,
+`notReady(0xe00002d8)=0`, `badArg=20,316`, Mach-layer failures 640,610, **no
+panic, device up**. The `notReady=0` confirms 24A446 ships without the guard.
+
+**The earlier "long-campaign kills" were a harness artifact [O].**
+`idevicecrashreport` shows three `ExcResource_VTDraw` logs:
+`EXC_RESOURCE / PORT_SPACE / "(Limit 131072 ports) Exceeded system-wide
+per-process Port Limit"`. The first harness allocated a fresh mach port per
+insert and leaked port names. With one reused port per churner the app survives
+millions of inserts, and the device never rebooted.
+
+**Why no panic is not a refutation [I].** A winning late registration returns
+`0` (indistinguishable from ordinary success) and leaves a stale `(key,freed-uc)`
+node; the consumer's dereference of the freed client is a kernel-heap read on a
+page kalloc has not unmapped, hence silent. Confirming it needs a kernel debug
+channel or heap grooming — see §6.
+
 ## 6. Claim boundary
 
-- **No exploit.** No repro, no race won, no kernel read/write, no panic
-  reproduced, no uid change. Static analysis only.
+- **No exploit.** No repro, no race *won* (no observable stale-node effect), no
+  kernel read/write, no panic reproduced, no uid change. Static analysis plus an
+  on-device reachability/race harness (§5e); the fault itself is unobserved.
+- **What *is* on-device-established [O].** Selector 17 reaches the patched gate
+  and returns `0`; the async-only shape is confirmed; 2.6M racing registrations
+  produced no `kIOReturnNotReady` and no panic; the historical SIGKILLs were an
+  `EXC_RESOURCE / PORT_SPACE` harness leak, not the bug.
 - The bug's *exact* interleaving is not established — only the fix's shape and
   the object layout are. Turning "a not-ready gate was added around a list
   lookup-or-insert and a teardown" into a working primitive needs the specific

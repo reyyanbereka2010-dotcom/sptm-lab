@@ -102,3 +102,3984 @@ read/enumerate/existence-disclosure through a daemon-vended descriptor
 (finding 8 above), which is not root and not code execution, but it is a real
 sandbox-boundary crossing and the previous "no sandbox escape" line was wrong.
 Twelve commits + this session's, tree clean, app healthy (selftest 14/14).
+
+## 2026-11-01 — external PoC cross-reference
+
+Reviewed the public CVE-2026-112621 PoC (LinkPresentation animated-HEIC OOB
+write, fixed in 27.2 → 24A446 in window) and the Cinder27 lab
+(git.jbjflab.top/admin/cinder27). Full analysis:
+`reports/external_poc_crossref_2026-11-01.md`. Key points:
+
+- 112621: LPAnimatedImageTranscoder sizes pool from frame 0 (16,384 B),
+  taller later frame writes 32,768 B past it. Cleanest corruption shape
+  found so far (linear, length+content control), but the app-reachable
+  trigger (`LPMetadataProvider`) runs **in-process** → self-crash, fails
+  the out-of-process check. Registered in `exploit_core.py` FOUND_VULNS as
+  `lp-heic-transcoder-oob`, status crash-only.
+- Cinder27 KERNEL-RW-ASSESSMENT concurs with our negative ledger: no
+  arbitrary kernel R/W from any of their six kernel-reachable entries.
+- New lead: CVE-2026-113910 decmpfs chunked-zlib kernel heap leak
+  (read-only, KASLR-step candidate) — unmeasured on this device, flagged
+  as next experiment.
+- Fixed stale tests in `test_exploit_core.py` (missing `CHAIN` import;
+  escape count 4→5 after the crash-dir row was added to
+  MEASURED_BOUNDARY).
+
+## 2026-11-01 — VTLadder app + the distinct-slice ladder (vid.avc unblocked)
+
+**The blocker on the #1 candidate is gone.** The ledger said the
+`vid.avc` slice-count hypothesis was "untested, not refuted" because
+duplicating one IDR NAL never reaches a cap — conflicting slices get
+rejected at input validation. Two things changed today:
+
+1. **New standalone app: `VTLadder/`** (separate from JBApp, per operator
+   request). Purpose-built for this experiment only:
+   - `Vectors.swift` — four embedded AVC vectors, auto-generated
+     (`lab/gen_vectors.py`) from **x264 native `slices=N`** encodes.
+     These are genuinely distinct slices with valid, strictly increasing
+     `first_mb_in_slice` values (verified: 2/4/8/16 slices partitioning
+     256 MBs at 256×256), and **every vector decodes CLEANLY on the host**
+     via ffmpeg (zero errors). No more intra-prediction violations.
+   - `VTHarness.swift` — decodes each vector through
+     `VTDecompressionSession`, runs the dyld image-list diff (the
+     out-of-process check), and **brackets every decode with the crash
+     oracle** (CMFdLeak enumerate of CrashReporter before/after).
+   - `CMFdLeak.swift` — extracted verbatim from `ExploitCore.swift`
+     (3960–4812) so the oracle discipline travels with the app.
+   - SwiftUI UI (`LadderView.swift`), one "Run Full Ladder" button.
+     Built with xcodegen (team D74384M94C, `app-sandbox=false`).
+     **Compiles clean for iOS Simulator; needs Xcode install to device.**
+
+2. **Honest correction — the seed SPS.** The embedded VTProbe seed decodes
+   as 64×64 display (6144 B/frame, confirmed by rawvideo decode), but
+   ffmpeg `trace_headers` shows the SPS actually codes
+   **12×6 MBs (192×96) cropped to 64×64**. My `avc_multislice.py` parser
+   was RIGHT about MB geometry; the earlier ladder's decode errors were
+   **slice-boundary intra-prediction violations** (an inherent flaw in
+   rewriting a single-slice encode), not first_mb-out-of-range. Both
+   problems are now moot: the shipped vectors come from x264 natively.
+   `lab/avc_multislice.py` (rewrite path) and `lab/scan_sps.py`
+   (diagnostic) are retained with this caveat on record.
+
+**Next step:** install VTLadder on the iPhone14,6 (24A446), run the full
+ladder, and read the verdicts per the lab's conventions — clean decode
+refutes the cap at that count; a new CrashReporter report while our
+process lives is the interesting arm. Then run the decmpfs/113910
+chunk sweep as the follow-on experiment.
+
+## 2026-11-01 — VTLadder rerun clean + first on-device fuzz campaign (vid.avc)
+
+1. **Ladder rerun clean after reinstall [O].** Fresh build installed over the
+   stale copy on the lab device (MiPhone, iPhone14,6, 24A446). All four
+   vectors now parse correctly on-device: s2 [0,128], s4 [0,64,128,192],
+   s8 [0,32..224], s16 [0,16..240] — matching the host ground truth exactly
+   (Python parser, Swift-parser port, and embedded metadata agree; ffmpeg
+   trace_headers cross-check confirms, e.g. s4 = [0, 64, 128, 192]). All four decode status=0,
+   frames=1, dyld images 695→695 (added 0), oracle 0 NEW. Slice-count cap
+   refuted through 16 slices; the earlier "INVALID VECTOR" verdicts in the
+   09:38 baseline log came from the stale install, not from the vectors.
+
+2. **First on-device fuzz campaign [O — negative result].** Added
+   `VTLadder/VTFuzzer.swift`: bounded deterministic mutation campaign
+   (30 mutants × 4 vectors = 120), 8 op classes (bitflip, byte-set,
+   truncate, huge-first-mb 64/256/4096/65535, dup-slice, garbage-nal,
+   sps-mutate, bad-avcc-len incl. declared-length=max), fresh session per
+   mutant, every mutant persisted to Documents/fuzz/ before decode.
+   Results: 117 decoded, 0 timeouts, 0 hits, 0 NEW crash reports anywhere.
+   Status histogram: -12909 ×83 (decoder rejection), 0 ×33 (mutation landed
+   in a don't-care region or preserved decodability), -8969 ×1 (one
+   sps-mutate). Copy of log: `results/vt_fuzz_2026-11-01.log`.
+
+3. **Interpretation [I, bounded]:** shallow single-frame mutation fuzzing of
+   the multislice AVC decode path on 24A446 produces no casualties — the
+   out-of-process validation path is robust at this intensity. This does NOT
+   refute the vid.avc hypothesis in general: single keyframe only, tiny
+   mutation budget, no structure-aware mutations (SPS field-aware rewrites,
+   multi-frame references, poc/DPB corruption, HRD/VUI tricks), no seed
+   exploration. Follow-on: port `mutant()` to Python so hit mutants are
+   regenerable host-side, raise per-vector iterations, and add
+   structure-aware SPS/PPS mutations before the decmpfs/113910 chunk sweep.
+
+## 2026-11-01 — remote test channel + decmpfs/113910 on-device sweep
+
+1. **Remote testing without devicectl [O].** SPBYHelper's built-in SSH server
+   (port **2223**, any credentials, exec requests) is now the primary test
+   channel. Host driver: `lab/spby_remote.py` (paramiko; LAN discovery of the
+   phone on :2223, `run`, `decmpfs`, `log [N]`, `vectors`, chunked `push`,
+   `wait`). Device found at **192.0.2.20**, cached in `lab/.spby_remote.json`.
+   Gotcha: paramiko only advertises `curve25519-sha256@libssh.org`; the app
+   offers plain `curve25519-sha256` (RFC 8308). Same algorithm — the driver
+   registers the alias into `Transport._kex_info`/`_preferred_kex` (fixed after
+   the earlier `Transport._kex_table` AttributeError; the table is `_kex_info`
+   in this paramiko). New app commands: `decmpfs log [N]`, `decmpfs vectors`,
+   `appendfile <name> <b64>` (dirs auto-created; chunked pushes pair with
+   `writefile`). Full loop proven over Wi-Fi: run sweep, tail journal, list
+   vectors — no screen unlock, no cables.
+
+2. **First REAL on-device decmpfs sweep [O].** Two app bugs found and fixed
+   before the sweep meant anything: (a) `loadVectors` required the manifest's
+   optional `note` field (device manifest comes from `decmpfs_sweep.py gen`,
+   which omits it → every vector silently skipped → "no vectors"); (b) the
+   sweep loop never ran the validated activation recipe — no `truncate(0)`
+   after writing the original content and no `chflags(UF_COMPRESSED)` after
+   setxattr, so read-backs trivially returned the file's own bytes and every
+   verdict was a false-positive "content exactly". Both fixed
+   (truncate+chflags journaled per config; gate probe switched to LE magic).
+   With the recipe in place (all "truncate ok, chflags ok"), MiPhone 27.0.1
+   (24A446), 8/8 configs: setxattr accepted for every hostile blob; controls
+   decompress byte-exact; hostile verdicts:
+   - `chunked-produce0-one`: full-length read-back, hole mostly ZERO-filled
+     (zero=14985/16384) but **7 qwords classified kernel-range**
+     (`0xffffffffffffffff`, `0xffffffff5c000000`, `0xffffffffffab0000`,
+     `0xffffffffffff7800`, …) at +0x4508…+0x7c80 — potential small kernel
+     memory exposure in the produce=0 hole [I, needs repetition; values could
+     be sign-extension artifacts].
+   - `chunked-produce0-all`: hole entirely zero-filled (16384/16384) [O].
+   - `chunked-short-last`: remainder zero-padded [O].
+   - `chunked-zlib-corrupt`: full-length read-back, repeated
+     `0xffffffff89abcdef` marker every 0x80 bytes, 41 kernel-range qwords
+     [I — pattern looks like a kernel poison/canary, unconfirmed].
+   - `chunked-count-mismatch`: stat doubles to 262144, read-back EMPTY —
+     kernel refuses to engage [O].
+   - `inline-size-mismatch`: stat 1048576, read-back EMPTY [O].
+   Cross-check: the 24B119 kernelcache adds the assertion
+   `chunk %u produced %lld of %lld expected bytes` to
+   AppleFSCompressionTypeZlib (diff:
+   `results/kc_diff_applefscompressiontypezlib_24A446_24B119.txt`), i.e. Apple
+   patched exactly this produce-count gap in 27.2 while 24A446 lacks the
+   check. The zero-hole + sparse kernel-range qwords on 24A446 are consistent
+   with that bug class; NOT yet a proven leak — repeat runs + byte-level
+   attribution of the 7 qwords are the next step.
+
+3. **Tooling note.** Editor-driven edits corrupted Swift/Python twice again
+   (dropped lines inside otherwise-correct anchors); per operator rule all
+   fixes now go through small Python patch scripts with exact-count anchor
+   assertions (`lab/tmp_work/patch_*.py`, `fix_*.py`).
+
+4. **Repeat experiment — CVE-2026-113910 leak VERIFIED on-device [D].**
+   `decmpfs repeat 10` (spby8 build, `repeatSweep`) re-ran the read-back
+   configs 10x each, saving raw read-backs to
+   `Documents/decmpfs_reads/<cfg>_r<k>.bin` (pulled to
+   `results/decmpfs_reads/`, 20 files; full journal:
+   `results/decmpfs_results_2026-11-01.log`). Cinder27's own detection
+   methodology (strings inside the IPA): "decode the same file three times
+   and compare output fingerprints. If the strip region differs each run,
+   the buffer is uninitialised heap." Results:
+   - `chunked-produce0-one`: **0/9** later runs byte-identical to r1;
+     byte-diffs vs r1 32k-56k; nonzero-byte counts 1,256-46,920 per run.
+     Kernel-range qword counts per run [0,0,0,0,0,0,0,767,461,964] with NO
+     stable offset (union 2,192 offsets, intersection empty): r8 run starts
+     +0x42d8 (`0xffffffffff7fff00`, then `0xffffffffffffffff`...), r9
+     +0x03a0, r10 +0x8000.
+   - `chunked-zlib-corrupt`: **0/9** identical; byte-diffs 33k-51k; KR
+     counts [743,0,0,0,0,4,1280,1928,0,0]; r7 KR run at +0x47e0
+     (`0xffffffffffc6ae0f`...), r8 at +0x4000.
+   - Controls byte-deterministic across all 10 runs: `chunked-produce0-all`
+     zero=16384 every run; `chunked-short-last` other=12288/zero=4096 every
+     run -> the variance is specific to the under-production paths, not
+     host/app noise.
+   - The sweep-1 `0xffffffff89abcdef` every-0x80 marker appears in ZERO of
+     the 20 repeat read-backs -> it was stale heap residue, NOT a kernel
+     canary (matches the second Cinder27 mechanism: "copy_pos points into
+     uninitialised memory and the copied bytes are residual heap. iOS 27.2
+     adds copy_pos == 0 || copy_pos > w_filled").
+   Verdict: hole content differs on every decode of the same file =
+   uninitialized kernel heap handed to userspace = CVE-2026-113910 info
+   leak CONFIRMED on 24A446, consistent with the 24B119 kernelcache diff
+   (produced-vs-expected assertion added in 27.2). Honesty note: the leaked
+   qwords are classifier "kernel-range" (>=0xFFFFFF_F000_0000) but mostly
+   sign-extended -1 patterns, not clean 0xfffffff0xxxxxxxx pointer forms —
+   the leak is proven; grooming usable KASLR pointers into the hole is the
+   open follow-up. Analyzer: `lab/tmp_work/analyze_reads.py`.
+
+5. **Cinder27 IPA corroboration [D].** `cinder27.ipa` unpacked to
+   `/tmp/ipa/cinder27`; strings in the Cinder27 binary state the exact
+   mechanism independently: "When chunked zlib decompression produces fewer
+   bytes than expected, 27.0 does not compare produced against expected, so
+   the tail of the kernel page buffer is left unwritten; read() then hands
+   the whole buffer back to the app, which receives stale heap content.
+   iOS 27.2 adds that comparison." The IPA also documents the chain role:
+   decmpfs is the verified "leak layer" ("decmpfs is already verified in
+   the leak layer"; "Both need stable heap-layout control, which is exactly
+   what the previous stage's leaks provide").
+6. **Sibling-algorithm check (lzfse/lzvn) — no 0-day via CMP 4/7/8 [S].**
+   Static-only (no 27.2 device). Findings on AppleFSCompressionTypeZlib kext
+   (tools: `lab/kc/probe_refs.py`, `lzfse_callers.py`, `lzfse_diff.py`,
+   `table_dump.py`, `sect_id.py`, `lab/tmp_work/magic_pair_scan.py`):
+   - LZFSE/LZVN decoders live INSIDE the zlib kext (magic compares
+     'bvx2/bvx-/bvxn/bvx$' as movz+movk immediate pairs, 22 per cluster,
+     cluster va 0xfffffff0088cac1c (24A446) / 0xfffffff0088f80cc (24B119);
+     internal call graph only, no base-kernel dependency).
+   - Registration table (24B119 @ 0xfffffff007db6db0, in __DATA_CONST,__const)
+     maps CMP types 3..16 onto TWO handler tokens alternating (0x0020000000db2e70
+     for 3/7/9/11/13/15, 0x0020000000db2ea0 for 4/8/10/12/14/16) — two
+     registered decompressor groups, not per-type callbacks.
+   - 27.2 changed the big lzfse/lzvn decoder 861→878 insns with a new
+     produced-vs-remaining check (`ldr [sp,#0x50]/[sp,#0x40]; sub; cmp; b.gt →
+     early-exit label 0xfffffff0088f84f4`), a fan-out of new bound branches to
+     that shared failure label, and new log-helper call sites — same hardening
+     pattern as the zlib 'chunk produced expected bytes' assertion.
+   - 24A446 has NO produced-check anywhere (string absent entirely); the
+     on-device leak we verified is via the zlib path.
+   Verdict: bug class appears patched for BOTH zlib and lzfse/lzvn in 27.2;
+   no sibling-algorithm 0-day found. Caveat: arm64e static analysis without
+   symbols; heuristic identification, not proof — labeled [S], not [D].
+   Also: the sweep-1 0xffffffff89abcdef marker confirmed stale-heap residue
+   (absent from all 20 repeat read-backs); heap-groom xattr spray shows the
+   hole is fillable with attacker-adjacent data (see repeat item 4 notes and
+   `results/decmpfs_reads/groom_r*.bin`).
+
+## Experiment log — VideoToolbox large-sample decode race + wedge, 2026-11-01 [D]
+
+Tooling: `VTProbe.runAnnexB` (new `vtprobe-ext <file>` command, ExploitCore.swift)
+— external Annex-B sample path feeding the same decode chain as the in-code
+probe; `lab/avc_multislice.py` v2 (full SPS/PPS/slice-header parse, CABAC
+byte_alignment aware — v1's blind first_mb rewrite produced CABAC-misaligned
+streams; all v1 streams rejected -12909 before any slice logic, see below);
+`lab/tmp_work/gen_x264_ladder.py` + `normalize_startcodes.py` + `run_x264_ladder.py`
+(valid multi-slice ladders via real x264 `--slice-max-mbs`, start codes
+normalized to 4-byte for the on-device splitter).
+
+Fixed on the way: (1) avc_multislice.py `parse_sps` stored `r.last` (the
+last single bit read inside ue()) instead of the ue() value — the SPS parse
+drifted (32x1 MBs instead of 12x6=72, poc_type misread) and everything
+downstream misparsed; (2) the same r.last bug in the seed-surgery caused the
+"identical slices rejected" confusion noted in earlier logs. Bit-surgery
+multislice remains IMPOSSIBLE for CABAC content regardless: end_of_slice_flag
+only terminates at the original last MB, so sub-slice streams can never
+terminate — -12909 for all v1/v2 surgery streams is expected, not a finding.
+
+### The x264 ladder (all files valid: ffmpeg decodes every one cleanly)
+
+| file | slices | size | result (repeats) |
+|---|---|---|---|
+| 1080p qp24 m8160 | 1 | 13076 | PASS |
+| 1080p qp10 m510 | 16 | 27658 | PASS x3 |
+| 1080p qp24 m32 | 255 | 32496 | PASS |
+| 1080p qp24 m8 | 1020 | 54319 | PASS x2 |
+| 1080p qp10 m8 | 1020 | 78080 | FAIL: -12909, -12911, then WEDGE |
+| 1080p qp24 m6 | 1360 | 60774 | FAIL x10: 5x -12909, 5x -12911 |
+| 1080p qp24 m4 | 2040 | 77770 | FAIL -12909 |
+| 4K qp24 m32 | 1013 | 95448 | FAIL x2 -12909 |
+| 1080p qp24 m2 | 4080 | 121067 | FAIL -12909 |
+| 1080p qp24 m1 | 8160 | 206538 | mixed: -12909 x5, -12911 x3, 2 timeouts, and PASS x2 early |
+
+### Findings
+
+1. **NOT the slice-count cap.** Same slice count (1020) PASSES at 54319 B
+   and FAILS at 78080 B; 1013 slices fails at 95448 B while 1020 slices
+   passes at 54319 B. NAL counts similar across the pass/fail boundary
+   (1016 fail vs 1023 pass). The catalogue's vid.avc/CVE-2026-112416
+   "missing slice-count cap" hypothesis is NOT supported by device data —
+   the discriminator is **sample size**, boundary between 54319 and 60774 B.
+2. **Size-dependent non-deterministic decode race [D].** Valid samples
+   ≥ ~56-60 KB randomly return success / kVTVideoDecoderBadDataErr (-12909) /
+   kVTVideoDecoderMalfunctionErr (-12911) on identical input. -12911
+   (decoder malfunction) on valid input is an Apple-side internal failure.
+3. **Decode WEDGE [D].** After a failing 78080 B decode: (a) all subsequent
+   decodes in the app hang (stuck in VTDecompressionSessionWaitForAsynchronous
+   Frames — `echo PING` still answers, decode never returns); (b) the hang
+   SURVIVES a full app restart (--terminate-existing): a fresh process
+   decoding the tiny embedded seed that always decoded in seconds now hangs
+   — while mediaplaybackd (the out-of-process decode host, pid 277) was still
+   alive; (c) killing mediaplaybackd did not restore decoding (confounded:
+   service absent afterward — but the pre-kill app-restart persistence is
+   the clean evidence). The wedge is a system-side decode-path hang, not an
+   app bug; app-reachable with no entitlement via VTDecompressionSession.
+4. **Recovery**: unknown beyond app/service restart (both tried, neither
+   worked); reboot presumed to clear. Device left in wedged state — noted
+   for next session.
+
+Honest limits: exact size boundary not bisected; wedged component not
+identified (app sandbox denies ps; devicectl shows no VT/decoder service
+running after the kill); whether Safari/Messages auto-decode into this path
+(= remote triggerability) untested; -12911/−12909 mix suggests a race in
+the out-of-process sample transfer (XPC/IOSurface descriptor path) at large
+sample sizes — hypothesis only, labeled [I].
+
+Severity shape: app-reachable system-wide video-decode DoS from VALID input
+(persistent across app restart), same class as CVE-2026-112611 but with
+persistence. Not a memory-safety bug as far as observed — no crash, no
+corruption, a hang.
+
+## Experiment log — groom-ports (pointer-rich Mach spray), 2026-11-01 [D]
+
+Tooling: `JBApp/DecmpfsSweep.swift` `groomPortsSweep` (wired as
+`decmpfs groom-ports [N]`), pull helper `lab/tmp_work/spby_pull.py`
+(new on-device `readfile` b64 command added to SSHServer — symmetric
+with writefile), local analyzer `lab/tmp_work/analyze_groom_ports.py`.
+
+Two send-path bugs found & fixed on the way (each verified by mach_msg
+kern_return_t now logged per run):
+1. Port-descriptor word 3 bit layout: disposition lives in bits 16–23,
+   type in bits 24–31 (arm64 AAPCS bitfield order). Original code wrote
+   the raw constant → disposition 0 → all sends rejected.
+2. Disposition must be MACH_MSG_TYPE_COPY_SEND (19), not PORT_SEND/MOVE (17):
+   MOVE consumes the task's single send right, 2400 descriptors can't move
+   it → MACH_SEND_INVALID_RIGHT (0x1000000a). COPY_SEND copies refs.
+   Also: holder ports need MAKE_SEND before being valid destinations.
+
+Results (17 runs total: 5 + 10 + 2, all kmsgs=16/16 after fixes; each run
+= 12×64KiB xattr fill (unique byte) + 16 kmsgs ≈65KB packed with 2400
+COPY_SEND port descriptors, freed immediately pre-trigger):
+- xattr fill dominance eliminated vs plain groom (pattern_hits dropped
+  from ~16384 to 0–397) → kmsg spray measurably shifts zone dynamics.
+- Hole contents mostly ZERO (up to 16,140/16,384 zero qwords) — consistent
+  with kernel zero-fill-on-reuse hardening for the zones now serving the
+  buffer; sparse debris only: sign-extended 32-bit junk (e.g.
+  0xffffffffffffffab), -1 patterns, repeated tags 0xffffffff000801e9,
+  and a 0xdddd000000000000 marker at +0x1988.
+- Exactly ONE kernel-text-form candidate in 17 runs (0xfffffff004a6b125,
+  earlier batch r2) — not reproduced, treated as transient, NOT a signal.
+- Pulled read-backs match on-device classifier byte-for-byte (pull
+  pipeline verified).
+
+Verdict: produce=0 stale-memory disclosure remains DATA-influenceable
+(xattr fill reproduces near-100% coverage in prior runs) but NOT yet a
+pointer leak: zero-fill scrubbing stands between freed kmsg buffers and
+the read-back. KASLR-oracle escalation not achieved with port kmsgs.
+Candidate next levers (open): (a) 128KiB produce=0 vector → vm-region
+allocation, which is not zero-filled; (b) OOL-memory-descriptor kmsgs
+(freed OOL pages are vm-backed, potentially unzeroed); (c) interleave
+timing so the decmpfs alloc lands in the same zone element the kmsg
+occupied before scrubbing. Severity ceiling for this CVE stays
+LOW-to-MODERATE / data-dependent — unchanged from the report.
+
+## Experiment log — CVE-2026-112611 conversion to a controlled write, 2026-11-01/02 [O]
+
+Full journal with receipts: `results/cg_shading_controlled_write_2026-11-02.md`.
+Raw crash reports + register dumps: `results/crash_pulls_2026-11-01/`.
+
+What changed today (all measured on MiPhone, 24A446):
+
+1. **Crash-report readout channel**: `pymobiledevice3 crash pull` (paired lockdown)
+   reads .ips contents the fd primitive cannot — fault addresses, registers, region
+   maps, slid image bases. This became the measurement backbone.
+2. **ASLR**: shared-cache slide is boot-stable (CoreGraphics 0x189f31000 across 25+
+   QuickLookUIExtension launches); the extension's own base randomizes per launch.
+3. **Slot map of the 112611 OOB write** (from the extracted 24A446 CoreGraphics
+   disasm + on-device markers): slot 95 = [fp-0x120] params base, slot 96 =
+   [fp-0x118] triangle count, slot 97 = [fp-0x110] mesh object.
+4. **Arbitrary-bit-pattern delivery**: direct subnormal tokens flush to 0 (parser
+   truncates long tokens) and exponent notation is rejected; bypassed via the
+   type-2 N-power construction (param 1, N=134, C0=0, C1=target/P) — proven by
+   faults at exactly the chosen bits (x24 = chosen value in register dumps).
+5. **The primitive**: arbitrary-address zero-dword writes in a system process
+   (uid 501, unsandboxed), controlled length via the count slot (count=3 verified:
+   loop runs exactly to triangle 2, x28=2). Region classes measured: unmapped →
+   KERN_INVALID, CG __TEXT → protection failure at the exact chosen address, cache
+   clean __DATA → protection failure, computed __DATA_DIRTY address → protection
+   failure (writable-region search open).
+6. **Flakiness root-caused**: background thumbnail re-renders of old pushed PDFs
+   crash the extension out-of-band (relaunch backoff → fake-clean previews);
+   mitigated by overwriting all 135 old sweep PDFs with the benign control.
+7. **uid 0 status: not achieved.** Direct setuid(0) → EPERM as always. The path is
+   now: writable-region probe → zero-write target → mesh-object slot 97 fake-object
+   route (chosen-value writes via CGFunctionEvaluate's record output) → execution
+   in QuickLookUIExtension → root-daemon reach from inside the unsandboxed process.
+
+Tools: lab/tmp_work/{gen_shading_sweep,sweep_driver,parse_ips,neutralize_pdfs}.py;
+/tmp/dsc24a446/ (24A446 shared cache + CoreGraphics extraction + disasm).
+
+## 2026-11-02 afternoon session — arbitrary write VERIFIED in-process; strategic shifts
+
+1. **Arbitrary write verified end-to-end.** In-process `pdfdraw` probes pinned the
+   in-process frame map (params base ← out[93], count ← out[94] — a two-slot
+   shift from the extension map) and the write instruction itself
+   (`str wzr, [x24 + idx*16 + 0xc]`, loop bound [fp-0x118], inner bound
+   [mesh+0x48]). With base@93/count@94/R=95, three zero-dwords executed at the
+   chosen CG `__DATA_DIRTY` page without faulting (the render reached the tail
+   and died later in a tail-free abort) — the page accepted the writes.
+2. **Crash-report throttling discovered**: consecutiveCrashCount jumped
+   18→70→85 across three reported crashes — crash-ls "clean" is not evidence;
+   app-journal "SURVIVED" is meaningless for out-of-process extension crashes.
+3. **Per-process cache slides**: the app's slide (new `cgbias` command) is
+   0x5200000, stable across app relaunches; the extension's slide is stable
+   within an extension-host generation and changes when the host restarts
+   (0x12f2c000 → 0x12f24000 across the app reinstall, Δ −0xa08000 uniform over
+   10 compared image bases). Protocol: slide-independent control crash → read
+   current slide → immediate probe.
+4. **`__DATA_DIRTY` is COW-per-process**: landed writes died with the process
+   (fresh instance reads zeros). Cross-process corruption via cache data
+   targets is dead; the viable escalation is in-extension self-corruption
+   (the extension's own COW dirty copy / heap / stack).
+5. **New app tooling**: `peekmem HEX [NQ]` (vm_read_overwrite reads of the app's
+   address space) and `cgbias` (live slide oracle) — both built into
+   JBApp/SSHServer.swift, rebuilt, reinstalled, verified on-device.
+6. **uid 0 status: not achieved.** Next step per the journal: the
+   extension-route protocol (control → slide → R=97 probe in the extension),
+   then the slot-95 fake-object / chosen-value write escalation.
+
+## 2026-11-02 night session — app-driven loop live; fp calibration 0x1068
+
+8. **`shading` command shipped** (JBApp/ShadingSelftest.swift): the app builds
+   the N-power PDF itself (bit-exact Swift port), draws in-process, saves the
+   bitmap, journals the pre-draw state. Validated: R=1 benign draw survives;
+   R=95 R5-target renders land (SIGABRT tail signature ×3) — the arbitrary
+   write now fires from the app-built construction.
+9. **fp calibration deterministic**: shading_fp = leaked_stack_addr − 0x1068,
+   verified across two independent launches. All frame slots are now
+   computable at render time — fake-object targeting is unlocked.
+10. **Next**: the survival render (fake mesh at out[70], guards at out[89/90],
+    mesh pointer at out[95] = leak−0x1240) → arbitrary 16-byte read with
+    bitmap exfil; then chosen-value writes via the record path; then control
+    flow. The extension route (1 render per host bounce) is reserved for the
+    final delivery of a chain proven in-process.
+
+## 2026-11-02 morning session — arbitrary read VERIFIED bit-exact (083403)
+
+11. **Interface recalibrated for the app path.** The fp offset is per-R (the
+    PDF parser's stack depth scales with R). fm-path captures: pre-draw
+    journal `fp = leak − 0x1058` was the marker-render's frame; the actual
+    draw frame at fault time is `fp_draw = leak − 0x998` (081832/081956 both
+    put crash-fp there). Slot map anchored on fp_draw:
+    `out[k] = [fp_draw − 0x120 + (k−95)*8]`; fake mesh at out[70] =
+    `fp_draw − 0x1d8`, scratch params base at out[60].
+12. **First fake-driven deref observed (081956)**: with records=TARGET, the
+    fault was at `cg_shading_type5_draw+0x147950` — the `ldr q0,[x9]` itself —
+    with `ldr q0, [component]` dereferencing `*(TARGET+0x30)` as the next
+    component pointer. Fault codes = that leaked qword, confirming the read
+    is records[6] (mesh state flips after 2 triangles) and that the fault
+    address re-leaks the loaded qword.
+13. **ARBITRARY READ VERIFIED (083403)**: records = TARGET − 0x30 so
+    records[6] derefs qword[0] at TARGET. Crash codes:
+    `0x6db923e9d503237f` = exactly the cache qword at unslid 0x183d741a4
+    (`pacibsp` + `stp d9,d8,[sp,#-0x70]!` — the early "expected prologue
+    qword" 0xa9b96ffc… came from the wrong prologue line; the channel reports
+    the real bytes). Chain: stack leak → fp calibration → slot map → fake
+    mesh construction in out[] → arbitrary 64-bit read exfiltrated as the
+    SIGSEGV fault address. Read primitive: complete and repeatable from the
+    app-built PDF (R=98, `shading fm <target>`).
+14. **Next: chosen-value write.** Same construction, but drive the render
+    loop to *store* through the component pointer (float conversion/store
+    path, not the q0 load) using the read primitive to calibrate record
+    stride/consumption, aiming at the reader's caller frame (the saved
+    registers it then reproduces into its own state machine) and, per the
+    earlier plan, the slot-95 fake-object write escalation. The
+    extension-route protocol (control → slide → R=97 probe in the extension)
+    stays reserved for final delivery.
+15. **fm poison bisection (FM2 write proof).** Degraded fm2 fingerprint =
+    phase-2 `str wzr,[x22,#0xc]` fault at unslid 0x183d748e4 with
+    x22 = 1.0-leader garbage; healthy fingerprint = phase-1 records deref
+    `0x147920` fault. Bisection over fm2-vs-fm plant deltas:
+    - fm3 (fm + all fm2 marker extras, fm-verified records value):
+      HEALTHY — 124039: `0x147920`, addr `0x30`.
+    - fm2 with bound=3: still degraded → bound value exonerated.
+    - fm4 (fm3 + out[80] = slot(60), fm2-style records value):
+      HEALTHY — 124827: `0x147920`, addr `0x30` → out[80] value
+      exonerated. Poison now isolated to out[60..62] = slot(36) vs
+      fm3's scratch — fm5 (fm3 + out[60..62] = slot(36)) fired 125048,
+      pending crash decode.
+
+### Correction (empirical discipline: verify the build landed)
+- The first fm5 fire (125048) is INVALID: that background job's build
+  FAILED (`tail -1` masked it), the old binary was still installed, and
+  `shading fm5 …` fell through the router to the DEFAULT `run()` path
+  (journal shows `run`-format entries with `count=<marker hex>`). So the
+  striking 125048 crash (`code 2`, heap addr `0x136b1b5738`, faulting
+  `ldp d3,d2,[x8]` in the callee at unslid 0x184021744 called from
+  0x183d74a10, plus a stack-address GP 0x16f9b5608) is a default-path
+  artifact, NOT fm5 data. NOTE: the `shading log` reset at 12:55:01 was
+  the same fallthrough (new stray fires: `shading log|fm5`-style args or
+  unknown tokens fall into `run()`!). Lesson: check journal FM-line +
+  BUILD SUCCEEDED before decoding.
+
+### fm5 decoded — HEALTHY; bisection complete [O]
+
+fm5 valid re-fire: `results/crash_pulls_2026-11-01/SPBYHelper-2026-11-02-092957.ips`
+
+- Signal: SIGSEGV KERN_INVALID_ADDRESS, fault `0xd1000749dac01108` →
+  `0x00000749dac01108` (PAC-stripped).
+- Frame 0: `cg_shading_type5_draw+1964` (imageOffset=0x147950) — the
+  **`ldr q0,[x9]` phase-1 read instruction**. Identical fingerprint to
+  the 083403 verified read. fm5 = **HEALTHY**.
+- Exfiltrated qword at readTarget = `0x00000749dac01108`.
+
+**Bisection table (complete):**
+
+| variant | out[60..62] | out[80] | result |
+|---|---|---|---|
+| fm3 | scratch | readTarget−0x30 | HEALTHY |
+| fm4 | scratch | slot(60) | HEALTHY |
+| fm5 | slot(36) | readTarget−0x30 | HEALTHY |
+| fm2-bound=3 | slot(36) | slot(60) | DEGRADED |
+
+**Root cause: aliasing between params_base and records_base.**
+Both `out[95]=slot(60)` (params base) and `out[80]=slot(60)` (records
+base) point to the same `out[60]` address. The phase-1 `str wzr` loop
+(x22=params_base+idx*16) writes zero-dwords at slot(60)+0xc, +0x1c,
++0x2c — partially overwriting `records[1]`, `records[2]`, `records[3]`
+(each store crosses two 8-byte qword boundaries, zeroing the upper 4
+bytes of the next record slot). After records[1] is corrupted, the next
+iteration's `src = 1*records[1]` dereferences a garbage address →
+`ldr q0` faults at that garbage address → degraded fingerprint.
+
+**Fix (fm6): params_base = slot(85).**
+Move params_base from slot(60) to slot(85) (in the marker sink region
+`out[85..92]`, already planted). The zero-dword writes land at
+fp−0x194/0x184/0x174, well below the tail-free guards at fp−0x140, and
+do NOT touch the records array at slot(60..67). Phase-2 copy writes
+(at x23+72*j = fp−0x1a0+72*j) are unaffected: they use the
+VLA-fixed x23, not params_base.
+
+New command: `shading fm6 [MARKERHEX] [BOUNDHEX]` (built,
+wired in SSHServer.swift, not yet fired on-device).
+
+
+
+## 2026-11-02 evening session — in-process fault trap, fp self-check, out[] base MEASURED
+
+16. **In-process fault trap (C shim) — capture without relaunch [O].** Swift
+    cannot call `sigsetjmp`/`siglongjmp` (`returns_twice`), so the trap lives in
+    `JBApp/FaultTrap.c` / `.h`, exposed through `JBApp/SPBYHelper-Bridging-Header.h`
+    and pbxproj hand-patch (build file + file refs + group + Sources phase +
+    `SWIFT_OBJC_BRIDGING_HEADER` in both target configs; `plutil -lint` OK,
+    `_spby_catch_fault` / `_spby_last_fault_info` / `spby_fault_x` present in
+    `VTDraw.debug.dylib`). `spby_catch_fault(fn, arg)` installs
+    `SA_SIGINFO|SA_NODEFER` handlers for SEGV/BUS/ABRT/ILL, captures `si_addr`
+    plus the full ucontext register set (`pc fp sp lr x0..x28`) and siglongjmps
+    back into C. The probe frame stays live, so the dead draw frame is then read
+    with `vm_read_overwrite` (fails per qword rather than faulting again).
+    **Verified:** `shading fm8 414243444546 101 1 4000` faults, is trapped, the
+    app survives (`id` still answers on 2224), and the journal gets
+    `FM6FAULT … sig far pc lr sp drawfp fpoff x9 x12 x19..x28` + a 2048-qword
+    frame dump with `unread=0`. One launch now supports many probes.
+
+17. **fp calibration is now self-verifying: `fpOff = 0x970` [O].** The trap
+    reports `fpoff = captured_x29 − predicted_fp`, so the constant is measured
+    rather than fitted: every fm8/fm9 fire at 0x970 reports `fpoff=0`
+    (e.g. `leak=0x16ba6a440 fp=0x16ba69ad0 drawfp=0x16ba69ad0`). 0x840 held
+    before the fault-capture locals were added; 0x998 before that. **Re-check
+    `fpoff=` after any edit inside `runFM2Write`** — the offset is a property of
+    this function's frame, not of the device.
+
+18. **Out-array base MEASURED, not assumed [O].** New `fm9` mode plants all 98
+    out-slots with unique searchable values (`V_k = 0x1000+k` as a subnormal
+    double; `C1 = V_k/P` stays finite), then dumps the frame. Planted bits land
+    **exactly** at `out[k] = fp − 0x418 + 8k`, identical for
+    `bound = 3, 0x100, 0x101` (k=25 `0x1019` at `fp−0x350`, k=80 `0x1050` at
+    `fp−0x198`). This is algebraically the same map as the long-standing
+    `slot(k) = fp + (k−95)*8 − 0x120`; the formula was never the bug — the
+    **populated range** is what varies. `fm9 B [SPAN] [FPOFF]` is the
+    measurement command; partial planting (fm8) is not reliable evidence.
+
+19. **The array tail is overwritten before phase 2 reads it [O].** With a full
+    plant, only k≈25..80 keep our values. k≲24 and k≳81 — including
+    `out[95..97]` = params / count / mesh-pointer slots at
+    `fp−0x120 / −0x118 / −0x110` — hold phase-1 scratch by the time phase 2
+    reads them. This is the direct mechanical explanation for every
+    "count not honoured" and "mesh flips" observation: the fake mesh/count we
+    plant is simply gone. Consequence: any payload must place its fake mesh and
+    records **inside k≈25..80**, not at the tail.
+
+20. **fm9 fault site.** `sig=11 far=0x108b pc=0x1934248e4` = the phase-2
+    prologue `str wzr,[x22,#0xc]` with `x22=0x107f`, `x24=0x105f`, `x28=2`,
+    `sp=x23=fp−0x5a0`. `x22 = 1.0leader + 0x7f` — i.e. the params base was read
+    from an overwritten slot. Same for all three bounds, so bound is not the
+    variable. The "mesh" phase 2 reads from `[fp−0x110]` is not our plant.
+
+21. **fm8's partial plant appears 18 slots higher and unmultiplied [O].** In the
+    non-scan fm8 run the same planted bits appear at `out[54..62]` instead of
+    `out[36..44]`, holding raw `C1 = V/P` (e.g. `0x42a2a537ca5cef6e` for the
+    marker plant) while the canonical `fp−0x418+8k` positions hold `1.0`. So
+    two different stores feed these slots: the decode path that multiplies by
+    `P` (fm9 sees exact `bits`), and a phase-1 path that writes `C1` directly.
+    The 18-slot shift is the signature of that second path; it is what the fm8
+    payloads were actually driving.
+
+22. **Registers at the record-read fault [O].** `pc = cg_shading_type5_draw+0x7ac`
+    (`ldr q0,[x9]`), `x28=2`, `x24=2`, `x26` = destination record index,
+    `x23 = sp = fp−0x5a0`, `x19 = fp−0xa0`. In the fm8 run `far` was exactly
+    `C1(slot(85) pointer) = 0x41c9f99d3db6db6e` — an unmultiplied record value,
+    confirming (21) at the fault itself. Disassembly agrees with the trap:
+    phase 2 loads mesh from `[fp−0x110]` (`0x183d74764`), re-reads it per
+    triangle (`0x183d748e8`), and writes 72-byte records from `x23` with qwords
+    at offsets {0,8,16,24,32,40,48,56} — qword 64 skipped. `fp−0x110` is
+    reachable at record j=16, qword offset 16.
+
+23. **Next.** (a) Full-plant payload (`fm10`) with fake mesh + records inside the
+    controlled k≈25..80 window, targeting the 72-byte-stride write
+    (record j=16 / qword +16 → `fp−0x110`). (b) Identify the phase-1 scratch
+    buffer that overwrites k≳81 — that is the mechanism behind "count not
+    honoured". (c) Re-calibrate `runFakeMesh`/`run()` (0x998) and the fm3–fm5
+    paths with the same `fpoff=` method. (d) Re-run `shading fm 183d741a4 1`
+    and the `998` control on this build to re-confirm the read primitive.
+
+### 2026-11-02 evening, continued — the /7 stage measured; phase-1/phase-2 split confirmed
+
+24. **Register dump widened to x0..x28 [O].** The copy loop keeps its whole
+    geometry in registers, so the trap now journals every GPR. Roles read out
+    of `cg_shading_type5_draw` and confirmed against the dumps:
+    `x12 = mesh ([fp−0x110])`, `x10 = [mesh+0x50]` (records base),
+    `x11 = [mesh+0x20]` (scale), `x9 = [mesh+0x38] + scale*records[3t+v]`
+    (src), `x19 = fp−0xa0` (src[3] array), `x21 = x23 + 72*j` (dest record),
+    `x22` = params base, `x23` = dest base, `x26` = global vertex index j,
+    `x24` = v (0..2), `x28` = triangle t. Note `x12`/`x10`/`x11` are dead by the
+    time of the store fault (x12 is reloaded as the v-loop counter), so only
+    the pre-copy values are meaningful.
+
+25. **Dest record map is fixed: `x23 = fp−0x5a0`, invariant [O].** Measured for
+    (bound, count) = (0x101,1), (0x101,3), (3,1), (3,3) — the alloca sizes do
+    not depend on our `bound`/`count` plants at all. Record j therefore lands at
+    `fp−0x5a0+72*j` with q0 at +0, `stp xzr,xzr` at +16/+24, and the 1.0 store
+    at +0x20. Consequences:
+    - j=6 (`fp−0x3f0`) is the first record that overlaps `out[]` (out[0] =
+      fp−0x418); j=0..5 write into alloca space below the array.
+    - j=16 covers `fp−0x120/−0x118` with q0 and **zeroes** `fp−0x110/−0x108`
+      (the mesh-pointer slot). The copy can only *zero* that slot, never write a
+      chosen pointer into it — the earlier "write marker at fp−0x110" reading
+      was the `stp`, not q0.
+
+26. **The `/7` stage is real and exact [O].** `A[k] = fp−0x418+8k` holds the raw
+    planted bits; a second array 0x90 higher (`A[k+18] = fp−0x388+8k`) holds
+    `Double(bits)/7`. Verified bit-exactly on three magnitudes:
+    `0x414243444546 → 0x42a2a537ca5cef6e`, `0x16ba69898 → 0x41c9f99d2f6db6db`,
+    `0x16ba697d8 → 0x41c9f99d21b6db6e` (all three reproduced by `Double(bits)/7`
+    in the harness). This is the whole explanation of the fm8 "unmultiplied,
+    18 slots higher" anomaly: it is a **factor-7 scale and a +0x90 offset**, not
+    a second store path. Small plants (fm9's `0x1000+k`) appear raw at `A[k]`.
+
+27. **Positive control: phase 1 uses `out[95]` raw as the params base [O].**
+    Scaling only the pointer plants by 7 (`fm10` first cut, out[95] included)
+    moved the fault from phase 2 to the phase-1 store `str wzr,[x22,#0xc]` with
+    `x22 = 7*slot(85)+0x20` and `far = x22+0xc` — arithmetic that matches the
+    plant exactly. Reverting out[95..97] to ×1 (and leaving 60..69 at ×7)
+    restored phase 1. So: **out[95]/out[96] must be planted raw; the record
+    values out[60..69] are the ones that need the ×7.**
+
+28. **fm10 (records ×7) confirms the fake mesh is in use [O].** First six
+    vertices copy cleanly, then j=6 faults at `ldr q0,[x9]` with
+    `x9 = 7*slot(36)` = exactly the planted value. Working back through the
+    registers: `mesh = out[97] = slot(70)`, `[mesh+0x50] = out[80] = slot(60)`
+    = `&A[60]`, `[mesh+0x38] = out[77] = 0`, `[mesh+0x20] = out[74] = 1`, so
+    `src = A[60+j]` **read raw** — no second division. The out[70..82] fake-mesh
+    field block is therefore live (its +0x20/+0x38/+0x48/+0x50 offsets confirmed
+    against the dumps).
+
+29. **But phase 2 is value-dependent, and `out[97]` is a spill slot [O/I].**
+    `fm11` — identical to fm10 except `out[36..44]` hold nine graded magnitudes
+    (0x1000, 0x10000, 2^24, 2^30, 2^32, marker, 2^47−1, 1.0 bits, already-
+    divided marker) — does **not** fault at all: the draw completes. Disassembly
+    shows `[fp−0x110]` is written at `0x183d74240` from the return of
+    `0x1840ac7c4([x20+0x10], [x20+0x58])`, i.e. a real lookup whose result can
+    be NULL (phase 2 bails via `cbz x19`). [I] So the mesh used is that lookup's
+    result, not our plant; whether phase 2 runs at all depends on the decoded
+    color values, which is why a graded payload survives and a marker payload
+    runs into the (aliased) records array. `out[97] = fp−0x110` is numerically
+    the same address but functionally a spill slot.
+
+30. **Next.** (a) `fm12`: bisect a single slot's magnitude (`out[36]` alone)
+    to find the threshold where phase 2 starts running — that decides whether
+    the live primitive is the zeroing write at record j=16 or the 1.0 store at
+    +0x20. (b) Only after that, re-try the "full-plant in k≈25..80" payload;
+    the k≈25..80 window is the only range that survives phase 1, and the
+    records array it must reach is `A[60..]`, which is inside it. (c) Keep
+    `fpoff=` at 0 after every edit; the trap is the calibration oracle.
+
+### 2026-11-02 evening, continued — fm12 threshold run: the mesh/base/scale are decode-dependent
+
+31. **`fm12` (marker count) result [O].** Same payload as fm10 except that only
+    the first N of the nine `out[36..44]` slots carry the marker and the rest
+    hold graded magnitudes. One launch, five fires:
+
+    | N | result |
+    |---|---|
+    | 1 | SURVIVED |
+    | 2 | SURVIVED |
+    | 4 | SURVIVED |
+    | 6 | SURVIVED |
+    | 8 | SURVIVED |
+    | 9 | FAULT, `sig=10`, `pc=0x193424950` (`ldr q0,[x9]`), `far=x9=0x9ecb510b8` |
+
+    So the threshold is exactly "all nine equal", i.e. a **degenerate
+    (constant) color ramp**. Any variation in 36..44 keeps the render alive.
+
+32. **The mesh base/scale are real and decode-dependent [O].** In that N=9 fault
+    the register algebra gives `src = 7*x5 + 8` with `x5 = fp−0x3b0 = &A[13]`,
+    i.e. `[mesh+0x20] = 7` (scale) and `[mesh+0x38] = 8` (base) and
+    `records[6] = &A[13]` — a *stack pointer* from the real records array, not
+    one of our plants. Compare fm10's marker run, where the same payload gave
+    `src = 7*slot(36)` with base 0 / scale 1. Same plants, different mesh:
+    **the object phase 2 walks is a stack temporary whose fields come out of the
+    decode, and they are not the `out[70..82]` block we plant.**
+
+    Consequence for the model: `src = base + scale*C1[i]`, where the records
+    array is the divided array and `scale` is the un-divide factor (7 in one
+    run, 1 in another). That reproduces all three observations exactly:
+    fm8 `src = slot36/7` (scale 1 over the divided array), fm10
+    `src = 7*slot36` (scale 1 over the 7x plant), fm12/N=9 `src = 7*ptr + 8`
+    (scale 7, base 8, real records). [O] for the arithmetic, [I] for "scale is
+    the un-divide".
+
+33. **Practical upshot.** Driving phase 2 deterministically means controlling
+    the *decode state* that produces the mesh/base/scale, not just planting a
+    fake mesh: a constant ramp takes one path (mesh built, records = stack
+    vertex pointers, scale 7/base 8) and any varying ramp takes another (no
+    phase-2 walk at all). The next probe should vary the ramp *shape* while
+    holding `out[60..]` fixed, and read `x5`/`x10`/`x11` at the fault to learn
+    which decode output feeds `scale`/`base`. Until that is pinned, a
+    "full-plant in k≈25..80" payload cannot be trusted: the surviving window is
+    the right place to put it, but the loop may not even use it.
+
+### 2026-11-02 night — the post-fault dump is recycled; the read primitive lands
+
+34. **The FM6 dump is *not* a snapshot of the faulting frame [O].** Four runs
+    with different plants produced byte-identical contents for dest j=3..j=8
+    (`0xffffffff00000003`, `0x300210004`, ...) — a phase-1 hash/params array,
+    i.e. whatever the *next* render wrote into that stack range. `A[60]` can
+    likewise hold copied data from another invocation, and `A[81..97]` is
+    always suspect. The registers captured in the handler (`far`, `x26`,
+    `x28`, `x9`, `x19`, `x21`, `x23`, ...) are the only reliable evidence; all
+    exfiltration has to go through them. The earlier practice of reading the
+    dump as if it were live is superseded by this item.
+
+35. **The mesh really is our `out[70]` block [O] — item 32's [I] retracted.**
+    `fm14 SCALE BASE BOUND RECSLOT` sweeps the fake-mesh fields one at a time
+    and the live registers follow them exactly:
+
+    | override | measured |
+    |---|---|
+    | `scale=3` | `x11=3` |
+    | `base=0x1000` | `x9=0x1000` (and `x10=x14=0x1000`) |
+    | `recordsSlot=96` | `far=0` (records[6]=`fp-0xE8` holds 0) |
+    | `recordsSlot=54` | `far=7*slot(36)` (records[6]=`A[60]`) |
+    | `scale=2, base=0x40` | `far = 2*7*slot(36) + 0x40` |
+
+    So `src = [mesh+0x38] + [mesh+0x20]*records[3t+v]`, `records=[mesh+0x50]`,
+    `bound=[mesh+0x48]`, with `mesh = A[70] = fp-0x1e8`. (Note `fm14` args are
+    parsed as hex, which is why the first sweep used rslot 0x60/0x36 = 96/54.)
+
+36. **The copy loop starts at span 2, i.e. record index 6 [O] — not
+    contamination.** `fm17 REL` plants `out[45..50] = 0x1000`,
+    `out[51] = 0xdeadbeef`, `records = fp+REL`. With `REL=-688`
+    (`records = out[45]`) the first copy reads `records[0]` if span 0 runs and
+    `records[6]` if span 2 runs. Result: `far=0xdeadbeef` — index 6. Stable for
+    `bound` 4, 0x101 and 0x103. `bound < 0x101` is not a usable control: it
+    takes the correctly-sized-alloca path and faults earlier at
+    `0x183d748e4` (`str wzr,[x22,#0xc]`, `far=0x3c`) with a bogus hash-array
+    base. *Why* spans 0–1 never execute their copy is still open; the index is
+    nonetheless stable and is what the primitive must assume.
+
+37. **Two-level arbitrary read [O].** Point the mesh's records field at the
+    target instead of at `out[60]`: `[mesh+0x50] = T`, so
+    `records[6] = *(T+0x30)` and `src = base + scale**(T+0x30)`; the fault
+    address `far` *is* the loaded qword. `fm15 REL` sets `T = fp+REL`,
+    `fm16 ADDR` sets it absolutely. Verified:
+
+    | probe | target | `far` |
+    |---|---|---|
+    | `fm15 -808` | `out[36]` | `0x414243444546` (marker) |
+    | `fm15 -688` | `out[51]` | `0xdeadbeef` (probe2 plant) |
+    | `fm15 -416` | `out[85]` | `0x414243444546` (marker) |
+    | `fm16 104da8000` | `+0x30` | `0` (mapped heap page, zero qword) |
+
+38. **Complete qword read via the multiply [O].** A *mapped* value would
+    merely become `src` and not fault, so scale it: `far = value << 16`
+    (64-bit `mul`, exact for `value < 2^48`), recovered as `far >> 16`.
+    `fm15 -336 101 10000` reads `out[95]` (which holds `slot(85)`):
+    `far = 0x16c053ce00000`, `fp = 0x16c053e50`, `fp-0x170 = 0x16c053ce0` —
+    exact. Any qword, mapped or not, is now readable at 1 qword per run
+    (~3–8 s/run over SSH).
+
+39. **Next.** (a) Chain the read into a pointer walk (out[95] -> params ->
+    whatever holds a heap/binary pointer) to get an absolute base. (b) Build
+    the write side on the same footing: `records[6..14]` copies land at
+    `fp-0x2d0 + 72*(k-6)`, so ~15 qwords of controlled stack write before the
+    self-clobber at j=13/14 (mesh fields) and j=16 (`[fp-0x110]`). (c) Keep
+    `fpoff=0` at every fire; it is the calibration oracle.
+
+40. **Absolute read validated against known code bytes [O].** Read the first
+    qword of the draw function itself: `fm16 193424174 101 10000` sets
+    `[mesh+0x50] = 0x193424174`, so `records[6] = *(0x1934241a4)` — the literal
+    `7f 23 03 d5 e9 23 b9 6d` of `pacibsp; stp d9,d8,[sp,#-0x70]!`, i.e.
+    `0x6db923e9d503237f`. Measured `far = 0x23e9d503237f0000`, exactly
+    `(q << 16) mod 2^64`. The read path (records pointer -> refill `ldr` ->
+    `mul` -> fault) is bit-exact, overflow semantics included. Values
+    `>= 2^48` only yield their low 48 bits under `scale=0x10000`; use
+    `scale=1` first (full qword when the value is unmapped) and the scaled
+    form as the fallback.
+
+41. **Recipes (no rebuild needed).**
+    - one qword at `T`: `shading fm16 <(T-0x30) hex> 101 10000`, value =
+      `far >> 16` (or `far` itself with scale 1 if `*(T)` is unmapped).
+    - fp-relative: `shading fm15 <REL> 101 10000` with `T = fp + REL + 0x30`,
+      self-calibrating because `fp` is recomputed from `stackLeak()` each fire.
+    - `fp` and the heap pointers (`x20`, `x0..x4`, `x19`, `x21`, `x23`) come
+      from the fault line of that same fire; `fp` and `x20` both *change*
+      between fires (`0x16b25fdf0` vs `0x16b2ebdf0`; `0x1488b8a80` vs
+      `0x1488b8bd0`), so a follow-up read must be aimed with the registers of
+      the fire that produced the pointer, not from an earlier fire.
+
+42. **Next.** (a) Pointer chase: `x20` is the live shading state; read
+    `*(x20)`, `*(x20+8)`, ... in one launch to find the object header and a
+    shared-cache/caller pointer. (b) Write side: `records[6..14]` copies land
+    at `fp-0x2d0 + 72*(k-6)`; measure how far the chain gets before the
+    j=13/14 mesh self-clobber and the j=16 `[fp-0x110]` zeroing. (c) Explain
+    the span-2 start (items 36/39c) — still the one open structural question.
+
+43. **`fm14`'s RECSLOT argument is parsed as hex [O].** `fm14 1 0 101 60 1`
+    means `recordsSlot = 0x60 = 96`, not 60. The journal header proves it:
+    `rslot=96`, `recs=fp-0x118`, and `slot(96) = fp-0x118` is exactly the
+    frame slot the draw uses for its own vertex count. So the earlier
+    "fm14 mesh sweep" fires were aimed at the draw's own frame, not at
+    `out[60]`; `far=0`, `x9=0` there measured the frame's own zeroing, not a
+    planted array. Use `3c` for slot 60.
+
+44. **Two distinct plant paths, and only one is controllable [O].**
+    - Raw path (`recordsPtr` / `recordsPtrRel` fires): `out[74]=scale`,
+      `out[77]=base`, `out[79]=bound`, `out[80]=records` all survive into the
+      loop; the fault line shows them (`fm16`: `x10=0`, `x11=1`, `x12=3`), and
+      the records array is read *raw* (`fm15 -760`: `far = marker` = raw
+      `out[42]`).
+    - Slot path (`recordsSlot` fires): the decode rewrites the same window
+      before phase 2. Fault-time dump of the `fm14 ... 3c 7` fire shows
+      `out[60..68] = 0x42a2a537ca5cef6e` (nine equal divided copies),
+      `out[74] = out[77] = 1.0` (the generator default, our plants gone) and
+      `out[79..81] = 0x41f6b25faf800000 = bits(double(0x16b25faf8))`, i.e. the
+      base plant pushed through a double conversion. The fill then produced
+      `src = 0x41c9f06d76db6db7 ≈ bits(double(base)/7)` and faulted on it.
+      The slot path is therefore *not* a controllable base/scale path; it is
+      the decode's own mesh. [I] the arm that decides this is
+      `x8 = x27+1; cmp x8,#5; b.ls 0x183d748a8` (0x183d74890) — the raw-path
+      fires land on the `ls` side, the slot-path fire does not.
+
+45. **Running-image code identity is now verified, not assumed [O].** Absolute
+    reads of the faulting instructions themselves (`fm16 <addr-0x30> 101
+    10000`, low 48 bits under the `<<16` multiply):
+    - `0x193424920` -> `…f868792d` = low48 of `9b0d7d6df868792d`
+      (`ldr x13,[x9,x8,lsl#3]`, the fill);
+    - `0x193424950` -> `2a03dc00120` = low48 of `3d8002a03dc00120`
+      (`ldr q0,[x9]; str q0,[x21]`, the copy);
+    - `0x1934248e0` -> `edf8b1c1316` = low48 of `b9000edf8b1c1316`
+      (`add x22,x24,x28,lsl,#4`, the span record).
+    So the slide (`0xF6B0000`) and the pc->asm mapping are exact, and
+    `x28=2, x26=6` at the *first executed fill* on the raw path is a real
+    register state, not a mis-resolved address. The span-2 start is therefore
+    a control-flow fact about the raw path, not a disassembly error.
+
+46. **Dump reliability, refined [O].** The fault dump is a *post-fault* read,
+    and the frame-local slots are recycled by the handler: in a fire whose live
+    registers put the object at `fp-0x1e8` with count `0x101`, the same dump
+    shows `[fp-0x110] = 0` and `[fp-0x118] = 0x106819081`. But the deeper
+    window is intact and matches the plants (`fp-0x2f8 = marker`,
+    `fp-0x238.. = 0x42a2a537ca5cef6e`). Rule: take control values
+    (mesh/records/count/base/scale) from the *registers only*; the dump is
+    valid for planted payload lower than about `fp-0x1e0`.
+
+47. **Next.** (a) `fm18 MARKER [BOUND] [SCALE] [PTRSCALE] [BASE]` (added to
+    the SSH router, raw path + `records = out[36]`): with `MARKER` set to the
+    address of a mapped slot that contains `MARKER`, every `src` is a live page,
+    so the vertex stores really land. `bound=3` ends the loop after span 2
+    instead of faulting. Read back with `peekmem fp-0x5a0 80`: which of
+    `mesh1 + 72*vertex` carry the value answers the span-start question and
+    the write-side question in one fire. (b) Then aim `src` at a chosen
+    absolute qword to turn the copy into a general stack/`mesh1` write. (c) Do
+    not trust `far` on slot-path fires; verify `x10/x11` against the plants.
+
+48. **The post-fault dump was measuring the probe, not the draw [O].** The
+    journal dump used to be a `vm_read_overwrite` loop run *after*
+    `siglongjmp`. Every call the probe makes from there (`String(format:)`,
+    `allocate`, the `vm_read` loop itself) reuses the dead draw frame, so the
+    dump returned the probe's own scratch. Proof: in a fire where the loop
+    provably read `[fp-0x110]` (it reached the copy), the dump showed
+    `[fp-0x110] = 0` and `[fp-0x1e8] = 0`, and `out[36..44]` showed `1.0`
+    where the marker had been read moments earlier. Fix: `FaultTrap.c` now
+    copies `[capBase, capBase+8*nq)` into a static buffer *inside the handler*,
+    before `siglongjmp` (`spby_arm_snapshot` / `spby_snapshot`). All statement
+    46/47 reasoning about "recycled slots" is superseded: with the in-handler
+    snapshot the fault-time frame is readable exactly. `BUILD SUCCEEDED`,
+    installed, `fpoff=0` after the change.
+
+49. **The write primitive is real and content-controlled [O].** With
+    `records = out[36]` (`fm18 ... -760`), `scale=1`, `base=0`, and a marker
+    that is itself a *mapped* address, the phase-2 loop really stores:
+    - `fm18 1934241a4 4 1 7 0` -> `v6 (fp-0x3f0) = 0x6db923e9d503237f
+      0xa90267faa9016ffc`
+    - `fm18 1934241b4 4 1 7 0` -> `v6 (fp-0x3f0) = 0xa90457f6a9035ff8
+      0xa9067bfda9054ff4`
+    Those are the 16 bytes at `0x1934241a4` (`pacibsp; stp d9,d8`) and at
+    `0x1934241b4` (`stp x24,x23,[sp,#0x30]; stp x22,x21,[sp,#0x40]`)
+    respectively: moving the marker 16 bytes moved the written bytes exactly.
+    So the copy `ldr q0,[x9]; str q0,[x21]` (0x183d74950/54) turns an
+    arbitrary mapped address into a controlled 16-byte stack store.
+
+50. **Vertex -> record mapping is measured, not inferred [O].** `fm19` plants
+    `out[36+i] = 0x1934241a4 + 8i` (nine distinct, mapped code addresses) and
+    one fire then names its own inputs: `v6 = qword@0x1934241d4`,
+    `v7 = qword@0x1934241dc` (the payloads overlap by 8 bytes exactly as the
+    addresses do). Therefore `vertex k` consumes `records[3*span + inner]`,
+    `records = [mesh+0x50] = out[36] = fp-0x2f8`, and
+    `vertex k` lands at `mesh1 + 72*k`.
+
+51. **`bound` gates the fill only; the three-vertex copy always runs [O].**
+    `fm18 0 1 0 7 1934241a4` (`bound=1`, `scale=0`) still performs three spans
+    and nine vertices before dying, and the fault is *not* in the copy: it is
+    `pc=0x1934248e4` (`str wzr,[x22,#0xc]`) with `far=0x3c`, `x22=0x30`,
+    `x28=3`, `x26=9`. The span loop's end test is
+    `cmp x28,[fp-0x118]` (0x183d749c8), *not* `[mesh+0x48]`; `[mesh+0x48]`
+    is only the `b.hs` gate in front of the fill (0x183d748f4).
+
+52. **The loop destroys its own bookkeeping, and that is what stops it [O].**
+    Fault-time snapshot of the `bound=4` fire: `[fp-0x118] = 0x3ff0...`
+    (`1.0`) and `[fp-0x120] = 0` — the span limit and the span-record base
+    have been overwritten by an identity-matrix-looking burst of `1.0`s
+    (`fp-0x150/-0x148/-0x140/-0x130/-0x128`). So at span 3 the store
+    `str wzr,[x24 + 16*x28 + 0xc]` targets `0x3c` and faults. The copy path
+    also clobbers `src[]` itself: at that fault `src = [1.0, 1.0, 0]` and
+    `src[2] = 0`, which is why the third vertex of a *filled* span faults in
+    the copy with `x9=0, far=0` instead of writing. Net effect per fire:
+    six vertices carry the real mesh's geometry (`0x4029.../0x4039...` =
+    12.5/25.0) and two (`v6`, `v7`) carry our 16 bytes.
+
+53. **Phase-2 destination is a stack VLA sized by `[mesh+0x48]` [O], with a
+    size/write-count desync [I].** Entry 0x183d74760 reads `count = [mesh+0x48]`
+    and allocates two VLAs: `16*count` (span records, `x22`) and
+    `216*count` (vertex buffer, `x23`), i.e. `count` triangles of 3 vertices
+    x 72 bytes. Both sizes clamp to one byte when the small-bound check fails
+    (`cmp x12,#0x101`) while the copy loop keeps writing 72 bytes per vertex
+    for as many spans as the (now clobbered) limit allows. That is the
+    stack-overflow shape behind this primitive; what is *measured* so far is
+    the 9-vertex, in-frame version below.
+
+54. **Next.** (a) Push the vertex index past 8 without tripping the span
+    bookkeeping: the interesting destinations are `v16 = fp-0x120` (the span
+    array pointer) and `v17 = fp-0xd8`; today `v8` is the last write because
+    `[fp-0x120]` is zeroed by the matrix burst. (b) Re-test `count = 0x101`
+    (`bound=0x101`) with `scale=1` and a *long* run of mapped `records`
+    (`out[36..89]` instead of `out[36..44]`) to see whether the 1-byte VLA is
+    actually blown past by the vertex stores. (c) Do not trust
+    `x10/x11/x12/x13` at a copy fault: the per-vertex `bl 0x183c973cc`
+    (0x183d74974) clobbers x0..x18, so those registers show callee leftovers
+    (`0x62`/`0x618`) rather than the fill's base/scale.
+
+55. **The span-record base is `out[95]`, proven absolutely [O].** `fm21 1000
+    101 8000` sets `out[95] = 0x1000` and faults at `pc=0x1934248e4`
+    (`str wzr,[x22,#0xc]`) with `far=0x102c`, `x22=0x1020`, `x24=0x1000`,
+    `x28=2`. `fm21 2000` gives `far=0x202c`, `x24=0x2000`. So `x24` *is* the
+    `out[95]` value and `far = x24 + 16·x28 + 0xc` on span 2. This supersedes
+    the line "out[95] does not control the span base x24" and re-confirms the
+    retraction: **the base is `out[95]` from span 2 onward.**
+
+56. **Real mapped write demonstrated on a heap probe [O].** New `fm21 probe`
+    mode (`probeWrite`) fills a 0x4000 buffer with `0xdead_beef_cafe_babe`,
+    plants `out[95] = probeAddr−0xc`, and reads the buffer back in-process
+    after the fault (`fpoff=0`, copy fault `pc=0x193424950`, `far=0`).
+    `probe=0x15341c000` → `p4 = 0xdeadbeef00000000` (span-2 store zeroed
+    `probe+0x20 = out[95]+0x2c`), `p2 = 0x6cafebabe`, `p3 = 0x800000007`
+    (inner loop wrote 6/7/8 at `probe+0x14/0x18/0x1c`), `p0/p1` untouched.
+    A 4-byte zero-write lands at a chosen absolute address `A` by planting
+    `out[95] = A − 0x2c`. This is the arbitrary-write primitive, verified by
+    readback rather than by trusting a leak.
+
+57. **Spearhead: the span-0/1 anomaly (UNRESOLVED) — only span 2 uses
+    `out[95]`.** In item 56, spans 0 and 1 left `p0`/`p1` at the fill pattern;
+    only span 2's stores hit the probe. Static reading says `x24` is constant
+    (`[fp-0x120]` written only at 0x183d748dc from entry `x24`, and at
+    0x183d746a4 from `x5`), which contradicts the observed span dependency.
+    Fault-time `[fp-0x120] = 0` and the planted `out[95]` value is nowhere in
+    the dumped frame. Two candidate explanations to test: (a) spans 0/1 write
+    through a different `x24` that is not `[fp-0x120]` (a separate entry that
+    sets the base), or (b) the first two spans' stores land on the probe's
+    *other* words (the 16-byte span stride means span 0 = `out[95]+0xc`, span
+    1 = `out[95]+0x1c`), i.e. `probe−0xc+0xc = probe+0x0` and `probe+0x10`,
+    which are `p0`/`p2` — `p2` *was* modified, so (b) needs `p0` checked
+    against the span-0 store address exactly.
+
+58. **Why every fire stops at span 2.** `fm20`/`fm21` with
+    `recordsPtrRel=-760` read the records array from `fp-0x2f8` (uninitialized
+    stack), so `src[?]=0` and the copy faults at `pc=0x193424950` with
+    `x9=0, far=0`. The loop never reaches spans ≥3, which caps the write to
+    the span-2 store + inner writes; and it makes the span-2 timing the only
+    one reliably exercised so far. Driving further needs a planted, mapped
+    `records` array.
+
+59. **UI is now strict monochrome (BUILD SUCCEEDED).** `Theme.swift` rebuilt:
+    one ink ground (`white:0.035`), five grays to `0.97`, no hue; accent/good/
+    bad collapsed to pure white, warn `0.70`, info `0.82`. Cards are flat,
+    hairline-ruled, radius 3, no shadow. `FindingsView` carries severity by
+    luminance + fill (badge filled `CRITICAL` vs outlined `OBSERVED`) rather
+    than by colour; `ConsoleView.row` adds a bright gutter rule + semibold for
+    the failing line; `ShellBridge.color(for:)` remapped to grayscale.
+    Verification of the rendered screens is pending (see 60).
+
+60. **Next.** (a) Screenshot the four tabs on-device and run
+    `lab/shotstat.py` to confirm the palette is hue-free and dark (mean luma
+    well under the inversion threshold). (b) Resolve item 57 — disambiguate
+    (a) vs (b) by planting `out[95]` at a probe offset whose neighbouring
+    words are all the pattern, so each span's store address is readable. (c)
+    Plant a mapped `records` array (`out[36..89]`) so the loop runs past span
+    2 and the `out[95]`-based writes fire deterministically from span 0.
+
+61. **`fpOff` is frame-layout sensitive: `0xbb0` → `0xbc0` after a one-local
+    edit [O].** Adding the `probeView` pointer to `runFM2Write` shifted the
+    frame by 0x10 (`fpoff = -0x10` under `fpOff=0xbb0`). With fm21's `fpOff`
+    recalibrated to `0xbc0`, `fpoff=0` returned. The mis-calibrated fire is
+    instructive: it planted `out[95]` into the wrong slot and the draw faulted
+    in the *fill* instead (`pc=0x193424920`, `far=0x3ff0000000000030`) — a
+    wrong `fpOff` corrupts a records pointer rather than the span base. So
+    `fpOff` must be re-read from `fpoff=` after any edit to this function.
+    The shift is shared, so the other commands' constants (`fm20` `0x970`,
+    `fm9`… ) are likewise stale by 0x10 until each is re-read.
+
+62. **Item 57 resolved (observation), mechanism still open [O].** Probing with
+    the pointer moved 0x40 into the buffer — so `p-8..p-1` are pattern-filled
+    — and a unique, all-dword-nonzero fill, `fm21 probe 101 8000` shows
+    `p-8..p1` **all unchanged**, and the only writes are span 2's:
+    `P-0xc=6`, `P-0x8=7`, `P-0x4=8`, and the span store `P+0=0`. Three
+    consecutive fires reproduce byte-for-byte (`probe=0x1275d4040`). So the
+    span base is `out[95]` **only from span 2**; spans 0/1 write outside the
+    sampled `±0x200` window and leave no span-record pattern in the 0x8000
+    frame dump either. `[fp-0x120]=0` at the fault while span 2's base is the
+    plant means the loop's base register and the `out[95]` slot have already
+    diverged by then — consistent with the draw's own VLA allocations
+    (`sp = fp-0xf0`, inside the params struct at `fp-0x418..fp-0x110`)
+    overwriting the slot. Pinning it needs the base register captured
+    (`x19/x20/x25/x27`) at a span-store fault.
+
+63. **Deterministic arbitrary 4-byte zero-write, verified by readback [O].**
+    `out[95] = A − 0x2c` ⇒ the span-2 store `str wzr,[x22,#0xc]` writes
+    `0x00000000` at absolute `A`, and the same fire writes `x26 = 6,7,8` at
+    `A−0x18,A−0x14,A−0x10`. Measured at `A = 0x1275d4040` (`p0` low dword 0,
+    neighbours intact) and reproduced over three fires with `far=0`,
+    `pc=0x193424950`, `fpoff=0`. **This is the arbitrary-write primitive** —
+    address fully controlled by `out[95]`, effect verified in-process rather
+    than from a stale absolute. Its limitation: the written value is 0 (plus
+    the small vertex counters), so it is a write-what-where with a fixed
+    (near-)zero value, not yet an arbitrary-value write.
+
+64. **UI verified on-device: strict monochrome [O].** `devicectl device
+    capture screenshot` of all four tabs (`SPBY_TAB=0…3`, 750×1334) gives mean
+    channels `R≈G≈B` within 0.1/255 and mean luma 0.083–0.152 (`shotstat.py`).
+    No hue anywhere; the white `Jailbreak` primary, flat hairline cards and
+    monospace kernel output render as designed. This clears item 60(a).
+
+65. **Next.** (a) Widen the write value: the only attacker-controlled 16-byte
+    store is `str q0,[x21]` (0x183d74954) but `x21 = x23 + 72·x26` with `x23`
+    the vertex VLA, not `out[95]`; find whether `x23` or the `x27` count can be
+    steered from a param slot so a full qword lands at a chosen address.
+    (b) Pin the loop base (item 62) so the `out[95]` write fires from span 0
+    and the collateral `6,7,8` writes become predictable. (c) Drive the loop
+    past span 3 by planting a mapped `records` array (`out[36..89]`) instead of
+    `fp-760`'s uninitialised stack.
+
+66. **UI completely revamped to a typewriter theme (BUILD SUCCEEDED) [O].**
+    `Theme.swift` is now the machine, not a palette: two materials (warm paper
+    stock `Paper.base/sheet/deep/edge`, carbon `Ink.strong/body/soft/faint`) plus
+    a single two-colour-ribbon red (`Ink.ribbon`) reserved strictly for
+    destructive and critical things. Courier roman/bold (`Font.type/typeB`).
+    Controls are keycaps (`Key`, `KeyStyle`) with a hard dropped shadow so a
+    press reads as the cap travelling onto the platen, not a translucent tint.
+    Content lives on `Sheet`s (hairline rule + hard offset paper shadow). Marks
+    are typed (`MarkBadge` `[*]`/`[ ]`, `Stamp` rubber-impression), spec lines
+    carry dot leaders (`SpecRow`), and the console has a blinking block `Caret`.
+    Root chrome replaced the system `TabView`/nav bars with a platen header
+    (identity + page + carriage `TickRule`) over `RuledPaper`, and a bottom
+    `keybank` of four keycaps for page selection (active key struck dark).
+    `ConsoleView.CommandView`/`FindingsView`/`DeviceView` all rebuilt; severity
+    is ink pressure, not hue (`ShellBridge.color(for:)` → `Ink.*`).
+    `SPBY_TAB` override retained for host-driven screenshots. All four pages
+    captured on-device and render as designed.
+
+67. **Direction change: escalate the primitive toward uid0/jailbreak.**
+    `devicectl` install of `VTDraw.app` and screenshot loop both work, so the
+    UI/remote-drive loop is stable. The next research target is turning the
+    shading primitive (read + constrained zero-write, items 63/57) into an
+    actual privilege change. Honest framing of the gap: the write is in-process
+    user-VA and value-constrained, so reaching uid 0 requires *both* (i) an
+    arbitrary-*value* write and (ii) a privilege boundary reachable from this
+    process — neither is established. Concrete next steps are the item-65
+    three, in this order: capture `x19/x20/x25/x27` at a span-store fault to
+    pin the loop base; steer `x23`/`x27` (or a param slot) to get a controlled
+    qword through `str q0,[x21]`; plant a mapped `records` array so the loop
+    runs past span 3. Only after a controlled value write exists does a
+    boundary (DART/AGX, decmpfs, or a kernel object) become worth probing.
+
+68. **Span-store fault decoded: the loop base and the write value are pinned
+    [O].** `shading fm21 1000 101 8000` (mapped=no, V=0x1000) traps at
+    `pc=0x1934248e4`, `far=0x102c`, `fpoff=0`. Fault-time registers:
+    `x19=fp-0xa0` (3-slot src scratch), `x20=0x12bee9b90`,
+    `x21=0x16d4c15e8`, `x22=0x1020`, `x23=0x16d4c1480 (=sp, the record VLA
+    base)`, `x24=0x1000 (the planted out[95])`, `x25=1.0`, `x26=0x6`,
+    `x27=0x1`, `x28=0x2`. Disassembly (`sub_183d741a4`, slide 0xF6B0000)
+    matches exactly: 0x183d748e0 `add x22,x24,x28,lsl#4`;
+    0x183d748e4 `str wzr,[x22,#0xc]`; the loop reloads `x24` from
+    `[fp-0x120]` (= out[95]) at the bottom (0x183d749d0) each span, and `x26`
+    is **not** reset per span — it is the global vertex index `3*span+i`
+    (0x183d749a4). So the span-record dwords come from `str w26,[x22,#4·i]`
+    (0x183d74940) → the observed `6,7,8` at span 2. The only attacker-chosen
+    16-byte store remains `str q0,[x21]` (0x183d74954) with
+    `x21 = x23 + 72·x26` and `src = [mesh+0x38] + [mesh+0x20]·records[j]`:
+    the **value** is attacker-free (16 bytes read from an attacker-pointed
+    address), the **destination** is `VLA base + 72·global_vertex`, i.e. a
+    large-but-frame-relative range, not an absolute address.
+
+69. **Escalation read (honest).** The shading primitive cannot reach uid 0 by
+    itself: the store addresses (`0x102c`, `0x16d4c…`) and the write value are
+    **in-process user VA**, so it is a self-corruption primitive. The project's
+    own record agrees: the AVE OOB path is documented as having *measured
+    nothing* (STATUS item 2: `NumberOfTemporalLayers` never carried a value),
+    and STATUS item 9 names the **out-of-process VideoToolbox decode** as the
+    top remaining escalation candidate (a decoder bug there is not a
+    self-crash). Re-checked 2026-11-02: `Vectors.swift`'s bytes are valid (the
+    Python generator's parser yields `[0,64,128,192]` for `x264_s4`), and the
+    current `VTHarness.firstMB` reproduces those values, so the
+    `first_mb not monotonic` verdict in `results/vtladder_fresh.log` was an
+    older build — the latest rerun decodes clean, out-of-process, 0 casualties.
+    Remaining true uid-0 routes, in order of plausibility: (a) §4B DART
+    stale-map → retype a freed frame as a kernel PT/object (kernel r/w);
+    (b) out-of-process VT/AVC decoder bug (`vid.avc`/`vid.hevc`);
+    (c) CVE-2026-112706 fd primitive extended to write. All are multi-session;
+    (a) is gated on operator go-ahead per run.
+
+70. **§4B noCopy route measured directly: the freed frame is never recycled
+    [O] — route closed.** New on-device probe `gcprobe [HOLD_MB] [SPRAY]
+    [early|late] [R_KB]` (JBApp/SSHServer.swift, `cmdGCProbe` + `physFootprint`
+    + `taskVM`) tests the noCopy arm's core assumption instead of inferring it
+    from `madvise` semantics: mmap R → canary/`0x77`-fill → wrap with
+    `makeBuffer(bytesNoCopy:)` → prime blit → (optionally mutate R) → `munmap`
+    → heavy groom → re-fire the device read → classify. Results, all
+    `[O]` on 24A446:
+    - **`bytesNoCopy` IS honored**: mutating R in place after the bind changes
+      what the device reads (`bind mode: direct (device reads our pages)`). The
+      noCopy premise itself is sound; Metal does not secretly copy.
+    - **`munmap` really removes the task mapping**: `phys_footprint` drops by
+      exactly R (4096 KB with R=4 MB; 16384 KB with R=16 MB) and per-task
+      `resident_size` drops by exactly R (`Δres=-16384K`). This is NOT a
+      retained-mapping artifact.
+    - **But the frame is never handed back**: after `munmap` the device still
+      reads R's bytes in every ordering tried — `hold=1024MB` + 187 PT zones →
+      `pattern-0x77`; `hold=1408MB` (jetsam floor) + 175 zones → `pattern-0x77`;
+      **`order=late`** (drain the free list *first*, then free R into the
+      shallow head, then spray) → `pattern-0x77`; and even with **no pressure
+      at all** (`hold=0 spray=1`, i.e. the very next page fault after `munmap`)
+      → `pattern-0x77`. Never `pattern-0x99` (reused as data), never `zeros`
+      (reused anon), never `structured` (reused as a page table).
+    - `task_vm_info.device` stays 0 throughout, so the retention is not
+      task-attributed device memory; and the system-wide
+      `host_statistics64` free/wire counters **did not move across a 1.4 GB
+      groom**, so they are not trustworthy at this granularity on this runtime
+      and were removed from the probe rather than reported.
+    - PT spray aborts at **ENOMEM (errno 12)** after ~175–190 zones (32 MB
+      spacing); the app holds ~1.4 GB at that point and its
+      `os_proc_available_memory()` floor stops the grow loop.
+    `[D]` Interpretation: the AGX/IOSurface descriptor built for a
+    `bytesNoCopy` buffer keeps a reference to R's `vm_page_t`s, so `munmap`
+    drops only the task's pmap entries and the frames never reach the VM free
+    list. This is structural: the only handle that keeps the DART mapping
+    alive is the buffer `B`, and `B` is also what pins the pages — releasing
+    `B` to free them would also tear down the mapping (and a command buffer
+    retains its buffers anyway), so the noCopy arm cannot separate "mapping
+    alive" from "backing freed". That is exactly the circularity
+    BYPASS_DESIGN §6 predicts. **§4B via Metal `bytesNoCopy` is closed [O].**
+    This also settles the invalid `MADV_DONTNEED wiring-probe` note in
+    `results/madvprobe_reclaim_primitive_2026-10-28.txt:48` ("WIRED"): the
+    verdict was right for the wrong reason — DONTNEED is a global no-op, and
+    the real reason is driver retention of the wired backing, now measured.
+
+71. **Out-of-process AVC decode fuzz — rounds 1–2 are a clean negative
+    [O].** Direction chosen after §4B closed (item 70): the AVC/HEVC decoder
+    is the one documented target class that runs *outside* our process, so a
+    memory-safety bug there is code exec in a system process rather than a
+    self-crash (STATUS item 9's top candidate). New tooling, both halves
+    measured on-device 2026-11-02:
+    - **Host generator** `lab/avcfuzz.py`: a real H.264 bit-level toolkit
+      (ue/se/u(n) readers+writers over RBSP, emulation-prevention add/strip,
+      SPS/PPS/slice-header parse-to-field, single-field splice). Eight x264
+      bases (64x64 baseline → 1920x1080 high w/ B-frames, multi-slice and
+      multi-frame). Discipline: `parse → re-emit` must be byte-identical for
+      every base (`selftest: OK`) before any mutant is emitted; every mutant
+      is a valid file differing from its base in ONE named field, so
+      attribution is free.
+    - **In-app runner** `avcfuzz` (JBApp/SSHServer.swift, `cmdAVCFuzz`):
+      loads the corpus, builds `CMVideoFormatDescriptionCreateFromH264ParameterSets`
+      from the first SPS+PPS, creates a fresh `VTDecompressionSession` per
+      entry, splits each entry into **access units** (H.264 7.4.1.2.4 rule:
+      leading SPS/PPS/SEI belong to the picture they introduce) and decodes
+      up to 8 AUs into the same session, so a mid-stream parameter-set change
+      or a spliced second picture is a real state transition and not silently
+      truncated to AU1. Oracle = new `.ips` in the CrashReporter directory via
+      the CVE-2026-112706 vended-descriptor primitive.
+    - **Decode target confirmed [O]:** with and without
+      `kVTVideoDecoderSpecification_RequireHardwareAcceleratedVideoDecoder`,
+      `decoder actually used: hardware=N software=0`. These decodes hit the
+      hardware decoder, not a userspace software fallback — the intended
+      target class. `vtprobe 1` also showed dyld images 948 → 948 across a
+      completed decode, i.e. the work is genuinely out-of-process.
+    - **Corpus round 1** (header-only, 1012 entries): geometry, crop counts,
+      slice-group map, ref-idx defaults, slice first_mb/frame_num/POC/idr
+      overrides, truncation. Three chunks, **no crashes, no timeouts**;
+      status histogram ≈ `0:487`, `-12909:~320`, `-8969:~99`, `-666:48`.
+    - **Corpus round 2** (1626 entries, 11.8 MB): adds slice-data corruption
+      (`data.flip/xor7/set1/set0/trunc` at 5–95 % depths), cross-base AU
+      splices (`xsp.<A>+<B>`, B's picture decoded under A's parameter sets),
+      and mid-stream geometry changes (`spsmid.<A>.<field>=<v>`). Full run in
+      three chunks: `decoded=451/431/448`, histograms `0:609` total,
+      `-12909:721` total, **timeouts=0, no new crash report**. The 42
+      `xsp.*`/`spsmid.*` entries log `aus=2 frames=1`: AU1 decodes and the
+      state-transition AU2 is rejected by the decoder's own validation
+      (`-12909` = bad data) — the boundary the corpus was built to test, and
+      it held.
+    - **Oracle liveness:** 65 `.ips` reports visible through the vended fd,
+      including today's own `SPBYHelper`/`VTDraw` reports, so new reports do
+      appear in the enumeration; no decoder-process report is present.
+      (The same `enumerateNames` mechanism previously measured a 5→10
+      QuickLookUIExtension report increase — `results/cg_shading_oop_crash_2026-10-29.txt`
+      — so the oracle does catch new out-of-process crashes.)
+    `[D]` Honest read: this is a **weak negative**, not a proof of
+    invulnerability. It measures the decoder's input validation against ~1600
+    single-field/one-class perturbations and finds it robust on 24A446. Two
+    real blind spots: (i) the oracle only sees *userspace* `.ips` reports, so
+    a fault inside the kernel-side AppleAVD path would surface as a panic or
+    not at all — none was observed; (ii) single-field mutation cannot reach
+    bugs that need a *combination* of consistency violations. Escalation
+    value: zero so far — no userspace or kernel signal, so nothing to build
+    on. Any further decode work should be a *multi-field* (2–3 simultaneous)
+    generator, not more of the same one-field corpus.
+
+72. **AVC decode fuzz round 3 — multi-field consistency violations, also a
+    clean negative [O].** Item 71's blind spot (ii) was that single-field
+    mutation cannot reach bugs requiring a *combination* of consistency
+    violations, so `lab/avcfuzz.py` gained a multi-field family (`patch_many`,
+    applied highest-bit-offset-first so inserted ue(v) fields do not invalidate
+    lower offsets) and the corpus grew to **1814 entries / 12.6 MB**, of which
+    **188 are M3 multi-field** mutants — 2–3 simultaneous edits across
+    SPS/PPS/slice:
+    - `M3.geom<w>x<h>+fmb<n>` — SPS geometry vs a slice `first_mb_in_slice`
+      that no longer fits in it (incl. 63x63 + fmb 4096);
+    - `M3.refs_sps<R>_pps<D>+override` — SPS `max_num_ref_frames` and PPS
+      `num_ref_idx_l0_default_active_minus1` paired with a slice that turns
+      `num_ref_idx_active_override_flag` on;
+    - `M3.log2fn<k>+fnbig` / `M3.log2poc<k>+pocbig` — an SPS log2 width changed
+      under a slice whose `frame_num`/`pic_order_cnt_lsb` still uses the old
+      width (a genuine width-disagreement class);
+    - `M3.geom+data.*`, `M3.slicegroups_g<G>_mt<MT>+data` — a header/structure
+      inconsistency combined with corrupt slice DATA.
+    Full run, three chunks (hardware REQUIRED throughout):
+    `decoded=484/473/489`, histograms `0:623` total, `-12909:823` total,
+    **timeouts=0, no new crash report, no panic**. `decoder actually used:
+    hardware=1446 software=0`.
+    `[D]` Combined with items 71: ~3400 structured mutants across three
+    corpora — single-field SPS/PPS/slice headers, slice-data corruption,
+    cross-base AU splices, mid-stream parameter-set changes, and now 2–3 field
+    consistency violations — all decode on the hardware AVC path on 24A446
+    with **zero** userspace crash reports and no kernel panic. The decoder's
+    input validation is robust to everything this generator family produces.
+    Escalation value remains **zero**: there is no signal to build on. A
+    fourth round of the same shape is not worth device time; a materially
+    different direction (or a decoder-specific bug hypothesis) would have to
+    justify the next run.
+
+73. **QuickLookUIExtension is a `platform-application` — the OOB write's
+    escalation value is its entitlement set, not its uid [O].** Before spending
+    more device time on the shading OOB write, the question that decides whether
+    the direction can ever reach uid0 is *what the target process can do that
+    our app container cannot*. Answered directly, not assumed:
+    - The 2026-11-01 crash reports identify the target as
+      `com.apple.quicklook.UIExtension`, path
+      `/System/Library/ExtensionKit/Extensions/QuickLookUIExtension.appex/QuickLookUIExtension`,
+      `"userID" : 501` — it runs as **mobile**, i.e. the same uid as our app.
+      So corrupting it is not, by itself, uid0.
+    - Its code-signature entitlements were read straight off the device with
+      `readfile` (Mach-O `LC_CODE_SIGNATURE` at 209088+37184, superblob
+      `0xfade0cc0`, `CSMAGIC_EMBEDDED_ENTITLEMENTS`) and parsed on the host.
+      The delta over a sideloaded app is large and includes:
+      `platform-application`, `com.apple.system.diagnostics.iokit-properties`,
+      `com.apple.private.avfoundation.capture.allow`,
+      `com.apple.private.tcc.allow` [AddressBook, Calendar, Camera, Photos,
+      PhotosAdd], `com.apple.springboard.opensensitiveurl`,
+      `com.apple.private.fileprovider.*`, `com.apple.private.ArchiveService.XPC`,
+      `com.apple.private.coremedia.pidinheritance.allow`, a long
+      `com.apple.security.exception.mach-lookup.global-name` list
+      (mediaremoted, coremedia (de)compression, geod, safarifetcherd,
+      mediaanalysisd, ManagedSettingsAgent, …), and
+      `seatbelt-profiles = ["quicklookd"]`, with
+      `com.apple.developer.hardened-process` (+`.hardened-heap`) set.
+    - The binary is **arm64e** (cpusubtype `0x80000002`, PTRAUTH ABI): return
+      addresses and function/isa pointers are PAC-signed, and the hardened
+      flags add heap pointer signing. **A stack overwrite cannot simply regain
+      control flow**; any exploit here must be data-only.
+    - `[I]` Read literally: code exec in this process is not root, but it *is*
+      a genuine capability escalation (a platform binary under the `quicklookd`
+      seatbelt profile with IOKit-property and privileged-XPC reach). That is
+      exactly the reachability §3.1/§4 lost when they were tested from the app
+      container, so the terminal value of this bug is as a **pivot that
+      re-opens IOKit/DART from a capable context**, not as uid0 directly.
+    `[D]` Honest read: the direction is worth continuing *because* of the
+    entitlement delta, but the deliverable is a 2026-grade arm64e hardened-
+    process exploit, which is a long chain. The immediate, verifiable step is
+    to finish the read primitive so the extension's own memory can be leaked.
+
+74. **fp calibration drift → `0xbe0`; the FRAME readout is now bit-exact [O].**
+    Adding the in-handler FRAME readout to `runFM2Write` grew its frame, so the
+    true `fp`-offset moved from `0xbd0` to `0xbe0` (with the old value the live
+    error was `fpoff=-0x10`). After the correction `shading fmr -0x328` returns
+    `far=0x414243444546` **and** `FRAME s36=0x414243444546`, with every planted
+    slot exact (`s79=0x101` bound, `s80`=records pointer, `s95=slot(85)` params
+    base, `s96=3`, `s97`=mesh) and `fpoff=0`. The FRAME values are read from the
+    snapshot the C handler copies **before** `siglongjmp`, so they are fault-time
+    truth — not the recycled post-fault stack that made `shading_dump.txt`
+    useless. `fm21`/`fmr`/`fm16` now ship `fpOff: 0xbe0`.
+
+75. **The span write is real, but the loop's own `str x25` (1.0) corrupts its
+    own control fields [O]/[D].** Re-decoded `_cg_shading_type5_draw`
+    (`/tmp/dsc24a446/cg_t5_draw.asm`, image slide `0x0F6B0000`):
+    - per-span zero store is `str wzr,[x22,#0xc]` at `0x183d748e4`, with
+      `x22 = [fp-0x120] + 16*span`;
+    - the loop terminator is `cmp x28,[fp-0x118]` at `0x183d749c0`; both
+      `[fp-0x118]` and `[fp-0x138]` receive `mesh[0x48]` at prologue time
+      (`stur x25,…`), so the intended span count is `mesh[0x48]`;
+    - the record walk stores at `x23 + 72*record` and its tail writes
+      `x25 = 1.0` at `record+0x20+8*x27` (`str x25,[x21,#0x20]` family).
+    When the record walk reaches the caller-built out[] block it overwrites
+    `[fp-0x120]`/`[fp-0x118]` with `1.0`, so the span base becomes
+    `0x3ff0000000000000` and the bound becomes a huge integer → the loop runs
+    away. The archived crash reports show exactly this shape: fault addresses
+    `0x3ff000000000002c` / `0x…3c` (= `1.0 + 0xc + 16*2/3`) and `0x…30`, plus
+    the `/7`-divided variants `0x41c9fff022492492` / `0x41ca1cc26b6db6db`. So
+    the attacker-influenced write is genuine, but every current construction
+    self-destructs before the loop can exit.
+
+76. **No surviving render yet: `fmw` and every `fm21` bound fault [O].**
+    `fmw probe N` points the mesh at code (`meshBase=0x1934241a4`, `scale=0`)
+    so the read phase cannot fault — but `mesh[0x48]` is then code bytes, not a
+    bounded count, so the loop still runs away. `fm21 probe B` plants a proper
+    mesh and bound; `B ∈ {1,2,3,4,0xfe,0x100,0x101,0x200}` **all** fault (write
+    at `far=0x3c`, or read at `far=0`), and the in-handler FRAME shows the out[]
+    region swept to `1.0`/`0`. No configuration has produced `rc=0`
+    (`SURVIVED`). The surviving-write construction is therefore blocked on the
+    self-sweep described in item 75, not on calibration or on the build.
+
+77. **Strategic read after the sweep finding: still a pivot, still not uid0
+    [I].** Nothing in items 74–76 changes item 73's conclusion. The QuickLook
+    extension is uid 501, arm64e, hardened-process; even a clean data-only write
+    there yields a capability pivot (platform-application / IOKit-property /
+    privileged-XPC reach), not root. The honest chain is:
+    OOB write → leak extension memory (defeat ASLR / PAC signing oracle) →
+    data-only control of an arm64e target → re-open IOKit/DART from the
+    privileged context → kernel primitive → uid0. That is a long 2026-grade
+    chain, and the in-process loop is still the cheapest place to build the
+    first link, because it has a fault trap, full crash reports, and instant
+    relaunch.
+
+78. **Next direction (concrete, ordered).** Stop trying to make the *current*
+    plant survive; instead match the value pipeline the crash reports revealed:
+    - `[O]` the record path divides by 7 (`0x41c9…/0x41ca…` = planted/7), so a
+      record entry must be planted as `7*X` to become `X`;
+    - `[O]` the control fields end up as the double `1.0` when the tail store
+      reaches them, so either (a) keep the record walk strictly below
+      `[fp-0x120]` by choosing a bound whose `216*bound` records cannot reach
+      the out[] block, or (b) plant the guard/terminator as the exact double the
+      pipeline expects so the loop exits on the first span.
+    The first experiment is a bound/record-base sweep with the FRAME readout
+    that reports `x24`/`x28` **at the first write** (not at the eventual fault),
+    to prove the terminator is `mesh[0x48]` and to find a bound where the walk
+    stays clear of the frame. Only then is it worth encoding a target in the PDF
+    and firing through `pdfpreview` in `QuickLookUIExtension`; the extension
+    route renders ~1×/host-generation and needs a host bounce to reset, so it
+    should be spent on a construction that is already known to survive
+    in-process.
+
+79. **`fmx` (fault at the first read) shows the corruption is immediate, not
+    cumulative [O].** `shading fmx B [RECVAL]` plants record[0]=RECVAL so the
+    very first phase-2 `ldr q0,[x9]` should fault at `RECVAL` (default 0). In
+    practice `fmx 1` faults **at the span write** (`pc=0x1934248e4`,
+    `far=0x3c`) — i.e. the loop reached span 3 before any read faulted — and
+    the in-handler FRAME already shows the whole out[] block gone
+    (`s95=0`, `s96=0`, `s97=0`, `s70=0`, `s74/s77/s79/s80/s85/s91–s94/s36=1.0`).
+    The only reading consistent with that is that span 0's `str wzr,[x22,#0xc]`
+    (and the record-index stores at `x22,+4,+8`) land on the control slots
+    `[fp-0x118]`/`[fp-0x120]` themselves, zeroing the terminator on the first
+    iteration. `fmx 3`/`fmx 8` then fault at the read with `far=0`. So the
+    surviving-write blocker is **structural aliasing between the caller-built
+    out[] block and the callee's span/records allocas**, not a missing bound or
+    a calibration error. Breaking it needs the fake object moved out of the
+    alloca's growth path (or the callee's allocas sized/positioned so the first
+    span write cannot reach `fp-0x118`), which is the next concrete experiment.
+
+80. **The `slotBits[95]` → span-base transform is IDENTITY [O].** This corrects
+    the item-75/79 reading that the base "collapses to the double 1.0". Planting
+    `out[95] = V` via `shading fm21 V 1` and reading the fault-time in-handler
+    registers (`x24` is the base; `x22 = x24 + 16*span`; store is
+    `str wzr,[x22,#0xc]`):
+    - `V=0x0` → `x24=0x0`, `x22=0x20`, `far=0x2c`
+    - `V=0x1` → `x24=0x1`, `x22=0x21`, `far=0x2d`
+    - `V=0x1000` → `x24=0x1000`, `x22=0x1020`, `far=0x102c`
+    - `V=0x414243444546` → `x24=0x414243444546`, `x22=…4566`, `far=…4572`
+    So `far = V + 0xc + 16*span`, bit-exact, for integer-valued V. The earlier
+    `0x3ff000000000002c`/`…3c` crashes came from constructions where `out[95]`
+    was left at its PDF default (`c1="1"`), i.e. the base really *was* 1.0 —
+    there was never a "forced to 1.0" transform. The value pipeline is:
+    `c1[k] = fmtNum(Double(bitPattern: bits)/P)` with `P = Double(bitPattern:
+    0x7)` (the 7th subnormal, `(1/255)^134`); the shader's `×P` and the
+    re-interpretation of the resulting double's *bit pattern* recover `bits`
+    exactly for the magnitudes tested. **The write address is attacker-chosen.**
+
+81. **A real, mapped, absolute write LANDS [O].** `shading fm21 probe 1`
+    pattern-fills a heap buffer with `0xdead_0000_0000_0000 | (0x1000+i)`,
+    plants `out[95] = probeAddr-0xc`, then reads the buffer back after the
+    fault. Readback: `p0` low dword changed from `0x00001008` to `0x00000000`
+    — a zero dword written at exactly the chosen absolute address. Re-derived
+    write shape from the 24A446 disassembly
+    (`/tmp/dsc24a446/cg_t5_draw.asm` @ image slide `0x0F6B0000`): per span the
+    loop writes a full 16-byte record at `base + 16*span` —
+    `str wzr,[x22,#0xc]` (0) plus `str w26,[x22, x24<<2]` for the three vertex
+    slots `+0x0/+0x4/+0x8` (w26 = the running span counter). So the primitive
+    is **`{span, span, span, 0}` written at `V + 16*span`** for span = 0,1,2,…,
+    i.e. a controlled 16-byte-stride store of an increasing index and a zero.
+
+82. **Root cause of the runaway: the fake mesh's own fields are clobbered to the
+    double 1.0, making the loop bound a huge integer [O].** The outer loop is
+    `x28++ ; cmp x28,[fp-0x118] ; b.ne` — it exits only when `x28 ==
+    [fp-0x118]`, and `[fp-0x118]` is seeded at prologue from
+    `x25 = [mesh+0x48]` (`x19=[fp-0x110]=out[97]=mesh ptr`; `ldr x25,[x19,#0x48]`).
+    The per-vertex stores `str x25(1.0),[x21+0x20+8*x27]` land *inside the fake
+    mesh* — the in-handler FRAME at the fault shows `s74`(mesh+0x20, scale),
+    `s77`(+0x38, base), `s79`(+0x48, **bound**), `s80`(+0x50, records) all
+    `0x3ff0000000000000`. With `bound = 1.0` interpreted as an integer
+    (`0x3FF0000000000000 ≈ 4.6e18`), `b.ne` never terminates. So the runaway is
+    **aliasing between the fake mesh (out[70..82], fp-0x1e8…-0x1a0) and the
+    loop's vertex-output region** (`x21 = x23 + 72*x26`), not the span-store
+    base and not calibration. A surviving write needs the mesh fields and the
+    vertex output to live in *distinct* memory — which a single PDF-number-
+    planted out[] block cannot provide.
+83. **Strategic read (unchanged in direction, sharpened by 80–82) [I].** The
+    primitive is now proven to be a real, attacker-addressed, 16-byte-stride
+    write of `{span,span,span,0}` — but only in-process, and every current
+    construction self-clobbers its own control block. Even fully tamed, the
+    target is `QuickLookUIExtension`: uid 501, arm64e, hardened-process, with
+    `platform-application` + IOKit-property + privileged-XPC entitlements. That
+    is a **capability pivot, not uid 0** (item 73/77). Reaching uid 0 from here
+    is the long chain: survive the write → leak the extension's ASLR/PAC
+    (the extension `.ips` gives the slide) → a data-only control-flow target →
+    re-open IOKit/DART from the privileged context → kernel primitive → root.
+    The separate, *already verified* kernel-touching primitive on this device
+    is the CVE-2026-113910 decmpfs uninitialised-kernel-heap leak (items 4–5,
+    the "leak layer"); the QuickLook bug is the "write layer". They act in
+    different processes, so they do not compose directly, but the decmpfs leak
+    is the only thing on the ledger that has actually read kernel memory.
+
+84. **The span loop starts at span 2 and terminates on `x28 == mesh[0x48]`
+    (`b.ne`) — so `bound` must be > 2 [O].** Re-read of the loop from
+    `0x748e0`: the body stores at `base + 16*x28`, then `x28++` (0x749bc) and
+    `cmp x28,[fp-0x118]; b.ne` (0x749c0). `[fp-0x118]` is seeded at prologue
+    from `x25 = [mesh+0x48]` (`x19 = [fp-0x110] = out[97] = mesh ptr`), i.e. the
+    planted `bound`. The fault-time `x28=2` for **every** small-`V` plant proves
+    the loop's first executed span index is **2**, and because termination is
+    equality (`b.ne`), a `bound` of 1 or 2 can *never* be reached again once
+    `x28` passes it: `bound=1` → infinite (this is the real reason all the old
+    `fm21 ... 1` runs faulted at `far=V+0x2c`). Setting `bound ≥ 3` **does**
+    bound the loop: `fmw probe 3/4/5` all reach the inner copy instead of
+    running away, and their PROBE readback confirms the write still lands
+    (`p4` low dword zeroed = span 2's `str wzr` at `probeAddr+0x20 = base+0x2c`).
+
+85. **New (and current) blocker: the planted source/record pointers resolve to
+    0, so the bounded loop now faults on a *read* [O].** With `bound ≥ 3` the
+    loop reaches `0x74950` (`ldr q0,[x9]`) and faults with `far=0`, `x9=0`
+    (`fmw probe 3/4/5`, `fm21 probe 3/4/5`, identical `pc=0x…74950`). The source
+    is `mesh[0x38] + mesh[0x20]*records[i]`; both the `meshBase` plant
+    (`0x1934241a4`) and the record plants (`0x1934241a4`/marker) are the exact
+    values whose `Double(bitPattern:)` is a *subnormal* (`0x00000001934241a4`
+    has exponent field 0 → ≈3.3e-314), and `fmtNum`'s `%.17f` prints
+    `"0.000…0"` whenever the value divided by `P` lands ~0 — so those plants are
+    silently lost. The in-handler FRAME confirms it: at the fault `s74`/`s77`
+    (mesh scale/base) read back as the *double 1.0*, not the planted values.
+    So the immediate next fix is an **encoding fix**: plant every pointer/address
+    via a form that survives the decimal round-trip (e.g. scale the encoded
+    integer so `bits/P` is a normal, non-integer double, or use a
+    power-of-two-friendly `P`), then re-test `bound=3`. Only after a surviving
+    in-process render (`draw returned — SURVIVED`) is it worth spending the
+    one-shot extension render.
+
+## 2026-11-02 — privileged-process PDF-consumer test (operator-selected direction)
+
+86. **`daemons` command added [O].** New built-in: reads every readable
+    `/System/Library/LaunchDaemons/*.plist` (plus the Cryptexes App variants),
+    decodes it with `PropertyListSerialization`, and prints each job's
+    `UserName` + `Program`. This is the ground truth for "which process, as
+    which uid, could consume my file" without libproc — `ps`
+    (`c_proc_listallpids`) is **EPERM (errno 1)** in-container and always has
+    been. Usage: `daemons [root|KW]`.
+
+87. **No root or privileged process on this device renders PDFs [O].**
+    Full inventory: **660 plists, 656 jobs — 451 `mobile`, 172 `root`**, plus a
+    long tail of system uids (`_accessoryupdater`, `_wireless`, `_networkd`,
+    `_mdnsresponder`, `_diskimagesiod`, `_iconservices`, `_securityd`, …). The
+    *entire* daemon set contains only **8** document/render-related jobs, and
+    every one is unprivileged:
+    - `com.apple.quicklook.ThumbnailsAgent` → **mobile**
+    - `com.apple.filederivatived` → **mobile** (also gated `[disabled]` behind
+      the `FileDerivativeService/Daemon` feature flag)
+    - `com.apple.fileindexerd` → **mobile**
+    - `com.apple.corespotlightservice` → **mobile**
+    - `com.apple.spotlight.IndexAgent` → **mobile**
+    - `com.apple.spotlightknowledged` (+`.updater`) → **mobile**
+    - `com.apple.iconservices.iconservicesagent` → **`_iconservices`** (a
+      non-root system uid; renders *icons*, not arbitrary PDF shading)
+    There is **no `printd`** launchd job at all (printing renders in-process via
+    PrintKit / a user agent). Of the 172 root jobs, none is a
+    document/CoreGraphics/PDFKit consumer: the only keyword hits are
+    `mobileassetd` (asset archives), `diskimagespawner`/`_diskimagesiod`
+    (disk images), `corecaptured` (Wi-Fi/BT), `revisiond` (GenerationalStorage
+    revisions — stores, does not render), `assetsubscriptiond`, and
+    `webkit.adattributiond`. So `cg_shading_type5_draw` has **no root-context
+    caller** reachable with attacker-controlled PDF bytes.
+
+88. **Empirically confirmed: the crafted PDF's identical bug fires only as
+    uid 501 [O].** Generated `shading_selftest.pdf` via `shading fm21 0x1000 1`
+    (in-process proof: `draw FAULTED … far=0x102c x24=0x1000`), then
+    `qltest shading_selftest.pdf` (QuickLook preview, 4 s hold) → **5 new crash
+    reports, all `QuickLookUIExtension`**. Pulled
+    `QuickLookUIExtension-2026-11-02-222958.ips` via
+    `xcrun devicectl device copy from --domain-type systemCrashLogs`:
+    - `procName = QuickLookUIExtension`, **`userID = 501`**, `pid = 1750`
+    - `EXC_BAD_ACCESS (SIGSEGV) KERN_INVALID_ADDRESS at 0x000000000000102c`
+    - faulting frame **`cg_shading_type5_draw`**, then
+      `CGShadingDrawInContextDelegate → ripc_DrawShading → op_sh(PDFScanner)`
+    The fault address `0x102c` is **bit-identical** to the in-process fault
+    (`planted base 0x1000 + 0x2c`), proving the same instruction faults
+    out-of-process. But the consuming process is `QuickLookUIExtension` at
+    uid 501 — the known capable-pivot, not root. **The privileged-consumer
+    direction is a measured negative.**
+
+89. **Oracle tooling note [O].** The CoreMedia bytestream daemon will
+    `fdopendir` the CrashReporter *directory*
+    (`/private/var/mobile/Library/Logs/CrashReporter`, 40+ names) but **denies
+    vending a file inside it** (`vend: exists, access denied -12203`). So the
+    in-app `qltest` uid-readback (new `ipsIdentity` helper) returns
+    `uid=?` — it can name the crashing process but not read its report. The
+    report's own `userID`/`procName`/fault were obtained host-side with
+    `devicectl device copy from --domain-type systemCrashLogs`, which is the
+    only channel that reaches individual `.ips` files. (`qltest` still gives
+    correct per-file *process-name* attribution; the uid needs the host pull.)
+
+### Consequence for the escalation plan
+
+The PDF shading OOB write (items 80–82) is real and attacker-addressed, but
+**there is no root-context PDF consumer on iOS 27.0.1/24A446** — mechanically
+(items 87) and empirically (items 88). The QuickLook extension is the only
+consumer an app can drive, and it is uid 501 / arm64e / hardened (items
+73/77/83). So this route's ceiling remains a **uid-501 capability pivot**, and
+reaching uid 0 still requires the long chain (survive → leak ASLR/PAC → data-only
+control of an arm64e target → re-open IOKit/DART → kernel primitive → root), or a
+different, genuinely root-reachable bug class. The only ledger entry that has
+actually touched kernel memory is still the **CVE-2026-113910 decmpfs
+uninitialised-kernel-heap leak** (read layer).
+
+90. **Root-attack-surface reachability measured [O].** `daemons reach` extended
+    the inventory to extract every root job's declared `MachServices` and run
+    `bootstrap_look_up2` on each from THIS app's sandbox. Result: **319 root
+    mach services declared, 48 reachable**. Reachable root services (service →
+    root daemon → program):
+
+    | reachable service | root daemon | what it parses |
+    |---|---|---|
+    | `com.apple.MobileFileIntegrity` | **amfid** | **Mach-O code signatures** (auto-triggered by dyld on any `dlopen`/exec) |
+    | `com.apple.coresymbolicationd` | coresymbolicationd | **Mach-O / symbol data** |
+    | `com.apple.revisiond` | revisiond | document revision blobs |
+    | `com.apple.mobileasset.autoasset`,`…d`,`…d.v2` | mobileassetd | asset catalogs/archives |
+    | `com.apple.pluginkit.pkd` | pkd | plug-in bundle metadata |
+    | `com.apple.cfprefsd.daemon.system` | cfprefsd | preference plists / keyed archives |
+    | `com.apple.diagnosticd` | diagnosticd | diagnostics payloads |
+    | `com.apple.hangtracerd` / `hangtelemetryd` | hangtrace d | hang traces / stacks |
+    | `com.apple.securityd` | securityd | keychain blobs |
+    | `com.apple.runningboard` | runningboardd | process/job metadata |
+    | `com.apple.containermanagerd(.system)` | containermanagerd | container metadata |
+    | `com.apple.FileCoordination`,`…ProgressReporting` | filecoordinationd | file coordination |
+    | `com.apple.locationd.{registration,spi,synchronous}` | locationd | location requests |
+    | `com.apple.mobilegestalt.xpc` | MobileGestaltHelper | gestalt nvram queries |
+    | `com.apple.PowerManagement.control`,`iokit.powerdxpc` | powerd | power/IORegistry |
+    | `com.apple.SystemConfiguration.*` (+ `.helper`) | configd / SCHelper | SCDynamicStore |
+    | `com.apple.wifid` services, `wifip2pd`, `wapic`, `nehelper`, `nesessionmanager`, `fseventsd`, `GSSCred`, `misd`, `timesync.*`, `notifyd`, `checkpointd`, `swiftuitraced`, `IOAccelMemoryInfoCollector`, `automationmode-writer`, `businessservicesd`, `mobilecheckpoint` | — | network/telemetry/etc. |
+
+    **Ranking by attacker-controllable structured input to the root parser:**
+    (1) **`amfid`** — the strongest: any `dlopen`/exec of a binary in our
+    container hands amfid fully attacker-controlled Mach-O + code-signature
+    (superblob/CMS) bytes to parse as root, and it is *auto-triggered* (no
+    sandbox allow-list needed, unlike the XPC name). (2)
+    **`coresymbolicationd`** — Mach-O for symbolication, reachable by XPC.
+    (3) **`pkd`** (plug-in metadata), (4) **`revisiond`** (revision blobs), (5)
+    **`mobileassetd`** (asset catalogs), (6) `cfprefsd.daemon.system`. These six
+    are the root parsers of attacker-influenced bytes; the rest are
+    state/telemetry services whose input we control weakly.
+
+    Next concrete step: build the amfid/coresymbolicationd input path — craft a
+    container dylib with a malformed code-signature superblob, trigger
+    validation (`dlopen`), and watch the crash oracle for a **uid-0 `amfid`**
+    report. That is the first genuinely root-context parser on the ledger that
+    app-controllable bytes can reach.
+
+## 2026-11-02 — amfid input path (root code-signing parser)
+
+91. **Host-side oracles discovered [O].** Two `devicectl` subcommands replace
+    the in-container blind spots and are now the primary measurement channel:
+    - `xcrun devicectl device info processes --device <UDID>` prints the **full
+      process table** (504 rows) including every root daemon with its PID —
+      `ps`/`c_proc_listallpids` is EPERM in-container, so this is the only way
+      to see the root process set. A daemon **crash → launchd respawn → new
+      PID** is therefore a clean, host-side crash oracle for root daemons.
+    - `xcrun devicectl device info files --device <UDID> --domain-type
+      systemCrashLogs` lists the crash-log domain recursively (334 files) and
+      `device copy from --domain-type systemCrashLogs` pulls individual `.ips`.
+      The domain **does not contain root-daemon reports** (only mobile-uid
+      crashes + `Retired/`), which is why the PID oracle matters.
+    Baseline PIDs: amfid 1185, coresymbolicationd 1126, cfprefsd 112/113,
+    securityd 118, mobileassetd 125, pkd 169, revisiond 1010, fileindexerd 339.
+
+92. **amfid input harness built and driven [O].** New `amfid` command
+    (`ExploitCore.swift`, `AmfidProbe`) builds a minimal **arm64 MH_DYLIB** in
+    the app container with a hand-assembled `LC_CODE_SIGNATURE` SuperBlob and
+    `dlopen()`s it, forcing the kernel to hand the attacker-controlled
+    signature to the root code-signing path. The Mach-O had to satisfy dyld's
+    loader checklist one item at a time, each rejection recorded: `arm64e.old`
+    wrong subtype (fixed to plain `arm64`, matching the app's own slice) →
+    `unknown platform` (added `LC_BUILD_VERSION`, PLATFORM_IOS) → `missing
+    LC_UUID` (added `LC_UUID`) → `malformed mach-o has no LINKEDIT` (added a
+    `__LINKEDIT` segment) → then the real gate:
+    `code signature invalid in <UUID> (errno=85 EBADEXEC)`. Modes:
+    `control|empty|count|count2|badoff|badlen|slots|trunc|typecount|noident`,
+    plus `rich` (CodeDirectory + requirement set + XML entitlements + DER
+    entitlements + CMS stub), `reqdepth <N>`, `load <name>`, `raw <hex>`,
+    `fuzz <N> [seed]`.
+
+93. **amfid survives a structural signature campaign — measured negative [O].**
+    Fixtures that make the kernel+amfid consume attacker bytes:
+    - `rich` (450 B SuperBlob, 5 slots) → `code signature invalid … errno=85`,
+      `codeBlobSize=0x1C2` (our datasize, so the blob is read).
+    - `reqdepth 2000` (2.4 KB of nested requirement-op bytes) → same,
+      `codeBlobSize=0x97D`.
+    - `fuzz 400` — 400 distinct random 1–4-byte mutations of the *rich*
+      template, each written to a fresh filename and `dlopen`ed → **0 unusual
+      outcomes** (every one rejected with a codesign error, i.e. all reached the
+      signature stage), and **amfid's PID was unchanged (1185 → 1185)** across
+      the whole run. amfid did not crash.
+    Note on the oracle: dyld reports the blob as consumed (`codeBlobSize` =
+    our size), and on iOS the kernel (`amfi`) must consult amfid for any file
+    not in the trust cache, so the userspace `SecStaticCode` parser did receive
+    these bytes. But **no memory-safety return was found** in this campaign, and
+    the `systemCrashLogs` domain cannot show a root report — the negative rests
+    on the PID oracle (amfid never respawned).
+
+    Standing conclusion for the amfid lead: it is reachable *and* auto-triggered
+    with app-controlled bytes (the strongest property of any root service), but
+    its SuperBlob/CodeDirectory parsing is hardened against structural abuse.
+    Reaching deeper (correct page hashes → CMS/PKCS#7 + requirement interpreter)
+    is the only place left to look, and its cost/benefit is unproven.
+
+94. **XPC *delivery* half of the reachability test built and run [O].** New
+    `xpcsend <mach-service> [key=value...]` (SSHServer + `CMFdLeak.rawSend`,
+    self-contained dlsym of libxpc so it does not perturb `bind()`'s 19/19
+    count). `svclookup` only proved a *name resolves*; this proves whether a
+    message is *accepted and parsed*. Classification by reply type. Results
+    (control = bytestream.xpc, known-reachable):
+    | service | reply | reading |
+    |---|---|---|
+    | com.apple.coremedia.mediaplaybackd.bytestream.xpc | dictionary, `.ErrorReturn=-16151` | control OK |
+    | com.apple.coresymbolicationd | dictionary, count=0 | **accepted, answered** |
+    | com.apple.pluginkit.pkd | dictionary, `error="unsupported protocol version 0 (current 3)"` | **accepted, parsed a version field** |
+    | com.apple.cfprefsd.daemon.system | dictionary, `CFPreferencesErrorType=1 "Unsupported CFPreferences Daemon Operation"` | **accepted, dispatched to a handler** |
+    | com.apple.mobileassetd | timeout (4 s) | connection accepted, silent on empty dict |
+    | com.apple.revisiond | error "Connection interrupted" | peer drops unentitled/unframed sender |
+    | com.apple.MobileFileIntegrity (amfid) | error "Connection interrupted" | **direct XPC to amfid is gated** — only the kernel `dlopen` path reaches it |
+    So three root daemons (`coresymbolicationd`, `pkd`, `cfprefsd.daemon.system`)
+    **deliver an app-originated XPC dictionary into their parsers**, which is a
+    stronger property than "reachable name". amfid is the exception: its name
+    resolves but the connection is dropped, confirming the auto-triggered
+    `dlopen` path (item 92) — not XPC — is its only app-reachable surface.
+
+95. **No crash from the delivery probe — PIDs stable [O].** Full 504-row process
+    table unchanged after the campaign (cfprefsd 112/113, mobileassetd 125,
+    pkd 169, coresymbolicationd 1126, revisiond 1010, amfid 1185 all unchanged;
+    504 rows before and after). Nothing in the probe reached a faulting path;
+    the value is the acceptance map (item 94), not a memory-safety return.
+    Next lead if pursued: `coresymbolicationd` accepts an unsigned dictionary
+    with no handshake and answers count=0 — the cheapest root parser to fuzz a
+    real protocol against.
+
+96. **pkd request-framing reached, key name not discoverable by guessing [O].**
+    A second probe round walked `com.apple.pluginkit.pkd` further into its
+    request state machine:
+    - `version=3` (uint64) → `errorcode 4, "invalid request format (missing
+      type)"`. So `version` **is** the protocol-version field and 3 is current;
+      with it accepted, pkd dispatches on a request *type* next.
+    - A 21-value `type=` sweep (discover/query/list/add/remove/attributes/match/
+      get/info/status/ping/1/2/3/…, string *and* uint64 forms) and a 13-name key
+      sweep (`type`, `Type`, `RequestType`, `.RequestType`, `requestType`,
+      `kind`, `op`, `operation`, `MessageType`, `.MessageType`, `class`,
+      `command`, …) **all** returned the identical `missing type`. The type is
+      therefore keyed by a name outside this set (or nested), and blind guessing
+      is unbounded. Stopping here: the audit's deliverable is the *acceptance
+      map*, and pkd is proven to parse attacker bytes up to request-type
+      dispatch — a real, reachable root parser, with the framing TBD.
+    - `coresymbolicationd` replies `count=0` to an empty dictionary and to every
+      single-key probe, i.e. it accepts but needs no handshake and gives no
+      format hint; also a genuine delivered surface, also TBD.
+
+97. **Developer/DVT DDI services give root *visibility*, not root *execution* [O].**
+    Tested the non-vulnerability "Apple's own dev tooling" route on the attached
+    device (Developer Mode = true, DDI mounted, `pymobiledevice3` over its
+    no-root userspace tunnel, UDID `<DEVICE_UDID_14_6>`). Every claim is
+    measured; deductions are marked `[D]`. The net result: the documented
+    developer services expose **root process/file information** but change
+    nothing about the app's uid-501 privilege level — no path-based spawn, no
+    attachable root debugger, no elevated file access.
+
+    - **Root process/file visibility only [O].** `developer dvt name-for-uid 0`
+      → `root`; `developer dvt proclist` returns the full process table
+      including root daemons; `developer dvt ls <dir>` lists directories the
+      app's own `open()` refuses (`EPERM`). This is **information access, not
+      execution** — the process doing the reading is the device-side DDI
+      service, and the app gains no new capability.
+
+    - **DVT `launch` is bundle-identifier-only; `device_path` is ignored [O].**
+      The raw selector
+      `launchSuspendedProcessWithDevicePath:bundleIdentifier:environment:arguments:options:`
+      was called directly (lab `dvt_launch.py`) with `device_path=/usr/bin/id`
+      and `/bin/ps`, `bundle_id=com.sptm-lab.SPBYHelper2`. Both returned our
+      app's **existing** pid `1811`; `execnameForPid(1811)` =
+      `/private/var/containers/Bundle/Application/E4DC205F-…/VTDraw.app/VTDraw`,
+      `bundleIdentifier=com.sptm-lab.SPBYHelper2`, `foregroundRunning=true`.
+      So the non-empty `device_path` field (which pymobiledevice3's high-level
+      wrapper hardcodes to `""`) does **not** cause a path-based launch — the
+      bundle identifier wins. No uid change, no root process.
+
+    - **CoreDevice `spawnexecutable` / `listroots` are advertised but rejected
+      [O].** The appservice RSD handshake advertises
+      `com.apple.coredevice.feature.spawnexecutable` and `…listroots`, but every
+      invocation returns `CoreDevice.ActionError` **code 5, "This operation
+      cannot be performed."** Reproduced for `/bin/ps`, `/usr/bin/vm_stat`, and
+      with `user {shortName: mobile}` (lab `core_device_spawn.py`). `[D]` This
+      is an authorization/entitlement gate on the action — the feature is
+      advertised, and both actions fail identically across paths — **not** a
+      path/encoding error. No process was spawned.
+
+    - **`debugserver` is not attachable through a plain forward [O]/[D].**
+      Service `com.apple.internal.dt.remote.debugproxy` starts and
+      `debugserver start-server --local-port` forwards it. A real
+      `lldb` (lldb-2103.0.34.103) `platform select remote-ios` +
+      `process connect connect://127.0.0.1:<port>` fails with **"Connection shut
+      down by remote side while waiting for reply to initial handshake
+      packet"** — both bare and after `target create` + `SetPlatformFileSpec`.
+      `[O]` negative. `[D]` the proxy is not a bare gdb-remote stub reachable by
+      plain TCP forwarding; a supported client handshake we do not implement is
+      required. Separately, `com.apple.debugserver.DVTSecureSocketProxy.applist`
+      is **absent** on iOS 27 (`debugserver applist` → "Failed to start
+      service") `[O]`.
+
+    - **CoreDevice file service (`dtfileserviced`, runs as uid 0) is
+      domain-confined [O].** Session created with `User: mobile`;
+      `get_real_path(".")` = `/private/var/tmp/com.apple.CoreDevice`; every `..`
+      path is rejected ("File paths cannot contain '..'"); an absolute
+      out-of-domain path is rejected ("File system operation failed: Failed to
+      get attributes for path: /private/var/Keychains/keychain-2.db"); `list("/")`
+      = `[]` (lab `core_device_files.py`). No arbitrary read/write; no path
+      traversal.
+
+    - **Boundary / standing conclusion.** Root process and file *visibility* is
+      treated as information access, never as privilege. Nothing in this route
+      begins to satisfy "root somehow": there is no supported, app-reachable
+      developer service on 24A446 that executes a caller-chosen binary as uid 0.
+      This closes the developer/DDI lead.
+
+98. **CVE-2026-113910 reproduced as a steerable uninitialized/stale-memory
+    disclosure [O]; NOT a kernel-pointer/KASLR leak [O].**
+    Ran the lab's 8-config decmpfs chunk sweep in the app's own container
+    (`DecmpfsSweep`, `lab/decmpfs_sweep.py gen`, pushed with new
+    `lab/decmpfs_push.py`). BUILD SUCCEEDED; `selftest 14/14`; all 8 vectors
+    loaded with byte counts identical to the host manifest. Every claim below is
+    from the raw read-backs saved to `results/decmpfs_reads/` (pulled via
+    `readfile`, base64) and analysed host-side.
+
+    - **Controls are byte-exact; the activation recipe is correct [O].**
+      `inline-valid` (type 3) and `chunked-valid` (type 4, 2 chunks) round-trip
+      **exactly** (`got == original`) in **8/8** repeats each. So the format,
+      the `truncate(0)` + `setxattr` + `chflags(UF_COMPRESSED)` recipe, and the
+      transparent-decompression read path are all functioning; any non-exact
+      read-back below is kernel behaviour, not a harness artifact.
+
+    - **A chunk whose zlib stream inflates to 0 bytes discloses stale memory
+      [O].** `chunked-produce0-one` (chunk0 = `zlib.compress(b"")`, chunk1 valid,
+      xattr promises 131072 B) never returns the original. Per repeat, the
+      "missing" output region is filled with **non-zero stale bytes**: non-zero
+      content ranged ~0 B to ~34 KiB of the 128 KiB read (7/8 runs leaked; 1/8
+      was all-zero). `chunked-zlib-corrupt` (chunk0 zlib stream bit-flipped)
+      leaks the same way, up to ~54 KiB non-zero per read. In contrast, three
+      configs are **clean negatives**: `chunked-short-last` deterministically
+      returns valid-prefix + **zero** padding (first 98304 B == pattern, last
+      32768 B == 0x00, 8/8); `chunked-produce0-all` returns **all zeros**;
+      `chunked-count-mismatch` and `inline-size-mismatch` return **0 bytes**.
+      `[D]` The trigger is specifically "a promised chunk whose decompressor
+      produces no bytes" (empty-output or failed-inflate): the kernel reuses the
+      page without writing it, whereas a merely short but well-formed chunk is
+      zero-padded.
+
+    - **The disclosed bytes are other apps'/system files' contents [O].**
+      Printable-string extraction over the leaking configs surfaced, verbatim,
+      `com.apple.mobilesafari`, `/safari/history`, `<key>id</key>`, `spotlight`,
+      the phone number `+16122952526`, and App Store receipt/DRM plists
+      (`DeviceBasedVPP`, `sideLoadedDeviceBasedVPP`, `storeCohort`,
+      `softwareVersionBundleId`, `storefrontCountryCode`, `com.apple.AppStore`,
+      `<string>us</string>`, `bplist00`). None of this data is produced by the
+      app; it is cached page content belonging to other processes, so the
+      primitive reads **across the container/sandbox boundary** for data that is
+      resident in the shared page cache. `[O]` This also settles provenance: the
+      leak cannot be a *userspace* artifact of `Data(contentsOf:)` reusing a
+      stale app-heap buffer, because the app's heap never contains foreign Safari
+      / receipt data. Corroborating: the one large buffer the app heap *does*
+      hold here — `original` (the 131072-byte pattern it wrote before
+      `truncate(0)`) — does **not** appear in the read-backs
+      (`find(pattern)` = NONE in most runs), so the returned bytes are
+      kernel-origin, not recycled app-heap.
+
+    - **The leak is groom-controllable (steerable) [O].** `decmpfs groom-ports 6`
+      pre-sprays xattr buffers with a per-run fill byte and then triggers the
+      produce=0 read: run 4 returned a contiguous **32768-byte run of 0x44 at
+      offset 0x0**; run 3 returned a **16384-byte run of 0x43 at offset 0xc000**.
+      A single fill byte that far above chance proves the disclosed region is
+      drawn from a pool the caller has just freed and filled, i.e. the
+      disclosure is partly attacker-influenced.
+
+    - **No kernel-pointer / KASLR disclosure was demonstrated [O], with one
+      unresolved pointer-shaped curiosity [I].** Scanning all 90 saved read-backs
+      for 8-byte values inside the observed kernelcache window
+      (`0xfffffff007000000`–`0xfffffff040000000`) yields **0 hits**. A handful of
+      values land in other `0xfffffe…`/`0xffffffff…` bands
+      (`0xfffffef3b05041c8` twice in `chunked-zlib-corrupt_r6`,
+      `0xffffffbb04000020` in `chunked-produce0-one_r1`), but these occur inside
+      foreign-file content and could not be verified as kernel addresses under
+      the read-only rule (never dereferenced). A 20-run `groom-ports` pointer
+      campaign (kalloc/ipc-kmsg spray, per-run fill) surfaced only **four**
+      distinct kernel-shaped values across all 20 reads
+      (`0xfffffc3840ea1428`, `0xffffffe1c10f2620`, plus the two
+      `0xffffffff…` file-data coincidences) — no value ever repeated, so no
+      stable pointer. `[I]` the repeated `0xfffffef3b05041c8` in one run and the
+      lone kalloc-range `0xffffffe1c10f2620` warrant a targeted follow-up, but
+      neither is evidence of a text-base leak, and page-cache pages recycle from
+      a different pool than the kalloc zones that hold text pointers, which
+      makes a page-level → KASLR conversion unlikely by this route.
+
+    - **Impact and boundary.** Measured impact: a sandboxed uid-501 app gets a
+      reproducible, partly steerable read of uninitialized/stale kernel-allocated
+      pages, disclosing private data from other apps and system files (Safari
+      history, App Store receipts, a phone number). This is a genuine, reportable
+      kernel info-disclosure bug. It is **read-only and gives no write, no
+      control-flow hijack, and no uid change**; no KASLR text/data base was
+      recovered. It is therefore not, by itself, a route to root — but it is the
+      first primitive on this device that crosses the sandbox boundary for real
+      data, and a candidate to combine with a future write primitive.
+
+    - **Artifacts.** `JBApp/DecmpfsSweep.swift` (harness; `loadVectors` now
+      tolerates an absent `rfork.bin` for inline configs, since the SSH bridge
+      cannot push a zero-byte file), `lab/decmpfs_sweep.py` (generator),
+      `lab/decmpfs_push.py` (new nested-tree pusher), `results/decmpfs_vectors/`
+      (host blobs+manifest), `results/decmpfs_reads/` (90 pulled read-backs:
+      8 configs × 8 repeats + `groom` ×6 + `groom-ports` ×20).
+
+
+99. **decmpfs Zlib-kext change 27.0.1→27.2 is read-side only — no write/OOB
+    [O].** Instruction-level block comparison of the AppleFSCompression
+    AppleFSCompressionTypeZlib kext between the two kernelcaches
+    (`lab/decmpfs_kext/A446` vs `.../B119`) isolates the entire semantic delta
+    to one added check in the `ChunkCompression` decompress loop:
+
+    - A446 (vulnerable) at `0x8cf8f4`: `tbnz w10,#0x0,0x8cf8a8` → `b 0x8cf584`
+      (no produced-vs-expected comparison).
+    - B119 (fixed) at `0x8fc284`: `tbnz w10,#0x0,0x8fc238` → `cmp x28,x22` →
+      `b.lt 0x8fc36c`, where the new target emits
+      `%s:%d: chunk %u produced %lld of %lld expected bytes`
+      (`__cstring`+0x7f7, `Common/ChunkCompression.cpp:789`).
+
+    The branch is `b.lt`, i.e. it fires on **under-production** only and does
+    **not** guard over-production. The destination copy (`bl 0x8cfc28`) is
+    bounded by `min(desc.len, remaining)` in both builds, so there is no write
+    past the destination. `[D]` the fix closes the uninitialised-read/leak
+    (STATUS 98), not a memory-corruption write. Every other instruction block in
+    the kext is identical modulo register allocation / relocation constants
+    (the apparent "44-insn inserted copy loop" from the first diff pass was a
+    sequence-alignment artifact; the bounds-checked 8-byte + byte-tail copies
+    and the chunk-header `#6`-shift length checks exist in both builds).
+
+    - **Consequence for the write/OOB hunt [D]:** the decmpfs route yields no
+      write primitive and therefore no path to uid0/root. Its 27.2 fix is the
+      uninit-leak consistency check already reported in STATUS 98.
+    - **Artifacts:** `lab/decmpfs_kext/diff_kext.py`, `diff_text.py`
+      (llvm-objdump block diff), `/tmp/bbcmp.py`, `/tmp/bdiff.py`,
+      `/tmp/funcdiff2.py` (register-normalised basic-block / function diff).
+
+100. **Write/OOB-only audit of the 27.0.1→27.2 kernelcache delta: no write
+     primitive with a root path found [O]/[D].** Full inventory + instruction
+     triage of every changed bundle. Method and results:
+
+     **Method (artifacts under `/tmp/`).**
+     - `/tmp/kextsizes.py` — per-kext `__TEXT_EXEC.__text` size diff. 256 kexts
+       each; total delta **+223316 B**; 81 non-kernel kexts changed. List:
+       `/tmp/kextnames.txt`.
+     - `/tmp/csdiff.py` — added/removed `__cstring` per kext over all changed
+       kexts (`/tmp/kext_strdiff.txt`).
+     - `/tmp/skeldiff.py` — *function-aware mnemonic-skeleton diff* (align
+       functions by mnemonic sequence, then diff insert/delete hunks inside each
+       function). Register renames do not affect mnemonics, so genuine added/
+       removed instructions surface cleanly. Run on apfs, AppleAVE2, IOHIDFamily,
+       IOUSBHostFamily, LIFS, AMFI, SEPKeyStore, IOMobileGraphicsFamily-DCP,
+       usb.cdc.ncm.
+     - `/tmp/guards.py` — extracts only *guard-shaped* insert hunks (a
+       `cmp/ccmp/tbnz/tbz/tst` plus a conditional branch).
+
+     **Decisive negative [O].** Across every guard-shaped insert hunk in every
+     audited kext there is **not one indexed store** (`str/strb/strh/stp …,
+     [xN, xM, lsl #k]`) and **not one copy call** (`memcpy/memmove/bcopy/bzero`).
+     The inserted guards are *exclusively* `compare + branch into a log/return*
+     path. `grep -E 'str.*lsl #|memcpy|memmove|bcopy'` over
+     `/tmp/apfs_guards.txt`, `/tmp/ave2_guards.txt`, `/tmp/usb_guards.txt`,
+     `/tmp/hid_guards.txt` returns **0**. `[D]` the 27.2 delta is a *validation*
+     hardening pass that rejects malformed **lengths/counts/indices before they
+     are used as read bounds or enum values**; it is not a set of writes-past-
+     end fixes. That pattern yields OOB **reads** / DoS, not the controlled
+     kernel write a LPE needs.
+
+     **Concrete added checks (all `[O]`, addresses in B119).**
+     - `com.apple.filesystems.apfs` (app-reachable via file ops) — new bounds
+       reads in the j_key validator/compare: `0xa0dabfc cmp x9,x8; b.lo` +
+       `0xa0dac04 cmp w8,#0x2f; b.hi` (length field `[x3+2]` vs `buf_len-4`);
+       new `ubfx w28,w28,#2,#4; cmp w28,#7; b.hs` (enum bound). Both versions
+       *return a boolean*; the guarded value is a compare length, i.e. an OOB
+       **read**. New `Invalid residency reason %d ino %llu`
+       (`__cstring` 0xfffffff007b58d60) is a log-only consistency check.
+     - `com.apple.driver.AppleAVE2` (video encoder, app-reachable via
+       VideoToolbox) — the largest single hardening set (+71 strings): new
+       bounds checks `[x21+0x510]<8`, `[x21+0x768]<8`, `[x21+0x1888]<6`
+       (`0xfffffff008456678` ff.), plus parameter-set validation
+       (`AVC PPS count is out of range`, `HEVC VPS/SPS/PPS/RPS count is out of
+       range`, `layer_id_in_nuh is out of range`, `log2_max is out of range`,
+       `iRefNum is out of range`, new `AVE_HEVC_CheckVPSExtBounds`,
+       `AVE_Client_Check{MC,LRME}TInfo`). Every insert hunk is a check + log; no
+       indexed store. Reachability is also gated by VideoToolbox's own
+       validation of the app-supplied parameter sets/properties `[I]`.
+     - `com.apple.driver.usb.cdc.ncm` — real power-of-two bound fix for the
+       host-supplied NTB alignment fields (`(v&(v-1))==0 && v>=4`, else clamp 4);
+       **host-controlled, not app-reachable**.
+     - `com.apple.iokit.IOMobileGraphicsFamily-DCP` — `map_block_buf` guard
+       `cmp w2,#0xbc; b.ls` → return `0xe00002c2`; display path, not app-reachable.
+     - `com.apple.driver.AppleSEPKeyStore` (`device state der too big to cache`),
+       `com.apple.driver.AppleMobileFileIntegrity` (DER-entitlement length
+       checks in the *no-entitlement-check* path), `com.apple.driver.RTBuddy`
+       (new `size < UINT32_MAX`, `offset < getLength()`, `count <= UINT8_MAX`
+       asserts), `com.apple.kernel` (net-stack version-bump asserts incl.
+       `size <= sdl->sdl_alen`) — all *assert/log* hardening, none a store guard.
+     - AppleH11ANEInterface (+39772) — power/exclave/pool-refill work
+       (`reserveKernelVA`, `acquireKernelVAReservation`, `ANEPoolRefillMsg`);
+       no new length bound around a store. ASIOKit (+115560) and the DCP/display
+       kexts are likewise reworks, not index→store fixes.
+
+     **Bottom line [O].** No write/OOB in an app-reachable path, and no path to
+     uid0/root, is established by this audit. The only kernel-touching primitive
+     on the device remains the read/info-leak of STATUS 98. Further diff-mining
+     has hit diminishing returns; a write primitive, if it exists in 27.0.1,
+     did not leave an obvious bounds-check fingerprint in the 27.2 delta.
+
+     **Tools (reusable):** `/tmp/skeldiff.py`, `/tmp/guards.py`, `/tmp/csdiff.py`,
+     `/tmp/kextsizes.py`, `/tmp/findstr.py` (cstring→xref), `/tmp/dump.py`
+     (VA-range disasm).
+
+101. **Direct audit of the 27.0.1 main-kernel syscall surface + first-ever
+     `com.apple.kernel.__text` skeleton diff: no write/OOB with a root path
+     found [O]/[D].** STATUS 100 had skeleton-diffed the *kexts* only; the main
+     kernel (`com.apple.kernel`), which holds every BSD syscall implementation,
+     had never been diffed. This item closes that gap and audits the live
+     syscall/ioctl reachable surface directly.
+
+     **Copy-primitive anchors (A446 `27.0.1`, `[O]`).** Identified empirically
+     by disassembling consumers whose argument roles are unambiguous:
+     - `copyin  = 0xfffffff00a3acec0` (416 `bl` callers; `x0`=user src,
+       `x1`=kernel dst, `x2`=len; validates `[curproc+0x10]/[+0x18]`).
+       Confirmed via `proc_info` call site `mov x1,sp; mov w2,#0x40; bl
+       0xa3acec0`.
+     - `copyout = 0xfffffff00a3ada3c` (540 callers).
+     - `copyinstr = 0xfffffff00a3ad8b0` (44 callers).
+     - B119 `27.2`: `copyin 0xfffffff00a3edb14` (416), `copyout
+       0xfffffff00a3ee690` (538), `copyinstr 0xfffffff00a3ee504` (44) — same
+       caller counts/ordering, so the anchors transfer across builds.
+
+     **`copyin`-into-stack audit — negative `[O]`.** Classified all 416
+     `bl copyin` sites by destination provenance (`/tmp/kscan2.py`,
+     `/tmp/kclamp.py`, `/tmp/kdst.py`). 290 have a stack/fp destination; only
+     **25** of those carry a non-constant length, and every one resolves to a
+     fixed width, an immediate+branch clamp, or a `csel` min-clamp. Examples:
+     `sysctl` (`0xa7667b4`) clamps `namelen` to 2..12 (`CTL_MAXNAME`) before
+     `lsl x2,x8,#2` into a 0x30 stack buffer; `proc_info` (`0xa7ea40c`)
+     requires user size == 0x40 then copies a fixed 0x40; `0xa7973d8`
+     `csel x2,x2,#8,lo`; `0xa6f95f8` `csel w2,w20,#0x18,lo`; `0xa52f3fc`
+     bounds `x20 <= 15` into a 0x80 buffer; `0xa469300` `cmp w2,#0x50; b.hi`;
+     `0xa52c644` `cmp x19,#0x3c; b.hi`. **No unbounded stack-destination
+     `copyin` exists.** (`[O]`; note the 48 "mem" and 15 "reg" dst classes are
+     heap/pool destinations reached through a pointer, not raw user length into
+     a fixed object.)
+
+     **Main-kernel skeleton diff (`/tmp/kskeldiff.py` → `/tmp/sk_kernel.txt`).**
+     A446 `__text` base `0xfffffff00a1f1000` (9 027 704 B, 22 633 funcs) vs B119
+     base `0xfffffff00a231000` (9 031 108 B, 22 662 funcs): **356 changed
+     function blocks**, 722 inserted store lines, 329 inserted `bl` lines.
+     Exactly **one** inserted *indexed-register* store:
+     `B119 0xfffffff00a9da210: str w20, [x28, x8]` (preceded by new
+     `sbfiz x8, x22, #3, #0x20`).
+
+     **That single indexed-store insert is a compiler artifact, not a new store
+     or a bounds check `[O]`.** The A446 counterpart already stores the same
+     pair: A446 `0xa99612c-0xa996134` = `ldr w9,[x8,#4]; and w9,w9,#0xffffffe0;
+     stp w20, w9, [x8]`. B119 splits the one `stp` into
+     `sbfiz x8,x22,#3,#0x20; str w20,[x28,x8]` + `…; str w9,[x8,#4]` at the
+     *same* address `x8 = x28 + x22*8`. The loop bound is identical in both
+     builds: `cmp x21, x22; b.ne` with `x22` starting at 0, so the store targets
+     entries `0..x21-1` only. No overrun.
+
+     **Reachability cross-reference (`/tmp/kreach.py`).** Built the 1-hop `bl`
+     closure of all 441 `ipsw kernel syscall` handlers, then matched the 356
+     changed functions: **22 are syscall-reachable** (handler, within a handler
+     body, or a direct callee). Every store-adding member of that set is a
+     feature/refactor change, not a bounds-check-added-guarding-a-store:
+     - `csops` body `0xa74b788` (+2 `str`) — adds a task/port lookup + asserts;
+       the added `bl copyout` is a new 8-byte *out* copy on a validated path.
+     - `os_fault_with_payload` `0xa738134` — adds an `ENOTSUP`/`EINVAL`
+       error-code mapping and a refcount `ldaddh`; no index arithmetic.
+     - `getpeername` region `0xa7d36b4`, `rename` region `0xa42b350`,
+       `posix_spawn` `0xa72fd08`, `necp_client_action` region `0xa52a0dc`,
+       `fsctl` `0xa42f958`, `sigaction` `0xa758078`, `proc_uuid_policy`
+       `0xa8066d4` — added logging/telemetry, extra argument saves, or a
+       `str xzr` *missing-initialization* fix; none adds an index/len guard in
+       front of an existing store.
+     Across the whole delta only **one** function adds any copy-primitive call
+     (`csops`, a `copyout`), and **zero** functions add a store with a
+     user-derived index lacking a guard.
+
+     **Operand-aware pass and its blind spot (`/tmp/kskeldiff2.py`).** The
+     skeleton diff compares *mnemonics only*, so a fix that merely changes a
+     bound constant (`mov w2,#0x40` → `#0x80`) is invisible. Re-ran the diff on
+     mnemonics **+ operands** for the 17 reachable changed functions
+     (`/tmp/focus_diff.txt`): 10899 differing-operand lines, but after filtering
+     to actual constant deltas the differences are dominated by PC-relative
+     branch targets, `adrp` pages, `bl` targets (all relocated by the base
+     shift/data reordering), and `sp`/`fp` frame offsets. No isolated
+     length/bound-constant change was found. `[D]` no OOB-write fix is present
+     in the app-reachable 27.2 delta.
+
+     **Bottom line [O].** Neither the live syscall surface (`copyin`/`copyout`
+     destinations) nor the first-ever main-kernel 27.0.1→27.2 diff yields a
+     memory-corruption **write**/OOB, and no path to uid0/root is established.
+     The lone write-shaped diff artifact is provably a `stp`→`str` codegen
+     split. The only kernel-touching primitive on the device remains the
+     read/info-leak of STATUS 98. Consistent with STATUS 100, further
+     diff-mining has hit diminishing returns; a 27.0.1 write primitive, if it
+     exists, did not leave a bounds-check fingerprint in the 27.2 delta.
+
+     **Tools (reusable).** `/tmp/kscan.py`, `/tmp/kscan2.py`, `/tmp/kanalyze.py`,
+     `/tmp/kclamp.py`, `/tmp/kdst.py`, `/tmp/kctx.py` (call-site context),
+     `/tmp/kstore.py` (indexed-store heuristic), `/tmp/blhist.py` (`bl`-target
+     histogram), `/tmp/kcopyaddr.py` (locate copy primitives by caller count),
+     `/tmp/kskeldiff.py` (main-kernel skeleton diff), `/tmp/kskeldiff2.py`
+     (operand-aware focused diff), `/tmp/kfilter.py` (write/OOB-shape filter),
+     `/tmp/kreach.py` (syscall-reachability cross-reference), `/tmp/kdump.py`
+     (VA-range disassembler).
+
+102. **Completed the kext coverage gap: skeleton-diffed *all 81* changed kexts
+     (STATUS 100 had diffed ~12): still no write/OOB [O]/[D].** STATUS 100
+     listed 81 non-kernel kexts as changed but only ran `/tmp/skeldiff.py` on
+     ~12 of them. Ran it on **all 81** (outputs `/tmp/skall/<kext>.txt`), then
+     filtered every file for (a) inserted **indexed-register stores**
+     (`str/strb/strh/stur/… [xN, xM{, lsl #k|uxtw}]`), (b) inserted stores whose
+     address carries an `lsl #`, and (c) inserted `bl`. Result:
+
+     - Inserted indexed stores across all 81 kexts total **9**, in 6 kexts, and
+       every one is masked, loop-bounded, or a sequence-alignment artifact:
+       `FairPlayIOKit` (`str wzr,[x5,w12,uxtw #2]` with `w12 = w10 & 0x7f`;
+       `str w14,[x5,(w9+0x1dc)&0x1fc]`; `str w9,[x5,x13,lsl #2]` with
+       `cmp x13,#0x2c; b.ne`) — a bulk inlined crypto/key-schedule block;
+       `ASIOKit` (`strb w8,[x22,w9,uxtw]`, a big-endian 32-bit field store;
+       `str xzr,[x11,x17,lsl #3]`, struct-array zeroing) ; `apfs`
+       (`strh w11,[x9,x10]` inside a `cmp x26,#1; b.hi` loop) ; `RTBuddy`
+       (`str q0,[x9,x8]`, a 0x400-byte `subs …; b.ne` zeroing loop) ;
+       `DiskImages.UDIFDiskImage` and `AppleFSCompressionTypeZlib` — the *same*
+       inserted 8-byte+byte-tail copy loop (`ldr x16,[x14,x12];
+       str x16,[x11,x12]` guarded by `cmp x8,x12; b.lo` / `cmp x13,x12;
+       b.lo`), appearing byte-identically in two unrelated kexts, i.e. the
+       known sequence-alignment artifact (STATUS 99), not a real store; it is
+       guarded regardless.
+     - No other kext adds an indexed store. No inserted hunk anywhere adds a
+       store with a user-derived index lacking a guard, and none adds a
+       `memcpy/memmove/bcopy/bzero` call in front of an existing store.
+
+     **Bottom line [O].** Extending the 27.0.1→27.2 audit to the full changed
+     kext set does not change the conclusion of STATUS 100/101: no memory-
+     corruption **write**/OOB in an app-reachable path, and no path to
+     uid0/root, is established. The only kernel-touching primitive on the device
+     remains the read/info-leak of STATUS 98.
+
+     **Tools (reusable).** `/tmp/skeldiff.py` (per-kext skeleton diff),
+     `/tmp/skall/` (its outputs for all 81 changed kexts).
+
+103. **Mach-trap + MIG (mach_msg dispatch) surface audit — no write/OOB [O]/[D].**
+     STATUS 101's reachability analysis covered the 441 BSD syscall handlers
+     only; the *other* kernel entry surface an app reaches via `mach_msg` —
+     the mach trap table and the MIG subsystem routines — was untouched. This
+     item audits it for write/OOB with a root path.
+
+     **Table parity [O].** `ipsw kernel mach` / `ipsw kernel mig` on both
+     builds:
+     - mach trap table `0xfffffff007bf4018`: **128 traps in both**, no
+       added/removed/renamed entry (`kern_invalid` slots unchanged). Trap set
+       is the usual `mach_vm_*`, `mach_port_*`, `mach_msg`/`mach_msg2`,
+       `task_{for,name_for}_pid`, `thread_*`, `semaphore_*`, `macx_*`.
+     - MIG subsystem: **358 routine entries in both**, no added/removed/renamed
+       routine and **no changed MIG stub**. A changed stub would have surfaced
+       as a `HANDLER:` hit in the cross-reference below; none did. So no new
+       serialization path and no modified message-copy glue.
+
+     **Reachability cross-reference (`/tmp/kreachem.py`).** Built the 1-hop
+     `bl` closure of all 435 mach-trap + MIG entries using **real function
+     boundaries** (union of mach/mig handler starts, all 441 syscall handler
+     starts, and all changed-func starts from `/tmp/sk_kernel.txt`): 653
+     targets. Matching the 356 changed main-kernel functions yields **9
+     mach/MIG-reachable**, of which only **4** carry any positive
+     write/branch/copy score, and every one is a feature refactor or an
+     assert-hardening, **not** a write/OOB fix:
+     - `0xa284098` (reachable via `task_restartable_subsystem`): adds
+       `mov w8,#0xff; strb w8,[x19,#0x5cc]` and `and w8,w8,#0xfdffffff` —
+       fixed-offset task-field init + a flag bit clear. No index, no user
+       length.
+     - `0xa214fe4` (reachable via `mach_generate_activity_id`/`mach_msg2`):
+       adds overflow-safe `ubfiz x8,x2,#4,#0x20; add x8,x8,#0x10` and
+       `brk #0xbffc` invariant panics on the zero path. This is *hardening*
+       (panic on invariant breach) plus a saturating address computation;
+       **no store** is added.
+     - `0xa22323c` (callee of `_Xmach_port_dnrequest_info`): reorders a list
+       walk's exit test — A446 tests `x10+0x20 > x11` at the loop tail, B119
+       hoists `cmp x12,x10; b.ls` before the body and inits `mov w21,#0`.
+       Same loop bound, **no store**.
+     - `0xa281eb8` (reachable via `thread_set_x86_64_compat`): feature-flag
+       `csel`/`and w8,w23,w8` selects. No indexed store.
+
+     **Bottom line [O].** The mach-trap and MIG dispatch surface carries no
+     27.0.1→27.2 write/OOB fix reachable from the sandbox; the routine and trap
+     sets are identical across builds, and the only changed reachable code is
+     refactor/assert. Combined with STATUS 100–102 this exhausts the
+     diff-driven writable surface: neither the BSD syscall surface, the
+     mach/MIG surface, the main kernel, nor any of the 81 changed kexts yields
+     a memory-corruption **write**/OOB with a root path. The only
+     kernel-touching primitive on the device remains the read/info-leak of
+     STATUS 98.
+
+     **Tools (reusable).** `/tmp/kreachem.py` (mach/MIG reachability
+     cross-reference), `/tmp/mach_24A446.txt`, `/tmp/mach_24B119.txt`,
+     `/tmp/mig_24A446.txt`, `/tmp/mig_24B119.txt` (table dumps).
+
+104. **First cut at a diff-independent write hunt (alloc-size vs copy-size
+     asymmetry, i.e. undersized-allocation / integer-overflow write): no true
+     positive, but the heuristic has poor recall and is inconclusive [D].**
+     With the diff surface exhausted (STATUS 100–103), the next class of
+     write/OOB is the classic *undersized allocation*: allocate `count*stride`
+     with a 32-bit-truncated (or otherwise wrong) size, then `copyin`/`memcpy`
+     the untruncated logical size into it. Built `/tmp/kovf.py`: disassemble
+     A446 main-kernel `__text` (2 247 734 insns), and for every `bl copyin`
+     site trace the destination (x1) back to a preceding `bl` return and
+     compare the *allocator* size argument against the *copyin* length (x2).
+
+     Result: the trace reaches an "allocator + size" only for **11** of 416
+     copyin sites, and every one is a false positive — the traced callees
+     `0xfffffff00a244988` / `0xfffffff00a24541c` are pointer-returning helpers
+     (`add x0,x0,#0xe68`, `+0x930`), not size-taking allocators, and the
+     `0xa24541c` sites use a **constant** length (`mov w2,#0x408`). No
+     alloc/copy mismatch is found, but the low reach (11/416) means the result
+     is **inconclusive** rather than negative: the real allocators
+     (`kalloc`/`kalloc_type`/`kheap_alloc`) are not resolvable from the offline
+     symbol table (it carries only MIG/trap/vtable names), and in practice the
+     alloc result is stored to a local and reloaded before use, which this
+     syntactic tracer does not follow. A credible version of this hunt needs
+     real dataflow (SSA) over ~2.2M insns — a substantial build, not a quick
+     filter. Recorded so the negative/positive status is not overclaimed.
+
+     **Tools.** `/tmp/kovf.py` (alloc/copy-mismatch first cut).
+
+105. **The decmpfs write-pairing hunt is NEGATIVE: the 27.0.1→27.2 change to
+     AppleFSCompressionTypeZlib is exactly ONE new check (under-production),
+     and it guards a *read*, not a write [O].** Followed up the STATUS 98
+     vector (already proven app-reachable) by diffing the two kexts at the
+     string-reference and instruction level. This is the closest thing to a
+     definitive answer the offline tooling can give for this path.
+
+     **Decisive evidence — the only new log string [O].** Parsed both
+     `__cstring` sections (A446 at `0xfffffff007438f18`, B119 at
+     `0xfffffff00743c680`) and scanned every `adrp`/`add` pair in each
+     `__text` for references to them (A446: **70** refs, B119: **71** refs).
+     The complete referenced-message sets are identical **except one**:
+
+     - B119 refs `"%s:%d: chunk %u produced %lld of %lld expected bytes"`
+       (B119 `0x88fc390`, log line `0x273`), which does **not exist** in A446.
+     - Every other message (unknown type4 flags / add overflow / invalid
+       offset / expected chunk count / expected size / vecTotal too big /
+       decmpSize too big / invalid zlib header / …) is present in **both**.
+
+     So the semantic delta between the vulnerable and fixed kext is exactly
+     this one check. It logs "produced vs expected" and (per STATUS 99) the
+     branch is `cmp produced,expected; b.lt` — i.e. **under-production only**.
+     There is no over-production guard and no added/removed write clamp.
+
+     **Write sites in the path are bounded [O]/[D].** Reversed the two
+     functions that perform the actual stores (A446 unless noted):
+     - *Descriptor-table build* (parser `0x88ce660`): allocates
+       `(w21<<4)+0x10` (`0x88ce7ec`–`0x88ce80c`) and stores
+       `str x11,[x23+x8*16+8]` / `str x14,[x23+x8*16]`. The index `x8` is
+       materialised only as `0`/`1` in both builds (identical
+       `add x8,#1; sub x8,x3,#1` no-op idiom at A446 `0x88ce95c`/B119
+       `0x88fbde4`), and the allocation `(count<<4)+0x10` always provides
+       `count+1` slots; even the generous reading `x8 == chunk index ≤ w21`
+       stays in-bounds. No OOB.
+     - *Chunk scatter, single-chunk* (`0x88cf460`): `memcpy(dst=x21,
+       src=desc[x26], len=min(desc.len, w25))` — length clamped by `csel`
+       to the remaining output size.
+     - *Chunk scatter, multi-chunk* (`0x88cf89c`): work buffer realloc'd to
+       `declaredSize` with a `cmp x22,#0x100000000; b.lt` overflow guard
+       (`0x88cf688`), `decode()` gets `dstlen = capacity ≥ declaredSize`, and
+       the scatter `memcpy` length is `min(desc.len, producedRemaining)`.
+     - *zlib decode* (`0x88c8adc`, codec `0x205`): stores the destination as
+       a **signed end pointer** `end = dst + dstlen` (`0x88c8b70`, with a
+       `tst/tbnz` overflow poison) into the stream struct — the standard
+       bounded `avail_out`. Output cannot exceed `dstlen`.
+     Over-production therefore cannot overrun: the decoder stops at
+     `dstlen`, and if more is declared than produced the new check now
+     errors instead of returning stale pages.
+
+     **Caveats (honest).** (a) B119 *inlines* the former separate decompress
+     function (`0x88cf208`) into the parser, so the normalized instruction
+     diff is heavily polluted by code motion; the string-reference diff
+     above is the robust signal and cannot be hidden by reordering. (b) A
+     pure bounds clamp need not emit a log string, so "one new string" alone
+     is not airtight — but no clamp/`csel`/`b` was added at any of the four
+     store sites, and the store-site logic is byte-identical across builds.
+     (c) The codec id is attacker-selectable from the decmpfs header, so the
+     *other* decoders (`0x100`, `0x101`, `0x600`–`0x602`, `0x700`–`0x702`,
+     `0x801/0x802`, `0x891`, `0x8a1`, `0x900/0x901`, `0xa18`, via dispatcher
+     `0x88cdd18`) each bound writes by `dstlen` themselves; none of them is
+     touched by the 27.2 fix.
+
+     **Bottom line [O]/[D].** The decmpfs chunk path yields **no memory-
+     corruption write/OOB paired with the STATUS 98 read vector**. The
+     27.2 fix is a read-info-leak fix only. A write bug here would have to
+     be (i) unfixed in 27.2 and (ii) in one of the non-zlib decoders — a
+     separate hypothesis, not part of this vector.
+
+     **Tools (reusable).** `lab/decmpfs_kext/{A446,B119}/…TypeZlib`,
+     `/tmp/zlib_A446.txt`, `/tmp/zlib_B119.txt` (full objdump),
+     `/tmp/parser_diff.txt` (A446↔B119 parser region diff).
+
+106. **The IOSurface user-client surface yields no write/OOB: dispatch decoded
+     end-to-end, every copy primitive in the kext located and bounded, all
+     60 selectors audited [O]/[D].**
+     Triggered by the question "is there an undersized-declared-output or a
+     copy-length/guard mismatch reachable from the sandbox?" — answer: no.
+
+     **Dispatch chain, fully decoded [O].**
+     - `IOSurfaceRootUserClient::externalMethod` (`0x9c65768`, 12 insns)
+       loads `UC+0x127` bit0; select full table `0x8077620` vs gpu-restricted
+       `0x8077f80`, then tail-calls dispatcher stub `0x9c7024c` with
+       `x3=table, w4=0x3c (60), x5=this, x6=0`. Our app holds no IOSurface
+       entitlement, so **the full 60-selector table is live** — device-
+       confirmed earlier.
+     - `0x9c7024c` is an `__auth_stubs` trampoline:
+       `adrp x17,#0x807b000; add x17,x17,#0x170; ldr x16,[x17]; braa x16,x17`
+       — i.e. an `__auth_got` slot, not a direct branch. **Rebase solved [O]:**
+       the chained-fixup rebase base is `0xfffffff007004000` and the target is
+       `base + (slot & 0xFFFFFFFF)`. A brute force over all 148 `__auth_got`
+       slots lands 148/148 on `bti c`/`pacibsp` prologues; slot 58 →
+       **dispatcher `0xfffffff00a9d0774`** (`com.apple.kernel`), correcting an
+       earlier miscomputed `0xa9cc774`.
+     - Dispatcher `0xfffffff00a9d0774` (139 insns) [O]: entry stride **0x28**
+       (40 B = `selector*5*8`), `cmp x8,x4; b.ls BadArgument` ⇒ selector must
+       be `< count`. Field map (matches `tab.py`): `+0x08` sIn `+0x0c` stIn
+       `+0x10` sOut `+0x14` stOut `+0x18` flag byte `+0x20` privilege/entitlement
+       string ptr.
+     - **Exact-size enforcement [O]:** each declared size is checked unless the
+       field is `0xFFFFFFFF` (`-1` = any):
+         * stIn (`+0xc`) must equal the input descriptor length (args+0x40
+           vtable[0xb0]), or, when that descriptor is null, `args+0x38`
+           `structureInputSize`;
+         * stOut (`+0x14`) must equal the output descriptor length
+           (args+0x68), or, when null, `args+0x60` `structureOutputSize`;
+         * sIn (`+0x08`) must equal `args+0x28`; sOut (`+0x10`) `args+0x50`.
+       ⇒ declared sizes are required to match the actual dispatch sizes, and
+       the kernel output buffer is exactly **stOut**. **This closes the
+       undersized-declared-output class for every fixed-stOut IOSurface
+       selector [O].**
+     - Variable-stOut (`-1`) selectors self-check [O]: sel10 worker
+       `0x9c62e90` does `cmp x26,x8; b.ls` at `0x9c63010` (x26 = len+0xc,
+       x8 = `*outSize`) before `memcpy(out+0xc, src, len)` at `0x9c63084`,
+       then sets `*outSize = len+0xc`. sel26/sel51 bounded per prior reading;
+       sel30 is entitlement-gated (`UC+0x122`) hence unreachable; sel49
+       requires a never-set `args+0x78`.
+
+     **Exhaustive copy-primitive sweep of the whole kext [O].**
+     `/tmp/copysweep.py` scans every `bl` to the kext's copy primitives
+     (memcpy `0x9c705dc`, memset `0x9c704ec`, and the alloc/OSData helpers).
+     In the IOSurfaceRoot worker region `0x9c60000–0x9c66000` the **only**
+     memcpy is `0x9c63084` (guarded, above); the **only** memset is inside
+     `0x9c52afc` (`memset(out,0,0xc68)`, matching stOut=0xc68=3176). Every
+     other path uses `OSData::withBytes` copy-in from user input (length =
+     declared inputSize, bounded) or fixed-offset scalar writes.
+
+     **Per-selector handler/worker audits, all clean [O]/[D].**
+     - sel0/2/4/6/7 route output through the bounds-checked `0x9c52afc` /
+       `0x9c4b090`.
+     - sel3 (`0x9c47874`) writes 4 B (`str w8,[x21]`; stOut=4).
+     - sel8/11 fixed scalar; sel13 offsets ≤0x24 (stOut=40); sel27/28
+       (stOut=160) fixed offsets.
+     - sel47/48 (`0x9c60534`/`0x9c6064c`) copy exactly the declared inputSize
+       into an OSData — **no `-0xc` underflow**; verified the length used is
+       the descriptor/declared size, then set on the object.
+     - sel9/10/26/54 require `inputSize >= 0xd`, above any header underflow.
+     - `IOExternalMethodArguments` layout confirmed [O] from `0xa9ce87c`:
+       `+0x20` scalarInput `+0x28` count `+0x30` structureInput `+0x38` inSize
+       `+0x40` inDescriptor `+0x48` scalarOutput `+0x50` count `+0x58`
+       structureOutput `+0x60` outSize `+0x68` outDescriptor `+0x78` unknown
+       (zero/never-set).
+
+     **Bottom line [O]/[D].** The IOSurface user-client attack surface — all
+     60 selectors plus the shared copy helpers — presents **no memory-
+     corruption write/OOB** reachable from the sandbox. The declared-size
+     dispatcher removes the undersized-output class outright, the single
+     variable-size selector is guarded, and an exhaustive primitive sweep
+     finds only one memcpy and one memset, both bounded.
+
+     **Honest limit.** The audit is exhaustive over the IOSurfaceRoot user
+     client and its worker region; it does not cover IOSurface *shared-memory*
+     page-table aliasing (a separate surface with a different reachability
+     story), which is not in the reached-service set for this app.
+
+     **Tools (reusable).** `/tmp/tab.py` (2022 dispatch-table scanner; field
+     map +0x08/+0xc/+0x10/+0x14/+0x18/+0x20; `BASE=0xFFFF_FFF0_0700_4000`,
+     `dec = BASE + (v & 0xFFFFFFFF)`), `/tmp/copysweep.py` (whole-kext
+     `bl`→copy-primitive sweep; must mask capstone imm with
+     `& 0xFFFFFFFFFFFFFFFF`), `/tmp/iosurf_audit.py`, `/tmp/off_scan.py`,
+     `/tmp/strva.py`, `/tmp/stubres.py`; `lab/kc/func_dump.py`,
+     `lab/kc/funcstarts.py`, `lab/kc/method_table.py`.
+
+107. **IOMobileFramebuffer user-client layer is clean; the DCP `map_block_buf`
+     "new bounds check" lead is a FALSE POSITIVE (the check already existed in
+     27.0.1).**
+
+     **(A) IOMobileFramebufferUserClient — same dispatcher, defensive handlers
+     [O]/[D].**
+     - Class `IOMobileFramebuffer` is defined in `com.apple.iokit.IOMobileGraphicsFamily`
+       (`__cstring` `0x786517d`), so both the user client and the provider
+       methods live in this kext.
+     - User-client vtable `0x8031e68`: **slot 185 = classic
+       getTargetAndMethodForIndex (`0xa9c13a0`), slot 186 = externalMethod
+       (`0x9ac8d60`), slot 187 = init (`0x9ac6dfc`)** [O] (same slot mapping as
+       IOSurfaceRootUserClient; contributors 0xa9c13xx are in com.apple.kernel).
+     - `externalMethod` (`0x9ac8d60`) pre-checks the provider via
+       `[this+0xd8]` vtable `+0x5c0`, then tail-calls `0x9ae2db0` →
+       `__auth_got` slot `0x8038a00` → **dispatcher `0xfffffff00a9d0774`**
+       (identical to IOSurface's) [O].
+     - Dispatch table `0x8032560`, **101 entries**, 40-byte stride [O]. Because
+       the dispatcher is the shared generic one, **its exact-size enforcement
+       applies verbatim**: fixed stIn (`+0xc`) must equal the input descriptor
+       length / `structureInputSize`; fixed stOut (`+0x14`) must equal the
+       output descriptor length / `structureOutputSize`; sIn/sOut must equal
+       the scalar counts; `-1` = any; null-fn entries return `0xe00002ea`;
+       per-selector entitlement string at entry `+0x20` is enforced. The kernel
+       output buffer is therefore exactly the declared stOut [O].
+     - All `-1` (variable-size) handlers self-validate before forwarding [O]:
+       sel68 (`0x9ac9c84`) requires `scalarInputCount==0x11`; sel78
+       (`0x9ac96e4`) requires `scalarInputCount>=2`; sel79 (`0x9ac97dc`);
+       sel85 (`0x9ac98b8`) requires count>=2; sel86 (`0x9ac9b04`) requires
+       `structureInputSize==0x48`; sel99 (`0x9ac9bf4`) `==0x10`; sel100
+       (`0x9ac9b94`) `==0x10`. Fixed-stOut handlers (24/27/29/42/54/74)
+       forward to the provider vtable; sel73 (`0x9aca610`) is a
+       **bounds-checked** array index (`cmp w1,#0xb; b.ls` before `w1*0xb0`).
+     - **Whole-kext copy sweep [O]:** resolved all 181 `__auth_stubs`
+       (180 distinct) via rebase base `0xfffffff007004000`. Kernel memmove/memcpy
+       = `0xfffffff00aa84d30`, memset = `0xfffffff00aa84ee0`. In the IMF kext
+       there is **exactly ONE raw memcpy call** (`0x9ac634c`, inside the large
+       function starting `0x9abf484`) and **ZERO memset calls**. The memcpy's
+       dest/src come from object methods (`vtable+0x38`) and its length from
+       another object method (`vtable+0x68`) — not a raw user length [D].
+       Everywhere else copying is via OSData/object methods with declared
+       lengths. No direct `copyin`/`copyout` in the kext.
+     **Bottom line:** the IOMobileFramebuffer user-client surface presents no
+     memory-corruption write/OOB reachable from the sandbox [O]/[D].
+
+     **(B) DCP `map_block_buf` lead — NEGATIVE [O].** Triggered by the
+     A446→B119 diff of `com.apple.iokit.IOMobileGraphicsFamily-DCP`, which
+     *added* 17 cstrings including the whole `map_block_buf: pbt=...` error
+     family and `set_block: map_block_buf failed ...`, and a "too small" bound
+     message — the classic signature of a fixed OOB. It is not.
+     - The guarded code is: look up a block entry by id (`0x9afcea0`), read
+       `addr_offs = entry[+4]` (u16) and `size_offs = entry[+6]` (u16), compute
+       `need = max(addr_offs+8, size_offs+4)`, and only if
+       `block_size >= need` perform `ldr x,[block+addr_offs]` (u64) and
+       `ldr w,[block+size_offs]` (u32). These are **reads**, not writes.
+     - **The identical check is present in 27.0.1 [O].** A446 function
+       `0xfffffff009a99924` (its `map_block_buf`-equivalent) contains:
+       `ldrh w8,[x11,#6] / ldrh w9,[x11,#4] / add x10,x9,#8 / add x11,x8,#4 /
+        cmp x10,x11 / csel x10,x10,x11,hi / cmp x26,x10 / b.lo <error>` then
+       the two bounded reads. B119 (`map_block_buf`, `0xfffffff009ad68f8`) is
+       the same sequence with the two registers swapped and the error path
+       expanded to add the log string (`b.hs <proceed>` + `bl 0x9afc700`).
+       The A446→B119 delta is **refactor + logging only**; the guarded accesses
+       and the bound are byte-for-byte equivalent [O]. (Diff also shows 860→860
+       functions and only cstring/site-id changes: `site.A441/A442/A444` →
+       `site.A491/A492/A494`, plus `AppleDCPLinkService` hibernate logs.)
+     - Conclusion: the 27.2 DCP change is not a security fix for this path; no
+       OOB here in either build. Recorded as a **negative** to avoid re-chasing.
+
+     **Honest limit.** (A) covers the user client + its worker region; the
+     provider methods (also in this kext) are only covered by the single-memcpy
+     whole-kext sweep, not a line-by-line audit. (B) covers only the
+     `map_block_buf`/`set_block` delta; other 27.2 DCP edits (site-arg
+     protocol, link-service) were not audited for memory-safety.
+
+     **Tools (reusable).** `/tmp/dz2.py <kernelcache> <va> [n]` (file-parameterized
+     raw disassembler with adrp+add cstring annotation), `/tmp/xref.py`
+     (`KC.xref(lo,hi,targets)`), `/tmp/kext_stubs.py` (`stubs(kext)`→dict,
+     `rd`), `lab/kext_func_diff.py`, `lab/kc/funcstarts.py` (`decode`).
+
+108. **AGXAccelerator / IOGPU user-client layer: custom (non-generic) dispatch
+     with in-range selector checks; no unbounded user-length copy into kernel
+     memory found. Negative for the write/OOB hunt (with stated limits).**
+
+     (Fourth and last app-reachable service. Context: `AGXAccelerator` opens
+     only at connection type 1 — type 0 returns `0xe00002c7`
+     [O, results/iokit_surface_map_2026-10-28.txt]. The user-client class is
+     `AGXDeviceUserClient` in `com.apple.AGXG14P` (`__cstring` `0x7119d28`),
+     object size `0x138`; its superclass is `IOGPUDeviceUserClient` in
+     `com.apple.iokit.IOGPUFamily`.)
+
+     **(A) Dispatch is NOT the shared generic dispatcher [O].** No
+     `__auth_stub` in either `com.apple.AGXG14P` (418 stubs) or
+     `com.apple.iokit.IOGPUFamily` (220 stubs) targets `0xfffffff00a9d0774`,
+     so the 2022 exact-size dispatcher (and its output-buffer sizing) does
+     **not** apply here. Instead IOGPU/AGX use a classic
+     `getTargetAndMethodForIndex` returning a 24-byte (`0x18`)
+     `IOExternalMethod`-shaped record, and every selector is bounds-checked:
+     - `0xfffffff0099702ac` (IOGPUFamily): `cmp w2, #0xd ; b.hi <ret 0>` then
+       `umull x9, w2, #0x18` with a sign-extension guard
+       (`cmp x9, w9, sxtw`), selecting table `0x7ff9720` (when bit0 of
+       `[this+0x103]` is set) or `0x7ff9870`. Both tables have **14** entries,
+       all `IOGPUFamily` functions `0x996f548..0x996fd18` [O].
+     - `0xfffffff0099701f4` (IOGPUFamily): gate `ldrb [x0,#0x100]`, then
+       `cmp w1, #0x37 ; b.hi`, index `w1*0x18`, tables `0x7ff81e0` /
+       `0x7ff8ca0`; tail-calls `[x8+0x550]`. Table `0x7ff8ca0` is **56**
+       `IOGPUFamily` handlers `0x996d348..0x996f52c` [O].
+     Selector is therefore always in-range in both paths; no OOB
+     function-pointer index exists on this surface.
+
+     **(B) Copy-primitive inventory (strong negative) [O].** Resolved every
+     `__auth_stubs` entry via rebase base `0xfffffff007004000` and mapped the
+     kernel copy primitives (memmove/memcpy `0xaa84d30`, memset `0xaa84ee0`,
+     copyin `0xa3acec0`, copyout `0xa3ada3c`, copyinstr `0xa3ad8b0`):
+     - `com.apple.AGXG14P`: only **4** primitive stubs — memset (`0x8226cac`),
+       copyout (`0x8226cec`), memcpy/memmove (`0x8226ddc`, `0x8226dec`).
+       **No `copyin` stub at all.** 95 direct call sites; the ones inspected
+       are fixed-length or object-method-driven (e.g. `0x81aee38` allocates a
+       fixed 0x50 object and copies fixed fields; the lone AGX `copyout`
+       `0x81ae5a8`, inside method `0x81adfd0`, takes its length
+       `w2 = [sp,#0x40]` from a device-method return and writes to a user
+       pointer — an outbound-copy direction, not a kernel write).
+     - `com.apple.iokit.IOGPUFamily`: **4** primitive stubs — memset
+       (`0x99aa9e0`), copyin (`0x99aaa30`), copyout (`0x99aaa40`), memcpy
+       (`0x99aab30`). 24 direct call sites. Every `copyin` site is
+       size-gated before it runs [O]:
+       * `0x996f548`: rejects unless input size ∈ `[0x30,0x40]`
+         (`sub x8,x2,#0x41 / cmn x8,#0x11 / b.lo`), then `copyin` into a
+         **0x40-byte** stack buffer — bounded.
+       * `0x996f6d4`: rejects unless size ≤ `0x100`, then `copyin` of
+         `size*4` (≤ `0x400`) into a **0x410** frame — bounded.
+       * `0x996f790`: rejects unless size ≤ `0x100`, then `copyin` of
+         `size*8` (≤ `0x800`) into a **0x810** frame — bounded.
+       * `0x996f674`: `copyin` of a fixed 8 bytes, then `copyout` of a fixed
+         8 bytes.
+       No unbounded or user-length `copyin` exists in either kext.
+
+     **(C) AGX method `0x81adfd0` [O].** Receives a 0x48-byte input struct at
+     `x1`, checks the selector word `[x1] <= 0xc`, snapshots 0x48 bytes to the
+     stack, re-checks a sub-selector `== 0xb`, and writes to a 0x48-byte
+     output struct at fixed offsets (`+0x44`, `+0x34`…). All offsets are
+     constants; no variable-length write observed.
+
+     **Bottom line.** The AGXAccelerator / IOGPU user-client surface presents
+     **no memory-corruption write/OOB reachable from the sandbox that I can
+     demonstrate** [O]/[D]. Combined with STATUS 106 (IOSurface) and 107
+     (IOMobileFramebuffer), all four app-reachable IOKit services are negative
+     for the write hunt.
+
+     **Honest limits.** Not every one of the 56 + 14 handlers was audited
+     line-by-line; (B) covers only *direct* calls to the four copy primitives,
+     not indirect/vtable copies nor IOSurface-mediated shared-memory paths.
+     AGX's selector shapes are strict (blind fuzzing yields all `BadArgument`),
+     which limits practical reachability but is not a security boundary. No bug
+     is claimed — this records a negative, not a clean bill of health.
+
+     **Tool (reusable).** `/tmp/stubs2.py` — `KC(<kernelcache>)` with
+     `.stub_targets(kext)` (correct adrp+add+ldr GOT resolution), `.calls_to`,
+     `.sec`, `.kn`, `.rd`; used for the whole-kext copy sweep.
+
+109. **decmpfs non-zlib decoders audited: all output writes are bounded by a
+     destination end-pointer derived from `dstlen`; no write/OOB found.
+     Negative for the write hunt (with stated coverage).**
+
+     Context: the only kernel-touching primitive reachable from the sandbox is
+     decmpfs activation (`truncate(0)`+`setxattr`+`chflags(UF_COMPRESSED)`,
+     STATUS 98), and the decmpfs *disk header* (incl. the compression/codec id
+     and all chunk/offset/size fields) is fully attacker-controlled. STATUS 105
+     had cleared the zlib codec (0x205/0x505) as read-side only. This entry
+     audits the **non-zlib** decoders reached through the common dispatch
+     `decmpfs_decompressor` at `0xfffffff0088cdd18`.
+
+     **Kext.** `com.apple.AppleFSCompression.AppleFSCompressionTypeZlib`, A446
+     extract at `lab/decmpfs_kext/A446/...Zlib`. Sections [O]:
+     `__TEXT` VA `0xfffffff007435750` size `0x4000` (file off 0 — strings/tables),
+     `__TEXT_EXEC.__text` VA `0xfffffff0088c6e40` size `0xc000` (file off
+     `0x4000`), `__DATA`, `__DATA_CONST`, `__LINKEDIT`. Primary reference:
+     `/tmp/dec_A446.txt` (llvm-objdump linear disasm, 8773 lines).
+
+     **(A) Codec dispatch map [O].** `0x88cdd18` normalizes `w5` then branches:
+     - `w5==0x100`                → `0x88c7a0c`
+     - `w5==0x101`                → `0x88ca928`
+     - `w5==0x205`/`0x505`(zlib)  → `0x88c8adc` (0x505 remapped to `w5=1`)
+     - `w5 0x600..0x602`          → `0x88ca57c` ⇒ real `0x88cd658`
+     - `w5 0x700..0x702`          → `0x88ca5b4` ⇒ real `0x88c81c8`
+     - `w5 0x801`/`0x802`/`0x891` → `0x88caa24` (LZFSE wrapper)
+     - `w5==0x8a1`                → `0x88caf74`
+     - `w5 0x900`/`0x901`         → `0x88c7400`
+     - `w5==0xa18`                → `0x88cdff8`
+     - any other id               → `0x88cde30` (return 0)
+     (Two 0x600/0x700 wrappers first reject unless `(srclen|dstlen)>>32 == 0`,
+     i.e. both sizes < 4 GB.)
+
+     **(B) Decoder calling convention [O].** Caller = chunk path
+     `0x88cf640` (single chunk, `w23==1`) and `0x88cf7d0` (multi-chunk).
+     Both call with `x0=dst, x1=dstlen, x2=src, x3=srclen, x4=ctx, x5=codec`;
+     return value = bytes produced (0 = error). Single-chunk passes the output
+     buffer/len from `[x20]`; multi-chunk allocates a staging buffer sized
+     `w22` (the declared total uncompressed size, rejected if `>= 0x100000000`
+     at `0x88cf688`), stores its capacity at `[x21+0x30]`, and passes that
+     capacity as `dstlen`. After decode it rejects any produced size with the
+     upper 32 bits set (`lsr x8,x0,#32; cbz`) and fans the result out to the
+     per-chunk destination buffers with `x26 = min(chunk_size, remaining)`
+     (`0x88cf8b4..0x88cf8d4`) — a bounded copy. So `dstlen` handed to every
+     decoder is a **real** buffer capacity, never an under-estimate.
+
+     **(C) Per-decoder verdict.** Every decoder derives a dst end-pointer from
+     `dst + dstlen` and gates its stores against it:
+     | codec | entry | bound mechanism [O] |
+     |---|---|---|
+     | 0x100 | `0x88c7a0c` | frame dispatch; allocs/literals via inner LZ, `stxrb` sites are misdisassembled data (literal/`jump-table` pool `0x88c7e6c..0x88c8090`) |
+     | 0x101 | `0x88ca928` | requires `dstlen,srclen >= 0x81`; passes `dst_end-0x80`/`src_end-0x80` to inner LZ |
+     | inner LZ | `0x88c7c80` | every 0x20-byte copy preceded by `cmp dst,<end>`; caller gives 0x80 headroom |
+     | inner LZ4 | `0x88cf900` | every literal/match copy prefixed by `(dst_end-cur) >= len`; partial tails capped at remaining |
+     | 0x205/0x505 | `0x88c8adc` | zlib (STATUS 105; stores are stack-only here) |
+     | 0x600 | `0x88cd658` | per block requires `w19+0x80 <= w24` (`0x88cd714`); intra-block 8/32-byte stores fit that headroom; tail copy `min(remaining,·)` |
+     | 0x700 | `0x88c81c8` | per block `w27+0x80 <= dstlen` (`0x88c88f0`); literal/match copies gated by `cmp x12,x26` / `cmp w27,w10` |
+     | 0x801/0x891 | `0x88caa24` | builds an authenticated ctx struct (all stores to `[x21]`) then calls real LZFSE `0x88cc118` |
+     | 0x8a1 | `0x88caf74` | bitstream builder; output stores to `[x10]` gated by `cmp x10,x11` (bound at `[sp+0x60]`) |
+     | 0x900 | `0x88c7400` | computes `dst_end = dst+dstlen-8`, `src_end = src+srclen-8`; all 6 real stores guarded (`cmp x12,x1` / `cmp x13,x0`); `0x88c7740+` is the `br`-table |
+     | 0xa18 | `0x88cdff8` | requires `dstlen >= [src] (declared size)`; 32-byte stores gated by `dst_remaining >= 0x3f` and a `min(block_end, dst_end-0x3e)` running bound |
+
+     **(D) Parser / integer-overflow checks present [O].** The resource-map and
+     chunk-table builder (`0x88ce65c`) already contains the defensive checks
+     whose absence would be the classic OOB source: signed 64-bit add-overflow
+     (`0x88ce6b0..` → "%s: add overflow: offset %llu, totalSize %llu" at
+     `0x88ce740`), 32-bit-truncation guards (`cmp x11,w11,sxtw`), allocation
+     size overflow (`sbfiz x8,x21,#4,#32; add x22,x8,#0x10; cmn w21,#2; csel
+     x26,x22,#-0x8000…,gt`), and the size/offset validations
+     ("invalid offset" `0x88ce83c`, "invalid resource map" `0x88ced28`,
+     "expected size %u, found %llu", "resource fork is too small",
+     "resource fork offsets are out of order", "expected chunk count %u,
+     found %u", "unknown chunking/compression scheme", "decmpSize=%zu is too
+     big", "vecTotal=%lld is too big for compression algorithm 0x%x").
+     Xref sites for the overflow strings: 0x88ce758/0x88ce83c (`0x88ce65c`);
+     the `vecTotal`/`decmpSize` guards are on the multi-chunk path at
+     `0x88cf6c0`/`0x88cf80c`.
+
+     **Bottom line.** Across all eight non-zlib codec families the decoders
+     write only within a destination window that is explicitly derived from the
+     caller-supplied, correctly-sized `dstlen`; several add a 0x80/0x3f
+     headroom margin. The parser applies add-overflow and truncation guards
+     before building the chunk table. I found **no unbounded or under-clamped
+     output write** reachable from the sandbox. Negative for the write/OOB hunt.
+
+     **Honest coverage limits [D].** (1) `0x700` (LZVN) was spot-checked, not
+     reversed line-by-line — 24+ store sites, the sampled ones are guarded.
+     (2) The real LZFSE decoder `0x88cc118` (~0x1540 bytes, Apple's library) was
+     **not** audited instruction-by-instruction; it relies on its own internal
+     output-size validation and inherits the wrapper's `dstlen`. (3) `0x8a1`
+     was audited only at its two real output stores. (4) This is a static
+     argument, not a proof: no runtime fault injection was run against these
+     paths. No bug is claimed — this records a negative, not a clean bill.
+
+110. **Lead C: app-supplied JPEG bytes reach the kernel AppleJPEGDriver decode
+     handler through VideoToolbox; the decode runs out-of-process in
+     `videocodecd`. REACHABLE — a write/OOB audit of the 3488-byte decode
+     struct is now warranted.**
+
+     Context: the direct user-client decode attempt is blocked (the session is
+     gated → `0x2cc CannotLock`), so lead C first asked whether ordinary
+     user-supplied bytes reach the kext decode path at all. The AppleJPEGDriver
+     userland clients are dedicated VideoToolbox codec bundles, not ImageIO:
+     `/System/Library/VideoDecoders/JPEGH1.videodecoder` (~15 KB) and
+     `/System/Library/VideoEncoders/JPEGH1.videoencoder`, both in dsc subcache
+     `.71`.
+
+     **(A) The VT JPEG decode helper calls user-client selector 7 [O, disasm].**
+     In `JPEGH1.videodecoder` `__text` (VA `0x2bd541a00`, size `0x2ea0`; full
+     linear disasm `/tmp/jpegh1_dec.asm`) the decode helper at VA `0x2bd543d08`
+     does `mov w8,#0xda0; str x8,[sp,#8]; mov w1,#7; mov w3,#0xda0; bl
+     IOConnectCallStructMethod(connect=[x19+0xa0], selector 7, in=sp+0xdd8,
+     0xda0, out=sp+0x38, &size=0xda0)`. `0xda0` = 3488 = size of
+     `AppleJPEGDriverIOStruct2024`; selector 7 = `startDecoder2024`. The input
+     struct is filled from the CVPixelBuffer dims/flags plus the sample decode
+     callback context; the call is wrapped in an `os_unfair_lock`. The bundle
+     also carries the strings `AppleJPEGDriver`, `AppleJPEGNumCores`,
+     `com.apple.coremedia`, `H1JPEGVideoDecoder`, `JPEGVTDecoder` and links
+     IOKit/IOSurface/CoreVideo/CoreMedia/VideoToolbox/CoreFoundation.
+
+     **(B) On-device, a sandboxed app decodes an app-supplied JPEG [O].** New
+     probe `VTProbe.runJPEG` / SSH command `vtjpeg` (`JBApp/ExploitCore.swift`,
+     `JBApp/SSHServer.swift`): a 16×16 baseline JPEG (852 B, host `sips`) is
+     turned into `CMVideoFormatDescriptionCreate(codecType:
+     kCMVideoCodecType_JPEG)` and decoded via `VTDecompressionSession`. Build
+     `BUILD SUCCEEDED`, `selftest 14/14`. Device iPhone14,6 MiPhone, 24A446, app
+     VTDraw euid 501, reached over a USB `iproxy 2224` tunnel (device Wi-Fi is
+     on a different subnet). Output:
+     ```
+     jpeg seed 852 B, header ffd8
+     CMVideoFormatDescriptionCreate(jpeg 16x16) -> 0
+     VTDecompressionSessionCreate -> 0  session=true
+     valid: DecodeFrame -> 0
+       status=0 frames=1 buf=16x16 dt=5ms
+     truncated-64B: DecodeFrame -> 0
+       status=-12904 frames=0 buf=- dt=1ms
+     zeroed-scan: DecodeFrame -> 0
+       status=-12902 frames=0 buf=- dt=0ms
+     images 947 -> 947; added 0
+     verdict: no new image — decode did not execute in this process
+     ```
+     A real 16×16 frame is produced from our bytes; the two malformed controls
+     fail with distinct errors (`-12904` kVTVideoDecoderBadDataErr, `-12902`
+     kVTVideoDecoderMalfunctionErr), so the decoder is genuinely parsing our
+     input rather than returning a synthetic success.
+
+     **(C) The decode is out-of-process and follows the kext path [O, syslog].**
+     `pymobiledevice3 syslog live` captured during the probe:
+     ```
+     VTDraw{VideoToolbox}[2990]  ... VTDecompressionSessionCreateWithOptions: codec jpeg
+     videocodecd{VideoToolbox}[253] vtDecompressionDuctCreate: ... client PID 2990 codec jpeg
+     videocodecd{JPEGH1.videodecoder}[253] <-<<< JPEGVTDecoder >>>-> signalled err=-12910
+     videocodecd{AppleJPEG}[253] [0x74763e7000] Decoding: C0 0x00100010 0x00013048 0x22111100 0x00000000 852
+     videocodecd{AppleJPEG}[253] [0x74763e7000] Decoding completed without errors
+     videocodecd{AppleJPEG}[253] [0x74763e7000] Decoding failed with error code 7   (truncated)
+     ```
+     Our app (VTDraw, pid 2990) creates the session; the decode executes in
+     `videocodecd` (pid 253, `osservice<com.apple.videocodecd>`, euid 501), which
+     loads `JPEGH1.videodecoder` and logs our exact payload — JPEG SOF0 `C0`,
+     dimensions `0x0010×0x0010`, **852 bytes** — "completed without errors",
+     with the malformed control failing. No decoder image entered our address
+     space (947 → 947).
+
+     **Bottom line.** [O] a sandboxed app hands VideoToolbox attacker-supplied
+     JPEG bytes and gets a decoded frame; [O] the decode runs out-of-process in
+     `videocodecd` using the `JPEGH1.videodecoder` bundle; [O] that bundle's
+     only frame-submission path is `IOConnectCallStructMethod(selector 7 =
+     startDecoder2024, 3488-byte struct)` on the `AppleJPEGDriver` user client;
+     [D] therefore app-controlled bytes reach `startDecoder2024`, which runs in
+     the **kernel**. Unlike the four other app-reachable IOKit services
+     (STATUS 106–108) and the decmpfs decoders (109), this is a live
+     parse-of-attacker-bytes path into kext code — the first positive
+     reachability result of the write hunt. Whether the decode handler contains
+     a write/OOB is **not** determined here; this entry establishes reachability
+     only.
+
+     **Honest limits [D].** (1) Kext involvement is a deduction from the
+     disassembled selector-7 call site plus the observable out-of-process
+     decode; no kernel-side `AppleJPEGDriver` IOLog line was captured, so the
+     kext entry is inferred, not directly observed. (2) `videocodecd` is euid
+     501, not root; the kext is what runs privileged. (3) The syslog relay may
+     omit kernel messages. No bug is claimed — this records a reachable surface,
+     not a vulnerability.
+
+     **Tool (reusable).** `vtjpeg` stays in the app; `VTProbe.runJPEG` uses the
+     embedded 852-byte seed, and its `cutScan()` locates the SOS offset for the
+     malformed control. `iproxy 2224 2224 -u <DEVICE_UDID_14_6>` forwards
+     the app's SSH port over USB when Wi-Fi discovery fails.
+
+111. **Static write/OOB audit of the `startDecoder2024` chain: NEGATIVE within a
+     large audited surface [O]/[D]; deeper HAL layer still unaudited [I].**
+     Following the selection recorded in 110, I disassembled and read the whole
+     decode path reachable from selector 7 and looked specifically for an
+     unchecked write whose destination or length derives from
+     attacker-controlled data.
+
+     **Inputs in play (field map, [O], `/tmp/jpaudit/handler.txt`).**
+     `startDecoder2024` (`0x8c72bc8`) copies the 3488-byte
+     `AppleJPEGDriverIOStruct2024` into a work object and only then validates. The
+     values that can be influenced through the VT path are the input width/height
+     (`in+0x14`/`in+0x18`), the JPEG stream size (`in+0x48`, echoed as `852` in
+     the syslog), the marker array (`in+0x84`, `n = newHeaderSize` at `in+0x7c`)
+     and the crop/offset fields. Crucially, `in+0x14 == in+0x4c` and `in+0x18 ==
+     in+0x50` **by construction** — both pairs come from the *same* CVPixelBuffer
+     getter on the same buffer (STATUS 110 client disasm), so the driver's
+     `work[0x428]==work[0x47c]` / `work[0x42c]==work[0x480]` equality checks
+     cannot be desynchronised from the app side.
+
+     **Functions read end-to-end [O].** handler `0x8c72bc8` (424 insns); gate
+     action `0x8c7148c` (458); s1 `0x8c710b0`; s5 `0x8c71bb4`; decode `0x8c703f8`;
+     partial decode `0x8c700c4`; non-partial decode `0x8c6fa7c`; output delivery
+     `0x8c83a4c`; cleanup `0x8c83f04`; hardware-descriptor builder `0x8c93f48`;
+     the destination-surface validator `0x8c9356c`; the plane/dimension validator
+     `0x8c93acc`; crop validator `0x8c93da0`; plus `0x8c73cc0`, `0x8c73ed4`,
+     `0x8c74018`, `0x8c6e4b8`, `0x8c6baa8` and the marker-vector resize/memcpy
+     helper `0x8c721d4`. Disassembly artifacts: `/tmp/jpaudit/kext.asm` (full
+     `AppleJPEGDriver` `__text`, 101376 insns, `0x8c6b000..0x8cce000`) and the
+     per-function dumps in `/tmp/jpaudit/*.txt`.
+
+     **What the checks actually are [O].**
+     - The marker vector is `std::vector<uint32_t>::resize(n/4)` followed by
+       `memcpy(vec.data(), in+0x84, n & 0xffc)` with a post-copy assert
+       (`sub end-data; cmp len; brk #0x800`) at `0x8c72eec`. With `n ≤ 0xc00`
+       (enforced by the earlier `cmp w26,#0xc03; b.ls` and the `n%12==0` test)
+       the copy is exactly `n` bytes into an `n`-byte vector — **bounded**
+       (`/tmp/jpaudit/handler.txt:192-208`).
+     - The destination-surface validator `0x8c9356c` rejects, before any write:
+       width/height that do not fit 16 bits, `width<4`, out-of-range height,
+       plane stride ≥ `0x1000`, sampling/crop products that exceed the coded
+       size, `newHeaderSize > 0x1000`, and (per plane, in a loop) a computed
+       plane byte-count `> plane stride` — the classic "bad luma plane size"
+       guard that exists precisely to prevent an output-surface overflow.
+     - `0x8c93acc` separately requires each plane width ≥ 4 / height ≥ 2 and
+       `output ≤ plane` dimensions for both planes before permitting the decode.
+     - Every container access in the chain compiles to the hardened
+       `std::vector::operator[]` pattern (`adds …; cset hs; sbfx/eor; cbnz → trap`)
+       with the out-of-range path branching to `brk #0x800`
+       (`0x8c6e4b8`, `0x8c73cc0`, `0x8c83f04`, `0x8c6baa8`). These are *traps on
+       violation*, i.e. a bounds-checked access, not a silent OOB.
+     - Size math that could overflow is widened: `work[0x470]` is
+       `umull(w26,w25) * (2|3)` (64-bit), and the DMA descriptor fields in
+       `0x8c93f48` are compared against the actual buffer length (`cmp x0,x21;
+       b.ls err`) before use.
+
+     **Verdict [D].** Within this surface I found **no write/OOB whose
+     destination or length is attacker-controlled**. Every write I traced lands
+     either on a fixed work-object offset or behind an explicit size/stride
+     comparison, and the vector/copy pair in the marker path is exactly sized.
+
+     **Honest limits — what this does *not* prove [I].**
+     (1) This is a read of ~5–6 k instructions out of a ~101 k-instruction kext;
+     it is not an exhaustive audit. (2) The **HAL / hardware-command builders**
+     (the `AppleJPEGWrapperControl` / `Hal` layer whose strings live in the same
+     kext: `ajpeg_drv_set_decode`, `ajpeg_drv_set_encode`, `codec %d base %p
+     phy_add %p`, the `dartAddress`/`AXIId` DMA setup) were **not** read; that is
+     the remaining large surface and the most plausible place for a
+     DMA-buffer-size vs actual-allocation mismatch. (3) Two 32-bit multiply
+     sites (`0x8c93800`, and the address math in `0x8c93f48`) could wrap for
+     very large coded sizes; I argued they are reached only after the
+     dimension/plane validators above, but I did not prove the arithmetic is
+     wrap-free for every accepted input. (4) No on-device oracle was used in
+     this entry — it is a static read only, and "not found statically" is not
+     "absent". Nothing here is a vulnerability claim.
+
+     **Artifacts.** `/tmp/jpaudit/kext.asm`; `/tmp/jpaudit/{handler,gate,s1,s5,
+     0x8c703f8,0x8c700c4,0x8c6fa7c,hwdesc,deliver,cleanup,0x8c93acc,0x8c9356c,
+     0x8c73cc0,0x8c73ed4,0x8c6e4b8,0x8c6baa8}.txt`; `/tmp/jpaudit/rawdis.py`
+     (VA→file-offset raw capstone + chained-fixup stub resolver).
+
+112. **HAL/DMA-builder audit + `0x8c7ed84` memcpy candidate resolved BENIGN;
+     encoder selectors s3/s4/s6 audited — NEGATIVE within coverage [O]/[D].**
+     This closes the two gaps item 111 explicitly left open: the hardware-command
+     / DMA layer, and the encoder selectors that carry no entitlement check.
+
+     **Whole-kext copy/store inventory [O].**
+     - The `memcpy` stub `0x8c95388` has exactly **4** callers, all bounded:
+       `0x8c6bbfc` (function guarded `cmp w1,#2; b.hs err`, length
+       `umull(w1,0x18)`, hardened index), `0x8c71ec8` and `0x8c72ee0` (the
+       s5/s7 marker-array copies of `in+0x84` into the `resize(n/4)` vector,
+       size-asserted at `0x8c72eec`), and `0x8c7ef94`.
+     - `0x8c7ef94` (the candidate flagged for item 111's remaining surface) is
+       **benign**: the `0x8c7ed84` routine writes `dest[0..size)` then
+       `dest[size]`, `dest[size+1]` with `size = [param+0x68] = [request+0xe0] =
+       [request+0x4f8]` (0x10 or 0x20), and its destination
+       `[request+0xd8] = [request+0x490]` is allocated at `0x8c703a4` as
+       `[request+0x4f8] + 0x10` bytes (via `0x8c840a4` → `0x8c95028`). The two
+       trailing bytes therefore land inside the +0x10 slack — in bounds. The gate
+       (`request+0x51` bit0 set **and** `request+0xcc == 1`) is reached only from
+       the *encoder* paths s3/s4/s6, which are the ones that populate
+       `request+0x4f0/0x4f4/0x4f8` (`0x8c72a74…`, `0x8c73594…`), never from decode.
+     - `0x8c95328` (bzero-like, **13** callers) is always invoked on a **fixed
+       object offset** (`add x0, <obj>, #0x100/0x108/0x110/0xf8/0xa0 …`) — no
+       app-controlled size.
+     - Register-offset store sweep (`str/strb/strh [xN, xM]` over
+       `0x8c6b000..0x8c94000`): 32 hits, all sampled bounded — `0x8c73268` /
+       `0x8c72764` widen 64 elements with a fixed `mov w13,#0x40` counter;
+       `0x8c93154` / `0x8c93038` write constant register tables with fixed
+       7-entry loops and table index bound `cmp …, #2`; `0x8c8d508` bounds its
+       index `w1<4` and loop `x11<0x3c`; `0x8c76724` uses per-branch **constant**
+       destination bases; `0x8c70c2c`/`0x8c70d9c` zero objects with fixed loops.
+     - `0x8c70f00` (component-count helper, called by s3/s4/s6 with
+       `w1 = [in+0x2c]`): rejects `w1 ≥ 5`, indexes two **read-only** tables with
+       the hardened PAC-checked pattern (`cmp x9,w9,sxtw; csel … #0x2bad`), and
+       stores exactly one computed word to the fixed `work+0x464`. Bounded.
+
+     **Encoder selectors s3 `0x8c72350` / s4 `0x8c72764` / s6 `0x8c73268`
+     (no entitlement check in the dispatch table) [O].** Validation is
+     equivalent in strength to the decoder: codec type `[in+0x1c] & 0xfffe < 0xa`;
+     `[in+4] ≤ 0xff`; `[in+0xc] ≥ 7`; width `[in+0x14] ∈ [4,0xffff]` (`lsr
+     w11,w10,#0x10; cbnz err`); height `[in+0x18] > 0x10000` (`sub …,#0x10000;
+     cmp …,#-0xffff; b.ls err`); component count `[in+0x2c] < 5` enforced inside
+     `0x8c70f00`. Every write is a fixed-offset copy into the freshly allocated
+     work object (`0x8c70bec`/`0x8c70c2c`) or a fixed-count 64-element `strh`
+     widening loop; no app-controlled destination or length. A **direct**
+     `IOConnectCallStructMethod` to s3/s4/s6 is therefore *not* a stronger surface
+     than the VT path — the bytes it accepts are validated the same way.
+
+     **Zero-caller helpers [O]/[D].** `0x8c76724`, `0x8c8d508`, `0x8c7ba3c`,
+     `0x8c88b9c`, `0x8c91544` have **0 direct `bl` callers** in `__text` and write
+     to **constant absolute firmware/alias addresses** (`mov w10,#0x1300/0x1310/
+     0x1320/0x1330`; `[obj+0x18] + 0x1100 + w1*0x80`) — the signature of
+     uploaded adjunct/co-processor blobs, not app-reachable CPU paths. Even if
+     reached via an indirect (data-table) pointer I did not enumerate, their
+     stores are index-bounded and target fixed addresses.
+
+     **Verdict [D].** Across the HAL/DMA builders and the encoder selectors I
+     found **no write/OOB whose destination or length is attacker-controlled**.
+     Combined with 111, the app-reachable `AppleJPEGDriver` `__text` is NEGATIVE
+     for a write bug within coverage. The `0x8c7ed84` candidate is closed as
+     benign with the allocation arithmetic shown.
+
+     **Honest limits [I].** (1) Still not exhaustive: 111 read ~5–6 k of the
+     ~101 k instructions and this entry adds the DMA/encoder clusters (a few
+     thousand more); the *bulk* of the kext (firmware blobs, `AppleJPEGWrapper*`,
+     the `Hal` command emitters) remains unread except where app data provably
+     enters. (2) The 4-`memcpy`/13-`memset`/32-store inventories are keyword
+     sweeps, not a semantic proof that no other store exists. (3) The
+     "zero direct callers" claim covers `__text` `bl` only; `br`/function-pointer
+     tables in `__const`/`__data` were not dumped, so indirect reachability is
+     unproven either way. (4) Static read only — no on-device oracle, and no
+     kernel debugger to confirm the "never executed" assumption. Nothing here is
+     a vulnerability claim.
+
+     **Artifacts.** `/tmp/jpaudit/kext.asm`; the per-function dumps
+     `0x8c72350.txt`, `0x8c72764.txt`, `0x8c73268.txt`, `0x8c70f00.txt`,
+     `0x8c70c2c.txt`, `0x8c70d9c.txt`, `0x8c840a4.txt`, `0x8c8411c.txt`,
+     `0x8c93154.txt`, `0x8c93038.txt`, `0x8c76724.txt`, `0x8c8d508.txt`,
+     `0x8c7ed84.txt`, `hwdesc.txt`, `0x8c9356c.txt`.
+
+113. **`AppleJPEGDriver` imports fully resolved (104/104) and behaviourally named
+     — NEGATIVE for an unbounded kernel API [O]/[D].**
+     This closes the "resolve kext imports" step: the question was whether any
+     import is a kernel API that copies/maps with an attacker-controlled length.
+
+     **Symbol names are NOT recoverable [O].** The kernelcache is fully
+     stripped: `LC_SYMTAB` NumSyms = 0 for both the fileset and the extracted
+     `com.apple.kernel` slice, its top-level `LC_DYLD_CHAINED_FIXUPS` header
+     reports `imports_count = 0` / `symbols_offset == imports_offset == 0x4bc`
+     (so every fixup is a **rebase**, there is no import-name table at all),
+     there is no export trie, and `ipsw macho info -n` yields 4 lines.
+     `symbols.json` (12771 entries) contains only trap tables and ObjC
+     constructor/vtable names — no C symbols (`memcpy`, `kalloc`, `IOMalloc`,
+     `copyout`, `os_log` all 0 hits). No KDK exists for build 24A446
+     (`ipsw download kdk` targets macOS builds only; no `--list` flag).
+     Every "name" below is therefore a **behavioural identification [D]**,
+     anchored on (a) disassembly of the target function in
+     `/tmp/jpext/com.apple.kernel`, (b) cstring sinks inside the target, and
+     (c) the nearest `symbols.json` anchor, which reliably recovers the IOKit
+     *class* each target belongs to.
+
+     **Mechanics [O].** All 104 `__auth_got` slots (file off `0x4dd40`, VA
+     `0xfffffff007e33310`) are chained-fixup `auth=1, bind=0` **rebases**;
+     `target = 0xfffffff007004000 + (raw & 0xffffffff)`. All 104 targets land
+     inside `com.apple.kernel.__TEXT_EXEC`
+     (`0xfffffff00a1f0000 … 0xfffffff00aa8afc8`) — the kext imports XNU/IOKit
+     functions only, nothing from another kext. Stub encoding is
+     `adrp x17,page; add x17,x17,#off; ldr x16,[x17]; braa x16,x17` (16 B per
+     stub, `__auth_stubs 0x8c94db8 … 0x8c95438`), so stub *i* ↔ got slot *i*.
+     Artifact: `/tmp/jpaudit/imports.txt` (104 lines: stub → target → cstring
+     refs → bl-caller count).
+
+     **Copy/write primitives — the decision point [O].** The kext has exactly
+     two raw memory-write imports, both explicit-length:
+     - `memmove`/`memcpy` `0x8c95378` and `0x8c95388` →
+       `0xfffffff00aa84d30`. The target is the overlap-aware copy: it computes
+       `dst-src`, `cmp` vs `len`, and on overlap branches to a **backward**
+       copy loop (`0xfffffff00aa84e0c`, `ldnp/stnp` at negative offsets).
+       Both stubs alias the same function.
+       Re-verified at all **4** memmove call sites this entry:
+       `0x8c6bbfc` (container move-left, in-place inside one allocation),
+       `0x8c71ec8` / `0x8c72ee0` (marker-array copy of `in+0x84`: guarded by
+       `cmp w25,#0xf7f; b.ls` and the `w25 & 0xffc` mask, destination resized
+       first by the hardened `std::vector` helper `0x8c721d4` to
+       `w25/4` elements, with a post-copy `cmp size,len; brk #0x800` trap behind
+       it), and `0x8c7ef94` (closed benign in 112: destination is
+       `[request+0x490]` allocated `size+0x10`). **All bounded.**
+     - `bzero`/`memset(0)` `0x8c95318` → `0xfffffff00aa84ee0`, which uses the
+       `dc zva` fast path for the ≥0x80 tail and `stp` x1 (zero) elsewhere.
+       Explicit length. Only 1 direct caller.
+     No `copyin`/`copyout`/`copyinstr` import exists in the set.
+
+     **Correction to item 112 [O].** `0x8c95328` is **not** a bzero-like
+     memset helper: `0x8c95328 → 0xfffffff00a22cea0` reads `tpidr_el1 → [+0x1b8]
+     → [+0x58]`, adds the `CNTPCT`-class system register `s3_4_c15_c10_6`, and
+     stores the 64-bit sum into `[x0]` — an **absolutetime read**
+     (`mach_wait_until_trap +0x574`), paired with `0x8c95338 → 0xfffffff00a22cd30`
+     (`mach_wait_until_trap +0x404`), which is the absolute↔nanoseconds
+     fixed-point converter (magic `0x44b82fb8a09b5a53`). Item 112's "13 callers
+     of a fixed-object-offset memset" therefore describes **time reads on
+     fixed offsets**, which is *weaker*, not stronger — the negative verdict
+     stands and is now cleaner.
+
+     **Allocation and container growth [O]/[D].** `0x8c952d8` →
+     `0xfffffff00a8ed594` and `0x8c952c8` → `0xfffffff00a8ed5b4` are the
+     kalloc/free pair the hardened `std::vector<uint32_t>` resize helper
+     `0x8c721d4` uses (that helper is `resize(n)`: computes
+     `end-begin`, `asr #2`, early-out branches, `max(newcap, n*2)` growth, then
+     copy-old via `0x8c95378` and zero-fill), i.e. **element-count driven, no
+     attacker-controlled destination**. Note also the three thunks just below
+     `__auth_stubs` (`0x8c94d68`, `0x8c94d7c`, `0x8c94d90` — 64/61/40
+     `bl` callers in the kext) are **not** XNU imports: each is
+     `pacibsp; stp x29,x30; bl <kext-local function>`, e.g.
+     `0x8c94d78 → 0x8c74290`, i.e. entry points into functions the kext
+     defines itself in `__text`.
+
+     **Logging and tracing [O].** `0x8c952f8 → 0xfffffff00a8ff3b0` is a
+     **variadic log entry** in the `IOLog`/`kprintf` family: it reuses the
+     caller's RA (saved in a frame), captures a timebase into `x4`, moves
+     `x0→x6, x1→x0, x2→x1, x3→x2`, then tail-wraps
+     `0xfffffff00a8ff404` (which dereferences `x2` as a C string and checks two
+     logging-enable globals). It has **491 call sites**, every one a
+     `AppleJPEGDriver: *`-prefixed format string (`log(format, args)` shape:
+     `x2 = format`, `x3 = &varargs`). Sample of the frequency histogram:
+     `[%d] mode %d, w*h [%d * %d]…` (76), `dec, tlimit [%p]…` (62),
+     `format %d` (61), `mJPEGAXIRegisterMemoryMap=%p` (60), `P1: %x > %x` (54),
+     `mCommandPool[%d] is NULL` (53), `codec %d is version 0x%x` (51),
+     `illegal dimensions (Width %d x Height %d)…` (13). **No memory side
+     effect.** `0x8c95358 → 0xfffffff00a6fee5c` (65 sites) takes a
+     `DBG_*`-shaped event code `0x2bc70448` in `w0` plus four scalars —
+     `kdebug_trace`-family instrumentation, likewise memoryless.
+
+     **IOKit runtime plumbing [D] (nearest-anchor class + cstring + code):**
+     - OSObject life cycle: ctor `0x8c95068 → 0xa8b8700` (stores a `pacda`-signed
+       vtable pointer at `[x0]` and `w1 = 1` retain count at `+8`); one-liner
+       `0x8c95078 → 0xa8b84f4` (`str x8,#-1,[x0]`); growth
+       `0x8c94e38 → 0xa8b8644` / `0x8c94e48 → 0xa8b85e0` (check `len` against
+       `[obj+0x2c] & 0xffffff`,
+       reallocate via `0xa244988` with flags `0x10040004` or extend in place);
+       release/free `0x8c94db8 → 0xa92217c` **(23 sites, the highest-frequency
+       service call)** which tail-calls `0xa245000` — the kfree path, seen
+       to bound its length (`lsr x8,x2,#0x24; cbnz` reject,
+       `cmp x2,#8,lsl 0x1000`, `add x9,x8,x2; cmp x9,x4; b.hi` overflow check);
+       retain
+       `0x8c95158 → 0xa8b64b4` (`OSMetaClass: Class %s - bad retain (%d)`,
+       73 sites).
+     - IOWorkLoop family: `IOWorkLoop` `0x8c94e88 → 0xa97c8f0`,
+       `IOCommandGate` `0x8c94f48 → 0xa97ff80`, `IOCommandPool`
+       `0x8c94f58 → 0xa9816ac`, `IOFilterInterruptEventSource`
+       `0x8c95038 → 0xa983668` (a 5-arg virtual-dispatch trampoline:
+       vtable `+0x68` then `+0x110`), locks `0x8c94e08 → 0xa921f80` and
+       `0x8c94de8/0x8c94df8 → 0xa24a000 / 0xa24ab38`,
+       atomic-add `0x8c94e28 → 0xa8b4804` (`ldadd x0,x0,[x1]`).
+     - User client / registry: `IOUserClient2022` `0x8c94ff8 → 0xa9c7748`,
+       `0x8c95008 → 0xa9c7774`, `0x8c94f18 → 0xa9c6a80`, `0x8c94f28 →
+       0xa9c7c4c`, `0x8c94ed8 → 0xa9c7c74` (the `bounded_ptr` /
+       `IOSurfaceMemoryRegion` strings), `0x8c94f08 → 0xa9c624c`
+       (`foreground` / `consolesession`), `0x8c94ef8 → 0xaa816a8` (the
+       `setAsyncReference not valid for 64b` check, 4 sites),
+       `IOServiceCompatibility` `0x8c950e8 → 0xa94c858` and
+       `0x8c950f8 → 0xa94c8b0` (plus `0xa94d848`, `0xa951684`, `0xa952a10`,
+       `0xa952e58`, `0xa9531fc`), `IOServicePM` `0x8c950d8 → 0xa96cb18`,
+       `IOFilter…`-adjacent `0x8c95048 → 0xa98c168` (the
+       `iommu-parent` `IORegistryEntry` property search + iterator walk).
+     - DMA / memory descriptor: `IODMACommand` `0x8c94ec8 → 0xa98a170`,
+       `0x8c94f98 → 0xa98a42c` and two others, `IOMemoryDescriptor(_MixedData)`
+       `0x8c95018 → 0xa99c7c8`, `0x8c94e98 → 0xa99c4b8` (a vtable-only
+       trampoline that calls `+0x80` with zeroed args),
+       `IOLittleMemoryCursor`/cursor factory `0x8c95028 → 0xa990a70`
+       (allocates a fixed `0x58` object and initialises nested locks),
+       `IOSurfaceMemoryRegion` `0x8c94f78 → 0x9c5de54` (with `0x8c94f68 →
+       0x9c5a200` and `0x8c94f88 → 0x9c5debc`), plus a large IOFenceTransaction
+       cluster
+       (`0xa9c4xxxx …`, ~20 slots) behind the fence/DMA handshake
+       already audited in 112.
+     - Unrelated kernel infra: stack-protector `0x8c952e8 → 0xaa6b974`
+       (`stack_protector.c` / `Kernel stack memory corruption detected`),
+       assert `0x8c95398 → 0xaa6c4f8` (`%s:%d Assertion failed: %s`, 4 sites),
+       `vnode_hold`-family `0x8c95418 → 0xa4144f8` /
+       `0x8c95428 → 0xa4143bc`, task/fs helpers `0x8c95348 → 0xa283d68`
+       and `0xa4404b4 … 0xa440b58`, `0x8c953a8 → 0xa78dd04`, plus two
+       kernel-side helpers from neighbouring drivers `0x8c94fc8 → 0x82f95cc`
+       (AppleARMBootPerf) and `0x8c94fd8 → 0x94e5314`
+       (CoreAnalyticsUserClient),
+       ipc `0x8c95368 → 0xa37772c` / `0x8c95308 → 0xa3bf434` /
+       `0x8c94e58 → 0xa3b74e0`, `iokit_user_client_trap` neighbour
+       `0x8c94fe8 → 0xa9d0774`.
+
+     **Verdict [D].** The kext imports **no unbounded copy, no unbounded
+     allocation, and no kernel API whose length or destination is taken from
+     the app-supplied struct**. The complete set of kernel-memory writes driven
+     by app data is the 4 bounded `memmove` sites plus the element-count-driven
+     container growth — all already covered and closed in items 111 and 112.
+     The "offload the write into an imported kernel API" escape hatch, which
+     was the remaining plausible way for an OOB to hide behind an import, does
+     not exist here. AppleJPEGDriver is now negative across decode, encoder,
+     HAL/DMA, and import surface.
+
+     **Honest limits [I].** (1) The names are behavioural, not literal: two
+     dozen of the 104 targets (mostly the members of large auto-generated
+     class families like IOFenceTransaction) are named only to
+     class granularity, and "class granularity" is derived from
+     nearest-`symbols.json` anchors that are themselves vtable/ctor-derived and
+     can be a few KB off. (2) 4 of the 491 log sites were not decoded to a
+     format string by the sampler; they still call the same logging import.
+     (3) 112's `0x8c95328` labelling was wrong and this entry corrects it; the
+     *other* two `0x8c95…` members of the nearest cluster (`0x8c95318`,
+     `0x8c95328`, `0x8c95338`) are now individually named, so the earlier
+     "13-callers memset" claim is superseded rather than re-verified.
+     (4) Static read only, on the extracted kernel slice, with no kernel
+     debugger to confirm function boundaries. Nothing here is a
+     vulnerability claim.
+
+     **Artifacts.** `/tmp/jpaudit/imports.txt` (104 stub→target→cstring-map
+     lines), `/tmp/jpaudit/targets.txt` (829 lines: disassembly of 22 key
+     targets), `/tmp/jpaudit/helpers.txt` (disassembly of the kalloc/free,
+     lock, and logging inner helpers), `/tmp/jpaudit/calls.txt`,
+     `/tmp/jpext/com.apple.driver.AppleJPEGDriver`,
+     `/tmp/jpext/com.apple.kernel`,
+     `lab/kc/kernel-24A446.decompressed.symbols.json`.
+
+114. **Bin-diff 24A446 vs 24B119 (27.2) and 24B5099f (27.2b3): `AppleJPEGDriver`
+     is semantically IDENTICAL — Apple did not patch this driver in either 27.2
+     build [O]; the earlier 148-function result was an artifact [O].**
+
+     The purpose of this entry was to localize the fix the write/OOB hunt has
+     been chasing by watching what Apple changed in 27.2. For
+     `com.apple.driver.AppleJPEGDriver` the answer is: **nothing changed**.
+
+     **Method [O].** Byte-diff lines of the two extracted kexts
+     (`/tmp/jpext` $\leftrightarrow$ `/tmp/jpext119`, same file size 330720 B,
+     same source version 8.1.7.0.0): 20308 differing bytes, /tmp/jpaudit/
+     diff119.txt). Functional starting boundaries came from the kernelcache's
+     own `LC_FUNCTION_STARTS` via `lab/kc/funcstarts.py` — 1807 functions, same
+     count both builds, and every function entry shifts by exactly the
+     `__TEXT_EXEC` delta (**+0x36720** for 24B119; segment deltas are `__TEXT
+     +0x6700`, `__TEXT_EXEC +0x36720`, `__DATA +0x440e0`, `__DATA_CONST
+     +0xd2e8`, `__LINKEDIT +0x48000`). Note the extracted kext file's OWN
+     `LC_FUNCTION_STARTS` is stripped garbage (`dataoff=0x10`, 4 bytes) — the
+     fileset-carried one is the real source. Regions were then word-boundary
+     aligned (raw diffs sat on odd offsets, which makes instruction decode of
+     unaligned words fabricate "and→uaddw"-style nonsense) and each changed
+     word pair classified by instruction shape: `adrp`+`add/ldr` pairs whose
+     combined targets shift by exactly a segment delta, `bl/b`/`cb*`/`tbz`
+     targets shifted by the `__TEXT_EXEC` delta, and `strb/ldrb/add`
+     immediates shifting by delta mod 0x1000. Script:
+     /tmp/jpaudit/classify.py; outputs /tmp/jpaudit/diff119*.txt.
+
+     **Result 24A446 $\leftrightarrow$ 24B119 [O].** 1695 word-aligned diff
+     regions in `__TEXT_EXEC.__text`. 1668 classify as pure relocations
+     automatically; the 23 that did not (lone `add imm` whose `adrp` partner
+     sits outside the 8-byte region-merge gap, plus 3 `strb/ldrb` imm shifts
+     and 1 `add` inside a multi-word region) were each re-verified directly by
+     recomputing the combined `adrp`+`imm` target across the pair — **all of
+     them shift by exactly the owning segment's delta** (19 at +0x36720;
+     `strb/ldrb [x23,#0x968]$\to$#0xa48` = +0xe0 = 0x440e0 mod 0x1000; the two
+     `add #538$\to$#c58`/`add #700$\to$#e20` = +0x720 = 0x36720 mod 0x1000).
+     Zero instruction added, removed, or rewritten. Everything else: ~200
+     `__auth_stubs` regions (each stub's `adrp` page), 83 `__DATA_CONST`
+     pointer/rebase clusters (19039 B), 19 load-command `vmaddr` fields (48 B),
+     3 bytes in `__LINKEDIT`. Numbers: /tmp/jpaudit/diff119c.txt.
+
+     **Result 24A446 $\leftrightarrow$ 24B5099f [O].** Same classification
+     against the already-present 27.2 beta build
+     (`kc/kernel.decompressed`, UUID D15E9053-0F24-F614-2A76-D904B313413A;
+     extract /tmp/jpext499; deltas `__TEXT +0xaa40`, `__TEXT_EXEC +0x3bde0`,
+     `__DATA +0x64180`, `__DATA_CONST +0x113a0`, `__LINKEDIT +0x68000`):
+     1695 regions again, 1674 auto-reloc + 21 re-verified — lone `add x17/x16`
+     imms shift $-0x220$ where their `adrp` page shifts +0x3c000, net
+     +0x3bde0 = the `__TEXT_EXEC` delta exactly; `strb/ldrb` +0x180 = 0x64180
+     mod 0x1000. **Semantically identical again.** Output
+     /tmp/jpaudit/diff499.txt.
+
+     **The earlier 148-function claim is superseded [O].**
+     `results/patch_hunt_24A446_vs_24B5099f.json` reported AppleJPEGDriver
+     `funcs_old/new=1793`, similarity 0.9175, 148 changed functions each
+     side. That hunt split `__text` at every `bti c` prologue
+     (lab/kc/patch_hunt.py) — the same heuristic `funcstarts.py`'s docstring
+     warns about, because `bti c` also occurs as mid-function branch-target
+     pads, so those "functions" are misaligned chunks, not functions, and
+     their canonical hashes mismatch across lowered code addresses. With true
+     `LC_FUNCTION_STARTS` boundaries the driver has **zero** changed
+     functions. Do not use that ranked list's AppleJPEGDriver row.
+
+     **Consequence for the hunt [D].** The write/OOB bug hunted in items
+     111–113 was *not* fixed in 27.2 within this driver: there is no added
+     bounds check, no length clamp, no gate to localize. Combined with the
+     negative decode/encoder/HAL/import audit, AppleJPEGDriver is closed all
+     three ways (audit, imports, diff). If the bug exists, it is proactive
+     elsewhere — or the driver genuinely has no reachable write/OOB from the
+     VT struct path. The diff-localization plan inside AppleJPEGDriver
+     therefore yields no localization target, and per the mission statement
+     the productive move is to extend the same *validated* diff methodology
+     across the rest of the 24A446$\to$27.2 kernelcache (the earlier
+     patch_hunt.json ranks kexts but with the unreliable bti-c splitter).
+
+     **Artifacts.** /tmp/jpaudit/classify.py (deltas, funcstarts, word-align,
+     relocation classifier), /tmp/jpaudit/diff119.txt, diff119b.txt,
+     diff119c.txt, diff499.txt, /tmp/jpext119/, /tmp/jpext499/.
+
+115. **IOSurface `0x9c613ac` identified: an IOSurfaceRootUserClient virtual
+     method whose teardown calls were REORDERED in 27.2 [O]; race-guard
+     semantics deduced [I].**
+
+     **Tooling bug found and fixed [O].** Capstone returns `adrp` operand
+     `.imm` as *page address minus 2^64* (negative Python int) while `add`
+     immediates are positive — every ad-hoc scan of this hunt that computed
+     `adrp+add` targets without masking got garbage and returned **false
+     "zero hits"** (the earlier ctor-store and class-string scans). Correct
+     arithmetic: `t = (adrp_imm + add_imm) mod 2^64`. Conclusions from the two
+     failed scans are void; kextmap2.py is unaffected (classifies raw word
+     shapes, not capstone immediates), and the AppleJPEGDriver closure used
+     word deltas, not adrp+imm sums.
+
+     **Change being tracked [O].** IOSurface `0x9c613ac` (size 0xf4 both
+     builds; /tmp/jpaudit/full_9c613ac.txt) has 0 direct `bl` callers — called
+     only through vtable slot `__DATA_CONST 0x8077268` (auth-bind chained
+     fixup; target = `low32 + kc_base 0xfffffff007004000`; key 8, addrdiv 1;
+     raw VA search finds nothing in a prelinked cache). Both builds: flag
+     gate `ldrb [this+0xf0]` / `tbz w8,#0`, receiver `[this+0xe8]`, PAC'd
+     cookie `[this+0xf8]`, `braa` tail via `[global+0x2c8]`. Three callee
+     pairs, bodies identical (/tmp/jpaudit/callees_9c613ac.txt): (A)
+     array-remove, lock `[recv+0x3e8]`, array `[+0x428]` of 16-byte
+     `{cookie,this}`, count `[+0x3f0]`, tagged-stride check
+     `eor/tst #-0x40000000000000`, **not-found → panic**; (B) list `[+0x90]`
+     sweep under lock `[+0x140]`, `str xzr` on `[+0x170]` slots equal to the
+     PAC'd cookie; (C) doubly-linked unlink under lock `[+0x150]`, prev/next
+     mismatch → `brk #0xbffd`. Call order **24A446 = A → B → C;
+     24B119 = C → A → B**, and 24B119's C additionally sets
+     `strb w8,#1,[this+0xf1]` (new detached-marker byte). In 24A446 the
+     `[+0xf0]` flag-clear happens after all three ops; in 24B119 first.
+
+     **Interpreter [I].** The reorder reads as closing a double-entry/race
+     window in client teardown: with 24A446's late flag-clear, two racing
+     disconnects can both pass the gate and both run op A, whose not-found
+     → panic is the observable failure; 27.2 clears the gate first and marks
+     detached. Apple touching this at all implies the race was believed
+     reachable from user-client ingest [I].
+
+     **Class identification [O].** The vtable `0x8076fb0..0x8077588` (188
+     auth slots, one IOService-rooted vtable) is **IOSurfaceRootUserClient**'s
+     primary vtable: metaclass ctor `0x9c5ed34` passes cstring
+     `'IOSurfaceRootUserClient'` (`__TEXT 0x78a446f`), parent-meta
+     `[__DATA_CONST 0x807b468]`, **instance size 0x148**; slot0 `0x9c5ef44` =
+     complete dtor (stores vptr `0x8076fb0`, frees members
+     `0x140/0x138/0x130/0x118/0x100`); slot1 `0x9c5f060` = deleting dtor
+     (complete dtor then `operator delete(this, 0x148)`); `0x9c5f0c0` =
+     `getMetaClass()` → gMeta `0xaf701e8` (IOSurface `__DATA`); `0x9c5f170` =
+     instanceAlloc (alloc + vptr store + zero `0x100..0x148`). So `0x9c613ac`
+     is **virtual slot 87**, and receiver `[this+0xe8]` is a separate large
+     object (fields to `0x430`) — likely IOSurfaceRoot itself [I].
+
+     **Concurrency map [O].** Every IOSurface function with direct
+     loads/stores at the receiver-side structure offsets: array
+     `+0x428/+0x3f0` and lockA `+0x3e8` users
+     `0x9c57cd8/0x9c57ec0/0x9c5a2b8/0x9c5e898/0x9c5e9e0`; lockB `+0x140`
+     taken by 61 sites incl. dtor/ctor helpers `0x9c5ed88/0x9c5edd8/
+     0x9c5ee28`, instanceAlloc `0x9c5f170`, `0x9c60c2c`, scan head
+     `0x9c45c44/0x9c465cc/0x9c59518/0x9c5a200…`; lockC `+0x150` by
+     `0x9c41284/0x9c44f94/0x9c48d5c/0x9c525ac/0x9c57ec0/0x9c5c1c0/0x9c5c2c4/
+     0x9c5c3c0/0x9c5c434`; list `+0x90` walked by 63 sites; `+0x170` slots by
+     `0x9c44f94/0x9c525ac/0x9c59104/0x9c59eb8/0x9c5b180/0x9c62108` (writes
+     `0x9c41284/0x9c461a0/0x9c58000/0x9c5b180`); `+0x188/0x190` dl-list from
+     ~24 sites (heavy user `0x9c41884`). Every structure the reordered
+     teardown touches has heavy concurrent contact.
+
+     **Threat model so far [I].** `0x9c613ac` runs on user-client teardown —
+     sandbox-reachable via IOSurfaceRoot's user-client lifecycle (helper
+     process death). On-device test: rapidly recycle client processes while
+     other processes hammer surface create/destroy against the same root
+     registries; a 24A446 hit through op A's not-found panic would be the
+     marker. Not demonstrated.
+
+     **Artifacts.** /tmp/jpaudit/full_9c613ac.txt, callees_9c613ac.txt,
+     xref_9c613ac.txt, results/kextmap2_24A446_vs_24B119.json,
+     /tmp/jpextIOS/com.apple.iokit.IOSurface.
+
+116. **IOSurfaceRootUserClient deep static analysis complete; teardown/lookup
+     race produces assertion panics, NOT memory corruption [D]; ISRUC hunt
+     closed as non-exploitable; next hunt: AppleH11ANEInterface [+141 funcs
+     in 27.2].**
+
+     **Vtable reconstruction [O].** ISRUC vtable `0xfffffff008076fb0`
+     confirmed: 191 slots to the next vtable marker
+     `0xfffffff0080775a8` ("vtable for IOSurfaceRootUserClient::MetaClass").
+     Only **10 of 190** active slots are ISRUC-specific overrides over the
+     IOUserClient2022 base; the remaining 180 slots are inherited verbatim.
+     Overrides: slot 0 (complete dtor), 1 (deleting dtor), 7 (getMetaClass),
+     14, **86**, **87**, 168, 172, 185, 187. Parent metaclass pointer at
+     `__DATA_CONST 0x807b468` → `IOUserClient2022::gMetaClass` [O] —
+     confirming ISRUC extends IOUserClient2022, not bare IOUserClient.
+
+     **Slot 86 identity [O].** `0x9c61258` = client initialization
+     override: calls a function at `[global+0x2c0]` via auth-pointer, then
+     does three vtable dispatches at `[this+0xc8]` passing strings
+     `'IOUserClientEntitlements'`, `'IOUserClientDefaultLocking'`,
+     `'IOUserClientDefaultLockingSetProperties'` from `__TEXT 0x78a455f/
+     78/93`. This is the IOUserClient2022 `initWithTask` / open override
+     that sets up locking policy and entitlement checking; it also writes
+     `strb wzr, [x20, #0xf0]` in the 24B119 version (the gate is now
+     cleared here too, mirroring slot 87's gate-clear-first pattern).
+
+     **Receiver identity confirmed as IOSurfaceRoot [D].** Evidence:
+     (a) Only ONE instruction in all IOSurface `__TEXT_EXEC` stores to
+     `[xN, #0xe8]`: at `0xfffffff009c4d7bc` inside `0x9c4d5a8`, which
+     operates on IOSurfaceRoot's linked-list structures at offsets
+     `0x240/0x248/0x250/0x258` — far beyond ISRUC's instance size 0x148.
+     (b) ISRUC's complete dtor (slot 0) releases five owned members at
+     `[+0x140]`, `[+0x138]`, `[+0x130]`, `[+0x118]`, `[+0x100]` via
+     `OSObject::release()` (vtable slot 5), but does **NOT** release
+     `[+0xe8]` — confirming it is a non-owning back-reference.
+     (c) Receiver fields extend to at least `+0x430` (read in calleeA),
+     consistent with IOSurfaceRoot's larger instance size.
+
+     **ISRUC instance field map (from dtor + instanceAlloc) [O].**
+     `[+0x00]`= vptr; `[+0xe8]`= non-owned IOSurfaceRoot* (back-ref);
+     `[+0xf0]`= gate byte (1=active); `[+0xf1]`= detached marker (new
+     24B119); `[+0xf8]`= PAC'd cookie; `[+0x100]`, `[+0x118]`, `[+0x130]`,
+     `[+0x138]`, `[+0x140]`= owned object refs (zeroed by instanceAlloc;
+     released in dtor). `[+0x128/0x12c]`= integer counters decremented by
+     selector 5's found-path. `[+0xd8]`= lock object used by sel 5 (not
+     released in dtor — may be borrowed).
+
+     **Selector 5 static trace [O].** Handler `0x9c61a14` (via trampoline
+     `0x9c60b6c`). Arguments: x0=this, x1=key (uint32-like). Flow:
+     (1) lock at `[this+0xd8]`; (2) dispatch into object at `[this+0x140]`
+     to get count (slot 18 of that object); (3) if count=0, return
+     `kIOReturnNotFound (0xe00002c2)`; (4) iterate up to count nodes via
+     slot 35 of `[this+0x140]`, comparing `[node+0x38]` against input key;
+     (5) if found: copy node info to stack, call slot 33 of `[this+0x140]`,
+     decrement `[this+0x128]` and `[this+0x12c]`, unlock `[this+0xd8]`,
+     dispatch to `node->vslot5()` (OSObject-level call), return 0;
+     (6) if not found: unlock, return kIOReturnNotFound.
+     **Sel 5 operates exclusively on ISRUC-local fields**
+     (`[this+0xd8]`, `[this+0x140]` and their contents). It never accesses
+     the receiver at `[this+0xe8]` nor any receiver-side offset.
+
+     **Teardown vs. selector 5: access sets are DISJOINT [D].** Teardown
+     (slot 87) accesses the RECEIVER'S registries under three locks:
+     lockA `[recv+0x3e8]` / array `[recv+0x428/0x3f0]`; lockB `[recv+0x140]`
+     / list `[recv+0x90/0x170]`; lockC `[recv+0x150]` / dl-list
+     `[recv+0x188/0x190]`. Selector 5 accesses ISRUC's OWN fields:
+     `[this+0xd8]`, `[this+0x140]`. Because `this` and `recv=[this+0xe8]`
+     are distinct objects, the offset `+0x140` in each refers to a
+     completely different memory location. No shared structures exist
+     between sel 5 and teardown's scope.
+
+     **Race outcome analysis: assertion panic, not memory corruption [D].**
+     The "not found" branch in calleeA (`bl 0x9c6fbe8`) calls a panic
+     wrapper that formats `'"user client not found in map" @IOSurfaceRoot.cpp'`
+     and delivers it to the kernel panic handler. This is an assertion abort,
+     not a write to attacker-controlled memory. Array compaction in calleeA
+     is bounded by the decrement-then-compact loop (`ldr q0 / str q0` using
+     the current count after decrement); no OOB write is reachable via the
+     double-teardown path. CalleeC's consistency failure (`brk #0xbffd`)
+     is similarly a hardware-trap abort. No structure is left in a
+     partially-modified state that an attacker can read back or exploit:
+     the array element is zeroed before compaction, and the dl-list unlink
+     either completes correctly or aborts atomically.
+
+     **27.2 fix interpretation [D].** The reorder (C → A → B, gate cleared
+     first) prevents the double-teardown panic without introducing any
+     memory-safety barrier. It is a correctness fix for a concurrent double-
+     close: a process closing the same io_connect_t port twice (or two
+     processes racing on the same port) could reach the panic on 24A446.
+     The fix is consistent with a reliability/stability concern, not a
+     proof of an exploitable write.
+
+     **ISRUC hunt: CLOSED as non-exploitable [D/I].** The teardown
+     reorder (STATUS 115) and the selector-5 / teardown disjoint-access
+     finding (this entry) together show no path to a kernel write or UAF
+     that could be used for privilege escalation from the sandbox.
+     The panic is real and reproducible [I] but its exploitation value is
+     nil (kernel reboot only).
+
+     **Next target: AppleH11ANEInterface (+141 functions in 24B119) [I].**
+     The dirty-kext list shows `com.apple.driver.AppleH11ANEInterface`
+     went from 4902 to 5043 functions (the largest absolute function-count
+     increase in the diff, +141). The Apple Neural Engine has user-client
+     exposure (sandboxed apps use it via Metal Performance Shaders and
+     CoreML), making it a high-priority target for OOB-write hunting.
+     Remaining high-priority funccount-dirty kexts: IOHIDFamily (+1),
+     AGXG14P (+2), AppleMobileDispH14P-DCP (+24), RTBuddy (+30),
+     sandbox (−1), AppleFSCompressionTypeZlib (−1).
+
+     **Artifacts.** /tmp/iosr/an.py (static-analysis toolkit: KCFile class,
+     vtable dump, funcstarts, ptr decode), /tmp/jpaudit/ (earlier callees
+     and diff files), lab/kc/kernel-24A446.decompressed.symbols.json.
+
+---
+
+## 117 — AppleH11ANEInterface hunt: CLOSED negative (2026-11-03)
+
+**Target.** `H11ANEInUserClient` on 24A446 (device build); 7 active
+externalMethod selectors: 0, 3, 5, 8, 10, 13, 15. Instance size 0x1a0;
+vtable at `0xfffffff007dcde18`; dispatch table at `0xfffffff007dcf878`.
+
+**Struct input sizes [O].**
+Sel 0: 0x88-byte copy (bounded, inert).
+Sel 3/5: 3464-byte struct (magic[8]==0xd88, magic[0x18]==0xe8), tail-call `0x89fca98`.
+Sel 8/10: no struct validation; inner functions `0x89c8f04`/`0x89c9218`.
+Sel 13/15: same as 3/5 with 0x1ac918 magic.
+
+**Computed-store exhaustive scan [O].** Scanned all 337,942 instructions
+in ANE `__text` (1,351,768 bytes). Found 369 computed-index stores
+(`str xN, [xBase, xIdx, lsl #N]` / `strb wN, [xBase, xIdx]` etc.) across
+203 unique functions.
+
+**Reachability analysis [O].** All 203 functions cross-checked via reverse
+BFS against the 7 dispatch handlers. Only 2 functions with computed stores
+are reachable from sel 10's inner path:
+- `0x89adb0c` (via `0x89c9218 → 0x89c9014 → 0x89ba55c → 0x89ba0ec → 0x894a964`):
+  index `x23 = w2 = clz(rbit(bitmap))` — a bit-position 0–31 derived from
+  an internal per-channel bitmap in the compiled program object. Not
+  user-controlled; naturally bounded to 0–31. [O]
+- `0x89b8fdc` (via `0x89ba0ec → 0x89b8fdc`): computed stores are stack-local
+  zeroing loops (index 0 to w19-1, stack-relative base); w19 = field from
+  compiled program object, not user struct. [O]
+
+**Validation subtree [O].** `0x897aa58` (4320B, 1080 insns) and all 12 of
+its unique non-stub callees have ZERO computed-index stores at every level
+traced.
+
+**Main processing functions [O].**
+- `0x89c5828` (1612B, 403 insns): zero computed stores; no attacker-
+  controlled index write.
+- `0x89c9218` (1280B, 320 insns): hash-table eviction; every computed store
+  is guarded by a capacity comparison `cmp x14, x12; b.hs brk#0x800`.
+- `0x897bb9c` (1808B, 452 insns): two computed stores — (a) 7-byte stack
+  zero loop, (b) new-table init loop bounded by kalloc size.
+
+**B119 diff [O].** All 7 handlers show identical logic to 24A446; every
+differing instruction is a pure address relocation. No new code paths in
+27.0.1.
+
+**Result.** No OOB-write or UAF candidate found in the ANE dispatch
+surface accessible from a sandboxed app. All computed-index writes are
+bounded by kernel-internal capacity/count values, not user struct fields.
+ANE hunt CLOSED negative.
+
+**Next target candidates [I].** Based on the kext dirty-list:
+1. `AppleMobileDispH14P-DCP` (+24 functions in 27.2) — display compositor
+   user client; historically exploitable class.
+2. `AGXG14P` (+2 functions) — GPU accelerator; large existing attack surface
+   with many reachable selectors.
+3. `RTBuddy` (+30 functions) — realtime co-processor interface.
+
+---
+
+## 118 — IOGPU sel=0x08 CLOSED; graphics dispatch-table census; app-facing display chain mapped (2026-11-03)
+
+**IOGPUFamily `IOGPUDeviceUserClient` sel=0x08 CLOSED negative [O].** The
+last open IOGPU lead was the "unlimited input + unlimited output" selector
+whose handler `0x9996da6c` only checked `inputSize >= 0x58` before tail-calling
+helper `0x99970324` → core `0x9998c910`. The core validates the output size
+immediately:
+
+```
+0x9998c94c  ldr w8, [x4]              ; w8 = args->structureOutputSize
+0x9998c950  ldr x0, [x0, #0x48]       ; device
+0x9998c954  ldr w9, [x0, #0x22c]      ; device field
+0x9998c958  add x9, x9, #0x58
+0x9998c95c  cmp x9, x8
+0x9998c960  b.hi fail                 ; require structureOutputSize >= field+0x58
+```
+
+Every write into the output pointer `x21` is a *fixed* offset (`[x21,#8]`,
+`#0x18`, `#0x20`, `#0x28`, `#0x38`, and two 16-byte `stur q0` at `#8`/`#0x38`),
+i.e. max offset 0x48 < 0x58. Bounded by construction. Not exploitable. [O]
+
+**Dispatch-table census [O].** A correct scanner must allow
+`kIOExternalMethodCheckUnlimited == 0xffffffff` and use the real 0x18-byte
+entry stride (the earlier `method_table.py` used 0x20/0x28 and silently
+rejected `0xffffffff`, yielding zero tables everywhere). New tool
+`/tmp/iosr/tables.py` (0x18-stride) plus a 0x28-stride pass found:
+
+| kext | tables | notes |
+|---|---|---|
+| IOGPUFamily | 2 (0x38 selectors) | Table A `0x7ff91e0` / Table B `0x7ff8ca0` |
+| IODisplayPortFamily | 5 | `0x7fe50b0/0x7fe98f8/0x7fef488/0x7ff0a10/0x7ff2548` |
+| RTBuddy | 1 | `0x80e2d20`, 0xe selectors, all sizes ≤ 40 |
+| IOMobileGraphicsFamily | 5 | **0x28-stride `IOExternalMethodDispatch2022`** |
+| AppleMobileDispH14P-DCP / IOMobileGraphicsFamily-DCP / AppleDCP / DCPAVFamilyProxy / IOHDCPFamily | 0 | reached only via vtable delegation |
+
+**Key correction to the DCP assumption [O].** `AppleMobileDispH14P-DCP` has
+NO `IOExternalMethodDispatch` table of its own. The app-facing display
+client is `IOMobileFramebufferUserClient` (in **IOMobileGraphicsFamily**,
+vtable `0x8031e68`), whose 5 dispatch tables (`0x8032560` = 0x3c selectors,
+plus 4 smaller ones) are all app-reachable via `IOConnectCallMethod`. Each
+handler is a thin thunk that loads `x0 = [this+0xd8]` (the framebuffer
+object) and branches (`braa`) to a vtable method at a fixed offset. On this
+device the runtime object is **`IOMobileFramebufferShim`** (vtable
+`0x7e7b868`), and its methods are implemented across
+**`AppleMobileDispH14P-DCP`** (+24 funcs in 27.2 / 24B119 — the highest
+display delta) and **`IOMobileGraphicsFamily-DCP`**. This is the concrete
+reason the DCP kext is user-reachable despite having no dispatch table. [O]
+
+Forwarded shim offsets observed from the user client (all app-drivable):
+0x590,0x5b0,0x5b8,0x5d0,0x5d8,0x5f0,0x5f8,0x608,0x628,0x658,0x660,0x688,
+0x6d8,0x6f0,0x6f8,0x700,0x708,0x718,0x730,0x740,0x748,0x750,0x758,0x760,
+0x768,0x770,0x778,0x790,0x7b8,0x7c0,0x7c8,0x7d0,0x7d8,0x7f0,0x7f8,0x800,
+0x828,0x830,0x848,0x860.
+
+**Computed-index store scan [O].** New tool `/tmp/iosr/cstore.py` counts
+`str/strb/sth/stp` with a register index:
+
+| kext | computed-index stores | functions |
+|---|---|---|
+| IOMobileGraphicsFamily (`__text`) | 4 | 1 |
+| IOMobileGraphicsFamily-DCP | 100 | 34 |
+| AppleMobileDispH14P-DCP | 104 | 43 |
+| IODisplayPortFamily | 21 | — |
+| RTBuddy | 8 | — |
+| AppleDCP | 2 | — |
+| DCPAVFamilyProxy | 1 | — |
+
+**Reachability (direct `bl`/`b` only) [O].** Reverse-BFS from the 40 shim
+entry methods reaches exactly **2** computed-store functions, both in
+IMF-DCP: `0x9ab5c88` and `0x9ab5d6c`. Both are the display "slot id"
+bitmap allocator/freer: bound `cmp w9, #0x780`; word index `w9>>6 ∈ [0,0x1e)`;
+accessed at `[base+8 + idx*8]` → 0x1e-word (0x780-bit) bitmap. Bounded. [O]
+All other computed-store functions (including the 43-function AMDDCP set)
+are NOT reached by direct branches from the shim entries — the delegation
+between shim objects uses indirect `braa`/`blr` at object-vtable offsets,
+which a `bl`-only graph cannot follow.
+
+**Spot-checks of the densest loops [O].** `0x9aa7c74` (36 stores, IMF-DCP)
+iterates `x21` from 0 with `cmp x21,#4; b.ne` — a 4-pipe index, naturally
+bounded. `0x9ab1684`-class AMDDCP loops use per-pipe bitmasks similarly.
+No unbounded user-controlled index found in the directly-reachable set.
+
+**Result of this step [D].** IOGPU selector surface is now closed (sel=0x08
+was the last open lead). The DCP/display attack surface is real and
+app-reachable but is reached through nested vtable delegation, so the
+`bl`-only reachability build is insufficient to prove or refute OOB there.
+
+**Next step (concrete) [I].** Extend reachability to follow `braa`/`blr`
+through the *known* delegate-object vtables (IOMobileFramebufferShim →
+its `[+0x438]`/`[+0x440]`/`[+0x61b8]` member objects → AMDDCP/IMF-DCP
+methods), or add lightweight taint: flag computed stores whose index
+register is loaded from the user `structureInput` pointer (`args+0x30`).
+Then re-run against the 104 AMDDCP + 100 IMF-DCP store sites.
+
+**Artifacts.** `/tmp/iosr/tables.py` (0x18-stride dispatch scanner),
+`/tmp/iosr/cstore.py` (computed-index store scanner), `/tmp/iosr/reach2.py`
+(reverse-bl reachability), `/tmp/iosr/an.py`.
+
+## 119 — IOGPU device-UC surface fully enumerated; AGX→IOGPU forwarding proven; SetDBV metaclass family mapped (2026-11-03)
+
+**IOGPU `IOGPUDeviceUserClient::externalMethod` surface decoded [O].** Entry
+`0x99701f4` (vtable slot 168). It reads `ldrb w8,[x0,#0x103]`, masks bit0 to
+choose between **two** `IOExternalMethodDispatch` tables of 0x18-byte stride:
+Table A `0x7ff91e0` and Table B `0x7ff8ca0`. 56 selectors (0..0x37) total, all
+delegated to the generic framework checker `0xa9c17a8`. Table A points
+selectors 21..54 at a stub `0x996f538` that simply returns `0xe00002e2`
+(`kIOReturnUnsupported`). [O]
+
+**AGX→IOGPU method forwarding proven [O].** `AGXDeviceUserClient::externalMethod`
+(`0x81aeab0`, its vtable slot 168) forwards to `[[this? vtable-obj]+0x550]`.
+`[0x7caa130] = 0x7ff8618 = vtable(IOGPUDeviceUserClient) − 0x10`; `+0x550` is
+slot 168 → `0x99701f4`. So **AGX accelerator user-client external methods land
+in IOGPU's handler**. The user client must go through IOGPU's size-checked
+surface; AGX itself does not add a raw unchecked copy. [O]/[D]
+
+**Framework size-check semantics confirmed [O].** `IOUserClient::externalMethod`
+(`0xa9c17a8`) enforces **exact equality** on every declared scalar/structure
+in/out count and size (each exact unless declared `kIOExternalMethodCheckUnlimited
+== 0xffffffff`). A declared output size is therefore a hard upper bound on the
+output pointer, and every fixed-offset write must be checked against it. [O]
+
+**Whole 56-selector IOGPU surface: exactly one computed-index store [O].**
+`0x996d538 str w0,[x22,x20,lsl#2]` in sel2 `0x996d490` (declared
+`structureOutputSize = 536 = 0x218`). `x22 = x21+0x18`; loop `x20` runs
+`0 .. count−1`; `count = [[device+0xf8]+0x140]+0x28` (loaded by
+`bl 0x9970bc8` = `ldr w0,[x0,#0x28]`). Layout `0x18 + 128*4 = 536` ⇒ the
+declared 0x218 output size accommodates a design maximum of exactly 128
+entries; the loop is bounded by the *internal* count, not by user input
+directly. [O]
+
+**IOGPU `UNLIM` selectors re-checked, all bounded [O]:**
+- sel6 `0x996d6d4`: requires `structureInputSize == 0x408` (or device value).
+- sel8 `0x996da6c`: requires `structureInputSize >= 0x58`, then delegates to
+  core `0x99970324`→`0x9998c910`, which requires
+  `structureOutputSize >= [device+0x22c]+0x58`; every write is a fixed offset
+  ≤0x48.
+- sel25 `0x996ddfc`: requires `structureInputSize == x24*x25` (no overflow —
+  `umulh` guards); a single 8-byte write to scalarOutput.
+- sel45 `0x996eb0c`: requires `structureInputSize >= 8` and
+  `(size−8)%0x18==0`; success path `0x996ec88` does a further compare + lookup,
+  no unbounded write.
+- sel52 `0x996f1b8`: requires `structureInputSize >= count*4` before
+  `bl 0x9998dd54`.
+- sel53 `0x996f348`: requires `>= count*8` before `bl 0x9998de5c`.
+- sel22 `0x996dd20` is a 4-instruction error stub returning `0xe00002c7`.
+
+**Index-boundedness classifier (`/tmp/iosr/bound.py`) [O].** Classifies each
+computed-index store by whether the index is bounded before use into NONE /
+LOAD / DERIVED / CMP / MASK:
+- AppleMobileDispH14P-DCP: 104 stores → NONE 10, DERIVED 29, CMP 58, MASK 7.
+- IOMobileGraphicsFamily-DCP: 100 stores → NONE 9, DERIVED 35, CMP 53, MASK 3.
+- IOMobileGraphicsFamily: 4 stores → 3 CMP, 1 MASK.
+- IODisplayPortFamily: 21 stores → NONE 8, DERIVED 11, CMP 2, rest MASK.
+(`writes_reg` bug fixed: store mnemonics excluded.) Output `/tmp/iosr/bound.out`.
+
+**Display `NONE` rows are mostly the size-checked shim accessor [O].** Most
+"NONE" entries are the shim idiom
+`cmp (size−off),#4; b.lo fail; str w,[base+off]` (base+offset guarded by an
+explicit size compare), and IODP `0x995c840` is bounded by `cmp w21,#2`. So the
+raw count of "unbounded-looking" stores is not an OOB count. [O]
+
+**SetDBV metaclass family mapped [O]/[D].** `vtable for SetDBV = 0x7e791a8`,
+`vtable for SetDBV::MetaClass = 0x7e79248`, `SetDBV::gMetaClass` at
+`0xfffffff00aef1f00` (bss). Class static initializer is `0x8eb3998` (the
+symbol labelled `SetDBV::SetDBV = 0x8eb39c4` is a mislabel *inside* it): it
+calls the OSMetaClass ctor `0x8ece8b8` with `(gMetaClass, name@0x7632005,
+[0x7e7e258], size 0x38)` then installs `0x7e79248`. Six metaclass methods
+`0x8eb3efc, 0x8eb3f58, 0x8eb3fc0, 0x8eb4018, 0x8eb407c, 0x8eb40d4`
+(metaclass vtable slots +0x88,+0x90,+0xb8,+0xc0,+0xe0,+0xe8) each install
+`0x7e79328 (= 0x7e79248+0xe0)` into the receiver and then execute
+`str xzr, [table + w8*0x30 + x9*8]` where `table = [0x7e7e288] =
+0xfffffff00af4fee8` (a 16×6 qword table near IOMobileGraphicsFamily
+`__data`). The row index `w8 = [obj+0x10]`/`[obj+8]` is checked `<=0xf`
+(`cmp w8,#0xf; b.hi`), but the column index `x9 = [obj+0x14]`/`[obj+0xc]` is
+**not** checked (32-bit, zero-extended). [O]
+
+**SetDBV reachability unproven [I].** No direct `bl/b` caller exists for the
+six funcs; they are referenced only by the metaclass vtable slots. `gMetaClass`
+(`0xaef1f00`) is referenced by exactly 6 code sites in AMDDCP
+(`0x8eb3654,0x8eb36d4,0x8eb3744,0x8eb37a0,0x8eb39a8,0x8eb39f0`). There are
+zero `str w?,[reg,#0x14]` in AMDDCP text and zero code refs to
+`0x7e7e288`/`0x7e7e258` outside the six funcs, so control of the unchecked
+column index is unproven. The six funcs are **metaclass (static) methods**,
+which are normally invoked only by the OSMetaClass runtime rather than by
+`IOConnectCallMethod`. Treat this as a [I] lead, not an exploitable bug, until
+a user path to the metaclass methods is found.
+
+**Note on the earlier "0 refs" scan [O].** The claim "0 refs to 0x7e79248 /
+0x7e791a8" was a scanner artifact: those installs use `adrp; add; add` (a
+two-`add` sequence) that a single-`add` reference scan misses. Fixed by use of
+`/tmp/iosr/fpref.py`.
+
+---
+
+## 120 — IMF app-sel → shim mapping complete; sel 79/81 and structInput count path CLOSED
+
+**IMF user-client dispatch table (recap) [O].** `IOMobileFramebufferUserClient`
+`externalMethod` = `0x9ac8d60` (vtable slot 186 at `0x8031e68+0x5d0`),
+tail-calls the framework checker with table `0x8032560` (IMF `__const`),
+**count `0x65` = 101 selectors**. Dump: `/tmp/iosr/imf_table.json`
+`[sel, fn, scalarInputCount, structureInputSize, scalarOutputCount,
+structureOutputSize]`. Null-fn holes at sels 59–65 and 70–71; `0xffffffff`
+(= `kIOExternalMethodCheckUnlimited`) sizes at sels 68, 78, 79, 85, 86, 99,
+100. [O]
+
+**Exact kext windows re-derived; substring-name bug noted [O].**
+`funcstarts.decode`/`k.funcs` does a **substring** match: `"com.apple.iokit.
+IOMobileGraphicsFamily"` matches the earlier `-DCP` fileset entry and yields
+the wrong range. Use `/tmp/iosr/fst.py` `starts_exact(name)` for all function
+boundaries. Exact IMF `__TEXT` base `0xfffffff007863810`, 1156 starts, first
+`0x9ac03b0`, last `0x9ae2a54`; every app-facing IMF handler span is small
+(max 0xfc) except sel 23's shim target. [O]
+
+**Clean computed-index result for the app surface [O].** With correct windows,
+every app-facing IMF selector is a thin thunk over exactly one
+`IOMobileFramebufferShim` vtable slot. The 68 distinct shim targets contain
+only 2 computed-index stores, both with constant index (`mov x8/#0`), i.e.
+benign. [O]
+
+**App-sel → shim-offset map complete [O].** `vtable for
+IOMobileFramebufferShim = 0xfffffff007e7b868`. App selectors resolve to shim
+slots: 0→+0x578, 3→+0x7f8, 6→+0x590, 7→+0x848, 8→+0x828, 10→+0x630,
+11→+0x640, 13→+0x6d8, 14→+0x5b8, 15→+0x5b0, 16→+0x638, 17→+0x658, 18→+0x5d0,
+19→+0x678, 20→+0x5a8, 22→+0x5c8, 23→+0x5d8, 24→+0x608, 26→+0x790, 27→+0x650,
+28→+0x5f0, 29→+0x600, 30→+0x798, 31→+0x7d8, 33→+0x7a0, 34→+0x7a8, 35→+0x7b0,
+41→+0x7b8, 42→+0x7c0, 43→+0x7c8, 44→+0x7d0, 49→+0x700, 50→+0x690, 51→+0x680,
+52→+0x6e0, 53→+0x5e8, 54→+0x660, 55→+0x668, 56→+0x708, 57→+0x688, 66→+0x710,
+67→+0x718, 68→+0x780, 69→+0x778, 73→+0x6a8, 77→+0x7e8, 78→+0x720, 79→+0x728,
+80→+0x830, 81→+0x6e8, 82→+0x628, 83→+0x800, 84→+0x670, 85→+0x738, 86→+0x760,
+87→+0x7e0, 89→+0x860, 90→+0x5f8, 91→+0x6f8, 92→+0x6f0, 93→+0x740, 94→+0x748,
+95→+0x750, 96→+0x758, 97→+0x730, 98→+0x7f0, 99→+0x770, 100→+0x768. Live
+vtable slot values for +0x700..+0x918 dumped (all non-null, chained-fixup
+decoded via `k.ptr`). [O]
+
+**sel 79 = shim+0x728 (`0x9a99fac`): CLOSED, bounded [O].** Handler
+`0x9ac97dc` entry is fully `UNLIM` (`x6 = args.structureOutput`,
+`x7 = args.structureOutputSize`, both app-chosen). Subtype `0xbc` path
+`0x9a99fdc`→`0x9a9a05c`: requires `x7 >= 0x104`, zeroes exactly 0x104 bytes at
+out (`str wzr,[out+0x100]` + 8×`stp q0`), stores `count=[this+0x370]` at
+`out[0]`, then loops `i<[this+0x370]` copying `[this+0x270 + i*4]` →
+`[out+4 + i*4]`. Array `this+0x270..0x370` is exactly 0x40 dwords. **All five
+writers of `[this+0x370]` verified**: three store zero
+(`0x9a97a60`,`0x9a991b8`,`0x9aa9b10`); the add writer `0x9a9b9ac` caps at 0x3f
+(`cmp w8,#0x3f; b.hi` before increment); the fifth `0x9a9dda8` (in
+`0x9a9dc50`, the *remove* routine) writes `count-1` only. Therefore
+`count <= 0x40` and `4 + 0x40*4 = 0x104` exactly fills the checked buffer. No
+OOB. Subtype `0x87` path tail-calls shim vtable+0x890
+(`0x8ebbf24`, AMDDCP) — see below. [O]
+
+**sel 81 = shim+0x6e8 (`0x9aa909c`): no OOB [O].** Two loops only: (a)
+`[x8+i*4] -> [x9+i*4]` bounded by `[x9+0x400]` (destination's own count, copied
+from source field `[x8+0x400]` first) — a sync of two same-class objects, not
+attacker-sized; (b) reads `[this+0x5900 + i*4]` under `i<[this+0x5d00]`.
+`[this+0x5d00]` has exactly **one** writer across all four graphics kexts
+(`0x9aa9220 str xzr`), so the +0x5900 array is never grown inside these kexts.
+[O]
+
+**Unexposed shim vtable slots resolved [O].** vtable+0x888 = `0x8ebbee4`
+(AMDDCP) forwards to `[[this+0x5e88]]+0x660`; vtable+0x890 = `0x8ebbf24`
+forwards to `[[this+0x5e88]]+0x668`. Both are one-level virtual forwarders.
+[O]
+
+**structInput-derived count path (sels 86/99/100) CLOSED [O].** Handlers
+`0x9ac9b04` (sel 86, requires `structureInputSize==0x48`), `0x9ac9b94` (sel
+100, `==0x10`), `0x9ac9bf4` (sel 99, `==0x10`) forward the struct input to
+shim +0x760 / +0x768 / +0x770. sel 86 shim target `0x9a9a94c` loads
+`x1=[structInput]` (handle/id) and `x2=[structInput+8]&0xffffff` (count) and
+calls `0x9ab7da4`. Trace completed: `0x9ab7da4` → validator `0x9ab783c`
+(locks `[obj+0x30]`, checks `[obj+0x28]`) → `0x9ab1154` = `ldr x0,[x0+0x1d8];
+b 0x9a94df8`. In `0x9a94df8` the count becomes the **size argument** of
+`0x9aab028` (a 128-entry × 0x30 ring insert at `0xaf4d6e8`, index masked
+`&0x7f`, overflow-guarded `cmp x8,w8,sxtw`) → `0x9aaad04`, where
+`x22 = count` is used only as an **allocation length**
+(`(pad + count) & ~0x3fff` handed to `0x9abfce0`, plus `x2=count` to
+`0x9abfd00`). The value is never used as an unfenced array index. [O]
+
+**Verdict.** No confirmed exploitable write-OOB found in the app-facing IMF /
+shim surface. Open alternatives remain IODisplayPortFamily (5 dispatch tables
+`0x7fe50b0/0x7fe98f8/0x7ef488/0x7ff0a10/0x7ff2548`; 21 computed stores → 8
+NONE / 11 DERIVED / 2 CMP; NONE rows `0x99148e0`, `0x9914e50`, `0x994db00`,
+`0x995c840`) and IOGPU core helpers. No root/kernel R/W is claimed. [O]
+
+## 121 — clientMemoryForType + setProperties CLOSED for the app-reachable graphics set (2026-11-03)
+
+**Two vtable hooks, anchored [O].** `clientMemoryForType` = slot **178**
+(+0x590); `setProperties` = slot **44** (+0x160). Both indices are ABI-stable
+across OSObject → IORegistryEntry → IOService → IOUserClient, so one index diffs
+every user client in the image.
+
+- clientMemoryForType: three independent kexts that log a *referenced* string in
+  that method all vote slot 178 — `RTBuddyUserClient`, `AppleSMCACAMUserClient`,
+  `AppleActuatorDeviceUserClient`. Base `IOUserClient` slot 178 =
+  `0xfffffff00a9c1524` = `mov w0,#0x2c7 ; movk w0,#0xe000 ; ret`
+  (`kIOReturnUnsupported`). [O]
+- setProperties: base `IOUserClient`/`IOService`/`IORegistryEntry` slot 44 =
+  `0xfffffff00a92dfe4` = the same `0xe00002c7` stub — the **documented**
+  `IORegistryEntry::setProperties` default (confirmed against darwin-xnu
+  source). Subclasses override it: `ANEClientHintsUserClient` (a real UC)
+  overrides exactly slot 44 with `0xfffffff0089c2598`, whose prologue is an
+  `OSDynamicCast(OSDictionary, x1)` then property-key loads. [O]
+
+**MIG ABI paths confirmed [O].** `IOConnectMapMemory` → `_Xio_connect_map_memory`
+`0xfffffff00a375dc8`, dispatch sites `0xfffffff00a77d22c / 0xa9a6b0c / 0xa9a8b84
+/ 0xa9c78e0`; `IOConnectSetCFProperties` → `_Xio_connect_set_properties`
+`0xfffffff00a375b14` → dispatcher `0xfffffff00aa19e90`, vtable call at
+`0xfffffff00aa1a4a0`. So slot 178 / slot 44 are the real userland-reachable
+methods, not just symbol guesses. `IOConnectTrap*` is dead on 27.x (no
+`io_connect_trap` / `IOConnectTrap` anywhere in the image), so it contributes no
+attack surface. [O]
+
+**Reachable set is four services.** From the device reachability sweep
+(`results/iokit_surface_map_2026-10-28.txt`), only `IOSurfaceRoot`,
+`AppleJPEGDriver`, `IOMobileFramebuffer`, `AGXAccelerator` are openable from an
+unentitled app, i.e. `IOSurfaceRootUserClient`, `AppleJPEGDriverUserClient`,
+`IOMobileFramebufferUserClient`, `AGXDeviceUserClient`.
+
+**Result: both hooks CLOSED for the reachable set [O].**
+`IOSurfaceRootUserClient`, `AppleJPEGDriverUserClient`, `AGXDeviceUserClient`
+override **neither** slot 44 nor slot 178 (all inherit the `0xe00002c7` stubs).
+Only `IOMobileFramebufferUserClient` overrides slot 178 (`0xfffffff009ac7a38`),
+and it is a **forwarder with the type pinned**:
+
+```
+cmp  w1, #3
+b.ne 0x9ac7a8c          ; any type != 3 -> w19 = 0 (kIOReturnSuccess), *memory UNTOUCHED
+ldr  x0, [x0, #0x3b8]   ; x0 = this->[0x3b8]
+ldr  x8, [x16, #0xa0]   ; provider->vtable[slot 20]  (type, options, memory)
+blraa x8, x16
+str  x0, [x20]          ; *memory = returned IOMemoryDescriptor
+```
+
+`type` is never used as an index or arithmetic input, so **no type/size
+confusion is reachable**. The forward target `this->[0x3b8]` is a private IOKit
+object constructed via `OSMetaClass::alloc()`-style factory (`mov w0,#0x1040 ;
+bl <factory>` at `0x9ac6d4c`, in the UC's private helper `0x9ac6cc4` reached
+from `start`/slot 14 `0x9ac6f0c`); its slot-20 (+0xa0) getter returns an
+`IOMemoryDescriptor`. [O]
+
+**Out-param is safe on the `type != 3` path [O].** The IMF UC returns
+`kIOReturnSuccess` without writing `*memory` for `type != 3`, but the kernel
+caller whose out-param lives on the stack pre-zeroes it:
+`0xfffffff00a9c78cc str xzr,[sp,#8]` before the slot-178 call, then
+`str x20,[x19]` after — so the success-without-write case propagates **NULL**,
+not uninitialised stack. The other dispatch sites pass the out-param straight
+through from their own caller. [O]
+
+**Broad-sweep hits that are NOT clientMemoryForType (classified) [O].** The
+slot-178 sweep over graphics/RTBuddy classes reports 9 "overrides"; only
+`IOMobileFramebufferUserClient` is a genuine UC override. The rest are false
+positives: `IOMobileFramebufferShim` (provider-side, not an `IOUserClient` — its
+`+0x590` is the DCP app-sel-6 target `0x8ebfe00`, and its slot 186 differs from
+the UC `externalMethod`); `AGXAcceleratorG14/G14P/G14P_A0` (IOAccelerator, each
+forwards to its own vtable `+0x640`); `IOAcceleratorES` (constant pointer);
+`IOMobileFramebuffer`/`IOMobileFramebufferService` (logging stub
+`0xfffffff00aa80ba8`); `RTBuddyUserClient` is a real UC override but RTBuddy is
+not app-openable. Kernel-wide, **51 of 212** `*UserClient` vtables override slot
+178 and **none** of the four reachable ones do (except IMF). [O]
+
+**Tooling fixed + reproducible [O].** `lab/kc/funcstarts.py` `kext_entry` now
+prefers an **exact** fileset-name match: the old substring match let
+`com.apple.iokit.IOMobileGraphicsFamily` collide with the earlier
+`IOMobileGraphicsFamily-DCP` entry and returned the wrong LC_FUNCTION_STARTS
+range (0 starts). With the fix, IMF `__TEXT` `0xfffffff007863810` has **1156**
+starts, first `0x9ac03b0`, last `0x9ae2a54`. `lab/kc/uc_mem_surface.py` now runs
+the whole closure in five steps (anchor memory slot → validate setProperties
+slot → broad sweep → reachable-set diff of **both** slots → disasm of the sole
+reachable override), output at `/tmp/iosr/uc_mem_surface_final.txt`.
+
+**Verdict.** `clientMemoryForType` and `setProperties` are CLOSED for every
+service an unentitled app can open: no override exists to reach a
+type/size-confusion or property-injection bug, and the one forwarder pins its
+type to the constant 3. Remaining Option-1 surface is the `IOConnectMapMemory`
+kernel-side wrapper machinery and unchecked copies (not the two UC methods
+themselves). No root / kernel R/W is claimed. [O]
+
+## 122 — CVE-2026-112477 IOSurface race: on-device reachability + 2.6M-insert campaign; the kill was a harness artifact (2026-11-03)
+
+**The three "long-campaign" deaths were NOT the exploit and NOT a panic — they
+were an `ExcResource` port-space kill from the harness [O].** `idevicecrashreport`
+pulled three `ExcResource_VTDraw-2026-11-03-*.ips` logs (22:38:33, 22:41:05,
+22:42:05 — exactly the three runs that dropped the session):
+
+```
+exception: EXC_RESOURCE   namespace: PORT_SPACE
+indicator: "(Limit 131072 ports) Exceeded system-wide per-process Port Limit"
+```
+
+The device stayed `connected` throughout (no reboot, no panic log). Cause: the
+first `sel17Insert` allocated a **fresh mach receive port on every call** and
+deallocated it; under the async method the kernel retains the port for the
+completion, so each call leaked a port name. ~10⁶ calls ⇒ 131,072-name limit ⇒
+SIGKILL. **Fix:** one reusable receive port per churner for the whole campaign
+(`cmdIOSCliRace`). After the fix the app survives millions of async inserts. [O]
+
+**The vulnerability, re-derived end-to-end by an independent tool [O].** A new
+`lab/kc/kext_func_diff.py` (the module `semdiff.py`/`patch_hunt.py` import but
+which was missing) implements function splitting on `bti c`, section lookup, and
+instruction normalisation on top of `uc_paths.kext_regions`. `semdiff` on
+`com.apple.iokit.IOSurface` reports **9 changed functions of 1325**, and the two
+substantive ones are exactly the sites found by hand:
+
+- **gate** `0x9c5c1c0 → 0x9c98390` (**+4** ins): `ldrb w8,[x21,#0xf1]` /
+  `tbz w8,#0` / `add w20,w20,#0x1b` — i.e. *if `client+0xf1` (not-ready) is set,
+  return `0xe00002bd+0x1b = 0xe00002d8` `kIOReturnNotReady`*.
+- **helper3** `0x9c5c434 → 0x9c98614` (**+2** ins): `mov w8,#1` /
+  `strb w8,[x20,#0xf1]` — set not-ready on the client **under the ctx lock**,
+  then run the identical list sweep.
+- teardown slot 87 `0x9c613ac → 0x9c9d594` also restructured (extra call after
+  the `+0xf0` clear); plus six incidental constant/stub shifts.
+
+24B119 has **exactly two** `+0xf1` sites in IOSurface `__text` — the gate read
+(`0x9c983d0`) and the helper3 write (`0x9c98644`). 24A446 has **zero**. So the
+27.2 fix is precisely: *teardown marks the closing client not-ready; the
+registration gate refuses a registration that lands after the sweep.* [O]
+
+**Race campaign, live (MiPhone, iOS 27.0.1 build 24A446) [O].** Wired
+`iosclirace`, hammering async **selector-17** registrations on a connection
+(`IOConnectCallAsyncMethod`, structIn=24, non-null asyncReference) while the
+main path calls `IOServiceClose` on that same connection. Best run:
+
+```
+iosclirace churn=1 storm=2 secs=10 sel17=1 delay=1
+  open/close cycles: 74,339
+  sel17 async inserts: 2,621,681 calls, ok=1,960,755 dup=0 err=660,926
+    rc histogram: badArg(0xe00002c2)=20,316 notReady(0xe00002d8)=0
+                  notOpen(0xe00002bc)=0  other=640,610
+  no panic; device up
+```
+
+**Reading the histogram [O/I].**
+- `notReady = 0` — the 27.2 guard is absent on 24A446, exactly as the patch
+  predicts. If any insert had hit a guarded build we would see `0xe00002d8`. [O]
+- `badArg = 20,316` — these inserts *reached the kernel dispatch* during the
+  teardown and were rejected at the async-reference setup (a handler-level
+  `0xe00002c2`); they are the population that entered the close window. [I]
+- `other = 640,610` — Mach-level send failures after the service port is
+  deactivated; they never reached the gate. [I]
+
+**Why "no panic" does not refute the bug [I].** The win condition is a gate that
+acquires `ctx+0x150` *after* the sweep releases it but before the client is
+freed; the 27.2 guard exists because that ordering is reachable. A winning
+registration returns **0**, indistinguishable from an ordinary registration, and
+leaves a stale `(key, freed-uc)` node in the shared list at `ctx+0x188`. The
+only consumers are `consume-B 0x9c5c3c0` — which passes **each** `node+0x58`
+(the stored client) to worker `0x9c66018`, which locks `client+0xd8` and indexes
+`client+0x108` — and `consume-A 0x9c5c2c4` (unregister one). So the UAF is a
+*kernel-heap dereference of a freed client on a page that kalloc has not
+unmapped or poisoned*. That is expected to be **silent** at this level: no
+fault, no panic. Confirming it would need either a kernel debug channel or a
+heap-grooming step that forces the freed UC's `+0xd8`/`+0x108` fields to be
+reallocated with attacker-influenced bytes — neither of which this harness has.
+
+**Verdict.** CVE-2026-112477 is a **genuine, on-device-reachable kernel UAF**
+(stale registry node → freed-client dereference), closed in 27.2 by a
+not-ready flag under the registry lock. It is **not** yet weaponisable here: the
+win is unobservable and the fault is silent without heap reuse. No root / kernel
+R/W is claimed. Recommended pivot: audit the remaining priority CVEs for a bug
+whose primitive is *observable* (a panic, a controllable write) rather than a
+silent read. [I]
+
+## 123 — CVE-list triage closed; app-reachable IOHIDFamily user client found (2026-11-03)
+
+**Delta-mining of the operator's priority CVE list is exhausted [O].** Full
+triage in `reports/cve_priority_triage_27.0.1.md`. No member of the list
+(112477, 112576, 112606, 65350, 112679, 65385 High; 112515, 112625, 86969
+Medium) yields an app-reachable kernel-**write** primitive that is localisable
+in the 24A446→24B119 delta. This reproduces the STATUS 100/101/102 ledger from a
+second, independent tool; it does not overturn it.
+
+**Tool correction — `adr` blind spot [O].** `lab/kc/semdiff.py` blanked `adrp`
+immediates but not `adr`. An `adr xN,#imm` materialises the address of a nearby
+switch/jump table, which moves between builds exactly like an `adrp` page, so
+keeping the immediate flagged every jump-table dispatcher as "changed". Fixing
+it: kernel-wide kexts with ≥1 semantic change **138 → 115**;
+`com.apple.driver.AppleJPEGDriver` **10 → 0**. Residual, still-unfixed noise:
+`add xN,xM,#imm` struct-field offsets and `ldr`→`ldp` pair-merges, so the 115 is
+an upper bound on real logic change.
+
+**AppleAVE2 is a version bump, not a surgical fix [O].** 913.43.1 (24A446) →
+913.64.1 (24B119); 946 of 2979 functions differ. The prior AVE OOB campaign
+stays **retracted** (STATUS item 2: `NumberOfTemporalLayers` never carried a
+value). `IOReportFamily`'s 9 changes are a struct-size change (`mov w2,#0xa0`→
+`#0x98`), not a security fix. `AppleProResHW`'s 36 changes are all
+`add`-immediate relayouts.
+
+**Ledger correction — the app-reachable IOKit surface is NOT exactly four
+services [O].** On-device, from the uid-501 app, with no entitlement:
+
+```
+probe IOHIDEventService IOHIDEventDriver
+  IOHIDEventService    svc=0x100b  t0=BadArgument  t2=0x0(success)
+  IOHIDEventDriver     svc=0x5273  t0=BadArgument  t2=0x0(success)
+```
+
+`IOServiceOpen(…, type 2)` **succeeds** on both — i.e. an app-reachable
+IOHIDFamily user client exists (repeatable across runs; the connection handle is
+non-null). The earlier "exactly four services" line (item 4) rested on the §3.1
+*candidate* list, which never contained an IOHID class, so this surface was
+simply never probed. All empty-shape external-method selectors 0..<40 return
+`kIOReturnBadArgument 0xe00002c2` on both clients, so either the methods require
+structured input or type 2 yields a method-less client — **not yet
+distinguished**.
+
+**IOHIDFamily's 27.2 delta has no localisable bounds fix [O].**
+`com.apple.iokit.IOHIDFamily` 2559→2559 functions, 47 index-aligned changes. A
+rigorous multiset delta on the address-blind canon shows the changes are codegen
+churn: max net bound/clamp-op gain is **+1**, and those are register renames
+(`cmp w27,w0`→`cmp w24,w0`); the rest are `ldr`→`ldp` pair-merges and a struct
+offset shift (`add x0,x8,#0xcb8`→`#0xe48`). **CVE-2026-112515 is therefore not
+localisable in the delta.**
+
+**Kernel is stripped [O].** `com.apple.kernel` `LC_SYMTAB` has **`nsyms = 0`**
+(`strsize = 1`); `.symbols.json` holds only vtables. Changed *core-kernel*
+functions cannot be named from the image, which is why the four core-kernel CVEs
+(112576/112606/65350/112679) stay `[I]`.
+
+**Consequence.** The list gives no kernel-write primitive; the only measured
+memory-safety primitive in the project remains CVE-2026-113910 (decmpfs
+stale-memory read, item 98 — read, not KASLR). The single new, unaudited,
+app-reachable in-kernel surface is the **IOHIDEventService/IOHIDEventDriver
+type-2 user client** found above; characterising its method table (structured-
+input probe, then a direct audit for an OOB read/write) is the concrete next
+step. No root / kernel R/W is claimed anywhere in this section. [I]
+
+## 124 — IOHID type-2 client audited to closure (inert); IOKit census finds ~20 app-reachable clients, not 4 (2026-11-03)
+
+**The IOHID type-2 user client is CLOSED negative [O].** Full static decode +
+on-device exercise, no entitlement, uid 501.
+
+*Client.* `IOHIDEventServiceFastPathUserClient`, object `0x138` bytes, vtable
+`0xfffffff008015690`. Live dispatch table `0xfffffff008015d00`, 3 entries:
+sel0 `0x9a5074c` (scalarIn 1, structIn size unchecked), sel1 `0x9f65ac`
+(scalarIn 1), sel2 `0x9f65f8` (scalarIn 2, structIn size unchecked); sel≥3 →
+`0xe00002c2`.
+
+*Open types [O].* On device, `IOServiceOpen` succeeds **only** at type 2 for
+both `IOHIDEventService` and `IOHIDEventDriver`; types 0, 1, 3 all return
+`0xe00002c2`. So the plain `IOHIDEventServiceUserClient` (the 9-entry table at
+`0x8016788`) is **not** reachable — there is no un-gated method table here.
+
+*Selector results [O]* (repeatable): `sel0 → 0xe00002c5` (ExclusiveAccess),
+`sel1 → 0x0`, `sel2 → 0xe00002cd` (NotOpen). `sel0` is the fast-path *open*:
+the gate setter `0x9a50d88` passes its two delegate property queries, then calls
+delegate vtable `+0x680` ("enable fast path"); that returns false, so the
+setter returns `0xe00002c5` and **never** sets `+0x108`. With `+0x108` clear,
+the `_copyEvent` impl `0x9f6c8c` always returns `0xe00002cd`. Fast path is
+therefore **inert for a uid-501 app** on this build.
+
+*Pre-gate builders are bounded [O].* `_copyEvent` (`0x9f65f8`) reaches two
+descriptor builders **before** the `+0x108` gate: builder B `0xfffffff00a8f8968`
+(called for `scalarInput[1]==0`) and builder A `0xfffffff00a8be524`
+(`scalarInput[1]==1`). B requires `len>=4` and reads only `ptr[0]` and
+`ptr[len-1]` in-bounds before dispatching to `0xa8f9908` (4-byte-aligned HID
+report-descriptor parser) or `0xa8f8680` (factory). A is a singleton lookup +
+vtable call, no indexing. On device, `structInSize` 0,1,3,4,8,64,65536 with
+first byte `0xd4`, `s1∈{0,1}`, `s0` arbitrary: every call returns
+`0xe00002cd` with **no panic and no hang** — the builders are reachable but
+memory-safe on this input shape.
+
+*Generalisation [O].* The same 3-selector inert pattern (`sel0 → 0xe00002c5`,
+`sel1 → 0x0`, `sel2 → 0xe00002cd`) appears for **every** HID event service the
+census found: `AHSTemperatureReporter`, `AppleARMPMUPowerSensor`,
+`AppleARMPMUTempSensor`, `AppleEmbeddedNVMeTemperatureSensor`, `AppleICA60`,
+`AppleM68Buttons`, `AppleProxHIDEventDriver`, `AppleSPUButtonDriver`,
+`AppleSPUCT709`, `AppleSPUHIDDriver`, `AppleSPUMesaDriver`, `IOHIDEventDriver`.
+They are all `IOHIDEventServiceFastPathUserClient` subclasses sharing the gate.
+**The whole IOHID family is one inert surface, not many.**
+
+**The "exactly four app-reachable services" ledger line (item 4) is RETRACTED
+[O].** It came from a *candidate list*, never a census. New tool `ioscensus`
+walks **every** IOService instance and tries `IOServiceOpen(type 0..3)` on each:
+
+```
+ioscensus 30          # scanned 1081 IOService instances, uid 501, no entitlement
+  openable (class,type) pairs: 32   across 20 classes
+```
+
+Openable classes (types that opened): `AppleCLCD2 (0,1,2,3)`,
+`AppleJPEGDriver (0,1,2,3)`, `AppleKeyStore (0,1,2,3)`,
+`AppleM2ScalerCSCDriver (0,1,2,3)`, `AGXAcceleratorG14P (1)`,
+`H1xANELoadBalancer (1)`, `IOSurfaceRoot (0)`, and the 12 HID event services
+above (type 2). `IOMobileFramebuffer` no longer opens as a class of its own
+(the display chain is reached through `AppleCLCD2`).
+
+A selector sweep (`ioscensus sweep`, 7680 `IOConnectCallMethod` calls, shape set
+`si∈{0,1,2,4} st∈{0,8,16,24,64}`) finds the responsive set:
+
+| class | non-BadArgument (sel,shape) | notes |
+|---|---|---|
+| `AppleM2ScalerCSCDriver` | **314** | mostly `0xe00002c7` (Unsupported); `sel7 si0 st8 → 0x1`, `sel9 si0 st16 → 0xe00002bd` |
+| `AppleKeyStore` | **169** | `sel0`/`sel1` return `0x0` at **every** shape; `sel3/4/5 → 0xe00002c1` (NotPrivileged) |
+| `AppleCLCD2` | 29 | `sel12/13/19/26/31/33 → 0x0`; rest Unsupported/NotPrivileged |
+| `IOSurfaceRoot` | 6 | (known) |
+| `AGXAcceleratorG14P` | 4 | `sel41 si1 → 0x0`; `sel32/33 → 0xe00002c1` |
+| `AHSTemperatureReporter` etc. (×12) | 3 each | the inert IOHID pattern |
+
+**Consequence.** The IOHID lead is **closed**: no app-reachable OOB, no leak,
+no write; the sole extern method with structured input is behind a gate the
+backing service does not open. The real app-reachable IOKit surface is **~20
+classes**, an order of magnitude larger than the ledger claimed — and two of
+the new ones (`AppleM2ScalerCSCDriver` = `IOSurfaceAccelerator`; `AppleCLCD2` =
+display) expose the largest structured-input method tables. Concrete next
+target: localise the `AppleM2ScalerCSCDriver` user-client dispatch table (0
+tables found by `method_table.py`, consistent with `stIn=0xffffffff`
+"no size check" entries that the decoder rejects) and audit its `structIn`
+handling; `AppleCLCD2` second. No root / kernel R/W is claimed. [O]/[I]

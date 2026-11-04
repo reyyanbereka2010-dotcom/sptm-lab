@@ -69,6 +69,17 @@ def shape(body, base):
                 pass
             out.append("adrp PAGE")
             continue
+        if m == "adr":
+            # `adr xN, #imm` is PC-relative: it materialises the address of a
+            # nearby data object (usually a switch/jump table) that the next
+            # `add xM,xN,xM ; br xM` sequence indexes. The table's position moves
+            # between builds exactly like an `adrp` page, so the immediate is
+            # address-derived and must be blanked. Keeping it (the old behaviour)
+            # flagged every jump-table dispatcher in the image as "changed":
+            # measured cost on com.apple.driver.AppleJPEGDriver was 10/1793
+            # spurious, all of them a bare `adr` delta with identical logic.
+            out.append("adr ADDR")
+            continue
         parts = []
         src = None
         for o in ins.operands:

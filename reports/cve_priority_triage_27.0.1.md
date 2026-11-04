@@ -1,0 +1,156 @@
+# Priority-CVE triage against 24A446 (iOS 27.0.1) — 2026-11-03
+
+**Scope.** The operator's prioritised list of bugs fixed in iOS 27.2 (hence live
+on 24A446 on iPhone14,6 / A15): 112477, 112576, 112606, 65350, 112679, 65385
+(High) and 112515, 112625, 86969 (Medium). This report asks one question per
+CVE: *does it give an app-reachable kernel-memory primitive on 24A446 that is
+localisable in the 24A446→24B119 delta?*
+
+**Method.** Function-granular semantic diff of every kext (`lab/kc/semdiff.py`,
+`lab/kc/patch_hunt_sem.py`) plus the main-kernel skeleton diff already on record
+(`/tmp/sk_kernel.txt`, STATUS 101). **A blind spot in the diff tool was found and
+fixed this session** (below), which changed the kernel-wide ranking. All
+on-device facts are from the previous session's MiPhone campaigns.
+
+## 0. Tool correction (changes the ranking)
+
+`semdiff.shape` blanked `adrp` immediates but **not `adr`**. An `adr xN,#imm`
+is a PC-relative pointer to a nearby table (usually a switch/jump table); the
+table moves between builds, so the immediate is address-derived and must be
+blanked exactly like an `adrp` page. Keeping it flagged **every** jump-table
+dispatcher as "changed". Measured effect of the fix:
+
+| kext | before | after |
+|---|---|---|
+| `com.apple.driver.AppleJPEGDriver` | 10 "changed" | **0** |
+| kexts with ≥1 semantic change (kernel-wide) | 138 | **115** |
+| `com.apple.iokit.IOSurface` | 9 | 9 (real, unchanged) |
+
+Residual, still-unfixed noise: `add xN,xM,#imm` struct-field offsets register as
+changes (IOReportFamily 0xa0→0x98 ×9; AppleProResHW ×36 are *all* `add`-immediate;
+IOHIDFamily offset 0xcb8→0xe48 and 31 `ldr`→`ldp` pair-merges). So the remaining
+counts are **upper bounds** on real logic change.
+
+The kernel proper carries `LC_SYMTAB` with **`nsyms = 0`** — stripped, no
+function names — so a changed core-kernel function cannot be named from the
+image. This is why the four core-kernel CVEs below cannot be pinned to a
+function by name.
+
+## 1. Per-CVE result
+
+| CVE | Pr. | Advisory component | Candidate object | Delta evidence | App-reachable? | Primitive | uid-0 |
+|---|---|---|---|---|---|---|---|
+| 112477 | High | IOSurface, race | `com.apple.iokit.IOSurface` (9 chg) | gate +helper3 not-ready flag, re-derived; 2.6M-insert on-device campaign | yes (`IOSurfaceRoot`) | **silent UAF** — freed client deref, no panic, no observable win | ✗ |
+| 112576 | High | Kernel, COW/memory integrity | `com.apple.kernel` | main-kernel diff: 356 changed fns, no indexed-store insert, no bound-constant change on reachable fns | syscall | integrity / read `[I]` | ✗ |
+| 112606 | High | Kernel, type confusion | `com.apple.kernel` | as above | syscall | `[I]` | ✗ |
+| 65350 | High | Kernel, UAF | `com.apple.kernel` | 56 fns change atomic/lifetime ops, but dominated by an inlined `casa/casl` codegen cluster; no clean "add a refcount before this store" | syscall | `[I]` | ✗ |
+| 112679 | High | Kernel, UAF | `com.apple.kernel` | as 65350 | syscall | `[I]` | ✗ |
+| 65385 | High | IOKit, OOB **write** | unresolved | the delta has **no** indexed-store insert in any IOKit family; the "app-reachable IOKit surface = 4 services" claim is **retracted** (see §5 — a census finds ~20 classes), so the old "all audited to closure" no longer holds | ? | OOB write `[I]`, **not localised** | ✗ |
+| 112515 | Med | IOHIDFamily, OOB **read** | `com.apple.iokit.IOHIDFamily` (47 chg) | the 47 are ldp pair-merges + register churn; **no** localisable bounds fix (max net bound-op gain +1). **But** an app-reachable IOHID user client *was* found (below) | **yes — measured** | OOB read → leak, not localised | ✗ |
+| 112625 | Med | ImageIO, int underflow | **userspace** (not in kernelcache) | — | in-process | n/a kernel | ✗ |
+| 86969 | Med | CoreAudio/CoreMedia, OOB write | **userspace** (not in kernelcache) | — | — | n/a kernel | ✗ |
+
+`[I]` marks the four core-kernel rows and 65385: the mapping from the advisory's
+component to a binary function is **inferred**, not observed, because the image
+is stripped. `[O]` marks everything measured directly.
+
+## 2. Why this is consistent with the prior ledger, not a contradiction
+
+STATUS 100/101/102 already skeleton-diffed all 81 changed kexts **and** the main
+kernel syscall surface and found **no app-reachable OOB write and no uid-0
+path**: the 27.2 delta is a *validation* pass (reject malformed
+lengths/counts/indices before use) ⇒ OOB **reads / DoS**, not a controlled
+write. This triage reproduces that from a different tool and adds the `adr`
+correction; it does not overturn it. Two adjacent facts:
+
+- `com.apple.driver.AppleAVE2` is a **version bump** 913.43.1 → 913.64.1 (946 of
+  2979 functions differ) — not a surgical fix. The prior AVE OOB campaign stays
+  **retracted** (STATUS item 2: `NumberOfTemporalLayers` never carried a value).
+- `com.apple.iokit.IOReportFamily`'s 9 changes are a **struct size** change
+  (`mov w2,#0xa0`→`#0x98`), not a security fix.
+
+## 3. Consequence for uid 0
+
+No member of the list yields an **app-reachable kernel-write** primitive that is
+localisable in the 24A446→24B119 delta. Combined with the already-closed routes
+(STATUS items 69–72: Metal `bytesNoCopy` DART stale-map closed; out-of-process
+AVC decode fuzz rounds 1–3 negative; IOSurface race silent; shading/PDF
+in-process), the delta-mining approach to this list is **exhausted**.
+
+The only list member that is a memory-safety bug in an *app-adjacent* IOKit
+family is **112515 (IOHIDFamily OOB read)**. Its value is not uid 0 directly but
+a **kernel-memory read → KASLR/info leak**, i.e. stage-1 of a chain.
+
+**Step 1 (reachability gate) is DONE, and it is positive but the surface is
+CLOSED [O].** On-device from the uid-501 app, no entitlement,
+`IOServiceOpen(…, type 2)` succeeds on both `IOHIDEventService` and
+`IOHIDEventDriver` (types 0/1/3 → `0xe00002c2`), so an **app-reachable IOHIDFamily
+user client exists**. The client is `IOHIDEventServiceFastPathUserClient`
+(dispatch table `0xfffffff008015d00`, selectors 0/1/2). Full static decode plus
+on-device exercise gives, repeatably: `sel0 → 0xe00002c5` (the fast-path *open*,
+which never sets the `+0x108` gate because the backing service's delegate
+`+0x680` refuses), `sel1 → 0x0`, `sel2 → 0xe00002cd` (the gated `_copyEvent`).
+The two structured-input descriptor builders reached *before* the gate are
+bounded (`len>=4`, in-bounds first/last-byte reads) and malformed payloads
+(`structInSize` 0…65536, first byte `0xd4`, both `s1` branches) return clean
+errors with no panic. **Conclusion: the IOHID type-2 client is inert for a
+uid-501 app — no OOB read, no leak, no write.** Every HID event service class
+shares this one inert surface (see §5).
+
+This also corrects the "exactly four services" ledger line (item 4) — but in the
+opposite direction from a single extra class: see §5.
+
+**Caveat (why 112515 is still not localised).** IOHIDFamily's 27.2 delta is 47
+index-aligned changed functions, and a multiset delta on the address-blind canon
+shows every change is codegen churn (register renames, `ldr`→`ldp` merges, struct
+offset `0xcb8`→`0xe48`); max net bound-op gain is **+1**. So Apple's 112515 fix
+is **not present as a localisable bounds change** in this delta — the
+reachability finding identifies *where* to look, it does not yet identify *what*
+the bug is.
+
+## 4. Tools / reproducibility
+
+- `lab/kc/semdiff.py` — address-blind semantic function diff (fixed this
+  session: `adr` now blanked). `semdiff.py <old> <new> <kext> --show N`.
+- `lab/kc/kext_func_diff.py` — section/split/normalise primitives (restored).
+- `lab/kc/patch_hunt_sem.py` — kernel-wide ranking; output
+  `results/patch_hunt_sem.json` (pre-fix) / `/tmp/patch_hunt_sem2.json` (fixed).
+- `/tmp/sk_kernel.txt`, `/tmp/kfilter.py` — main-kernel skeleton diff + write-shape
+  filter (STATUS 101).
+
+## 5. App-reachable IOKit census — retracts "exactly four services" [O]
+
+The "app-reachable IOKit surface is exactly four services" line (STATUS item 4)
+was produced by a **candidate list**, not a census — and the IOHID find proved a
+class the list never named was reachable. New tool `ioscensus` (in
+`JBApp/SSHServer.swift`) closes that gap: `IOServiceMatching("IOService")` matches
+every instance, and each instance is offered `IOServiceOpen(type 0..3)`.
+
+```
+ioscensus 30     # uid 501, no entitlement
+  scanned 1081 IOService instances
+  openable (class,type) pairs: 32, across 20 classes
+```
+
+Openable classes: `AppleCLCD2`, `AppleJPEGDriver`, `AppleKeyStore`,
+`AppleM2ScalerCSCDriver` (all types 0–3); `AGXAcceleratorG14P`,
+`H1xANELoadBalancer` (type 1); `IOSurfaceRoot` (type 0); and
+`AHSTemperatureReporter`, `AppleARMPMUPowerSensor`, `AppleARMPMUTempSensor`,
+`AppleEmbeddedNVMeTemperatureSensor`, `AppleICA60`, `AppleM68Buttons`,
+`AppleProxHIDEventDriver`, `AppleSPUButtonDriver`, `AppleSPUCT709`,
+`AppleSPUHIDDriver`, `AppleSPUMesaDriver`, `IOHIDEventDriver` (type 2 — all the
+inert IOHID fast-path client). `IOMobileFramebuffer` no longer opens as its own
+class; the display chain goes through `AppleCLCD2`.
+
+`ioscensus sweep` (7680 `IOConnectCallMethod` calls) finds the responsive
+selectors: `AppleM2ScalerCSCDriver` **314** non-BadArgument, `AppleKeyStore`
+**169** (`sel0`/`sel1` return `0x0` at every shape), `AppleCLCD2` **29**,
+`IOSurfaceRoot` **6**, `AGXAcceleratorG14P` **4**, `H1xANELoadBalancer` **2**,
+and 3 each for the twelve HID services. The two largest structured-input
+surfaces — `AppleM2ScalerCSCDriver` (= `IOSurfaceAccelerator`, a scaler with
+size arithmetic) and `AppleCLCD2` (display) — are the concrete next audit
+targets; `method_table.py` finds **0** tables in `AppleM2ScalerCSCDriver`, which
+is itself a signal (its entries are likely `stIn=0xffffffff` "no size check",
+the shape the decoder rejects). This does **not** change §3's conclusion for
+112515, but it invalidates the premise that the surface was already fully
+enumerated.

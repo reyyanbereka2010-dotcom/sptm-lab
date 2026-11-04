@@ -45,10 +45,24 @@ def uleb128(data, off):
 
 
 def kext_entry(data, name_filter):
+    """Resolve a kext fileset entry, preferring an EXACT name match.
+
+    A plain substring match is unsafe: `com.apple.iokit.IOMobileGraphicsFamily`
+    is also a prefix of `com.apple.iokit.IOMobileGraphicsFamily-DCP`, which the
+    fileset lists FIRST. Substring-only lookup then decodes the wrong kext's
+    LC_FUNCTION_STARTS and yields zero starts in the wanted __text range. So
+    scan every entry, and only fall back to the first substring hit if no exact
+    match exists.
+    """
+    want = name_filter.lower()
+    substring = None
     for fo, vm, nm in find_fileset_entries(data):
-        if name_filter.lower() in nm.lower():
+        low = nm.lower()
+        if low == want:
             return fo, vm, nm
-    return None
+        if substring is None and want in low:
+            substring = (fo, vm, nm)
+    return substring
 
 
 def load_commands(data, fo):

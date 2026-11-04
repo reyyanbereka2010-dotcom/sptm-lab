@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""spby_remote.py — drive SPBYHelper on the MiPhone over Wi-Fi (SSH :2223).
+
+Why: devicectl needs an unlocked screen for launch and is clumsy for logs.
+The app ships a real SSH-2 server (any user/password accepted, exec
+requests supported), so once the app is alive in memory the whole
+experiment loop — run sweep, tail journal, push vectors — works from this
+Mac with no cables, no unlocks, no Xcode.
+
+Usage:
+  spby_remote.py discover [--timeout T]      find the phone on the LAN
+  spby_remote.py wait [--timeout T]          poll until SSH answers
+  spby_remote.py run "<remote command>"      exec, stream output
+  spby_remote.py decmpfs                     run the on-device sweep
+  spby_remote.py log [N]                     tail decmpfs_results.log
+  spby_remote.py vectors                     what loadVectors() sees
+  spby_remote.py push <local> <remote-rel>   chunked push into Documents
+
+The last-seen IP is cached in lab/.spby_remote.json; discovery only runs
+when the cache misses.
+"""
+import argparse
+import base64
+import concurrent.futures as cf
+import ipaddress
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".spby_remote.json")
+PORT = 2224          # Agent.swift instantiates SSHServer(port: 2224)
+USER = "spby"        # the server accepts any credentials
+PASSWORD = "spby"
+CHUNK = 24000        # base64 chars per writefile/appendfile (~18 KB raw)
+
+
+# ---------------------------------------------------------------- transport
+
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_state(ip):
+    with open(STATE, "w") as f:
+        json.dump({"last_ip": ip, "ts": time.time()}, f)
+
+
+_ASKPASS = "/tmp/vtladder/askpass.sh"
+
+
+def _ensure_askpass():
+    """Write a tiny askpass helper that echoes the password."""
+    os.makedirs(os.path.dirname(_ASKPASS), exist_ok=True)
+    if not os.path.exists(_ASKPASS):
+        with open(_ASKPASS, "w") as f:
+            f.write("#!/bin/sh\necho %s\n" % PASSWORD)
+        os.chmod(_ASKPASS, 0o700)
+
+
+def ssh_run(ip, cmd, timeout=120.0):
+    """Exec one command on the device via system ssh (which supports the
+    app's chacha20-poly1305 cipher, unlike this paramiko build). Returns
+    (rc, combined_output)."""
+    _ensure_askpass()
+    env = dict(os.environ,
+               SSH_ASKPASS=_ASKPASS,
+               SSH_ASKPASS_REQUIRE="force",
+               DISPLAY=":0")
+    ssh_argv = [
+        "ssh", "-p", str(PORT),
+        "-o", "StrictHostKeyChecking=no",
+        "-o", "UserKnownHostsFile=/dev/null",
+        "-o", "LogLevel=ERROR",
+        "-o", "NumberOfPasswordPrompts=1",
+        f"{USER}@{ip}",
+        cmd,
+    ]
+    try:
+        proc = subprocess.run(ssh_argv, capture_output=True, text=True,
+                              timeout=timeout, env=env,
+                              stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return 124, "ssh: command timed out"
+    return proc.returncode, proc.stdout + proc.stderr
+
+
+# ---------------------------------------------------------------- discovery
+
+def _port_open(ip, port=PORT, t=0.5):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(t)
+    try:
+        return s.connect_ex((ip, port)) == 0
+    finally:
+        s.close()
+
+
+def local_subnets():
+    """/24s of this Mac's private v4 addresses, from ifconfig."""
+    nets = set()
+    try:
+        txt = subprocess.run(["ifconfig"], capture_output=True, text=True,
+                             timeout=5).stdout
+    except Exception:
+        return []
+    for line in txt.splitlines():
+        line = line.strip()
+        if line.startswith("inet ") and "127.0.0.1" not in line:
+            addr = line.split()[1].split("/")[0]
+            try:
+                ip = ipaddress.ip_address(addr)
+                if ip.is_private:
+                    nets.add(str(ipaddress.ip_network(f"{addr}/24", strict=False)))
+            except ValueError:
+                pass
+    return sorted(nets)
+
+
+def discover(timeout=8.0):
+    st = load_state()
+    cands, found = [], []
+    if st.get("last_ip"):
+        cands.append(st["last_ip"])
+    for net in local_subnets():
+        cands += [str(h) for h in ipaddress.ip_network(net).hosts()]
+    cands = list(dict.fromkeys(cands))
+
+    def probe(ip):
+        return ip if _port_open(ip) else None
+
+    with cf.ThreadPoolExecutor(max_workers=64) as ex:
+        futs = {ex.submit(probe, ip): ip for ip in cands}
+        for fut in cf.as_completed(futs, timeout=timeout):
+            r = fut.result()
+            if r:
+                found.append(r)
+    found.sort(key=lambda x: (x != st.get("last_ip"), x))
+    return found
+
+
+# ---------------------------------------------------------------- push
+
+def push(ip, local, remote_rel):
+    data = open(local, "rb").read()
+    b64 = base64.b64encode(data).decode()
+    chunks = [b64[i:i + CHUNK] for i in range(0, len(b64), CHUNK)] or [""]
+    for i, ch in enumerate(chunks):
+        cmd = (f"writefile {remote_rel} {ch}" if i == 0
+               else f"appendfile {remote_rel} {ch}")
+        rc, out = ssh_run(ip, cmd, timeout=30)
+        if rc != 0 or "failed" in out or "bad base64" in out:
+            raise SystemExit(f"push chunk {i} failed: {out}")
+    print(f"pushed {len(data)} bytes -> {remote_rel} "
+          f"({len(chunks)} chunk(s))")
+    rc, out = ssh_run(ip, f"ls -l {os.path.dirname(remote_rel)}")
+    print(out, end="")
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["discover", "wait", "run", "decmpfs",
+                                       "log", "vectors", "push"])
+    ap.add_argument("extra", nargs="*", default=[])
+    ap.add_argument("--host", help="device IP (skips discovery/cache)")
+    ap.add_argument("--timeout", type=float, default=8.0)
+    a = ap.parse_args()
+
+    ip = a.host or load_state().get("last_ip")
+
+    if a.action == "discover":
+        found = discover(a.timeout)
+        if not found:
+            raise SystemExit("no SPBYHelper SSH endpoint found on the LAN")
+        for f in found:
+            print(f)
+        save_state(found[0])
+        return
+
+    if a.action == "wait":
+        deadline = time.time() + max(a.timeout, 8.0) * 30
+        while time.time() < deadline:
+            if ip and _port_open(ip, t=1.0):
+                print(f"up: {ip}:{PORT}")
+                return
+            found = discover(6.0)
+            if found:
+                save_state(found[0])
+                print(f"up: {found[0]}:{PORT}")
+                return
+            time.sleep(2)
+        raise SystemExit("device never answered (locked? app dead? wrong LAN?)")
+
+    if not ip:
+        found = discover(a.timeout)
+        if not found:
+            raise SystemExit("no device; run `discover` first")
+        ip = found[0]
+        save_state(ip)
+
+    if a.action == "run":
+        rc, out = ssh_run(ip, " ".join(a.extra))
+        print(out, end="")
+        sys.exit(rc)
+    if a.action == "decmpfs":
+        rc, out = ssh_run(ip, "decmpfs", timeout=300)
+        print(out, end="")
+        sys.exit(rc)
+    if a.action == "log":
+        n = int(a.extra[0]) if a.extra else 40
+        rc, out = ssh_run(ip, f"decmpfs log {n}")
+        print(out, end="")
+        sys.exit(rc)
+    if a.action == "vectors":
+        rc, out = ssh_run(ip, "decmpfs vectors")
+        print(out, end="")
+        sys.exit(rc)
+    if a.action == "push":
+        if len(a.extra) != 2:
+            raise SystemExit("usage: spby_remote.py push <local> <remote-rel>")
+        push(ip, a.extra[0], a.extra[1])
+
+
+if __name__ == "__main__":
+    main()
