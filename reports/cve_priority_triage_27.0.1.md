@@ -149,8 +149,10 @@ selectors: `AppleM2ScalerCSCDriver` **314** non-BadArgument, `AppleKeyStore`
 and 3 each for the twelve HID services. The two largest structured-input
 surfaces — `AppleM2ScalerCSCDriver` (= `IOSurfaceAccelerator`, a scaler with
 size arithmetic) and `AppleCLCD2` (display) — are the concrete next audit
-targets; `method_table.py` finds **0** tables in `AppleM2ScalerCSCDriver`, which
-is itself a signal (its entries are likely `stIn=0xffffffff` "no size check",
-the shape the decoder rejects). This does **not** change §3's conclusion for
+targets; `method_table.py` finds **0** 2022-style tables in
+`AppleM2ScalerCSCDriver`, so the client's dispatch mechanism (legacy
+`IOExternalMethodDispatch`, or a client class defined outside the kext) still
+has to be localised before any method can be audited. This does **not** change
+§3's conclusion for
 112515, but it invalidates the premise that the surface was already fully
 enumerated.

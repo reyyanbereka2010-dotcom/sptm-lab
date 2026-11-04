@@ -4079,7 +4079,9 @@ backing service does not open. The real app-reachable IOKit surface is **~20
 classes**, an order of magnitude larger than the ledger claimed — and two of
 the new ones (`AppleM2ScalerCSCDriver` = `IOSurfaceAccelerator`; `AppleCLCD2` =
 display) expose the largest structured-input method tables. Concrete next
-target: localise the `AppleM2ScalerCSCDriver` user-client dispatch table (0
-tables found by `method_table.py`, consistent with `stIn=0xffffffff`
-"no size check" entries that the decoder rejects) and audit its `structIn`
-handling; `AppleCLCD2` second. No root / kernel R/W is claimed. [O]/[I]
+target: localise the `AppleM2ScalerCSCDriver` user-client dispatch mechanism
+(`method_table.py` finds **0** 2022-style tables in that kext — it may use the
+legacy `IOExternalMethodDispatch` form or a class defined outside the kext — so
+the client's method table must be located before it can be audited) and audit
+its `structIn` handling; `AppleCLCD2` second. No root / kernel R/W is claimed.
+[O]/[I]
