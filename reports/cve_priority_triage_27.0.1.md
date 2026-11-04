@@ -66,9 +66,13 @@ lengths/counts/indices before use) ⇒ OOB **reads / DoS**, not a controlled
 write. This triage reproduces that from a different tool and adds the `adr`
 correction; it does not overturn it. Two adjacent facts:
 
-- `com.apple.driver.AppleAVE2` is a **version bump** 913.43.1 → 913.64.1 (946 of
-  2979 functions differ) — not a surgical fix. The prior AVE OOB campaign stays
-  **retracted** (STATUS item 2: `NumberOfTemporalLayers` never carried a value).
+- `com.apple.driver.AppleAVE2` was called a bare **version bump**; the
+  **name-level delta is in fact additive** — 3 new `AVE_*` functions plus a
+  ~12-field encoder **session-config (`pInfo`) validator** added to
+  `AVE_Client_CheckInfo` (STATUS 141). The prior `NumberOfTemporalLayers`
+  campaign stays **retracted** (STATUS item 2: the value never carried), but the
+  `pInfo` validation surface is re-opened as an app-reachability candidate.
+  Still no proven app-controlled kernel write.
 - `com.apple.iokit.IOReportFamily`'s 9 changes are a **struct size** change
   (`mov w2,#0xa0`→`#0x98`), not a security fix.
 
@@ -225,7 +229,7 @@ Two are *directly* openable from uid 501 with no entitlement.
 | 112696 | Apple Neural Engine | corrupt kernel memory | **direct** — `H1xANELoadBalancer` type 1 (census) | **CLOSED**, §8.1 |
 | 84494 | Apple Neural Engine | **write** kernel memory | **direct** — same client | **CLOSED**, §8.1 |
 | 112459 | IOMobileFrameBuffer | corrupt kernel memory (race) | **direct** — `AppleCLCD2` → `IOMobileFramebufferUserClient` | fix not in client code, §8.2 |
-| 112468 / 112469 / 112470 / 112689 | AVEVideoEncoder | corrupt kernel memory | indirect — decode runs in the VT daemon | out of an app→kernel-write path |
+| 112468 / 112469 / 112470 / 112689 | AVEVideoEncoder | corrupt kernel memory | indirect — encode runs in the VT daemon | **re-opened**: 27.2 adds encoder **session-config (`pInfo`) validation** in `AVE_Client_CheckInfo` (STATUS 141); the missing caps leave counts feeding downstream array writes unclamped. No proven app-controlled write yet — needs device |
 | 112474 / 112507 / 84495 | Kernel | **write** kernel memory | indirect — core syscall surface | unlocalisable in stripped image (STATUS 101) |
 | 112514 / 112517 | Kernel | corrupt kernel memory | indirect — core kernel | unlocalisable in stripped image |
 

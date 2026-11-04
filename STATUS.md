@@ -5300,3 +5300,116 @@ structural dead end.
 4. Confirm the sibling surfaces named in 140.2 (`num_long_term_ref_pics_sps ≤ 16`,
    `num_tile_columns/rows_minus1 ≤ 256`, `iNumRefIdxL0/L1DefaultActive ≤ 16`) —
    classic H.264/H.265 reference-array OOB patterns — as alternate candidates.
+
+## 141 — Correction to §140: the `saBuf[iNum]` store is *intra-object*; the real 27.2 AVE delta is **session-config (`pInfo`) input validation** in `AVE_Client_CheckInfo` (2026-11-04)
+
+Static only (capstone over `kcfileset.py`); no device run; no root/kernel R/W
+claimed. This entry corrects §140.4 and re-aims the AVE lead from
+`AVE_PSInfo_Make`'s index store to the session-config validator that 27.2
+actually added. §140's premise (27.2 fixes `saBuf[iNum]`) stands; §140.4's
+*reach* was overstated.
+
+### 141.1 Correction: `psPSContext` is an embedded sub-object; §140.4's `iNum ≥ 150` heap-OOB is wrong [O]
+
+§140.4 assumed `psPSContext` (0x954 B) is a *standalone* allocation whose last
+member is `iaPSData[0x800]`, so `iNum ≥ 150` would write past it. It is embedded:
+
+- `AVE_Work_Enc_UpdateFrameInfoFromOutputData` `0xfffffff00855916c`:
+  `0x8559280 add x1, x20, #0xb1a8` / `0x8559284 mov w2, #0x954` / `0x8559288 bl …`
+  → `memcpy(dst=x19+0x30, src=x20+0xb1a8, 0x954)`. **`psPSContext` lives at
+  `container+0xb1a8`**, and the container is ≥ `0xbb00` B (so the ~0x18000
+  pClient-class object, *not* the 0x64e0 CHM object — `0xb1a8 > 0x64e0`).
+- `AVE_CHM_MakeFwCmd_Process_AVC` `0xfffffff008401108` /
+  `…_Process_HEVC` `0xfffffff0084018b4`: `memcpy(x23+0x48, x27, 0x954)` — the same
+  0x954 object copied *into* a FW command buffer (x27 = psPSContext).
+
+So `saBuf[iNum]` writes at `container + 0xb1a8 + 4 + iNum*16`. `saBuf[21]` is
+already `iaPSData` (ctx+0x154 = container+0xb2fc). The write leaves the
+**allocation** only at `iNum ≈ (0x18000−0xb1a8)/16 ≈ 3301`, not 150. For every
+realistic session the store is **intra-object**, overwriting the ~`0xC500` B of
+fields that follow `psPSContext` inside the pClient. Which of those fields is
+security-relevant (pointer / length / index) is **[I]** — not yet enumerated.
+
+**Verdict on 140.4:** the "16-byte heap/stack OOB write at `iNum ≥ 150`" is
+retracted. The remaining (weaker) claim is intra-object overwrite of the
+pClient fields after `+0xb1a8+0x954`, driven by an over-counted parameter-set
+counter.
+
+### 141.2 The 27.2 delta is additive `pInfo` validation in `AVE_Client_CheckInfo` [O]
+
+`AVE_Client_CheckInfo` (`24B119 0x45865c` / `24A446 0x842c908`) validates a
+**session-config struct `pInfo`** (arg `x2`, held in `x22`; the AVE object is
+`x0/x20`). Offset-presence check over the two builds (`ldr/ldrb … #imm` in the
+function body):
+
+| `pInfo` field | 27.2 (24B119) bound | 24A446 (27.0.1) |
+|---|---|---|
+| `+0x18` | `+0x64 < 0x12d` (i.e. `< 0xc9` = 201) | checked |
+| `+0x3c` × `+0x40` (signed) | product `< 0x80000000` | checked |
+| `+0xa8` | `< 0x21` | checked |
+| `+0x510` | `< 8` (LRME variant: `1..8`) | **absent** |
+| `+0x768` | `< 8` | **absent** |
+| `+0x1888` | `≤ 6` | **absent** |
+| `+0x27f8` | `≤ 0xf` | **absent** |
+| `+0x2c10` | `≤ 0x10` | **absent** |
+| `+0x27f4` | `< 0x3f` | **absent** |
+| `+0x32c0` (byte) | `< 0x41` | **absent** |
+| `+0x42c7` (byte) | `≤ 1` | **absent** |
+| `+0x420` | `< 0x15` (=21; the PS/`iNum` count) | **absent** |
+| `+0x4350` records, stride `0x1c74` ×2 | `+8 ≤6`, `+0x1b2c <0x11`, `+0x1f4 <0xd` | **absent** |
+
+(Codec type `obj+0x268 ∈ [1,6]` is checked in both.) The new sub-validators are
+`AVE_Client_CheckMCTFInfo` (`0x4571ec`) and `AVE_Client_CheckLRMEInfo`
+(`0x457d70`), called from CheckInfo at `0x458b30` / `0x458c24` with
+`x3 = pInfo`, plus `AVE_HEVC_CheckVPSExtBounds` (`0x454828`). The strings name
+these as `pInfo->sHEVC_VPS.num_add_layer_sets <= 64`,
+`0 < pInfo->sSessionCfg.sEnc.iLayerNum && … <= 2`, `number of sub layer`,
+`number of temporal layers (prop)`, `HEVC VPS/SPS count`, `layer number`,
+`LookAhead frame count` — i.e. **encoder session configuration**, not a
+bitstream. §140.3's `saBuf[iNum]` is one *downstream* symptom of the missing
+global PS/pool caps; the `pInfo+0x420 < 21` bound is the matching upstream cap.
+
+### 141.3 Reachability (unchanged) [O for the call graph; I for app-control]
+
+`userclient cmd fns 0x8570c84 / 0x857175c → fn 0x8571294 (Prepare) / 0x8571d6c
+(Start) → AVE_Client_Prepare 0x8432b6c → AVE_Client_Verify 0x842d10c →
+AVE_Client_CheckInfo 0x842c908`, and `AVE_Client_Start 0x84335a8 → Verify →
+CheckInfo`. The `pInfo` reached by CheckInfo is the argument threaded through
+Prepare/Start; whether that buffer is a `copyin` of app-supplied bytes, or is
+assembled kernel-side from AVE VT properties by the out-of-process VT daemon,
+is still **[I]**.
+
+The AVE `__auth_stubs` (`0x858a2f8..`) resolve through `__DATA_CONST.__auth_got`
+(`0x7d0aad0..`) whose entries are **unresolved arm64e chained fixups**
+(`0x8011_0000_03xx_xxxx`), and the outer kernelcache's own
+`LC_DYLD_CHAINED_FIXUPS` is a stub (`cmdsize 0x10`, `imports_count 0`), so the
+copyin/copyout import names are **not statically resolvable from this image**.
+This is the concrete blocker for turning 141.3 from [I] to [O] without a device.
+
+### 141.4 Verdict (honest, revised)
+
+The AVE lead is **weaker than §140 stated** but not dead:
+
+- §140's "address-level kernel-write primitive" is downgraded: the store is
+  **intra-object** at `pClient+0xb1a8+4+iNum*16`; OOB-of-allocation needs
+  `iNum ≈ 3300`.
+- 27.2 fixes a **~12-field session-config validator**; the exploit-relevant
+  question is whether the app can drive `pInfo+0x420` (PS count) or
+  `+0x510/+0x768/+0x1888/+0x27f8/+0x2c10/+0x27f4` (sub-layer / strength / index
+  counts) — all of which look like indices into fixed-size arrays in the encode
+  path — past 27.0.1's absent caps.
+- **Not a proven app-reachable write.** Stage C stays blocked. The two
+  remaining offline steps are (a) enumerate the pClient fields following
+  `psPSContext` at `+0xb1a8+0x954` for a pointer/length, and (b) trace one
+  `pInfo+0x…` count into its array write; the decisive step (does a VT property
+  carry to `pInfo`) needs the device.
+
+**Decisive next steps (revised):**
+1. Enumerate pClient fields after `+0xb1a8+0x954` (what `saBuf[iNum>20]`
+   overwrites) — need one that is a pointer, a length, or a later-used index.
+2. Trace `pInfo+0x420` (and `+0x510/+0x768/+0x1888/+0x27f8/+0x2c10`) to the
+   array write it feeds, in both builds, to name the concrete OOB.
+3. Resolve the arm64e chained fixups (parse `__DATA_CONST.__auth_got` +
+   the global imports table) to identify AVE's `copyin`/`copyout` imports.
+4. On-device (device offline this session): from the uid-501 app, drive each
+   candidate VT property and read back whether it propagates into the kext.
