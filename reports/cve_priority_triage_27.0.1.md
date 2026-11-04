@@ -156,3 +156,31 @@ has to be localised before any method can be audited. This does **not** change
 §3's conclusion for
 112515, but it invalidates the premise that the surface was already fully
 enumerated.
+
+## 6. Follow-up: the two "next targets" from §5 are closed, and IOSurface is now exhaustive [O]
+
+§5 named `AppleM2ScalerCSCDriver` and `AppleCLCD2` as the concrete next audit
+targets. Both are now closed, plus the two largest remaining surfaces:
+
+| surface | result | ledger |
+|---|---|---|
+| `AppleM2ScalerCSCDriver` (`IOSurfaceAcceleratorClient`) | legacy 0x30-byte `IOExternalMethod` table at `0x7e42e70`; 12 selectors, all handlers read; sels 0/2/3 dead, rest bounded | STATUS 125 |
+| `AppleCLCD2` | opens `IOMobileFramebufferUserClient`; equivalence closure | STATUS 126 |
+| `AppleKeyStore` | scalar-only, gated (`sel0/1` only) | STATUS 127 |
+| `IOSurfaceRootUserClient` | 60 selectors × 2 tables, **every** handler audited transitively to depth 4 | STATUS 131 + 135 |
+
+The IOSurface row is the one that changes a §3 premise. Item 131 audited only
+the 15 variable-size handlers and flagged the rest as remaining work. A new
+interprocedural tool (`lab/kc/uc_flow_audit.py`: CFG worklist + per-register
+buffer tags, positional propagation across intra-kext calls to depth 4) now
+covers **60×2 entries, 116 functions, 8520 distinct instructions, 558 distinct
+store sites** and finds **no store that ends beyond the entry's declared
+structure size and no length-derived (user-offset) store**. The single write
+into a variable-size output (sel10) is gated on
+`structureInputSize >= 13 && structureOutputSize >= 13`.
+
+Consequence for the CVE list: `65385` ("IOKit OOB **write**") has no instance in
+any app-reachable user client on 24A446, the IOSurface family included. With
+`112477` (race, not groomable — STATUS 133) and the IOGPU command path
+(STATUS 134) also closed, §3's conclusion is unchanged and now rests on a
+complete enumeration rather than on sampling.

@@ -4727,3 +4727,94 @@ type-segregated, so even a located bug would not be heap-groomable from the app.
 unreachable AGX-specific tables (only `AGXDeviceUserClient` reaches them, and the
 app's `AGXAcceleratorG14P` type-1 client is `IOGPUDeviceUserClient`; item 128).
 No root / kernel R/W claimed. [O]/[D]/[I]
+
+## 135 — IOSurfaceRootUserClient: exhaustive 60×2 handler audit (transitive, depth 4) finds no over-declared store; §131's sampling gap closed (CLOSED negative) (2026-11-04)
+
+Item 131 audited only the **15 variable-size** handlers of table A and said so
+explicitly ("a full 60×2 handler audit is the remaining work"). This item does
+that work: every one of the 60 entries in **both** tables, followed through its
+delegated helpers. Static only (24A446); no device run; no root / kernel R/W
+claimed.
+
+### Tool [O]
+
+`lab/kc/uc_flow_audit.py` — a CFG worklist walk with a per-register tag
+`(kind, offset)` where kind is `SOUT` / `SIN` (the entry's control buffer),
+`SIZE` (a caller-supplied length), `ARGS` (the `IOExternalMethodArguments*`),
+`CONST`, or `VAR` (buffer + length-derived offset, i.e. an attacker-indexed
+address). Tags are seeded with `x2 = ARGS`, the argument-struct loads
+(`+0x20 … +0x68`) turn into the right kinds, and tags are propagated
+**positionally across intra-kext calls** (`x0..x7` → callee `x0..x7`) to depth
+4, with caller-saved `x0..x18` reset after each `bl`. A finding is a store whose
+end offset exceeds the declared size of the entry buffer that reached it, a
+store through a `VAR` pointer, or a store indexed by a `SIZE`/`SCIN` register.
+`lab/kc/uc_size_audit.py` is the single-function variant.
+
+### Coverage and result [O]
+
+```
+uc_flow_audit.py com.apple.iokit.IOSurface 0xfffffff008077620 --depth 4
+  60 selectors -> 116 functions, 8520 distinct instructions,
+                  558 distinct store sites, 0 violations
+```
+
+* Table A (`0x8077620`) — the live table — **no store exceeds its declared
+  structure size**, including through the helpers that actually fill the
+  0xc68-byte output struct (`0x9c52afc` tops out at `+0x120`; `0x9c614e4`
+  passes the buffer to `0x9c52afc` only after checking `[self+0x128] < 0x1000`).
+* Table B (`0x8077f80`) — the deny table — most entries point at the
+  `NotPermitted` stub `0x9c60b34` (`mov w0,#0xe00002e2; ret`); the ten entries
+  shared with A behave identically. **No violations.**
+* No indirect (virtual) call in either table carries an entry buffer, so the
+  "unfollowed indirect call" blind spot is empty here.
+
+### The one variable-size output write, and why it is safe [O]
+
+sel10 declares `stS = stO = kIOUCVariableStructureSize`, so its handler must
+bound itself. Its only write into `structureOutput` is
+`0x9c4b920  str w8,[x2]` (4 bytes). Immediately before the call the handler runs
+
+```
+0x9c5f6d8  cmp  x23,#0            ; structureInput != NULL
+0x9c5f6dc  ccmp w25,#0xd, #0, ne  ; structureInputSize  >= 13
+0x9c5f6e0  ccmp x24,#0, #4, hs    ; descriptor object  != NULL
+0x9c5f6e4  ccmp w27,#0xd, #0, ne  ; structureOutputSize >= 13
+0x9c5f6e8  b.hs 0x9c5f720         ; -> only then call 0x9c62e90
+```
+
+so a 4-byte store at offset 0 is inside every accepted size. (The handler also
+writes the possibly-updated size back through `x4 = &structureOutputSize`.)
+
+The two other 4-byte-output handlers were read end-to-end as well: sel9
+(`stS=-1`, `stO=4`) stores exactly `str w8,[x3]` at `0x9c4b52c`, sel11 stores
+exactly `str w8,[x2]` at `0x9c4ba64` — both 4 bytes into a 4-byte buffer.
+
+### Sensitivity check (the tool is not vacuously clean) [O]
+
+Re-running each handler with a deliberately **shrunk** declared size makes the
+tool report precisely the right sites:
+
+| handler | shrunken decl | reported |
+|---|---|---|
+| sel9 | `stO=2` | `0x9c4b52c str w8,[x3]` ends 0x4 > 0x2 |
+| sel0 | `stO=0x100` | `0x9c52fd4 str q0,[x19,#0x110]` ends 0x120 |
+| sel4 | `stO=0x40` | 23 sites (`0x9c52b9c` … `0x9c52be4`) |
+| sel13 | `stO=0x24` | none — its last write ends exactly at 0x24 |
+
+### Residual, stated plainly [O]/[I]
+
+* Depth 4 and intra-kext only; a tag that is loaded *from memory* is dropped
+  (a pointer fetched out of a kernel object cannot be attributed to the entry
+  buffer).
+* The audit proves the absence of **over-declared constant-offset** writes and
+  of **length-derived** addressing in this surface. It does not prove the
+  handlers are correct in other dimensions (lifetime, locking) — those were
+  covered separately (items 122/133 for the race).
+
+### Verdict
+
+The largest structured app-reachable surface — 60 selectors × 2 tables of
+`IOSurfaceRootUserClient` — contains **no over-declared store and no
+user-offset store**, to depth 4. This closes the 65385 ("IOKit OOB write")
+candidate for the IOSurface family and removes item 131's sampling caveat.
+CLOSED negative. No root / kernel R/W claimed.
