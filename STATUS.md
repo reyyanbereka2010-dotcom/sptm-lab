@@ -5096,3 +5096,56 @@ capped (`<= 0x1000` into a correctly sized 0x106c buffer). No OOB write, no
 for IMF; the count-checked DCP `out_args` copy is the same route the DCP driver
 itself uses. Remaining IMF unexposed slot +0x888/+0x890 (`0x8ebbee4`/`0x8ebbf24`)
 stay one-level virtual forwarders as recorded in item 120.
+
+## 139 — `copyin`-destination audit (420 sites) clean; AVE fill-loop count is an internal field (both CLOSED, negative) (2026-11-04)
+
+Two loose ends from §101/§2 are now closed. Static only; no device run; no
+root/kernel R/W claimed.
+
+**`copyin` destination classifier, first run [O].** `lab/kc/copyin_dst.py` — built
+in §137 to check the §101 caveat ("the ~126 non-`STACK` `copyin` destinations
+were asserted safe, never inspected") — was executed for the first time.
+It classifies x1 (the kernel destination) of every `bl copyin` in 24A446 across
+the whole image. Result, **420 call sites**:
+
+| class | n | meaning |
+|---|---|---|
+| `STACK` | 290 | x1 = `sp/fp ± imm` (always safe) |
+| `REG` | 83 | x1 = an incoming argument of the enclosing function |
+| `REGDEF` | 34 | x1 = return of a `bl` just before (fresh buffer) |
+| `MEM` | 6 | x1 = `ldr/ldp` from memory |
+| `UNKNOWN` | 7 | window too short to tag |
+
+- The **6 `MEM`** sites (`0xa37dd7c`, `0xa7377ac`, `0xa75b364`, `0xa760114`,
+  `0xa7c76a4`, `0xa7d01ec`) each load x1 from a kernel struct field or a stack
+  slot that was itself filled from a kernel field, and each is followed/
+  preceded by a range check (`cmp w9,#0x20`; `ccmp x10,x2`; `subs x10,x10,x1 ;
+  cmp x10,x2`). None takes a user-supplied pointer.
+- The **83 `REG`** sites are **all** in `com.apple.kernel` (none in a kext);
+  x1 is an argument of a copy wrapper. The **34 `REGDEF`** sites are fresh
+  allocations (e.g. `bl memset`-then-copy shapes).
+- The **7 `UNKNOWN`** sites are argument-swap thunks (`bti c; mov x0,x2; mov
+  x2,x3` at `0xa22a40c`, `0xa7669d8`) or hardened wrappers whose failure path is
+  `brk #0x5519` (`0xa7cf524`). All kernel-internal.
+
+No `copyin(user_src, user_controlled_kernel_dst, len)` exists in the image. The
+§101 caveat is retired by measurement, not assertion.
+
+**AVE fill-loop count source [O] read/store chain, [I] attribution.**
+`AVE_PSGen::Init` (`0xfffffff0084d6114`) takes its loop count from
+`[pClient+0x3760]` (`ldr w11,[x8,#0x3760]` at `0x84d6354`). That field has exactly
+one writer in AVE `__text`: `str w9,[x19,#0x3760]` at `0xfffffff008556b0c`
+(function `0xfffffff0085565c8`), reached as
+`ldr w9,[x19,#0xdf8] ; cmp w9,#2 ; b.lt skip ; sub w9,w9,#1 ; str w9,[x19,#0x6230] ;
+str w9,[x19,#0x3760]` (`0x8556af0`–`0x8556b0c`). So count = `[pClient+0xdf8]-1`,
+written to two places (`+0x3760`, the loop1 count; `+0x6230`, the base of the
+stride-`0x1c74` loop2's per-iteration count). `[pClient+0xdf8]` is read at three
+more sites (`0x8509e7c/ebc/ef4`); its producer is an internal encoder
+parameter-set/PSGen value [I], **not** the `NumberOfTemporalLayers` VT property
+(whose readback is pinned at 1 — `results/ave_ntl_input_path_2026-10-28.txt`), so
+in practice the count is 1 and the fill loop runs once. There is also **no**
+`0x147b0`/`0x147b8`/`0x147c0` immediate anywhere in AVE `__text` (0 hits) — the
+app comment's `pcaSurfacePool[]` offsets are not statically confirmed; the literal
+pool bases are `0x4678` (loop1) and `0x6228` (loop2). Consistent with §137: AVE is
+reachable only through the out-of-process VT daemon, so this is not an
+app→kernel-write path. §2's retraction stands, now with the mechanism named.
