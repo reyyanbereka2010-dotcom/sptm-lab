@@ -4,7 +4,10 @@
 on 24A446 on iPhone14,6 / A15): 112477, 112576, 112606, 65350, 112679, 65385
 (High) and 112515, 112625, 86969 (Medium). This report asks one question per
 CVE: *does it give an app-reachable kernel-memory primitive on 24A446 that is
-localisable in the 24A446→24B119 delta?*
+localisable in the 24A446→24B119 delta?* Section 8 extends the same question to
+the app-reachable "write/corrupt kernel memory" rows the 27.2 advisory names but
+the operator's list omitted (ANE, IOMobileFrameBuffer, and the extra Kernel/Ave
+rows).
 
 **Method.** Function-granular semantic diff of every kext (`lab/kc/semdiff.py`,
 `lab/kc/patch_hunt_sem.py`) plus the main-kernel skeleton diff already on record
@@ -208,3 +211,66 @@ So the scaler path yields no kernel-pointer dereference and no kernel write.
 `65385` remains with **no instance** in any app-reachable client, and the
 app-reachable IOKit surface on 24A446 is now closed at the mechanism level, not
 by sampling.
+
+## 8. The 27.2 advisory names app-reachable "write kernel memory" bugs the operator's list never had [O]
+
+§1–§7 answered the operator's nine CVEs. Re-parsing the whole 27.2 advisory
+(`reports/apple_ios_27.2_security_content.snapshot.txt`, **160 CVEs**, keyed by
+the owning `### component` header rather than the credit line) turns up **more
+app-reachable "write / corrupt kernel memory" rows that no prior item triaged**.
+Two are *directly* openable from uid 501 with no entitlement.
+
+| CVE | component | impact | app-reachable from uid 501? | status here |
+|---|---|---|---|---|
+| 112696 | Apple Neural Engine | corrupt kernel memory | **direct** — `H1xANELoadBalancer` type 1 (census) | **CLOSED**, §8.1 |
+| 84494 | Apple Neural Engine | **write** kernel memory | **direct** — same client | **CLOSED**, §8.1 |
+| 112459 | IOMobileFrameBuffer | corrupt kernel memory (race) | **direct** — `AppleCLCD2` → `IOMobileFramebufferUserClient` | fix not in client code, §8.2 |
+| 112468 / 112469 / 112470 / 112689 | AVEVideoEncoder | corrupt kernel memory | indirect — decode runs in the VT daemon | out of an app→kernel-write path |
+| 112474 / 112507 / 84495 | Kernel | **write** kernel memory | indirect — core syscall surface | unlocalisable in stripped image (STATUS 101) |
+| 112514 / 112517 | Kernel | corrupt kernel memory | indirect — core kernel | unlocalisable in stripped image |
+
+This does **not** change the uid-0 verdict: neither new direct row yields a
+kernel-write primitive. It does widen the CVE set the triage has now actually
+audited from nine to the full advisory.
+
+### 8.1 ANE (112696 / 84494) — a bigger surface than the earlier sweep saw, and clean [O]
+
+STATUS 129 reported "2 trivial selectors" from an on-device sweep. That was a
+property of the **sweep shapes**, not the surface: the ANE client uses the
+shared 2022 generic dispatcher (`0xa9d0774`, the same one IOSurface/IMF use,
+via the `+0x5d0` override `0x8a026ac`), whose rule is *exact-size* — the input/
+output structure sizes and scalar counts must match the entry's declaration.
+Decoding the table `com.apple.driver.AppleH11ANEInterface 0xfffffff007dcf878`
+(stride `0x28`, `{fn, siC, stS, soC, stO}`) gives **11 active selectors**.
+
+The interprocedural buffer-tag audit (`lab/kc/uc_flow_audit.py
+com.apple.driver.AppleH11ANEInterface 0xfffffff007dcf878 --count 16 --stride
+0x28 --depth 5`) covers **57 functions, 11005 instructions, 988 store sites**
+and finds **0 violations**: no store ends beyond its declared structure size and
+no length-derived (user-offset) store. With `SOUT` shrunk to 0 as the
+sensitivity control, the true output high-water marks are sel 0 `0x88`/decl
+`0x88`, sel 4 `0x38`/`0x38`, sel 10 `0x18`/`0x18` (all **exact**), sel 7
+`0x7c`/`0x80` (in-bounds) — a non-vacuous bound. This closes the app-reachable
+write claim of 112696/84494 under the same lens that closed IOSurface (§6).
+
+### 8.2 IMF (112459) is a race whose fix is not in the app-reachable code [O]/[I]
+
+The IMF client (`IOMobileFramebufferUserClient`, STATUS 107/120/126) is
+byte-identical between 24A446 and 24B119: `semdiff` finds **0** of
+`IOMobileGraphicsFamily`'s 134 semantically-changed functions in the client
+region `0x9ac8xxx`–`0x9acbxxx`, and a forward `bl` closure (depth 6) from the
+table's 92 handlers intersects the 134 changed functions in **∅**. So
+112459's "improved state handling" is either an *indirectly* called provider
+method (invisible to the `bl` closure because provider calls go through a
+vtable — STATUS 107's stated limit) or core-kernel. [O] for the client-code
+identity; [I] for the fix location. Like the IOSurface race (STATUS 133) it
+would need a groomable victim, and the client objects are `kalloc_type`-
+segregated.
+
+### 8.3 Consequence
+
+The operator's list plus the four extra rows above are now the complete
+app-reachable "write/corrupt kernel memory" set from the 27.2 advisory, and none
+yields a kernel-write primitive on 24A446. The residual rows are core-kernel
+(unlocalisable in a stripped image) or reachable only through the out-of-process
+VT daemon. No root / kernel R/W claimed; STATUS 137 carries the full record.

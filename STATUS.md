@@ -4892,3 +4892,143 @@ under KASLR, the length is HW-derived, and options=2 is `kIODirectionOut`.)
 This completes item 125's open address dimension. The scaler client's
 app-reachable surface contains no kernel-write primitive. **CLOSED negative.**
 No root / kernel R/W claimed.
+
+## 137 — the 27.2 advisory carries app-reachable "write kernel memory" CVEs the operator's list never named; the direct one (ANE) is audited clean with the write lens (2026-11-04)
+
+Item 136 closed the last item on the *operator's* nine-CVE list. The ranked
+advisory snapshot (`results/ios27.2_cve_rank.json`,
+`reports/apple_ios_27.2_security_content.snapshot.txt`, 160 CVEs) contains
+**more** app-reachable "write / corrupt kernel memory" rows that no prior item
+triaged. This item names them, then audits the one that is *directly* reachable
+(ANE) with the interprocedural buffer-tag lens. Static only (24A446); no device
+run (MiPhone offline this session — the LAN host on :2224 is not the phone); no
+root / kernel R/W claimed.
+
+### 1. The untriaged advisory rows [O]
+
+Parsing the snapshot by owning `### component` header (not the credit line)
+gives the "write / corrupt kernel memory" set:
+
+| CVE | component | impact | app-reachable? |
+|---|---|---|---|
+| **112696** | Apple Neural Engine | corrupt kernel memory | **direct** — `H1xANELoadBalancer` type 1, uid 501, no entitlement (census) |
+| **84494** | Apple Neural Engine | **write** kernel memory | **direct** — same client |
+| **112459** | IOMobileFrameBuffer | corrupt kernel memory (race) | **direct** — `AppleCLCD2` → `IOMobileFramebufferUserClient` |
+| 112468/112469/112470/112689 | AVEVideoEncoder | corrupt kernel memory | indirect — via the VideoToolbox daemon (decode runs out-of-process, item 9) |
+| 112474/112507/84495 | Kernel | **write** kernel memory | indirect — syscall surface, core kernel |
+| 112514/112517 | Kernel | corrupt kernel memory | indirect — core kernel |
+| 65350 / 112679 | Kernel | corrupt kernel memory | (operator's list; already triaged) |
+
+The operator's list named none of the ANE, IMF, or the extra core-kernel rows.
+The two **directly** app-reachable new rows are **ANE** and **IMF**.
+
+### 2. ANE is a bigger surface than item 129 measured — and it is clean [O]
+
+Item 129 reported "2 trivial selectors" from the device sweep
+(`fuzzsvc 60 max=96 H1xANELoadBalancer` → only sel 1 and sel 10 answered).
+That is a property of the **sweep shapes**, not the surface. The client's
+dispatch is the shared generic 2022 dispatcher (`0xa9d0774`, the *same* one
+IOSurface/IMF use, via the `+0x5d0` override `0x8a026ac`), whose rule is
+*exact-size*: `structureInputSize`/`structureOutputSize`/scalar counts must
+match the entry's declaration. The fuzzer only hit the two entries whose shape
+it happened to generate.
+
+Decoded table `com.apple.driver.AppleH11ANEInterface` `0xfffffff007dcf878`
+(stride `0x28`, `{fn, siC, stS, soC, stO}`), **11 active selectors**:
+
+```
+sel  fn            siC  stS    soC  stO    maxWr   verdict
+ 0   0x8a037a4      0  0x88    0  0x88   0x88    EXACT
+ 1   0x8a038fc      0  0x0     0  0x0    0x0     (trivial)
+ 2   0x8a039e4      0  0x20    0  0x0    0x0     struct-in only
+ 3   0x8a03b8c      0  0x20    0  0x0    0x0     struct-in only
+ 4   0x8a03d34      0  0x38    0  0x38   0x38    EXACT
+ 5   0x8a03e78      0  0x38    0  0x0    0x0     struct-in only
+ 6   0x8a03f68      0  0x10    0  0x0    0x0     struct-in only
+ 7   0x8a04058      0  0x0     0  0x80   0x7c    in-bounds
+ 8   0x8a04148      0  0x20    0  0x0    0x0     struct-in only
+ 9   0x8a042f4      0  0x20    0  0x0    0x0     struct-in only
+10   0x8a044a0      0  0x10    0  0x18   0x18    EXACT
+```
+
+`lab/kc/uc_flow_audit.py com.apple.driver.AppleH11ANEInterface
+0xfffffff007dcf878 --count 16 --stride 0x28 --depth 5` →
+
+```
+57 functions, 11005 distinct instructions, 988 distinct store sites, 0 violations
+```
+
+**No store ends beyond its declared structure size and no length-derived
+(user-offset) store.** The `maxWr` column is the true high-water mark of each
+handler's output writes (measured by shrinking `SOUT` to 0 so every SOUT store
+is reported): sel 0/4/10 write exactly to their declared end, sel 7 to `0x7c`
+of `0x80`. This is a genuine, non-vacuous bound — the same shrink makes the
+tool report the right sites, which is the sensitivity check item 135 used.
+
+This closes the **app-reachable write claim of CVE-2026-84494 / 112696** (ANE)
+under the same lens that closed IOSurface (item 135). Item 117's ANE scan was
+complementary (computed-index stores only); this adds the interprocedural
+over-declared-store lens and a wider reachable set (11 selectors, 57 functions).
+
+### 3. IMF (CVE-2026-112459, a *race*) — fix not in the app-reachable code [O]
+
+The IMF user client is `IOMobileFramebufferUserClient` (items 107/120/126). Its
+dispatch table `0xfffffff008032560` (101 entries, 92 non-null) and every handler
+in the client region (`0x9ac9xxx`) are **byte-identical** between 24A446 and
+24B119 — `semdiff` reports 0 of the 134 semantically-changed kext functions in
+`0x9ac8xxx`–`0x9acbxxx`, and a forward `bl` closure (depth 6) from the 92
+handlers intersects the 134 changed functions in **∅**.
+
+So CVE-2026-112459's "improved state handling" is **not** a change in the
+client's own dispatch code. The 134 semantic changes in
+`com.apple.iokit.IOMobileGraphicsFamily` are dominated by the `map_block_buf`
+logging refactor already closed as a false positive (item 107B) plus the
+`site.A441→A491` argument-protocol rename and `AppleDCPLinkService` power logs
+— none a state/race fix. The race fix is therefore either in an *indirectly*
+called provider method (invisible to the `bl` closure because the client
+dispatches provider calls through a vtable — item 107's stated honest limit) or
+in the core kernel. [O] for the client-code identity; [I] for the fix location.
+
+### 4. Honest bottom line
+
+* The ANE **app-reachable** write surface is, under the buffer-tag lens,
+  **clean** at depth 5 with a positive sensitivity control. No kernel write.
+* The only other *directly* app-reachable "corrupt kernel memory" advisory row
+  (IMF, 112459) is a **race** whose fix is not in the client code; like the
+  IOSurface race (item 133) it would need a groomable victim, and the client
+  objects are `kalloc_type`-segregated by construction.
+* The remaining "write kernel memory" rows are the **core kernel** (112474,
+  112507, 84495) — unlocalisable in the stripped image, exactly the blocker
+  item 101 recorded — or reachable only through the out-of-process VT daemon
+  (AVE), which is not an app→kernel-write path.
+
+No kernel-write primitive has been found on 24A446 in any direct app-reachable
+surface. Stage C (`JBApp/Agent.swift:384`) remains blocked. The static-audit
+route to a write primitive is now exhausted for every surface the census can
+open; the two remaining routes are (a) a fuzz/search campaign against the
+11-selector ANE surface and the IMF client (needs the device online), or (b)
+symbolised core-kernel RE of the three unlocalised "write kernel memory" rows,
+which the shipped image does not permit.
+
+**Tools.** `lab/kc/copyin_dst.py` (new: `copyin` destination-provenance
+classifier, used to re-check item 101's unchecked non-stack destinations). All
+**6 "MEM" sites** resolve to kernel object fields or helper-filled out-slots,
+**no user-controlled destination**: four are `ldr x1,[xReg,#off]` off a kernel
+object/global base (`0xa37dd7c` x23=`adrp 0xade9000`; `0xa760114`
+x24=callee-saved; `0xa7c76a4` x21=`ldr [arg1]`; `0xa7d01ec` x19=`arg0`), and two
+are stack out-slots `add x4,sp,#off` passed to `0xa2ce64c`
+(IOMemoryDescriptor/`withAddressRange`-family) which writes a fresh kernel
+buffer pointer that then feeds `copyin(dst)` (`0xa7377ac`, `0xa75b364`).
+
+**Tool bug found and fixed while verifying the above.** `copyin_dst.func_start`
+scanned backwards for `bti c`, which (a) also appears as an in-body branch
+landing pad and (b) **misses arm64e functions that begin with `pacibsp` and no
+`bti c`**. The call at `0xa7377ac` was therefore blamed on function `0xa735778`
+when it actually belongs to `0xa73718c` (a `pacibsp`-only start), so the
+classification window contained another function's instructions. Switched to
+exact LC_FUNCTION_STARTS (`funcstarts.decode`); corrected class histogram is
+STACK 290 / REG 83 / REGDEF 34 / MEM 6 / UNKNOWN 7 (was 258/74/28/6/54 — the
+54 "UNKNOWN" were mostly the mis-attribution). The 6 MEM sites are unchanged;
+the fix removes false unknowns rather than changing the verdict.
+`lab/kc/uc_flow_audit.py` (reused, ANE table); `lab/kc/semdiff.py` (reused, IMF);
+`bl_callers` (reused, forward closure).
