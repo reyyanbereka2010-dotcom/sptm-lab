@@ -5413,3 +5413,178 @@ The AVE lead is **weaker than §140 stated** but not dead:
    the global imports table) to identify AVE's `copyin`/`copyout` imports.
 4. On-device (device offline this session): from the uid-501 app, drive each
    candidate VT property and read back whether it propagates into the kext.
+
+## 142 — Core-kernel 27.2 delta re-derived with a reliable matcher: it is an *additive* BSD-net / skywalk / NECP / VM validation pass; no silent bound-constant change; the four core-kernel priority CVEs stay un-writable (2026-11-04)
+
+Static only (capstone over the two decompressed kernelsets, `lab/kc/`); device
+not driven; no root / kernel R/W claimed. This entry replaces the mis-aligning
+main-kernel skeleton diff the earlier triage leaned on, and closes the last two
+blind spots — the mis-aligned skeleton, and constant-only edits — that had left
+the four core-kernel priority CVEs (112576 COW, 112606 type confusion,
+65350/112679 UAF) and the "write kernel memory" rows (112507, 84495/112474) as
+"unlocalisable in a stripped image".
+
+### 142.1 The skeleton diff was mis-aligning; its "changed" counts are void [O]
+
+`/tmp/sk_kernel.txt` (kskeldiff) aligns functions by a mnemonic-only skeleton and
+a **global** `SequenceMatcher`. With ~14.7 k shared skeletons and many duplicate
+skeletons, it mis-pairs and reports relocated-but-*identical* functions as
+`insert`+`delete` changes. Proof:
+
+| function | 24A446 | 24B119 | byte-identical? |
+|---|---|---|---|
+| `in_multi_detach` | `0xa5c5da8` | `0xa6083f4` | **yes** — but skeleton diff listed it as a change |
+
+So the report's §1 "356 changed fns" for 112576/112606/65350/112679 is
+**retracted** as a count (the *conclusion* — no app-reachable write — survives,
+now from a sound method). A first fix that blanked only PC-relative immediates
+was also wrong: shifting struct layouts / constant pools made 12,797 B functions
+hash differently. Neither is usable.
+
+### 142.2 Reliable method and counts [O]
+
+`lab/kc/kernel_func_match.py` splits each build with the exact
+`LC_FUNCTION_STARTS` boundaries and keys each function by the **multiset of its
+instruction mnemonics** (registers, immediates, displacements and addresses all
+dropped). Relocation, struct-layout drift and constant-pool churn cannot create
+a false positive; a real logic change (new compare, branch, call, load, panic)
+changes the multiset. `lab/kc/delta_string_fingerprint.py` (`KernelStrings`)
+then names each changed function by the literals it materialises.
+
+| quantity | 24A446 | 24B119 |
+|---|---|---|
+| functions (`LC_FUNCTION_STARTS`) | 20,878 | 20,903 |
+| distinct mnemonic keys shared A/B | — | **14,652** |
+| mnemonic keys unique to A | 606 | — |
+| mnemonic keys unique to B | — | **1,005** |
+| B-only functions carrying ≥1 literal | — | 218 |
+| B-only functions carrying ≥1 literal **absent from A446** | — | **105** |
+
+The 105 is still an **upper bound** on real logic change: 27.2 adds a wide
+`XNU_ASSERT` hardening layer across `bsd/net*`, so most of the "novel" literals
+are new `.../Sources/xnu/bsd/net*/*.c` `__FILE__` paths on panic calls. The
+non-path literals are the tell, and they fall into the clusters below.
+
+### 142.3 Named 27.2 clusters in the core kernel [O]
+
+- **Multicast IGMP/MLD deferred-teardown UAF** — new state `inm_in_dtle`,
+  `inm_dtlecnt`, `inm_dthead`, `SLIST_EMPTY(&inm_dthead)`; asserts in
+  `igmp_domifdetach` (`0xa5f468c`), `igmp_flush_relq` (`0xa5f4a4c`), `igi_remref`
+  (`0xa5f4dbc`, A `0xa5b297c`, 235→281 insns), `igmp_v1v2_process_querier_timers`
+  (`0xa5f7efc`), `in_mcast` confirm (`0xa606e54`), and the IPv6 twins
+  (`mld_domifdetach` `0xa6eff74`, `mli_remref` `0xa6ee1d0`, …). `in_dtle`/
+  `dtlecnt` are absent from A446, so this is a real change, not relocation:
+  27.0.1's `igi_remref` frees the `igmp_ifinfo` at refcnt 0 while it can still be
+  reachable (the 44-instruction deferral block + the `_dtlecnt != 0` assert are
+  new in B). **Verdict: a UAF fix, but its free/release path is interface-detach
+  (`*_domifdetach`) — not uid-501-triggerable [I].**
+- **`rt_setgate` / `route.c` AF_LINK gateway length validation** — `rt_setgate`
+  `0xa5004e0` (639→741 insns), new `size <= sdl->sdl_alen` at `0xa4fbe90` and
+  `%s: rejecting AF_LINK gateway on index %u with unusable link address …`
+  (`0xa5004e0`), `%s: route %s on %s%d link address does not fit (sdl_alen %u,
+  error %d)` (`0xa6fc1ac`).
+- **`m_adj_sum16` / `m_sum16` signed→unsigned** — `0xa7fcc04`, `0xa7fce5c`;
+  A446 had `%d`, B119 `%u` in `%s: mbuf %p len (%u) < off+len (%u+%u)`.
+- **skywalk channel/flow/packet validation** — channel flags `SK[%u]: … EINVAL:
+  unknown flags 0x%x` / `SYNCF_*` combos (`0xa863850`), `skip cls_len < l3hlen +
+  l4hlen` (`0xa8aacac`), `Tx flow port %d != channel port %d` (`0xa8a1428`),
+  `filter packet is not mbuf-wrapped` / `… packet-wrapped` (`0xa8da0d8` /
+  `0xa8da6b8`), `dropped packet injected on ring %u whose wrap flag does not
+  match` (`0xa8d4d9c`).
+- **VM** — `vm_map_remap` JIT→non-JIT downgrade; `vm_entry` shared-lock overflow
+  assert (`0xaabe6e0`); `vm: configured segment limit would overflow slot
+  mapping index, reducing to %d` (`0xaaba7b0`); `vm_object_pl_req_begin`
+  overflow (`0xa33151c`).
+- **AMFI / entitlements** — `RETRY SESSION (Signing Identifier Drop)`
+  (`0xa54cd7c`); new strings `com.apple.security.cs.debugger`,
+  `com.apple.private.verified-jit-mode`, `com.apple.private.vfs.unmunged-access-time`.
+- **NECP** — `necp_set_socket_resolver_signature_from_parameters` (`0xa5608e0`),
+  `necp_client_request_nexus` (`0xa56f094`, `Disallow request nexus with flow
+  divert result`). See 142.6.
+
+Caveat: several B-only functions whose only "novel" literal is a **log/panic
+string** are relocated twins of an A function that already had the *check* (e.g.
+the skywalk `pkt_to_mbuf` converter retains its `tbnz/tbz pkt_pflags` wrap-flag
+checks in both builds; only the message is new). A novel literal alone is not
+evidence of a new check — cross-check the branch, not the string.
+
+### 142.4 The constant-only blind spot is closed, negative [O]
+
+A fix that only swaps one immediate for another (`cmp w8,#0x20`→`#0x1f`) keeps
+the same mnemonic multiset *and* adds no string, so both methods above miss it —
+exactly the shape of a COW/type-confusion/off-by-one fix. `lab/kc/
+kernel_bound_const.py` closes it: for every shared-mnemonic-key function it
+compares the multiset of **comparison immediates** (`cmp/cmn/tst/ccmp/ccmn`),
+which are pure guard constants (addresses, displacements and branch targets
+never appear).
+
+| filter | functions with a differing immediate multiset |
+|---|---|
+| `cmp/cmn/tst/ccmp/ccmn` + `mov/and/orr/…` | 758 (noise: source **line numbers**) |
+| `cmp/cmn/tst/ccmp/ccmn` only | **4** |
+
+All 4 are benign [O]: two are **grown tables** (`nx_netif_flow_add`/`_remove`,
+loop bound `cmp x23,#0x440`→`#0x448`; and a hash walk `cmp x8,#0x102`→`#0x11c`,
+`cmp x9,#0x205`→`#0x239` — a data structure that gained entries), one is a
+line-number constant, one has an empty delta on the B side. **There is no
+silent bound-constant change anywhere in the core-kernel 27.2 delta.** The delta
+is genuinely *additive* (new instructions/branches/calls/strings), so 112576 COW
+and 112606 type confusion, if handled in the core kernel, are handled by added
+validation — not by tightening an existing compare.
+
+### 142.5 `rt_setgate` is not uid-501 reachable [O call graph / I entitlement]
+
+`rt_setgate` (`0xa5004e0`) has exactly five callers:
+`rtrequest_common_locked` (`0xa4fdfc8`), `0xa503630`, the routectl path
+`0xa508f40` (which carries `com.apple.private.network.management.control`),
+`arp_rtrequest` (`0xa60418c`) and `nd6_rtrequest` (`0xa6f7f74`). Every one is a
+routing-socket (`RTM_ADD`/`RTM_CHANGE`), ARP or ND6 path — privileged on iOS.
+So the AF_LINK length fix is **not** an app primitive. (Closes the earlier open
+question.)
+
+### 142.6 Concrete app-adjacent lead: NECP socket-resolver-signature TLV parser [O rewrite / I reach / I primitive]
+
+`necp_set_socket_resolver_signature_from_parameters` is **rewritten** in 27.2:
+`0xa51f4f4` (248 insns) → `0xa5608e0` (448 insns, `bound_gain` 43), and the new
+string `%s: Invalid TLV length (%u)` is absent from A446. The B body is a TLV
+walker with many new explicit caps and bounds absent from A (`cmp x8,#0xcb`,
+`cmp x23,#5`, and repeated `cmp x27,x12 / b.lo`, `cmp x9,x28 / b.lo`, `cmp
+x23,x9 / b.hs`, …) around the stores `str x26,[x9,#0x208]` and `str
+x2,[x9,#0x200]` — the classic shape of an OOB-write / length-confusion fix
+("improved bounds checking", CVE-2026-112507).
+
+Reachability: it is called from `mptcp_subflow_socreate` (`0xa68801c`) and from
+`0xa807a4c` (1196 insns, no literals), whose own callers include
+`mptcp_subflow_sosetopt` (`0xa68cf58`) and `0xa8169d0` / `0xa827eb8` /
+`0xa827f1c` — i.e. the **`setsockopt` control path**, with the app-supplied TLV
+buffer at `[socket+0x1d0]`. So the entry point is a socket option, not an IOKit
+method. Whether an unprivileged (uid-501, no entitlement) app can enable MPTCP /
+set the resolver signature on 24A446 — and whether the A-side walker actually
+makes an out-of-bounds store — are both **[I]** and are the decisive next tests.
+
+### 142.7 Verdict (honest)
+
+The core-kernel 27.2 delta is an **additive validation/hardening pass** across
+BSD-net, skywalk, NECP and VM. With a reliable matcher the four core-kernel
+priority CVEs and the "write kernel memory" rows still yield **no localised,
+app-reachable kernel-write primitive**:
+- 112576 COW / 112606 type confusion — **no silent bound-constant change exists**
+  (142.4), and no named additive check on an app-reachable store; unlocalised.
+- 65350 / 112679 UAF — the only core-kernel deferral machinery is the multicast
+  UAF, whose release path is interface-detach (142.3), not app.
+- 112507 OOB write — best structural match is the **NECP TLV parser** (142.6);
+  app-reachability and out-of-bounds store are **[I]**.
+- 84495 / 112474 — no distinct core-kernel site.
+
+Stage C (kernel write) stays blocked. The single best next move is 142.6: (a)
+inspect the A-side `necp_set_socket_resolver_signature_from_parameters` walker
+for the store the new `Invalid TLV length` check guards, and (b) determine
+whether the enabling socket option is entitlement-gated (needs the device or the
+entitlement tables).
+
+**Tools added this entry:** `lab/kc/kernel_func_match.py` (reliable
+mnemonic-multiset changed-function matcher), `lab/kc/kernel_func_align.py`
+(difflib-aligned per-function added-mnemonic / `bound_gain`),
+`lab/kc/kernel_bound_const.py` (comparison-immediate delta),
+`lab/kc/delta_string_fingerprint.py` (`KernelStrings`), `lab/kc/strrefs.py`
+(literal→function xref).

@@ -39,14 +39,27 @@ function names — so a changed core-kernel function cannot be named from the
 image. This is why the four core-kernel CVEs below cannot be pinned to a
 function by name.
 
+**Update (STATUS 142).** The main-kernel half of this report originally rested
+on `/tmp/sk_kernel.txt` (kskeldiff), a mnemonic-skeleton diff with a global
+`SequenceMatcher`. That alignment **mis-pairs** relocated-but-identical
+functions (proved: `in_multi_detach` is byte-identical across builds yet was
+listed as a change), so its "356 changed fns" is void. It is replaced by
+`lab/kc/kernel_func_match.py` (per-function mnemonic-multiset key:
+14,652 shared keys, 606 A-only, 1,005 B-only), `lab/kc/delta_string_fingerprint.py`
+(names them by their literals: 218 with ≥1 literal, 105 with a literal absent
+from A446), and `lab/kc/kernel_bound_const.py` (comparison-immediate delta, 4
+hits — all benign), which also closes the constant-only blind spot. The
+conclusions below are re-derived on that basis; the counts change, the verdict
+does not.
+
 ## 1. Per-CVE result
 
 | CVE | Pr. | Advisory component | Candidate object | Delta evidence | App-reachable? | Primitive | uid-0 |
 |---|---|---|---|---|---|---|---|
 | 112477 | High | IOSurface, race | `com.apple.iokit.IOSurface` (9 chg) | gate +helper3 not-ready flag, re-derived; 2.6M-insert on-device campaign | yes (`IOSurfaceRoot`) | **silent UAF** — freed client deref, no panic, no observable win | ✗ |
-| 112576 | High | Kernel, COW/memory integrity | `com.apple.kernel` | main-kernel diff: 356 changed fns, no indexed-store insert, no bound-constant change on reachable fns | syscall | integrity / read `[I]` | ✗ |
-| 112606 | High | Kernel, type confusion | `com.apple.kernel` | as above | syscall | `[I]` | ✗ |
-| 65350 | High | Kernel, UAF | `com.apple.kernel` | 56 fns change atomic/lifetime ops, but dominated by an inlined `casa/casl` codegen cluster; no clean "add a refcount before this store" | syscall | `[I]` | ✗ |
+| 112576 | High | Kernel, COW/memory integrity | `com.apple.kernel` | **re-derived** (STATUS 142): reliable mnemonic-multiset matcher, 1,005 B-only fns / 105 with a novel literal; comparison-immediate delta across all shared-key fns finds **no** silent bound-constant change (only 2 grown tables) → the delta is *additive*; no named check on an app-reachable store | syscall | integrity / read `[I]`, not localised | ✗ |
+| 112606 | High | Kernel, type confusion | `com.apple.kernel` | as 112576; no silent constant change and no additive type-tag check on an app-reachable store (skywalk `pkt_pflags` wrap checks are pre-existing — only their log strings are new) | syscall | `[I]`, not localised | ✗ |
+| 65350 | High | Kernel, UAF | `com.apple.kernel` | **re-derived** (STATUS 142): the only core-kernel deferral/UAF machinery is the multicast IGMP/MLD deferred teardown (`inm_in_dtle`/`inm_dtlecnt`, new in B119); its free path is `*_domifdetach` → interface-detach, **not** uid-501-triggerable | syscall | `[I]` | ✗ |
 | 112679 | High | Kernel, UAF | `com.apple.kernel` | as 65350 | syscall | `[I]` | ✗ |
 | 65385 | High | IOKit, OOB **write** | unresolved | the delta has **no** indexed-store insert in any IOKit family; the "app-reachable IOKit surface = 4 services" claim is **retracted** (see §5 — a census finds ~20 classes), so the old "all audited to closure" no longer holds | ? | OOB write `[I]`, **not localised** | ✗ |
 | 112515 | Med | IOHIDFamily, OOB **read** | `com.apple.iokit.IOHIDFamily` (47 chg) | the 47 are ldp pair-merges + register churn; **no** localisable bounds fix (max net bound-op gain +1). **But** an app-reachable IOHID user client *was* found (below) | **yes — measured** | OOB read → leak, not localised | ✗ |
@@ -123,7 +136,17 @@ the bug is.
 - `lab/kc/patch_hunt_sem.py` — kernel-wide ranking; output
   `results/patch_hunt_sem.json` (pre-fix) / `/tmp/patch_hunt_sem2.json` (fixed).
 - `/tmp/sk_kernel.txt`, `/tmp/kfilter.py` — main-kernel skeleton diff + write-shape
-  filter (STATUS 101).
+  filter (STATUS 101). **Superseded** — its global alignment mis-pairs relocated
+  functions (STATUS 142.1).
+- `lab/kc/kernel_func_match.py` — reliable per-function mnemonic-multiset
+  changed-function matcher for the stripped kernel (`--json`, `--strings`).
+- `lab/kc/delta_string_fingerprint.py` — `KernelStrings`: names a stripped
+  function by the literals it materialises; `--kfm`/`--diff`.
+- `lab/kc/kernel_func_align.py` — difflib-aligned per-function added-mnemonic
+  delta + `bound_gain` (`--min-bound`, `--all`).
+- `lab/kc/kernel_bound_const.py` — comparison-immediate (`cmp/cmn/tst/…`) delta
+  over shared-mnemonic-key functions: closes the constant-only blind spot.
+- `lab/kc/strrefs.py` — literal→function xref, incl. `--new-vs <other build>`.
 
 ## 5. App-reachable IOKit census — retracts "exactly four services" [O]
 
@@ -230,8 +253,8 @@ Two are *directly* openable from uid 501 with no entitlement.
 | 84494 | Apple Neural Engine | **write** kernel memory | **direct** — same client | **CLOSED**, §8.1 |
 | 112459 | IOMobileFrameBuffer | corrupt kernel memory (race) | **direct** — `AppleCLCD2` → `IOMobileFramebufferUserClient` | fix not in client code, §8.2 |
 | 112468 / 112469 / 112470 / 112689 | AVEVideoEncoder | corrupt kernel memory | indirect — encode runs in the VT daemon | **re-opened**: 27.2 adds encoder **session-config (`pInfo`) validation** in `AVE_Client_CheckInfo` (STATUS 141); the missing caps leave counts feeding downstream array writes unclamped. No proven app-controlled write yet — needs device |
-| 112474 / 112507 / 84495 | Kernel | **write** kernel memory | indirect — core syscall surface | unlocalisable in stripped image (STATUS 101) |
-| 112514 / 112517 | Kernel | corrupt kernel memory | indirect — core kernel | unlocalisable in stripped image |
+| 112474 / 112507 / 84495 | Kernel | **write** kernel memory | indirect — core syscall surface | **112507 re-aimed** (STATUS 142): the NECP socket-resolver-signature **TLV parser** `necp_set_socket_resolver_signature_from_parameters` (`0xa51f4f4`→`0xa5608e0`, 248→448 insns) is rewritten in 27.2 with new TLV-length caps + bounds and the new `%s: Invalid TLV length (%u)` string; reached from the `setsockopt` control path (`mptcp_subflow_sosetopt` ← `0xa807a4c`). Reach and OOB store both `[I]` |
+| 112514 / 112517 | Kernel | corrupt kernel memory | indirect — core kernel | multicast IGMP/MLD **deferred-teardown UAF** is the matching cluster (STATUS 142.3), but the release path is interface-detach, not app-reachable |
 
 This does **not** change the uid-0 verdict: neither new direct row yields a
 kernel-write primitive. It does widen the CVE set the triage has now actually
@@ -275,6 +298,14 @@ segregated.
 
 The operator's list plus the four extra rows above are now the complete
 app-reachable "write/corrupt kernel memory" set from the 27.2 advisory, and none
-yields a kernel-write primitive on 24A446. The residual rows are core-kernel
-(unlocalisable in a stripped image) or reachable only through the out-of-process
-VT daemon. No root / kernel R/W claimed; STATUS 137 carries the full record.
+yields a kernel-write primitive on 24A446. The residual rows are core-kernel or
+reachable only through the out-of-process VT daemon. No root / kernel R/W
+claimed; STATUS 137 carries the full record.
+
+**Update (STATUS 142).** The core-kernel rows are no longer "unlocalisable": a
+reliable mnemonic-multiset matcher plus a comparison-immediate delta show the
+27.2 core-kernel delta is an *additive* BSD-net/skywalk/NECP/VM validation pass
+with no silent bound-constant change. The only concrete app-adjacent write-shaped
+lead is the **NECP socket-resolver-signature TLV parser** (`112507`; §8 table),
+reached from `setsockopt` — a candidate to inspect on the device, not yet a
+proven primitive.
