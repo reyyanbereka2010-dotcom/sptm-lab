@@ -4085,3 +4085,645 @@ legacy `IOExternalMethodDispatch` form or a class defined outside the kext — s
 the client's method table must be located before it can be audited) and audit
 its `structIn` handling; `AppleCLCD2` second. No root / kernel R/W is claimed.
 [O]/[I]
+
+## 125 — AppleM2ScalerCSCDriver `IOSurfaceAcceleratorClient` dispatch decoded + all handlers audited (no OOB write) (2026-11-03)
+
+**The `AppleM2ScalerCSCDriver` user client is `IOSurfaceAcceleratorClient`,
+and its guards are complete for the app-visible selectors [O]/[D].** Full
+static decode of the dispatch mechanism and all 12 handler bodies; no OOB
+write, no unchecked user-indexed store.
+
+*Client object and dispatch [O].* `IOSurfaceAcceleratorClient` class vtable
+`0xfffffff007e42810` (symbol `vtable for IOSurfaceAcceleratorClient`);
+`gMetaClass` `0xfffffff00ae96d30` (`IOSurfaceAcceleratorClient::gMetaClass`);
+constructor `0x8d01960`; metaclass ctor `0x8d03788`; superclass
+`IOUserClient::gMetaClass` `0xadc0160`. Diffed against the `IOUserClient` base
+vtable `0x7c3e3f0`, the client adds exactly **8 AM2S-text overrides** —
+slots **0,1,7,14,172,175,178,182**. Slot **178** = `clientMemoryForType`
+(`0x8d02198`), slot **182** = `getTargetAndMethodForIndex` (`0x8d01ffc`).
+Slots ≥189 (`0x8b4c*` / `0xa8b*` kernel text) are base-vtable overrun, not real
+class methods (known caveat; ignored).
+
+*Method table [O].* `getTargetAndMethodForIndex` (`0x8d01ffc`) is
+`cmp w2,#0xb; b.hi →nil; umull x8,w2,#0x30; adrp x9,#0x7e42000; add x9,#0xe70;
+str x0,[x1]; add x0,x9,sel*0x30; ret`. So it returns the entry at
+**`0x7e42e70 + selector*0x30`** for selectors 0..11, else NULL. This is the
+**legacy `IOExternalMethod` 0x30-byte form** (not `IOExternalMethodDispatch`),
+which is why `method_table.py` found 0 tables in the kext.
+
+*Legacy entry layout, per-selector [O]* (`flags` low nibble = `kIOUCTypeMask`;
+for types 2/3 `count1`=`structureInputSize`, `count2`=`structureOutputSize`):
+
+| sel | flags | count1 | count2 | handler |
+|---|---|---|---|---|
+| 0 | 3 | `0xffffffff` | 0 | `0x8d0329c` (`0xe00002c7`) |
+| 1 | 3 | `0x1b0` | 0 | `0x8d02b18` |
+| 2 | 0 | 0 | 0 | `0x8d032ac` (`0xe00002c7`) |
+| 3 | 0 | 0 | 0 | `0x8d032bc` (`0xe00002c7`) |
+| 4 | 3 | `0x20` | 0 | `0x8d03038` |
+| 5 | 0 | 0 | 1 | `0x8d02fd8` |
+| 6 | 3 | `0xfa8` | 0 | `0x8d03248` |
+| 7 | 3 | 8 | 0 | `0x8d0309c` |
+| 8 | 3 | 8 | 0 | `0x8d03340` |
+| 9 | 3 | `0x10` | 0 | `0x8d03420` |
+| 10 | 3 | `0x18` | 0 | `0x8d035ec` |
+| 11 | 2 | 0 | `0xffffffff` | `0x8d03690` |
+
+*Reachability is behaviourally confirmed [O].* `IOUserClient::externalMethod`
+(`0xa9c17a8`) enforces **exact equality** on the declared scalar/structure
+in/out counts (each exact unless `kIOExternalMethodCheckUnlimited ==
+0xffffffff`). The on-device sweep found exactly `sel7 si0 st8 → 0x1` and
+`sel9 si0 st16 → 0xe00002bd`, i.e. the two selectors whose `count1` is 8 and
+0x10 respectively accepted a matching `structureInputSize` and were **not**
+rejected as `0xe00002c2` (BadArgument). That matches this table exactly, so the
+sweep is talking to this client.
+
+*Handler audit — every user-length copy is bounded or a stub [O]/[D].*
+- sel0/2/3 → constant `0xe00002c7` stubs.
+- sel1 → `0x8d02514` → `0x8d0258c`/`0x8d026a4` → `0x8d44eb0`: fixed `memcpy`
+  of `0x1b0` bytes (matching declared `count1`) into `object+0x58`; the source
+  is the *kernel-owned* structure-in buffer, not a user length.
+- sel4 (`0x8d03038`→`0x8d02c44`) validates all dimensions against HW-reported
+  limits before use (`cmp` against `w21..w25` derived from HW), requires
+  non-zero width/height, computes `len = 2*(w24*w25 + w21*w22)` and allocates
+  via `0x8d021a8` (memory descriptor with the HW-computed length) — no
+  user-controlled length reaches the alloc or a copy.
+- sel5 → `[[this+0x100]]+0x548`, writes one 4-byte scalar out.
+- sel6 → `0x8d44c68` → `0x8d44ca0` → MSR sub-table (`0x7e52648` = service
+  vtable slots 194–197 = `0x8cf754c`,`0x8cf7d54`,`0x8cf7f34`,`0x8cf8138`;
+  `0x8cf83c4` at slot 198). Each reads a count ≤1 or ≤999 and copies a
+  fixed/bounded size; the shared copy helper `0x8cf7934` is bounded
+  (allocates, then copies with an internal limit). The declared `count1` for
+  sel6 is `0xfa8`, and the stack array the entry expects is 1000 slots — the
+  input is sized to it.
+- sel7/sel8/sel9 → object lookup keyed off the user VA in `structIn[0]`
+  (via `0x8dee258`), then bounded `memcpy` of `0x1b0`/`8`/`0x10` (per declared
+  size) into the looked-up object. No user index.
+- sel10 → fixed index (`<4`), 16-byte store to `this+0x160`/`this+0x168`.
+- sel11 → bounded copy-out ≤ `0x298`.
+
+*Cross-kext stubs resolved [O].* The `0x8dee2xx`/`0x8dee8xx`/`0x8dee9xx`
+addresses are **cross-kext auth stubs** (`adrp x17,#0x7e68000; add imm;
+ldr x16,[x17]; braa x16,x17`) that resolve through the pointer table at
+`0x7e68xxx`, **not** real functions: `0x8dee258`→`0xa99ad70` (kernel `__text`,
+memory-descriptor/create), `0x8dee8a8`→`0xaa84ee0` (kernel `__hib_text`,
+bzero/memset), `0x8dee988`→`0xaa84d30` (kernel `__hib_text`, memcpy),
+`0x8dee928`→`0xa6fee5c` (kernel `__text`).
+
+*Caveat kept.* `AppleM2ScalerCSCDriver::newUserClient` is **not yet pinned**:
+service vtable `0x7e52038` slot 168 (`0x8d44424`) is a PAC forwarding thunk
+(`ldr x0,[x0,#0xb8]; …braa`), not a literal ctor call. Client reachability
+therefore rests on the exact behavioural match above, not on a direct
+ctor-call edge. Nothing here is claimed as a bug; the lead is **CLOSED
+negative**. No root / kernel R/W claimed.
+[O]/[D]
+
+## 126 — AppleCLCD2 user-client = IOMobileFramebufferUserClient (equivalence closure) (2026-11-04)
+
+*Question.* Item 124/125 left one graph-family service — `AppleCLCD2` — with
+unpinned client identity. Goal: decide whether opening it exposes a
+user-client dispatch surface **not** already audited (item 120), i.e. a new
+write/OOB candidate, or nothing new.
+
+### 1. Class chain — AppleCLCD2 IS-A IOMobileFramebuffer [O]/[D]
+Decoded from on-disk `__const`/`__got` slots that hold each class's
+`gMetaClass` (chained-fixup decode `KERN + (w & 0xFFFFFFFF)`, KERN =
+`0xfffffff007004000`):
+
+| slot VA | kext / sect | holds |
+|---|---|---|
+| `0x8033ec8` | IOMobileGraphicsFamily `__const` (adj. `vtable for IOMobileFramebufferService` `0x8033ee0`) | `IOMobileFramebuffer::gMetaClass` `0xaf50290` |
+| `0x802de b8` / `0x8030d18` / `0x8033ec0` / `0x80366b8` | IOMobileGraphicsFamily(-DCP) | `IOMobileFramebufferService::gMetaClass` `0xaf502b8` |
+| `0x7e79d20` / `0x7e7e278` / `0x802deb0` | AppleMobileDispH14P-DCP + IOMobileGraphicsFamily-DCP | `IOMobileFramebufferAP::gMetaClass` `0xaf4d690` |
+
+Chain: **`AppleCLCD2` → `UnifiedPipeline2` → `IOMobileFramebufferAP` →
+`IOMobileFramebufferService` → `IOMobileFramebuffer` → `IOService`.**
+`IOServiceMatching("IOMobileFramebuffer")` matches subclasses, so the
+"`IOMobileFramebuffer`" service the app opens **is** the `AppleCLCD2`
+instance — there is no separate plain `IOMobileFramebuffer` service to open.
+
+### 2. Device test — byte-identical dispatch surface [O]
+On-device external-method sweep (maxSel 48, 8 input shapes, scalarOut=0,
+no output buffers):
+
+`fuzzsvc 25 AppleCLCD2` ≡ `fuzzsvc 25 IOMobileFramebuffer` — **byte-identical**
+output: `29 non-BadArgument`, same `sel/si/st/code` in the same order. Printed
+prefix (20/20 agree):
+```
+sel 1  si=0 -> e00002c7   sel 19 si=1 -> 00000000
+sel 2  si=0 -> e00002c7   sel 20 si=2 -> e00002bc
+sel 9  si=2 -> e00002c7   sel 21 si=2 -> e00002c7
+sel 10 si=1 -> e00002c7   sel 22 si=1 -> e00002c7
+sel 11 si=2 -> e00002c7   sel 23 si=2 -> e00002c1
+sel 12 si=1 -> 00000000   sel 26 si=0 -> 00000000
+sel 13 si=1 -> 00000000   sel 30 si=1 -> e00002c7
+sel 16 si=1 -> e00002c7   sel 31 si=1 -> 00000000
+                          sel 32..39 -> e00002c7
+```
+Cross-checked against the static IMF dispatch table (`imf_table.json`): every
+observed selector is table-responsive under
+`IOUserClient::externalMethod`'s exact-count rule with `scalarOutputCount=0,
+structureOutputSize=0`; the 30 table-responsives `<0x30` include exactly the
+observed set plus `40,41,44,45,46,47` (last observed-vs-predicted delta is a
+single unprinted selector, within the `hits.prefix(20)` print cap). The
+selector range and code pattern are the IMF client's, not a distinct table.
+
+### 3. Census — only AppleCLCD2 openable in the family [O]
+`ioscensus` across 1075 IOService instances lists exactly one framebuffer-family
+openable class, `AppleCLCD2` (types `0,1,2,3`); no `IOMobileFramebuffer` /
+`Shim` / `Legacy` entry. Corroborates §1: the class-name query resolves to the
+AppleCLCD2 instance.
+
+### 4. Caveat kept (unchanged from item 125)
+The literal client factory `IOMobileFramebufferUserClient`-ctor at `0x9ac6a58`
+(alloc `0x958`, vtable `0x8031e68`) still shows **0 BL/B branches and 0 data
+refs** image-wide (brute-forced, both branch-encoded and raw-low32). The class
+**registration** site is instead `0x9acad90` (`adrp gMetaClass 0xaf50268;
+name "IOMobileFramebufferUserClient"; ldr x2,[GOT 0x8038e40]; mov w3,#0x958;
+bl 0x9ae2c60` = OSMetaClass ctor). Client reachability therefore rests on the
+behavioural equivalence (§2) + is-a chain (§1), not on a direct ctor-call edge.
+
+*Conclusion.* AppleCLCD2's user client is `IOMobileFramebufferUserClient` (or a
+subclass) — the **same** class audited to closure in item 120 (its IMF
+101-selector table, structInput count path, sel 79/81 and `clientMemoryForType`
+all closed). No new user-client dispatch surface, hence **no new write/OOB
+candidate**. Lead **CLOSED negative**. No root / kernel R/W claimed.
+[O]/[D]
+
+## 127 — AppleKeyStore user-client dispatch decoded; app-reachable surface is scalar-only + gated (CLOSED) (2026-11-04)
+
+*Ground truth (device) [O].* Extended the on-device sweep (`fuzzsvc` now takes
+`max=<n>`, default 48; prints all hits, not a 24-line prefix) and ran
+`fuzzsvc 90 max=170 AppleKeyStore` → **839 non-BadArgument of 1360 calls
+(170 sels × 8 shapes), 68 responsive selectors (sels 0..90)**. Only **three**
+selectors are non-error for the sandboxed app:
+
+| sel | result |
+|---|---|
+| 0 | `0x0` for **all 8** shapes |
+| 1 | `0x0` for **all 8** shapes |
+| 16 | `0x0` for **all 8** shapes |
+
+Everything else is `0xe00002c1` (NotPrivileged), `0xe00002e2`,
+`0xe00002f0`, `0xe00002db`, or `0xe00002e6` — never a success. (Raw vector:
+`/tmp/iosr/ks_vector.txt`.)
+
+*Static dispatch [O]/[D].* The user client's `externalMethod` is vtable slot
+**168** (`0x917619c`, not 186 — this kext's vtable base differs), which
+forwards through a delegate to **`0x916c778`**, the real dispatcher:
+`w28 = selector-1`; `cmp w28,#0xa8; b.hi → default`; a **169-entry
+compiler jump table at `0x9174d30`** (`ldrsw`; base `0x916c868`; `br x16`)
+maps selectors 1..169 → **126 distinct case bodies** (`0x916c874`..`0x9171740`).
+Selector 0 is special-cased at `0x916c978`; selector 1 at `0x916c7f8`→`0x916eae8`.
+This is a raw `switch(selector)` — **there is no `IOExternalMethodDispatch`
+table**, so the handler count strings come from the syscall layer's bounded
+`scalarInputCount` (≤16) and each case body's own `ldr w?,[x19,#0x28]` /
+`[x19,#0x50]` checks.
+
+*No user-length copy exists on this surface [O].* Swept the entire dispatcher
+region (`0x916c778`..`0x9176000`, 9762 insns) for any access to
+`args->structureInput` (`[x19,#0x30]`) or `args->structureInputSize`
+(`[x19,#0x38]`): **zero hits**. The kernel copy of scalarInput is bounded
+(`≤ kIOExternalMethodScalarInputCountMax`), so **no user-controlled length or
+buffer ever reaches a copy/length in any AppleKeyStore handler**. The three
+success selectors are control/state methods that ignore the args entirely:
+- sel0 (`0x916c978`): calls provider `vt[0x2c0](this,0,0)`, returns 0/nonzero; no `[x19]` read.
+- sel1 (`0x916eae8`): flag test + `bl 0x91612a8` + `bl 0x9168980`; no `[x19,#0x30/#0x38]`.
+- sel16 (`0x916e558`): `tbnz` on `[x22+0xf0]` bit4, `bl 0x91602dc`; no args read.
+
+Every other case body begins with a connection-flag test
+(`ldrh w8,[x22,#0xf0]; tbz w8,#4,…`) and exact `scalarInputCount`/
+`scalarOutputCount` checks **before** touching args.
+
+*Conclusion.* AppleKeyStore's app-reachable external-method surface is
+scalar-only and privilege/state-gated; the three successes consume no user
+buffer. **No write/OOB candidate.** Lead **CLOSED negative**. No root / kernel
+R/W claimed. Tooling note: `fuzzsvc` now accepts `max=<n>` and prints all hits
+(build + `selftest 14/14` verified before the run). [O]/[D]
+
+## 128 — AGX/IOGPU user-client identity resolved; app surface = IOGPUDeviceUserClient table B, fully audited (CLOSED) (2026-11-04)
+
+*Correcting prior confusion.* The app-reachable GPU selector surface (the
+`AGXAcceleratorG14P` type-1 client) is **`IOGPUDeviceUserClient`'s own method
+table**, not any AGX-specific table. From the device, sels 0..55 respond with
+table-B counts (e.g. sel23 `si=0 so=1`→`0x0`, sel41 `si=1`→`0x0`,
+sel32/33 `si=2`→`0xe00002c1`, sel34 `si=1 so=1`→`0xe00002c1`,
+sel54 `si=2 so=1`→`0xe00002e2`); sels 56..255 and the 250..279 probe are all
+`0xe00002c7` (Unsupported).
+
+*Static path [O].* `IOGPUDeviceUserClient::externalMethod` = vtable slot **168**
+(`0x99701f4`): `ldrb w9,[self+0x100]; tbz`; `cmp w1,#0x37; b.hi 0x9970290`;
+else index a **0x18-stride `IOExternalMethodDispatch` table** selected by
+`[self+0x103]&1` between **A `0x7ff91e0`** and **B `0x7ff8ca0`**; then tail-call
+generic `IOUserClient::externalMethod` (`0xa9c17a8`) with the chosen dispatch.
+For sel>0x37 it falls to `0x9970290` → generic `externalMethod` with
+`dispatch=NULL`, which calls `getTargetAndMethodForIndex` (slot 182); for IOGPU
+slot 182 = `0xa9c1454` → forwards to slot 180 = `0xa9c14b4` (`mov x0,#0`, NULL)
+⇒ **Unsupported**. `AGXDeviceUserClient::externalMethod` (slot 168 `0x81aeab0`)
+forwards every sel≠`0x107` to IOGPU slot 168, so **AGX's own tables are
+unreachable**: `0x100..0x112` (`0x7c98850`, reachable only via slot 182 which
+returns NULL for this client) and `0x107` (`0x7c98be0`). Device confirmation:
+sel 263 (=`0x107`) and 256..274 all Unsupported.
+
+*Active table = B [O]/[D].* Both tables have **56 entries (0..55)**; entry 55 =
+`0x996f52c` in both, so `cmp #0x37` is not an off-by-one. A's entries 27..54
+point at a single stub `0x996f538` returning `0xe00002e2` (NotPermitted); B has
+distinct handlers. The device returns **NotPrivileged `0xe00002c1`** for sels
+32/33/34, which only B produces ⇒ `[self+0x103]&1 == 0` and **B is live**.
+
+*Handler audit (all 56) [O].* Only one register-indexed store exists in the
+whole set — sel2 `str w0,[x22,x20,lsl #2]` at `0x996d538`, where the trip count
+is a fixed internal GPU field (`*(*(self+0xf8)+0x140)+0x28` via `0x9970bc8`) and
+the destination is `structureOutput+0x18` (stosz=536 ⇒ ≤128 entries) — bounded.
+Every size-sensitive method validates before copying:
+
+| sel | check |
+|---|---|
+| 6 | requires `structureInputSize == *(gpu+0x270)` and `>= 0x408` |
+| 8 | `>= 0x58`; core `0x998c910` re-checks `*(gpu+0x22c)+0x58 <= *structureOutputSize` |
+| 25 | 4 scalars, `umulh` overflow guard on the product before use |
+| 45 | requires `(structureInputSize-8) % 24 == 0`, then 24-byte stride |
+| 52 | requires `structureInputSize >= count*4` (count = scalarInput[1]) |
+| 53 | requires `structureInputSize >= count*8` |
+| 22 | no-op (`mov w0,#0x2c7; ret`) |
+| 23 | writes exactly one qword to scalarOutput; 41 bounds-checks its index |
+
+sel55 (`0x996f52c` → `0x998e2f4`) is a command-queue drain: it takes an
+`IOWorkLoop`-style lock at `+0xe0`, walks a pending list at `+0xe8`, and
+`bl 0x999aa020` (sleep/wait). The observed "hang" is the app's own calling
+thread blocking in a kernel wait for GPU completion — a liveness quirk, **not**
+memory corruption, and it holds no lock across the user boundary.
+
+*Conclusion.* The app-reachable GPU/AGX user-client surface is the standard,
+fully size-validated `IOAcceleratorFamily2` 56-method table; the AGX-specific
+selectors are unreachable from this client. **No write/OOB candidate. CLOSED
+negative.** No root / kernel R/W claimed. New helper `lab/kc/ax.py` (self-
+contained 24A446 VA↔file + chained-fixup decode) used throughout; raw handler
+dump at `/tmp/iosr/iogpu_handlers.txt`. [O]/[D]
+
+## 129 — ANE app surface (H1xANELoadBalancer) mapped; client is an IOUserClient2022 subclass, not the old externalMethod; CLOSED negative (2026-11-04)
+
+*Device ground truth [O].* `fuzzsvc 60 max=96 H1xANELoadBalancer` → **type 1
+client**, and across selectors 0..95 × 40 shapes only **sel 1 (si=0)** and
+**sel 10 (si=1)** return `0x0`; every other (sel,shape) is `0xe00002c2`
+(BadArgument). `fuzzsvc 45 min=128 max=320` → **0** non-BadArgument (4992 calls):
+no live selectors ≥128. `probe H1xANELoadBalancer` open type 0 →
+`0xe00002c7` (Unsupported) ⇒ only type 1 is openable. The surface is two
+no-op/return-success selectors; **no write/OOB observed operationally**.
+
+*Why the old vtable model was wrong [O]/[D].* The service vtable is
+`0x7dc9be8`; the client vtables are `0x7dceb28` (symbol: *H1xANELoadBalancer
+Client*) and `0x7dcf1b0` (*…DirectPathClient*). Their only ANE-kext overrides
+sit at slot offsets `+0x000,0x008,0x038,0x070,0x2b0,0x2b8,0x560,0x568,0x570,
+0x590,0x5d0,0x5f0,0x5f8`, and slot **`+0x540` holds the IOUserClient2022
+default stub `0xaa8166c`** (`panic("wrong externalMethod for IOUserClient2022")`).
+The device does not panic, so these classes **do not use the old
+`externalMethod` slot** — they are IOUserClient2022 subclasses dispatching via
+the *new* overload. This resolves the contradiction left open at the start of
+this item: the "+0x540 panic stub" is simply the unused legacy slot.
+
+*New-style externalMethod located [O].* The H1 client's override at `+0x5d0`
+(`0x8a026ac`) checks client state `[self+0xd8]==2`, then
+`ldr x5,[self+0x198]; adrp x3,<table 0x7dcf878>; mov w4,#0x10; mov x6,#0` and
+tail-calls the imported generic dispatcher (GOT stub `0x8a84a38` →
+`0x7de5e58` = `0xa9d0774`). This is exactly the 2022 signature
+`externalMethod(selector, args, dispatch, count, target, reference)` with a
+**16-entry table at `0x7dcf878`** and `target = [self+0x198]` (an owned
+sub-object, not `self`). The table's own handlers (`0x8a037a4`, `0x8a038fc`,
+`0x8a039e4`, `0x8a03b8c`, …) load `[x0+0x10]` and reference the ANE global
+`0xae6b108`.
+
+*Client identity [O].* Those handlers reference the cstring
+`0xfffffff00747b3bb` = `"%s: %s: H11ANEInUserClient(%p): External Method Call
+with selector %u result %u [Client: %s, PID: %d]"`. So the class whose methods
+these are is **`H11ANEInUserClient`**; the `H1xANELoadBalancerClient` vtable
+label in `.symbols.json` is unreliable for this kext (it shares the ANE
+common dispatcher). This matches the pre-existing "closed lead: ANE
+H11ANEInUserClient".
+
+*Runtime class probe failed [O].* After `IOServiceOpen`, `IOObjectGetClass`
+on the returned `io_connect_t` returns `0xe00002c2` (BadArgument) — the
+connect port's object is not exposed to `io_object_get_class`, so the
+instantiated user-client name cannot be read this way from the app.
+
+*Static dispatcher hunt: negative [D].* A structural scan of all of
+`__DATA_CONST` for 0x18-stride `IOExternalMethodDispatch` tables yields 467
+kernel-wide but **zero** with ≥3 handlers inside the ANE text range
+(`0x8980000–0x8a50000`) — because these clients use the 2022 table, which is
+*not* 0x18-stride. The three `mov #0x30; umull` indexers (`0x89e6834`,
+`0x89e7198`, `0x89e72e4`) are internal 0x30-byte record allocators, not
+dispatch; the `cmp w1,#imm; b.hi` candidates (`0x89fc5f0` cmp #0x40,
+`0x89a9f70`/`0x89aab38` ring buffers, `0x89f279c`, `0x8a461dc` cmp #6) are ANE
+internals. No BL callers exist for the ANE ctors or the generic IOKit
+helpers (calls are vtable/indirect).
+
+*Conclusion.* App-reachable ANE surface = **2 trivial selectors, no
+write/OOB**. CLOSED negative. No root / kernel R/W claimed. [O]/[D]
+
+## 130 — fuzzsvc given large-structure shapes + connect-class probe; broadened sweep of AppleMesaShim / IOSurfaceRoot / AppleM2ScalerCSCDriver (2026-11-04)
+
+*Tooling [O].* `cmdFuzzSvc` now probes **40 shapes** — the original 26 plus
+large `structureInputSize`/`structureOutputSize` values `0x58, 0x100, 0x400,
+0x408, 0x1000` (and in/out pairs), because a method declaring e.g.
+`structureInputSize=0x58` rejects every smaller probe with BadArgument and is
+otherwise invisible (proven earlier on IOGPU sel2, which needs `stosz=536`).
+It also prints `IOObjectGetClass(conn)` for the opened client. Build verified
+`BUILD SUCCEEDED`; on-device `selftest 14/14`. New `client=?` field returns
+BadArgument on this platform (see item 129) so it is informational only.
+
+*Device sweeps [O]* (raw: `/tmp/iosr/mesa_iso_m2.txt`, `/tmp/iosr/boundary.txt`):
+
+- **AppleMesaShim (type 2)** — only 3 responsive selectors: sel 0 `si=1` →
+  `0xe00002c5` (also with `st=88`), sel 1 `si=1` → `0x0`, sel 2 `si=2` →
+  `0xe00002cd`. Sels 3..63 all BadArgument. Tiny surface, no OOB.
+- **IOSurfaceRoot (type 0)** — responsive: sel 19 (`0x0` for
+  structureInputSize 4..256), sel 30 → NotPrivileged `0xe00002c1`,
+  sel 32 (`so=1` → `0x0`), sel 36 (`so=2` → `0x0`), sel 37/39/45 →
+  `0xe00002bf`. Sels 0..18 and 46..95 all BadArgument. The 2026-112477
+  lookup/teardown race (item 122) remains the only known IOSurface defect.
+- **AppleM2ScalerCSCDriver (type 0)** — sels 0/2/3 → Unsupported; sel 5
+  (`so=1` → `0x0`), sel 7 (`st=8` → `0x1`), sel 9 (`st=16` →
+  `0xe00002bd`), sel 10 (`st=24` → `0x0`), sel 11 → `0x0` for all 23 shapes
+  incl. up to `st=stosz=4096`; **sels 12..95 → `0xe00002c7` (Unsupported)** ⇒
+  hard selector bound of **12**. Consistent with `IOSurfaceAcceleratorClient`,
+  already a closed lead.
+- **H1xANELoadBalancer** — see item 129.
+
+No new write/OOB candidate from the enlarged shape set.
+
+*Static: IOSurfaceRootUserClient (new evidence) [O]/[D]/[I].* Symbol
+`vtable for IOSurfaceRootUserClient` = `0x8076fb0`; overrides at
+`+0x000,0x008,0x038,0x070,0x2b0,0x2b8,0x560,0x5c8,0x5d0,0x5d8,0x5f8,0x600`
+(all else inherited from IOUserClient/OSObject). Slot `+0x540` = the same
+IOUserClient2022 panic stub ⇒ this too is a 2022 client (old externalMethod
+unused). `+0x5d0` (`0x9c65768`) selects a **60-entry (`w4=0x3c`) dispatch
+table** — `0x8077620` (table A) or, when `[self+0x127]&1`, `0x8077f80`
+(table B = A + 0x960, i.e. entries are **0x28 bytes**), with `target=self` —
+then tail-calls the imported generic 2022 dispatcher (thunk `0x9c7024c`,
+GOT `0x807b170`). `+0x5c8` (`0x9c65798`) is a `getTargetAndMethodForIndex`-style
+helper: `cmp w2,#0xc` bounds a **13-entry** 0x18-stride table (`0x80788e0` /
+`0x8078a18`, chosen by `[self+0x127]&1`) and writes `*target=self`. [I] The
+0x28-byte 2022 entry layout (`fn@0`, then packed `siC/stS` and `soC/stO`) was
+only partially decoded; a full handler audit of all 60×2 entries is the
+remaining work if IOSurface is revisited beyond the known race.
+
+*Conclusion.* Broadened shapes add **no new responsive selectors that write
+out of bounds**; every responsive selector is shape-validated by the generic
+dispatcher before its handler runs, so a bug would require a handler whose
+declared size understates its write (as audited for IOGPU in item 128 — none).
+AppleMesaShim and AppleM2ScalerCSCDriver are effectively closed; IOSurfaceRoot
+remains the only IOSurface-family surface with a known defect and no new
+candidate found. No root / kernel R/W claimed. [O]/[D]
+
+## 131 — IOSurfaceRootUserClient 2022 method table decoded; 60 selectors, counts match device exactly; sampled variable-size handlers guarded (CLOSED negative) (2026-11-04)
+
+*Table layout [O].* The 2022 dispatch entry is **0x28 bytes**, not 0x18:
+`{ fn (8-byte chained-fixup pointer), scalarInputCount(u32), structureInputSize(u32),
+scalarOutputCount(u32), structureOutputSize(u32), 16 reserved }`. `0x8077620`
+(table A) and `0x8077f80` (table B = A + 0x960 = 60×0x28) each hold **60
+entries (sel 0..59)**, selected by `[self+0x127]&1` in `0x9c65768`.
+
+*Table A is live — verified against device [O].* Every selector the device
+reported responsive matches table A's declared counts **exactly**:
+
+| sel | declared (A) | device response |
+|---|---|---|
+| 19 | stS=`0xffffffff` (any), stO=0 | `0x0` for structureInputSize 4..256 |
+| 30 | siC=1, stO=`0xffffffff` | NotPrivileged at si=1 |
+| 32 | soC=1 | `0x0` at so=1 |
+| 36 | soC=2 | `0x0` at so=2 |
+| 37 | siC=2 | `0xe00002bf` at si=2 |
+| 39 | siC=5 | `0xe00002bf` at si=5 |
+| 45 | siC=3 | `0xe00002bf` at si=3 |
+
+`0xffffffff` is `kIOUCVariableStructureSize`: the dispatcher accepts any size
+and the **handler must bound itself**. So the variable-size handlers are the
+only realistic OOB surface.
+
+*Sampled variable-size handler audit [O].* Disassembled the `stS=-1`/`stO=-1`
+handlers (sels 0, 9, 10, 11, 19, 24, 26, 30, 46, 47, 48, 49, 50, 51, 54):
+- sel 19 (`0x9c5fa04`): explicitly caps `structureInputSize <= 0x1ff`
+  (`cmp w9,#0x1ff; b.ls`), rejects a non-NULL `structureInputDescriptor`,
+  then only reads `structureInput[size-1]` — in-bounds; no write.
+- sel 30 (`0x9c5ffe4`), sel 49 (`0x9c60764`): reject a non-NULL output
+  descriptor (`[args+0x78]`), allocate a fixed 0x100000 buffer, call an internal
+  worker, and store the result pointer to `*[args+0x78]`; no length from user.
+- sel 51 (`0x9c60844`): rejects `structureOutputDescriptor`, forwards
+  `structureOutputSize` and both `scalarInput[]`/`scalarOutput` pointers to
+  `0x9c66f64` (which owns any copy and the `soC=2` bound) — size passed down.
+- sels 10/26 (`0x9c5f59c`,`0x9c5fda0`): read `structureInput`/`structureInputSize`
+  and `structureOutput`/`structureOutputSize` and hand them, unchanged, to
+  internal methods (which use the descriptor/size pair; no fixed-size copy).
+Every sampled handler either re-checks the size, rejects the descriptor, or
+delegates to an internal that receives the size. **No unbounded write found.**
+
+*Conclusion.* The IOSurfaceRootUserClient app surface is a 60-entry,
+count-validated `IOExternalMethodDispatch`-style table; the only operationally
+reachable selectors were fully explained by declared counts, and the
+variable-size handlers sampled are self-bounded. **No write/OOB candidate.**
+CLOSED negative (the 2026-112477 lookup/teardown race from item 122 remains the
+only known IOSurface-family defect). A complete 60×2 handler audit is possible
+but the enlarged-shape sweep produced no unmatched responsive selector to
+motivate it. No root / kernel R/W claimed. [O]/[D]
+
+*Tooling now uncommitted and consistent with the rest of JBApp [O]:* `cmdFuzzSvc`
+gained `min=`/`max=`, 40 shapes (large structure sizes), and a
+`IOObjectGetClass(conn)` probe; build `BUILD SUCCEEDED`, device `selftest 14/14`.
+
+## 132 — All remaining type-2 app clients expose the SAME generic 3-selector surface; app IOKit surface now fully swept (CLOSED) (2026-11-04)
+
+*Device ground truth [O].* With the enlarged 40-shape set, `fuzzsvc 90 max=48`
+was run on the 12 remaining app-openable type-2 classes:
+`AppleSPUHIDDriver, AppleSPUButtonDriver, AppleProxHIDEventDriver,
+AppleM68Buttons, IOHIDEventDriver, AppleSPUCT709, AppleSPUMesaDriver,
+AppleICA60, AppleEmbeddedNVMeTemperatureSensor, AHSTemperatureReporter,
+AppleARMPMUTempSensor, AppleARMPMUPowerSensor`. **Every one** reports the
+**identical** surface:
+
+```
+sel 0  si=1            -> 0xe00002c5   (also si=1,st=88 -> 0xe00002c5)
+sel 1  si=1            -> 0x0
+sel 2  si=2            -> 0xe00002cd
+```
+
+with 4 non-BadArgument shapes each and sels 3..47 all BadArgument. This is
+byte-for-byte the same profile as **AppleMesaShim** (item 130). ⇒ The type-2
+`IOServiceOpen` returns a **generic fallback user client** whose 3 selectors do
+not depend on the service class; the type-2 classes do **not** expose
+class-specific method tables. Raw: `/tmp/iosr/spu_batch1.txt`,
+`/tmp/iosr/spu_batch2.txt`.
+
+*Consequence [O]/[D].* The app-reachable IOKit user-client surface on this
+build is now fully enumerated and audited:
+
+| service (type) | status |
+|---|---|
+| AGXAcceleratorG14P (1) | IOGPUDeviceUserClient 56-method table, validated — item 128 CLOSED |
+| H1xANELoadBalancer (1) | 2 trivial sels, IOUserClient2022 — item 129 CLOSED |
+| IOSurfaceRoot (0) | 60-entry 2022 table, self-bounded — items 122/131 CLOSED |
+| IOMobileFramebuffer / AppleCLCD2 | item 126 CLOSED |
+| AppleKeyStore (0–3) | item 127 CLOSED |
+| AppleM2ScalerCSCDriver (0–3) | 12-sel bound — item 130 CLOSED |
+| AppleJPEGDriver (0–3) | prior CLOSED |
+| 12 type-2 classes + AppleMesaShim | generic 3-sel surface — this item CLOSED |
+
+**No write/OOB candidate remains in the app-reachable IOKit surface.** The only
+live defect identified in the campaign is the IOSurface lookup/teardown race
+(CVE-2026-112477, item 122), which is not weaponisable here without kernel heap
+grooming. No root / kernel R/W claimed. [O]/[D]
+
+## 133 — IOSurface race weaponisation (CVE-2026-112477): victim + request node are in kalloc_type type-segregated zones ⇒ not groomable; CLOSED negative (2026-11-04)
+
+Operator-directed continuation of item 122 (IOSurface lookup/teardown race). Static
+reverse-engineering of the UAF consumers and the allocator chain now yields a
+*mechanistic* reason the race is not weaponisable on 24A446, independent of the
+"silent read" argument in item 122. All addresses 24A446; no root/kernel R/W claimed.
+
+### The two objects involved [O]
+
+*Victim (= what the stale registry node points at).* `node+0x58` is set in the
+registration gate `0x9c5c1c0` from `x3`, which selector-17's handler `0x9c5f9c4`
+sets to `x0 = self` — i.e. the **IOSurfaceRootUserClient**. Its allocation:
+- `IOSurfaceRootUserClient::operator new` = `0x9c5f120`: `adrp/add x0,0x807a100;
+  mov w1,#0x148; bl <alloc 0xa8b85e0>`. A second entry `0x9c5f158` is the
+  `new(size_t)` form (size in x0 → x1, zone in x0).
+- `IOSurfaceRootUserClient::operator delete` = `0x9c5f060`: dtor `0x9c5ef44`,
+  then `x0=0x807a100; x1=this; w2=#0x148; bl <free 0xa8b8644>`.
+- Zone `0x807a100`: name pointer `+0x10 → 0x78a4487` = **`"site.IOSurfaceRootUserClient"`**;
+  element-size field `+0x28 = 0x148`. So the object is **0x148 (328) bytes** and is
+  allocated from a **kalloc_type zone keyed to the type `IOSurfaceRootUserClient`**.
+
+*Request node.* gate allocates the list node from zone `0x8079d80`
+(`bl 0x9c6ff6c`); consume-A frees it via `0x8079dc0` and helper3 via `0x8079e00`.
+All three resolve to name **`"site.IOSurfaceNotifyRequest"`**, elem size **0x60** —
+also a **kalloc_type type-segregated zone**.
+
+### Why this blocks a heap-groom weaponisation [O]/[D]
+
+XNU `kalloc_type` gives **each type site its own zone** (the kernel even has the
+guard string *"addr %p found in kalloc type zone '%s' but being freed to %s heap"*,
+i.e. a pointer from a type zone is not interchangeable with a generic `kalloc`
+allocation). Consequence: a freed IOSurfaceRootUserClient slot can be reclaimed
+**only by another IOSurfaceRootUserClient**. Attacker-controlled same-size generic
+allocations (an `OSData` via `IOSurfaceSetValue`, mach-message/OOL buffers,
+`IOConnectCallStructMethod` structIn copies, `setsockopt`, …) live in *different*
+zones and can never land on the freed slot. Therefore the stale node's `client`
+pointer can never be made to point at attacker bytes, and the fields the UAF
+consumers read are never attacker-influenced.
+
+### The primitive that *would* exist if it were groomable [O] (documented for completeness)
+
+consume-B `0x9c5c3c0` walks the shared ctx list and calls worker
+`0x9c66018(node->client, node, …)` for every node. The worker touches the client:
+- `0x9c66058  ldr x0,[client,#0xd8]; bl 0x9c6ff0c` — a **lock acquire on
+  `*(client+0xd8)`**, i.e. a controlled-pointer lock (a plausible arbitrary
+  read-modify-write at a controlled address if +0xd8 were controlled);
+- helper `0x9c6599c(client,…)`: bounds-checks `client+0x110` (count) then indexes
+  the pointer array at `client+0x108`, with `autda`/`xpacd` **pointer-auth** on the
+  loaded element before an indirect dispatch (so even a controlled array would need
+  forged PAC).
+Both require controlled bytes at `client+0xd8`/`+0x108`/`+0x110` — exactly what
+the type zone prevents.
+
+### Residual [I]
+
+If a freed slot is later reclaimed by *another* IOSurfaceRootUserClient (e.g.
+another process's), the stale node would target a valid foreign client: worker
+would run against it and the trailing `bl 0x9c7013c(node+0x10,…)` could deliver a
+registration notification to the wrong client. That is a logic/confusion bug, not a
+memory-corruption primitive (object content is kernel-initialised), and it is
+self-cleaning when that client later closes (helper3 sweeps nodes by
+`+0x58==client`).
+
+### Verdict
+
+CVE-2026-112477 remains a genuine on-device kernel UAF (item 122), but it is
+**not weaponisable from the sandboxed app on 24A446**: both the freed user client
+and the request node are `kalloc_type` type-segregated, so no attacker-controlled
+allocation can occupy the freed slot. Combined with the unobservable/silent win
+condition, this closes IOSurface-race weaponisation. No root / kernel R/W claimed.
+[O]/[D]/[I]
+
+## 134 — Metal/IOGPU command path (operator direction): transitive store audit of the whole app-reachable table-B surface finds no OOB write; indexed accesses are read-only + kernel-indexed; all queues/descriptors are kalloc_type-segregated (CLOSED negative) (2026-11-04)
+
+Operator-directed continuation of item 128 (the app-reachable GPU selector surface
+is `IOGPUDeviceUserClient`'s own 56-entry table B `0x7ff91e0`, sels 0..55; sels
+27..54 short-circuit to a `NotPermitted` stub `0x996f538` — `mov w0,#0xe00002e2;
+ret` — so only sels 0..26, 35, 55 reach real code). Static reverse-engineering of
+24A446 only; no device run in this item; no root / kernel R/W claimed.
+
+### Transitive store audit — method [O]
+
+From all 56 table-B handlers, a worklist BFS (depth ≤ 3) over intra-kext `bl`/`b`
+edges restricted to the live code ranges (IOGPUFamily `0x9960000..0x99b0000`,
+AGXG14P `0x8150000..0x8260000`), and every instruction decoded, yielded **15
+register-indexed store sites** total. Every one is bounded by construction:
+
+| site | fn | form | bound |
+|---|---|---|---|
+| `0x996b10c` | `0x996b0a4` | `str x9,[x10,w11,uxtw #3]` | `w11=[x0+0x28]`-checked, `w1<size` gate (`cmp w1,w8; b.hs`) |
+| `0x996d538` | `0x996d490` (sel2) | `str w0,[x22,w20,lsl #2]` | `w20` bounded at handler entry |
+| `0x970f1c` | `0x970f04` | `str w11,[x9,x8,lsl #2]` | fixed 15-iteration loop (`w10=#0xf`) writing `0xff` |
+| `0x9719b4` | `0x9971860` | `str w11,[x9,x8,lsl #2]` | fixed 15-iteration loop |
+| `0x971aac` | `0x9971a38` | `str w15,[x12,w16,uxtw #2]` | `w16` = set-bit index 0..15 of `x1[0]\|0x8000` |
+| `0x972770/798/7e4` | `0x97269c` | `str w16,[x12,{,uxtw }...]` | dest handle-set array, index 0..15 |
+| `0x97c418/4a4/5e0/7ac/964` | `0x997c1a8` | `str x..,[x..,w..,uxtw #3]` | hash table, index `& (size-1)` (`w8=[x23+0x20]-1`), PAC-`csel` guarded |
+| `0x999c78c` | `0x999c734` | `str xzr,[x9,x20,lsl #3]` | loop bounded by `[x8+0x290]` |
+
+The five sites in `0x997c1a8`/`0x97269c`/`0x9971860` **are** index into 16-entry
+handle-set arrays or hash tables where the index is masked/iterated, not raw user
+input. **No OOB write reachable from any table-B selector [O].**
+
+### Indexed *loads* with signed-byte index — read-only residual [O]/[I]
+
+The only memory accesses whose index derives from a possibly-user-influenced word
+are loads, in the shared handle-set validator `0x9971860` / `0x9971a38` and its
+copy/merge helpers `0x97248c`/`0x97269c`:
+
+```
+0x99718cc  sxtb  w23, w8                  ; w8 = handle word from set x1
+0x99718d4  ldr   x8, [x21, #0x20]         ; namespace/object table
+0x99718d8  ldr   x8, [x8, w23, sxtw #3]   ; signed-byte index -> pointer load
+0x99718dc  ldr   w8, [x8]                 ; deref
+```
+
+The handle word is a `(type_byte<<24)|id` value: the low byte is the resource
+*type* assigned by the kernel on resource creation, and the table at
+`[obj+0x20]` is sized for that enum. All call sites examined pass a
+kernel-owned handle set (e.g. `0x999e620` passes `x19+0x498` / `[x21+0x18]`;
+`0x998c4c4` passes a stack copy of a resource-set struct built by `0x97248c` from
+the namespace table), not raw `structureInput`. So the signed-byte index is
+kernel-generated, and in any case the primitive is an **OOB pointer read + deref**
+(crash/leak), never a write. Recorded as residual [I]; not a corruption primitive.
+
+### Allocator segregation [O]
+
+Every object in this path is a `kalloc_type` **type-segregated** zone (named
+`site.<type>`), i.e. the same non-groomable property that closed item 133:
+
+`site.IOGPUDeviceUserClient`, `site.IOGPUChannel`, `site.IOGPUNamespace`,
+`site.IOGPUResource`, **`site.IOGPUResource *`**, `site.IOGPUCommandDescriptor`,
+**`site.IOGPUCommandDescriptor *`**, `site.IOGPUIOCommandDescriptor`,
+`site.IOGPUIOCommandBuffer`, `site.IOGPUIOCommandQueue`, `site.IOGPUMemory`,
+`site.IOGPUCountedSet`, `site.IOGPUDevice`, plus the AGX mirror
+(`site.AGXDeviceUserClient`, `site.AGX3DCommandDescriptor`, `site.AGXCLCommandDescriptor`,
+`site.AGXCommandDescriptor *` …). The `... *` zones are the pointer arrays
+themselves (`kalloc_type_array`), so even the object tables indexed above are
+type-segregated. Consequence [D]: a hypothetical UAF/OOB in any of these objects
+could not be groomed with attacker-controlled generic allocations (`OSData`,
+mach/OOL buffers, `structIn` copies) — they live in different zones. Same XNU
+guard string as item 133 (`"found in kalloc type zone"`, `__DATA` off `0x427ea`).
+
+### Verdict
+
+The operator-directed **Metal / AGX command path reachable from the sandboxed app
+(i.e. `IOGPUDeviceUserClient` table B) is defensively coded and contains no
+observable OOB write**: all 15 indexed stores are bounded, the command parser
+`0x998c910` requires `structureInputSize >= 0x58` and gates every opcode branch
+behind assert/panic guards, and the sole signed-byte-index accesses are read-only
+against kernel-generated handle types. Every command object is `kalloc_type`
+type-segregated, so even a located bug would not be heap-groomable from the app.
+**CLOSED negative.** Any further work in this family would have to target the
+unreachable AGX-specific tables (only `AGXDeviceUserClient` reaches them, and the
+app's `AGXAcceleratorG14P` type-1 client is `IOGPUDeviceUserClient`; item 128).
+No root / kernel R/W claimed. [O]/[D]/[I]
