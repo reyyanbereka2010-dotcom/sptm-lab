@@ -5032,3 +5032,67 @@ STACK 290 / REG 83 / REGDEF 34 / MEM 6 / UNKNOWN 7 (was 258/74/28/6/54 — the
 the fix removes false unknowns rather than changing the verdict.
 `lab/kc/uc_flow_audit.py` (reused, ANE table); `lab/kc/semdiff.py` (reused, IMF);
 `bl_callers` (reused, forward closure).
+
+## 138 — IMF sels 78/85 (the two all-`-1` "unlimited" selectors item 120 never detailed) traced to a size-capped DCP out_args copy: CLOSED (2026-11-04)
+
+Item 120 mapped app sel 78→shim+0x720 and sel 85→shim+0x738 but only published
+the audit for sel 79/81/86/99/100; §137 recorded 78/85 as the residual. Both are
+the `kIOUCVariableStructureSize` (`0xffffffff`) entries whose **all four** size
+fields are unbounded, so the shared dispatcher (`0xa9d0774`) applies **no**
+bound. This item traces the complete app→shim→DCP chain. Static only; no device
+run; no root/kernel R/W claimed.
+
+**App handlers [O].**
+- sel 78 = `0x9ac96e4` (`com.apple.iokit.IOMobileGraphicsFamily`). Requires
+  `structureInput != NULL` (`[args+0x30]`) and `scalarInputCount >= 2`
+  (`[args+0x28]`); runs a scalar validator `0x9ac739c`; then forwards
+  `x6 = structureInput`, `w7 = structureInputSize` (`[args+0x38]`) to
+  `[client+0xd8]` vtable **+0x720** (`braa`, PAC `0x769e`).
+- sel 85 = `0x9ac98b8`. Same `structureInput != NULL` + `count >= 2` gate; tail
+  at `0x9ac98dc` forwards `x6 = structureInput`, `w7 = structureInputSize`
+  (`[args+0x38]`) to vtable slot **+0x738** (`braa`, PAC `0xd175`).
+
+**Shim targets resolve into the DCP kexts (not IMF) [O].** With base
+`vtable for IOMobileFramebufferShim = 0x7e7b868`: +0x720 = `0x8ec40a8`
+(`AppleMobileDispH14P-DCP`), a thunk onto the kext stub `0x8eceda8` →
+`[0x7e7de78]` = `0x9a99da0`; +0x738 = `0x9a9a208`
+(`IOMobileGraphicsFamily-DCP`). (sel 79's +0x728 = `0x9a99fac` is the already
+CLOSED sibling — item 120.)
+
+**Both converge on a hard-bounded shared parser `0x9a99924` [O].**
+`0x9a99da0` (sel 78) and `0x9a9a208` (sel 85) each call
+`0x9a99924(this, out_local, scalar0, structureInput, structureInputSize, …)`
+with the app's raw `(structureInput, structureInputSize)` pair. `0x9a99924`
+bounds every read by the size argument:
+1. `cmp x26,#4 ; b.lo fail` — requires `structureInputSize >= 4` before reading
+   `structureInput[0]` (used as a lookup key against a kernel table, bounded by
+   the table's own count `[sp+8]`).
+2. On a table match it loads two **kernel-table u16** offsets `a=[entry+4]`,
+   `b=[entry+6]`, then `cmp x26, max(a+8, b+4) ; b.lo fail` — requiring
+   `structureInputSize >= max(a+8, b+4)` **before** the 8-byte read at
+   `structureInput+a` and the 4-byte read at `structureInput+b`.
+3. Every write is into the caller's `out` struct at fixed offsets `+0x28`,
+   `+0x2d`, `+0x2f` (within the 0x30/0x38 local). No `size`-length store.
+
+**Onward DCP calls cap the size at 0x1000 [O].** sel 78 then calls
+`[this+0x9e8]` = `0x9aad5ac`; sel 85 calls `[this+0xa00]` = `0x9aad9f0`
+(both `IOMobileGraphicsFamily-DCP`, byte-identical bodies). Entry enforces
+`extracount (w23) < 9` (the object holds 8 indexes) and — critically —
+**`structureInputSize (x21) <= 0x1000`** (`cmp x21,#0x1000 ; b.ls ok`; violation
+logs `block_size (%lu) > out_args.block[] count (%lu)`). It obtains a fixed
+**0x106c-byte "out_args" object** (`0x9abf590(0x8030128)`, published with
+`w3=0x106c`; size [I] from the trailer/publish, not a separate alloc site),
+stores the scalars under `count<=8`, then copies **exactly `x21 ≤ 0x1000` bytes**
+from `structureInput` to `obj+0x54`; the destination span `0x54 + 0x1000 = 0x1054`
+sits below the trailer fields written at `0x1054/0x105c/0x1064/0x1068`. Log
+strings confirm the enforced counts: `indexes: idx_count (%lu) > out_args.
+indexes[] count (%lu)` (`0x785ee6f`) and `… out_args.block[] count` (`0x785eeae`).
+
+**Verdict.** The two IMF selectors the dispatcher deliberately leaves unbounded
+(sels 78/85) are **CLOSED**: every app-controlled consumption of
+`structureInput`/`structureInputSize` is gated (`>=4`, `>= max(a+8,b+4)`) or
+capped (`<= 0x1000` into a correctly sized 0x106c buffer). No OOB write, no
+`size`-length store into a fixed kernel buffer. This retires the §137 residual
+for IMF; the count-checked DCP `out_args` copy is the same route the DCP driver
+itself uses. Remaining IMF unexposed slot +0x888/+0x890 (`0x8ebbee4`/`0x8ebbf24`)
+stay one-level virtual forwarders as recorded in item 120.
