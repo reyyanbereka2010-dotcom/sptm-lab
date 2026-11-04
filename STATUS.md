@@ -5149,3 +5149,154 @@ app comment's `pcaSurfacePool[]` offsets are not statically confirmed; the liter
 pool bases are `0x4678` (loop1) and `0x6228` (loop2). Consistent with §137: AVE is
 reachable only through the out-of-process VT daemon, so this is not an
 app→kernel-write path. §2's retraction stands, now with the mechanism named.
+
+## 140 — AVE 27.2 fix surface localised to an unbounded `saBuf[iNum]` index in `AVE_PSInfo_Make`; the "corrupt kernel memory" AVE CVEs are re-opened as a candidate app-reachable kernel-write (2026-11-04)
+
+Static only (Ghidra decompiles + the new capstone tooling `kcfileset.py` /
+`xrefs.py` / `fnmap.py` / `disasm.py` / `blrefs.py` / `labelmap.py`); no device
+run; no root/kernel R/W claimed. This supersedes the triage's blanket
+"AVE = indirect, out of an app→kernel-write path" row — Apple's own 27.2 text
+says otherwise, and the delta now has a named instruction.
+
+### 140.1 The 27.2 AVE fix is surgical, not a recompile [O]
+
+Earlier notes called the AVE `913.43.1 → 913.63.1` bump a "full recompile"
+(fn-level semdiff flags 2323/2979 "changed"). The **name-level** diff is exact:
+`AVE_*` self-name strings in `__cstring` are **595 (24A446) → 598 (24B119)**, and
+the only additions are three function names —
+
+| new fn | 24B119 VA | called from |
+|---|---|---|
+| `AVE_HEVC_CheckVPSExtBounds` | `0xfffffff008454828` | `AVE_HEVC_CheckInfo`, `AVE_Client_CheckCodecInfo`, `AVE_Client_CheckCommonInfo`, `AVE_Client_CheckMCTFInfo`, `AVE_Client_CheckLRMEInfo` |
+| `AVE_Client_CheckMCTFInfo` | `0xfffffff0084571ec` | `AVE_Client_CheckInfo` (`0xfffffff00845865c`, `bl @0xfffffff008458b30`) |
+| `AVE_Client_CheckLRMEInfo` | `0xfffffff008457d70` | `AVE_Client_CheckInfo` (`bl @0xfffffff008458c24`) |
+
+and the `AVE_Client_CheckInfo` dispatcher (`0x845865c`) calls MCTF+LRME, which the
+24A446 dispatcher (`0x842c908`) does not. So the fix is *additive*: 27.0.1's
+check chain is the 27.2 chain **minus** the MCTF/LRME bounds and minus a
+per-name delta of new constraint strings (below). This also retires the
+"AVE semdiff is too noisy to localise" caveat.
+
+### 140.2 The unvalidated 27.0.1 fields are exactly the newly-added constraint strings [O]
+
+Set-difference of the two `__cstring` blobs (24A446 `0x2d2170/0x4804a` vs 24B119
+`0x2d2d80/0x49270`; `file offset = VA − 0xfffffff007004000`) gives the constraints
+27.2 *added*, i.e. fields 27.0.1 leaves unchecked. The bitstream-count family
+(`HEVC/AVC VPS|SPS|PPS|RPS count is out of range`, `AVC log2_max is out of range`,
+`AVC bit depth is not supported`, `HEVC VPS extension layer/OLS counts`,
+`HEVC VPS highest_layer_idx_plus1 sum`), the MCTF-strength family
+(`HEVC/AV1 MCTF strength count out of range %d %d [0 %d]`), and the parameter-set
+family below.
+
+### 140.3 The concrete unbounded write: `saBuf[iNum]` in `AVE_PSInfo_Make` [O]
+
+`AVE_PSInfo_Make` stores a 16-byte parameter-set descriptor into a flat array
+indexed by the parameter-set counter read **from the context object**, with no
+index clamp in 27.0.1.
+
+24A446 (27.0.1), `AVE_PSInfo_Make` `0xfffffff0084e8064` (second variant
+`0xfffffff0084e8670`), arg4 `x21 = psPSContext`:
+
+```
+0x84e83a0  ldrsw x25, [x8], #4     ; x25 = *(int32*)psPSContext   (the PS counter iNum)
+0x84e83a4  lsl   x9, x25, #4       ; iNum*16
+0x84e83bc  stp   w19, w20, [x26]   ; saBuf[iNum] = {eType, iLayerID}     <-- index written
+0x84e8560  stp   w8,  w9,  [x26,#8]; saBuf[iNum] = {iOffset, iSize}
+```
+
+24B119 (27.2), `AVE_PSInfo_Make` `0xfffffff0085140d0` (and `0x85147bc`):
+
+```
+0x8514408  ldr   w25, [x21]        ; iNum
+0x851440c  cmp   w25, #0x15        ; iNum < 21 ?
+0x8514410  b.hs  0x8514574         ; else -> "too many parameter sets"
+0x8514414  add   x8, x21, #4
+0x8514418  lsl   x9, x25, #4
+0x8514430  stp   w19, w20, [x26]   ; saBuf[iNum] = {eType, iLayerID}
+```
+
+The `cmp w25,#0x15` / `b.hs` is present in **both** 24B119 `Make` variants
+(`0x851440c`, `0x8514b10`) and in **neither** 24A446 variant. The string
+`0 <= iNum && iNum < (1 + ((2) < ((63 + 1)) ? (2) : ((63 + 1))) * (1 + 9 ))`
+(`= iNum < 21`) and `too many parameter sets` are **absent from the whole 24A446
+kernelcache** (0 hits), as is `source and destination alias` /
+`psPSCtxSrc != psPSCtxDst` (added to `AVE_PSInfo_CopyType`).
+
+### 140.4 Object layout and how far the OOB reaches [O]
+
+`psPSContext` is `{ int32 iNum @0x0; AVE_PSBuf saBuf[21] @0x4; uint8 iaPSData[0x800] @0x154; }`:
+
+- `add x8, x21, #4` before the `saBuf[iNum]` store → `saBuf` base is `ctx+4`; 21
+  entries × 16 B end at `ctx+4+0x150 = ctx+0x154`.
+- The string `sizeof(psPSContext->iaPSData)` is the overflow guard
+  `saBuf[iNum].iOffset + saBuf[iNum].iSize <= sizeof(iaPSData)`; the code compares
+  against `0x801` (`cmp w10,#0x801 ; b.ge` @`0x84e8b98`) → `sizeof(iaPSData)=0x800`.
+- In `Make2` the PS-payload copy is `add x0, x8, #0x154` (`0x84e8ba8`,
+  `x8 = ctx + iOffset`) → **`iaPSData` starts at `ctx+0x154`**, immediately after
+  `saBuf`. `AVE_PSInfo_CopyType` uses the same `+0x154` boundary (`add x24,x19,#0x154`
+  @`0x84e8dc0`).
+
+Consequence [O]:
+- `iNum ∈ [21,149]` → the 16-byte descriptor store lands **inside `iaPSData`**
+  (aliasing the PS payload), i.e. *intra-object* corruption;
+- `iNum ≥ 150` → `ctx+4+iNum*16 ≥ 0x954`, i.e. a **16-byte write past the whole
+  object** (a real heap/stack OOB write, if `iaPSData` is the last member).
+So object size ≈ `4 + 21*16 + 0x800 = 0x954` B. Whether `iaPSData` is the final
+member (allocated size exactly `0x954`) is **[I]**, not yet pinned to an
+allocation site.
+
+### 140.5 Reachability [O + I]
+
+Callers of `AVE_PSInfo_Make` (reverse `bl` graph over AVE `__text`) bottom out in
+the **parameter-set generators**, all of which log `failed to generate VPS/SPS/PPS`:
+
+| generator | VA (24A446) | own guard seen |
+|---|---|---|
+| `AVE_AVC_SPS` (`::Generate`) | `0xfffffff008499954` | — |
+| `AVE_AVC_PPS` (`::Generate`) | `0xfffffff0085550cc` | `iNum <= 9`, `"too many PPS"` |
+| `AVE_PSGen` (`::GenerateVPS`) | `0xfffffff0084d77fc` | — |
+| `AVE_CHM_SetDataInfo_Header` | `0xfffffff0083ff8c4` | — |
+
+- **[O]** The path is AVE's *encoder* parameter-set **generation** (it *makes* VPS/
+  SPS/PPS from the session config), and `AVE_AVC_PPS` carries a **per-type** cap
+  (`iNum <= 9`) while the `saBuf` index is a **flattened global** counter → the
+  per-type caps do not bound the global index; 27.2's `iNum < 21` is the missing
+  *global* cap. (For AVC, `SPS+PPS ≤ 18 < 21`; for the HEVC multi-layer/aux path
+  the sum can exceed 20 — consistent with the `HEVC … count is out of range`
+  strings also being new.)
+- **[O]** AVE is reached only through the out-of-process VT daemon; the app's
+  lever is **VTCompressionSession configuration** (the app-facing AVE property
+  names exist in both builds: `RequiredHEVCSequenceParameterSetID`,
+  `RequiredHEVCPictureParameterSetID`, `HEVCAuxiliaryIDs num=%d`,
+  `AuxiliaryLayerProperties num=%d`, `RequiredHEVCVideoParameterSetAlphaLayerID`,
+  `RequiredHEVCVideoParameterSetRepFormatBitDepths` — the array/count properties
+  are the ones that would drive `iNum`).
+- **[I]** Whether an app can actually drive `iNum` past 20 on 27.0.1 is **not yet
+  proven**. §2 already showed one count property (`NumberOfTemporalLayers`) did
+  not carry to the kext (`results/ave_ntl_input_path_2026-10-28.txt`); a
+  different count property may.
+
+### 140.6 Verdict (honest)
+
+This is the **first concrete, address-level candidate kernel-write primitive**
+localised in the 27.2 delta: an app-adjacent kext makes a store to
+`saBuf[iNum]` with `iNum` unclamped, and 27.2 fixes it by clamping `iNum < 21`
+for Apple's own "an app may be able to … **corrupt kernel memory**"
+(CVE-2026-112689, improved *input validation*; and the sibling 112468/112469/
+112470 "improved bounds checking" rows). It is **not yet a proven kill**: the
+write amplification is a 16-byte descriptor, mostly *intra-object* until `iNum ≥
+150`; app-controllability of `iNum` is **[I]**; and no on-device trigger has been
+run. Stage C is therefore **not** unblocked, but the route is no longer a
+structural dead end.
+
+**Decisive next steps** (in order):
+1. Pin `psPSContext`'s allocation (kalloc size / stack frame) and whether
+   `iaPSData` is the last member — turns `iNum ≥ 150` from [I] to [O].
+2. Trace the count property that feeds `iNum` (HEVC aux/rep-format) from the VT
+   property set down to `AVE_AVC_PPS`/`AVE_PSGen` — the reachability gate.
+3. On-device (device offline this session): from the uid-501 app, run an HEVC
+   encode whose config maximises generated parameter sets and watch for a panic
+   (the §2 NTL probe shape, retargeted).
+4. Confirm the sibling surfaces named in 140.2 (`num_long_term_ref_pics_sps ≤ 16`,
+   `num_tile_columns/rows_minus1 ≤ 256`, `iNumRefIdxL0/L1DefaultActive ≤ 16`) —
+   classic H.264/H.265 reference-array OOB patterns — as alternate candidates.
