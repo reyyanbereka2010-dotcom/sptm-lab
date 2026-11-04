@@ -4818,3 +4818,77 @@ The largest structured app-reachable surface — 60 selectors × 2 tables of
 user-offset store**, to depth 4. This closes the 65385 ("IOKit OOB write")
 candidate for the IOSurface family and removes item 131's sampling caveat.
 CLOSED negative. No root / kernel R/W claimed.
+
+## 136 — AppleM2ScalerCSCDriver sel4/sel5 address path: the user pointer is translated in the app's task map, never used raw (CLOSED negative) (2026-11-04)
+
+Item 125 closed the scaler's 12 handler bodies but stated sel4's arithmetic
+qualitatively and never resolved the **address** dimension: the helper
+`0x8d021a8` builds an `IOMemoryDescriptor` and its buffer argument comes,
+through `0x8d02c44`, from the user's `structureInput`. This item resolves that
+one open question. Static only (24A446); no device run; no root / kernel R/W
+claimed.
+
+### The path, exactly [O]
+
+* Table entry for sel4 is `0x7e42e70 + 4*0x30`: `flags=3` (`kIOUCStructIStructO`),
+  `count1 = structureInputSize = 0x20`, handler `0x8d03038`.
+* `0x8d03038` (`self, inStruct, outStruct`): `cbz x1 / cbz x2`, then tail-calls
+  `0x8d02c44`. A second path `0x8d02bd0` (a stack-built struct) reaches the same
+  function.
+* `0x8d02c44` reads the 32 bytes of `inStruct`: checks `[+4]==w21`,
+  `[+8]==w22`, `[+0x10]==w24`, `[+0x14]==w25` (all HW-reported dimensions, obtained
+  via virtual calls on the display/property object) and `[+0]`, `[+0xc]` non-zero,
+  then `ldr x1,[x20,#0x18]` and calls `0x8d021a8(self, buf=[+0x18],
+  len=2*(w24*w25+w21*w22)*4)`.
+* `0x8d021a8` allocates `len` and then `bl 0x8dee258(x0=buf, x1=len, w2=2,
+  x3=[self+0x130])`.
+
+So the *only* unchecked value reaching a kernel structure is the 8-byte field
+`inStruct+0x18`, passed as the **address** to `0x8dee258`.
+
+### `0x8dee258` is `IOMemoryDescriptor::withAddressRange(addr,len,options,task)` [O]
+
+The identical stub, with the identical 4-argument shape, is used by sel7's
+handler `0x8d0309c`:
+
+```
+0x8d030e8  ldr x0,[x1]        ; address  = inStruct[0]   (a user VA)
+0x8d030ec  ldr w1,[x21,#0x148]; length   = driver field
+0x8d030f0  ldr x3,[x21,#0x130]; task     = [self+0x130]
+0x8d030f4  mov w2,#3           ; options  = kIODirectionInOut
+0x8d030f8  bl  0x8dee258
+```
+
+sel7 is app-facing and behaviourally confirmed: on-device `sel7 si0 st8 → 0x1`
+(item 125). A selector whose whole purpose is to map a caller buffer
+necessarily resolves that buffer in the **caller's** space; that is exactly
+`IOMemoryDescriptor::withAddressRange(address, length, options, task)` with
+`task = owningTask` (the call shape and the `__auth_got` slot pointing at an
+`IOMemoryDescriptor` method are [O]; the symbol name is [I]).
+
+### The task is the app's task [O]/[I]
+
+`[self+0x130]` is written by the client factory `0x8d023b4`
+(`str x23,[x19,#0x130]`, `x23 = x1`). Its only caller is `0x8d440a0`, the
+driver's `newUserClient(task, securityID, type, properties, handler)` — `x1` is
+`owningTask` by the standard IOUserClient ABI. So the address is resolved in the
+**calling app's** map.
+
+Consequence [I, standard IOKit semantics]: `withAddressRange` walks
+`task->map`; a range not wholly mapped in the app returns NULL and the handler
+fails with `0xe00002bd`. An app-supplied **kernel** address is therefore not
+usable as a descriptor here. (Even under the worst reading — `task` behaving
+like `kernel_task` — the value would still be an address the app cannot name
+under KASLR, the length is HW-derived, and options=2 is `kIODirectionOut`.)
+
+### Result
+
+* sel4: `inStruct+0x18` → app-space VA, length HW-derived, direction Out. No
+  kernel-pointer dereference and no kernel write.
+* sel7 (`0x8d0309c`), sel8 (`0x8d03340`, length = `(w9+w8)*0x7c+0x20` from a
+  driver field), sel9: same `withAddressRange(..., task)` translation of a user
+  address. No raw kernel pointer.
+
+This completes item 125's open address dimension. The scaler client's
+app-reachable surface contains no kernel-write primitive. **CLOSED negative.**
+No root / kernel R/W claimed.

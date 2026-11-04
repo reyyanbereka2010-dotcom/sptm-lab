@@ -184,3 +184,27 @@ any app-reachable user client on 24A446, the IOSurface family included. With
 `112477` (race, not groomable — STATUS 133) and the IOGPU command path
 (STATUS 134) also closed, §3's conclusion is unchanged and now rests on a
 complete enumeration rather than on sampling.
+
+## 7. Last open dimension closed: the scaler user-pointer path [O]/[I]
+
+The scaler row of §6 was the only one still closed *qualitatively*. Its
+`sel4` handler (`0x8d03038` → `0x8d02c44` → `0x8d021a8`) takes an 8-byte field
+from the app's 32-byte `structureInput` (`inStruct+0x18`) and passes it as the
+**address** argument of a memory-descriptor factory (`0x8dee258`). If that
+address were used raw, it would be a kernel-pointer dereference.
+
+It is not. The same factory stub, with the same four-argument shape, is used by
+`sel7` (`0x8d0309c`), a confirmed app-facing selector whose purpose is to map a
+caller buffer: it calls `withAddressRange(inStruct[0], [self+0x148], 3,
+[self+0x130])`. So `0x8dee258` is
+`IOMemoryDescriptor::withAddressRange(address, length, options, task)` and the
+address is resolved in `task`'s map. `[self+0x130]` is set by the client
+factory `0x8d023b4`, called from `newUserClient` (`0x8d440a0`) with
+`x1 = owningTask` — the app's own task. A kernel address supplied by the app is
+therefore not mappable and the call returns NULL (`0xe00002bd`); the length is
+HW-derived and `options=2` is `kIODirectionOut`.
+
+So the scaler path yields no kernel-pointer dereference and no kernel write.
+`65385` remains with **no instance** in any app-reachable client, and the
+app-reachable IOKit surface on 24A446 is now closed at the mechanism level, not
+by sampling.
