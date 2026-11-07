@@ -6833,3 +6833,64 @@ graph both NEGATIVE" for the mach half.
 
 Next: the syscall surface (both tables) is closed negative. The open frontier is
 indirect dispatch — the same-version bug that no number-keyed sweep can see.
+
+## 156 — §153.5 sandbox counter-indexed store closed NEGATIVE: the unbounded store idiom is real but the writer is a one-shot kext-init routine reached only at load; uid 501 cannot drive the counter (2026-11-06)
+
+### 1. The lead, resolved to exact addresses
+§153.5 (dropping the high bits of every VA; `com.apple.security.sandbox`,
+base VA `0xfffffff00794c980`) concerned an unbounded global store:
+
+```
+ldaddal w20, w8, [x19]        ; w8 = counter++   (x19 = 0xfffffff0080e7aa0)
+str     x9,  [x21, w8, uxtw #3] ; array[w8] = x9 (x21 = 0xfffffff0080e7aa8)
+```
+Full VAs: writer function **`0xfffffff009fa99b0`**; counter
+**`0xfffffff0080e7aa0`**; array **`0xfffffff0080e7aa8`** (all in the kext's
+`__DATA_CONST/__const`); two store sites **`0xfffffff009fa9e50`** and
+**`0xfffffff009fa9e88`**; consumer loop **`0xfffffff009f9d750`**.
+
+### 2. What the writer is
+Disassembled end-to-end, `0xfffffff009fa99b0` is a **kext-init routine**
+(`bti c; pacibsp; sub sp,#0x100`, arg in x0, dereferenced at entry):
+- builds a lock/hash table (`w1=0xb8`), registers sysctl oids
+  (`strh w0,[x8,#0x488]`, `[#0x824]`), creates lock groups (`bl` to the
+  kext's lock prologue) — the boot-time sysctl/policy scaffolding;
+- allocates exactly **two** profile descriptors (`bl 0xfffffff009f989bc` at
+  `0x9fa9e24` and `0x9fa9e68`), stores them to globals `0xfffffff00af76bb0`
+  and `0xfffffff00af76cd8`;
+- registers each into the array: the two `ldaddal`+`str` sites, each
+  incrementing the counter by 1 and storing a **static** `__DATA_CONST`
+  pointer (`0xfffffff0080e7c38`, then `0xfffffff0080e8b18`) — i.e. the two
+  built-in profiles. Counter max = **2**.
+
+### 3. Reachability — negative
+- `bl_callers` (every direct `bl`/`b` in the image): **zero** callers of
+  `0xfffffff009fa99b0`, and zero of either store site or the consumer.
+- `xrefs.py` (ADRP+ADD/LDR/STR over the whole kext `__text`): **zero**
+  address-taken references to the function; raw 8-byte search for the
+  unsigned pointer finds **0** occurrences.
+- All **8** ADRP reference groups to the counter (and 5 to the array) were
+  disassembled: the only modifying accesses are the two init `ldaddal`
+  sites. Every other site is a plain `ldr w8,[x20,#0xaa0]` +
+  `cbz w8,…` "are any profiles registered?" guard (`0x9f9d6a4`,
+  `0x9fad258`, `0x9fad374`, `0x9faeb88`, `0x9faefe4`, `0x9faf2b4`,
+  `0x9faf5d0`, and the consumer at `0x9f9d73c`). There is **no second
+  registration path**.
+
+### 4. Verdict [O]
+The unbounded store idiom and the ≤16-slot array (the consumer folds the
+first `counter` entries into a 16-bit mask: `lsl w24=1,w23` ; `tst w22,#0xffff`)
+are both real, but the writer runs **once** at kext load and registers a
+**fixed set of two** built-in profiles. No uid-501 code path increments the
+counter, so the array can never walk past its bounds. **Closed negative** —
+this was the only residual same-version write-shape lead from §153; it does
+not open. The consumer merely calls each registered profile predicate
+(`blraa x8,x21`) and the store values are static addresses, so no
+attacker-controlled pointer or index reaches the store either.
+
+### 5. Method note
+This is the pattern for the remaining same-version frontier: a candidate
+write-shape is only a lead if a *runtime, attacker-driven* caller reaches the
+unbounded index. Confirming reachability (callers + address-taken + a
+per-global access census that separates writers from readers) is what
+separates a 0-day from an inert idiom. Here the shape is inert.
