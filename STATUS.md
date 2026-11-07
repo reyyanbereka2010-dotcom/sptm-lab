@@ -7779,3 +7779,127 @@ pairs to a kernel write.
 
 Artifacts: `lab/kc/refs.py`; evidence reproduced with `lab/kc/semdiff.py`,
 `lab/kc/disasm.py`, `lab/kc/refs.py`.
+
+## 166 — Content-keyed 24A446↔24B119 diff of app-reachable kexts: 112459 state-gate localised, IOSurface 112477 re-classed write-capable, multicast re-checked NEGATIVE (2026-11-06)
+
+Follow-up to §165. A/B as before. Method: `lab/kc/semdiff.py` for
+function splitting + normalised `shape()`, plus a content-keyed pairing written
+for this pass (`shape`-hash multiset; unmatched functions then paired by
+`difflib` ratio ≥ 0.6).
+
+### 1. `semdiff`'s ordinal pairing is unsafe when the function count differs [O]
+`semdiff` pairs function *i* in A with function *i* in B. When the fixed build
+has a different function count, one early insert shifts every later pairing and
+the "changed" count explodes — the same failure §142 caught in the skeleton diff.
+Measured void counts (ordinal) vs content-keyed:
+
+| kext | A fns | B fns | ordinal "changed" | content-keyed A-left / B-left |
+|---|---|---|---|---|
+| AppleM2ScalerCSCDriver | 9743 | 9754 | **9057** | 531 / 542 |
+| AppleMobileDispH14P-DCP | 1852 | 1876 | **1542** | 191 / 215 |
+| AppleH11ANEInterface | 4855 | 4998 | **4645** | 546 / 689 |
+| AGXG14P | 2802 | 2804 | **2305** | 484 / 486 |
+| IOMobileGraphicsFamily-DCP | 790 | 790 | 134 | 133 / 133 (true) |
+| com.apple.iokit.IOSurface | 1325 | 1325 | 9 | 9 / 9 (true) |
+| AppleJPEGDriver | 1793 | 1793 | 0 | 0 / 0 (true) |
+
+Only the 0-count-delta kexts have a trustworthy ordinal count; for the rest the
+ordinal numbers above are **void**. All conclusions below use the content-keyed
+pairing. (This does not disturb §165's IOSurface result, which was already a
+0-count-delta kext.)
+
+### 2. `CVE-2026-112459` (IOMobileFrameBuffer race, "improved state handling") localised [O]
+`com.apple.iokit.IOMobileGraphicsFamily-DCP`, content-keyed: **133** genuine
+function changes, **0** added synchronisation primitives (no new `ldar/stlr/stlxr/
+cas/dmb/dsb/isb`) — so the fix is *not* a lock added in this kext. Exactly one
+changed function gains a new `bl`:
+
+- A `0x9ab27b4` (76 insns) → B `0x9aef8a4` (87 insns), ratio 0.85.
+- B inserts, before the existing early-out:
+  `ldrb w8,[x19]; tbz; ldrb w8,[x19]; and w8,w8,#1; stp x19,x8,[sp]; adrp; add; bl`.
+
+The A-side function is a state-machine teardown/reset: it tests state bytes
+`[x1+0x5c0]`/`[+0x5c2]`/`[+0x5c3]`, walks a 4-entry table at `[x19+0x268]`
+(stride 0x68, clears entries whose state word `==2`), zeroes `[x19+0x23d]`, then
+issues a PAC virtual call `[obj]+0x108`. B adds a state-bit gate that conditionally
+performs a call before this. That is the "improved state handling" shape: a state
+transition is now gated so the teardown path cannot run against a half-initialised
+object. It adds **no store to attacker-chosen address** and does not, by itself,
+supply a write primitive. Recorded as the 112459 fix localisation; the bug it
+patches is a state race inside this kext, not the `w2<=0xbc` selector bound of §165.3.
+
+### 3. `CVE-2026-112477` (IOSurface UAF) re-classed: the reachable effect is *write-capable*, not read-only [D]
+§164-era triage deprioritised this UAF as "a bounds-checked, PAC-authenticated
+read". Instruction-level review this pass shows the consumer path is wider:
+
+- **Consumer `0x9c5c3c0`** (A=B, *unchanged*): `IOLockLock([ctx+0x150])`; walk the
+  registry list at `ctx+0x188`; for each node `x22`, call
+  `0x9c66018(client=[x22+0x58], node=x22, x2, w3=[x19+0x10])`; next via `[x22]`;
+  `IOLockUnlock`.
+- **Worker `0x9c66018`** (A=B, *unchanged*): `x0=[client+0xd8]` — a **raw load, no
+  `autda`** — then `bl 0x9c6ff0c` (`IOLockLock`); bounded read via
+  `bl 0x9c6599c`; `x0=[client+0xd8]`; `bl 0x9c6ff2c` (`IOLockUnlock`); then a
+  callback `bl 0x9c7013c` with `x0=node+0x10`.
+- **`IOLockLock`/`Unlock`** `0x9c6ff0c`/`0x9c6ff2c` are PAC `braa` through mutable
+  globals `0xfffffff00807afd0`/`0xfffffff00807afe0`.
+- **Unlink `0x9c5c434`** (this is fixed fn #797): `str x8,[x23,#8]`, `str x23,[x8]`
+  — list-pointer writes through node-derived pointers.
+
+So if the freed client (`node+0x58`) is reclaimed by the attacker, `[client+0xd8]`
+is attacker-controlled and is passed **as the lock pointer** to the real lock
+function, and `node`'s stale list pointers are written. That is a write-shaped
+primitive (arbitrary-pointer lock + stale-list unlink), not a pure read — the
+prior "read-only" framing considered only the `0x9c6599c` reader and missed the
+raw `+0xd8` lock deref. The 27.2 fix (§165.2: a not-ready flag set/cleared under
+`ctx+0x150` lock) gates exactly this consumer.
+
+- Reach: consumer `0x9c5c3c0` ← `0x9c4999c` (flush that walks the `[x+0x378]`
+  chain, CAS on the PAC word `[x+0x178]+0x18`, then calls the consumer with
+  `ctx=[global 0xaf70000+0x1e0]`, `w1=0`, `x2=x`) ← `0x9c49990`/`0x9c4d20c`/
+  `0x9c4d360`; also entered by vtable slots `IOStreamUserClientInit+0x1658`,
+  `IOFence+0x770`. Upward closure 22 fns, all IOSurface.
+
+**Status change (this pass):** IOSurface 112477 moves from "deprioritised
+read-only" to the **top write-shaped candidate**, with the explicit residual that
+its exploitability now hinges on (a) winning the async/free → consumer race from
+uid 501 and (b) reclaiming the freed client with controlled bytes. Both are
+dynamic problems, not static. Next step is an on-device race+groom probe on the
+IOSurface user client; not yet attempted.
+
+### 4. Multicast IGMP/MLD UAF (`65350`/`112514`/`112517`/`112679`) re-checked — NEGATIVE [O/I]
+Source (`lab/tmp_work/xnu-main`): the deferred-release machinery is the
+`igi_relinmhead` / `inm_in_nrele` / `inm_nrelecnt` list with
+`igmp_append_relq()` (igmp.c:2155) and `igmp_flush_relq()` (igmp.c:2177), drained
+by `igmp_timeout` (timer, igmp.c:2080) and by `igmp_domifdetach`/`igi_delete`
+(iface detach, igmp.c:706). The **app-visible** membership teardown is
+`in_leavegroup` → `in_multi_detach` directly at `in_mcast.c:1417` (no deferral on
+that path); the deferrals sit on IGMP timer/state-machine transitions
+(`igmp_v3_*` at igmp.c:2407/2561/2884) driven by the timer call, not by a
+synchronous syscall. The freed `in_multi` is only ever reached through
+kernel-internal IGMP state, and the release path is timer- or iface-detach-driven.
+No app-chosen pointer is stored; no uid-501-synchronous trigger. Verdict unchanged
+(**not** a uid-501 write path). Residual is a timing-shaped UAF inside netinet
+reachable only if the timer/leave interleaving is won, with no demonstrated
+control of the freed object — left closed.
+
+### 5. ANE content-keyed delta [O]
+`AppleH11ANEInterface` A-left 546 / B-left 689 (ordinal 4645 is void). Among the
+paired changes, exactly **4** functions gained an `ldar` (acquire load) — a
+memory-management/refcount shape, consistent with the ANE OOB-write fix
+(CVE-2026-112696/-84494) rather than a bounds check. All four live in
+`AppleH11ANEInterface`; none is `processInputBufferMappingInfo` (`0x89cef88`),
+whose reachability is closed by §146/§165.4 (needs a registered program). No new
+app-reachable write; recorded for completeness.
+
+### 6. Verdict + residual [O/D]
+The five mach-o entry classes remain closed; this pass's content-keyed diff turns
+the earlier "no fingerprint" result into three concrete localisations (IMF 112459
+state gate, ANE 4×`ldar`) and **one re-opening**: the IOSurface 112477 UAF is
+write-shaped (raw `[client+0xd8]` lock pointer + stale-list unlink) once the freed
+client is reclaimed, which the prior read-only deprioritisation overlooked. That
+is the single best surviving lead toward an app-reachable kernel write; it needs
+a dynamic race+groom probe, not more static walking. Everything else app-reachable
+in the delta is hardening.
+
+Artifacts: analysis in this entry; tools `lab/kc/semdiff.py`, `lab/kc/refs.py`,
+`lab/kc/disasm.py` (no new tool committed this pass).
