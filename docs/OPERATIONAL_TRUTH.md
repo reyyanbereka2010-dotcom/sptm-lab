@@ -110,6 +110,23 @@ Full ranking and side leads: `results/paths_to_root_24A446_2026-11-04.md`.
   exist **only** in `AppleH11ANEInterface` (excluded). No app-openable kernel
   write shape remains on this surface.
 
+## Variable-size surface closure (STATUS §169, 2026-11-07) [O]
+
+- **IOSurfaceRoot variable-size (`kIOUCVariableStructureSize`) handlers CLOSED.**
+  The 15 table-A selectors with a VAR field decode to handlers
+  `0xfffffff009c5f1e4` … `0xfffffff009c608b4` (correct VAs: `KC_BASE + (word &
+  0xffffffff)`). sel19's only input-derived access is `ldrb [x8, inSize-1]`
+  under `cmp w9,#0x1ff`; the rest funnel into whole-struct helpers with no
+  attacker offset. An exhaustive scan of `IOSurface.__text` found **19**
+  register-indexed stores, **all** bounded by internal counters or a device-flag
+  constant. `openable_idxstore --depth 3` over every openable kext: **46**
+  reachable indexed stores, **all** in `AppleH11ANEInterface` (excluded), i.e.
+  **0** on the app-openable non-excluded surface.
+- **Async dispatch path driven, negative.** `iospin 0 59` called all 60 table-A
+  selectors using the per-row async flag (sel17/sel40 via
+  `IOConnectCallAsyncMethod`), no panic. No app-reachable kernel read/write
+  primitive remains on the timer-and-IOKit method surface.
+
 
 ## Historical logs
 

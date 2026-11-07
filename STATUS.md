@@ -8101,3 +8101,107 @@ Artifacts: `docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` (F1 row corrected);
 tooling unchanged (`lab/kc/uc_size_audit.py`, `lab/kc/handler_scan.py`,
 `lab/kc/openable_idxstore.py`, `lab/kc/openable_audit.py`). Device evidence:
 `ioscensus 60` output above.
+
+## 169 — IOSurfaceRoot variable-size / async surface CLOSED: the 15 `kIOUCVariableStructureSize` handlers are bounded, and the taint-aware indexed-store scan over every openable kext returns 0 on the non-excluded surface (2026-11-07)
+
+This pass closes the last static shape the earlier IOSurface work left open — the
+selectors whose `structureInputSize`/`structureOutputSize` is
+`kIOUCVariableStructureSize` (`0xffffffff`), which the fixed-size
+`uc_size_audit` shape cannot decide and which a patterned sweep cannot bound —
+and re-derives the reachable-indexed-store result with the taint-aware tool.
+
+### 1. Live table A variable-size handlers, correct VAs [O]
+
+The live client table A is `0xfffffff008077620` (stride 0x28, 60 entries,
+selected by `[self+0x127]&1`). Decoding `fn = KC_BASE + (word & 0xffffffff)`
+(`KC_BASE = 0xfffffff007004000`) gives the absolute handler VAs below. The
+earlier empty disassembly was an arithmetic error (a bare `0x9c5f1e4` offset
+was added to `KC_BASE`); the real VAs are `0xfffffff009c5…`.
+
+| sel | handler VA | decl | verdict |
+|----:|------------|------|---------|
+| 0  | 0xfffffff009c5f1e4 | stIn=VAR, stOut=3176 | `cmp x23,#0; ccmp w4,#0,#4,ne` then `bl 0x9c614e4(client, in, si[0], out)` — no input-derived index in the entry; helper bounded (§4) |
+| 9  | 0xfffffff009c5f484 | stIn=VAR, stOut=4 | 4-byte trampoline |
+| 10 | 0xfffffff009c5f59c | stIn=VAR, stOut=VAR | tpriv/outdescriptor plumbing, funnels to helper |
+| 11 | 0xfffffff009c5f7ac | stIn=VAR, stOut=4 | 4-byte trampoline |
+| 19 | 0xfffffff009c5fa04 | stIn=VAR, stOut=0 | **bounded read** (below) |
+| 24 | 0xfffffff009c5fc18 | stIn=VAR | trampoline |
+| 26 | 0xfffffff009c5fda0 | stIn=VAR, stOut=VAR | same body as sel10 |
+| 46 | 0xfffffff009c603d0 | stIn=VAR, so=2 | `bl 0x9c64cdc(client, &s, &s2, in)` |
+| 47 | 0xfffffff009c60534 | stIn=VAR, si=1 | `bl 0x9c64ec8(client, si[0], in, size/desc)` |
+| 48 | 0xfffffff009c6064c | stIn=VAR, si=1 | as sel47 |
+| 49 | 0xfffffff009c60764 | stOut=VAR | out-size only |
+| 50 | 0xfffffff009c60810 | stIn=VAR, si=2 | as sel47 |
+| 51 | 0xfffffff009c60844 | stOut=VAR, so=2 | out-size only |
+| 54 | 0xfffffff009c608b4 | stIn=VAR, sc=0 | `cmp x22,#0; ccmp w2,#0xd,#0,ne; b.lo` → requires `inSize ≥ 0xd` before `bl 0x9c63154`; bounded |
+
+### 2. sel19's only input-derived access is bounded [O]
+
+```
+0x9c5fa10  ldr  w9, [x2,#0x38]     ; structureInputSize
+0x9c5fa14  cmp  w9, #0x1ff
+0x9c5fa18  b.ls 0x9c5fa20          ; size > 0x1ff  -> 0xe00002c2
+0x9c5fa30  ldr  x8, [x2,#0x30]     ; structureInput
+0x9c5fa38  ccmp w9, #0, #4, ne
+0x9c5fa3c  b.eq 0x9c5fa1c          ; in==0 || size==0 -> error
+0x9c5fa40  sub  w9, w9, #1
+0x9c5fa44  ldrb w9, [x8, w9, uxtw] ; last byte of the caller buffer, w9 in [0,0x1fe]
+```
+The single register-indexed access is `ldrb` into the **caller's own copyin
+buffer**, bounded by `≤0x1ff`, and the method only returns success when that byte
+is zero. Not a primitive.
+
+### 3. All 19 register-indexed stores in `IOSurface.__text` are internally bounded [O]
+
+Exhaustive scan of `com.apple.iokit.IOSurface.__text`
+(`0xfffffff009c3b890`–`0xfffffff009c6feac`) yields 19 indexed stores; every index
+is an internal counter or a constant selected by a device flag, never
+`structureInput`/`scalarInput`:
+
+- `0x9c3d8e0 str xzr,[x11,x9,lsl#3]` — `x9` from `mov x9,#0`, incremented in a fixed loop.
+- `0x9c40e20 / 0x9c4102c str xzr,[x19,x21]` — `x21` walks `0x1a8 … 0`, `adds x20,x20,#8` termination.
+- `0x9c4d270 / 0x9c4d350 / 0x9c4d3c4 str x0,[x20,x8]` — `x8/x9 ∈ {0x330,0x338}` from `tbnz/tbz w8,#1 / #0` (a hardware flag), not caller data.
+- `0x9c51c38 strb w0,[x19,x22]` — `cmp x0,#0xff; b.hi` guard; `x22` a bounded copy cursor.
+- `0x9c530a4…c4` — fixed 5-byte field copy `ldrb [x1+x9]/strb [x0+0x38+x9]`.
+- `0x9c5b42c str [x24,w23]` / `0x9c5b5d8 str [x28,w27]` — `cmp w23,#0x3f; b.gt` loop bounds.
+- `0x9c5eab8 str q0,[x9,x8,lsl#4]` — array compaction guarded `cmp x8,x9; b.hs`.
+- `0x9c6a51c str x23,[x24,x25,lsl#3]`, `0x9c6c194 / 0x9c6c2a4`, `0x9c6c9d0` — fixed-count (10/0x50-byte) teardown loops.
+
+No attacker-controlled offset or index reaches a store.
+
+### 4. Taint-aware reachable indexed-store scan: 0 on the non-excluded surface [O]
+
+`lab/kc/openable_idxstore.py results/kctriage_all_24A446.json --depth 3` walks
+the transitive callee set of every openable-kext handler (exact
+LC_FUNCTION_STARTS extents) and records every indexed store:
+
+```
+reachable indexed stores: 46
+```
+All 46 are in `com.apple.driver.AppleH11ANEInterface` (excluded). Every other
+app-openable kext — AGX, ALS, Biometric, TempSensor, Haptics, **JPEG**,
+**M2ScalerCSC**, M68Buttons, **DCP**, Prox, **SEPKeyStore**, SMC, **SPU**,
+SmartIO2, Stockholm, **IOHIDFamily**, **IOMobileGraphicsFamily**, IONVMeFamily,
+**IOSurface** — has **zero** reachable indexed stores. This agrees with §167 and
+with the manual §3 result and supersedes the earlier inferred "only ANE".
+
+### 5. Dynamic: every table-A selector already driven sync **and** async [O]
+
+`iospin 0 59 25` (`results/full_blitz_live.log`, line 998) called all 60
+selectors using the per-row `async` flag — async selectors 17 and 40 via
+`IOConnectCallAsyncMethod` (both returned `0x0`) and the remainder via
+`IOConnectCallMethod`. The variable-size handlers returned `0xe00002c2`
+(BadArgument) at `st=24`, i.e. entered and self-rejected; no panic, no reboot.
+The async dispatch path — the one dimension the patterned sweeps had not
+exercised — is therefore covered and negative.
+
+### 6. Verdict [D]
+
+The app-openable IOKit method surface is now exhausted at both ends: no
+reachable register-indexed store (§4), no constant/user-offset OOB store
+(§168), no unbounded access in the variable-size handlers (§1–§3), and no crash
+across the full sync+async selector sweep (§5). No kernel read or write
+primitive. No kern rw.
+
+Artifacts: `lab/kc/openable_idxstore.py` (output above), `lab/kc/uc_size_audit.py`,
+`JBApp/IOSurfaceRootTableA.swift` (table A rows), `results/full_blitz_live.log`.
