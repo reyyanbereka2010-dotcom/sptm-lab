@@ -1,0 +1,9 @@
+# plane_region_consumers.py — live run on kernel-24A446.decompressed — 2026-11-07
+# Command (from repo root): /usr/bin/python3 lab/kc/plane_region_consumers.py
+# Exit status: 0 (negative — only the validator consumes the wrapped fields)
+
+__TEXT_EXEC 0xfffffff009c3b890..0xfffffff009c707ec (0x34f5c bytes) -> 54231 instructions
+region-field loads: 86
+loads whose value feeds arithmetic: 1
+  0xfffffff009c42e68  ldr w9, [x26, #0x34]  ; +0x34 (w9)  -> add w11, w9, w8
+only the validator consumes the fields: True

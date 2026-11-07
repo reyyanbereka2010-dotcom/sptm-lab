@@ -1,0 +1,31 @@
+# f1test geom — live run on MiPhone — iOS 27.0.1 / 24A446 — 2026-11-07
+# Command: ssh spby@device.local -p 2224 'f1test geom'
+# Harness: JBApp/SSHServer.swift, Release build installed with devicectl
+# Surface IDs are process-monotonic and differ between runs; geometry and
+# return codes are the result. uid remained 501 throughout.
+#
+f1test geom — IOSurface primary-geometry 32-bit truncation probe
+
+  f1-exact must be accepted (control = §173 wrap)
+  grid cases keep tilesW = W/tileW, tilesH = H/tileH so the
+  plane grid is self-consistent; only alloc stays small
+  raw sel0 h4k-32m2: kr=0x00000000 outSz=0xc68 id=11
+    sliceCount=0x4 headerPerSlice=0x0 dataPerSlice=0x80 planeSize=0x1000
+    get: w=2048 h=4096 bpe=4 alloc=0x2000000 bpr=0x2000 planes=1
+    plane0: w=2048 h=4096 bpr=0x2000
+  raw sel0 h8k-64m: kr=0x00000000 outSz=0xc68 id=16
+    sliceCount=0x4 headerPerSlice=0x0 dataPerSlice=0x100 planeSize=0x2000
+    get: w=2048 h=8192 bpe=4 alloc=0x4000000 bpr=0x2000 planes=1
+    plane0: w=2048 h=8192 bpr=0x2000
+  raw sel0 h512k-64k: kr=0x00000000 outSz=0xc68 id=17
+    sliceCount=0x2 headerPerSlice=0x0 dataPerSlice=0x4000 planeSize=0x80000
+    get: w=2048 h=524288 bpe=4 alloc=0x10000 bpr=0x2000 planes=1
+    plane0: w=2048 h=524288 bpr=0x2000
+  raw sel0 h256k-64k: kr=0x00000000 outSz=0xc68 id=18
+    sliceCount=0x2 headerPerSlice=0x0 dataPerSlice=0x2000 planeSize=0x40000
+    get: w=2048 h=262144 bpe=4 alloc=0x10000 bpr=0x2000 planes=1
+    plane0: w=2048 h=262144 bpr=0x2000
+  raw sel0 h1m-64k: kr=0x00000000 outSz=0xc68 id=19
+    sliceCount=0x2 headerPerSlice=0x0 dataPerSlice=0x8000 planeSize=0x100000
+    get: w=2048 h=1048576 bpe=4 alloc=0x10000 bpr=0x2000 planes=1
+    plane0: w=2048 h=1048576 bpr=0x2000
