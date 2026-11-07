@@ -28,5 +28,9 @@
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>SPBY runs the jailbreak flow entirely on this phone; the helper speaks to itself over loopback.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 </dict>
 </plist>

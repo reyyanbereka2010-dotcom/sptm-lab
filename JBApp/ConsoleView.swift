@@ -1,85 +1,64 @@
 import SwiftUI
 
-/// The app's console: the SSH command surface, minus the socket.
-///
-/// Anything you can type over `ssh -p 2223` you can run here, because it is the
-/// same interpreter behind the same entry point (`BuiltinShell.consoleOutput`).
-/// That equivalence is the point — the UI cannot offer a command that behaves
-/// differently from the one the lab scripts drive.
+/// In-app terminal — same interpreter as SSH (`BuiltinShell`).
 struct ConsoleView: View {
     @EnvironmentObject private var shell: ShellBridge
     @State private var input = ""
     @FocusState private var focused: Bool
 
-    private struct Quick { let label: String; let cmd: String; let tint: Color }
+    private struct Quick { let label: String; let cmd: String }
 
     private let quick: [Quick] = [
-        Quick(label: "selftest",  cmd: "selftest",     tint: Theme.accent),
-        Quick(label: "id",        cmd: "id",           tint: Theme.muted),
-        Quick(label: "uname",     cmd: "uname -a",     tint: Theme.muted),
-        Quick(label: "ent",       cmd: "ent",          tint: Theme.muted),
-        Quick(label: "probe",     cmd: "probe",        tint: Theme.info),
-        Quick(label: "jpeg",      cmd: "jpeg",         tint: Theme.info),
-        Quick(label: "madvprobe", cmd: "madvprobe 64", tint: Theme.warn),
-        Quick(label: "tracetail", cmd: "tracetail 20", tint: Theme.muted),
+        Quick(label: "selftest",  cmd: "selftest"),
+        Quick(label: "id",        cmd: "id"),
+        Quick(label: "uname",     cmd: "uname -a"),
+        Quick(label: "ent",       cmd: "ent"),
+        Quick(label: "probe",     cmd: "probe"),
+        Quick(label: "race",      cmd: "race 6 2 noCopy"),
+        Quick(label: "jpeg",      cmd: "jpeg"),
+        Quick(label: "madvprobe", cmd: "madvprobe 64"),
+        Quick(label: "tracetail", cmd: "tracetail 20"),
     ]
 
     var body: some View {
         VStack(spacing: 0) {
             transcript
-            quickBar
+            quickRail
             inputBar
-        }
-        .background(Theme.bg)
-        .navigationTitle("Console")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { shell.clear() } label: { Image(systemName: "trash") }
-                    .tint(Theme.muted)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { shell.run("selftest") } label: {
-                    Image(systemName: "checkmark.seal")
-                }
-                .tint(Theme.accent)
-                .disabled(shell.isBusy)
-            }
         }
     }
 }
-
-// MARK: - Body pieces
 
 extension ConsoleView {
 
     private var transcript: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 1) {
+                LazyVStack(alignment: .leading, spacing: 3) {
                     Text(shell.banner)
-                        .font(Theme.mono(10))
-                        .foregroundColor(Theme.muted.opacity(0.75))
+                        .font(.type(10))
+                        .foregroundColor(Lab.faint)
                         .padding(.bottom, 8)
                     ForEach(shell.lines) { line in
                         row(line).id(line.id)
                     }
                     if shell.isBusy {
-                        HStack(spacing: 6) {
-                            ProgressView().controlSize(.mini).tint(Theme.accent)
+                        HStack(spacing: 8) {
+                            Caret()
                             Text("running…")
-                                .font(Theme.mono(10))
-                                .foregroundColor(Theme.muted)
+                                .font(.type(11))
+                                .foregroundColor(Lab.muted)
                         }
-                        .padding(.top, 4)
+                        .padding(.top, 6)
                     }
                     Color.clear.frame(height: 1).id("bottom")
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollDismissesKeyboard(.interactively)
+            .background(Lab.codeBg)
             .onChange(of: shell.lines.count) { _, _ in
                 withAnimation(.easeOut(duration: 0.15)) {
                     proxy.scrollTo("bottom", anchor: .bottom)
@@ -90,74 +69,85 @@ extension ConsoleView {
 
     @ViewBuilder
     private func row(_ line: ShellBridge.Line) -> some View {
-        if line.kind == .command {
-            HStack(spacing: 5) {
-                Text("❯")
-                    .font(Theme.mono(11, weight: .bold))
-                    .foregroundColor(Theme.accent)
+        switch line.kind {
+        case .command:
+            HStack(alignment: .top, spacing: 8) {
+                Text("$")
+                    .font(.typeB(12))
+                    .foregroundColor(Lab.accent)
                 Text(line.text)
-                    .font(Theme.mono(12, weight: .semibold))
-                    .foregroundColor(Theme.accent)
+                    .font(.typeB(12))
+                    .foregroundColor(Lab.text)
                     .textSelection(.enabled)
             }
             .padding(.top, 8)
-        } else {
-            Text(line.text.isEmpty ? " " : line.text)
-                .font(Theme.mono(11))
-                .foregroundColor(ShellBridge.color(for: line.kind))
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
+        default:
+            HStack(alignment: .top, spacing: 8) {
+                RoundedRectangle(cornerRadius: 1)
+                    .fill(line.kind == .bad ? Lab.danger : Color.clear)
+                    .frame(width: 3)
+                Text(line.text.isEmpty ? " " : line.text)
+                    .font(.type(11))
+                    .foregroundColor(ShellBridge.color(for: line.kind))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
-    private var quickBar: some View {
+    private var quickRail: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
+                QuickKey(title: "clear") { shell.clear() }
                 ForEach(quick, id: \.cmd) { q in
-                    Chip(title: q.label, tint: q.tint) { shell.run(q.cmd) }
+                    QuickKey(title: q.label) { shell.run(q.cmd) }
                 }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
         }
-        .background(Theme.surface.opacity(0.6))
-        .overlay(alignment: .top) { Divider().overlay(Theme.border) }
+        .background(Lab.surface)
+        .overlay(alignment: .top) {
+            Rectangle().fill(Lab.border).frame(height: 1)
+        }
     }
 
     private var inputBar: some View {
-        HStack(spacing: 8) {
-            Text("❯")
-                .font(Theme.mono(13, weight: .bold))
-                .foregroundColor(Theme.accent)
-            TextField("command", text: $input)
-                .font(Theme.mono(13))
-                .foregroundColor(Theme.text)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.go)
-                .focused($focused)
-                .onSubmit(submit)
-            Button {
-                if let prev = shell.previousCommand() { input = prev }
-            } label: {
-                Image(systemName: "arrow.up.to.line")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(Theme.muted)
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Text("$")
+                    .font(.typeB(14))
+                    .foregroundColor(Lab.accent)
+                TextField("command", text: $input)
+                    .font(.type(13))
+                    .foregroundColor(Lab.text)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.go)
+                    .focused($focused)
+                    .onSubmit(submit)
+                if input.isEmpty && !focused {
+                    Caret(color: Lab.muted)
+                }
             }
-            .buttonStyle(.plain)
-            Button(action: submit) {
-                Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 26))
-                    .foregroundColor(shell.isBusy || input.isEmpty
-                                     ? Theme.muted.opacity(0.4) : Theme.accent)
+            .padding(.horizontal, 12)
+            .frame(height: 44)
+            .background(Lab.raised)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            HStack(spacing: 8) {
+                QuickKey(title: "history ↑") {
+                    if let prev = shell.previousCommand() { input = prev }
+                }
+                Key(title: "Run", glyph: "return", tone: .ink, wide: true,
+                    enabled: !(shell.isBusy || input.isEmpty)) {
+                    submit()
+                }
             }
-            .buttonStyle(.plain)
-            .disabled(shell.isBusy || input.isEmpty)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(Theme.surfaceHi)
-        .overlay(alignment: .top) { Divider().overlay(Theme.border) }
+        .background(Lab.bg)
     }
 
     private func submit() {
@@ -167,4 +157,3 @@ extension ConsoleView {
         shell.run(cmd)
     }
 }
-

@@ -2,6 +2,16 @@ import Foundation
 import Network
 import UIKit
 
+extension Notification.Name {
+    /// Posted from BuiltinShell `helper start` so sptm_jb.py can reach :5350 without a UI tap.
+    static let spbyStartHelper = Notification.Name("com.sptm-lab.spbyStartHelper")
+}
+
+/// Read-only serving state for the in-app SSH shell (no Agent reference in SSHServer).
+enum SPBYHelperControl {
+    static var isServing: (() -> Bool)?
+}
+
 /// The on-device helper — "the friend living inside the phone".
 ///
 /// It listens on the local Wi-Fi for the Mac tool (sptm_jb.py) and speaks
@@ -30,6 +40,19 @@ final class Agent: ObservableObject {
     static let magic: UInt64 = 0x53504259          // 'SPBY'
     static let defaultPort: UInt16 = 5350
 
+    /// SPTM wire errors (match sptm_jb.py semantics — never fake success).
+    enum SPTM {
+        static let success: UInt64 = 0
+        static let errNoKernelExec: UInt64 = 0xe0000001
+        static let errNoKernelPrimitive: UInt64 = 0xe0000002
+        static let errUnsupported: UInt64 = 0xff
+        static let mapPage: UInt64 = 0x11
+        static let unmapPage: UInt64 = 0x12
+        static let updatePte: UInt64 = 0x14
+    }
+    /// In-app SSH (BuiltinShell); keep in sync with lab/spby_remote.py PORT.
+    static let sshPort: UInt16 = 2224
+
     // MARK: state shown in the UI
 
     @Published var isServing = false
@@ -43,7 +66,7 @@ final class Agent: ObservableObject {
     @Published var wantTweaks = true
 
     // The in-app SSH server (stage-C tail): /usr/bin/ssh into this phone.
-    let sshServer = SSHServer(port: 2223)
+    let sshServer = SSHServer(port: Agent.sshPort)
     @Published var sshRunning = false
 
     // Hit indicators — updated on the main thread when the campaign fires.
@@ -55,14 +78,22 @@ final class Agent: ObservableObject {
     @Published var isRacing = false              // SPTM/DCP race campaign in flight
 
     init() {
-        sshServer.log = { [weak self] line in
-            NSLog("[ssh] %@", line)
-            DispatchQueue.main.async { self?.log += "[ssh] " + line + "\n" }
+        AppLog.sink = { [weak self] line in
+            guard let self else { return }
+            self.log += line + "\n"
+            if self.log.count > 600_000 {
+                self.log = String(self.log.suffix(500_000))
+            }
+        }
+        AppLog.emit("agent", "SPBY Helper initialized · journal \(AppLog.journalPath)")
+
+        sshServer.log = { line in
+            AppLog.emit("ssh", line)
         }
         // These callbacks arrive on the SSH server's own threads. `@Published`
         // must be written on the main thread or SwiftUI does not reliably
         // refresh — which is why the SSH indicator used to sit on "not running"
-        // even while port 2223 was listening.
+        // even while port 2224 was listening.
         sshServer.onHit = { [weak self] count in
             DispatchQueue.main.async { self?.hitCount += count }
         }
@@ -71,6 +102,13 @@ final class Agent: ObservableObject {
         }
         sshServer.start { [weak self] ok in
             DispatchQueue.main.async { self?.sshRunning = ok }
+        }
+
+        SPBYHelperControl.isServing = { [weak self] in self?.isServing ?? false }
+        NotificationCenter.default.addObserver(
+            forName: .spbyStartHelper, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.start()
         }
     }
 
@@ -85,8 +123,7 @@ final class Agent: ObservableObject {
     // MARK: logging
 
     private func say(_ line: String) {
-        print("[SPBY] \(line)")
-        DispatchQueue.main.async { self.log += line + "\n" }
+        AppLog.emit("agent", line)
     }
 
     // MARK: start
@@ -155,7 +192,8 @@ final class Agent: ObservableObject {
             let s = header.subdata(in: (i * 8) ..< (i * 8 + 8))
             return s.withUnsafeBytes { UInt64(littleEndian: $0.load(as: UInt64.self)) }
         }
-        let id = u64(0), a1 = u64(1), a2 = u64(2)
+        let id = u64(0), a1 = u64(1), a2 = u64(2), a3 = u64(3)
+        say(String(format: "← msg id=0x%x a1=0x%x a2=0x%x", id, a1, a2))
 
         switch id {
         case Msg.payloadWrite:
@@ -167,34 +205,47 @@ final class Agent: ObservableObject {
                 }
                 self.payload.replaceSubrange(off ..< off + n, with: data)
                 self.say("📦 payload chunk @\(off) (+\(n) bytes, total \(self.payload.count))")
-                self.reply(0, conn: conn)
+                self.reply(0, conn: conn, quiet: true)
             }
 
         case Msg.payloadExec:
-            say("🤝 secret knock: running the test payload…")
-            // The real test payload's whole job is: write 'SPBY' on the
-            // notepad, hand the magic back. The in-kernel execution is
-            // still simulated here in the app — the handshake over the
-            // wire is real.
-            scratch.replaceSubrange(0 ..< 8, with: magicBytes)
-            let back = Data(scratch.prefix(8)).withUnsafeBytes {
-                UInt64(littleEndian: $0.load(as: UInt64.self))
+            say("🤝 payloadExec: run staged ARM64 (\(payload.count) bytes)…")
+            guard !payload.isEmpty else {
+                say("❌ no payload staged — run payloadWrite first")
+                reply(SPTM.errNoKernelExec, conn: conn)
+                return
             }
-            DispatchQueue.main.async { self.lastMagic = back }
-            say(back == Agent.magic ? "✅ magic SPBY written + read back" : "❌ magic mismatch")
-            reply(back, conn: conn)
+            // Mac stage B over :5350 uses the safe knock test; ucred capture needs kernel.
+            let runPayload = (payload == Data(PayloadExecutor.ucredPayload))
+                ? Data(PayloadExecutor.verifyStub)
+                : payload
+            if runPayload != payload {
+                say("ℹ️ swapped ucred bytes for in-app verify stub (kernel path not in app)")
+            }
+            let (status, note) = PayloadExecutor.execStatus(payload: runPayload, scratch: &scratch)
+            if status == Agent.magic {
+                DispatchQueue.main.async { self.lastMagic = status }
+            }
+            say(status == Agent.magic ? "✅ \(note)" : "❌ \(note)")
+            reply(status, conn: conn)
 
         case Msg.queryLayout:
-            reply(0, conn: conn)
+            say("↔ queryLayout — needs kernel agent with kern rw (not shipped in this repo)")
+            reply(SPTM.errNoKernelPrimitive, conn: conn)
 
         case Msg.txmHandoff:
-            say("🪟 window handshake noted")
-            reply(0, conn: conn)
+            say("↔ txmHandoff — needs kernel agent with kern rw (not shipped in this repo)")
+            reply(SPTM.errNoKernelPrimitive, conn: conn)
+
+        case SPTM.mapPage, SPTM.unmapPage, SPTM.updatePte:
+            say(String(format: "↔ SPTM 0x%x — no kernel bypass in app (a1=0x%x a2=0x%x a3=0x%x)",
+                       id, a1, a2, a3))
+            reply(SPTM.errNoKernelPrimitive, conn: conn)
 
         case Msg.getProc:
             // Read ucred VA from scratch[8..16] — written by the stage B extended payload
             // (tpidr_el1 → thread_ro → tro_cred navigation in ARM64).
-            // Returns 0 until the stage B ucred payload has executed in kernel context.
+            // Non-zero only if a kernel agent wrote ucred VA into scratch[8..16] (not shipped).
             var ucredVA: UInt64 = 0
             if scratch.count >= 16 {
                 ucredVA = scratch.subdata(in: 8 ..< 16).withUnsafeBytes {
@@ -204,13 +255,13 @@ final class Agent: ObservableObject {
             if ucredVA != 0 {
                 say(String(format: "📌 getProc: ucred VA = 0x%016x (from stage B scratch[8])", ucredVA))
             } else {
-                say("ℹ️ getProc: scratch[8] = 0 — stage B ucred payload not yet executed in kernel")
+                say("ℹ️ getProc: scratch[8] = 0 — no kernel agent / no kern rw")
             }
             reply(ucredVA, conn: conn)
 
         case Msg.spawnShell:
-            say("👑 become-the-boss: kernel write primitive not implemented yet")
-            reply(1, conn: conn)
+            say("👑 spawnShell — needs kernel ucred patch; no kern rw in app")
+            reply(SPTM.errNoKernelPrimitive, conn: conn)
 
         case Msg.tweakWrite:
             let off = Int(a1), n = Int(a2)
@@ -221,7 +272,7 @@ final class Agent: ObservableObject {
                 }
                 self.tweaksBlob.replaceSubrange(off ..< off + n, with: data)
                 self.say("🧩 tweak chunk @\(off) (+\(n) bytes, total \(self.tweaksBlob.count))")
-                self.reply(0, conn: conn)
+                self.reply(0, conn: conn, quiet: true)
             }
 
         case Msg.bootstrapInstall:
@@ -249,12 +300,15 @@ final class Agent: ObservableObject {
             reply(0, conn: conn)
 
         default:
-            say("❓ unknown message id \(id)")
+            say(String(format: "❓ unknown message id=0x%x a1=0x%x a2=0x%x", id, a1, a2))
             reply(0xFF, conn: conn)
         }
     }
 
-    private func reply(_ status: UInt64, conn: NWConnection) {
+    private func reply(_ status: UInt64, conn: NWConnection, quiet: Bool = false) {
+        if !quiet {
+            say(String(format: "   ↩ reply status=0x%x (%llu)", status, status))
+        }
         var v = status.littleEndian
         conn.send(content: Data(bytes: &v, count: 8), completion: .contentProcessed { [weak self] _ in
             self?.readHeader(conn)
@@ -306,9 +360,9 @@ final class Agent: ObservableObject {
         }
         _ = c.call(Msg.cleanup)
 
-        // B. secret knock: chunked payload write + exec + magic readback ---
-        say("🤝 stage B — secret knock")
-        let payload = magicBytes
+        // B. secret knock: chunked payload write + exec + magic readback (verify stub only)
+        say("🤝 stage B — in-app verify knock (not kernel exec)")
+        let payload = Data(PayloadExecutor.verifyStub)
         var off = 0
         var ok = true
         while off < payload.count {
@@ -327,7 +381,14 @@ final class Agent: ObservableObject {
             return
         }
         if let back = c.call(Msg.payloadExec) {
-            say(back == Agent.magic ? "✅ magic SPBY written + read back" : "❌ magic mismatch")
+            if back == Agent.magic {
+                say("✅ stage B knock OK (connectivity — not root)")
+            } else {
+                say(String(format: "❌ stage B failed status=%#x (need kernel stub or RX payload)", back))
+                c.finish()
+                endFlow(success: false)
+                return
+            }
         } else {
             say("❌ no answer for payloadExec")
             c.finish()
@@ -339,32 +400,15 @@ final class Agent: ObservableObject {
         let proc = c.call(Msg.getProc)
         say("ℹ️ kernel 'proc': \(String(format: "%#x", proc ?? 0)) (no kernel read primitive yet)")
 
-        // C. kernel elevation — AVE OOB write → kernel R/W → ucred → uid=0
-        // Jailbreak pyramid: sandbox escape → kernel R/W → uid=0 → AMFI → bootstrap.
-        // SPTM TOCTOU sweep is research track; it is not needed for rootless JB.
-        say("🔨 stage C — AVE OOB write path (AppleAVE2 913.43.1)")
-        _ = c.call(Msg.spawnShell)
-
-        // 1. probe — N=16463 is one slot before pool[0] (A18 calibration).
-        //    On t8110 (A15) pool[0] may be at a different struct offset.
-        //    Probe confirms the property is accepted without -2004 (iOS 27.2 bound check).
-        let aveWriter = AVEKernelWriter()
-        let (aveClean, avePrepOK, aveProbeLog) = aveWriter.probe()
-        for line in aveProbeLog { say("   \(line)") }
-        if aveClean && avePrepOK {
-            say("   ✅ N=16463 accepted — bug present on 24A446 [O]")
-            say("   → tap AVE scan buttons to find pool[0] offset on this A15 struct")
-            DispatchQueue.main.async { self.aveBoundaryConfirmed = true }
+        // C. elevation — only via real kernel primitive (not simulated in-app).
+        say("🔨 stage C — kernel elevation")
+        if let st = c.call(Msg.spawnShell), st == SPTM.success {
+            say("✅ root shell path reported success")
         } else {
-            say("   ⚠️ probe returned unexpectedly — kext may differ")
-        }
-
-        // 2. proc address from stage B (needed for ucred patching later).
-        let procVA = proc ?? 0
-        if procVA != 0 {
-            say("   📌 proc VA = \(String(format: "0x%x", procVA)) — ucred patch target ready [O]")
-        } else {
-            say("   ℹ️ proc VA unknown — ucred path requires kernel read primitive first [D]")
+            say("❌ stage C blocked — no kernel write primitive (getProc=\(String(format: "%#x", proc ?? 0)))")
+            c.finish()
+            endFlow(success: false)
+            return
         }
 
         // E. tweaks ---------------------------------------------------------
@@ -511,9 +555,13 @@ final class Agent: ObservableObject {
             }
 
             do {
+                let t0 = Date()
                 let core = ExploitCore(client: client)
                 let (out, report) = try core.campaign(iterations: iterations, rounds: rounds)
                 for line in out { self.say("   \(line)") }
+                for line in RaceVerboseLog.supplement(client: client, report: report, started: t0) {
+                    self.say("   \(line)")
+                }
                 // tally hits across rounds
                 let roundResults = report["results"] as? [String: [String: Any]] ?? [:]
                 let hits = roundResults.values.compactMap { $0["hits"] as? Int }.reduce(0, +)
@@ -543,8 +591,8 @@ final class Agent: ObservableObject {
         DispatchQueue.main.async {
             self.isRunning = false
             self.status = success
-                ? "Flow complete — core ran on-device (see report)"
-                : "Failed — see the log"
+                ? "Jailbreak stages completed"
+                : "Failed — see the log (no simulated kernel success)"
         }
     }
 
@@ -565,11 +613,6 @@ final class Agent: ObservableObject {
     var systemVersion: String { UIDevice.current.systemVersion }
 
     // MARK: helpers
-
-    private var magicBytes: Data {
-        var v = Agent.magic.littleEndian
-        return Data(bytes: &v, count: 8)
-    }
 
     /// Little-endian uint32 at an offset, nil if out of bounds.
     private func u32(_ data: Data, at offset: Int) -> UInt32? {
@@ -600,12 +643,13 @@ final class Agent: ObservableObject {
     /// Local self-test, no Mac needed: write the magic on the notepad and
     /// read it back — the same check the Mac's stage B does over the wire.
     func selfTest() {
-        scratch.replaceSubrange(0 ..< 8, with: magicBytes)
-        let back = Data(scratch.prefix(8)).withUnsafeBytes {
-            UInt64(littleEndian: $0.load(as: UInt64.self))
+        payload = Data(PayloadExecutor.verifyStub)
+        scratch = Data(count: 4096)
+        let (status, note) = PayloadExecutor.execStatus(payload: payload, scratch: &scratch)
+        if status == Agent.magic {
+            DispatchQueue.main.async { self.lastMagic = status }
         }
-        DispatchQueue.main.async { self.lastMagic = back }
-        say(back == Agent.magic ? "✅ self-test ok — magic SPBY" : "❌ self-test failed")
+        say(status == Agent.magic ? "✅ self-test — verify stub \(note)" : "❌ self-test — \(note)")
     }
 
     /// The phone's Wi-Fi address (en0), so the UI can show what to type on the Mac.

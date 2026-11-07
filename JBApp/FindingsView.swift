@@ -3,9 +3,9 @@ import SwiftUI
 /// What this build has actually established, and what it has not.
 ///
 /// Every card states the claim in the strength it was earned at, and every card
-/// that can be re-checked on this device has a button that re-runs the check.
-/// Nothing here is presented as a bypass — the boundary card at the bottom is
-/// part of the screen on purpose, not a footnote.
+/// that can be re-checked on this device has a key that re-runs the check.
+/// Nothing here is presented as a bypass — the boundary card at the bottom is a
+/// rubber-stamped notice, part of the screen on purpose, not a footnote.
 struct FindingsView: View {
     @EnvironmentObject private var shell: ShellBridge
 
@@ -15,7 +15,7 @@ struct FindingsView: View {
         let claim: String
         let detail: String
         let verify: String?
-        let tint: Color
+        var severe: Bool = false
     }
 
     private var findings: [Finding] {
@@ -27,8 +27,7 @@ struct FindingsView: View {
                       + "the contents intact on the owner's VA — no release. MADV_ZERO wipes "
                       + "in place. munmap is the only releasing primitive. This invalidated "
                       + "three earlier code paths that were built on DONTNEED.",
-                verify: "madvprobe 64",
-                tint: Theme.accent),
+                verify: "madvprobe 64"),
 
             Finding(
                 title: "§4B mapping outlives the release",
@@ -37,8 +36,7 @@ struct FindingsView: View {
                       + "the canary from frames we no longer own — the first half of the "
                       + "stale-mapping condition. The second half (the frame being recycled "
                       + "into a retyped page before the fire) is NOT established.",
-                verify: "tracetail 20",
-                tint: Theme.info),
+                verify: "tracetail 20"),
 
             Finding(
                 title: "IOSurface 27.2 state gate",
@@ -47,8 +45,7 @@ struct FindingsView: View {
                       + "it and bails with 0xe00002d8. 27.0.1 has no such gate and clears the "
                       + "neighbouring flag +0xf0 instead. Both changed methods sit on "
                       + "IOSurfaceRootUserClient's vtable — the app-reachable surface.",
-                verify: "jpeg",
-                tint: Theme.warn),
+                verify: "jpeg"),
 
             Finding(
                 title: "IOStorageFamily OOB read",
@@ -56,53 +53,38 @@ struct FindingsView: View {
                 detail: "A halfword loop over the array at this+0x38 ran to 0x48 in 27.0.1 "
                       + "and 0x24 in 27.2, so the older build reads 72 bytes past the buffer "
                       + "— an out-of-bounds kernel read in the shape of CVE-2026-112554.",
-                verify: nil,
-                tint: Theme.bad),
+                verify: nil, severe: true),
         ]
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 14) {
+            VStack(spacing: 16) {
                 ForEach(findings) { f in card(f) }
                 boundaryCard
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 28)
+            .padding(.horizontal, 14)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
         }
-        .background(Theme.bg)
-        .navigationTitle("Findings")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func card(_ f: Finding) -> some View {
-        Card {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 7) {
-                    Circle().fill(f.tint).frame(width: 6, height: 6)
-                    Text(f.title)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(Theme.text)
+        Sheet(title: f.title) {
+            VStack(alignment: .leading, spacing: 9) {
+                HStack {
+                    Stamp(text: f.severe ? "critical" : "observed",
+                          color: f.severe ? Ink.ribbon : Ink.soft)
                     Spacer()
-                    Text("OBSERVED")
-                        .font(Theme.mono(8, weight: .semibold))
-                        .foregroundColor(f.tint)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(f.tint.opacity(0.12))
-                        .clipShape(Capsule())
                 }
                 Text(f.claim)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(Theme.text.opacity(0.95))
+                    .font(.typeB(12)).foregroundColor(Ink.strong)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(f.detail)
-                    .font(.system(size: 11))
-                    .foregroundColor(Theme.muted)
+                    .font(.type(11)).foregroundColor(Ink.body)
                     .fixedSize(horizontal: false, vertical: true)
                 if let v = f.verify {
-                    Chip(title: "re-check · \(v)", tint: f.tint) { shell.run(v) }
+                    QuickKey(title: "re-check · \(v)") { shell.run(v) }
                         .padding(.top, 2)
                 }
             }
@@ -110,16 +92,15 @@ struct FindingsView: View {
     }
 
     private var boundaryCard: some View {
-        Card(title: "Claim boundary") {
-            VStack(alignment: .leading, spacing: 6) {
+        Sheet(title: "Claim boundary") {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("No hit. No bypass. No kernel read/write primitive. No uid change.")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundColor(Theme.bad)
+                    .font(.typeB(12)).foregroundColor(Ink.ribbon)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Everything above is a static or on-device observation about what "
                      + "changed in 27.2 and what this device does. None of it demonstrates "
                      + "a privilege escalation, and the device is still uid 501.")
-                    .font(.system(size: 11))
-                    .foregroundColor(Theme.muted)
+                    .font(.type(11)).foregroundColor(Ink.body)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

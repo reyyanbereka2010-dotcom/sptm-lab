@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""spby_remote.py — drive SPBYHelper on the MiPhone over Wi-Fi (SSH :2223).
+"""spby_remote.py — drive SPBYHelper on the MiPhone over Wi-Fi (SSH :2224).
 
 Why: devicectl needs an unlocked screen for launch and is clumsy for logs.
 The app ships a real SSH-2 server (any user/password accepted, exec
@@ -31,7 +31,7 @@ import sys
 import time
 
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".spby_remote.json")
-PORT = 2224          # Agent.swift instantiates SSHServer(port: 2224)
+PORT = 2224          # keep in sync with Agent.sshPort in JBApp/Agent.swift
 USER = "spby"        # the server accepts any credentials
 PASSWORD = "spby"
 CHUNK = 24000        # base64 chars per writefile/appendfile (~18 KB raw)
@@ -159,8 +159,10 @@ def push(ip, local, remote_rel):
             raise SystemExit(f"push chunk {i} failed: {out}")
     print(f"pushed {len(data)} bytes -> {remote_rel} "
           f"({len(chunks)} chunk(s))")
-    rc, out = ssh_run(ip, f"ls -l {os.path.dirname(remote_rel)}")
-    print(out, end="")
+    parent = os.path.dirname(remote_rel)
+    if parent and parent != ".":
+        rc, out = ssh_run(ip, f"ls -l {parent}")
+        print(out, end="")
 
 
 # ---------------------------------------------------------------- main
@@ -208,7 +210,8 @@ def main():
         save_state(ip)
 
     if a.action == "run":
-        rc, out = ssh_run(ip, " ".join(a.extra))
+        run_to = max(a.timeout, 120.0)
+        rc, out = ssh_run(ip, " ".join(a.extra), timeout=run_to)
         print(out, end="")
         sys.exit(rc)
     if a.action == "decmpfs":

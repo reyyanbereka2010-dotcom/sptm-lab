@@ -1,9 +1,12 @@
 import SwiftUI
 import UIKit
 
-/// Stage flow + race campaigns. Everything here was already in the app; what
-/// changed is that state lives in labelled instruments instead of one long
-/// scroll, and the race is configurable rather than a single fixed button.
+/// Stage flow + race campaigns, typed onto sheets.
+///
+/// Everything here was already in the app; what changed is the treatment. State
+/// lives on labelled sheets, the race is configurable with keycaps instead of a
+/// segmented control, and anything destructive is printed in red ribbon — the
+/// only colour the two-colour ribbon can add, so red always means "this bites".
 struct CampaignView: View {
     @ObservedObject var agent: Agent
     @EnvironmentObject private var shell: ShellBridge
@@ -16,98 +19,87 @@ struct CampaignView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 14) {
+            VStack(spacing: 16) {
+                logSheet(agent.log)
                 hero
-                if !agent.log.isEmpty { logCard(agent.log) }
-                actionCard
-                raceCard
-                aveCard
-                sshCard
+                actionSheet
+                probeSheet
+                raceSheet
+                aveSheet
+                serviceSheet
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 28)
+            .padding(.horizontal, 14)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
         }
-        .background(Theme.bg)
-        .navigationTitle("Campaign")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var hero: some View {
-        Card {
+        Sheet(title: "Workstation", caption: agent.status) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 10) {
-                    ZStack {
-                        Circle().fill(Theme.accentGradient)
-                            .frame(width: 38, height: 38)
-                            .shadow(color: Theme.accent.opacity(0.35), radius: 10, y: 3)
-                        Circle().fill(Color.white.opacity(0.92))
-                            .frame(width: 11, height: 11)
-                    }
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("SPBY")
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
-                            .foregroundColor(Theme.text)
-                        Text(agent.status)
-                            .font(.system(size: 11))
-                            .foregroundColor(Theme.muted)
-                            .lineLimit(1)
-                    }
+                    Stamp(text: agent.rootElevated ? "uid 0" : "uid 501",
+                          color: agent.rootElevated ? Ink.ribbon : Ink.strong)
                     Spacer()
-                    Text("27.0.1")
-                        .font(Theme.mono(10, weight: .medium))
-                        .foregroundColor(Theme.accent.opacity(0.9))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Theme.accent.opacity(0.12))
-                        .clipShape(Capsule())
+                    Text("iOS 27.0.1")
+                        .font(.typeB(11)).tracking(1)
+                        .foregroundColor(Ink.strong)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .overlay(Rectangle().stroke(Ink.strong, lineWidth: 1))
                 }
-                Divider().overlay(Theme.border)
+                VStack(spacing: 6) {
+                    SpecRow(label: "device", value: UIDevice.current.name)
+                    SpecRow(label: "model",  value: "iPhone14,6")
+                    SpecRow(label: "host",   value: UIDevice.current.systemVersion)
+                }
+                Rectangle().fill(Ink.rule).frame(height: 1)
                 HStack(spacing: 18) {
-                    StatusDot(active: agent.hitCount > 0, label: "hit",
+                    MarkBadge(on: agent.hitCount > 0, label: "hit",
                               detail: agent.hitCount > 0 ? "x\(agent.hitCount)" : nil)
-                    StatusDot(active: agent.rootElevated, color: Theme.warn, label: "uid0")
-                    StatusDot(active: agent.aveBoundaryConfirmed,
-                              color: Theme.warn, label: "ave")
+                    MarkBadge(on: agent.rootElevated, label: "uid0")
+                    MarkBadge(on: agent.aveBoundaryConfirmed, label: "ave")
                 }
             }
         }
     }
 
-    private func logCard(_ log: String) -> some View {
-        Card(title: "Run log") {
+    private func logSheet(_ log: String) -> some View {
+        let lines = log.isEmpty ? 0 : log.split(separator: "\n", omittingEmptySubsequences: false).count
+        return Sheet(
+            title: "Journal",
+            caption: log.isEmpty
+                ? "Waiting for events · also written to Documents/spby_journal.log"
+                : "\(lines) lines · selectable · mirrored from agent, SSH, and console",
+            trailing: AnyView(copyLogButton(log))
+        ) {
             ScrollView {
-                Text(log)
-                    .font(Theme.mono(10))
-                    .foregroundColor(Color(white: 0.74))
+                Text(log.isEmpty ? "(no log lines yet)" : log)
+                    .font(.type(10))
+                    .foregroundColor(log.isEmpty ? Lab.faint : Lab.muted)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxHeight: 170)
+            .frame(minHeight: 120, maxHeight: 280)
         }
     }
-}
 
-// MARK: - Cards
+    private func copyLogButton(_ log: String) -> some View {
+        CopyLogControl(text: log)
+    }
 
-extension CampaignView {
-
-    private var actionCard: some View {
-        Card(title: "Stage sequence") {
-            VStack(spacing: 10) {
-                PillButton(title: agent.isRunning ? "Running…" : "Jailbreak",
-                           systemImage: "bolt.fill",
-                           kind: .primary,
-                           enabled: !agent.isRunning) {
+    private var actionSheet: some View {
+        Sheet(title: "Stage sequence", caption: "the release → race → fire chain") {
+            VStack(spacing: 9) {
+                Key(title: agent.isRunning ? "Running…" : "Jailbreak",
+                    glyph: "bolt.fill", tone: .ink, wide: true,
+                    enabled: !agent.isRunning) {
                     agent.jailbreak()
                 }
-                HStack(spacing: 8) {
-                    PillButton(title: "Self-test",
-                               systemImage: "checkmark.seal") {
+                HStack(spacing: 9) {
+                    Key(title: "Self-test", glyph: "checkmark.seal", wide: true) {
                         shell.run("selftest")
                     }
-                    PillButton(title: "Probe IOKit",
-                               systemImage: "magnifyingglass") {
+                    Key(title: "Probe IOKit", glyph: "magnifyingglass", wide: true) {
                         shell.run("probe")
                     }
                 }
@@ -115,24 +107,78 @@ extension CampaignView {
         }
     }
 
-    private var raceCard: some View {
-        Card(title: "§4B / §4C race",
-             subtitle: "stale DART mapping vs page retype") {
-            VStack(spacing: 10) {
-                Picker("Fire path", selection: $raceMode) {
-                    ForEach(modes, id: \.self) { m in Text(m).tag(m) }
+    // MARK: - Standalone probe suite (run without Mac)
+    //
+    // These run the same BuiltinShell commands that SSH drives, but from a tap.
+    // Output appears on the Console tab.  New leads from 2026-11-05:
+    //   iosleak6 — IOSurface sel 6 surface creation (confirmed reachable, no ptr leak)
+    //   sel13    — IOSurface info getter (kr=0 with zero input)
+    //   chain    — decmpfs → lpheic CVE chain (CVE-2026-113910 + 112621)
+    //   ipcfuzz  — IPC notify table stress (112507 Site-2)
+    private var probeSheet: some View {
+        Sheet(title: "Probes (no Mac)", caption: "output → Console tab") {
+            VStack(spacing: 9) {
+                HStack(spacing: 9) {
+                    Key(title: "IOSurface", glyph: "square.3.layers.3d", wide: true) {
+                        shell.run("iospin 0 15 5")
+                    }
+                    Key(title: "IOKit full", glyph: "magnifyingglass", wide: true) {
+                        shell.run("probe")
+                    }
                 }
-                .pickerStyle(.segmented)
+                HStack(spacing: 9) {
+                    Key(title: "decmpfs chain", glyph: "link.circle", wide: true) {
+                        shell.run("chain quick-noheic")
+                    }
+                    Key(title: "IPC race", glyph: "cpu", wide: true) {
+                        shell.run("ipcfuzz 10000 4")
+                    }
+                }
+                HStack(spacing: 9) {
+                    Key(title: "NECP probe", glyph: "network", wide: true) {
+                        shell.run("necpfuzz")
+                    }
+                    Key(title: "Five-track", glyph: "arrow.right.circle", wide: true) {
+                        shell.run("fivetrack")
+                    }
+                }
+                Key(title: "IPC long (8 min)", glyph: "timer", wide: true) {
+                    shell.run("ipclong 8 40000 6")
+                }
+            }
+        }
+    }
 
-                HStack(spacing: 14) {
+    private var raceSheet: some View {
+        Sheet(title: "§4B / §4C race", caption: "stale DART mapping vs page retype") {
+            VStack(spacing: 12) {
+                // Ribbon-lever for the fire path: three keycaps, the chosen one struck.
+                HStack(spacing: 6) {
+                    ForEach(modes, id: \.self) { m in
+                        Button {
+                            Haptics.clack()
+                            raceMode = m
+                        } label: {
+                            Text(m.uppercased())
+                                .font(.typeB(11))
+                                .foregroundColor(raceMode == m ? Paper.sheet : Ink.body)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 30)
+                        }
+                        .buttonStyle(KeyStyle(face: raceMode == m ? Ink.strong : Paper.deep,
+                                              enabled: true))
+                    }
+                }
+
+                HStack(spacing: 12) {
                     counter("trials", binding: $iterations)
                     counter("rounds", binding: $rounds)
                 }
 
-                PillButton(title: agent.isRacing ? "Racing…" : "Run race",
-                           systemImage: "arrow.triangle.2.circlepath",
-                           kind: agent.isRacing ? .secondary : .warn,
-                           enabled: !agent.isRacing) {
+                Key(title: agent.isRacing ? "Racing…" : "Run race",
+                    glyph: "arrow.triangle.2.circlepath",
+                    tone: agent.isRacing ? .plain : .ink, wide: true,
+                    enabled: !agent.isRacing) {
                     agent.runSPTMRace(mode: raceMode,
                                       iterations: iterations,
                                       rounds: rounds)
@@ -141,94 +187,107 @@ extension CampaignView {
                 Text("noCopy releases the frame with munmap and fires through the "
                      + "surviving AGX mapping — the arm that completes on this "
                      + "build. metal and classic are controls.")
-                    .font(.system(size: 10))
-                    .foregroundColor(Theme.muted.opacity(0.85))
+                    .font(.type(10)).foregroundColor(Ink.soft)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
 
     private func counter(_ label: String, binding: Binding<Int>) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
             Text(label.uppercased())
-                .font(.system(size: 9, weight: .semibold))
-                .foregroundColor(Theme.muted)
-            HStack(spacing: 2) {
+                .font(.typeB(10)).tracking(1).foregroundColor(Ink.soft)
+            HStack(spacing: 6) {
+                miniKey("−") { binding.wrappedValue = max(1, binding.wrappedValue - 1) }
                 Text("\(binding.wrappedValue)")
-                    .font(Theme.mono(15, weight: .semibold))
-                    .foregroundColor(Theme.text)
-                Spacer()
-                Stepper("", value: binding, in: 1...64)
-                    .labelsHidden()
-                    .scaleEffect(0.85)
+                    .font(.typeB(16)).foregroundColor(Ink.strong)
+                    .frame(maxWidth: .infinity)
+                miniKey("+") { binding.wrappedValue = min(64, binding.wrappedValue + 1) }
             }
         }
-        .padding(8)
-        .background(Theme.surfaceHi)
-        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        .padding(7)
+        .background(Paper.deep)
+        .overlay(Rectangle().stroke(Ink.rule, lineWidth: 1))
     }
 
-    private var aveCard: some View {
-        Card(title: "AVE boundary",
-             subtitle: agent.aveBoundaryConfirmed ? "N=16463 confirmed clean" : "not probed") {
-            VStack(spacing: 10) {
-                PillButton(title: "Probe N=16463",
-                           systemImage: "waveform.path.ecg") {
+    private func miniKey(_ s: String, _ action: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.clack()
+            action()
+        } label: {
+            Text(s).font(.typeB(15)).foregroundColor(Ink.body)
+                .frame(width: 30, height: 28)
+        }
+        .buttonStyle(KeyStyle(face: Paper.sheet, enabled: true))
+    }
+
+    private var aveSheet: some View {
+        Sheet(title: "AVE boundary",
+              caption: agent.aveBoundaryConfirmed ? "N=16463 confirmed clean" : "not probed") {
+            VStack(alignment: .leading, spacing: 10) {
+                Key(title: "Probe N=16463", glyph: "waveform.path.ecg", wide: true) {
                     agent.aveNScan(n: 16463)
                 }
-                DisclosureGroup(isExpanded: $showAVE) {
-                    VStack(spacing: 8) {
+
+                Button {
+                    Haptics.clack()
+                    showAVE.toggle()
+                } label: {
+                    HStack(spacing: 7) {
+                        Text(showAVE ? "[−]" : "[+]")
+                            .font(.typeB(11)).foregroundColor(Ink.ribbon)
+                        Text("DESTRUCTIVE N SCAN")
+                            .font(.typeB(11)).tracking(1).foregroundColor(Ink.ribbon)
+                        Spacer()
+                    }
+                }
+                .buttonStyle(.plain)
+
+                if showAVE {
+                    VStack(alignment: .leading, spacing: 10) {
                         Text("Tap lowest → highest until the device reboots. "
                              + "Each tap fires once and is not reversible.")
-                            .font(.system(size: 10))
-                            .foregroundColor(Theme.muted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .font(.type(10)).foregroundColor(Ink.soft)
+                            .fixedSize(horizontal: false, vertical: true)
                         ForEach([[4096, 6144, 8192, 10240],
                                  [12288, 14336, 16464, 32768],
                                  [65536, 131072, 262144, 524288]], id: \.self) { row in
                             HStack(spacing: 6) {
                                 ForEach(row, id: \.self) { n in
-                                    PillButton(title: "\(n)", kind: .danger) {
+                                    Key(title: "\(n)", tone: .red, wide: true) {
                                         agent.aveNScan(n: Int64(n))
                                     }
                                 }
                             }
                         }
-                        PillButton(title: "Spray x32 N=16464", kind: .danger) {
+                        Key(title: "Spray x32 N=16464", tone: .red, wide: true) {
                             agent.aveSprayFire(sprayCount: 32, n: 16464)
                         }
                     }
-                    .padding(.top, 8)
-                } label: {
-                    Text("Destructive N scan")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(Theme.bad.opacity(0.9))
                 }
             }
         }
     }
 
-    private var sshCard: some View {
-        Card(title: "Service") {
-            VStack(spacing: 10) {
-                HStack(spacing: 8) {
-                    StatusDot(active: agent.sshRunning,
-                              label: agent.sshRunning ? "SSH :2223" : "SSH down")
+    private var serviceSheet: some View {
+        let ip = Agent.wifiAddress() ?? "<phone-ip>"
+        return Sheet(title: "Service", caption: "the socket the lab drives") {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) {
+                    MarkBadge(on: agent.sshRunning, label: "SSH",
+                              detail: agent.sshRunning ? ":\(Agent.sshPort)" : "down")
+                    MarkBadge(on: agent.isServing, label: "SPTM",
+                              detail: agent.isServing ? ":\(Agent.defaultPort)" : "down")
                     Spacer()
-                    Toggle("", isOn: $agent.wantTweaks)
-                        .labelsHidden()
-                        .tint(Theme.accent)
-                        .scaleEffect(0.85)
-                    Text("tweaks \(agent.tweakCount)")
-                        .font(Theme.mono(10))
-                        .foregroundColor(Theme.muted)
+                    Text("x\(agent.tweakCount)")
+                        .font(.type(11)).foregroundColor(Ink.soft)
                 }
-                Text("iproxy 2223 2223 · ssh -p 2223 tester@localhost")
-                    .font(Theme.mono(9))
-                    .foregroundColor(Theme.muted.opacity(0.7))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                SpecRow(label: "phone ip", value: ip)
+                SpecRow(label: "proxy",    value: "iproxy \(Agent.sshPort) \(Agent.sshPort)")
+                SpecRow(label: "shell",    value: "ssh -p \(Agent.sshPort) spby@\(ip)")
+                SpecRow(label: "remote",   value: "python3 lab/spby_remote.py --host \(ip) run id")
             }
         }
     }
 }
-

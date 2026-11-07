@@ -32,7 +32,7 @@ final class ShellBridge: ObservableObject {
     private var historyCursor: Int = -1
 
     var banner: String {
-        "SPBY console · same interpreter as the SSH channel · uid \(getuid())"
+        "SPBY console · uid \(getuid()) · journal \(AppLog.journalPath)"
     }
 
     func run(_ raw: String) {
@@ -42,9 +42,19 @@ final class ShellBridge: ObservableObject {
         history.append(cmd)
         historyCursor = history.count
         isBusy = true
+        AppLog.emit("console", "exec begin: \(cmd)")
+        let t0 = CFAbsoluteTimeGetCurrent()
         queue.async { [weak self] in
             guard let self else { return }
             let output = self.shell.consoleOutput(cmd)
+            let ms = (CFAbsoluteTimeGetCurrent() - t0) * 1000
+            let lineCount = output.isEmpty ? 0 : output.split(separator: "\n", omittingEmptySubsequences: false).count
+            AppLog.emit("console", String(format: "exec end: %.0fms · %d bytes · %d lines",
+                                          ms, output.utf8.count, lineCount))
+            AppLog.emit("console", "exec cmd: \(cmd)")
+            if !output.isEmpty {
+                AppLog.emitBlock("console.out", output)
+            }
             DispatchQueue.main.async {
                 self.emitCaptured(output)
                 self.isBusy = false
@@ -98,13 +108,17 @@ final class ShellBridge: ObservableObject {
         return .output
     }
 
+    /// Ink pressure, not hue. Commands and successes strike in fresh ink,
+    /// ordinary output in body ink, warnings in worn ink, and failures in the
+    /// red ribbon. `ConsoleView.row` adds the one non-colour cue (a red rule in
+    /// the gutter) for the failing case so it still reads at a glance.
     static func color(for kind: Line.Kind) -> Color {
         switch kind {
-        case .command: return Theme.accent
-        case .output:  return Color(white: 0.78)
-        case .good:    return Theme.accent
-        case .warn:    return Theme.warn
-        case .bad:     return Theme.bad
+        case .command: return Ink.strong          // fresh ribbon
+        case .output:  return Ink.body            // body ink
+        case .good:    return Ink.strong          // fresh ribbon
+        case .warn:    return Ink.soft            // worn ribbon
+        case .bad:     return Ink.ribbon          // red ribbon
         }
     }
 }

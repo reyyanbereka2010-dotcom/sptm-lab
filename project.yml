@@ -17,7 +17,8 @@ targets:
     settings:
       base:
         INFOPLIST_FILE: JBApp/Info.plist
-        PRODUCT_BUNDLE_IDENTIFIER: com.sptm-lab.SPBYHelper
+        PRODUCT_NAME: VTDraw
+        PRODUCT_BUNDLE_IDENTIFIER: com.sptm-lab.SPBYHelper2
         CODE_SIGN_IDENTITY: "Apple Development"
         PROVISIONING_PROFILE_SPECIFIER: ""
         GENERATE_INFOPLIST_FILE: NO
@@ -27,3 +28,6 @@ targets:
         CODE_SIGN_ENTITLEMENTS: JBApp/SPBYHelper.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
+        # The C shims (FaultTrap.c, KFuzz.c) are only visible to Swift through
+        # the bridging header; keep it here so regeneration does not drop it.
+        SWIFT_OBJC_BRIDGING_HEADER: JBApp/SPBYHelper-Bridging-Header.h

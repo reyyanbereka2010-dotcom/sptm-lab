@@ -25,7 +25,7 @@ the phone", plus big buttons and a robot diary.
    helper over loopback, replaying the same stage sequence that
    `sptm_jb.py` used to drive from the Mac.
    - stage A: preflight (device + helper checks)
-   - stage B: secret knock (payload chunks, exec, magic `SPBY` readback)
+   - stage B: secret knock (in-app only — **not** kernel exec; see `docs/OPERATIONAL_TRUTH.md`)
    - stage C/D: become the boss / make it stick — stage C runs the
      on-device exploit core (`ExploitCore.swift`, the §4A–§4D/§6 trial loop
      of `sptm_core.py`): canary → groom → fire → verdict campaign with a
