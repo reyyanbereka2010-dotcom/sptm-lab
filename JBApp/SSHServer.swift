@@ -505,6 +505,15 @@ final class BuiltinShell: ShellLike {
                             app-openable service, across up to 4 input patterns,
                             expanding the variable-size handlers over a size
                             ladder. Journals each (svc, sel) before it runs.
+          cfuzz svc=NAME [sel=N] st=HEX [si=N] [so=N] [sto=HEX] [type=T] [async]
+                            [iters=N] [seed=HEX] [set=off:val:width,..]
+                            randomized-CONTENT fuzz of one selector in a single
+                            on-device call (one SSH connection for a whole
+                            campaign): keeps the declared shape, randomizes the
+                            scalar + structure input each iteration, compares
+                            every return code to the zeroed-content baseline, and
+                            journals each iteration (cfuzz_journal.log) for crash
+                            bisection. Reports drift vs baseline.
           sysctl NAME       read a sysctl value
           ksysfuzz start [MODE] [MAXN] [ITERS] [SEEDHEX]
                             on-device kernel-entry-surface fuzz campaign:
@@ -793,6 +802,7 @@ final class BuiltinShell: ShellLike {
         case "imfrace5": out = cmdIMFRace5(args: Array(parts.dropFirst()))
         case "imfrace5b": out = cmdIMFRace5b(args: Array(parts.dropFirst()))
         case "fuzzsvc": out = cmdFuzzSvc(args: Array(parts.dropFirst()))
+        case "cfuzz": out = cmdContentFuzz(args: Array(parts.dropFirst()))
         case "selsweep": out = cmdSelSweep(args: Array(parts.dropFirst()))
         case "jrace": out = cmdJRace(args: Array(parts.dropFirst()))
         case "bgrace": out = cmdBGRace(args: Array(parts.dropFirst()))
@@ -3963,6 +3973,184 @@ final class BuiltinShell: ShellLike {
     //   * changed guard bytes past the declared output size
     //   * a panic/reboot: selsweep_journal.log's last "PRE svc= sel=" names the
     //     service+selector in flight; re-run with svc=/sel= to bisect.
+    // MARK: - cfuzz (randomized-content IOKit selector fuzz, one client)
+    //
+    // The pattern sweeps (selsweep/fuzzsvc) fire fixed, mostly-zero content,
+    // and each SSH command leaks 2 pipe FDs (ShellProcess.spawn throws on the
+    // sandbox EPERM posix_spawn after opening the pipes — STATUS §170), so a
+    // host-driven per-call fuzzer wedges the listener after a few hundred
+    // calls. cfuzz keeps each selector's declared shape but randomizes the
+    // scalar and structure input across many iterations inside ONE on-device
+    // call — a whole campaign costs one SSH connection — compares every return
+    // code to the zeroed-content baseline for the same shape, journals each
+    // iteration for crash bisection, and reports drift.
+    //
+    //   cfuzz svc=NAME [sel=N] [si=N] st=HEX [so=N] [sto=HEX] [type=T] [async]
+    //         [iters=N] [seed=HEX] [set=off:val:width,..]
+    private func cmdContentFuzz(args: [String]) -> String {
+        var service = "AppleJPEGDriver"
+        var sel: UInt32 = 1
+        var sic = 0
+        var st = 88
+        var soc = 0
+        var sos = 88
+        var iters = 200
+        var seed: UInt64 = 0x1234_5678_9abc_def0
+        var useAsync = false
+        var openType: UInt32 = 0
+        var fixed: [(Int, UInt64, Int)] = []
+        for a in args {
+            if let r = a.range(of: "=") {
+                let k = String(a[..<r.lowerBound]); let v = String(a[r.upperBound...])
+                switch k {
+                case "svc": service = v
+                case "sel": sel = UInt32(v) ?? sel
+                case "si": sic = Int(v) ?? sic
+                case "st": st = Int(v, radix: 16) ?? (Int(v) ?? st)
+                case "so": soc = Int(v) ?? soc
+                case "sto": sos = Int(v, radix: 16) ?? (Int(v) ?? sos)
+                case "type": openType = UInt32(v) ?? openType
+                case "iters": iters = max(1, min(20000, Int(v) ?? iters))
+                case "seed": seed = UInt64(v, radix: 16) ?? seed
+                case "set":
+                    for item in v.split(separator: ",") {
+                        let p = item.split(separator: ":")
+                        if p.count >= 2, let off = Int(p[0], radix: 16),
+                           let val = UInt64(p[1], radix: 16) {
+                            fixed.append((off, val, p.count >= 3 ? (Int(p[2]) ?? 4) : 4))
+                        }
+                    }
+                default: break
+                }
+            } else if a == "async" { useAsync = true }
+        }
+        guard let kit = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit",
+                               RTLD_LAZY) else { return "cfuzz: dlopen IOKit failed\n" }
+        defer { dlclose(kit) }
+        guard let fMatch = dlsym(kit, "IOServiceMatching"),
+              let fGet = dlsym(kit, "IOServiceGetMatchingService"),
+              let fOpen = dlsym(kit, "IOServiceOpen"),
+              let fClose = dlsym(kit, "IOServiceClose"),
+              let fTask = dlsym(kit, "mach_task_self_"),
+              let fCM = dlsym(kit, "IOConnectCallMethod") else {
+            return "cfuzz: dlsym missing\n"
+        }
+        typealias CMFn = @convention(c) (UInt32, UInt32, UnsafePointer<UInt64>?, UInt32,
+                                         UnsafeRawPointer?, Int, UnsafeMutablePointer<UInt64>?,
+                                         UnsafeMutablePointer<UInt32>?, UnsafeMutableRawPointer?,
+                                         UnsafeMutablePointer<Int>?) -> Int32
+        typealias AMFn = @convention(c) (UInt32, UInt32, UInt32, UnsafeMutablePointer<UInt64>?,
+                                         UInt32, UnsafePointer<UInt64>?, UInt32,
+                                         UnsafeRawPointer?, Int, UnsafeMutablePointer<UInt64>?,
+                                         UnsafeMutablePointer<UInt32>?, UnsafeMutableRawPointer?,
+                                         UnsafeMutablePointer<Int>?) -> Int32
+        let sync = unsafeBitCast(fCM, to: CMFn.self)
+        var asyncCall: AMFn? = nil
+        if useAsync, let f = dlsym(kit, "IOConnectCallAsyncMethod") {
+            asyncCall = unsafeBitCast(f, to: AMFn.self)
+        }
+        let ioMatch = unsafeBitCast(fMatch, to:
+            (@convention(c) (UnsafePointer<CChar>) -> UnsafeMutableRawPointer?).self)
+        let ioGet = unsafeBitCast(fGet, to:
+            (@convention(c) (UInt32, UnsafeMutableRawPointer?) -> UInt32).self)
+        let ioOpen = unsafeBitCast(fOpen, to:
+            (@convention(c) (UInt32, UInt32, UInt32, UnsafeMutablePointer<UInt32>?) -> Int32).self)
+        let ioClose = unsafeBitCast(fClose, to: (@convention(c) (UInt32) -> Int32).self)
+        let task = fTask.assumingMemoryBound(to: UInt32.self).pointee
+
+        let journal = docDir + "/cfuzz_journal.log"
+        if !FileManager.default.fileExists(atPath: journal) {
+            FileManager.default.createFile(atPath: journal, contents: nil)
+        }
+        let jh = FileHandle(forWritingAtPath: journal)
+        jh?.seekToEndOfFile()
+        func note(_ s: String) { jh?.write(Data("\(Date()): \(s)\n".utf8)) }
+
+        guard let dict = ioMatch(service) else { return "cfuzz: IOServiceMatching failed\n" }
+        let svc = ioGet(0, dict)
+        if svc == 0 { return "cfuzz: \(service) not present\n" }
+        var conn: UInt32 = 0
+        if ioOpen(svc, task, openType, &conn) != 0 || conn == 0 {
+            return String(format: "cfuzz: open %@ type %u failed\n", service, openType)
+        }
+        defer { _ = ioClose(conn) }
+
+        // xorshift64* — deterministic so a drift case can be replayed via seed.
+        var state = seed == 0 ? 0x9e37_79b9_7f4a_7c15 : seed
+        func rnd() -> UInt64 {
+            state ^= state >> 12; state ^= state << 25; state ^= state >> 27
+            return state &* 2685821657736338717
+        }
+
+        var input = [UInt64](repeating: 0, count: max(sic, 1))
+        var sIn = [UInt8](repeating: 0, count: max(st, 1))
+        var out = [UInt64](repeating: 0, count: max(soc, 1))
+        var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+        var soCnt: UInt32 = UInt32(soc)
+        var sosCnt = sos
+
+        func callOnce() -> UInt32 {
+            if useAsync, let af = asyncCall {
+                var wake: UInt32 = 0
+                _ = mach_port_allocate(mach_task_self_, MACH_PORT_RIGHT_RECEIVE, &wake)
+                var refs: [UInt64] = [1, 2, 3, 4, 5, 6, 7, 8]
+                let kr: Int32 = refs.withUnsafeMutableBufferPointer { rp -> Int32 in
+                    sIn.withUnsafeBytes { src -> Int32 in
+                        sOut.withUnsafeMutableBytes { dst -> Int32 in
+                            af(conn, sel, wake, rp.baseAddress, 8, input, UInt32(sic),
+                               src.baseAddress!, st, &out, &soCnt, dst.baseAddress!, &sosCnt)
+                        }
+                    }
+                }
+                _ = mach_port_deallocate(mach_task_self_, wake)
+                return UInt32(bitPattern: kr)
+            }
+            let kr: Int32 = sIn.withUnsafeBytes { src -> Int32 in
+                sOut.withUnsafeMutableBytes { dst -> Int32 in
+                    sync(conn, sel, input, UInt32(sic), src.baseAddress!, st,
+                         &out, &soCnt, dst.baseAddress!, &sosCnt)
+                }
+            }
+            return UInt32(bitPattern: kr)
+        }
+
+        func fillRandom() {
+            for i in 0..<input.count { input[i] = rnd() }
+            for i in 0..<sIn.count { sIn[i] = UInt8(truncatingIfNeeded: rnd() >> 7) }
+            for (off, val, wdt) in fixed {
+                var v = val
+                for b in 0..<max(wdt, 1) {
+                    let o = off + b
+                    if o >= 0 && o < sIn.count { sIn[o] = UInt8(v & 0xff) }
+                    v >>= 8
+                }
+            }
+        }
+
+        for i in 0..<input.count { input[i] = 0 }
+        for i in 0..<sIn.count { sIn[i] = 0 }
+        let base = callOnce()
+
+        var drift = 0
+        var lines = [String(format: "cfuzz: %@ sel %u %@ si=%d st=%#x so=%d sto=%#x iters=%d seed=%#llx",
+                            service, sel, useAsync ? "async" : "sync", sic, st, soc, sos, iters, seed),
+                     String(format: "  baseline(zeroed) -> 0x%08x  journal %@", base, journal)]
+        for it in 0..<iters {
+            fillRandom()
+            note("PRE svc=\(service) sel=\(sel) it=\(it)")
+            let code = callOnce()
+            if code != base {
+                drift += 1
+                note(String(format: "DRIFT it=%d code=0x%08x", it, code))
+                if drift <= 8 { lines.append(String(format: "  drift it %d -> 0x%08x", it, code)) }
+            }
+        }
+        note(String(format: "DONE iters=%d drift=%d base=0x%08x", iters, drift, base))
+        lines.append(String(format: "  drift %d/%d vs 0x%08x%@", drift, iters, base,
+                            drift == 0 ? " — content-independent" : " — CONTENT SENSITIVE"))
+        return lines.joined(separator: "\n") + "\n"
+    }
+
     private func cmdSelSweep(args: [String]) -> String {
         var only: String? = nil
         var svcList: [String]? = nil

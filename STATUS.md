@@ -8328,3 +8328,44 @@ deployed. kern rw: not achieved.
 
 Artifacts: `lab/content_fuzz_kernel_surface.py`, `lab/app_wedge_check.py`,
 `results/content_fuzz_run1.log`, `JBApp/SSHServer.swift` (leak fix).
+
+## 171 — on-device `cfuzz`: randomized-content selector fuzz in a single call (2026-11-07)
+
+The §170 harness limitation (host-driven campaigns wedge the listener after
+~250–540 SSH commands because each leaks 2 pipe FDs) is sidestepped by moving
+the fuzz loop **into the app**: one SSH connection now runs an arbitrarily large
+campaign.
+
+`cfuzz` (`cmdContentFuzz`, dispatched at `SSHServer.swift`):
+
+```
+cfuzz svc=NAME [sel=N] st=HEX [si=N] [so=N] [sto=HEX] [type=T] [async]
+      [iters=N] [seed=HEX] [set=off:val:width,..]
+```
+
+- Opens one user client (`IOServiceOpen`, `type=T`), keeps the selector's
+  declared shape, and randomizes the scalar (`scalarInput`) and structure
+  (`structureInput`) content per iteration with a deterministic xorshift64\*
+  seeded by `seed` — so a drift case is replayable.
+- `set=off:val:width` pins bytes (the `aneprog` mechanism) for targeted field
+  injection on top of the random fill.
+- Baseline = the zeroed-content return code for the same shape; every iteration
+  is compared to it and drift is counted.
+- Journals `PRE svc= sel= it=` before each call and `DRIFT`/`DONE` lines to
+  `Documents/cfuzz_journal.log`, so a crash names the exact iteration.
+- `async` drives `IOConnectCallAsyncMethod` (async-declared selectors only, per
+  §170.2).
+
+`xcodebuild … build` → **BUILD SUCCEEDED**, 0 errors.
+
+**Blocker to running it:** the fix + `cfuzz` are in source but not on the
+device. The app is currently **wedged** (FD exhaustion, §170.4) and cannot
+self-recover, because the leaked FDs are unreferenced and keep the `NWListener`
+dead — `lab/app_wedge_check.py` reports `WEDGED` (exit 3). Only a
+force-quit+relaunch (or reinstall) clears it, and that ends the in-flight
+`ipclong` Site2 campaign, which is on hold by operator instruction. Once the
+rebuilt app (leak fix + `cfuzz`) is installed and running, `cfuzz` can drive
+unbounded randomized-content campaigns over the JPEG/IMF struct selectors in a
+single connection.
+
+Artifacts: `JBApp/SSHServer.swift` (`cmdContentFuzz`), `STATUS.md`.
