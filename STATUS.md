@@ -6974,3 +6974,97 @@ ioctl) are all clean. The remaining indirect surfaces are IOKit
 `IOConnectCallMethod`/`StructMethod` selector spaces driven dynamically (static
 audits in §131/§135/§150), sysctl subtree write handlers, and the
 kernel-memory-write shape the user-buffer oracle cannot see.
+
+## 158 — Static ioctl-handler store audit: every register-indexed kernel store reachable from the 67 concrete ioctl handlers is bounded, per-CPU, or fixed-offset (CLOSED, negative) (2026-11-06)
+
+Operator direction: §157 proved no ioctl *copy-length* (user-buffer overrun)
+bug on the reachable fds, but the oracle cannot see a kernel-internal write.
+Close the second half of the ioctl surface statically: for each reachable fd's
+`fo_ioctl` / `d_ioctl` / `pru_control`, does any handler reach a
+**register-indexed kernel store** whose index is sourced from the ioctl data
+buffer (the `IOCPARM_LEN(com)` attacker bytes that `bsd/kern/sys_generic.c
+ioctl()` copies to stack/kalloc)? That is the shape that turns into an OOB
+kernel write if the index is attacker-sized.
+
+### 1. Tool — `lab/kc/ioctl_audit.py` [D]
+Absolute static store audit (not a delta), reusing the §150 method on the
+ioctl graph:
+- `Img` parses the fileset `com.apple.kernel`, segments, 20878 function starts
+  (`0xfffffff00a1f0000..0xfffffff00aa96888`), and resolves chained fixups
+  (bit 63 auth → `IMAGE_BASE + (w & 0xffffffff)`, bit 62 bind → `None`).
+- `scan_fileops`: `struct fileops` (fo_type 1..11) with `fo_ioctl` at `+0x18`.
+- `scan_cdevsw`: `struct cdevsw`-shaped tables (`d_ioctl` `+0x20`, `d_type`
+  `+0x68`) — deliberately noisy, 2439 raw candidates.
+- `scan_protosw`: `struct protosw` (`pr_usrreqs` `+0x48`) → `struct pr_usrreqs`
+  (`pru_control` `+0x40`), discriminated by `pr_type` 1..20 → 36 exact
+  `pru_control` handlers.
+- `build_graph` (direct `bl` / unconditional `b`), `reach`/`path_to`,
+  `indexed_stores` (any `str/stur/stp Xt,[Xn,Xm{,LSL #k}]`), and an
+  indirect-site counter (`blr/braa/blraa/braaz/blraaz/br`) so the unfollowed
+  boundary is explicit. Flags `--seeds --max-depth --show-roots --show-stores
+  --paths --json`.
+
+### 2. Root set [D]
+- Absolute run: 49 fileops + 2439 cdevsw candidates + 36 protosw →
+  **1207 roots**, 7108 reachable funcs, **361 funcs / 766 indexed stores**,
+  5264 indirect (unfollowed) sites.
+- Focused run over the **67 concrete app-reachable roots** (49 fileops
+  `fo_ioctl` where non-NULL + 36 `pru_control`, deduped;
+  `lab/kc/ioctl_seeds.txt`):
+  - depth 1 (direct handlers): 238 reachable, **7 funcs / 9 stores**, 63
+    indirect sites.
+  - depth 2: 507 reachable, **24 funcs / 39 stores**, 198 indirect sites.
+
+### 3. Handler verdicts — concrete protocol/handler disassembly [D]
+`pru_control` handlers resolved exactly via `struct protosw`:
+- `in_control` = `0xfffffff00a5b95f0` (0x121c bytes, **0 indexed stores**),
+  `in6_control` = `0xfffffff00a680f4c` (0xed8, 0),
+  `ctl_ioctl` = `0xfffffff00a72898c` (0x350, 0),
+  unix = `0xfffffff00a7da060` (0), `mptcp_usr_control` = `0xfffffff00a652334`
+  (0), raw = `0xfffffff00a725214` (0).
+- `sflt_ioctl` = `0xfffffff00a7e6834` (0); `ifioctllocked` = `0xfffffff00a4890c0`
+  (0) → `ifioctl` = `0xfffffff00a47fe78` (0x1144 bytes, 0 direct indexed
+  stores; only 3 of 40 callees have any, all bounded/per-CPU).
+- memdev `d_ioctl` = `mdevioctl` = **`0xfffffff00a3dd184`**: `minor(dev) =
+  w0 & 0xffffff`, `cmp #0xf; b.ls` else ENXIO(6); `mdev[]` array base
+  `0xfffffff00ad99b10`, stride 0x30; `proc_suser` gate via call to
+  `0xa747af4`; command switch on `0x40086418/…641d/…6419/…6440..645a`; **13
+  stores, 0 indexed** (all `*f=`/`*o=` fixed-offset). Sibling handlers
+  `0xa3dd3b0`/`0xa3dd484`/`0xa3dd4cc`/`0xa3dd8a8` in the same region.
+
+### 4. Every indexed store reached (depth 1 + 2) — all benign [D]
+| store func | index provenance | verdict |
+|---|---|---|
+| `0xa21fcd0` `0xa744f94` `0xa748a60` `0xa2b289c` | `tpidr_el1+0x1b0` << 7 (per-CPU id) | per-CPU array |
+| `0xa377d4c` `0xa377dd0` `0xa5d1730` `0xa584a78` `0xa5a1b44` `0xa5ed60c` `0xa404058` `0xa8ff404` | `strlcpy`-family / string build running index, bound = `min(len,K)` | bounded NUL / text |
+| `0xa256bc0` | `snprintf`-family into fixed 64-byte stack buffer, index bounded `0x3f→0` | fixed 64-B buffer |
+| `0xa2b5e34` `0xa2b6510` `0xa2b6a18` `0xa2bafe0` | allocator bitmap / free-list / bounds-checked queue | allocator bookkeeping |
+| `0xa2a9bf0` `0xa2ab020` | `clz`-derived log2 hash → hash-table bucket | bounded hash bucket |
+| `0xa5ccf88` | CRC/checksum into buffer, `cmp x27,x24; b.hs` bound | bounded |
+| `0xa3aedac` `0xa6839d0` `0xa79a54c` | `csel` of fixed offsets (`0x180`/`0x188`, ioctl-buffer fixed offsets) | fixed offset |
+`0xa6839d0` is command-gated on `0xc1206951/0xc1206952`; `0xa2b289c` carries a
+`brk #0x5519` consistency check on its index. No index is attacker-sized.
+
+### 5. Build observations [D]
+- `soioctl` group dispatch in this build routes group `'i'` → `ifioctllocked`,
+  group `'r'` → a `mov w23,#6` (ENXIO) stub at `0xa796b28` (no `rtioctl`
+  call, differs from source), else → `pru_control`.
+- `/dev/aes_0` is only a *string* in `com.apple.security.sandbox`'s device
+  allowlist (file off `0x9dccba`, owner fileset `__TEXT` vm
+  `0xfffffff00794c980`); the actual device is the IOKit IOService
+  `com.apple.driver.AppleS8000AES` (`AppleS8000AESAccelerator`) — no BSD
+  cdev; treat as the separate IOKit surface.
+
+### 6. Limits [D]
+Indirect (register) calls/blocks are **not** followed, so each reachable set is
+a lower bound (63 sites at depth 1, 198 at depth 2, 5264 absolute). The
+conclusion is: on the fully-static (direct-call) portion of the ioctl graph,
+no handler holds an attacker-indexed kernel store. Resolving the indirect
+edges is the remaining lever if this surface is reopened.
+
+Next: the number-keyed tables (BSD, mach), the per-fd ioctl oracle (§157), and
+the static ioctl graph (§158) are all clean. Remaining indirect surfaces are
+IOKit `IOConnectCallMethod`/`StructMethod` selector spaces driven dynamically
+(static audits §131/§135/§150; note `AppleS8000AESAcceleratorUserClient` /
+`IOAESAcceleratorUserClient`), sysctl subtree write handlers, and the
+kernel-memory-write shape the user-buffer oracle cannot see.
