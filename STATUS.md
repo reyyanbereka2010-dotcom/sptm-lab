@@ -8592,3 +8592,96 @@ Release-iphoneos/VTDraw.app`, bundle `com.sptm-lab.SPBYHelper2`). The command
 keeps one `IOSurfaceRoot` connection open and reports the public path, the raw
 sel0 wrap/control/normal surfaces, and the AGX resource for a live wrap surface
 and a plain control. Evidence: `results/f1oob_live_24A446.txt`.
+
+## 174 — F1OOB residual consumer audit: inside IOSurface.kext the wrapped plane-region fields feed no address computation except the validator itself (CLOSED negative) (2026-11-07)
+
+§173 left one open lead: the wrap stores untrusted
+`headerPerSlice`/`dataPerSlice` in the plane object (`+0x38`/`+0x34`), so any
+*other* path that turns those fields into an address, index, or length would
+still be a kernel OOB even though the AGX type-0x82 resource is sized by the
+allocation. That lead is now a static negative for the kext that owns the
+fields.
+
+### 1. Scan target is exact [O, static]
+
+Mach-O load commands of `com.apple.iokit.IOSurface` in this kernelcache:
+
+```
+__TEXT       vm=0xfffffff0078a16c0 size=0x72b0
+__TEXT_EXEC  vm=0xfffffff009c3b890 size=0x34f5c      <- scanned
+__DATA       vm=0xfffffff00af6fdc8 size=0x610
+__DATA_CONST vm=0xfffffff008074fe8 size=0x6528
+```
+
+The validator from §173 (`0x9c41888`, bug at `0x9c42e68`) is inside this
+`__TEXT_EXEC` segment, confirming the kext attribution. `lab/kc/plane_region_consumers.py`
+disassembles all 54,231 instructions of that segment with capstone 5.0.7.
+
+### 2. Method [O]
+
+The script collects every `ldr`/`ldur`/`ldrsw` at `+0x34`/`+0x38` and every
+`ldp` starting at `+0x30`/`+0x34` (a pair covers the two fields), then:
+
+- drops pre-indexed loads (`ldr x8,[x16,#0x38]!`) — these are vtable /
+  method-pointer fetches (`ldr x16,[x0]; autda; ldr x8,[x16,#0x38]!; blraa`),
+  not plane field reads;
+- drops stack-relative loads (`[sp,#0x30]`, `[x29,…]`);
+- for each destination register, walks at most 8 instructions forward and
+  flags the load if the register feeds `mul`/`madd`/`msub`/`lsl`/`add`/`sub`/
+  `umull`/`smull`/`adds`; the window closes at any call (`bl`, `blr`,
+  `blraa`, …) or branch/return, so register reuse after a call is not counted
+  as a consumer.
+
+False positives found while building the script, and why they were excluded:
+
+- `0x9c72f8c`, `0x9c7b3b0` — `ldr x8,[x16,#0x38]!` immediately followed by
+  `blraa x8` (virtual dispatch), with the later `add x8,x8,#imm` being a
+  fresh string-address computation.
+- `0x9c40a94` — `ldr w9,[x0,#0x30]; add w3,w9,#1`; `+0x30` is a different
+  plane field (`str w8,[x26,#0x30]` at `0x9c42b70`), not either wrapped field.
+- `0x9c42d40` — `ldr x12,[sp,#0x30]`, a local.
+
+### 3. Result [O]
+
+```
+$ /usr/bin/python3 lab/kc/plane_region_consumers.py
+__TEXT_EXEC 0xfffffff009c3b890..0xfffffff009c707ec (0x34f5c bytes) -> 54231 instructions
+region-field loads: 86
+loads whose value feeds arithmetic: 1
+  0xfffffff009c42e68  ldr w9, [x26, #0x34]  ; +0x34 (w9)  -> add w11, w9, w8
+only the validator consumes the fields: True
+```
+
+(exit 0). The single arithmetic consumer is the §173 validator: the `add
+w11,w9,w8` that produces the 32-bit-truncated product. No other instruction
+in the kext uses `+0x34`/`+0x38` in an add/mul/shift/index context.
+
+### 4. Interpretation [D]
+
+Within IOSurface.kext:
+
+- the two fields are written from the parsed request, validated (buggily) at
+  `0x9c42e80`, stored at `[plane+0x34]`/`[plane+0x38]`, and echoed to the
+  caller (the raw sel0 reply shows `headerPerSlice=0x40000000
+  dataPerSlice=0x4000`);
+- no mapping, locking, compression, row-address, plane-stride, or
+  offset-computation path derives an address or length from them.
+
+So the 32-bit wrap does not become an in-kext OOB through a *stored-field*
+consumer. It remains an input-validation defect plus an information echo.
+
+### 5. Scope / limits [O]
+
+- The audit is offset-based and limited to `__TEXT_EXEC` of
+  `com.apple.iokit.IOSurface`. A copy of the plane struct into another
+  structure, or a consumer in a different kext that reads the fields directly,
+  is outside this scan.
+- Other kexts normally consume plane geometry through IOSurface methods
+  (getters/vtable) rather than by reading `+0x34`/`+0x38`, so the next step in
+  that direction would be to enumerate the plane-geometry getters and audit
+  their callers, not to repeat this scan on other binaries.
+- The live accelerator paths already checked (AGX sel8 type 0x82, §173) size
+  the resource from the allocation, not the wrapped fields.
+
+Verdict: residual F1OOB consumer lead **CLOSED negative**. Reproducer:
+`lab/kc/plane_region_consumers.py` (exit 0 = negative).
