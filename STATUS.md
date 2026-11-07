@@ -7903,3 +7903,127 @@ in the delta is hardening.
 
 Artifacts: analysis in this entry; tools `lab/kc/semdiff.py`, `lab/kc/refs.py`,
 `lab/kc/disasm.py` (no new tool committed this pass).
+
+## 167 — IOSurface 112477 reclaim blocked at the allocator (source-proven); core-kernel A/B aligner reproduces §142; SPTM 27.2 Dekker/GAPF fix localised; WS-A depth-1 syscall dispatch followed and CLOSED (2026-11-07)
+
+This pass re-derived the §166 IOSurface 112477 verdict from XNU source instead of
+inference, independently re-ran the core-kernel `24A446↔24B119` function aligner,
+mined the previously-unmined SPTM firmware diff, and followed the top remaining
+WS-A static lead. Net result unchanged: **no app-reachable kernel write on
+24A446.**
+
+### 1. IOSurface 112477 — the fix is a `NotReady` flag; reclaim is blocked at `kalloc_type` [D]
+
+Fix-diff root cause (restated from §166, now with the object geometry): the 27.2
+insert guard reads a **byte flag at `client+0xf1`** (`ldrb w8,[x21] ; tbz w8,#0`)
+and returns `0xe00002d8` (`kIOReturnNotReady`) while it is clear; remove-by-client
+sets it, the surface path clears it. Client instance size **`0x148`**; typed view
+`0x807a100` name `site.IOSurfaceRootUserClient`, signature
+`12111112122212121111111111111128112122111` → `kt_zone_cfg` bucket **368**.
+
+Reclaim verdict from source. `lab/tmp_work/xnu-main/osfmk/kern/kalloc.c`:
+`kalloc_type_create_zones_fixed` / `kalloc_type_distribute_zone_for_type` /
+`kalloc_type_zones_for_type` partition the boot signature set across a *bounded*
+number of typed zones; typed views do **not** share the general data zone
+(`KHEAP_DATA`), which is a separate allocation path. The client signature occurs
+**once** in the whole 24A446 image (checked by byte search: `buf.count(sig)==1`;
+2,393 distinct digit signatures total). With one occurrence there is no other
+signature to cluster with it and no data-zone sibling, so the only allocation that
+can land on a freed client slot is **another IOSurface client** — i.e. same-type
+reuse, which leaves the stale registry node pointing at a valid object of the same
+shape (the §166 race runs benignly, which is exactly what the two `iosclirace`
+runs measured). **112477 is not a uid-501 controlled-reclaim write.** Even under a
+hypothetical cross-type reclaim there is no KASLR/ucred leak to aim the
+`[client+0xd8]` lock-pointer write (§162/§163.4: sel6 output has 0 kernel-range
+pointers; sel34 entitlement-walled). This closes the §166 re-opening.
+
+### 2. Independent core-kernel A/B function alignment — reproduces §142 [D]
+
+`lab/kc/kernel_func_align.py --min-bound 2` keys each `com.apple.kernel` function
+by its **mnemonic multiset** over exact `LC_FUNCTION_STARTS` boundaries (register
+names/immediates dropped, so relocation/struct-layout churn cannot masquerade as
+change) and reports pairs whose fixed side gained bound-like mnemonics. Result:
+**225 bound-gaining pairs**, dominated by BSD-net / skywalk / NECP / VM. Largest
+are pure inserts (`NECP_KERNEL_CONDITION_*`, 2827 insns; a 1577-insn net insert;
+igmp/mld `*_detach` additions at `0xa6083f4`/`0xa6e2580`). Every named **non-net**
+pair is cosmetic:
+
+| A | B | change | verdict |
+|---|---|---|---|
+| — | `0xa7ab58c` | memorystatus insert (78 insns) | new entitled-pmem validation, no store through user data |
+| `0xa2300e8` | `0xa27020c` | coalition.c, +`sxtb`/`b.ne` | error-path widening only |
+| `0xa7afbc0` | `0xa7f3694` | thread_call.c `mov w8,#0x71;tst` → `tst #0x7f` | constant-fold refactor; the `NULL call in %s` panic string is present in **both** A and B (not added) |
+
+This is the same conclusion as §142 by an independent method: the 27.2
+`com.apple.kernel` delta is an **additive net/VM/NECP validation pass**, with no
+app-reachable core-kernel store. The remaining "write kernel memory" rows
+(84495/112474) are still **not localisable** from the stripped image — the
+aligner's 497 change candidates (`kext_delta_scan_kernel.json`, 20799→20824 fns)
+resolve to net/VM or cosmetic core changes only.
+
+### 3. Multicast UAF — typed-alloc, same blocker [D]
+
+`in_multi_alloc`/`in6_multi_alloc` (`bsd/netinet/in_mcast.c:3330`,
+`bsd/netinet6/in6_mcast.c:3188`) use `kalloc_type(struct in_multi,…)` /
+`kalloc_type(struct in6_multi,…)`. The deferred-release `inm_in_nrele` list
+(`igmp_append_relq`/`igmp_flush_relq`) therefore operates on a typed zone with the
+same no-cross-type-reclaim property as §1, reinforcing §166.4's closure.
+
+### 4. SPTM 27.0.1↔27.2 fix localised — already-known class, reachability unchanged [O/D]
+
+The SPTM firmware diff (`results/deep_diff/sptm_27.0.1_vs_27.2rel/`) was recorded
+but not previously localised. New-only strings:
+`VIOLATION_T8110_DART_UNGANG_GAPF_RACE`,
+`VIOLATION_NVME_ILLEGAL_HIBERNATION_QUEUE_LATCH`, and the diagnostic
+`%s: UAT Dekker gate acquisition timed out after %llu ns (spun for %llu cycles)` /
+`%s: UAT Dekker lock acquisition timed out …`, plus `uat_dekker_gate_lock`,
+`uat_dekkerlock_lock`, `dart_gapf_ungang_map`, `enforce_no_hib_latch`.
+
+New tool `lab/sptm_ref.py` (adrp+add / adrp+ldr / adr xref scan, `skipdata` on)
+resolves `uat_dekker_gate_lock` to 5 `__TEXT_EXEC` sites, all in the UAT/DART code
+`0x270ac004`–`0x270b0f34`, and `uat_dekkerlock_lock` to `0x270abebc`–`0x270ea724`.
+The containing function is `0xfffffff0270b0eb8` — the same address
+`sptm_analyze_delta.py` already pinned as **`gate_helper`**. So the 27.2 SPTM fix
+is: **add a bounded-spin Dekker gate (with ns/cycle timeout logging) around UAT
+page-table operations and add the T8110 DART unganged-GAPF race check.** The
+`uat_sync_outer_tlb_sapt_flush` / `VIOLATION_*_RACE` strings were already on record
+(`results/ipsw_rea_root_hunt_2026-11-04.md`); this pass only fixes their address.
+Reachability is unchanged: the SPTM path is driven *from the guest*, which per
+`docs/OPERATIONAL_TRUTH.md` requires kern rw first, and the device campaigns got 0
+structured hits — the fix is real, its app-reachable trigger is not established.
+
+### 5. WS-A top static lead followed — depth-1 syscall struct-table dispatch, CLOSED [D]
+
+WS-A §4.2B ranked `kernel` site `0xfffffff00a79db24` (`blraa x8,x17`) as the
+shallowest unfollowed indirect dispatch (one call from a syscall root). Disassembly
+shows a **signed selector** used unclamped as an entry index:
+
+```
+0xfffffff00a79daf4  ldrsw  x8, [x19, #0xb8]          ; signed 32-bit selector
+0xfffffff00a79dafc  add    x9, x9, #0xf48           ; table base 0xad43f48
+0xfffffff00a79db00  add    x10, x9, x8, lsl #6      ; entry = base + sel*64
+0xfffffff00a79db14  ldr    x8, [x10, #0x28]         ; fn ptr
+0xfffffff00a79db24  blraa  x8, x17
+```
+
+The field is written inside the same function (`str w21,[x19,#0xb8]` @
+`0x…e594`). The decisive test: the 24B119 counterpart is at **`0xfffffff00a7e11dc`**
+(found by exact byte match of the dispatch prologue) and is **structurally
+identical** — same `ldrsw [x19,#0xb8]`, same `*64`, same table walk, **no clamp
+added**. A real OOB index would have gained a `cmp/b.hi` guard in the fix. It did
+not, so `+0xb8` is bounded by construction (an internal enum), not attacker OOB.
+**Lead CLOSED negative.**
+
+### 6. Verdict + residual [D]
+
+No kernel write. This pass adds three source-backed closures (112477 reclaim,
+multicast typed alloc, WS-A depth-1 dispatch) and one localisation (SPTM 27.2
+Dekker/GAPF fix → `gate_helper 0x270b0eb8`); it re-derives §142 independently. All
+five mach-o entry classes remain closed; the SPTM race is real but not
+app-drivable without kern rw; 84495/112474 remain unlocalisable from the stripped
+core kernel. The single surviving *unlocalised* class is the WS-A
+`mutable_global` runtime-installed function-pointer slots (§163.4.2E), which
+require a live kprobe/LLDB capture the harness cannot perform from uid 501.
+
+Artifacts: `results/core_kernel_align_2026-11-07.{txt,json}` (225 pairs, strings);
+tools `lab/sptm_ref.py` (SPTM xref), `lab/sptm_dump.py` (SPTM VA disasm).

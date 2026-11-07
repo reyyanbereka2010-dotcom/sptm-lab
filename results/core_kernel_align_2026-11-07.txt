@@ -1,0 +1,1214 @@
+pairs passing filter: 225
+
+insert       -> B 0xfffffff00a5511c0   0->2827 insns   bound_gain 589
+   added: adrp+358 add+353 mov+295 ldr+213 bl+169 stp+155 stur+147 cmp+134
+   | NECP_KERNEL_CONDITION_APP_ID
+   | SOCKET
+   | necp_socket_check_policy
+   | %s: DATA-TRACE <%s %llx>: ------ %smatching <%s> <value (%d / 0x%X) (%d / 0x%X) (%d / 0x%X) input (%d / 0x%X) (%d / 0x%X) (%d / 0x
+   | <n/a>
+   | NECP_KERNEL_CONDITION_SIGNING_IDENTIFIER
+
+insert       -> B 0xfffffff00a953164   0->1577 insns   bound_gain 445
+   added: movk+242 mov+240 ldr+222 cmp+197 b.ne+79 ldp+72 b.lo+60 b+55
+
+insert       -> B 0xfffffff00a5f6b00   0->366 insns   bound_gain 88
+   added: mov+78 add+37 ldr+37 cmp+32 bl+30 adrp+25 b.ne+16 b+13
+   | igi != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet/igmp.c
+
+insert       -> B 0xfffffff00a59d8b0   0->404 insns   bound_gain 85
+   added: mov+93 ldr+54 add+32 cbz+26 bl+22 str+21 cmp+21 b+18
+   | pf.c
+   | pf_route: invalid parameters @%s:%d
+
+insert       -> B 0xfffffff00a520bfc   0->613 insns   bound_gain 75
+   added: add+78 adrp+77 mov+74 ldr+49 stur+36 stp+29 bl+26 cmp+25
+   | if_ports_used_match_pkt
+   | %s: called PKT_F_WAKE_PKT not set from %s
+   | if_ports_used_match_pkt: receive interface is NULL
+   | %s: unexpected protocol family %u from %s
+   | %s: unexpected wake fragment from %s
+   | defer ESP matching
+
+insert       -> B 0xfffffff00aa9f87c   0->177 insns   bound_gain 52
+   added: ldr+30 mov+19 cmp+17 b+15 stp+14 ccmp+12 ldp+10 b.ne+10
+
+insert       -> B 0xfffffff00a57e178   0->231 insns   bound_gain 49
+   added: mov+40 add+28 ldr+28 bl+19 stp+14 cbz+14 b+11 cmp+11
+
+insert       -> B 0xfffffff00a520168   0->252 insns   bound_gain 48
+   added: add+32 mov+30 ldr+24 adrp+18 cmp+18 ldrh+17 bl+17 b+15
+   | net_port_info_match_npi
+   | net_port_info_find_match %s check on delegated %s
+   | wake packet no match
+   | net_port_info_find_match: max delegation depth %u exceeded for %s
+   | wake packet match
+   | lock_rw_old.c
+
+insert       -> B 0xfffffff00a964868   0->210 insns   bound_gain 44
+   added: mov+34 ldr+30 movk+26 cmp+18 ldp+13 stur+10 add+9 b.ne+8
+
+insert       -> B 0xfffffff00a4e1ecc   0->249 insns   bound_gain 43
+   added: mov+37 add+30 ldr+24 bl+16 str+16 stp+14 cmp+13 adrp+11
+   | *proto_family == PF_INET6
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/dlil_subr.c
+   | (m->m_flags & M_PKTHDR) != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_pbuf.c
+
+replace A 0xfffffff00a51f4f4 -> B 0xfffffff00a5608e0   248->448 insns   bound_gain 43
+   added: mov+69 add+22 ldr+20 cmp+18 adrp+10 b+10 b.lo+9 str+7
+   | necp_set_socket_resolver_signature_from_parameters
+   | %s: Invalid TLV length (%u) 
+
+insert       -> B 0xfffffff00a33c2a8   0->236 insns   bound_gain 40
+   added: mov+37 ldr+33 add+18 bl+15 adrp+15 cmp+14 b+10 movk+8
+
+replace A 0xfffffff00a4bf3f0 -> B 0xfffffff00a5004e0   639->741 insns   bound_gain 39
+   added: cmp+17 add+14 mov+11 ldrb+7 adrp+5 bl+5 cbz+5 b.hi+5
+   | rt_setgate
+   | %s: rejecting AF_LINK gateway on index %u with unusable link address (nlen %u, alen %u, sdl_len %u) 
+   | route.c
+   | sin_get_ifscope
+   | %s: bad sockaddr_in %p @%s:%d
+   | sin6_get_ifscope
+
+insert       -> B 0xfffffff00a4e1b14   0->238 insns   bound_gain 37
+   added: mov+34 add+32 str+28 ldr+22 stp+15 adrp+12 cmp+11 bl+10
+   | *proto_family == PF_INET
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/dlil_subr.c
+   | (m->m_flags & M_PKTHDR) != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_pbuf.c
+
+replace A 0xfffffff00a74b788 -> B 0xfffffff00a78ed88   875->895 insns   bound_gain 34
+   added: ldr+14 mov+10 cbz+8 tbz+8 cbnz+7 adrp+3 tst+3 tbnz+3
+
+insert       -> B 0xfffffff00a3f9844   0->104 insns   bound_gain 32
+   added: add+15 ldr+10 mov+9 cmp+9 b.eq+8 eor+5 tst+5 movk+5
+
+insert       -> B 0xfffffff00aabe76c   0->148 insns   bound_gain 32
+   added: mov+27 ldr+16 cmp+8 bl+8 add+7 b.ne+7 b+7 stp+6
+
+insert       -> B 0xfffffff00a520558   0->425 insns   bound_gain 30
+   added: stur+46 add+45 mov+43 adrp+43 stp+40 ldrb+36 ldp+25 str+23
+   | %02X%02X%02X%02X-%02X%02X-%02X%02X-%02X%02X-%02X%02X%02X%02X%02X%02X
+   | deliver_attributed_wake_packet_event
+   | %s: kev_post_msg() failed with error %d for wake uuid %s
+   | already notified attributed wake packet
+   | lock_rw_old.c
+   | lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d
+
+replace A 0xfffffff00a6ca574 -> B 0xfffffff00a70d518   583->711 insns   bound_gain 29
+   added: mov+22 ldr+20 add+15 bl+11 cmp+10 str+8 cbz+7 b+7
+   | in6_tmpifadd: failed to find a unique random IFID 
+   | in6_tmpifadd
+   | %s: failed to add address. err=%d 
+   | newia != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/nd6_rtr.c
+   | in6_tmpifadd: no public address 
+
+replace A 0xfffffff00a2f1118 -> B 0xfffffff00a33151c   1029->1157 insns   bound_gain 24
+   added: mov+25 bl+19 add+15 ldr+14 str+12 cbz+12 cmp+5 b+5
+   | vm_object_internal.h
+   | vm_object_pl_req_begin(%p): overflow  @%s:%d
+   | vm_object_paging_begin(%p): overflow  @%s:%d
+   | memory_object.c
+   | vm_object_update: unexpected error 0x%x from vm_fault_page()  @%s:%d
+   | vm_object_paging_end(%p): underflow  @%s:%d
+
+replace A 0xfffffff00a33587c -> B 0xfffffff00a376390   2036->2152 insns   bound_gain 22
+   added: ldr+26 add+16 str+10 adrp+7 mov+7 sub+6 cmp+6 tst+5
+
+insert       -> B 0xfffffff00a954f94   0->97 insns   bound_gain 20
+   added: mov+18 ldr+15 movk+8 ldp+7 cmp+7 add+5 stp+4 adrp+4
+
+insert       -> B 0xfffffff00a5200d0   0->38 insns   bound_gain 18
+   added: cmp+6 ldrb+4 b.eq+4 and+4 ccmp+4 b.ne+2 ldrsb+2 cmn+2
+
+replace A 0xfffffff00a55a934 -> B 0xfffffff00a59c418   506->559 insns   bound_gain 18
+   added: add+10 ldr+8 cmp+8 stp+4 b.hi+4 bl+3 b.ne+2 strb+2
+
+insert       -> B 0xfffffff00a954e08   0->99 insns   bound_gain 18
+   added: mov+22 ldr+17 movk+7 ldp+7 cmp+6 add+5 stp+4 adrp+4
+
+replace A 0xfffffff00a30c7fc -> B 0xfffffff00a34d02c   395->449 insns   bound_gain 17
+   added: ldr+17 stur+6 add+5 str+5 tbnz+5 cmp+3 and+3 bl+3
+   | vm_map_remap
+   | %s: downgrading VM entry [%p, %p) from JIT to non-JIT
+
+replace A 0xfffffff00a81fbf0 -> B 0xfffffff00a863850   951->1067 insns   bound_gain 17
+   added: mov+21 add+20 adrp+20 stp+8 bl+8 b+8 ldr+6 cmp+5
+   | na_reject_channel
+   | SK[%u]: %-30s %s(%d) marked as non-permissive 
+   | proc_null
+   | __channel_sync
+   | SK[%u]: %-30s %s(%d): EINVAL: mode %u 
+   | SK[%u]: %-30s %s(%d): channel is non-permissive 
+
+insert       -> B 0xfffffff00a954c94   0->93 insns   bound_gain 17
+   added: mov+20 ldr+17 movk+7 cmp+6 ldp+5 add+4 adrp+4 stp+3
+
+insert       -> B 0xfffffff00a955118   0->92 insns   bound_gain 17
+   added: mov+20 ldr+16 movk+7 cmp+6 ldp+5 add+4 adrp+4 stp+3
+
+insert       -> B 0xfffffff00a955288   0->92 insns   bound_gain 17
+   added: mov+20 ldr+16 movk+7 cmp+6 ldp+5 add+4 adrp+4 stp+3
+
+insert       -> B 0xfffffff00aa3eca0   0->214 insns   bound_gain 17
+   added: mov+53 ldr+37 movk+29 autda+13 blraa+13 add+12 cbz+10 stp+6
+
+insert       -> B 0xfffffff00a4fc250   0->50 insns   bound_gain 16
+   added: cmp+8 mov+7 add+5 ret+3 ldrb+3 strh+3 b.lo+3 b.ls+2
+
+replace A 0xfffffff00a4dcad4 -> B 0xfffffff00a51dd84   263->287 insns   bound_gain 16
+   added: cmp+6 b.eq+4 and+4 b+2 cbz+2 ldrb+2 b.lt+2 ccmp+2
+   | if_ports_used_add_inpcb
+   | %s: ifindex %u too big
+   | %s: unexpected protocol %u for inp %p
+   | lock_rw_old.c
+   | lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d
+
+replace A 0xfffffff00a4dd620 -> B 0xfffffff00a51e930   262->286 insns   bound_gain 16
+   added: cmp+6 and+4 b.eq+4 b+2 ldrb+2 b.lt+2 ccmp+2 cset+2
+   | if_ports_used_add_flow_entry
+   | %s: ifindex %u too big
+   | %s: unexpected protocol %u for nfi %p
+   | lock_rw_old.c
+   | lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d
+
+insert       -> B 0xfffffff00a6083f4   0->119 insns   bound_gain 16
+   added: mov+17 add+16 adrp+14 ldr+12 stp+8 str+8 bl+6 cmp+5
+   | in_mcast.c
+   | in_multi_detach
+   | %s: inm=%p negative reqcnt @%s:%d
+   | %s: Attempt to detach an unattached record inm=%p @%s:%d
+   | %s: inm %p is already in trash list @%s:%d
+
+insert       -> B 0xfffffff00a6e2580   0->119 insns   bound_gain 16
+   added: mov+17 add+16 adrp+14 ldr+12 stp+8 str+8 bl+6 cmp+5
+   | in6_mcast.c
+   | in6_multi_detach
+   | %s: in6m=%p negative reqcnt @%s:%d
+   | %s: Attempt to detach an unattached record in6m=%p @%s:%d
+   | %s: in6m %p is already in trash list @%s:%d
+
+insert       -> B 0xfffffff00a70e15c   0->75 insns   bound_gain 16
+   added: mov+13 ldr+10 add+7 cbz+7 stp+5 ldp+5 adrp+4 bl+3
+
+replace A 0xfffffff00a6fa200 -> B 0xfffffff00a73d66c   85->200 insns   bound_gain 16
+   added: mov+31 add+14 ldr+14 bl+11 str+8 cmp+7 b.ne+5 b+5
+
+replace A 0xfffffff00a7a3c00 -> B 0xfffffff00a7e7590   64->132 insns   bound_gain 16
+   added: ldr+11 mov+9 adrp+6 cmp+6 b+5 add+4 cbz+3 bl+3
+   | tty_ptmx.c
+   | invalid knote %p detach, filter: %d @%s:%d
+
+insert       -> B 0xfffffff00a954b38   0->87 insns   bound_gain 16
+   added: mov+17 ldr+12 add+7 ldp+6 cmp+6 movk+5 stp+4 str+3
+
+insert       -> B 0xfffffff00a964d08   0->79 insns   bound_gain 16
+   added: ldr+14 mov+10 movk+7 add+6 cmp+6 ldp+5 stp+3 b.ne+3
+
+insert       -> B 0xfffffff00a337720   0->52 insns   bound_gain 15
+   added: mov+10 cbz+4 cmp+3 b.eq+3 ldrb+3 adrp+3 add+3 bl+3
+
+replace A 0xfffffff00a3d66b0 -> B 0xfffffff00a4174b4   2851->2928 insns   bound_gain 15
+   added: ldr+26 msr+26 tbz+4 cmp+3 add+2 mov+2 tbnz+2 tst+2
+   | 3B878185-AA62-4E1F-9DC9-D6799CBB6EBB
+
+insert       -> B 0xfffffff00a57e514   0->38 insns   bound_gain 15
+   added: ldr+10 mov+6 b.eq+5 cmp+4 cbz+3 cbnz+2 ret+2 b+2
+
+replace A 0xfffffff00a866d7c -> B 0xfffffff00a8aacac   1737->1817 insns   bound_gain 15
+   added: add+12 ldr+11 adrp+10 mov+9 cmp+5 bl+5 stp+4 b+4
+   | pkt_len >= cls_len
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/skywalk/nexus/flowswi
+   | af != AF_UNSPEC
+   | flow_pkt_classify
+   | SK[%u]: %-30s pkt_length %u l3_ip_len %u l3_ip_ver 0x%x l3_proto %u l4_sport %u l4_dport %u 
+   | SK[%u]: %-30s dropped; length (%u) exceeds MTU (%d)  proto_seg_sz %d 
+
+insert       -> B 0xfffffff00a964bb0   0->86 insns   bound_gain 15
+   added: mov+16 ldr+14 add+7 ldp+7 cmp+6 stp+4 movk+4 str+4
+
+replace A 0xfffffff00a549408 -> B 0xfffffff00a58adac   513->542 insns   bound_gain 14
+   added: cmp+6 mov+4 and+3 stp+2 add+2 b.ne+2 rev16+2 b.lo+2
+   | nat464_translate_proto
+   | %s translated to ICMP type: %d code: %d checksum: %#x  
+   | FALSE
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/nat464_utils.c
+   | D is not eligible for triggering
+   | gent UUID is not eligible for triggering
+
+insert       -> B 0xfffffff00a6c8ba4   0->70 insns   bound_gain 14
+   added: mov+21 ldr+8 bl+5 cmp+5 b.ne+5 add+4 b+4 stp+3
+
+insert       -> B 0xfffffff00a955598   0->72 insns   bound_gain 14
+   added: mov+15 ldr+11 ldp+6 cmp+5 stp+4 movk+4 add+3 adrp+3
+
+insert       -> B 0xfffffff00a9556b8   0->72 insns   bound_gain 14
+   added: mov+15 ldr+11 ldp+6 cmp+5 stp+4 movk+4 add+3 adrp+3
+
+insert       -> B 0xfffffff00a9557d8   0->72 insns   bound_gain 14
+   added: mov+14 ldr+12 ldp+6 cmp+5 stp+4 movk+4 add+3 adrp+3
+
+insert       -> B 0xfffffff00aa92e20   0->95 insns   bound_gain 14
+   added: mov+18 ldr+15 ldp+10 add+9 adrp+7 bl+6 cbz+6 stp+5
+
+insert       -> B 0xfffffff00aaba7b0   0->159 insns   bound_gain 14
+   added: adrp+28 mov+21 str+17 ldr+15 add+11 cmp+6 stp+4 lsl+4
+   | kern.compressor_pool_multiplier
+   | vm: configured segment limit would overflow slot mapping index, reducing to %d 
+
+insert       -> B 0xfffffff00a257fe4   0->51 insns   bound_gain 13
+   added: mov+13 cbz+7 ldr+6 movk+4 autda+4 cmp+3 adrp+2 b+2
+
+insert       -> B 0xfffffff00a33bf14   0->74 insns   bound_gain 13
+   added: mov+9 add+8 ldr+6 ldrh+5 and+5 adrp+5 bl+4 str+4
+   | vm_object_internal.h
+   | vm_object_paging_end(%p): underflow  @%s:%d
+
+insert       -> B 0xfffffff00a954a08   0->76 insns   bound_gain 13
+   added: mov+15 add+8 ldr+8 ldp+6 cmp+6 stp+5 stur+4 movk+3
+
+insert       -> B 0xfffffff00a955bd0   0->69 insns   bound_gain 13
+   added: mov+14 ldr+11 ldp+5 cmp+5 movk+4 stp+3 add+3 adrp+3
+
+insert       -> B 0xfffffff00a955f8c   0->69 insns   bound_gain 13
+   added: mov+14 ldr+11 ldp+5 cmp+5 movk+4 stp+3 add+3 adrp+3
+
+insert       -> B 0xfffffff00aa836d4   0->91 insns   bound_gain 12
+   added: mov+25 ldr+13 ldp+12 stp+6 adrp+6 cbz+6 add+5 b+5
+
+insert       -> B 0xfffffff00a383e0c   0->58 insns   bound_gain 11
+   added: mov+9 ldr+6 adrp+5 add+4 stp+3 movk+3 ldp+3 ldrb+2
+
+insert       -> B 0xfffffff00a712e68   0->79 insns   bound_gain 11
+   added: mov+16 add+11 ldp+9 ldr+6 bl+5 b+5 b.ne+4 stp+3
+
+insert       -> B 0xfffffff00a955998   0->53 insns   bound_gain 11
+   added: mov+9 ldr+6 ldp+5 cmp+5 add+4 stp+3 stur+3 movk+2
+
+insert       -> B 0xfffffff00aa42ec0   0->74 insns   bound_gain 11
+   added: mov+17 ldr+11 cbz+5 movk+5 add+4 blraa+4 stp+3 adrp+3
+
+replace A 0xfffffff00a2ff1dc -> B 0xfffffff00a33f968   219->250 insns   bound_gain 10
+   added: ldr+4 add+3 cmp+3 mov+2 ldrb+2 b+2 and+2 sub+1
+   | lock_rw.c
+   | panic: rw lock exclusive check done outside of kernel debugger @%s:%d
+   | vm_fault.c
+   | kdp_lightweight_fault called from outside of debugger context @%s:%d
+   | vm_entry_lock.c
+   | panic: kdp_vm_entry_lock_is_acquired_exclusive check done outside of kernel debugger @%s:%d
+
+replace A 0xfffffff00a42f958 -> B 0xfffffff00a470880   662->709 insns   bound_gain 10
+   added: mov+25 ldr+8 cmp+3 cbz+3 add+1 adrp+1 b.lo+1 b.eq+1
+   | com.apple.private.kernel.set-package-extensions
+   | fsctl_internal
+   | %s: proc %s[%d] uses FSIOC_SET_FSTYPENAME_OVERRIDE 
+   | mtmfs
+
+replace A 0xfffffff00a50ba38 -> B 0xfffffff00a54cd7c   2265->2332 insns   bound_gain 10
+   added: stp+23 ldr+14 ldp+13 add+10 mov+9 adrp+7 strb+4 bl+4
+   | EXAMINING
+   | SOCKET
+   | necp_socket_find_policy_match_with_info_locked
+   | %s: DATA-TRACE <%s %llx>: %s - policy id=%d session_order=%d policy_order=%d result=%s (cond_policy_id %d) (skip_session_order %d 
+   | com.apple.private.necp.drop_all_bypass
+   | SKIPPING POLICY
+
+replace A 0xfffffff00a512db8 -> B 0xfffffff00a55417c   1846->1872 insns   bound_gain 10
+   added: cbz+5 mov+5 bl+5 ldr+3 tbnz+2 adrp+1 ldrb+1 cmp+1
+   | START
+   | SOCKET - INP UPDATE
+   | necp_socket_find_policy_match
+   | %s: DATA-TRACE: Socket Policy - INP UPDATE - RESULT - CACHED <MATCHED>: %p (BoundInterface %d Proto %d) Policy %d Result %d Parame
+   | RESULT - Loopback PASS
+   | %s: DATA-TRACE: Socket Policy: <so %llx> (BoundInterface %d Proto %d) Dropping packet because agent is not active 
+
+replace A 0xfffffff00a52d904 -> B 0xfffffff00a56f094   492->557 insns   bound_gain 10
+   added: ldr+14 add+10 mov+10 bl+6 b+5 cmp+4 b.ne+4 str+3
+   | necp_client_request_nexus
+   | %s: necp_client_request_nexus copyin client_id error (%d) 
+   | %s: Request nexus error (%d) 
+   | %s: <pid %d> Disallow request nexus with flow divert result 
+   | %s: necp_client_request_nexus process not found for pid %d error (%d) 
+   | __TEXT
+
+insert       -> B 0xfffffff00a7ab58c   0->78 insns   bound_gain 10
+   added: adrp+16 add+8 ldr+8 mov+7 str+5 cmn+4 b+4 stp+3
+   | memorystatus: Invalid value (%d) for entitled_max_task_pmem. Disabling entitled memory limits 
+   | memorystatus: Entitled developer limit (%d MB) must be ≥ entitled task limit (%d MB) 
+   | memorystatus: Invalid value (%d) for entitled_max_developer_task_pmem. Disabling. 
+
+replace A 0xfffffff00a333a34 -> B 0xfffffff00a374388   43->94 insns   bound_gain 9
+   added: movk+7 ldr+6 mov+5 adrp+5 add+4 eor+4 sub+2 and+2
+   | lock_ticket.c
+   | panic: ticket lock acquired check done outside of kernel debugger @%s:%d
+
+replace A 0xfffffff00a333b94 -> B 0xfffffff00a3745b4   41->92 insns   bound_gain 9
+   added: movk+7 ldr+6 mov+5 adrp+5 add+4 eor+4 sub+2 and+2
+   | lock_ticket.c
+   | panic: ticket lock acquired check done outside of kernel debugger @%s:%d
+
+replace A 0xfffffff00a3aa454 -> B 0xfffffff00a3eb054   1541->1549 insns   bound_gain 9
+   added: adrp+6 cbnz+6 add+4 ldr+4 stp+3 subs+2 bl+2 str+1
+   | __PRELINK_TEXT
+   | __PLK_DATA_CONST
+   | __PLK_TEXT_EXEC
+   | __TEXT
+   | __DATA_CONST
+   | __TEXT_EXEC
+
+replace A 0xfffffff00a4647d8 -> B 0xfffffff00a4a58bc   186->230 insns   bound_gain 9
+   added: mov+11 add+8 ldr+6 b.ne+4 b+4 bl+3 cmp+3 casa+2
+   | bpfdetach
+   | %s: %s
+   | bpf.c
+   | bpf_release_d
+   | %s: %p BPF_DETACHED not set @%s:%d
+
+replace A 0xfffffff00a4d1154 -> B 0xfffffff00a5123d0   956->966 insns   bound_gain 9
+   added: ldr+8 str+6 stp+3 cmp+3 cbz+2 b+2 b.ne+2 brk+2
+   | nstat_ifnet_report_lim_stats
+   | %s - Reporting LIM stats for ifindex %u
+   | ts_event
+   | lock_rw_old.c
+   | lck_rw_unlock_exclusive(): lock %p held in mode: %d @%s:%d
+
+insert       -> B 0xfffffff00a550df8   0->27 insns   bound_gain 9
+   added: adrp+4 cmp+3 ccmp+3 ldr+2 add+2 ldp+2 cset+2 bti+1
+
+replace A 0xfffffff00a596d9c -> B 0xfffffff00a5d9090   595->621 insns   bound_gain 9
+   added: ldr+3 ldrb+3 add+2 mov+2 tst+2 bl+2 b+2 cbnz+2
+   | cfil_service_inject_queue
+   | %s:%d CFIL: SERVICE INJECT-Q: <so %llx> outgoing %d queue len %llu 
+   | %s:%d CFIL: SERVICE INJECT-Q: <so %llx> data %llx datalen %u (mbcnt %u) 
+   | CFIL: Error: sosend_reinject() failed
+   | %s:%d CFIL: sosend() failed %d 
+   | %s:%d CFIL: SERVICE INJECT-Q: <so %llx> injected %d 
+
+replace A 0xfffffff00a5c425c -> B 0xfffffff00a606e54   625->681 insns   bound_gain 9
+   added: mov+14 bl+9 add+7 adrp+5 ldr+4 b+4 cmp+3 b.ne+3
+   | (inm->inm_debug & (IFD_ATTACHED | IFD_TRASHED)) == IFD_ATTACHED
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet/in_mcast.c
+   | !lastref || (!(inm->inm_debug & IFD_ATTACHED) && inm->inm_reqcnt == 0)
+   | ifma->ifma_addr != NULL
+   | ifma->ifma_addr->sa_family == AF_INET
+   | inm->inm_ifma == ifma
+
+replace A 0xfffffff00a69e48c -> B 0xfffffff00a6e0fd0   663->719 insns   bound_gain 9
+   added: mov+14 bl+9 add+7 adrp+5 ldr+4 b+4 cmp+3 b.ne+3
+   | (inm->in6m_debug & (IFD_ATTACHED | IFD_TRASHED)) == IFD_ATTACHED
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/in6_mcast.c
+   | IN6_IS_ADDR_MULTICAST(mcaddr)
+   | mcaddr->s6_addr16[1] != 0
+   | !lastref || (!(inm->in6m_debug & IFD_ATTACHED) && inm->in6m_reqcnt == 0)
+   | ifma->ifma_addr != NULL
+
+insert       -> B 0xfffffff00a7ab4e4   0->42 insns   bound_gain 9
+   added: ldr+5 bl+5 add+4 mov+4 adrp+3 str+3 cmp+3 stp+2
+
+insert       -> B 0xfffffff00a9558f8   0->40 insns   bound_gain 9
+   added: ldr+6 mov+5 ldp+4 cmp+4 stur+3 stp+2 add+2 str+2
+
+insert       -> B 0xfffffff00a955a6c   0->39 insns   bound_gain 9
+   added: ldr+6 mov+5 ldp+4 cmp+4 stur+3 stp+2 str+2 b.ne+2
+
+insert       -> B 0xfffffff00a955b08   0->50 insns   bound_gain 9
+   added: mov+7 ldr+7 ldp+4 cmp+4 stur+4 stp+3 add+3 movk+2
+
+insert       -> B 0xfffffff00a955ce4   0->41 insns   bound_gain 9
+   added: ldr+7 mov+6 ldp+4 cmp+4 stur+3 stp+2 str+2 b.ne+2
+
+insert       -> B 0xfffffff00a955d88   0->41 insns   bound_gain 9
+   added: ldr+7 mov+6 ldp+4 cmp+4 stur+3 stp+2 str+2 b.ne+2
+
+insert       -> B 0xfffffff00a955e2c   0->41 insns   bound_gain 9
+   added: ldr+6 mov+5 ldp+4 cmp+4 stur+3 stp+2 and+2 str+2
+
+insert       -> B 0xfffffff00a955ed0   0->47 insns   bound_gain 9
+   added: mov+8 ldr+8 ldp+4 cmp+4 str+3 stur+3 stp+2 add+2
+
+replace A 0xfffffff00a3299e4 -> B 0xfffffff00a36a324   567->575 insns   bound_gain 8
+   added: ldr+8 cmp+4 adrp+4 b.ne+2 b.eq+2 bl+2 stp+1 ldp+1
+
+replace A 0xfffffff00a4baeac -> B 0xfffffff00a4fbe90   171->188 insns   bound_gain 8
+   added: add+3 cmp+3 b.hi+3 mov+2 ldrb+2 sub+1 b.ls+1 bl+1
+   | buf != NULL && buflen >= sizeof(*ss)
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/route.c
+   | buflen >= sa->sa_len
+   | size <= sdl->sdl_alen
+
+replace A 0xfffffff00a5852dc -> B 0xfffffff00a5c71d4   543->592 insns   bound_gain 8
+   added: mov+25 stp+7 cmp+4 adds+4 cset+3 b+3 add+2 adrp+2
+   | pktap_build_mbuf_header
+   | %s:%d unknown if_type %u for %s
+
+replace A 0xfffffff00a5b2330 -> B 0xfffffff00a5f468c   198->240 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 str+2 adrp+2 bl+2
+   | igmp_domifdetach
+   | %s: called for ifp %s 
+   | igmp.c
+   | igi_delete
+   | %s: igmp_ifinfo not found for ifp %p(%s) @%s:%d
+   | opnet
+
+replace A 0xfffffff00a5b297c -> B 0xfffffff00a5f4dbc   235->281 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 ldp+3 str+2 cmp+2
+   | igi_remref
+   | %s: freeing igmp_ifinfo for ifp %s 
+   | _inm->inm_in_dtle == true
+   | _dtlecnt != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet/igmp.c
+   | igmp.c
+
+replace A 0xfffffff00a5b5438 -> B 0xfffffff00a5f7efc   1298->1340 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 adrp+2 str+2 bl+2
+   | igmp_v1v2_process_querier_timers
+   | %s: transition from v%d->v%d on %s 
+   | igmp_v3_merge_state_changes
+   | %s: outbound queue full on %s 
+   | __DATA_CONST
+   | _inm->inm_in_dtle == true
+
+replace A 0xfffffff00a698a6c -> B 0xfffffff00a6db558   1554->1566 insns   bound_gain 8
+   added: cbz+3 ldp+3 cbnz+2 b.eq+2 and+2 stp+1 add+1 sub+1
+   | in6_selectsrc_core
+   | %s:%d in src %s dst %s ifp %s 
+   | %s:%d CLAT46: NEXT ia %s address on ifp1 %s skipped as it is not reserved for CLAT46 
+   | %s:%d NEXT ia %s ifp1 %s address is not on outgoing interface 
+   | %s:%d NEXT ia %s ifp1 %s ia6_flags 0x%x 
+   | %s:%d NEXT ia %s ifp1 %s odstzone %d != dstzone %d 
+
+replace A 0xfffffff00a6a9010 -> B 0xfffffff00a6ebc48   1176->1218 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 adrp+2 str+2 bl+2
+   | %s: transition from v%d -> v%d on %s 
+   | mld_v1_process_querier_timers
+   | mld_v2_merge_state_changes
+   | %s: outbound queue full
+   | __DATA_CONST
+   | _in6m->in6m_in_dtle == true
+
+replace A 0xfffffff00a6ab4f0 -> B 0xfffffff00a6ee1d0   235->281 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 ldp+3 str+2 cmp+2
+   | mli_remref
+   | %s: freeing mld_ifinfo for ifp %s 
+   | _in6m->in6m_in_dtle == true
+   | _dtlecnt != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/mld6.c
+   | mld6.c
+
+replace A 0xfffffff00a6ad1a0 -> B 0xfffffff00a6eff74   202->244 insns   bound_gain 8
+   added: mov+8 add+5 ldr+4 b+4 b.ne+3 str+2 adrp+2 bl+2
+   | mld_domifdetach
+   | %s: called for ifp %s 
+   | mld6.c
+   | mli_delete
+   | %s: mld_ifinfo not found for ifp %p(%s) @%s:%d
+   | s:%d
+
+replace A 0xfffffff00a7a38a0 -> B 0xfffffff00a7e6f9c   48->92 insns   bound_gain 8
+   added: mov+8 ldr+7 adrp+5 b+4 add+3 cmp+3 bl+2 b.ne+2
+
+replace A 0xfffffff00a7a3ac8 -> B 0xfffffff00a7e7278   52->96 insns   bound_gain 8
+   added: mov+8 ldr+7 adrp+5 b+4 add+3 cmp+3 bl+2 b.ne+2
+
+replace A 0xfffffff00a7a3b98 -> B 0xfffffff00a7e73f8   26->102 insns   bound_gain 8
+   added: mov+20 ldr+7 add+6 ldp+6 b+5 adrp+5 stp+3 cmp+3
+
+insert       -> B 0xfffffff00a296c9c   0->38 insns   bound_gain 7
+   added: add+5 mov+5 cmp+3 ldr+3 b+3 stp+3 b.ne+2 ldrh+2
+   | mpsc_queue.c
+   | mpsc_queue[%p]: invalid kind (%d) @%s:%d
+
+replace A 0xfffffff00a214eac -> B 0xfffffff00a254ed4   78->99 insns   bound_gain 6
+   added: add+3 cbz+2 ubfiz+2 and+2 adrp+2 brk+2 tst+1 b.eq+1
+
+replace A 0xfffffff00a214fe4 -> B 0xfffffff00a255060   27->48 insns   bound_gain 6
+   added: add+4 cbz+2 and+2 adrp+2 brk+2 mov+1 movk+1 ubfiz+1
+
+insert       -> B 0xfffffff00a33c1ac   0->63 insns   bound_gain 6
+   added: mov+16 add+7 ldr+5 stp+5 bl+5 ldp+5 adrp+3 cbz+2
+
+replace A 0xfffffff00a4617c8 -> B 0xfffffff00a4a286c   689->702 insns   bound_gain 6
+   added: add+10 mov+8 adrp+6 bl+5 b+4 ldrb+3 stp+2 cmp+2
+   | bpf_setup
+   | %s: uuids not found error %d
+   | %s: processes not matching error %d
+   | %s: source and destination are the same device error %d
+   | %s: d_to detach pending error %d
+   | %s: d_from detach pending error %d
+
+replace A 0xfffffff00a52a0dc -> B 0xfffffff00a56b814   1055->1077 insns   bound_gain 6
+   added: add+7 ldrb+2 cbz+2 mov+2 b+2 orr+2 cbnz+2 cmp+1
+   | NECP client observers with push enabled may not add their own clients
+   | necp_client_add
+   | %s: %s 
+   | necp_client_add cannot add more clients
+   | %s: necp_client_add parameters copyin error (%d) 
+   | com.apple.private.network.lpw_capable
+
+replace A 0xfffffff00a564b08 -> B 0xfffffff00a5a6834   281->301 insns   bound_gain 6
+   added: mov+5 cmp+3 ldr+2 cbz+2 cinc+2 add+1 str+1 b.ne+1
+   | m->m_flags & M_PKTHDR
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/ip6_output.c
+   | pf.c
+   | pf_route6: invalid parameters @%s:%d
+
+replace A 0xfffffff00a5bd8c8 -> B 0xfffffff00a60042c   156->191 insns   bound_gain 6
+   added: mov+9 add+4 ldr+4 bl+4 str+2 cmp+2 b.ne+2 b+2
+   | ifp != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet/in.c
+
+replace A 0xfffffff00a63a1ac -> B 0xfffffff00a67ce64   252->269 insns   bound_gain 6
+   added: add+4 mov+3 cmp+3 b.hs+3 adrp+2 bl+2 str+1
+   | (%u): trying ctl_enqueuembuf again 
+   | low_divert_handle_connect_result: (so) is NULL 
+   | (%u): flow_divert_kctl_rcvd: ctl_enqueuembuf returned an error: %d 
+
+replace A 0xfffffff00a63b4f0 -> B 0xfffffff00a67e1f0   212->229 insns   bound_gain 6
+   added: add+4 cmp+3 b.hs+3 mov+2 bl+2 str+2 adrp+1 ldr+1
+   | (%u): flow_divert_packet_init failed: %d, cannot send flow states 
+   | (%u): flow_divert_handle_flow_states_request: group send queue is not empty 
+   | (%u): flow_divert_handle_flow_states_request started with ctl_unit %d 
+   | (%u): Failed to add a flow state: %d 
+
+replace A 0xfffffff00a6912dc -> B 0xfffffff00a6d3d30   3133->3177 insns   bound_gain 6
+   added: ldr+22 mov+9 str+9 cbnz+2 tbnz+2 b.ne+2 bl+1 ldadd+1
+   | m0->m_flags & M_PKTHDR
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/ip6_output.c
+   | -NULL pr_domain! @%s:%d
+   | t domain
+   | ip6_output_list
+   | %{public}s:%d pid %d (%{public}s) is unable to transmit packets on %{public}s 
+
+replace A 0xfffffff00a69a40c -> B 0xfffffff00a6dcf28   302->312 insns   bound_gain 6
+   added: cbz+3 mov+2 ldrb+2 b.eq+2 ldr+1 tbnz+1 b+1 ands+1
+   | ifp != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/in6_src.c
+   | sifp != NULL
+
+replace A 0xfffffff00a818ec4 -> B 0xfffffff00a85cabc   218->237 insns   bound_gain 6
+   added: mov+8 add+2 cmp+2 cbz+2 casl+2 b.eq+2 ldp+2 stp+1
+   | proc_null
+   | kern_channel_defunct
+   | SK[%u]: %-30s %s(%d) ch 0x%p flags 0x%x 
+
+replace A 0xfffffff00a85d5ec -> B 0xfffffff00a8a1428   218->279 insns   bound_gain 6
+   added: add+12 str+9 adrp+8 mov+7 ldr+6 stp+3 cmp+3 b+3
+   | tx_lookup_flow
+   | SK[%u]: %-30s pkt flow id %s != flow id %s, %s 
+   | SK[%u]: %-30s Tx flow port %d != channel port %d, %s 
+   | SK[%u]: %-30s Tx flow torn down %s 
+   | SK[%u]: %-30s Tx not allowed for this flow 
+   | SK[%u]: %-30s Tx not allowed for this flow %s 
+
+replace A 0xfffffff00a890fb4 -> B 0xfffffff00a8d4d9c   294->294 insns   bound_gain 6
+   added: str+5 b.ne+2 mov+1 ldr+1 and+1 ldrb+1 tst+1 csel+1
+   | netif_filter_na_txsync
+   | SK[%u]: %-30s packet got dropped by internalize 
+   | SK[%u]: %-30s dropped zero length packet 
+   | SK[%u]: %-30s dropped packet injected on ring %u whose wrap flag does not match the ring direction: pkt_pflags 0x%llx 
+   | err == 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/skywalk/nexus/netif/n
+
+replace A 0xfffffff00a896910 -> B 0xfffffff00a8da6b8   56->113 insns   bound_gain 6
+   added: ldr+11 mov+8 adrp+8 str+7 add+6 stp+3 b+2 bl+2
+   | SK[%u]: %-30s filter packet is not packet-wrapped: pkt_pflags 0x%llx 
+   | nx_netif_filter_pkt_to_pkt
+   | (flags & (NETIF_CONVERT_TX | NETIF_CONVERT_RX)) != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/skywalk/nexus/netif/n
+   | (flags & (NETIF_CONVERT_TX | NETIF_CONVERT_RX)) != (NETIF_CONVERT_TX | NETIF_CONVERT_RX)
+
+replace A 0xfffffff00a9ebac8 -> B 0xfffffff00aa2fbd4   370->421 insns   bound_gain 6
+   added: ldr+14 mov+12 movk+4 add+3 cmp+3 b+3 autda+2 blraa+2
+   | com.apple.private.driverkit.allows-publish
+   | IODriverKitPublishEntitlementsKey
+   | DK: %s-0x%qx: subscriber entitlements check failed 
+   | DK: %s-0x%qx: publisher entitlements check failed 
+   | The range of valid memory is too large to be represented by this type, or [begin, end) is not a well-formed range
+   | This bounded_ptr is pointing to memory outside of what can be represented by a native pointer.
+
+replace A 0xfffffff00a9ec2bc -> B 0xfffffff00aa30494   177->228 insns   bound_gain 6
+   added: ldr+13 mov+11 b+4 movk+4 add+3 cmp+3 b.ne+3 bl+3
+   | The range of valid memory is too large to be represented by this type, or [begin, end) is not a well-formed range
+   | bounded_ptr<T>::operator*: Dereferencing this pointer would access memory outside of the bounds set originally
+
+replace A 0xfffffff00a239100 -> B 0xfffffff00a2793dc   75->93 insns   bound_gain 5
+   added: add+4 adrp+4 mov+3 cmp+2 bl+2 stp+1 b.hs+1 b.ne+1
+   | Memory error logging started 
+   | host.c
+   | attempted to set invalid special port %d @%s:%d
+
+replace A 0xfffffff00a23d018 -> B 0xfffffff00a27d270   203->218 insns   bound_gain 5
+   added: add+3 mov+3 ldr+2 cbz+2 b+2 b.ls+2 sub+1 str+1
+
+replace A 0xfffffff00a3f50fc -> B 0xfffffff00a435f10   1367->1377 insns   bound_gain 5
+   added: ldr+15 tbnz+2 str+1 cmp+1 b.ne+1 ccmp+1
+   | cluster_io
+   | vfs_cluster.c
+   | BUSY bp found in cluster_io @%s:%d
+   | Vector UPLs should not take this code-path @%s:%d
+   | vm_param.h
+   | overflow detected @%s:%d
+
+insert       -> B 0xfffffff00a481830   0->22 insns   bound_gain 5
+   added: ldr+4 mov+2 cbz+2 bl+2 cbnz+2 ldp+2 retab+2 pacibsp+1
+
+replace A 0xfffffff00a550638 -> B 0xfffffff00a592050   1194->1214 insns   bound_gain 5
+   added: sub+5 stp+4 mov+3 add+2 cbz+2 and+2 movk+2 ldr+1
+   | pbuf == NULL || pd.mp == NULL || pd.mp == pbuf
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf.c
+
+insert       -> B 0xfffffff00a59d840   0->28 insns   bound_gain 5
+   added: mov+7 ldr+3 stp+2 cmp+2 cbz+2 str+2 bl+2 ldp+2
+
+replace A 0xfffffff00a5749e0 -> B 0xfffffff00a5b6778   766->798 insns   bound_gain 5
+   added: mov+13 add+7 ldr+5 sub+3 ldrh+3 b.ne+2 stp+1 and+1
+   | *frag == NULL || BUFFER_FRAGMENTS(*frag)
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_norm.c
+   | frep != NULL || frea != NULL
+   | frent != NULL
+
+replace A 0xfffffff00a582484 -> B 0xfffffff00a5c4280   79->104 insns   bound_gain 5
+   added: add+5 mov+5 adrp+4 ldadd+3 cmp+2 cbz+1 b.ne+1 movk+1
+   | iptap_tap_callback
+   | %s: if_softc is NULL for ifp %s 
+
+replace A 0xfffffff00a6b9ec8 -> B 0xfffffff00a6fcd64   862->875 insns   bound_gain 5
+   added: sub+8 ldp+6 movk+4 adrp+2 ldr+2 cmp+2 ldur+2 b.ne+2
+   | nd6_ns_input: invalid hlim (%d) from %s to %s on %s 
+   | nd6_ns_input: src=%s 
+   | nd6_ns_input: dst=%s 
+   | nd6_ns_input: tgt=%s 
+   | nd6_ns_input: bad NS target (multicast) 
+   | nd6_ns_input: bad DAD packet (wrong ip6 dst) 
+
+replace A 0xfffffff00a6bc4f8 -> B 0xfffffff00a6ff3c8   1448->1463 insns   bound_gain 5
+   added: add+8 ldp+6 adrp+4 cmp+2 ldur+2 movk+2 b.ne+2 ldadd+1
+   | nd6_na_input: invalid hlim (%d) from %s to %s on %s 
+   | nd6_na_input: on ND6ALT interface! 
+   | nd6_na_input: a solicited adv is multicasted 
+   | nd6_na_input: invalid target address %s 
+   | nd6_na_input: tgt lladdr equals own lladdr for %s on %s 
+   | nd6_na_input: invalid ND option, ignored 
+
+replace A 0xfffffff00a6f754c -> B 0xfffffff00a73a95c   99->122 insns   bound_gain 5
+   added: mov+7 add+3 ldr+2 cmp+2 b.ne+2 bl+2 b+2 casa+1
+
+replace A 0xfffffff00a7d78d8 -> B 0xfffffff00a81b438   347->377 insns   bound_gain 5
+   added: mov+10 b+5 autda+4 add+3 ldr+3 cbz+2 movk+2 stp+1
+   | fg_removeuipc
+
+replace A 0xfffffff00a89640c -> B 0xfffffff00a8da0d8   56->111 insns   bound_gain 5
+   added: ldr+10 mov+8 adrp+8 str+7 add+6 stp+3 b+2 bl+2
+   | SK[%u]: %-30s filter packet is not mbuf-wrapped: pkt_pflags 0x%llx 
+   | nx_netif_filter_pkt_to_mbuf
+   | (flags & (NETIF_CONVERT_TX | NETIF_CONVERT_RX)) != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/skywalk/nexus/netif/n
+   | (flags & (NETIF_CONVERT_TX | NETIF_CONVERT_RX)) != (NETIF_CONVERT_TX | NETIF_CONVERT_RX)
+
+replace A 0xfffffff00a9f3e5c -> B 0xfffffff00aa38100   205->220 insns   bound_gain 5
+   added: mov+6 b+4 bl+4 add+3 str+3 ldr+2 cbz+2 cmp+1
+
+insert       -> B 0xfffffff00aa3eff8   0->59 insns   bound_gain 5
+   added: ldr+15 mov+10 movk+8 autda+4 blraa+4 add+3 stp+2 b+2
+
+insert       -> B 0xfffffff00aabe6e0   0->35 insns   bound_gain 5
+   added: stp+6 mov+6 csel+5 tst+4 add+3 lsr+3 adrp+2 pacibsp+1
+   | vm_entry_lock.c
+   | VM entry %p lock shared lock overflow <v:%d c:%c%c w:%c%c %c/%d> @%s:%d
+
+replace A 0xfffffff00aa7a7ec -> B 0xfffffff00aabf4e4   515->568 insns   bound_gain 5
+   added: add+9 ldr+9 adrp+8 stp+6 mov+5 bl+4 str+3 subs+2
+   | user_ts_jop
+   | diversify_user_jop
+   | sptm_stability_hacks
+   | S_USER_INTERACTIVE
+   | kernel_startup_bootstrap
+   | memsize
+
+replace A 0xfffffff00a2039c0 -> B 0xfffffff00a2439c4   38->41 insns   bound_gain 4
+   added: cbz+1 mov+1 tst+1 b.eq+1 cbnz+1
+
+replace A 0xfffffff00a203a58 -> B 0xfffffff00a243a68   50->62 insns   bound_gain 4
+   added: mov+2 add+2 cbz+1 cmp+1 b+1 umull+1 b.hi+1 cbnz+1
+
+replace A 0xfffffff00a204664 -> B 0xfffffff00a2445f4   153->168 insns   bound_gain 4
+   added: mov+4 add+3 cbnz+2 stp+1 b.hi+1 b+1 cbz+1 ldp+1
+
+replace A 0xfffffff00a215050 -> B 0xfffffff00a255120   55->59 insns   bound_gain 4
+   added: cbz+2 add+2 adrp+2 brk+2 b.hi+1 cbnz+1
+
+replace A 0xfffffff00a29b430 -> B 0xfffffff00a2db7d4   309->334 insns   bound_gain 4
+   added: mov+13 bl+4 cbnz+3 ret+2 bti+1 cbz+1 add+1 ldr+1
+   | com.apple.private.thread-set-state
+   | com.apple.security.cs.debugger
+
+replace A 0xfffffff00a2ecac0 -> B 0xfffffff00a32cec8   867->866 insns   bound_gain 4
+   added: ldr+2 cmp+2 csel+2 cbnz+2 csinc+1
+   | vm_param.h
+   | overflow detected @%s:%d
+
+replace A 0xfffffff00a306c88 -> B 0xfffffff00a3474bc   198->197 insns   bound_gain 4
+   added: b.ne+2 cmp+1 cbnz+1
+
+replace A 0xfffffff00a4217fc -> B 0xfffffff00a462638   166->204 insns   bound_gain 4
+   added: mov+10 ldr+7 bl+5 b+5 add+3 b.ne+2 cmp+2 mrs+2
+
+replace A 0xfffffff00a439068 -> B 0xfffffff00a47a064   746->758 insns   bound_gain 4
+   added: mov+5 b+2 ldr+1 ldrb+1 b.eq+1 tst+1 cmp+1 b.hi+1
+   | com.apple.ResourceFork
+   | vn_open_auth_retry
+   | vfs_vnops.c
+   | EKEEPLOOKING, but continue flag not set? @%s:%d
+   | Why am I trying to use VNOP_OPEN() on anything other than the root or a named stream? @%s:%d
+   | EKEEPLOOKING from a filesystem that doesn't support compound VNOPs? @%s:%d
+
+replace A 0xfffffff00a45e1e4 -> B 0xfffffff00a49f278   401->401 insns   bound_gain 4
+   added: tst+2 ldrh+2 b.ne+1 b.eq+1
+   | bpfwrite
+   | com.apple.private.network.management.data
+   | bpfwrite: resid %d error %d
+   | bpf.c
+   | bpf_release_d
+   | %s: %p BPF_DETACHED not set @%s:%d
+
+replace A 0xfffffff00a498c38 -> B 0xfffffff00a4d9d30   57->63 insns   bound_gain 4
+   added: mov+5 cbnz+3 cbz+1 bl+1
+   | net.link.addr
+
+replace A 0xfffffff00a49b574 -> B 0xfffffff00a4dc684   959->981 insns   bound_gain 4
+   added: mov+3 ldr+2 ldur+2 b.eq+2 fmov+2 sub+1 stp+1 adrp+1
+   | m->m_flags & M_PKTHDR
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/kern/uipc_mbuf.c
+   | ifp->if_flt_busy != 0
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/dlil_subr.c
+   | Failed mbuf validity check: mbuf %p len %d type %d flags 0x%x data %p rcvif %s ifflags 0x%x
+
+replace A 0xfffffff00a49e7d8 -> B 0xfffffff00a4df940   956->936 insns   bound_gain 4
+   added: cbnz+4 str+3 ldur+3 sub+2 stur+2 bl+2 ldrb+1
+   | m->m_flags & M_PKTHDR
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/kern/uipc_mbuf.c
+   | ifp->if_output_dlil != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/dlil_output.c
+   | ifp->if_eflags & IFEF_ENQUEUE_MULTI
+
+replace A 0xfffffff00a4f5650 -> B 0xfffffff00a536b44   541->562 insns   bound_gain 4
+   added: mov+5 add+4 adrp+4 ldadd+3 cbz+2 sub+1 cmp+1 b.hi+1
+   | ipsec_output: first mbuf length shorter than IP header length: %d. 
+   | __DATA_CONST
+   | ipsec_output: Bad ip header length %d. 
+   | ipsec_output: first mbuf length shorter than IPv6 header length: %d. 
+   | ipsec_output: Received unknown packet version %d. 
+   | ance %s failed, %d 
+
+replace A 0xfffffff00a549034 -> B 0xfffffff00a58a988   152->166 insns   bound_gain 4
+   added: mov+6 cmp+2 add+1 adrp+1 ldr+1 b.hs+1 b+1 b.lo+1
+   | nat464_translate_64
+   | %s translated to IPv4 ip_len: %#x ip_p: %d ip_sum: %#x ip_src: %s ip_dst: %s  
+
+replace A 0xfffffff00a5726ac -> B 0xfffffff00a5b4428   686->698 insns   bound_gain 4
+   added: ldr+10 ldp+2 stp+1 add+1 ccmp+1 b.ne+1 and+1 b.eq+1
+   | frent != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_norm.c
+   | *frag == NULL || BUFFER_FRAGMENTS(*frag)
+   | frep != NULL || frea != NULL
+
+replace A 0xfffffff00a582c10 -> B 0xfffffff00a5c4a8c   370->379 insns   bound_gain 4
+   added: mov+6 cbnz+3 stp+2 adrp+1 ldr+1 cbz+1 str+1 orr+1
+
+replace A 0xfffffff00a5b2648 -> B 0xfffffff00a5f4a4c   205->220 insns   bound_gain 4
+   added: add+2 mov+2 adrp+2 ldr+1 str+1 b.ne+1 bl+1 b+1
+   | %s: flushing %llx on relq ifp %s
+   | igmp_flush_relq
+   | inm->inm_in_nrele == true
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet/igmp.c
+   | inm->inm_nrelecnt != 0
+   | !lastref || (!(inm->inm_debug & IFD_ATTACHED) && inm->inm_reqcnt == 0)
+
+replace A 0xfffffff00a6abe40 -> B 0xfffffff00a6eebd8   209->224 insns   bound_gain 4
+   added: add+2 mov+2 adrp+2 ldr+1 str+1 b.ne+1 bl+1 b+1
+   | %s: flushing inm %llx on relq ifp %s 
+   | <null>
+   | mld_flush_relq
+   | inm->in6m_in_nrele == true
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/mld6.c
+   | inm->in6m_nrelecnt != 0
+
+replace A 0xfffffff00a887374 -> B 0xfffffff00a8cb2e8   1310->1310 insns   bound_gain 4
+   added: ldr+2 cbz+2 str+1 tbz+1 b.hs+1
+   | netif_poll_thread_exit
+   | nx_netif_compat_na_activate
+   | SK[%u]: %-30s %s: waiting for poller thread to terminate 
+   | SK[%u]: %-30s TX mitigation allocation failed 
+   | SK[%u]: %-30s RX mitigation allocation failed 
+   | ces/xnu/bsd/skywalk/nexus/netif/nx_netif.c
+
+replace A 0xfffffff00aa064c4 -> B 0xfffffff00aa4ab1c   78->95 insns   bound_gain 4
+   added: cbz+3 bl+3 mov+2 ldr+2 str+2 add+1 ldaddl+1 subs+1
+   | free
+   | SK[%u]: %-30s SKMapper %p 
+
+replace A 0xfffffff00a203b20 -> B 0xfffffff00a243b60   79->84 insns   bound_gain 3
+   added: mov+2 cbz+2 add+1 ldr+1 umull+1 b.hi+1 adrp+1 brk+1
+
+replace A 0xfffffff00a20b788 -> B 0xfffffff00a24b754   937->950 insns   bound_gain 3
+   added: mov+14 ldrb+1 b+1 tst+1 b.ne+1 b.hs+1
+
+replace A 0xfffffff00a21475c -> B 0xfffffff00a25475c   52->58 insns   bound_gain 3
+   added: mov+1 cbz+1 add+1 b.hi+1 cbnz+1 adrp+1 brk+1
+
+replace A 0xfffffff00a22323c -> B 0xfffffff00a2633e4   69->69 insns   bound_gain 3
+   added: cbz+1 mov+1 b.ls+1 b+1 ldrb+1 tbz+1
+
+replace A 0xfffffff00a2300e8 -> B 0xfffffff00a27020c   62->68 insns   bound_gain 3
+   added: b.ne+2 b+2 cmp+1 ldrb+1 sxtb+1
+   | coalition.c
+   | Attempt to call task_coalition_role_for_type with invalid coalition_type: %d  @%s:%d
+
+replace A 0xfffffff00a2358d8 -> B 0xfffffff00a275aa8   596->654 insns   bound_gain 3
+   added: ldr+40 str+7 stp+6 add+5 bl+3 cbz+2 ldp+2 lsr+2
+   | exception.c
+   | bad exception behavior! @%s:%d
+   | mach_exception_raise_identity_protected() must be code64 @%s:%d
+   | mach_exception_raise_state_identity_protected() must be code64 @%s:%d
+
+replace A 0xfffffff00a28f71c -> B 0xfffffff00a2cfa84   52->67 insns   bound_gain 3
+   added: add+3 ldr+2 str+2 sub+1 mov+1 adrp+1 bl+1 cbz+1
+   | com.apple.security.fatal-exceptions
+   | com.apple.private.verified-jit-mode
+
+replace A 0xfffffff00a31dc98 -> B 0xfffffff00a35e5c0   47->53 insns   bound_gain 3
+   added: ldr+1 cbnz+1 ldrb+1 cmp+1 b.hs+1 sub+1 add+1 str+1
+
+replace A 0xfffffff00a38b828 -> B 0xfffffff00a3cc3b0   49->63 insns   bound_gain 3
+   added: mov+5 add+1 bl+1 adrp+1 ldr+1 cmp+1 b.ne+1 casl+1
+
+replace A 0xfffffff00a42b350 -> B 0xfffffff00a46c224   1163->1184 insns   bound_gain 3
+   added: mov+9 add+2 sub+2 str+2 bl+2 ldr+2 cbnz+2 tbz+1
+   | vfs_syscalls.c
+   | EKEEPLOOKING without NAMEI_CONTLOOKUP on either ndp? @%s:%d
+
+replace A 0xfffffff00a437528 -> B 0xfffffff00a47850c   240->246 insns   bound_gain 3
+   added: mov+1 cbz+1 b+1 ldrb+1 cmp+1 tbz+1 csel+1
+
+replace A 0xfffffff00a44e78c -> B 0xfffffff00a48f810   237->248 insns   bound_gain 3
+   added: mov+3 cbz+2 ldr+1 movk+1 autda+1 ldrb+1 tbnz+1 b+1
+   | vnode_spec_revokewait
+   | spec_vnops.c
+   | spec_ioctl @%s:%d
+
+replace A 0xfffffff00a4daea4 -> B 0xfffffff00a51c148   128->131 insns   bound_gain 3
+   added: and+2 cmp+2 b.ne+1
+   | unknown
+   | ipv6
+   | ipv4
+   | %s net_port_info if_index %u arch %s family %s proto %s local %s:%u foreign %s:%u pid: %u epid %u
+
+replace A 0xfffffff00a563604 -> B 0xfffffff00a5a52e0   1277->1297 insns   bound_gain 3
+   added: mov+20 ldr+10 stp+4 add+2 adrp+2 and+2 sturh+2 b.ls+2
+   | pbuf == NULL || pd.mp == NULL || pd.mp == pbuf
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf.c
+   | pbuf->pb_type == PBUF_TYPE_MEMORY
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_pbuf.c
+
+insert       -> B 0xfffffff00a5f77e4   0->15 insns   bound_gain 3
+   added: mov+3 bti+1 add+1 ldadd+1 cbz+1 cmp+1 b.eq+1 ret+1
+
+replace A 0xfffffff00a5f7e1c -> B 0xfffffff00a63aae8   6704->6704 insns   bound_gain 3
+   added: mov+3 movk+2 add+1 ldrb+1 b.eq+1 tbz+1 b.hs+1 ldadd+1
+   | IPv6 bad tcp checksum
+   | IPv4 bad tcp checksum
+   | bad tcp offset
+   | src IPv6 address unspecified
+   | drop SYN FIN
+   | tcp_input
+
+replace A 0xfffffff00a683c2c -> B 0xfffffff00a6c6578   495->523 insns   bound_gain 3
+   added: ldr+7 mov+5 str+3 b+3 bl+3 add+2 casl+2 b.ne+1
+   | ifp != NULL && ifra != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/netinet6/in6.c
+   | ia != NULL
+   | in6ctl_aifaddr
+   | %s: nd6_prelist_add okay, but no prefix. 
+   | %s: failed to create a temporary address, error=%d 
+
+replace A 0xfffffff00a738134 -> B 0xfffffff00a77b69c   72->90 insns   bound_gain 3
+   added: add+3 mov+3 csel+2 eor+2 tst+2 movk+2 ldaddh+2 stp+1
+
+replace A 0xfffffff00a77fe18 -> B 0xfffffff00a7c34e8   24->30 insns   bound_gain 3
+   added: mov+2 tbnz+2 ldrh+1 ret+1 b.hi+1
+
+replace A 0xfffffff00a7a74d4 -> B 0xfffffff00a7eaf94   65->72 insns   bound_gain 3
+   added: mov+2 csinc+2 cmp+1 tst+1 tbnz+1 b+1 ubfx+1 lsr+1
+   | vm_param.h
+   | overflow detected @%s:%d
+
+replace A 0xfffffff00a7b9148 -> B 0xfffffff00a7fcc04   147->150 insns   bound_gain 3
+   added: add+3 b.hi+3
+   | uipc_mbuf2.c
+   | m_adj_sum16
+   | %s: invalid mbuf chain %p [off %u, len %u] @%s:%d
+   | m_sum16
+   | %s: mbuf %p len (%u) < off+len (%u+%u) @%s:%d
+
+replace A 0xfffffff00a9f4190 -> B 0xfffffff00aa38470   160->178 insns   bound_gain 3
+   added: mov+8 ldr+2 b+2 add+1 cmp+1 ldrb+1 tbz+1 casl+1
+
+replace A 0xfffffff00a203c5c -> B 0xfffffff00a243cb0   150->101 insns   bound_gain 2
+   added: cbnz+1 umull+1 b.hi+1 adrp+1 brk+1
+
+replace A 0xfffffff00a21482c -> B 0xfffffff00a254844   68->72 insns   bound_gain 2
+   added: cbz+1 add+1 cbnz+1 adrp+1 brk+1
+
+replace A 0xfffffff00a215e24 -> B 0xfffffff00a255f04   61->57 insns   bound_gain 2
+   added: mov+2 ldr+1 cbz+1 b+1 bl+1 cbnz+1
+
+replace A 0xfffffff00a21b360 -> B 0xfffffff00a25b4fc   154->157 insns   bound_gain 2
+   added: mov+1 cbz+1 cbnz+1
+
+replace A 0xfffffff00a2338a8 -> B 0xfffffff00a2739e4   242->279 insns   bound_gain 2
+   added: add+14 mov+5 orr+4 adrp+2 ldr+2 str+2 stp+1 stur+1
+
+replace A 0xfffffff00a2421f4 -> B 0xfffffff00a282488   169->174 insns   bound_gain 2
+   added: mov+4 adrp+2 add+1 retab+1 bl+1 cbnz+1 ldrb+1 tbz+1
+   | com.apple.private.set-exception-port
+   | com.apple.security.cs.debugger
+   | com.apple.security.only-one-exception-port
+
+insert       -> B 0xfffffff00a33b9f4   0->21 insns   bound_gain 2
+   added: bl+4 add+3 mov+3 ldp+3 stp+2 pacibsp+1 ldr+1 cbz+1
+
+replace A 0xfffffff00a304578 -> B 0xfffffff00a344da0   172->173 insns   bound_gain 2
+   added: ldr+2 tbnz+1 tbz+1
+   | vm_map.c
+   | Attempt to delete through transparent submap. @%s:%d
+   | vm_map_delete_preflight_submap
+   | Unable to find entry in sealed submap (%s) %p,  %llx @%s:%d
+
+replace A 0xfffffff00a33bd80 -> B 0xfffffff00a37ca94   420->422 insns   bound_gain 2
+   added: cbnz+2 ldr+1 adrp+1
+
+replace A 0xfffffff00a33f0c8 -> B 0xfffffff00a37fd68   2089->2024 insns   bound_gain 2
+   added: sub+5 stur+5 bfi+4 lsr+3 cbnz+2 lsl+2 ldur+1
+   | vm_pageout.c
+   | vm_object_iopl_request: unexpected error 0x%x from vm_fault_page()  @%s:%d
+   | vm_object_iopl_request: Wired page missing. @%s:%d
+   | vm_object_internal.h
+   | vm_object_paging_begin(%p): overflow  @%s:%d
+   | vm_object_iopl_request: missing/bad page in kernel object @%s:%d
+
+replace A 0xfffffff00a34e340 -> B 0xfffffff00a38eee8   175->184 insns   bound_gain 2
+   added: ldrb+2 add+1 mov+1 cmp+1 and+1 b.ne+1 adrp+1 mrs+1
+
+replace A 0xfffffff00a350324 -> B 0xfffffff00a390ee8   91->95 insns   bound_gain 2
+   added: ldrb+1 adrp+1 cmp+1 tbz+1
+
+replace A 0xfffffff00a365794 -> B 0xfffffff00a3a6370   587->585 insns   bound_gain 2
+   added: ldr+2 str+1 tbnz+1 tbz+1
+   | vm_upl.c
+   | upl_abort_range: kernel_object being DUMPED @%s:%d
+   | vm_object_internal.h
+   | vm_object_activity_end(%p): underflow  @%s:%d
+
+replace A 0xfffffff00a3660c0 -> B 0xfffffff00a3a6c94   1378->1342 insns   bound_gain 2
+   added: ldr+3 stp+1 cmp+1 ldrb+1 b+1 ldp+1 ccmp+1
+   | vm_upl.c
+   | wire_count == 0, m = %p, obj = %p @%s:%d
+   | vm_object_internal.h
+   | vm_object_activity_end(%p): underflow  @%s:%d
+
+replace A 0xfffffff00a369abc -> B 0xfffffff00a3aa600   32->38 insns   bound_gain 2
+   added: mov+2 mvn+1 tst+1 b.eq+1 bl+1
+
+replace A 0xfffffff00a369b3c -> B 0xfffffff00a3aa698   34->38 insns   bound_gain 2
+   added: mvn+1 tst+1 b.eq+1 bl+1
+
+replace A 0xfffffff00a392144 -> B 0xfffffff00a3d2d08   323->336 insns   bound_gain 2
+   added: add+3 mov+3 movk+2 str+1 bl+1 ldr+1 cmp+1 b.lo+1
+
+replace A 0xfffffff00a3ac520 -> B 0xfffffff00a3ed140   195->208 insns   bound_gain 2
+   added: ldp+4 mov+1 ldr+1 adrp+1 b+1 ldadd+1 cbnz+1 ldrh+1
+
+replace A 0xfffffff00a45c268 -> B 0xfffffff00a49d310   106->102 insns   bound_gain 2
+   added: cmp+1 b.lo+1
+   | bpf.c
+   | bpf_release_d
+   | %s: %p BPF_DETACHED not set @%s:%d
+
+replace A 0xfffffff00a460ad8 -> B 0xfffffff00a4a1b64   276->277 insns   bound_gain 2
+   added: ldrh+1 tst+1 b.eq+1
+   | bpf_setdlt
+   | bpf_setdlt: bpf%d bpf_attachd %s error %d
+   | bpf_setdlt: bpf%d ifpromisc %s error %d
+
+replace A 0xfffffff00a460f28 -> B 0xfffffff00a4a1fb8   25->30 insns   bound_gain 2
+   added: mov+3 b+1 ldrh+1 tst+1 b.eq+1 strh+1
+   | BIOCSETIF
+
+replace A 0xfffffff00a507dec -> B 0xfffffff00a549130   3709->3709 insns   bound_gain 2
+   added: mov+2 cbz+2 add+1
+   | euuid
+   | necp_application_find_policy_match_internal
+   | uuid
+   | AGENT
+   | %s: %s(%d) does not hold the necessary entitlement to delegate network traffic for other processes by %s 
+   | %s: Invalid TLV length (%u) 
+
+replace A 0xfffffff00a548bc8 -> B 0xfffffff00a58a500   218->225 insns   bound_gain 2
+   added: mov+3 add+1 adrp+1 cmp+1 b.le+1 b+1
+   | nat464_translate_icmp_ip
+   | %s translated to IPv6 (inner) ip6_plen: %#x ip6_nxt: %d ip6_src: %s ip6_dst: %s  
+   | %s translated to IPv4 (inner) ip_len: %#x ip_p: %d ip_sum: %#x ip_src: %s ip_dst: %s  
+   | pbuf != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_pbuf.c
+
+replace A 0xfffffff00a55e420 -> B 0xfffffff00a5a00ac   80->86 insns   bound_gain 2
+   added: ldr+1 mov+1 sxtw+1 subs+1 ccmp+1 b.hi+1
+
+replace A 0xfffffff00a560008 -> B 0xfffffff00a5a1cac   90->104 insns   bound_gain 2
+   added: mov+4 stp+3 str+2 ldr+1 stur+1 cmp+1 b.ne+1 strh+1
+   | pf.c
+   | pf_calc_mss: not AF_INET or AF_INET6! @%s:%d
+
+replace A 0xfffffff00a573164 -> B 0xfffffff00a5b4f10   608->609 insns   bound_gain 2
+   added: str+2 b.ne+1 tst+1
+   | *frag == NULL || !BUFFER_FRAGMENTS(*frag)
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_norm.c
+   | frp != NULL || fra != NULL
+   | cur == NULL
+   | (*m0)->m_next == NULL
+   | (int)m->m_len == ntohs(h->ip_len) - precut
+
+replace A 0xfffffff00a5755d8 -> B 0xfffffff00a5b73f0   643->624 insns   bound_gain 2
+   added: ldr+7 b+1 tst+1 b.eq+1
+   | *frag == NULL || !BUFFER_FRAGMENTS(*frag)
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_norm.c
+   | frp != NULL || fra != NULL
+   | cur == NULL
+   | (int)m->m_len == ntohs(h->ip6_plen) - aftercut
+   | (*m0)->m_next == NULL
+
+replace A 0xfffffff00a576664 -> B 0xfffffff00a5b8430   161->163 insns   bound_gain 2
+   added: cmp+1 b.lo+1
+   | pbuf == pd->mp
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_norm.c
+
+replace A 0xfffffff00a578638 -> B 0xfffffff00a5ba40c   201->209 insns   bound_gain 2
+   added: mov+5 cbz+1 bl+1 cbnz+1
+   | pbuf->pb_memory.pm_buffer != NULL
+   | /Library/Caches/com.apple.xbs/FBE73862-C372-4A76-BC3C-8E79BBE064EA/TemporaryDirectory.14N5mt/Sources/xnu/bsd/net/pf_pbuf.c
+   | off >= 0
+   | nm->pm_offset + (nm->pm_len + delta_len) <= nm->pm_buffer_len
+   | pbuf->pb_mbuf != NULL
+   | (nm->pm_len + nm->pm_offset) <= nm->pm_buffer_len
+
+replace A 0xfffffff00a5ffc6c -> B 0xfffffff00a642938   4068->4062 insns   bound_gain 2
+   added: b.lt+1 cbz+1 ubfx+1
+   | tcp_output
+   | %s - %lx: snd_nxt is %u and snd_una is %u, cnt %d 
+   | %s - %lx: offset is negative! len %d off %d 
+   | t tcpstat, netinet/tcp_var.h)
+   | rledbat
+   | rbbr
+
+replace A 0xfffffff00a63df8c -> B 0xfffffff00a680cd0   298->314 insns   bound_gain 2
+   added: add+3 mov+3 adrp+2 ldr+2 bl+2 cmp+1 b+1 str+1
+   | (%u): disconnecting group %d 
+   | flow_divert.c
+   | flow divert group %u is disconnecting, but no groups are active (active count = %u) @%s:%d
+   | flow divert group %u is disconnecting, but in-process group list is empty @%s:%d
+   | flow divert group %u is disconnecting, but groups array is NULL @%s:%d
+   | group with unit %d (%p) != unit info (%p) @%s:%d
+
+replace A 0xfffffff00a663c98 -> B 0xfffffff00a6a6988   1816->1760 insns   bound_gain 2
+   added: mov+35 movk+6 ldrb+2 add+1 ldadd+1 ldrh+1 tbz+1 b.lo+1
+   | IPv6 ESP input: packet alignment problem (off=%d, pktlen=%d) 
+   | __DATA_CONST
+   | __cstring
+   | IPv6 ESP input: unsupported encryption algorithm for spi %u (0x%08x) 
+   | IPv6 ESP input: non-mature/dying SA found for spi %u (0x%08x) 
+   | NONE
+
+replace A 0xfffffff00a677e50 -> B 0xfffffff00a6baa60   214->181 insns   bound_gain 2
+   added: mov+2 b.hi+2 movk+2
+
+replace A 0xfffffff00a67c0b4 -> B 0xfffffff00a6bec10   887->875 insns   bound_gain 2
+   added: mov+8 movk+3 sub+1 ldadd+1 b.hi+1 tbz+1
+   | ICMP6 checksum error(%d|%x) %s 
+   | icmp6_input: unknown type %d(src=%s, dst=%s, ifid=%d) 
+   | __DATA_CONST
+   | icmp6.c
+   | icmp6_input
+   | nicmp6 is NULL in %s, which isn't good! @%s:%d
+
+replace A 0xfffffff00a67e3a0 -> B 0xfffffff00a6c0ed4   601->479 insns   bound_gain 2
+   added: mov+3 movk+2 tbz+1 b.lo+1
+
+replace A 0xfffffff00a6bdb98 -> B 0xfffffff00a700aa4   272->300 insns   bound_gain 2
+   added: mov+20 movk+3 b+2 add+1 bl+1 tbnz+1 tbz+1
+   | nd6_dad_na_input
+   | %s: ignoring duplicate NA on %s [eh_src != tgtlladdr] 
+   | %s: duplicate IPv6 address %s [processing NA on %s] 
+   | %s: ignoring duplicate NA on %s [DAD not in progress] 
+   | %s: no DAD structure for %s on %s. 
+   | %s: ignoring duplicate NA on replicated interface %s 
+
+replace A 0xfffffff00a72fd08 -> B 0xfffffff00a773218   2221->2231 insns   bound_gain 2
+   added: add+2 mov+1 adrp+1 ldr+1 cbz+1 bl+1 csel+1 tst+1
+   | com.apple.private.spawn-panic-crash-behavior
+   | com.apple.private.spawn-driver
+   | com.apple.private.shared-region.config
+   | com.apple.private.coalition-spawn
+   | com.apple.private.shared-region.namespace
+   | com.apple.private.spawn-subsystem-root
+
+replace A 0xfffffff00a7346e8 -> B 0xfffffff00a777c20   564->574 insns   bound_gain 2
+   added: add+2 mov+1 cbz+1 bl+1 adrp+1 ldr+1 csel+1 tst+1
+   | com.apple.developer.memory.ios13extended_footprint
+   | com.apple.developer.kernel.increased-debugging-memory-limit
+   | com.apple.developer.kernel.increased-memory-limit
+   | com.apple.private.internal-jetsam-range
+   | com.apple.private.vfs.unmunged-access-time
+   | com.apple.private.vfs.support-long-paths
+
+replace A 0xfffffff00a73f248 -> B 0xfffffff00a782800   641->649 insns   bound_gain 2
+   added: add+1 mov+1 ldr+1 ldset+1 tbz+1 cbz+1 and+1 strb+1
+   | kern_fork.c
+   | Unable to allocate a new pid @%s:%d
+
+insert       -> B 0xfffffff00a78b5a8   0->10 insns   bound_gain 2
+   added: ldr+4 cbz+2 str+2 bti+1 ret+1
+
+replace A 0xfffffff00a7afbc0 -> B 0xfffffff00a7f3694   133->127 insns   bound_gain 2
+   added: b.ne+2 ldr+1 str+1
+   | thread_call.c
+   | thread_call_enter_delayed
+   | NULL call in %s @%s:%d
+
+replace A 0xfffffff00a7d5098 -> B 0xfffffff00a818bbc   67->77 insns   bound_gain 2
+   added: add+3 mov+3 cbz+1 movk+1 b+1 b.eq+1 autda+1
+
+replace A 0xfffffff00a8065a4 -> B 0xfffffff00a84a170   76->86 insns   bound_gain 2
+   added: mov+3 sub+1 add+1 cmp+1 b.hs+1 b+1 adrp+1 bl+1
+   | bindfs
+
+replace A 0xfffffff00a835088 -> B 0xfffffff00a878eb8   274->275 insns   bound_gain 2
+   added: subs+1 b.eq+1 b.hi+1
+
+replace A 0xfffffff00a9e6a74 -> B 0xfffffff00aa2ab88   25->24 insns   bound_gain 2
+   added: tst+1 b.eq+1
+
+replace A 0xfffffff00a9e6ae8 -> B 0xfffffff00aa2abf8   42->41 insns   bound_gain 2
+   added: tst+1 b.eq+1
+
+replace A 0xfffffff00aa5bfb0 -> B 0xfffffff00aaa0b40   152->187 insns   bound_gain 2
+   added: mov+14 ldr+4 stp+3 add+3 ldp+3 str+2 bl+2 cbz+2
+
+insert       -> B 0xfffffff00aaba724   0->35 insns   bound_gain 2
+   added: adrp+8 mov+5 add+4 ldr+3 b+3 str+3 cbnz+2 pacibsp+1
+   | vm_compressor_segment_buffer_size
+
+[written /path/to/sptm-lab/results/core_kernel_align_2026-11-07.json]
