@@ -93,6 +93,23 @@ Full ranking and side leads: `results/paths_to_root_24A446_2026-11-04.md`.
   `com.apple.kernel` delta is an additive net/VM/NECP validation pass with no
   app-reachable store.
 
+## Lead closure update (STATUS §168, 2026-11-07) [O]
+
+- **AppleDiskImages2 `DIDeviceIOUserClient` (prior F1) CLOSED.** Owner is
+  `com.apple.driver.AppleDiskImages2`; `initWithTask` gates on entitlement
+  `com.apple.diskimages.io-uc` (`IOTaskHasEntitlement`, 0x8785e74), and the
+  on-device `ioscensus 60` shows **no `AppleDiskImageDevice` instance exists and
+  the class is not openable** from uid 501. Both sel[5]/sel[6] index the record
+  array by the internal `record_count` (`<9`), so neither is OOB — it was never
+  a write anyway.
+- **App-openable IOKit method surface write-shape audit exhausted.** On-device
+  census: **21 openable classes / 33 (class,type) pairs** (AGX, HA/HID sensors,
+  AppleCLCD2, JPEG, KeyStore, Scaler, Buttons, Mesa, Prox, SPU×5, ANE, HID,
+  IOSurface). Exact-length `uc_size_audit` over all their 2022 tables → **0**
+  constant/user-offset OOB stores; `openable_idxstore` → register-indexed stores
+  exist **only** in `AppleH11ANEInterface` (excluded). No app-openable kernel
+  write shape remains on this surface.
+
 
 ## Historical logs
 

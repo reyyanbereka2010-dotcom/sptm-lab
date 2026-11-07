@@ -8027,3 +8027,77 @@ require a live kprobe/LLDB capture the harness cannot perform from uid 501.
 
 Artifacts: `results/core_kernel_align_2026-11-07.{txt,json}` (225 pairs, strings);
 tools `lab/sptm_ref.py` (SPTM xref), `lab/sptm_dump.py` (SPTM VA disasm).
+
+## 168 — AppleDiskImages2 `DIDeviceIOUserClient` (prior F1 lead) CLOSED by entitlement + absence; exact-length write-shape audit of the entire app-openable dispatch surface NEGATIVE (2026-11-07)
+
+This pass resolves the one open lead left by the untracked draft
+`docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` (F1: `DIDeviceIOUserClient` sel[6]
+3160-byte kernel→user copy, "entitlement unknown, priority High") and closes the
+last un-audited write shape on the app-openable IOKit surface.
+
+### 1. F1 owner is `com.apple.driver.AppleDiskImages2`, not "unknown" [O]
+
+The draft attributed the class by a mis-claimed string address. Exact strings in
+the image resolve the owner unambiguously:
+- `DIDeviceIOUserClient` / `site.DIDeviceIOUserClient` @ `0xfffffff0073d9259`
+  and `AppleDiskImageDevice::*` methods across `0xfffffff0073d7a63`–`0xfffffff0073d98xx`
+  are in the `com.apple.driver.AppleDiskImages2` `__cstring` region
+  (base `0xfffffff0073d9f98`).
+- Dispatch table `0xfffffff007d685a8` (stride 0x18) → handlers
+  `0xfffffff00878504c` (sel0 inSt 0x440), `0xfffffff00878579c` (sel5 inSt 0xc58),
+  `0xfffffff008785ab8` (sel6 outSt 0xc58), all in `AppleDiskImages2.__text`
+  (base `0xfffffff0087751a0`).
+
+### 2. Both sel[5] (write) and sel[6] (read) are internally bounded [O]
+
+sel5 (`0x…8579c`) appends a struct: `w26 = [device+0x94]` (record_count);
+`cmp w26,#9; b.lo` guard; `dst = device+0x9c + record_count*0xc58; memcpy(dst,
+structureInput, 0xc58)`; second array at `device+0x6fb8 + record_count*16`;
+then `str w26+1,[device+0x94]`. The index is the **internal record counter**,
+bounded `<9`, never the caller scalar. sel6 (`0x…85ab8`) uses `scalarInput[0]`
+only as a *source* index and copies only when `record_count > scalarInput[0]`
+(i.e. `scalarInput[0] < record_count < 9`), so the read index is also bounded.
+No attacker-controlled offset reaches either memcpy. **Not an OOB.**
+
+### 3. The class is entitlement-walled [O]
+
+`DIDeviceIOUserClient::initWithTask` (`0x…85dd0`) calls
+`IOTaskHasEntitlement(task, "com.apple.diskimages.io-uc")` at
+`0xfffffff008785e74`–`0xfffffff008785e84` (string `com.apple.diskimages.io-uc`
+@ `0xfffffff0073dd2e2`); `cbz x0, 0x…85edc` fails the init. The sibling
+`DIDeviceCreatorUserClient` gates on `com.apple.diskimages.creator-uc`
+(@ `0xfffffff0073da09b`, ref `0xfffffff008776470`). The app holds neither.
+
+### 4. On-device census: the service is not even instantiable [O]
+
+`ioscensus 60` on the live device (iOS 27.0.1, uid 501): 1079 IOService
+instances, **33 openable (class,type) pairs over 21 classes** — AGXAcceleratorG14P,
+AHSTemperatureReporter, AppleARMPMUPowerSensor, AppleARMPMUTempSensor, AppleCLCD2,
+AppleEmbeddedNVMeTemperatureSensor, AppleICA60, AppleJPEGDriver, AppleKeyStore,
+AppleM2ScalerCSCDriver, AppleM68Buttons, AppleMesaShim, AppleProxHIDEventDriver,
+AppleSPUButtonDriver, AppleSPUCT709, AppleSPUHIDDriver, AppleSPUMesaDriver,
+AppleUserHIDEventService, H1xANELoadBalancer, IOHIDEventDriver, IOSurfaceRoot.
+No `AppleDiskImageDevice` / `DIDevice*` is present or openable. **F1 CLOSED.**
+
+### 5. Write-shape audit of the whole openable dispatch surface, exact length [O]
+
+`lab/kc/uc_size_audit.py` (shapes: A = store at a constant offset ≥ declared
+struct size; B = store through a caller-derived offset/size) was re-run with
+`--count` set to each table's true entry count (reading past the table end
+produced base-address false positives — the earlier default `--count 60` output
+is invalid). Exact-length result over **every 2022-style table of every
+openable kext** (JPEG, Haptics, IOHIDFamily ×2, IOMobileGraphicsFamily ×4,
+IOSurface ×12): **0 candidates**. Combined with §167's indexed-store result
+(openable indexed stores exist only in `AppleH11ANEInterface`, excluded), the
+classic OOB-store shapes on the app-openable IOKit method surface are exhausted.
+
+### 6. Verdict [D]
+
+F1 is a **read**, not a write, and is unreachable. The openable dispatch surface
+yields no register-indexed and no constant/user-offset OOB store. No new write
+primitive. No kern rw.
+
+Artifacts: `docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` (F1 row corrected);
+tooling unchanged (`lab/kc/uc_size_audit.py`, `lab/kc/handler_scan.py`,
+`lab/kc/openable_idxstore.py`, `lab/kc/openable_audit.py`). Device evidence:
+`ioscensus 60` output above.
