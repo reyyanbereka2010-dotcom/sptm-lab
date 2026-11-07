@@ -7668,3 +7668,114 @@ runtime-installed `mutable_global` slots — both need dynamic capture, not more
 static walking.
 
 Artifacts: `lab/kc/mig_audit.py`, `results/mig_audit_24A446.json`.
+
+## 165 — OOL/`ipc_kmsg` kdescriptor parse (5th entry class) + 27.2 fix localisation for IOSurface/IMF/ANE — no app-drivable write (2026-11-06)
+
+A/B = `lab/kc/kernel-24A446.decompressed` (target, iOS 27.0.1) vs
+`lab/kc/kernel-24B119.decompressed` (iOS 27.2 RC, fixed). Tooling:
+`lab/kc/semdiff.py`, `lab/kc/disasm.py`, and the new `lab/kc/refs.py`.
+
+### 1. OOL / `ipc_kmsg` kdescriptor parsing audited — CLOSED negative [O]
+The `mach_msg` OOL (out-of-line) descriptors are the one remaining marshal-side
+user-controlled array the §152/§158/§159 sweeps did not open. Function
+`ipc_kmsg_copyin_body` @ `0xfffffff00a20dba4` (24A446) parses them:
+
+- Loop `w20` over the caller-supplied descriptor count `w1`; exit `cmp w20,w1; b.eq`
+  @ `0xfffffff00a20dc08`. Per record `x19 += 0x10`, type field `w21 = [x19+8]`,
+  type = `w21>>0x18`.
+- Switch: `cmp w8,#1; b.le` → {0 = IKM_TYPE_KDATA_OOL, 1 = ports}; `cmp w8,#2`
+  → OOL desc; `cmp w8,#3` → OOL desc; `cmp w8,#4` → ports; else `b.ne 0xa20e130`
+  = default panic.
+- Every branch PAC-authenticates the user pointer before use
+  (`ldr x16,[x19]; …; autda x16,x17`, distinct modifiers per type: `0x8582`,
+  `0x5d4f`, `0xd024`), rejects small/bad pointers (`add x8,x16,#1; cmp x8,#2;
+  b.lo` @ `0xa20dc6c`), extracts the count `ubfx w2,w21,#0x10,#8`, maps via
+  `bl 0xa211ec8`, and checks alignment `tst x8,#0x3fff` @ `0xa20dcf0`.
+- Panic strings confirmed in-image: `Invalid descriptor type (%p: %d) @%s:%d`
+  @ `0xfffffff007043fc9`, `Inconsistent OOL/copyout size on %p: expected %d,
+  got %lld @%p @%s:%d` @ `0xfffffff007044072`, `non-zero aux size for kmsg type
+  IKM_TYPE_KDATA_OOL. @%s:%d`, source `ipc_kmsg.c` @ `0xfffffff007043f0a`.
+
+**Verdict:** textbook XNU OOL parsing — descriptor count loop-bounded, every type
+routed, sizes cross-checked against the declared type (the "Inconsistent
+OOL/copyout size" panic *is* the enforcement), pointers PAC-checked. No unbounded
+store. CLOSED negative. This is the **fifth** entry class swept (syscall / trap /
+ioctl+sysctl / MIG / now mach_msg OOL marshalling).
+
+### 2. IOSurface `CVE-2026-112477` fix localised — "not-ready" flag under ctx lock [O]
+`semdiff` A↔B: **9** semantically changed functions (1325↔1325 fns; `__text`
++0x18). Three are the fix, all manipulating one flag byte:
+
+| fn | old VA | new VA | B-side change |
+|---|---|---|---|
+| #794 | `0x9c5c1c0` | `0x9c98390` | ins16 `ldr x8,[x19]`→`ldrb w8,[x21]`, ins17 `cbz`→`tbz` — **test** not-ready flag |
+| #797 | `0x9c5c434` | `0x9c98614` | ins11–12 insert `mov w8,#1; strb w8,[x20]` — **set** flag |
+| #940 | `0x9c613ac` | `0x9c9d594` | ins10 insert `strb wzr,[x20]` — **clear** flag |
+
+The remaining 5 (#1309–#1313, all 12–23 insns) are a small thunk family with
+address-folded-only diffs; #838 `0x9c5e788` is a `mov w8, 0xcfd`→`0xd09` assert
+line-number relocation, not a logic change. This matches the recorded UAF shape
+(stale registry node `ctx+0x188` → freed client `node+0x58`): the fixed build
+gates consumption of the async client behind a flag **set and cleared under the
+ctx lock**, so the worker cannot run against a freed client. The consumer read
+(`0x9c6599c`) remains a bounds-checked (`cmp w9,w1; b.ls`), PAC-authenticated
+(`autda #0xf69b`) load — i.e. even in 24A446 the reachable effect is an
+authenticated **read**, not a write. Deprioritised, unchanged.
+
+### 3. IMF `0x9a9a7fc`→`0x9ad78b8`: added `w2<=0xbc` selector guard [O]
+- **A** `0x9a9a7fc` (13 insns) is a bare PAC virtual-call trampoline:
+  `ldr x16,[x0]; …; autda; add x16,#0xa10; ldr x8,[x16]; braa` → tail-call
+  `vtable+0xa10` → `0x9aadc68` → `slot+0x8b0` (`0x9aa9510` for
+  `IOMobileFramebufferAP`, `0x8eb7a30` for the others).
+- **B** `0x9ad78b8` (18 insns) prepends, *before* the trampoline body:
+  `cmp w2,#0xbc; b.ls ok; mov w0,#0x2c2; movk w0,#0xe000,lsl#16; ret`
+  → rejects `w2 > 0xbc` with `kIOReturnBadArgument (0xe00002c2)`.
+- Reach: the trampoline is the virtual method at vtable slot **+0x748** in
+  `IOMobileFramebufferAP` (`0x802e5f8`), `UnifiedPipeline2` (`0x7e7a480`),
+  `AppleCLCD2` (`0x7e7b1f8`), `IOMobileFramebufferShim` (`0x7e7bfb0`). The sibling
+  impl `0x9a9a830` already enforces the same `cmp w2,#0xbc; b.hi err`, so 27.2
+  just hoisted that bound onto the trampoline entry.
+
+**Verdict:** input hardening — an argument bound identical to the sibling's; the
+consequent is the same `0xe00002c2`, no new store. Does not match a "corrupt
+kernel memory" shape.
+
+### 4. ANE `processInputBufferMappingInfo` upward reachability re-derived [O]
+`refs.py` + upward BFS from `0x89cef88` (all inside `AppleH11ANEInterface`):
+
+`0x89cef88` ← `0x89cc598` ← {`0x89cbe8c`, `0x89ceac4`} ← {`0x89ca888`,
+`0x8a00030`} ← {`0x89c9c78`, `0x8a04afc` (VT `H1xANELoadBalancerClient+0xa10`)}
+← `0x89c9718` ← `0x89fc290` ← `0x8a04638` (VT `H1xANELoadBalancerClient+0x1020`).
+
+Upward closure = **11** functions, all in the ANE kext. Downward BFS from the 11
+`IOExternalMethodDispatch` Table-B handlers (`0x8a037a4`..`0x8a044a0`, table @
+`0xfffffff007dcf878`, stride 0x28) reaches 1–274 fns each and **never** lands on
+`0x89cef88`. So the sink is reachable only through a virtual dispatch
+(`+0xa10`→…→`+0x1020`), consistent with §146: uid 501 opens
+`H1xANELoadBalancer`/`ANEDriver` but resolves Table B only (lookup-then-map of an
+already-registered program); it cannot register a program, `[device+0x60]` stays
+empty, and the unbounded index at `0x89cef88` is never reached. Path stays
+CLOSED.
+
+### 5. Tooling: `lab/kc/refs.py` [O]
+Reference finder for a kernel VA: direct `bl` callers (from
+`bl_callers_24A446.json`), chained-fixup data-pointer refs annotated with the
+owning vtable class + slot offset, and primitive literal-pool words. Used above
+for the ANE upward trace and the IMF vtable binding. Spot-check:
+`refs.py 0xfffffff0089cef88` → 2 direct callers (`0x89ccf10`, `0x89cd0f8`),
+0 data refs; `refs.py 0xfffffff007dcf878` → 0 data refs.
+
+### 6. Verdict + residual [O]
+This pass adds **no app-drivable kernel write**. The three 27.2 deltas localised
+here are all hardening: an IOSurface lock-scoped not-ready flag (fix for a UAF
+whose only reachable effect is a bounds-checked authenticated read), an IMF
+argument bound identical to an existing sibling check, and an ANE sink that is
+unreachable without a registered program. `ipc_kmsg` OOL marshalling is the fifth
+entry class and is CLOSED negative (standard XNU; counts loop-bounded; sizes
+validated; pointers PAC-checked). Residual unchanged: the read-only IOSurface
+authenticated read, the SPTM §4E TOCTOU, and the multicast IGMP/MLD deferral
+(`65350`/`112679`) whose `*_domifdetach` path is not uid-501-triggerable — none
+pairs to a kernel write.
+
+Artifacts: `lab/kc/refs.py`; evidence reproduced with `lab/kc/semdiff.py`,
+`lab/kc/disasm.py`, `lab/kc/refs.py`.
