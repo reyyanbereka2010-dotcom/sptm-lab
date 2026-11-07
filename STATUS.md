@@ -7068,3 +7068,95 @@ IOKit `IOConnectCallMethod`/`StructMethod` selector spaces driven dynamically
 (static audits §131/§135/§150; note `AppleS8000AESAcceleratorUserClient` /
 `IOAESAcceleratorUserClient`), sysctl subtree write handlers, and the
 kernel-memory-write shape the user-buffer oracle cannot see.
+
+## 159 — Static sysctl `oid_handler` store audit: 278 nodes / 73 handlers, every indexed store reachable to depth 3 is bounded or kernel-internal (CLOSED, negative) (2026-11-06)
+
+Operator direction: §158 closed the per-fd ioctl graph. The remaining
+function-pointer surface the A↔B delta cannot see is the **sysctl tree**: the
+`sysctl()` syscall (BSD #202, app-reachable, unprivileged) walks
+`struct sysctl_oid` trees and dispatches `oid_handler` through a *data* pointer,
+so a same-version 0-day here is invisible to §152's delta and was only partially
+covered by its no-reachability own-body scan.
+
+### 1. Enumeration — `lab/kc/sysctl_audit.py` [D]
+Reuses the §158 engine (`Img`, direct-call graph, register-indexed-store scan)
+and adds a `struct sysctl_oid` scanner. Layout (arm64, `bsd/sys/sysctl.h`):
+`oid_number` +0x10, `oid_kind` +0x14, `oid_arg1` +0x18, `oid_arg2` +0x20,
+`oid_name` +0x28, **`oid_handler` +0x30**, `oid_fmt` +0x38, `oid_descr` +0x40,
+`oid_version` +0x48, `oid_refcnt` +0x4c (size 0x50). A node is accepted when
+`0 ≤ oid_number ≤ 0x8000`, `CTLTYPE(kind & 0xf) ∈ 1..5`, a CTLFLAG high bit is
+set, and `oid_name` is a valid C string; `oid_handler` may be NULL (parent
+nodes). `oid_link`/`oid_parent` lists are populated at *runtime*
+(`sysctl_register_oid`), so static chaining cannot validate and the shape
+filter is the discriminator.
+
+- **278 nodes**, of which **43 are parent nodes with a NULL handler**; the
+  remaining **235 nodes resolve to 73 distinct `oid_handler` values**.
+- Handlers labelled by their node names: `0xa765260` ×123 = the generic
+  int/quad value handler (`sysctl_handle_int`: stashes `arg2` bytes, calls
+  `sysctl_io_number`; 0 indexed stores); `0xa77ce68` ×17 = the `hw`/`machdep`
+  compat builder (per-CPU array index `[0xad56000+0x8c]`, guarded); the rest
+  are custom handlers: `kdebug` `0xa6fcaa8`, `procargs2` `0xa760ef8`,
+  `routetable` `0xa4c5c04`, `forwarding` `0xa5e1174`/`0xa6a6bfc`, `pcblist`
+  `0xa60d0bc`/`0xa62dbf8`, `nd6_*list` `0xa6afcbc`/`0xa6aff78`/`0xa6b0534`,
+  `proc` (pid/uid/ruid/pgrp/tty/lcid) `0xa760444`, `nisdomainname`
+  `0xa761e68`, the read-only strings (`ostype/osrelease/version/corefile/…`)
+  `0xa765f10`, `conf` `0xa409998`, `stats` ×several, `*_policy` ×…
+### 2. Result [D]
+Direct-call BFS from the 73 handlers, then register-indexed-store scan:
+
+| depth | reachable funcs | funcs w/ indexed stores | stores | indirect sites |
+|---|---|---|---|---|
+| 1 | 174 | 8 | 10 | 128 |
+| 2 | 332 | 19 | 27 | 162 |
+| 3 | 611 | 42 | 67 | 211 |
+| full | 3682 | 262 | 545 | 1356 |
+
+Every indexed store at depth ≤3 is classified benign:
+
+- **Per-CPU arrays** (`tpidr_el1+0x1b0` << 7): `0xa744f94`, `0xa747af4`,
+  `0xa761468` (=`procargs2`). Same idiom as §158.
+- **Bounded list/array appends** (index = running counter with a `str cnt,[xN,#8]`
+  update and a `cmp …; b.hs` guard): `0xa74c650` (`proc` list builder),
+  `0xa31f61c`, `0xa31f7f8` (interval tree, bounds via `cmp w26,w12; b.ls`),
+  `0xa31eed4`, `0xa3998e8`, `0xa901ac0` (`cmp x20,#0x18; b.eq`).
+- **Bounded NUL / string builders** (`min(len,K)` from `strlcpy`-style helpers):
+  `0xa256bc0` (`snprintf`, fixed 64-B stack), `0xa377dd0`, `0xa5a1b44`,
+  `0xa7659d0`/`0xa765f10` (`sysctl_handle_string` NUL terminator),
+  `0xa8ff404`, `0xa4baeac` (fixed `csel` offset 8/0x18).
+- **Bitmaps**: `0xa2b6510`/`0xa2b70e4` (allocator bitmap, `lsr #0x26` bit
+  index), `0xa232c40` (generic `clrbit`: word index `0x16−clz(x|0x3ff)`, bit
+  index), `0xa901624`, `0xa229ca0` (bitmap clear, `cmp w20,w8` guard),
+  `0xa34afd8` (VM page bitmap, index = page-frame number, `brk #0xbffc`
+  invariants).
+- **Bounded histograms** (index clamped `csel …,0x1f,lo`): `0xa2fe098`,
+  `0xa333de0`, `0xaa6fba8`.
+- **kdebug trace state**: `0xa6fdda8`, `0xa6fba4c`, `0xa6fbea8` (index =
+  kdebug generation word, `(w>>0x15)*0x20020`).
+- **Hash bucket** (`clz`-derived log2 → table): `0xa2a9bf0`/`0xa2ab020`.
+- **Allocator free-list / bucket** (`0xa2b5e34`, `0xa2b6a18`) and **stack
+  scratch** (`0xa8fd5dc`, index `x9>>1`, stack buffer).
+- **Kernel-internal structures**: `0xa29d518` (keyed hash-chain list, `brk
+  #0xbffd` invariants), `0xa3235b8` (CPU-credit fixed slots at offset 0xa8),
+  `0xa321630` (`cmp w8,w12; b.hi` guard), `0xa21fcd0`.
+
+No index is sourced from `req->newptr` (the sysctl input buffer); the custom
+handlers that touch attacker data are `sysctl_handle_*` (fixed-size copy into
+`oid_arg1`) and the `proc`/`pclist`/`ifaddr` list builders (bounded appends into
+the *output* buffer with `SYSCTL_OUT`-style length checks).
+
+### 3. Limits [D]
+As in §158, indirect (`blr`/`braa`/`br`) targets are not followed: 128/162/211
+sites at depths 1/2/3, **1356** over the full closure, so each reachable set is
+a lower bound. The claim is scoped to the direct-call portion of the sysctl
+graph at depth ≤3 (67 stores); the full closure is 262 funcs / 545 stores, whose
+extra depth-≥4 functions are the shared allocator/locking/copyin-kprintf
+infrastructure already audited in §152/§153. Nothing here produces a `ucred`
+write.
+
+Next: number-keyed tables (BSD §152/§154, mach §152/§155), the per-fd ioctl
+oracle (§157) and its static graph (§158), and now the sysctl `oid_handler`
+graph (§159) are all clean. The remaining surfaces are the IOKit dynamic
+selector spaces (§150, note `AppleS8000AESAcceleratorUserClient` /
+`IOAESAcceleratorUserClient`) and any same-version 0-day behind an unfollowed
+indirect edge.
