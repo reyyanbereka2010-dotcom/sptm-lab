@@ -8439,3 +8439,156 @@ Also re-confirmed this pass that the on-device harness is still wedged:
 process is restarted. `lab/app_wedge_check.py` + the §171 `cfuzz` command + the
 `ShellProcess.spawn` FD-leak fix are all committed and build clean; the fix and
 `cfuzz` are **source-only**, not on the device.
+
+## 173 — F1OOB (IOSurface compressed-plane 32-bit wrap) run live on 24A446: the wrap is reachable from uid 501 and the AGX type-0x82 consumer succeeds, but the exported resource equals the allocation — no cross-object OOB, no kernel write (CLOSED negative as a kernel primitive) (2026-11-07)
+
+The dropped `F1OOB-PoC` (IOSurface compressed-plane 32-bit wrap, then AGX
+selector 8 type 0x82, then a Metal "cross-object" write) was built into the app
+as the `f1test` command and run on MiPhone (iPhone14,6, 27.0.1 / 24A446, uid
+501). The validation bug is real and reachable; the PoC's *memory-corruption*
+premise does not hold on this device. Evidence: `results/f1oob_live_24A446.txt`.
+
+### 1. The claim [O, from PoC source]
+
+The PoC stores a compressed plane with
+
+```
+DataRegionBytesPerSlice   = 0x4000
+HeaderRegionBytesPerSlice = 0x40000000
+SliceCount                = 4
+IOSurfaceAllocSize        = 0x10000
+```
+
+so the kernel's 32-bit `(data + header) * slices` is `0x100010000`, which
+truncates to `0x10000` and passes the `alloc >= product` check. The PoC then
+asserts the AGX type-0x82 resource is built over a 4 GiB + 64 KiB logical region
+on a 64 KiB allocation (its Metal step expects a "16 MiB VA range"), and writes
+through the GPU into an adjacent object. It self-admits it is "NOT a kernel R/W
+primitive".
+
+### 2. The bug is present and unfixed [O, static]
+
+24A446 IOSurface kext fn `0xfffffff009c41888`:
+
+```
+0x9c42e64  str  w8,  [x26, #0x38]   ; headerRegionBytesPerSlice
+0x9c42e68  ldr  w9,  [x26, #0x34]   ; dataRegionBytesPerSlice
+0x9c42e6c  add  w11, w9, w8         ; 32-bit add
+0x9c42e70  ldr  w10, [x19, #0x3b8]  ; SliceCount
+0x9c42e74  mul  w12, w11, w10       ; 32-bit multiply, product mod 2^32
+0x9c42e7c  ldr  x11, [x11, #0x28]   ; allocation size
+0x9c42e80  cmp  x11, x12            ; alloc (64-bit) vs truncated product
+0x9c42e84  b.lo reject
+```
+
+The same `add w11 / mul w12` sequence is byte-identical in 27.2 (`24B119`
+`0x9c7f03c`/`0x9c7f044`) and 27.3 beta (`24C5037i`
+`0x9d487bc`/`0x9d487c4`): the wrap is not fixed.
+
+### 3. Live: the wrap is accepted from uid 501, the no-wrap control is not [O]
+
+`f1test` creates the F1 surface through two paths and a control:
+
+```
+IOSurfaceCreate wrap: OK id=11 allocSize=0x10000
+IOSurfaceCreate ctrl: returned NULL
+raw sel0 normal: kr=0x00000000 outSz=0xc68 id=16
+  sliceCount=0x0 headerPerSlice=0x0 dataPerSlice=0x0 planeSize=0x0
+raw sel0 wrap:   kr=0x00000000 outSz=0xc68 id=17
+  sliceCount=0x4 headerPerSlice=0x40000000 dataPerSlice=0x4000 planeSize=0x40
+raw sel0 ctrlw:  kr=0xe00002c2 outSz=0xc68 id=0
+verdict: wrap ACCEPTED, ctrlw rejected (yes)
+```
+
+The same request with `headerPerSlice=0x4000` (needing `0x20000` for a `0x10000`
+allocation) is rejected with `0xe00002c2` (BadArgument). Acceptance is specific
+to the wrap, not to the request shape — a real, app-reachable input-validation
+defect.
+
+### 4. Live: the AGX type-0x82 consumer *succeeds* — the earlier "failure" was a harness artifact [O]
+
+An earlier pass reported `AGX sel8(type=0x82,sid=11): kr=0xe00002c2`, read as the
+PoC being blocked. That was wrong. The PoC keeps its `IOSurfaceRoot` connection
+open and calls `IOSurfaceLookup(sid)` before `agx_map(sid)`; the first `f1test`
+closed a fresh connection per surface, so the surface was released and the AGX
+lookup hit a dead ID. `f1test` now keeps one connection open for all creations
+and the AGX call, exactly as the PoC does:
+
+```
+AGX open(type=1) kr=0x00000000 conn=0x52e7
+AGX sel8(type=0x82,normal sid=16): kr=0x00000000 gpuVA=0x1500000000 span=0x4000
+AGX sel8(type=0x82,wrap   sid=17): kr=0x00000000 gpuVA=0x1500008000 span=0x10000
+```
+
+The argument gate is not the blocker: the handler (`0xfffffff00996da6c`, IOGPU
+tables A `0x7ff8ca0` / B `0x7ff91e0`, row 8, `si=0 st=ANY so=0 sto=ANY`) checks
+`structureInputSize >= 0x58` and `[args+0x58] != NULL`; with a plain
+`IOConnectCallMethod` the return code changes with the resource type
+(`0x82 → 0xe00002c2` lookup miss vs `0x80/0x00/0x01/0x83/0x02 → 0xe00002be`),
+so the core `IOGPUDevice::new_resource` (`0x9998c910`) is reached.
+
+### 5. The exported resource length is the allocation size, not the wrap [O]
+
+The success path stores `[resource getLength]` into `out+0x28` (the field the PoC
+reads as `span`); `0x9978c8c` walks type-0x82 links to the leaf and returns
+`[leaf+0x78]`. On-device:
+
+- plain 64x64 BGRA (`alloc 0x4000`) → `span 0x4000`
+- F1 wrap surface (`alloc 0x10000`) → `span 0x10000` (not `0x100010000`)
+
+The 4 GiB + 64 KiB logical region is not reflected in the resource the GPU
+driver builds. The AGX resource for the wrap surface is a 64 KiB resource, the
+same as an ordinary 64 KiB surface.
+
+### 6. The PoC's own Metal step is in-bounds by construction [O]
+
+`metal_cross_object_write` wraps the 64 KiB IOSurface in a 64 KiB MTLBuffer
+(`f1buf`), creates a victim buffer, and executes
+
+```c
+uint64_t delta = victimga - f1ga;
+if (delta < agx_span) { idx = delta / 4; ... f1buf[idx] = marker; }
+```
+
+With `agx_span = 0x10000` and `f1buf.length = 0x10000`, the guard admits only
+`delta < 0x10000`, i.e. writes inside `f1buf` itself. The cross-object condition
+(`f1buf.length <= delta < agx_span`) is empty. On 24A446 the PoC's exploit path
+therefore cannot touch the victim buffer, and no kernel write is performed
+(uid stays 501; no panic; device stays up).
+
+### 7. `cfuzz` caveat (harness) [O]
+
+`cfuzz` randomizes `scalarInput` every iteration. IOSurfaceRoot sel0 rejects
+`high32(scalarInput[0]) != 0` at `0xfffffff009c5f210` before it reads the
+structure input, so randomized sel0 runs are "content-independent" because of
+the scalar, not the parser. The direct call with `scalarInput[0]=0` reaches
+`OSUnserializeXML` and succeeds (above). A scalar pin (`s0..s3=`) in `cfuzz`
+would make scalar-gated selectors fuzzable; not yet added.
+
+### 8. Verdict [D]
+
+The F1OOB wrap is a genuine validation bug — a 32-bit truncation in the
+compressed-plane size check — and it is reachable from a uid-501 app on
+24A446, 27.2 and 27.3 beta. But it is **not** a demonstrated memory-corruption
+primitive on this device:
+
+- the AGX consumer builds a resource whose exported length equals the
+  allocation (no 4 GiB / 16 MiB view), and
+- the PoC's Metal write is bounded inside its own 64 KiB buffer, so it cannot
+  reach another object; and
+- no kernel write, KASLR leak or ucred patch results.
+
+Residual lead: the wrapped fields are stored in the plane object
+(`[plane+0x34]`/`[plane+0x38]`), so any *other* app-reachable consumer that
+computes an address from `headerPerSlice`/`dataPerSlice` (mapping, lock,
+compression, or a different accelerator) is still worth a targeted audit; the
+default AGX path is not one.
+
+### 9. Harness/deploy state [O]
+
+`f1test` (surface creation + `agx` stage) is built Release and installed on
+MiPhone via `devicectl`; the app is running the new binary (`build/Build/Products/
+Release-iphoneos/VTDraw.app`, bundle `com.sptm-lab.SPBYHelper2`). The command
+keeps one `IOSurfaceRoot` connection open and reports the public path, the raw
+sel0 wrap/control/normal surfaces, and the AGX resource for a live wrap surface
+and a plain control. Evidence: `results/f1oob_live_24A446.txt`.
