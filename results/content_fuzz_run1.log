@@ -1,0 +1,31 @@
+== baseline (zeroed content) ==
+  ('sync', 'AppleJPEGDriver', 1, 88, 88) -> 0xe00002cc
+  ('sync', 'AppleJPEGDriver', 3, 88, 88) -> 0xe00002cc
+  ('sync', 'AppleJPEGDriver', 4, 4096, 4096) -> 0xe00002bc
+  ('sync', 'AppleJPEGDriver', 5, 4096, 4096) -> 0xe00002cc
+  ('sync', 'AppleJPEGDriver', 8, 4, 0) -> 0xe00002bc
+  ('sync', 'IOMobileFramebuffer', 3, 136, 0) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 4, 4, 0) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 5, 1760, 0) -> 0xe00002bc
+  ('sync', 'IOMobileFramebuffer', 7, 20, 0) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 9, 20, 0) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 17, 3084, 0) -> 0xe00002c7
+  ('sync', 'IOMobileFramebuffer', 24, 0, 16) -> 0xe00002c7
+  ('sync', 'IOMobileFramebuffer', 27, 0, 3084) -> 0xe00002c7
+  ('sync', 'IOMobileFramebuffer', 42, 0, 20) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 43, 4, 0) -> 0xe00002c7
+  ('sync', 'IOMobileFramebuffer', 44, 16, 0) -> 0xe00002c7
+  ('sync', 'IOMobileFramebuffer', 54, 0, 72) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 55, 72, 0) -> 0xe00002c2
+  ('sync', 'IOMobileFramebuffer', 56, 156, 0) -> 0x00000000
+  ('sync', 'AppleCLCD2', 3, 136, 0) -> 0xe00002c2
+  ('sync', 'AppleCLCD2', 17, 3084, 0) -> 0xe00002c7
+  ('async', 'AppleJPEGDriver', 6, 3488, 3488) -> 0xe00002bc
+  ('async', 'AppleJPEGDriver', 7, 3488, 3488) -> 0xe00002cc
+  baseline records: 23
+
+  [flat ] AppleJPEGDriver sel 1 si=0 st=88 sto=88: 0/90 code!=0xe00002cc
+  [flat ] AppleJPEGDriver sel 3 si=0 st=88 sto=88: 0/90 code!=0xe00002cc
+!! CRASH during AppleJPEGDriver sel4 sync: TIMEOUT
+
+== done: drift_cases=0 crash=('AppleJPEGDriver', 4, 'sync', 'TIMEOUT') ==

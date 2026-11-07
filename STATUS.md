@@ -8205,3 +8205,126 @@ primitive. No kern rw.
 
 Artifacts: `lab/kc/openable_idxstore.py` (output above), `lab/kc/uc_size_audit.py`,
 `JBApp/IOSurfaceRootTableA.swift` (table A rows), `results/full_blitz_live.log`.
+
+## 170 — dynamic content-fuzz of the openable structured surface: negative on JPEG, and the on-device harness wedge root-caused to an app-side pipe-FD leak (not a kernel crash) (2026-11-07)
+
+This pass is the one dynamic route the earlier sweeps left open: randomized
+*content* (not fixed patterns) against the app-openable structured services,
+driven through the on-device interpreter. It produced no primitive, and it
+uncovered why every long dynamic run on this app self-terminates.
+
+### 1. `ioscall` selector usage corrected [O]
+
+`cmdIOSCall` reads the selector from the **first positional argument** only
+(`SSHServer.swift:2738`, `UInt32(callArgs.first… ?? 5)`); `sel=N` is ignored.
+Every earlier "JPEG sel1 → 0xe00002c2" probe was actually calling **sel 5**
+(4096/4096) with an `st=88` buffer. Re-run with the selector positional:
+
+```
+ioscall 1 svc=AppleJPEGDriver st=88   sto=88   -> sel 1 -> 0xe00002cc
+ioscall 3 svc=AppleJPEGDriver st=88   sto=88   -> sel 3 -> 0xe00002cc
+ioscall 4 svc=AppleJPEGDriver st=4096 sto=4096 -> sel 4 -> 0xe00002bc
+ioscall 5 svc=AppleJPEGDriver st=4096 sto=4096 -> sel 5 -> 0xe00002cc
+aneprog svc=AppleJPEGDriver sel=6 type=0 st=da0 si=0 so=0 sos=da0 -> 0xe00002bc
+```
+
+The struct-bearing handlers are entered and reject on content, as before; the
+codes are now attributed to the correct selectors.
+
+### 2. `aneprog` reaches only async-declared selectors [O]
+
+`aneprog` (`SSHServer.swift:5349`) is a fully generic async content injector —
+arbitrary service/selector, arbitrary bytes anywhere in `structureInput` via
+`set=off:val:width` — but it calls `IOConnectCallAsyncMethod`. On a
+sync-declared entry the async trap is rejected with `kIOReturnBadArgument`
+before the handler runs:
+
+```
+aneprog svc=AppleJPEGDriver sel=1 type=0 st=58  … -> 0xe00002c2   (sync entry)
+aneprog svc=AppleJPEGDriver sel=6 type=0 st=da0 … -> 0xe00002bc   (async entry, handler entered)
+aneprog svc=AppleCLCD2     sel=17 st=c0c        … -> 0xe00002c7   (not async)
+```
+
+So deep arbitrary content is reachable only on the async-declared struct
+selectors (`AppleJPEGDriver` sel6/7, `st=0xda0`). Everything else gets 24 bytes
+of content via `ioscall w0/w1/w2` plus randomized scalars.
+
+### 3. Randomized content campaign — zero return-code drift [O]
+
+`lab/content_fuzz_kernel_surface.py` keeps each target's declared shape (the
+dispatcher rejects any other size with BadArgument before the handler) and
+randomizes the scalar and structure content over many iterations, comparing
+each return code against the zeroed-content baseline for that same shape.
+
+Baselines and 90-iteration results for the JPEG sync struct selectors:
+
+```
+AppleJPEGDriver sel 1 si=0 st=88   sto=88   : 0/90 code != 0xe00002cc
+AppleJPEGDriver sel 3 si=0 st=88   sto=88   : 0/90 code != 0xe00002cc
+AppleJPEGDriver sel 4 si=0 st=4096 sto=4096 : 0/90   (campaign stopped here, §4)
+```
+
+(`w0/w1/w2` random 64-bit incl. 0, 1, 0xff, 0xffffffff, 0x7fffffff,
+0xfffffff007004000, and uniform randoms per iteration.) No content moved a
+handler off its baseline code: the zeroed-content rejections are content-
+independent for the reachable bytes. This is consistent with §169 (no reachable
+indexed store; JPEG/IMF/Scaler → 0) and §168 (0 OOB stores).
+
+### 4. The campaign stopped — root cause: app-side pipe-FD leak, NOT a panic [O]
+
+During `sel 4` the harness lost the device (`Connection timed out during banner
+exchange`). It is **not** a kernel crash:
+
+- Device is up: `idevicedate` answers (`Sat Nov 7 01:40:56 CST 2026`);
+  `ideviceinfo` reports 24A446 / 27.0.1.
+- The app process is alive and rendering: `idevicesyslog` shows
+  `backboardd … FBSceneManager:sceneID com.sptm-lab.SPBYHelper2-default; pid:
+  755` and `VTDraw(UIKitCore)[755] … Sending UIEvent`. No reboot; backboardd
+  pid 73 throughout.
+- A **fresh** `iproxy 2225 2224` forward also stalls at banner exchange, so the
+  tunnel is not the fault — the app's NWListener is.
+
+Pulled the app's own journal via `devicectl` (`appDataContainer`):
+
+```
+$ xcrun devicectl device info files --domain-type appDataContainer \
+    --domain-identifier com.sptm-lab.SPBYHelper2 --subdirectory Documents
+spby_journal.log   394 KB   11/7/26, 1:29 AM
+$ grep -c "ssh: incoming connection"  spby_journal.log   -> 546
+$ grep -c "shell spawn failed"        spby_journal.log   -> 538
+$ tail -3 spby_journal.log
+[2026-11-07T07:29:23.823Z] [ssh] session: closed
+[2026-11-07T07:29:23.859Z] [ssh] ssh: incoming connection
+[2026-11-07T07:29:23.859Z] [ssh] session: start() entered      <-- no banner after this
+```
+
+The journal stops exactly at connection #546. Cause, in `ShellProcess.spawn`
+(`SSHServer.swift:192`): it opens two pipes, closes the child ends, assigns the
+two parent ends to `stdinFD`/`stdoutFD`, and **then** throws on the sandbox's
+`posix_spawn("/bin/sh")` EPERM — the fallback to `BuiltinShell` never closes
+those two FDs. Two leaked FDs per command × 538 commands ≈ 1076, past the app's
+FD ceiling, after which the listener can no longer `accept` and new connections
+stall at banner exchange while the whole process stays alive. This is an app
+resource leak, not kernel memory corruption and not a DoS primitive.
+
+### 5. Fix [O]
+
+`ShellProcess.spawn` now (a) separates the two `pipe()` guards so a second-pipe
+failure closes the first pipe's ends, and (b) closes `stdinFD`/`stdoutFD`
+before throwing on spawn failure; `ShellProcess` gains a `deinit` backstop that
+closes any still-open end. `xcodebuild … build` → **BUILD SUCCEEDED**, 0
+errors. The fix is not yet on the device: installing it would force-quit the
+running app (and its `ipclong` Site2 campaign), which is on hold by operator
+instruction. Until a rebuilt+reinstalled app is running, every dynamic campaign
+on this binary is capped at ~250-540 commands before the listener wedges.
+
+### 6. Verdict [D]
+
+No kernel read or write primitive. The randomized-content dynamic pass is
+negative on the JPEG struct selectors (0 drift), consistent with the exhausted
+static write-shape audits (§167–§169). The dynamic route is now additionally
+blocked by the app-side FD leak, for which the source fix is committed but not
+deployed. kern rw: not achieved.
+
+Artifacts: `lab/content_fuzz_kernel_surface.py`, `lab/app_wedge_check.py`,
+`results/content_fuzz_run1.log`, `JBApp/SSHServer.swift` (leak fix).

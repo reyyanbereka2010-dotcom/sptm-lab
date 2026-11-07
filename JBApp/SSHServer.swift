@@ -189,10 +189,23 @@ private final class ShellProcess: ShellLike {
 
     var isAlive: Bool { stdoutFD >= 0 }
 
+    /// Backstop: any early unwind after the pipes are created must not leak
+    /// them. close(-1) is a no-op, so guarding on >= 0 is enough.
+    deinit {
+        if stdinFD >= 0 { close(stdinFD) }
+        if stdoutFD >= 0 { close(stdoutFD) }
+    }
+
     func spawn(command: String?) throws {
         var stdinPipe: [Int32] = [0, 0]
         var stdoutPipe: [Int32] = [0, 0]
-        guard pipe(&stdinPipe) == 0, pipe(&stdoutPipe) == 0 else {
+        // Two separate guards: if the first pipe() succeeds and the second
+        // fails, both ends of the first pipe must be closed or they leak.
+        guard pipe(&stdinPipe) == 0 else {
+            throw SSHError.spawn("pipe failed (errno \(errno))")
+        }
+        guard pipe(&stdoutPipe) == 0 else {
+            close(stdinPipe[0]); close(stdinPipe[1])
             throw SSHError.spawn("pipe failed (errno \(errno))")
         }
 
@@ -226,6 +239,16 @@ private final class ShellProcess: ShellLike {
         stdoutFD = stdoutPipe[0]
 
         if spawned != 0 {
+            // The two parent ends are already open. A thrown error unwinds this
+            // ShellProcess without any deinit on the old code path, so close
+            // them here: the sandbox denies posix_spawn(/bin/sh) with EPERM on
+            // every command, and WITHOUT this close each command leaked 2 FDs
+            // until the process hit its FD ceiling and the NWListener could no
+            // longer accept connections (observed: listener wedged after ~540
+            // commands, `Connection timed out during banner exchange`).
+            close(stdinFD); close(stdoutFD)
+            stdinFD = -1
+            stdoutFD = -1
             throw SSHError.spawn("posix_spawn failed: \(spawned)")
         }
         pid = pidValue

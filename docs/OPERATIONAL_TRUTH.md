@@ -128,6 +128,29 @@ Full ranking and side leads: `results/paths_to_root_24A446_2026-11-04.md`.
   primitive remains on the timer-and-IOKit method surface.
 
 
+## Dynamic content-fuzz closure + app harness wedge (STATUS §170, 2026-11-07) [O]
+
+- **`ioscall` selector is positional.** `cmdIOSCall` ignores `sel=`; the
+  selector is the first positional argument. Corrected JPEG codes: sel1/sel3 →
+  `0xe00002cc`, sel4 → `0xe00002bc`, sel5 → `0xe00002cc`.
+- **`aneprog` drives only async-declared entries** (`IOConnectCallAsyncMethod`);
+  on a sync entry the trap is `kIOReturnBadArgument` before the handler. Deep
+  arbitrary content is reachable only on async struct selectors (JPEG sel6/7).
+- **Randomized content → 0 drift.** `lab/content_fuzz_kernel_surface.py` ran 90
+  random-content iterations against JPEG sel1/sel3 with **0** return-code
+  changes off the zeroed-content baseline — content-independent rejection,
+  consistent with §168/§169.
+- **The SSH `TIMEOUT` was an app wedge, not a panic.** `ShellProcess.spawn`
+  opens two pipes and throws on the sandbox's EPERM `posix_spawn` before
+  closing them → **2 FDs leaked per command**; after ~540 commands the
+  NWListener can no longer accept and connections stall at banner exchange.
+  Evidence: app journal (546 conns / 538 spawn-failures, hard stop at
+  `07:29:23.859Z`), device up (`idevicedate`, `ideviceinfo` 24A446), app alive
+  (`idevicesyslog` VTDraw pid 755). **Not** kernel corruption; not a DoS
+  primitive. Source fix committed (close pipes + `deinit`; `xcodebuild` →
+  BUILD SUCCEEDED); not yet deployed — a rebuilt/reinstalled app is required
+  before any long dynamic campaign can run.
+
 ## Historical logs
 
 Files under `results/*.log` may contain outdated wording (“kernel execution validated”, “start the staging stub”). Treat them as timestamps, not policy — see `results/README.md`.
