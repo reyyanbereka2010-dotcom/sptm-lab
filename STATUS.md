@@ -7463,3 +7463,131 @@ Residual: kernel-internal writes the map/oracle cannot see, and same-version
 Artifacts: `lab/kc/wsB_memmap_inventory.py`, `results/wsB_memmap_inventory.md`,
 `results/wsB_memmap_inventory.json`, `results/iomap_device_2026-11-06.txt`;
 `JBApp/SSHServer.swift` (`iomap`).
+
+## 163 — Unresolved indirect calls (Workstream A): rebuilt 24A446 call graph + ranked inventory of genuinely unfollowed indirect dispatch (static, no device) (2026-11-06)
+
+Second track on the operator's "unresolved indirect calls + memory-mapping
+interfaces" direction. This merges **Workstream A — unresolved indirect calls**;
+it reconciles the static call graph §152/§158/§159 built and left open at every
+indirect edge, and enumerates the edges still genuinely unfollowed. Static only —
+no live device in this track. Deliverable: `results/wsA_indirect_paths.md`
+(inventory: `results/wsA_indirect.json`; tools: `lab/kc/wsA_indirect.py`,
+`lab/kc/wsA_triage.py`).
+
+### 1. Recon — `callmap_24A446.json` is an orphan and unusable [D]
+Before use, the scoping note's first question was whether `callmap_24A446.json`
+reconciles with `bl_callers_24A446.json`. It does not: 249,069 vs 232,503 keys;
+**16,566 extra**, of which **12,098 fall outside the image VA range**. Capstone
+disassembly of 20/20 sampled "caller" sites showed each extra key is the target
+of a branch-*shaped* 32-bit data word sitting in a `__const` section (e.g.
+caller `0xfffffff007b39838` in `com.apple.security.sandbox __const`, word
+`0x1471ca42`). **Decision: discard `callmap_24A446.json`; rebuild the edge set
+from the image.** `bl_callers_24A446.json` agrees with the rebuild wherever both
+define an edge and is used only as a cross-check.
+
+### 2. Method [D]
+- **Function boundaries:** union of every kext `LC_FUNCTION_STARTS` — 177,282
+  starts / 256 kexts (`lab/kc/funcstarts.py`); 0 kexts failed to decode.
+- **Edges:** numpy scan of every `__text` for `b`/`bl` (mask `0xFC000000`):
+  **412,521 edges** over 17,404 functions.
+- **Roots: 1,298** — SYS 558 (`bsd_syscall_table @ 0xfffffff007c252d0`, stride 24),
+  MACH 128 (`mach_trap_table @ 0xfffffff007bf4018`, fn @ +8), SYSCTL 73
+  (`sysctl_audit.json` `oid_handler`), IOCTL 67 (`ioctl_seeds.txt`), EXT 736
+  (`kctriage_all_24A446.json` `fn`). BFS per tag so every site carries its
+  entrypoint-class set.
+- **Indirect resolution:** backward linear slice through `b`/`bl`/`blr/braa/
+  blraa`, arm64e idioms modelled explicitly (`autda/autdb/autia/autib` are
+  pass-through with the second operand a PAC *modifier*; `movk` is a read-modify-
+  write; `ldr [xN,#imm]!` writeback; `movz/movn/movk` folding). Classified:
+  `static_fnptr`, `instance_vtable`, `indexed_table`, `mutable_global`,
+  `percpu_slot`, `instance_ptr`, `dynamic_index`, `ptr_chain_unresolved`,
+  `arg_fnptr`, `unknown`.
+- **Indirect expansion:** direct closure 6,919 functions → two resolve→BFS rounds
+  → **12,270 scanned** functions.
+- **Sinks** sought only inside the **4,996 targets outside the direct closure**:
+  `idx_store` (computed index), `ptr_store` (store through a memory-fetched
+  pointer), `copyin` (non-stack dest), `copy_loop` (register-derived length).
+- **Ranking:** (a caller-reachable ∧ c user-data-at-site ∧ d sink-in-new-target ∧
+  ¬e covered). (c)/(e) are conservative necessary conditions, not taint/coverage
+  proofs.
+
+### 3. Inventory (30,039 indirect sites) [D]
+| class | sites | meaning |
+|---|---:|---|
+| `dynamic_index` | 8,929 | table/obj-pointer + **register** index |
+| `instance_ptr` | 8,211 | pointer fetched from an object field, then called |
+| `instance_vtable` | 6,172 | `[arg+a]→vptr→[vptr+off]`, class space resolved |
+| `ptr_chain_unresolved` | 2,704 | static multi-load chain that does not resolve |
+| `unknown` | 2,351 | slice ambiguous |
+| `static_fnptr` | 730 | static slot holds one authenticated fn pointer |
+| `ptr_chain` | 563 | static chain that resolves |
+| `mutable_global` | 163 | static slot reads **zero in the image** |
+| `arg_fnptr` | 132 | branch register is a function argument |
+| `indexed_table` | 66 | contiguous fn-pointer table, register index |
+| `percpu_slot` | 15 | base `tpidr_el1` |
+
+**Distinct targets: 5,215; 4,996 outside the direct closure.** Sink rows in those
+4,996 functions (425 carry ≥1): `ptr_store` 2,004, `idx_store` 255 (**all**
+computed-index), `copy_loop` 100, **`copyin` 0**. Supersedes §159's 1,356 and
+§158's ~198 partial unfollowed counts.
+
+### 4. Ranked unresolved paths (actionable set: 467 groups / 2,467 sites) [D]
+Top of the `(a∧c∧d∧¬e)` list — `covered=0` for **all** of them, i.e. none is
+covered by §152/§158/§159:
+
+| # | kext | class:key | sites | depth | new targets | sinks |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | AGXG14P | instance_vtable:0xb0 | 5 | – | 120 | 431 |
+| 2 | AGXG14P | instance_vtable:0x88 | 16 | 1 | 592 | 256 |
+| 3 | AGXG14P | instance_vtable:0xa8 | 7 | 0 | 189 | 214 |
+| 4 | **IOAccessoryManager** | **indexed_table:0xfffffff007fccdc0** | 1 | 5 | 233 | 195 |
+| 12 | **kernel** | **instance_vtable:0x70** | 4 | 1 | 368 | 43 |
+| 15 | **kernel** | **instance_vtable:0xa0** | 44 | 1 | 1,276 | 34 |
+| 16 | **kernel** | **instance_vtable:0x80** | 22 | 1 | 1,100 | 33 |
+| 19 | **kernel** | **instance_vtable:0xb8** | 55 | 2 | 1,595 | 29 |
+
+Deep-dives:
+- **IOAccessoryManager `0xfffffff0098bd7f8`** (`blraa x8,x16`): caller
+  `0xfffffff0098bd6c0`, EXT-reachable depth 5. Table `0xfffffff007fccd30`, **282
+  entries / 256 targets**; index is a **3-load object field chain**
+  `lsl(ld(ld(ld(this+0x28)+0)+0xe0)), #3)` — a runtime value, not the call
+  argument. 233/256 targets new; 9 % previously in closure. Follow-up: the writer
+  of `…+0xe0` and whether an accessory/user-client message populates it.
+- **kernel `0xfffffff00a79db24`** (`blraa x8,x17`): caller `0xfffffff00a79d3d8`,
+  reached at **depth 1** from SYS root `0xfffffff00a7ce558`; tag set all five
+  classes. Selector `ldrsw x8,[x19,#0xb8]`; address `table(0xfffffff00ad43f48) +
+  (x8<<6)`; fn pointer at `entry+0x28`. 64-byte entries, **signed 32-bit** key.
+  Shallowest core-kernel unfollowed dispatch found. Follow-up: writer of
+  `this+0xb8` and whether a bounds check precedes the walk.
+- **AGXG14P vtable slots** (rows 1–3, 6–9, 11, 13, 18, 21): candidate classes
+  include `AGXAcceleratorG14P`/`AGXDeviceUserClient`; **caveat** — §160 reached
+  **0/23** AGX selectors live, so the app trigger is unproven statically.
+- **kernel core vtables 0x70/0x80/0xa0/0xb8/0xe8/0xf0/0x78** (rows 12, 14–16,
+  19, 23, 24): reachable from **all five entrypoint classes**, 368–1,595 candidate
+  overrides/slot, spanning IOKit base classes; not the two §121 slots, so in
+  scope, but too wide to name a single override without RTTI (absent).
+- **`mutable_global`** — 49 static slots zero in the image (163 sites; 146 in
+  `com.apple.kernel`); dominant `0xfffffff007bd0980` (43 sites) / `…988` (66
+  sites). `adrp`-xref scan of all `__text` finds **readers of only 2 of 49** and
+  **no `str` writer** via `adrp+add+store` — runtime-installed dispatch, the only
+  class whose targets are absent from the image (needs dynamic capture).
+
+### 5. Coverage [D]
+`covered=0` for all 2,467 top-ranked sites: their targets lie outside the
+6,919-function direct closure §152/§158/§159 walked. §160/§161 swept the IOKit
+*selector* space dynamically but did **not** follow the internal vtable/struct-
+table dispatches these handlers perform — which is exactly this report's
+population. No §4.1 site is claimed covered by an earlier section.
+
+### 6. Verdict + residual [D]
+Workstream A produced the **reconstructed** 24A446 static call graph (the orphan
+`callmap` discarded) and a deduplicated inventory of 30,039 indirect sites, of
+which 2,467 are ranked actionable and **none** is covered by prior static audits.
+It resolves *where* to look next; it makes **no** reachability-to-a-write claim.
+Residual: the 22,506 sites whose target is not statically resolvable, and the
+`instance_vtable` class space (no RTTI). Highest-value follow-ups (static): (2)
+writer/bounds of `this+0xb8` at `0xa79d3d8`; (3) index provenance of the
+IOAccessoryManager `…+0xe0` chain; (4) `mutable_global` via dynamic capture.
+
+Artifacts: `lab/kc/wsA_indirect.py`, `lab/kc/wsA_triage.py`,
+`results/wsA_indirect_paths.md`, `results/wsA_indirect.json`.
