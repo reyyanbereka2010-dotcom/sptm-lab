@@ -7273,7 +7273,8 @@ reached `AppleCLCD2 sel 6` (`si=3 st=0`) and its journal stops there
 `selsweep svc=AppleJPEGDriver`) still returned, so the stall is confined to that
 display call, not a global wedge. A per-selector, per-service bounded probe
 (own SSH command, `svc= sel=N`) is the way to enumerate the display surface
-without losing a whole run.
+without losing a whole run. **§161 closes this gap** and characterises the
+stall as an input/state-dependent hang at selector 6.
 
 ### 8. Verdict
 The exact-shape dynamic sweep **closed negative** for the primary goal: no
@@ -7281,10 +7282,88 @@ output-guard violation, no panic, no app-visible kernel write, and the one
 family that looked write-capable (IOSurface's variable-size handlers) matches
 its declared counts on-device. The IOKit dynamic selector space is now covered
 for every non-display app-openable service with its exact declared shapes; the
-display client (§7) is the only unswept block.
+display client (§7) is the only unswept block — **closed by §161** (59
+selectors mapped, 55 live, no guard write).
 
 Next: the number-keyed tables (BSD §152/§154, mach §152/§155), the per-fd ioctl
 oracle (§157) and graph (§158), the sysctl graph (§159), and now the exact-shape
 IOKit selector sweep (§160) are all clean. Unswept: the
 `AppleCLCD2`/`IOMobileFramebuffer` display selectors (§160 §7), and any
 same-version 0-day behind an unfollowed indirect edge in a static graph.
+
+## 161 — Display user client (AppleCLCD2 / IOMobileFramebuffer): 59-selector map, 55 live, no guard write; reproducible input/state-dependent hang at selector 6 (DoS-class lead, not a memory error) (2026-11-06)
+
+Follow-up to §160 §7, which left the two display services unswept because the
+bulk run stalled. This closes the display gap and characterises the stall.
+
+### 1. Method — `lab/kc/probe_display_sels.py` [D]
+One SSH command per selector (`selsweep svc=… sel=N pats=1`), so a selector that
+wedges the connection costs only that command, not the whole sweep. Each SSH
+connection is served on its own app thread, so the next connection recovers
+(verified: after a stalled display run, `selsweep svc=AppleJPEGDriver` still
+answered). Once the map is known, a full 4-pattern sweep is run per service.
+
+### 2. Selector map [O]
+Both display services open a **type-0** class-specific client whose 85-shape
+union table covers **59 selectors**. The full 4-pattern sweep of
+`IOMobileFramebuffer` completes: **85 shapes, 484 calls, 55 reached, no guard,
+no panic**; `AppleCLCD2` matches it under `pats=1` (121 calls, same live set,
+same returns) except where §5 applies. **55 selectors answer; 4 never do**
+(`42, 52, 54, 55`, BadArgument at every shape/pattern). Return profile:
+
+- `0x00000000` (no-op/success): sels 4, 7, 8, 12, 13, 14, 18, 19, 25, 26, 28,
+  29, 31, 33, 49, 50, 51, 53, 56, 57.
+- `0xe00002c7` (Unsupported): 0, 1, 2, 9, 10, 11, 16, 17, 21, 22, 24, 27, 30,
+  32, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 58.
+- `0xe00002bc` (Error): 3, 15, 20, 47; `0xe00002c1` (NotPrivileged): 23;
+  `0xe00002e3`: 6.
+
+No output-guard byte changed on any call (no `GUARD=` in the digest).
+
+### 3. Two input-sensitive display handlers (`*`) [O]
+- sel 5 `si=0 st=1760 so=0 sos=0` → `0xe00002bc` / `0xe00002c1`
+- sel 48 `si=2 st=0 so=1 sos=0` → `0xe00002bd` / `0xe00002c8`
+
+Both differ only under nonzero input, and both stop at a validity error — no
+further path.
+
+### 4. Oracle caveat — `0xe00002c2` is not only a dispatcher verdict [D]
+`kIOReturnBadArgument` is what the dispatcher returns for a mismatched declared
+shape, **and** a legal handler return. Two display selectors (`47` `si=4`,
+`48`) answer nothing under zeroed input yet return `0xe00002bc`/`0xe00002bd`
+under nonzero input: their declared shape **is** accepted and the handler
+rejects the zero input. A zeroed-input-only sweep therefore under-reports
+coverage. The §160 reach analysis already uses all four patterns, so its
+non-display results are unaffected.
+
+### 5. `AppleCLCD2` reproducibly stalls at selector 6 — input/state dependent [O]
+- `selsweep svc=AppleCLCD2 pats=1 secs=40` **completes** (121 calls).
+- `selsweep svc=AppleCLCD2 pats=4 …` **stalls** reproducibly (twice, >120 s):
+  the journal's last `PRE` line is always `sel=6 si=3 st=0 so=0 sos=0` (once
+  `pat=0`, once `pat=3`), so the blocking call is inside selector 6's `si=3`
+  shape under **nonzero** input. A per-run journal byte-delta localises it
+  exactly (172 `PRE` lines for the run, then silence).
+- In isolation (`sel=6`, fresh connection, zeroed input) the same selector
+  returns `0xe00002e3` immediately. `IOMobileFramebuffer`'s selector 6 is
+  likewise state-sensitive: `0x0` when called alone, `0xe00002e3` when called
+  after sels 0–5 in one connection.
+
+Interpretation: selector 6 of the display user client changes its return — and
+can block — depending on connection/input state. This is a **liveness (hang)**
+anomaly reachable from a sandboxed app: a **DoS-class** lead (explicitly out of
+scope for this hunt), **not** an app-visible memory-safety primitive — no guard
+byte moved, no panic, and the oracle cannot see a kernel-internal write. It is a
+candidate race/lock site if this surface is ever reopened with a kernel-write
+oracle.
+
+### 6. Verdict
+The display client is now covered: 55 of 59 selectors answer, the 4 dead ones
+return BadArgument at every shape/pattern, no guard write, no panic. §160 §7's
+unswept display block is closed. The only new behaviour is the selector-6 hang,
+a DoS-class lead, not a write.
+
+Next: every app-openable IOKit user-client selector space — the non-display set
+(§160) and the display client (§161) — is now swept with exact declared shapes
+and nonzero input, all negative for an app-visible write. Residual surfaces:
+kernel-internal writes the output-buffer oracle cannot see, and any same-version
+0-day behind an unfollowed indirect edge in a static graph (§152/§158/§159).
