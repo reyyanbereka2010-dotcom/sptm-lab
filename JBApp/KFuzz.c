@@ -19,6 +19,7 @@
 #include "KFuzz.h"
 #include "KFuzzSyscalls.h"
 #include "KFuzzMachTraps.h"
+#include "KFuzzIoctls.h"
 
 #include <dlfcn.h>
 #include <errno.h>
@@ -29,6 +30,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <netinet/in.h>
 #include <sys/mman.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
@@ -87,7 +89,8 @@ typedef struct {
     uint64_t args[8];
 } kfz_call;
 
-enum { PH_SWEEP = 1, PH_RAND, PH_SYSCTL, PH_ATTR, PH_PROC, PH_ONE, PH_MACH };
+enum { PH_SWEEP = 1, PH_RAND, PH_SYSCTL, PH_ATTR, PH_PROC, PH_ONE, PH_MACH,
+       PH_IOCTL };
 
 // Mach traps share the BSD syscall ABI but are dispatched by a *negative*
 // syscall number: syscall(-trap, ...).  Rather than add a field to the journal
@@ -352,6 +355,94 @@ static void kfz_fds_init(const char *dir) {
             (void)n;
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// per-fd ioctl surface
+// ---------------------------------------------------------------------------
+// ioctl(2)'s handler is *indirect*: it is the fd's fileops fo_ioctl, selected
+// by the descriptor, not by the syscall number.  The plain syscall sweep never
+// reaches it because its fd atom is always an invalid descriptor (-1 / INT_MAX
+// -> EBADF before dispatch), so the whole per-descriptor ioctl command space is
+// a blind spot.  This opens a dedicated set of descriptors - sockets of every
+// family an app may use, plus the device nodes uid 501 can open - and drives
+// each one's command space with the same guard oracle used for syscalls.
+#define KFZ_NFDFD 40
+typedef struct { int fd; char name[56]; } kfz_fdent;
+static kfz_fdent g_iofd[KFZ_NFDFD];
+static int      g_niofd;
+
+#ifndef PF_SYSTEM
+#define PF_SYSTEM 32
+#endif
+#ifndef AF_NDRV
+#define AF_NDRV 27
+#endif
+#ifndef PF_ROUTE
+#define PF_ROUTE 17
+#endif
+
+// Open every candidate descriptor.  Duplicates are kept per family (the fd
+// number itself is not the point; the fileops are).  A socket is left
+// O_NONBLOCK so a misdirected command cannot park the campaign thread.
+static int kfz_ioctl_open_all(void) {
+    static const struct { int dom, type, proto; const char *nm; } socks[] = {
+        { AF_INET,  SOCK_STREAM, 0,             "sock:inet:stream"  },
+        { AF_INET,  SOCK_DGRAM,  0,             "sock:inet:dgram"   },
+        { AF_INET,  SOCK_RAW,    IPPROTO_ICMP,  "sock:inet:rawicmp" },
+        { AF_INET6, SOCK_STREAM, 0,             "sock:inet6:stream" },
+        { AF_INET6, SOCK_DGRAM,  0,             "sock:inet6:dgram"  },
+        { AF_UNIX,  SOCK_STREAM, 0,             "sock:unix:stream"  },
+        { AF_UNIX,  SOCK_DGRAM,  0,             "sock:unix:dgram"   },
+        { PF_ROUTE, SOCK_RAW,    0,             "sock:route:raw"    },
+        { PF_SYSTEM,SOCK_STREAM, 2,             "sock:system:ctl"   },
+        { PF_SYSTEM,SOCK_DGRAM,  0,             "sock:system:dgram" },
+        { AF_NDRV,  SOCK_RAW,    0,             "sock:ndrv:raw"     },
+    };
+    static const char *paths[] = {
+        "/dev/null", "/dev/zero", "/dev/random", "/dev/urandom",
+        "/dev/console", "/dev/tty", "/dev/dtracehelper",
+        "/dev/aes_0", "/dev/rsa_0", "/dev/ubc", "/dev/klog", "/dev/pf",
+        "/dev/bpf0", "/dev/bpf1", "/dev/bpf2", "/dev/bpf3",
+        "/dev/disk0", "/dev/rdisk0", "/dev/autofs_nowait",
+        "/dev/ptmx", "/dev/io8log", "/dev/ipfwd_log",
+    };
+    g_niofd = 0;
+    for (size_t i = 0; i < sizeof socks / sizeof socks[0]; i++) {
+        int fd = socket(socks[i].dom, socks[i].type, socks[i].proto);
+        if (fd >= 0) {
+            int fl = fcntl(fd, F_GETFL, 0);
+            if (fl >= 0) fcntl(fd, F_SETFL, fl | O_NONBLOCK);
+            if (g_niofd < KFZ_NFDFD) {
+                g_iofd[g_niofd].fd = fd;
+                snprintf(g_iofd[g_niofd].name, sizeof g_iofd[g_niofd].name,
+                         "%s", socks[i].nm);
+                g_niofd++;
+            } else {
+                close(fd);
+            }
+        }
+    }
+    for (size_t i = 0; i < sizeof paths / sizeof paths[0]; i++) {
+        int fd = open(paths[i], O_RDWR);
+        if (fd < 0) fd = open(paths[i], O_RDONLY);
+        if (fd < 0) continue;
+        if (g_niofd < KFZ_NFDFD) {
+            g_iofd[g_niofd].fd = fd;
+            snprintf(g_iofd[g_niofd].name, sizeof g_iofd[g_niofd].name,
+                     "%s", paths[i]);
+            g_niofd++;
+        } else {
+            close(fd);
+        }
+    }
+    return g_niofd;
+}
+
+static void kfz_ioctl_close_all(void) {
+    for (int i = 0; i < g_niofd; i++)
+        if (g_iofd[i].fd >= 0) close(g_iofd[i].fd);
+    g_niofd = 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -793,12 +884,12 @@ static void kfz_execute(uint64_t seq, const kfz_call *c) {
         } else {
             kfz_note_hit(seq, c, 0, wm_any, "GUARD-SOFT");
         }
-    } else if (c->phase == PH_SWEEP && c->declared > 0) {
+    } else if ((c->phase == PH_SWEEP || c->phase == PH_IOCTL) && c->declared > 0) {
         // Start-placed boundary rung: the pointer sits at offset 0 and the
         // syscall was told the buffer is `declared` bytes.  If it wrote past
         // that, it ignored its own length argument (semantic oracle); the write
         // stays inside our mapping, so no guard trips.
-        int q = kfz_first_ptr(&kfz_sysent[c->number]);
+        int q = kfz_first_ptr(kfz_sysent_of(c->number));
         int b = (q >= 0) ? (q & (KFZ_NBUF - 1)) : 0;
         if (q >= 0 && (uint64_t)c->args[q] == (uint64_t)g_data[b]
             && ck.wm[b] > c->declared) {
@@ -848,11 +939,13 @@ static void kfz_gen_init(kfz_gen *g, const char *mode, int maxn, uint64_t seed) 
         g->phases[0] = PH_RAND; g->nphase = 1;
     } else if (strcmp(mode, "mach") == 0) {
         g->phases[0] = PH_MACH; g->nphase = 1;
+    } else if (strcmp(mode, "ioctl") == 0) {
+        g->phases[0] = PH_IOCTL; g->nphase = 1;
     } else if (strcmp(mode, "all") == 0) {
         g->phases[0] = PH_SWEEP; g->phases[1] = PH_SYSCTL;
         g->phases[2] = PH_ATTR;  g->phases[3] = PH_PROC;
-        g->phases[4] = PH_MACH;
-        g->nphase = 5;
+        g->phases[4] = PH_MACH;  g->phases[5] = PH_IOCTL;
+        g->nphase = 6;
     } else {
         g->phases[0] = PH_SWEEP; g->nphase = 1;
     }
@@ -947,6 +1040,66 @@ static int kfz_gen_proc(int *cursor, kfz_call *c) {
     return 1;
 }
 
+// ioctl(fd, request, arg) command-space sweep.  The request word is
+// _IOC(dir,group,num,len): bits 30..31 direction, 16..29 length, 8..15 group,
+// 0..7 number.  Two axes are covered per descriptor:
+//   * every REAL command word decoded from the kernel headers (KFuzzIoctls.h)
+//     -- these select live handlers; a synthetic number almost never does;
+//     each is driven start-placed (weak rung: the handler wrote more than the
+//     length it was handed) and end-placed at data_end - len (guard rung: a
+//     copyout past the declared length lands in the tail canary);
+//   * a synthetic _IOC(dir,size,group,num) grid, to catch handlers keyed on a
+//     command the headers do not name.
+// The fd itself is the sweep axis, so every descriptor gets the whole space.
+#define KFZ_IO_SIZE_N 6
+static int kfz_gen_ioctl(int *cursor, kfz_call *c) {
+    if (g_niofd <= 0) return 0;
+    static const uint32_t kSizes[KFZ_IO_SIZE_N] = { 0, 4, 8, 0x10, 0x100, 0x2000 };
+    static const uint32_t kDirs[4]  = { 0u, 0x80000000u, 0x40000000u, 0xc0000000u };
+    static const uint32_t kGroup[8] = { 0, 'i', 'f', 'r', 's', 't', 0x69, 0xff };
+    static const uint32_t kNum[4]   = { 0, 1, 2, 0x7f };
+    const int nreal = KFZ_NIOCTL;          // 2 templates each (weak + guard)
+    const int nsyn  = 4 * KFZ_IO_SIZE_N * 8 * 4;
+    const int per = nreal * 2 + nsyn;
+    int i = *cursor;
+    int fi = i / per;
+    if (fi >= g_niofd) return 0;
+    int j = i % per;
+    uint32_t req, S;
+    int endplace;
+    if (j < nreal * 2) {
+        int ci = j >> 1;
+        endplace = j & 1;
+        req = kfz_ioctls[ci].req;
+        S = kfz_ioctls[ci].size;
+    } else {
+        int k = j - nreal * 2;
+        int n = k % 4; k /= 4;
+        int g = k % 8; k /= 8;
+        int sz = k % KFZ_IO_SIZE_N; k /= KFZ_IO_SIZE_N;
+        int d = k % 4;
+        S = kSizes[sz];
+        req = kDirs[d] | (S << 16) | (kGroup[g] << 8) | kNum[n];
+        endplace = (k & 1);
+    }
+    // buffer index 2 == the pointer argument position, so the weak-rung check
+    // in kfz_execute() sees args[2] == g_data[2] for the start-placed half.
+    int b = 2;
+    uint64_t off = 0;
+    if (endplace && S > 0 && KFZ_DATA_LEN > S)
+        off = (KFZ_DATA_LEN - S) & ~7ULL;      // end-place: guard rung
+    c->number = 54;                            // ioctl
+    c->phase = PH_IOCTL;
+    c->pattern = (uint32_t)i;
+    c->narg = 3;
+    c->declared = S;
+    c->args[0] = (uint64_t)(uint32_t)g_iofd[fi].fd;
+    c->args[1] = (uint64_t)req;
+    c->args[2] = (uint64_t)(g_data[b] + off);
+    (*cursor)++;
+    return 1;
+}
+
 static int kfz_gen_next(kfz_gen *g, kfz_call *c) {
     if (g->done) return 0;
     if (g->pidx >= g->nphase) { g->done = 1; return 0; }
@@ -1027,6 +1180,10 @@ static int kfz_gen_next(kfz_gen *g, kfz_call *c) {
     }
     if (g->phase == PH_PROC) {
         if (kfz_gen_proc(&g->cur_tpl, c)) return 1;
+        g->pidx++; g->cur_tpl = 0; return kfz_gen_next(g, c);
+    }
+    if (g->phase == PH_IOCTL) {
+        if (kfz_gen_ioctl(&g->cur_tpl, c)) return 1;
         g->pidx++; g->cur_tpl = 0; return kfz_gen_next(g, c);
     }
     g->done = 1;
@@ -1147,6 +1304,21 @@ static void *kfz_campaign(void *vp) {
     if (!g_sysc) { g_running = 0; return NULL; }
     kfz_fds_init(dir);
     kfz_write_bases(a->jpath);
+    kfz_ioctl_open_all();
+    {   // descriptor map for the ioctl phase, so a hit can be named
+        char fpath[600];
+        snprintf(fpath, sizeof fpath, "%s.fds", a->jpath);
+        int ff = open(fpath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (ff >= 0) {
+            char line[96];
+            for (int i = 0; i < g_niofd; i++) {
+                int n = snprintf(line, sizeof line, "fd=%d %s\n",
+                                 g_iofd[i].fd, g_iofd[i].name);
+                if (n > 0) { ssize_t w = write(ff, line, (size_t)n); (void)w; }
+            }
+            close(ff);
+        }
+    }
     snprintf(g_hitpath, sizeof g_hitpath, "%s.hits", a->jpath);
     {   // each campaign starts a clean hit log
         int hf = open(g_hitpath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
@@ -1225,6 +1397,7 @@ static void *kfz_campaign(void *vp) {
     }
 
     kfz_remove_traps();
+    kfz_ioctl_close_all();
     g_running = 0;
     g_stop = 0;
     g_thread_live = 0;
@@ -1236,6 +1409,27 @@ static void *kfz_campaign(void *vp) {
 // public API
 // ---------------------------------------------------------------------------
 int spby_ksysfuzz_running(void) { return g_running; }
+
+// Enumerate the descriptors the ioctl phase drives, without running a
+// campaign.  Opens the candidate set, records names, closes.  Returns the
+// count; fills out with one "fd=N name" line per descriptor.
+int spby_kfuzz_fdprobe(char *out, size_t outlen) {
+    int n = kfz_ioctl_open_all();
+    size_t used = 0;
+    if (out && outlen) {
+        int m = snprintf(out, outlen, "ioctl descriptors: %d\n", n);
+        if (m > 0) used = (size_t)m;
+    }
+    for (int i = 0; i < n && out && used + 1 < outlen; i++) {
+        int m = snprintf(out + used, outlen - used, "  fd=%-3d %s\n",
+                         g_iofd[i].fd, g_iofd[i].name);
+        if (m <= 0) break;
+        used += (size_t)m;
+        if (used >= outlen) { used = outlen - 1; break; }
+    }
+    kfz_ioctl_close_all();
+    return n;
+}
 
 // Our sysctl phase once wrote kern.debug_syscall_rejection_mode, which arms a
 // global, reboot-persistent syscall-rejection guard: the next matching syscall

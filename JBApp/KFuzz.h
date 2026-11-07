@@ -24,7 +24,7 @@
 // Start (or restart) the campaign on a detached thread.  Returns 0 on start,
 // -1 if a campaign is already running or arguments were rejected.
 //   mode: "sweep" | "rand" | "all" | "sysctl" | "attr" | "proc" | "mach"
-//         | "one:<n>" | "tone:<n>"
+//         | "ioctl" | "one:<n>" | "tone:<n>"
 //   maxn: highest syscall number for sweep/rand (clamped to KFZ_MAX_SYSCALL-1)
 //   iters: total call budget, 0 = mode default
 //   seed: xorshift64 seed (0 -> time derived)
@@ -36,6 +36,11 @@ int spby_ksysfuzz_stop(void);
 
 // 1 while a campaign thread is active.
 int spby_ksysfuzz_running(void);
+
+// Enumerate the descriptors the ioctl phase ("ioctl" / "all") will drive:
+// opens the candidate socket/device set, formats one "fd=N name" line per
+// descriptor into out, closes them, and returns the count.
+int spby_kfuzz_fdprobe(char *out, size_t outlen);
 
 // Deliver SIGALRM to the fuzzing thread from the caller's thread (diagnostic:
 // verifies that a thread-directed signal breaks a blocked syscall).

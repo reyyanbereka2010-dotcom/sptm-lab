@@ -477,14 +477,16 @@ final class BuiltinShell: ShellLike {
                             startDecoder2024, 3488 B struct) — kext/kernel code.
           sysctl NAME       read a sysctl value
           ksysfuzz start [MODE] [MAXN] [ITERS] [SEEDHEX]
-                            on-device BSD syscall-surface fuzz campaign:
-                            drives bsd_syscall_table (558 entries) + a
-                            sysctl/attrlist/proc_info corpus with structured,
+                            on-device kernel-entry-surface fuzz campaign:
+                            drives bsd_syscall_table (558 entries), the
+                            mach-trap table, a sysctl/attrlist/proc_info corpus,
+                            and the per-fd ioctl command space with structured,
                             canary-guarded args, journalling every call before
                             it runs (survives a panic reboot). MODE one of
-                            sweep|rand|all|sysctl|attr|proc; `one N` deep-fuzzes
-                            syscall N. status | stop | journal [N] | bisect LO HI
-                            | hits [N]. See 'ksysfuzz' for the full help.
+                            sweep|rand|all|sysctl|attr|proc|mach|ioctl;
+                            `one N` deep-fuzzes syscall N, `tone N` mach trap N.
+                            status | stop | journal [N] | bisect LO HI
+                            | hits [N] | fdprobe. See 'ksysfuzz' for the full help.
           daemons [root|reach|KW]
                             inventory the launchd job table from the readable
                             plists: each job's UserName + program. `root` lists
@@ -7839,18 +7841,22 @@ final class BuiltinShell: ShellLike {
     // changed, or the panic itself.
     private static let ksysfuzzHelp = """
         ksysfuzz start [MODE] [MAXN] [ITERS] [SEEDHEX]
-                          on-device BSD syscall / mach-trap fuzz campaign
-                          (detached thread).
+                          on-device BSD syscall / mach-trap / per-fd ioctl fuzz
+                          campaign (detached thread).
                           MODE: sweep | rand | all | sysctl | attr | proc | mach
+                                | ioctl
                           MAXN: highest syscall number (default 557)
                           ITERS: call budget (0 = whole mode); SEEDHEX: rng seed
-        ksysfuzz sweep|all|rand|sysctl|attr|proc|mach [MAXN] [ITERS] [SEEDHEX]
+        ksysfuzz sweep|all|rand|sysctl|attr|proc|mach|ioctl [MAXN] [ITERS] [SEEDHEX]
                           shorthand for the same (mach = the 30 non-destructive
-                          mach traps, invoked as syscall(-trap, ...))
+                          mach traps, invoked as syscall(-trap, ...); ioctl =
+                          drive the per-fd ioctl command space of every socket
+                          and /dev node uid 501 can open)
         ksysfuzz one N [ITERS] [SEEDHEX]
                           deep random fuzz of syscall N only
         ksysfuzz tone N [ITERS] [SEEDHEX]
                           deep random fuzz of mach trap N only
+        ksysfuzz fdprobe  list the descriptors the ioctl phase will drive
         ksysfuzz status   running=, cursor, errno histogram, oob/weak counts
         ksysfuzz stop     stop the running campaign
         ksysfuzz journal [N]
@@ -7910,6 +7916,11 @@ final class BuiltinShell: ShellLike {
             let rows = text.split(separator: "\n", omittingEmptySubsequences: false)
             return "--- ksysfuzz hits (\(rows.count) records) ---\n"
                 + rows.suffix(max(1, n)).joined(separator: "\n") + "\n"
+        case "fdprobe":
+            let cap = 8192
+            var buf = [CChar](repeating: 0, count: cap)
+            let n = spby_kfuzz_fdprobe(&buf, cap)
+            return "ksysfuzz fdprobe: \(n) descriptors\n" + String(cString: buf)
         case "one":
             guard args.count >= 2, let num = Int(args[1]) else {
                 return "usage: ksysfuzz one <sysno> [iters] [seedhex]\n"
@@ -7932,10 +7943,10 @@ final class BuiltinShell: ShellLike {
             }
             return "ksysfuzz tone:\(num) (mach trap) started iters=\(iters == 0 ? "all" : String(iters)) "
                 + "seed=\(String(seed, radix: 16))\n  journal=\(jpath)\n"
-        case "start", "sweep", "all", "rand", "sysctl", "attr", "proc", "mach":
+        case "start", "sweep", "all", "rand", "sysctl", "attr", "proc", "mach", "ioctl":
             var mode = "sweep"
             var rest: [String]
-            if ["sweep", "all", "rand", "sysctl", "attr", "proc", "mach"].contains(sub) {
+            if ["sweep", "all", "rand", "sysctl", "attr", "proc", "mach", "ioctl"].contains(sub) {
                 mode = sub
                 rest = Array(args.dropFirst())
             } else {

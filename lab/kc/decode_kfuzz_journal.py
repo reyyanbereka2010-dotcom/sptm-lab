@@ -32,7 +32,7 @@ GOLDEN = 0x9E3779B97F4A7C15
 MASK = 0xFFFFFFFFFFFFFFFF
 REC = 104
 PHASE = {1: "sweep", 2: "rand", 3: "sysctl", 4: "attr", 5: "proc", 6: "one",
-         7: "mach"}
+         7: "mach", 8: "ioctl"}
 MACH_BASE = 558
 
 

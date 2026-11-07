@@ -6894,3 +6894,83 @@ write-shape is only a lead if a *runtime, attacker-driven* caller reaches the
 unbounded index. Confirming reachability (callers + address-taken + a
 per-global access census that separates writers from readers) is what
 separates a 0-day from an inert idiom. Here the shape is inert.
+
+## 157 — Per-fd ioctl surface driven from the app: 144 real command words × 13 reachable descriptors NEGATIVE; app confirmed sandboxed, so the fd set is the sandbox-visible one (2026-11-06)
+
+Operator direction: after every number-keyed entry table was closed (§152/§154/
+§155), build the harness for the first genuinely indirect surface — **ioctl**.
+An fd's `fo_ioctl` handler is selected by the *descriptor*, not by a syscall
+number, so the plain BSD sweep can never reach it: its fd atom is always an
+invalid descriptor (−1 / INT_MAX → EBADF before dispatch). The whole per-client
+ioctl command space was therefore a blind spot.
+
+### 1. Harness
+- **fd table** (`kfz_ioctl_open_all`, `KFZ_NFDFD 40`): opens every socket family
+  an app may use (inet/inet6 TCP+UDP, unix stream+dgram, PF_ROUTE raw,
+  PF_SYSTEM/SYSPROTO_CONTROL) plus the `/dev` nodes a uid-501 process can open.
+  Sockets are left `O_NONBLOCK`. On the device **13** descriptors open (see §3);
+  the map is dumped to `<journal>.fds` so a hit names its descriptor.
+- **real command words** (`lab/kc/gen_ioctl_kfuzz.py` → `JBApp/KFuzzIoctls.h`):
+  parses every `_IO/_IOR/_IOW/_IOWR('g', n, type)` out of the XNU headers
+  (`bsd/sys/sockio.h`, `filio.h`, `ttycom.h`, `ioctl.h`) and decodes the 32-bit
+  request word with the kernel's own `_IOC` rule (`ioccom.h`: dir bits 30–31,
+  `IOCPARM_MASK 0x1fff` at 16–28, group 8–15, num 0–7). **144** commands
+  emitted with their parameter length. Synthetic `_IOC(dir,size,group,num)`
+  numbers almost never select a live handler (the first, synthetic-only run
+  returned ENOTTY for ~69% of calls); the real words do.
+- **PH_IOCTL = 8**, mode `ioctl`, `all` now 6 phases; `ksysfuzz fdprobe` lists
+  the descriptors. Each real command is driven twice per fd — start-placed at
+  the buffer head (weak rung: `wm > declared` ⇒ the handler wrote past the
+  length it was handed) and end-placed at `data_end − len` (guard rung: a
+  copyout past the declared length lands in the tail canary) — followed by the
+  synthetic grid. `decode_kfuzz_journal.py` learned `PHASE[8]`.
+
+### 2. The app is sandboxed — on-device confirmation [O]
+`app-sandbox=false` in `SPBYHelper.entitlements` is **not** in the signed build:
+Xcode's `ProcessProductPackaging` drops it (the Team provisioning profile does
+not authorise it), so the signed app carries only `application-identifier`,
+`team-identifier`, `get-task-allow`. This was already asserted in the ledger
+(§32-era note "`app-sandbox=false` is not honoured for a dev-signed build") and
+is now observed live:
+```
+kernel{Sandbox} <ERROR>: VTDraw(610) deny(1) system-info vfs.disk-space
+```
+Consequently the reachable ioctl set is the sandbox-visible one, **13 fds**:
+`sock:inet:stream/dgram`, `sock:inet6:stream/dgram`, `sock:unix:stream/dgram`,
+`sock:route:raw`, `sock:system:ctl`, `/dev/null`, `/dev/zero`, `/dev/random`,
+`/dev/urandom`, `/dev/aes_0`. The raw-ICMP, `AF_NDRV`, and `/dev/bpf*`,
+`/dev/pf`, `/dev/klog`, `/dev/disk*`, `/dev/tty`, … nodes did **not** open (sandbox).
+
+### 3. Result [O]
+Device: iOS 27.0.1 / 24A446, uid 501, app pid 610 (runs ended with the app
+alive, no panic, boot session unchanged):
+```
+ksysfuzz ioctl   : 13728 calls, 13 fds × (144 real × 2 placements + synthetic),
+                   ok=240 (handlers that ran), EPERM=4174, EFAULT=16,
+                   oob=0 weak_overrun=0 userfault=0 ; hits file empty
+ksysfuzz all     : seq 30965 (6 phases: sweep/sysctl/attr/proc/mach/ioctl),
+                   ok=2536, oob=0 weak_overrun=0 userfault=0 ; app alive
+```
+The 240 successful real-command calls are the proof the corpus reaches live
+handlers; none overran the buffer it was handed, and no handler wrote past the
+length encoded in its own request word.
+
+### 4. Limits / watch items [D]
+- **Oracle scope.** KFuzz detects *user-buffer overruns* (a copyout/copyin that
+  ignores the declared length). It does **not** observe a kernel-internal write
+  primitive (an attacker-indexed store into kernel memory) unless the kernel
+  later copies the corrupted data back. The clean result rules out ioctl
+  copyout/copyin length bugs on the reachable fds; it is not a proof of absence
+  for a kernel-memory write behind an ioctl.
+- **Socket state.** The sockets are created but not bound/connected; a handler
+  that short-circuits on an unbound socket is reached but returns early. A
+  bound-state refinement is the next lever if this surface is reopened.
+- **Sandbox ceiling.** The fd set is fixed by the sandbox; widening it needs an
+  fd vended by a daemon (the §38 "entitlement gates observed" route) or a real
+  `app-sandbox=false` signature, which the dev profile cannot provide.
+
+Next: the number-keyed tables (BSD, mach) and the first indirect surface (per-fd
+ioctl) are all clean. The remaining indirect surfaces are IOKit
+`IOConnectCallMethod`/`StructMethod` selector spaces driven dynamically (static
+audits in §131/§135/§150), sysctl subtree write handlers, and the
+kernel-memory-write shape the user-buffer oracle cannot see.
