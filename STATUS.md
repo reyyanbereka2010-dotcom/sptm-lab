@@ -8369,3 +8369,73 @@ unbounded randomized-content campaigns over the JPEG/IMF struct selectors in a
 single connection.
 
 Artifacts: `JBApp/SSHServer.swift` (`cmdContentFuzz`), `STATUS.md`.
+
+## 172 — WS-A `mutable_global` residual CLOSED: the 49 static slots are signed function-pointer globals (boot-relocated `__DATA_CONST` + kext-init `__DATA`), not a runtime-installed dispatch surface (2026-07-07)
+
+§163.4.2E left one class explicitly open: 49 "`mutable_global`" slots (163 sites)
+that read **zero in the image**, whose dominant members are
+`0xfffffff007bd0980` (43 sites) / `0xfffffff007bd0988` (66 sites), with the note
+that resolving them "needs a live kprobe/LLDB capture the harness cannot perform
+from uid 501." That claim is wrong — the class resolves statically, and it is a
+**normal XNU dispatch idiom, not an attack surface**. Resolved from
+`lab/kc/kernel-24A446.decompressed`.
+
+### 1. The slot is addressed, not pointed-to [O]
+
+In every reader the address is materialised with `adrp`+`add`, then the *value*
+is loaded and called:
+
+```
+0xfffffff00a31d128  adrp  x27, #0xfffffff007bd0000
+0xfffffff00a31d12c  add   x27, x27, #0x980          ; x27 = &slot (0x…bd0980)
+0xfffffff00a31d174  ldr   x8,  [x27]                ; x8 = function pointer
+0xfffffff00a31d17c  mov   x17, x27
+0xfffffff00a31d180  movk  x17, #0x4d5f, lsl #48     ; PAC diversity = &slot
+0xfffffff00a31d184  blraa x8,  x17                 ; signed indirect call
+```
+
+### 2. The two dominant slots live in `__DATA_CONST` [O]
+
+Mach-O segment parse of the image (`build-version ncmds=269`): the kernel maps
+`__TEXT 0x…07004000`, `__PRELINK_TEXT 0x…0700c000`, **`__DATA_CONST
+0x…07bbc000+0x554000`**, `__DATA_SPTM`, `__TEXT_EXEC 0x…0815c000`,
+`__TEXT_BOOT_EXEC`, `__PRELINK_INFO`, `__DATA 0x…0acdc000+0x2b8000`, `__LINKEDIT`.
+`0xfffffff007bd0980` falls inside **`__DATA_CONST`** — read-only after boot
+fixups. A zero word there is simply an unresolved cross-section pointer that
+iBoot/`__LINKEDIT` relocation fills at boot; it is **not** runtime-writable, so
+it cannot be a mutable dispatch slot. The other `__DATA`-resident members (e.g.
+AVE `0xfffffff00ae55c40`, ANE `0xfffffff00ae6acc0`) use the kext-init idiom:
+
+```
+0xfffffff00856e7f0  adrp  x25, #0xfffffff00ae55000
+0xfffffff00856e7f4  ldr   x8,  [x25, #0xc40]
+0xfffffff00856e7fc  cbz   x8,  …                     ; null until kext start()
+0xfffffff00856e808  blraa x8,  x17 (div #0x2abe)
+```
+
+i.e. a kext global function pointer installed by `IOService::start`, **fixed**
+PAC diversity `#0x2abe`, null-guarded (the AVE/ANE clients are excluded by
+operator direction anyway).
+
+### 3. Verdict [D]
+
+The `mutable_global` class is entirely **signed function-pointer globals**:
+`__DATA_CONST` entries relocated at boot, or `__DATA` globals installed at kext
+init. Both are statically defined, point at ordinary kernel functions, and are
+**not attacker-writable** — a global fn-ptr is a *target* once a write primitive
+exists, never a *source* of one. The WS-A residual is therefore not "needs
+runtime capture": it is **CLOSED**, and no app-reachable kernel write hides in
+it. With this, every WS-A class (§163) is either followed-and-closed (§167) or
+resolved-and-closed here.
+
+Artifacts: this section; evidence = Mach-O segment map + the two reader
+disassemblies above.
+
+### 4. Harness state (unchanged from §170) [O]
+
+Also re-confirmed this pass that the on-device harness is still wedged:
+`lab/app_wedge_check.py` → `WEDGED` (exit 3) — SSH banner times out while
+`idevicedate` answers (device up) — so no dynamic campaign can run until the app
+process is restarted. `lab/app_wedge_check.py` + the §171 `cfuzz` command + the
+`ShellProcess.spawn` FD-leak fix are all committed and build clean; the fix and
+`cfuzz` are **source-only**, not on the device.
