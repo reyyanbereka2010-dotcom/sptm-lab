@@ -7591,3 +7591,80 @@ IOAccessoryManager `…+0xe0` chain; (4) `mutable_global` via dynamic capture.
 
 Artifacts: `lab/kc/wsA_indirect.py`, `lab/kc/wsA_triage.py`,
 `results/wsA_indirect_paths.md`, `results/wsA_indirect.json`.
+
+## 164 — Kernel MIG subsystem routines (Workstream C): 18 subsystems / 351 dispatch entries audited for writes — NEGATIVE (2026-11-06)
+
+Third track on the operator's direction. §152 audited the **BSD syscall table**
+and the **Mach trap table**; §158/§159 the ioctl/sysctl handlers. A fourth,
+distinct kernel entry class was never covered: the **MIG subsystem routines**
+reached from userspace by `mach_msg` through `ipc_kobject_server` (task /
+thread_act / mach_port / mach_vm / mach_host / mach_voucher / memory_entry /
+clock / vm32_map / processor / …). Those live in `__DATA_CONST` dispatch tables
+indexed by `msgh_id`, so the syscall/trap graph walk never saw them. Deliverable:
+`results/mig_audit_24A446.json`; tool: `lab/kc/mig_audit.py` (static only).
+
+### 1. Stub decode + registry cross-check [O]
+Each `*_server_routine` is a ~0x38-byte stub: `ldr w8,[x0,#0x1c]` (the
+`msgh_id`) → range check (`sub w9,w8,#C1 ; cmn w9,#C2 ; b.hs`) → index
+`table + FIELD + (id - start)*32` → return the routine pointer. Decoded **all 18**
+stubs; `start = C1 - C2`, `count = C2 + 1`, `FIELD = 8`, stride `32`.
+
+Cross-checked against the authoritative registry `mig_kern_subsystem @
+0xfffffff00ad28aa0` (a pointer array of `{server_routine, start, end, maxsize}`
+structs). **All 18 start/end ranges agree exactly** with the stub decode, e.g.
+`task` start `0xd48` end `0xd8a`, `mach_vm` `0x12c0`..`0x12de`, `thread_act`
+`0xe10`..`0xe32`. A first-cut parser silently dropped every stub because capstone
+prints `adrp x9, #0x…` with a leading `#`; fixed in `parse_imm()`.
+
+### 2. Routine set + closure [O]
+Resolving every table slot against the image yields **351 routine pointers**, of
+which **219 sit in the app-drivable subsystems** (task, thread_act, mach_port,
+mach_vm, mach_host, mach_voucher, memory_entry, clock, vm32_map,
+task_restartable). Each slot maps to its `_X*` routine: e.g. `task` `0xd49`
+`_Xtask_terminate`, `0xd4a` `_Xtask_threads_from_user`, `0x12c4`
+`_Xmach_vm_read`, `0xe1d` `_Xthread_set_exception_ports`.
+
+BFS over the §163 direct call graph (17,404 callers / 412,521 edges) to **depth
+4** reaches a **1,852-function closure**. Running the WS-A sink detector over it:
+`ptr_store` 3,977 · `copy_loop` 732 · `idx_store` 551 · `copyin` 67 · **4,301**
+rows whose index/via traces to an argument or a memory load.
+
+### 3. Shallow sinks (the routines the dispatcher calls directly) [O]
+Filtering to depth ≤ 1 leaves **14 `idx_store` rows in 6 functions** — the only
+stores in code the MIG dispatch reaches in ≤1 hop. Each traced to its routine and
+rejected:
+
+| fn | reached from (msgh) | shape | verdict |
+|---|---|---|---|
+| `0xa242498` | `thread_set_exception_ports` `0xe1d`, `thread_policy` `0xe20` | `str xzr,[sp+0x20+x21*8]` over set bits of a **bitmask**; loop ends `cmp x23,#0x1d4` ⇒ `x21∈[1,13]` | bounded stack array |
+| `0xa242e94` | `thread_create` `0xd53`, `task_swap_exception_ports` `0xd57` | bitmap expand | bounded |
+| `0xa28bf88` | `task_threads` `0xd4a`, `task_create_identity_token` `0xd81` | exception-port table, object-array index | bounded |
+| `0xa25ae6c` | `processor` `0xbba` (**privileged** subsystem) | per-cpu/global state machine, `ldxr/casa` locks | global, not user-indexed |
+| `0xa31a248` | `mach_vm_read` `0x12c4`, `mach_vm_machine_attribute` `0x12cc`, `mach_vm_page_info` `0x12d3`, vm32_map `0xed9/0xee1/0xef1` | explicit `cmp`-guard range checks before each store | bounded |
+| `0xa8b4f9c` | `is_iokit` `0xaf4` | buffer alloc sized `(count+10)*8`, copy `count*8` | size-matched |
+
+No unbounded write. Deeper (`depth ≥ 2`) hits are generic kernel/kext helpers
+(memory allocator, exception machinery, vnode/queue code) reached by many callers,
+not app-specific MIG parsing.
+
+### 4. The one concrete kernel-write bug re-checked [O]
+The only instruction-level "kernel writes through a pointer it failed to clamp"
+still on record is the ipc port-request **Site2 `0xfffffff00a215050`**: it computes
+a bounded pointer into `x10` (`csel x10,xzr,x12,hi`) but then stores through the
+**unbounded** `x12` (`str w11,[x12,#8] ; str xzr,[x12]`). Re-confirmed static
+provenance of the index: the caller `0xa21b840` sets `w2 = [x28,#0xc]`, where
+`x28 = lookup(x20,x21)` (`bl 0xa2039c0`), and clears it before the call
+(`str wzr,[x28,#0xc]`) with `cbz w2` skipping Site2 entirely. **`w2` is a kernel
+object field, not a message register** — the app cannot choose it. Matches the
+prior `ipcfuzz` result (4,288 registrations, no OOB).
+
+### 5. Verdict + residual [O]
+The kernel MIG subsystem surface is **CLOSED negative** for an app-drivable
+write: 18 subsystems, 219 app-reachable dispatch entries, closure 1,852
+functions, every ≤1-hop store bounded / global / size-matched. This is the fourth
+entry class swept (§syscall, §trap, §ioctl/§sysctl, now §MIG) with the same
+result. Residual (static): the 22,506 unresolved indirect targets of §163 and the
+runtime-installed `mutable_global` slots — both need dynamic capture, not more
+static walking.
+
+Artifacts: `lab/kc/mig_audit.py`, `results/mig_audit_24A446.json`.
