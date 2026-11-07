@@ -753,6 +753,7 @@ final class BuiltinShell: ShellLike {
                 .joined(separator: "\n") + "\n"
         case "anefuzz": out = cmdANEFuzz(args: Array(parts.dropFirst()))
         case "anemap": out = cmdANEMap(args: Array(parts.dropFirst()))
+        case "iomap": out = cmdIOMap(args: Array(parts.dropFirst()))
         case "anetype": out = cmdANEType(args: Array(parts.dropFirst()))
         case "aneasync": out = cmdANEAync(args: Array(parts.dropFirst()))
         case "anecall": out = cmdANECall(args: Array(parts.dropFirst()))
@@ -4480,6 +4481,81 @@ final class BuiltinShell: ShellLike {
     /// For every selector with a struct input, sweep each 4-byte field with
     /// count/size-shaped values and report any kern_return differing from the
     /// zeroed baseline.
+    /// Drive the generic client-memory map path — `IOConnectMapMemory64`
+    /// (→ userclient `clientMemoryForType`, IOUserClient vtable slot 178).
+    /// This is the one user-reachable IOUserClient entry point no on-device
+    /// sweep has ever exercised: `anemap`/`ioscall`/`selsweep`/`imffuzz` all
+    /// issue `IOConnectCall*Method`, never a memory map. For every `memoryType`
+    /// it maps, reads the first word of the returned mapping (proof the range is
+    /// really user-reachable) and unmaps it again.
+    ///
+    ///   iomap [SVC] [OPENTYPE] [MAXTYPE] [OPTS]
+    private func cmdIOMap(args: [String]) -> String {
+        let service = args.count > 0 ? args[0] : "IOSurfaceRoot"
+        let openType = UInt32(args.count > 1 ? args[1] : "0") ?? 0
+        let maxType = args.count > 2 ? (Int(args[2]) ?? 15) : 15
+        let opts = args.count > 3 ? (UInt32(args[3], radix: 16) ?? 0) : 0
+        guard let kit = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", RTLD_LAZY) else {
+            return "iomap: dlopen IOKit failed\n"
+        }
+        defer { dlclose(kit) }
+        guard let fMatch = dlsym(kit, "IOServiceMatching"),
+              let fGet = dlsym(kit, "IOServiceGetMatchingService"),
+              let fOpen = dlsym(kit, "IOServiceOpen"),
+              let fClose = dlsym(kit, "IOServiceClose"),
+              let fTask = dlsym(kit, "mach_task_self_"),
+              let fMap = dlsym(kit, "IOConnectMapMemory64"),
+              let fUnmap = dlsym(kit, "IOConnectUnmapMemory64") else {
+            return "iomap: dlsym missing (IOConnectMapMemory64)\n"
+        }
+        let ioMatch = unsafeBitCast(fMatch, to:
+            (@convention(c) (UnsafePointer<CChar>) -> UnsafeMutableRawPointer?).self)
+        let ioGet = unsafeBitCast(fGet, to:
+            (@convention(c) (UInt32, UnsafeMutableRawPointer?) -> UInt32).self)
+        let ioOpen = unsafeBitCast(fOpen, to:
+            (@convention(c) (UInt32, UInt32, UInt32, UnsafeMutablePointer<UInt32>?) -> Int32).self)
+        let ioClose = unsafeBitCast(fClose, to: (@convention(c) (UInt32) -> Int32).self)
+        let task = fTask.assumingMemoryBound(to: UInt32.self).pointee
+        typealias MapFn = @convention(c) (UInt32, UInt32, UInt32,
+                                          UnsafeMutablePointer<mach_vm_address_t>?,
+                                          UnsafeMutablePointer<mach_vm_size_t>?,
+                                          UInt32) -> Int32
+        typealias UnmapFn = @convention(c) (UInt32, UInt32, UInt32,
+                                            mach_vm_address_t, mach_vm_size_t) -> Int32
+        let map = unsafeBitCast(fMap, to: MapFn.self)
+        let unmap = unsafeBitCast(fUnmap, to: UnmapFn.self)
+        guard let dict = ioMatch(service) else { return "iomap: IOServiceMatching failed\n" }
+        let svc = ioGet(0, dict as UnsafeMutableRawPointer?)
+        if svc == 0 { return "iomap: \(service) not present\n" }
+        var conn: UInt32 = 0
+        let okr = ioOpen(svc, task, openType, &conn)
+        if okr != 0 || conn == 0 {
+            return String(format: "iomap: open %@ type %u failed 0x%08x\n",
+                          service, openType, UInt32(bitPattern: okr))
+        }
+        defer { _ = ioClose(conn) }
+        var lines = [String(format: "iomap: %@ openType=%u uid=%d opts=%#x",
+                            service, openType, getuid(), opts)]
+        for mt in 0...maxType {
+            var addr: mach_vm_address_t = 0
+            var size: mach_vm_size_t = 0
+            let kr = map(conn, UInt32(mt), task, &addr, &size, opts)
+            if kr == 0 && addr != 0 {
+                var head = "unreadable"
+                if let p = UnsafeRawPointer(bitPattern: UInt(addr)) {
+                    head = String(format: "%#llx", p.load(as: UInt64.self))
+                }
+                lines.append(String(format: "  type %-2d MAP   kr=0x%08x addr=%#llx size=%#llx head=%s",
+                                    mt, UInt32(bitPattern: kr), addr, size, head))
+                _ = unmap(conn, UInt32(mt), task, addr, size)
+            } else {
+                lines.append(String(format: "  type %-2d ---   kr=0x%08x",
+                                    mt, UInt32(bitPattern: kr)))
+            }
+        }
+        return lines.joined(separator: "\n") + "\n"
+    }
+
     private func cmdANEMap(args: [String]) -> String {
         // anemap [service] [type]
         // With a numeric 2nd arg the open type is forced (H1xANELoadBalancer

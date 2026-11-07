@@ -1,0 +1,68 @@
+# First on-device drive of IOConnectMapMemory64 (clientMemoryForType, slot 178)
+
+Device : iPhone14,6 (A15 / t8110) · iOS 27.0.1 / 24A446
+App    : com.sptm-lab.SPBYHelper2 (VTDraw.app), uid 501, sandboxed
+Command: iomap [SVC] [OPENTYPE] [MAXTYPE] [OPTS]   (new, JBApp/SSHServer.swift)
+Purpose: no prior in-app command ever called the map syscall — anemap / ioscall /
+         selsweep / imffuzz / anetype all issue IOConnectCall*Method, never a map.
+
+## Raw output
+
+### iomap IOSurfaceRoot 0 12
+iomap: IOSurfaceRoot openType=0 uid=501 opts=0
+  type 0  ---   kr=0xe00002c2
+  ... (types 1..12 identical) ...
+  type 12 ---   kr=0xe00002c2
+
+### iomap AppleCLCD2 0 8
+iomap: AppleCLCD2 openType=0 uid=501 opts=0
+  type 0  ---   kr=0xe00002c2
+  ... (types 1..8 identical) ...
+  type 8  ---   kr=0xe00002c2
+
+### iomap H1xANELoadBalancer 1 20
+iomap: H1xANELoadBalancer openType=1 uid=501 opts=0
+  type 0  ---   kr=0xe00002c2
+  ... (types 1..20 identical) ...
+  type 20 ---   kr=0xe00002c2
+
+### imfbringup ; iomap AppleCLCD2 3 3
+iomap: AppleCLCD2 openType=3 uid=501 opts=0
+  type 0  ---   kr=0xe00002c2
+  type 1  ---   kr=0xe00002c2
+  type 2  ---   kr=0xe00002c2
+  type 3  ---   kr=0xe00002c2
+
+### imfbringup ; iomap IOMobileFramebuffer 3 3
+iomap: IOMobileFramebuffer openType=3 uid=501 opts=0
+  type 0  ---   kr=0xe00002c2
+  type 1  ---   kr=0xe00002c2
+  type 2  ---   kr=0xe00002c2
+  type 3  ---   kr=0xe00002c2
+
+## Interpretation
+
+No mapping was ever returned (no "MAP" line). 0xe00002c2 is the wrapper helper's
+default error, returned whenever clientMemoryForType yields NO descriptor:
+
+  src: 0xfffffff00a9cda88 (helper; called by _Xio_connect_map_memory
+       0xfffffff00a375dc8 and _Xio_connect_map_memory_into_task 0xfffffff00a3725a0)
+  0x…cdb38  str  xzr, [sp]       ; *memory = 0
+  0x…cdb64  blraa x8,x16         ; clientMemoryForType(type)  (slot +0x590)
+  0x…cdb70  cmp  w8, #0          ; kr
+  0x…cdb74  ccmp x0, #0, #4, eq  ; if kr==0, compare *memory with 0
+  0x…cdb78  b.eq 0xa9cdc60       ; kr!=0 OR *memory==0  -> cleanup -> return w22=0xe00002c2
+
+So per reachable (client, memoryType):
+  IOSurfaceRoot / AGX / JPEG : clientMemoryForType = base stub 0xa9c1524 (kIOReturnUnsupported)
+  IOMobileFramebuffer type 3 : descriptor object this->[0x3b8] is null in app
+                               context (function-frame_swap not set even after imfbringup)
+  ANE (H1xANELoadBalancer t1) : type-keyed table [device+0x108] empty (§146)
+
+Wrapper geometry (static, same helper):
+  0x…cdb98  mov x4, #0          ; createMappingInTask offset = 0
+  0x…cdb9c  mov x5, #0          ; createMappingInTask length = 0  (whole descriptor)
+  0x…cdb88  bfxil w3,w26,#0,#0xc ; user options masked to 12 bits (kIOMapReadOnly bit12 out of reach)
+
+Verdict: the clientMemoryForType map axis is CLOSED negative for an unentitled
+uid-501 app on 24A446.

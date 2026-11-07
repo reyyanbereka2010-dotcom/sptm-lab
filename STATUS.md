@@ -7367,3 +7367,99 @@ Next: every app-openable IOKit user-client selector space — the non-display se
 and nonzero input, all negative for an app-visible write. Residual surfaces:
 kernel-internal writes the output-buffer oracle cannot see, and any same-version
 0-day behind an unfollowed indirect edge in a static graph (§152/§158/§159).
+
+## 162 — Memory-mapping interface inventory (Workstream B) + the first on-device drive of `IOConnectMapMemory64`: the `clientMemoryForType` map axis is CLOSED for an unentitled app (2026-11-06)
+
+Two-track effort on the operator's "app-reachable kernel write-path discovery
+through unresolved indirect calls and memory-mapping interfaces" direction. This
+item merges **Workstream B — memory-mapping interfaces**; Workstream A
+(unresolved indirect calls) is a separate track. Static inventory:
+`results/wsB_memmap_inventory.md` (`lab/kc/wsB_memmap_inventory.py` →
+`results/wsB_memmap_inventory.json`). Dynamic evidence:
+`results/iomap_device_2026-11-06.txt`.
+
+### 1. The only user-reachable map entry point is `clientMemoryForType` (slot 178) [O]
+`IOConnectMapMemory` / `IOConnectMapMemory64` (`_Xio_connect_map_memory`
+`0xfffffff00a375dc8`, `_…_into_task` `0xfffffff00a3725a0`) tail-call the helper
+`0xfffffff00a9cda88`. Its ABI is `(userclient=x0, type=x1, task=x2, *address=x3,
+*size=x4, options=x5)`; it calls `clientMemoryForType` at IOUserClient vtable
+`+0x590` and then `IOMemoryDescriptor::createMappingInTask` with **offset=0,
+length=0** (`0xa9cdb98 mov x4,#0` / `0xa9cdb9c mov x5,#0`) — the *whole*
+descriptor, no attacker geometry. User `options` are masked to the 12-bit cache
+nibble (`0xa9cdb88 bfxil w3,w26,#0,#0xc`), so `kIOMapReadOnly (0x1000)` — bit 12 —
+is out of reach: no read-only→writable flip. [O]
+
+### 2. Two live `clientMemoryForType` implementers, not one [O]
+§121 recorded only `IOMobileFramebufferUserClient`. On 24A446 there are **two**
+app-openable overrides of slot 178; every other reachable client inherits the
+base stub `0xa9c1524` (`mov w0,#0x2c7; …; ret` = kIOReturnUnsupported):
+
+| client | handler | behaviour |
+|---|---|---|
+| `IOMobileFramebufferUserClient` | `0x9ac7a38` | `type==3` → returns the DCP `function-frame_swap` object; other types return success with `*memory` untouched |
+| ANE clients (`H11ANEInUserClient`, `H1xANELoadBalancerClient`, …) | `0x8a029cc` | returns a descriptor keyed by `type` out of `[device+0x108]` |
+
+Both are closed:
+- **IMF** — §121: `type` is a constant-3 comparison, never an index, so no
+  type/size confusion; §161 already swept all 55 live display selectors.
+- **ANE** — §146: the type-keyed table is populated only by
+  `ANE_MemoryMapRequest` / program-create, and the app-reachable data-plane
+  client "can only map an already-registered program; it cannot create one" — the
+  `[device+0x60]` programHandle registry stays empty. The ANE override is real
+  but moot (device-reproduced below and in §146.3: `B sel 5` → `0xe00002f0`).
+
+### 3. First on-device drive of the map syscall — all-negative [O]
+No in-app command had ever called `IOConnectMapMemory64` (`anemap`/`ioscall`/
+`selsweep`/`anetype`/`imffuzz` all issue `IOConnectCall*Method`). New command
+**`iomap [SVC] [OPENTYPE] [MAXTYPE] [OPTS]`** (`JBApp/SSHServer.swift`) opens the
+service and runs `IOConnectMapMemory64` for each `memoryType`, reading the first
+word of any returned mapping. On iPhone14,6 / 24A446 / uid 501:
+
+```
+iomap IOSurfaceRoot 0 12        -> 0xe00002c2 for memoryType 0..12
+iomap AppleCLCD2 0 8           -> 0xe00002c2 for 0..8
+iomap H1xANELoadBalancer 1 20  -> 0xe00002c2 for 0..20
+imfbringup ; iomap AppleCLCD2 3 3 / IOMobileFramebuffer 3 3 -> 0xe00002c2 for 0..3
+```
+No mapping was ever returned. `0xe00002c2` here is *not* a dispatcher verdict:
+the helper's default error (`w22=0xe00002c2`) is returned whenever
+`clientMemoryForType` yields **no descriptor** — `cmp w8,#0; ccmp x0,#0,#4,eq;
+b.eq 0xa9cdc60` (`0xa9cdb70`) takes the cleanup path for *either* kr≠0 *or*
+`*memory==0`. So the app-facing result is "no mapping" for every reachable
+(client, type): IOSurface/AGX/JPEG are base-stub; IMF's `type==3` descriptor
+object (`this->[0x3b8]`, set only when the display `function-frame_swap` exists)
+is **null in app context** even after `imfbringup`; ANE's table is empty (§146).
+
+### 4. Memmap candidate list — all closed (WS-B §0–6) [O]
+| candidate | axis | verdict |
+|---|---|---|
+| ANE `clientMemoryForType` type-keyed mapping | backing lifetime / UAF | **CLOSED** — §146 (no program → empty table) + §3 (no mapping) |
+| IMF `type==3` DCP `function-frame_swap` mapping | descriptor exposure | **CLOSED** — §121 type pinned; §3 no descriptor in app context |
+| IOSurface table-A shared-map / memory-pool (sel 36/38, 47/48/49) | geometry | **NEGATIVE/UNKNOWN** — §131 self-bounded; §133 race victim un-groomable |
+| `options` permission flip | protection transition | **NEGATIVE** — `kIOMapReadOnly` outside the 12-bit user mask |
+| `IODARTMapperClient` selectors | IOMMU mapping | **UNREACHABLE** — `AppleT8110DART`/`IODARTFamily` not openable, refused at every type |
+| map offset/length overflow | geometry | **NEGATIVE** — hard-wired 0/0 in the wrapper |
+
+### 5. Two stale named residuals eliminated [O]
+- `AppleS8000AESAcceleratorUserClient` / `IOAESAcceleratorUserClient` — the note
+  in the §158/§159 `Next:` lines — is **not present** on 24A446:
+  `results/iokit_surface_map_2026-10-28.txt:254` records `AppleS8000AES` as *not
+  present*, and line 262 fixes the whole sandbox-reachable client set at
+  `IOSurfaceRoot · AppleJPEGDriver · IOMobileFramebuffer · AGXAccelerator`. Dead
+  lead, not an unswept surface.
+- `IOConnectTrap*` — §121: no `io_connect_trap`/`IOConnectTrap` anywhere in the
+  image; contributes no surface.
+
+### 6. Verdict + residual [O]
+The memory-mapping interface axis is **CLOSED negative for an unentitled uid-501
+app on 24A446**: there is exactly one reachable map entry point
+(`clientMemoryForType`), it exposes no user geometry, cannot flip protection, and
+its two live implementers both yield no descriptor from app context — confirmed
+on-device with a new `IOConnectMapMemory64` driver. No root / kernel R/W claimed.
+
+Residual: kernel-internal writes the map/oracle cannot see, and same-version
+0-days behind **unfollowed indirect edges** (Workstream A, separate item).
+
+Artifacts: `lab/kc/wsB_memmap_inventory.py`, `results/wsB_memmap_inventory.md`,
+`results/wsB_memmap_inventory.json`, `results/iomap_device_2026-11-06.txt`;
+`JBApp/SSHServer.swift` (`iomap`).
