@@ -7160,3 +7160,131 @@ graph (§159) are all clean. The remaining surfaces are the IOKit dynamic
 selector spaces (§150, note `AppleS8000AESAcceleratorUserClient` /
 `IOAESAcceleratorUserClient`) and any same-version 0-day behind an unfollowed
 indirect edge.
+
+## 160 — IOKit exact-declared-shape selector sweep: 27 IOSurface shape-calls incl. 4 selectors the old grid never entered, 9 input-sensitive handlers, no output-guard change, no write (CLOSED negative) (2026-11-06)
+
+Operator direction: §150/§152/§131/§135 audited the IOKit indirect surface
+statically; the dynamic oracle `fuzzsvc` reached only the selectors whose
+declared shape happened to coincide with one of its 36 hard-coded shapes, and
+it always passed zeroed input. `IOConnectCallMethod` rejects a declared
+`(scalarIn, structIn, scalarOut, structOut)` tuple that does not match the
+`IOExternalMethodDispatch` entry **byte-for-byte before the handler runs**, so
+every non-matching selector returned `kIOReturnBadArgument` and was never
+entered. This section drives the exact per-selector declared tuple for every
+app-openable service, with nonzero patterned input and a size ladder over
+`kIOUCVariableStructureSize`.
+
+### 1. Inventory fix — `lab/kc/kctriage.py` [D]
+The `IOExternalMethodDispatch` enumerator treated `0xffffffff`
+(`kIOUCVariableStructureSize`) as an out-of-range size and **broke the run at
+every variable-size selector**. IOSurface's 60-entry table A
+(`0xfffffff008077620`) came out as 7 short runs, so the sweep never emitted
+those handlers. Fix: accept `size == 0xffffffff` as declared, rejecting only
+`size > MAX_STRUCT ∧ size ≠ VAR`; the `si`/`so` counts still cap at 0x40.
+- Table B is table A `+0x960` (60×0x28) and lives in the same section, so the
+  fixed scan now reports **one run of 120 entries** at `0xfffffff008077620`
+  (stride 40, style 2022), 30 of them variable-size — matching §131's
+  `[self+0x127]&1` two-table decode. Regenerated `/tmp/kctriage_full.json`:
+  **144 tables / 32 kexts**.
+
+### 2. Generator — `lab/kc/gen_svc_sweep.py` → `JBApp/SvcSweepTable.swift` [D]
+Emits Swift (not C) so the struct array needs no bridging header, matching the
+`IOSurfaceRootTableA.swift` precedent; wired into `project.pbxproj` (BuildFile
++ FileRef + group + Sources). `CLASS2KEXTS` maps each app-openable class to its
+backing kext(s); `MAXSEL={"IOSurfaceRoot":59}` caps IOSurface at the live
+60-entry table A. `0xffffffff` is encoded as `-1` and expanded at call time
+into a ladder `[0,1,4,8,16,24,0x58,0x100,0x1ff,0x400]`; a shape with both `st`
+and `sos` variable pairs the ladder diagonally (10 pairs) plus the two extremes.
+- **7 exact-shape services, 301 shapes**: IOSurfaceRoot 60, AppleCLCD2 85,
+  IOMobileFramebuffer 85, H1xANELoadBalancer 36, AGXAcceleratorG14P 23,
+  AppleJPEGDriver 10, AppleM2ScalerCSCDriver 2.
+- **14 generic services** get a 270-shape grid over sels 0..9 (type-2 fallback
+  clients, §132), each expanding to 1800 calls over 4 patterns.
+
+### 3. Device sweep — `selsweep` [O]
+New in-app `selsweep` SSH command: one open per service, then selector × shape ×
+4 input patterns (zero / `i+1` / `0xff` / repeating kernel-text pointer
+`0xfffffff007004000`). A per-call `PRE svc= sel= …` journal line (persistent
+file handle) names the call in flight if the kernel panics or the channel
+closes; the full digest lands in `Documents/selsweep.txt`. Built, installed,
+launched; run on **iOS 27.0.1 / 24A446 @ uid 501**.
+
+Non-display sweep (19 services, **24,480 calls in 0.8 s**), no panic:
+
+| service | client | shapes | calls | reached |
+|---|---|---|---|---|
+| IOSurfaceRoot | 0 | 60 | 796 | 27 |
+| H1xANELoadBalancer | 1 | 36 | 144 | 8 |
+| AppleJPEGDriver | 0 | 10 | 40 | 10 |
+| AppleM2ScalerCSCDriver | 0 | 2 | 8 | 1 |
+| AppleKeyStore | 0 | 270 | 1800 | 214 |
+| AGXAcceleratorG14P | 1 | 23 | 92 | **0** |
+| 12 × type-2 generic | 2 | 270 ea | 1800 ea | 3 ea |
+| AppleARMPMTempSensor | — | — | — | not present |
+
+("reached" = calls whose return was anything other than `kIOReturnBadArgument`.)
+
+### 4. Coverage delta vs the old grid [O]
+IOSurfaceRoot's device profile matches §131 **exactly** (sel 19 st=VAR → `0x0`;
+sel 30 si=1 → NotPrivileged; sel 32 so=1 → `0x0`; sel 37/39/45 → `0xe00002bf`),
+and the exact-shape sweep additionally **entered 4 selectors the `fuzzsvc` grid
+never reached**: sel 6 (`0xe00002bd`), sel 13 (`0x0`), sel 34 (`0xe00002bf`),
+sel 38 (`0xe00002bf`). AGXAcceleratorG14P reached 0 of 23 shapes (all
+BadArgument: its published table does not describe the client this device
+opens).
+
+### 5. Input-sensitive handlers (`*`) — 9 shape-calls [O]
+Return varies with the input pattern for a fixed declared shape, so the
+handler's path reads attacker input:
+
+| service | sel | shape | patterns seen |
+|---|---|---|---|
+| AppleJPEGDriver | 3 | st=sos=88 | `0xe00002bc` / `0xe00002cc` |
+| H1xANELoadBalancer | 0 | st=sos=136 | `0x0` / `0xe00002f0` |
+| IOSurfaceRoot | 36 | so=2 | `0x0` / `0xe00002bd` |
+| AppleKeyStore | 3 | si=1 | `0xe00002c1` / `0xe00002f0` |
+| AppleKeyStore | 4 | si=1 | `0x0` / `0xe00002c1` |
+| AppleKeyStore | 7 | si=1 st=8 so=1 sos=8 | `0x0` / `0xe00002f0` |
+| AppleKeyStore | 8 | si=1 | `0xe00002e2` / `0xe00002f0` |
+| AppleKeyStore | 9 | si=3 and si=4 | `0xe00002e2` / `0xe00002f0` |
+
+AppleKeyStore opens a **type-0** client (real `externalMethod`, not the type-2
+generic fallback) yet kctriage finds no dispatch table for it: it accepts and
+returns `0x0` for essentially every shape on sels 0/1 (ignoring scalar counts),
+then gates sels 5/6 behind NotPrivileged. `0xe00002f0` (timeout) tracks nonzero
+input on the ANE/keychain async paths. None of the nine advances past a
+privilege/validity gate into an app-visible write.
+
+### 6. No output-guard change, no write [D]
+Every call over-fills the output buffer with a 64-byte `0xAA` region past the
+declared `structOutputSize`. **Zero guard bytes changed** across all 24,480
+calls (no `GUARD=` in the digest), so no handler wrote past its declared output
+size. Same oracle limit as §157: this cannot see a *kernel-internal* write
+(e.g. into `ucred`), only a write back through the output buffer — a silent
+in-kernel store would remain invisible here. No panic, no reboot.
+
+### 7. Residual gap — display services [D]
+`AppleCLCD2` and `IOMobileFramebuffer` (85 exact shapes each; the 60-selector
+display client) were swept separately and **blocked**: the first full run
+reached `AppleCLCD2 sel 6` (`si=3 st=0`) and its journal stops there
+(`PRE svc=AppleCLCD2 sel=6 si=3 st=0 so=0 sos=0 pat=3`), with no digest written
+— the SSH channel was then closed by the client timeout. `IOSurfaceRoot`+`AGX`+
+`AppleCLCD2`-to-sel6 ran in ~1 s before the stall, and later commands (e.g.
+`selsweep svc=AppleJPEGDriver`) still returned, so the stall is confined to that
+display call, not a global wedge. A per-selector, per-service bounded probe
+(own SSH command, `svc= sel=N`) is the way to enumerate the display surface
+without losing a whole run.
+
+### 8. Verdict
+The exact-shape dynamic sweep **closed negative** for the primary goal: no
+output-guard violation, no panic, no app-visible kernel write, and the one
+family that looked write-capable (IOSurface's variable-size handlers) matches
+its declared counts on-device. The IOKit dynamic selector space is now covered
+for every non-display app-openable service with its exact declared shapes; the
+display client (§7) is the only unswept block.
+
+Next: the number-keyed tables (BSD §152/§154, mach §152/§155), the per-fd ioctl
+oracle (§157) and graph (§158), the sysctl graph (§159), and now the exact-shape
+IOKit selector sweep (§160) are all clean. Unswept: the
+`AppleCLCD2`/`IOMobileFramebuffer` display selectors (§160 §7), and any
+same-version 0-day behind an unfollowed indirect edge in a static graph.

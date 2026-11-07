@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04B80B389A6ED957956DD867 /* IOSurfaceRootTableA.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81AD9BB43F9A91A1A6BD335 /* IOSurfaceRootTableA.swift */; };
+		A1B2C3D4E5F6071829304152 /* SvcSweepTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293041526A /* SvcSweepTable.swift */; };
 		06D1C1E0EA139213E7DE3812 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3014EF0AB20CD2DE617392D6 /* Assets.xcassets */; };
 		0B2AFDEC2A2360D6996ED027 /* LPHeicProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02603640DDD82120BD412D8A /* LPHeicProbe.swift */; };
 		0C224B96586A053FC6E0C231 /* DecmpfsSweep.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C2723EAA10A1EA0CA863E0 /* DecmpfsSweep.swift */; };
@@ -62,6 +63,7 @@
 		9B5966C91575286CBE0C15B9 /* AstcProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstcProbe.swift; sourceTree = "<group>"; };
 		AC8DF29DB376873C2BCBF5E1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B81AD9BB43F9A91A1A6BD335 /* IOSurfaceRootTableA.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSurfaceRootTableA.swift; sourceTree = "<group>"; };
+		B2C3D4E5F60718293041526A /* SvcSweepTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SvcSweepTable.swift; sourceTree = "<group>"; };
 		BB97AA1FB7FDA8F3D7990ADB /* NECPProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NECPProbe.swift; sourceTree = "<group>"; };
 		BD6218AB28B3D825F54C946C /* SPBYHelper.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SPBYHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BF9F04311B9582013600745A /* ShellBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellBridge.swift; sourceTree = "<group>"; };
@@ -117,6 +119,7 @@
 				015782461EEE273E17F670F3 /* SPBYHelper-Bridging-Header.h */,
 				FCC7CEB8EC1DA21F78797EC1 /* SPBYHelper.entitlements */,
 				DE772F99D5FD68A779594907 /* SSHServer.swift */,
+				B2C3D4E5F60718293041526A /* SvcSweepTable.swift */,
 				DE8651A35BE9DE052AEC767E /* Theme.swift */,
 			);
 			path = JBApp;
@@ -234,6 +237,7 @@
 				F7721E278574A85E75EA176A /* NECPProbe.swift in Sources */,
 				9BB2BCC3F26992862BCA2954 /* PayloadExecutor.swift in Sources */,
 				7934BA2321BA4989E8F90FB7 /* SSHServer.swift in Sources */,
+				A1B2C3D4E5F6071829304152 /* SvcSweepTable.swift in Sources */,
 				4F12A308119B6E46072494F5 /* ShadingSelftest.swift in Sources */,
 				5A171575A3D4A736D380FDA5 /* ShellBridge.swift in Sources */,
 				B8DA73D685B6D3E88CF72B01 /* Theme.swift in Sources */,
