@@ -13161,3 +13161,43 @@ the last trial's own `§4D pages: … structured=0` line matched the NEGATIVE ru
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
 (480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.80 — the `race` §4E write/hit trigger is head-only while the read detection is wide: a wide-buffer structural hit in a
+non-head page never fires the write [N / lead].**
+
+Follow-on to §291.79. The §4D wide readback exists because a widened `noCopy` buffer "backs many candidate frames at once, so one
+trial can carry a single recycled page-table page in among mostly-canary pages. `classifyReadback()` reads only the buffer's head
+and would call the whole trial `canary`, hiding the win" (`ExploitCore.swift` L270-277). But the wide scan (`Core.classifyPages`,
+L1784) is used **only for reporting** (`structuredPageTotal`, `pageTrialLog`, `observedPaSample`). The action path still uses the
+head-only verdict:
+
+```swift
+// RaceTrigger.fire, L2933
+let (verdict, pteStructured) = Core.classifyReadback(rb, tag: tag)
+...
+if pteStructured {                       // <-- head-only
+    outcome.rawReadback = rb
+    onStructuredHit?(client, handle, rb) // §4E write, fires only at the head
+}
+```
+
+`classifyReadback` (L262-268) returns `(canary, false)` whenever `readback.prefix(tag.count) == tag` -- i.e. whenever the head page
+is still our canary. So for the exact case the wide scan was built to catch (canary head, structural page elsewhere), the trial's
+`pteStructured` is `false`, `onStructuredHit` never fires, and the §4E write is never attempted. The same head gate decides the
+campaign's `hits` counter (`coreRunCampaign` L3981: `verdict == pte && pteStructured`) and the report's `observed_pas`
+(L3985-3987), so a wide-buffer win is invisible to the *write* milestone and to `hits` even though the wide readback saw it. This
+is the write-side twin of §291.79 (there: the adjudicator missed the milestone; here: the campaign itself acts only on the head).
+
+- **Why not fixed here:** the fix is a device-side fire-path change (make `pteStructured` any-page, e.g. feed `classifyPages(...).structured > 0`
+  into the trigger, or widen `classifyReadback` to consult the per-page scan) and it changes whether a **hostile DMA write** is
+  issued. It cannot be validated without the device (absent), and firing the write on a wider predicate unvalidated risks a panic;
+  so it is recorded, not applied, matching §291.78.
+- **Minimal fix sketch for the next device session:** have `MTLBlitClient.fireRead` stash its per-call `scan.structured` and expose
+  it (protocol hook), then in `RaceTrigger.fire` OR it into `pteStructured` so `onStructuredHit`/`hits`/`observed_pas` all use the
+  wide predicate. Validate on H1 `race 8 2 noCopyDrain 16 384`: a run whose aggregate line shows `N structured page(s)` and whose
+  head is canary must now also show a `§4E: … write(s) fired` line (or an elevation attempt), not `§4E: no hits yet`.
+- **Adjudication already covered:** the reporting half of this gap is fixed by §291.79, so even before the device-side change a
+  wide-buffer hit is now adjudicated `HIT` rather than a false clean; only the write attempt is still withheld.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
+(480m from 05:45 → ~13:45). Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
