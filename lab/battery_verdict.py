@@ -59,6 +59,18 @@ HIT_RULES = [
      "§4D/§4E pte-structured trial hit (kern RW milestone)"),
     (re.compile(r"\bstructured=(?!0\b)\d+"),
      "structural PTE bytes in readback (kernel read/write hit)"),
+    # The per-page `§4D pages: … structured=M` line is emitted for only the LAST
+    # trial (`mtl.pageTrialLog.last`), so a structured page found in an EARLIER
+    # trial survives *only* in these two aggregate lines -- exactly the
+    # "one recycled PT page among canary pages" case the wide-readback scan
+    # exists to catch. Without these rules such an arm prints the last trial's
+    # `structured=0` (a NEGATIVE marker) and reads as a clean "standing verdict
+    # stands" while the campaign actually saw a structured page. Both lines are
+    # produced only from structured pages, so either implies the milestone.
+    (re.compile(r"§4D wide readback:\s*(?!0\b)\d+\s+structured"),
+     "wide-readback structured page(s) (kernel read/write hit)"),
+    (re.compile(r"\bPA leak sample:\s*0x"),
+     "physical-address leak sample from structured readback"),
 ]
 
 NOTABLE_RULES = [

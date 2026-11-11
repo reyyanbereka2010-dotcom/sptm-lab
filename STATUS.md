@@ -13116,3 +13116,48 @@ panic, so it is recorded rather than applied.
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from 05:45 →
 ~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.79 — a §4D wide-readback structured hit in a non-last trial read as a clean negative (false clean)
+[O, FIXED].**
+
+Audited the `race` kern-rw oracle's *reporting* path against the adjudicator. The §4D wide readback exists precisely to
+catch a recycled page-table page sitting among canary pages: `MTLBlitClient.fireRead` classifies **every** 16K page of
+the readback (`Core.classifyPages`, L1784), accumulates `structuredPageTotal`, and appends a per-trial line to
+`pageTrialLog` (L1791-1793). But the two display paths print **only `pageTrialLog.last`**:
+
+- `cmdRace` (`JBApp/SSHServer.swift` L3060-3068): `  §4D wide readback: N structured page(s) total; peak M/P in one trial`,
+  then `     <pageTrialLog.last>`, then an optional `PA leak sample:` line.
+- `RaceVerboseLog.supplement` (`JBApp/ExploitCore.swift` L27-31): the same, and only `.last`.
+
+The per-trial-log the campaign itself emits (`ExploitCore.swift` L4098-4114) uses the **head-only** verdict
+(`Core.classifyReadback`, checked at `RaceTrigger.fire` L2933 `rb`'s head) — so a structured page that is *not* at the
+buffer head is absent from that log too. The upshot: **a structural hit in any trial other than the last appears only in
+the aggregate `N structured page(s)` line and the `PA leak sample:` line.** Neither matched a `HIT_RULE`
+(the per-page rule `\bstructured=(?!0\b)\d+` needs the per-page wording; the aggregate uses `structured page(s)`), while
+the last trial's own `§4D pages: … structured=0` line matched the NEGATIVE rule. Reproduced:
+
+```text
+--- race 8 2 noCopyDrain 16 384 ---
+  fire path: metal-blit-agx — preflight OK (formation noCopyDrain)
+     §4D wide readback: 1 structured page(s) total; peak 1/16 in one trial
+        §4D pages: canary=16 structured=0 other=0 of 16
+   — per-trial log @ delta=0.0 (16 rows) —
+   trial 1: verdict=pte pte_structured=false sleep=0.0s duration=0.1s
+   §4E: no hits yet — write path armed
+```
+
+→ before the fix: `NEGATIVE ("§4E: no hits yet")`, verdict **"standing verdict stands"**. This is the failure mode of
+§291.77 in the reporting direction: the milestone is present in the log and the adjudicator discards it.
+
+- **Fix:** two new `HIT_RULES` in `lab/battery_verdict.py`:
+  `§4D wide readback:\s*(?!0\b)\d+\s+structured` → *wide-readback structured page(s) (kernel read/write hit)*, and
+  `\bPA leak sample:\s*0x` → *physical-address leak sample from structured readback*. Both lines are produced only from
+  structured pages (`scan.pas` is filled only in the `scanForPtes` branch of `classifyPages`), so either implies the
+  milestone and neither can fire on a clean run (`structured=0` / no `PA leak sample` line at all).
+- **Verified:** the reproduction above now reads `HIT` + `PRIMITIVE CLAIMED`; the `structured=0` aggregate line and the
+  clean `preflight OK … §4E: no hits yet` body still read `NEGATIVE`. Added
+  `test_wide_readback_hit_in_an_earlier_trial_is_a_hit`, `test_wide_readback_zero_is_not_a_hit`, `test_pa_leak_sample_is_a_hit`;
+  `BatteryVerdictTests` 20, `test_scanner_tooling` 94 tests green, all eight local suites green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
+(480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.

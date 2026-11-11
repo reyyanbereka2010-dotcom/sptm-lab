@@ -1114,6 +1114,48 @@ class BatteryVerdictTests(unittest.TestCase):
              "   §4D wide readback: 2 structured page(s) total; peak 2/4 in one trial")))
         self.assertEqual(rep["sections"][0]["status"], "HIT")
 
+    def test_wide_readback_hit_in_an_earlier_trial_is_a_hit(self):
+        # The per-page `§4D pages:` line is emitted for only the LAST trial, so a
+        # structured page found in an earlier trial survives only in the wide
+        # aggregate line. If the last trial is clean, the per-page line reads
+        # `structured=0` (a NEGATIVE marker) and the aggregate is the sole hit
+        # evidence -- it must be a HIT (this is the exact case the §4D wide
+        # readback scan was built to catch).
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "  fire path: metal-blit-agx — preflight OK (formation noCopyDrain)\n"
+             "     §4D wide readback: 1 structured page(s) total; peak 1/16 in one trial\n"
+             "        §4D pages: canary=16 structured=0 other=0 of 16\n"
+             "   — per-trial log @ delta=0.0 (16 rows) —\n"
+             "   trial 1: verdict=pte pte_structured=false sleep=0.0s duration=0.1s\n"
+             "   delta=0.0: hits=0/16 verdicts(canary=14 pte=2)\n"
+             "   §4E: no hits yet — write path armed, waiting for pte-structured hit to fire")))
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+        self.assertEqual(rep["hits"], 1)
+        self.assertIn("PRIMITIVE CLAIMED", m.render(rep))
+
+    def test_wide_readback_zero_is_not_a_hit(self):
+        # The same aggregate line with 0 structured pages is a clean marker and
+        # must not trip the new rule.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "   §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial\n"
+             "      §4D pages: canary=16 structured=0 other=0 of 16\n"
+             "   §4E: no hits yet — write path armed")))
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(rep["sections"][0]["status"], "NEGATIVE")
+
+    def test_pa_leak_sample_is_a_hit(self):
+        # PAs are extracted only from structured pages, so a non-empty sample is
+        # hit evidence even if the aggregate line were truncated.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "     PA leak sample: 0xfffffff00a215e24 0xfffffff00a215e40")))
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+
     def test_pte_structured_trial_hit_and_clean(self):
         m = _load("battery_verdict")
         rep = m.adjudicate(self._log(
