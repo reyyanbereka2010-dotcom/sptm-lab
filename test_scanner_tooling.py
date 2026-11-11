@@ -769,5 +769,39 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
                         text.index("run_cmd \"iokmap 20 4\""))
 
 
+class ShadingProbeParityTests(unittest.TestCase):
+    """`ShadingProbe.c` must not report its own fake-page fill as an OOB write.
+
+    `spby_shading_112611()` fills the fake page (even 8-byte slots -> blended-zero
+    signature, odd slots -> address diversity) and then sets
+    `oob_confirmed = (changed > 0)`. The shipped verifier recomputed every slot
+    with the address-diversity variant, so all even slots mismatched the blended
+    fill and `oob_confirmed` was deterministically true. This compiles and runs
+    the host C regression (deterministic ptrauth stubs) that pins the shared
+    parity-aware helper used by both the filler and the verifier.
+    """
+
+    C_TEST = KC / "shading_probe_parity_test.c"
+
+    def test_fake_page_verifier_matches_the_documented_fill(self):
+        import shutil
+        import subprocess
+        import tempfile
+
+        cc = shutil.which("clang") or shutil.which("cc")
+        if cc is None:
+            self.skipTest("no C compiler available")
+        with tempfile.TemporaryDirectory() as td:
+            exe = str(Path(td) / "sp_parity")
+            build = subprocess.run(
+                [cc, "-I", str(REPO), "-O0", "-o", exe, str(self.C_TEST)],
+                capture_output=True, text=True)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            run = subprocess.run([exe], capture_output=True, text=True)
+            self.assertIn("PASS", run.stdout)
+            self.assertEqual(run.returncode, 0,
+                             run.stdout + run.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
