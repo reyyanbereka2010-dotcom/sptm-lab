@@ -1,0 +1,20 @@
+kernel: lab/kc/kernel-24A446.decompressed
+__TEXT_EXEC base 0xfffffff00a1f1000 size 8990936
+candidates (score>=3): 48
+
+  0xfffffff00a215050  ins=55  score=7  [movk-0xb9dc, ubfiz-16, site2-csel+ldr/x12]
+  0xfffffff00a21475c  ins=52  score=6  [movk-0xb9dc, site2-csel+ldr/x12]
+  0xfffffff00a21482c  ins=68  score=6  [movk-0xb9dc, site2-csel+ldr/x12]
+  0xfffffff00a22323c  ins=69  score=6  [movk-0xb9dc, site2-csel+ldr/x12]
+  0xfffffff00a264dc4  ins=271  score=5  [ubfiz-16, site2-csel+ldr/x12]
+  0xfffffff00a94629c  ins=433  score=5  [ubfiz-16, site2-csel+ldr/x12]
+  0xfffffff00a2008f0  ins=127  score=4  [site2-csel+ldr/x12]
+  0xfffffff00a225370  ins=424  score=4  [site2-csel+ldr/x12]
+  0xfffffff00a22a9d0  ins=475  score=4  [site2-csel+ldr/x12]
+  0xfffffff00a261884  ins=708  score=4  [site2-csel+ldr/x12]
+  0xfffffff00a262e00  ins=647  score=4  [site2-csel+ldr/x12]
+  0xfffffff00a29097c  ins=574  score=4  [site2-csel+ldr/x12]
+
+string 'ipr != ((void*)0)': ABSENT (expected on 24A446)
+
+string 'table != ((void*)0)': present

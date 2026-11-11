@@ -1,0 +1,3 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+portcount: table_size=34133 in_use=366 headroom=33767
+burst_needed: 33895 ports to reliably trigger grow

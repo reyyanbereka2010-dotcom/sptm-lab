@@ -11383,3 +11383,40 @@ in either oracle band.
 
 **Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
 Report + logs are the only new files (this pass produced no tooling edits).
+
+## 288 — IPC request-table index producer: scanner false negative + `ipc1race` device run with a real grow window (2026-11-10)
+
+Focused pass on the strongest write-shape whose index producer is still unpinned (CVE-2026-112507).
+Report + raw logs: `results/krw_probe_2026-11-10c/`. Read-only static audit plus one bounded device
+race on the live MiPhone (uid 501, T8110, 27.0.1/24A446).
+
+**Static audit — a real false negative.** `lab/kc/ipc_port_request_table_scan.py` scores the
+request-table index consumers with `movk #0xb9dc` (+2), `ubfiz #4,#0x20` (+1), and a Site-2
+`csel`→`ldr/str x12` predicate (+4), candidates at `score >= 3`. It localizes Site-2 free
+(`0xa215050`, score 7), Site-4 `..._alloc` (`0xa21475c`, 6) and Site-2b (`0xa21482c`, 6) — but
+**misses Site-3 `..._sparm` (`0xa214eac`, score 2)**, the site §143 calls the *strongest* shape
+(unconditional OOB read + conditional OOB bit-set write: `add x8,x8,w2,uxtw #4; ldr x9,[x8];
+str x9,[x8]`). Both the stride predicate and the Site-2 predicate's first line require `ubfiz`, so
+the `add Xd, Xn, Wm, uxtw #4` index scale is invisible; only `movk #0xb9dc` fires (2 < 3).
+`grep 0xa214eac` on the tool's stdout returns 0. Consequence: the "no other index consumer"
+negative is **unsound for the `add+uxtw` form** — the producer question is not settled by this tool.
+
+**Device oracle — first run silently skipped the mechanism.** `ipc1race 20 4` on the long-lived
+process: `table_size=34133 headroom=33680`, **`entry-table grows completed=0`**. The harness caps
+the burst at `min(available+32, 32768)`; with headroom 33680 the capped burst can never cross
+capacity, so `ipc_entry_grow_table` — the rescan race the oracle exists for — never ran (still
+2.17M notify calls, 17,841 sparm arms, 4.11M allocs). Oracle limitation, recorded.
+
+**Relaunch → real grow window → clean survival.** `devicectl device process launch
+--terminate-existing com.sptm-lab.SPBYHelper2` reset the per-process table to `table_size=170`.
+Re-run `ipc1race 20 4`: **`entry-table grows completed=44`**, rounds=413, final_size=34133;
+alloc ok=3,934,192; notify register_ok=1,882,892 / cancel_ok=1,879,031; sparm arm_rounds=17,832
+(`0x10000004`); notify histogram kr=0 1,900,724 / kr=0xf 428; **`survived=yes`**, no kernel abort
+in band `0xa214000`–`0xa216000`. `idevicecrashreport -k` has no `panic*`/`socd*`. So 44 grow-rescan
+windows were crossed concurrently with the Site-3 sparm producer churn with no fault.
+
+**Gate re-check (post-relaunch):** `id` uid 501; `uid0` EPERM; `krwprep status` CLOSED/NONE/NONE;
+`krwprep leak 3` `stable-same-offset=0`; SPTM `kread_probe.py :5350` gate `0xe0000002`.
+
+**Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
+Report + logs are the only new files (no tooling edits — scanner is user work; defect recorded).
