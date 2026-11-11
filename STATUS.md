@@ -12687,3 +12687,23 @@ The rule is kept as a defensive net and is now pinned by `test_stable_same_offse
 `=2` → HIT. That is the only HIT rule with no producing arm, and it now cannot be silently weakened. `test_scanner_tooling`
 81 tests green. Device still `unavailable` (`Last Connection 02:03:00`); watcher pid 60387 polling. Standing verdict
 unchanged.
+
+**§291.62 — remaining candidate leads triaged against the battery; no kernel-shaped arm is missing [N].**
+Checked the helper's other candidate commands against the kern-RW objective so nothing kernel-shaped is left off the
+on-device battery:
+
+- **F1OOB (`f1test`)** — settled negative in `results/f1oob_live_24A446.txt`: the 32-bit wrap is accepted, but the
+  exported GPU resource length tracks the *allocation* (`0x10000`), so the PoC's guard (`f1buf.length <= delta <
+  agx_span`) is empty (`agx_span == f1buf.length`), no cross-object write, uid 501, no panic. Not a kern-RW path.
+- **112621 (`lpheic`)** — LinkPresentation animated-HEIC linear heap OOB, but it transcodes **in-process**
+  (`LPHeicProbe`: "a fault here is an in-app crash … not QuickLook"), i.e. a userspace self-SIGSEGV, explicitly
+  "OK as corruption lab" and "not kernel write" (`results/exploitables_instead_of_devmode_2026-11-04.md`). It also
+  needs a pushed `trigger_112621.heic`. Not a kernel-write arm; declined.
+- **112507 NECP/TLV** — the documented "highest-value untested kernel-shaped lead"; its on-device arm is the existing
+  `ipc1race 20 4` (all four producers verified in §291.57). Present.
+- **112611 / SPTM §4E** — the only *designed* kernel-write path; the CG chain is the battery's `112611` arm, and §4E
+  itself needs an SPTM primitive the repo does not have. Present / blocked.
+
+So every kernel-shaped lead the repo has is in the battery; the omissions are userspace/OOP paths, not kernel ones.
+No change. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling
+(480m from 05:08 → ~13:08). Standing verdict: no kernel read, no kernel write, no uid 0.
