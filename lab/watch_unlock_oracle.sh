@@ -114,12 +114,23 @@ log "post-install SSH ready=$ready2"
   run_cmd "uname"
   echo "--- portcount ---"
   run_cmd "portcount"
+  # uid0 is instantaneous and is the standing-verdict check, so it runs before
+  # any panic-prone race arm — a panic later in the battery must not cost it.
+  echo "--- uid0 (stage-C/D, expected errNoKernelPrimitive) ---"
+  run_cmd "uid0"
   echo "--- ipc1race 20 4 (CVE-2026-112507 request-table campaign) ---"
   run_cmd "ipc1race 20 4"
   echo "--- iosclirace secs=12 churn=2 storm=4 sel17=24 (CVE-2026-112477 IOSurface UAF) ---"
   run_cmd "iosclirace secs=12 churn=2 storm=4 sel17=24"
-  echo "--- uid0 (stage-C/D, expected errNoKernelPrimitive) ---"
-  run_cmd "uid0"
+  # The sel17 branch's stormers only create/lookup surfaces; they never drive the
+  # notify path the teardown finding names as the stale-node consumer
+  # (notify-all-walk -> consume-B -> worker 0x9c66018). Run the private notify
+  # probe immediately after the churn so any registration node that survived the
+  # close is walked while it is still in the shared ctx list. Bounded
+  # (rounds<=256, workers<=4), self-contained, public IOSurface API only. A clean
+  # result is NOT a negative: nothing proves this reaches the exact stale node.
+  echo "--- iosnotify rounds=64 spray=48 workers=2 (drive notify walk over surviving stale nodes) ---"
+  run_cmd "iosnotify rounds=64 spray=48 workers=2"
   # New tooling arm: `ave ntl-exact` (`ntlExactSetterReadback`) is the untested
   # standalone command — it is `ave ntl` plus a VTSessionCopyProperty readback
   # of NumberOfTemporalLayers, over the same session-per-rung lifecycle and the
