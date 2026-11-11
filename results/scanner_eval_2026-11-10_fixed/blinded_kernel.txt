@@ -401,7 +401,7 @@
       + add R, R, #0xdf0
       + add R, R, #0xe11
 
-### [com.apple.kernel] A 0xfffffff00a50ba38 -> B 0xfffffff00a54cd7c  triples=11 ratio_blind=0.716 idx_store_added=False
+### [com.apple.kernel] A 0xfffffff00a50ba38 -> B 0xfffffff00a54cd7c  triples=12 ratio_blind=0.716 idx_store_added=False
       + sub sp, sp, #0x390
       + str R, [sp, #0x100]
       + str R, [sp, #0x1b8]
@@ -4338,6 +4338,116 @@
       + ldr R, [sp, #4]
       + mov R, R
 
+### [com.apple.kernel] A 0xfffffff00a549408 -> B 0xfffffff00a58adac  triples=7 ratio_blind=0.823 idx_store_added=False
+      + rev16 R, R
+      + stp R, R, [sp, #0x30]
+      + stp R, R, [sp, #0x40]
+      + mov R, R
+      + str R, [sp, #0x28]
+      + str R, [sp, #0x24]
+      + ldr R, [sp, #0x28]
+      + ldr R, [sp, #0x24]
+      + stp R, R, [sp, #0x30]
+      + stp R, R, [sp, #0x40]
+      + stp R, R, [sp, #0x24]
+      + ldp R, R, [sp, #0x24]
+      + ldp R, R, [sp, #0x30]
+      + mov R, R
+      + str R, [sp, #0x28]
+      + ldr R, [sp, #0x28]
+      + ldrb R, [R]
+      + and R, R, #0xf0
+      + cmp R, #0x60
+      + b.ne #0xA
+      + ldrh R, [R, #4]
+      + rev R, R
+      + mov R, #0xA
+      + cmp R, R, lsr #16
+      + b.lo #0xA
+      + ldr R, [sp, #0x28]
+      + rev16 R, R
+      + ldrh R, [R, #2]
+      + rev R, R
+      + cmp R, R, lsr #16
+      + b.hi #0xA
+      + ldr R, [sp, #0x28]
+      + ldr R, [R, #0xaf4]
+      + add R, R, #0xd7b
+      + add R, R, #0xd92
+      + bl #0xA
+      + ldr R, [sp, #0x28]
+      + cmp R, R, uxth
+      + b.ls #0xA
+      + adrp R, #0xA
+      + ldr R, [R, #0xc30]
+      + add R, R, #1
+      + str R, [R, #0xc30]
+      + b #0xA
+      + ldr R, [sp, #0x24]
+      + ldr R, [sp, #0x28]
+      + ldr R, [sp, #0x28]
+      + add R, R, #0xdca
+      + add R, R, #0xa8e
+      + mov R, #0x4b4
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + str R, [sp, #0x54]
+      + mov R, R
+      + mov R, R
+      + mov R, #8
+      + bl #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + mov R, #0x1e
+      + mov R, R
+      + bl #0xA
+      + cbnz R, #0xA
+      + mov R, R
+      + and R, R, #0xf0
+      + cmp R, #0x40
+      + b.ne #0xA
+      + and R, R, #0xf
+      + cmp R, #5
+      + b.lo #0xA
+      + ubfiz R, R, #2, #6
+      + mov R, R
+      + str R, [sp, #0x48]
+      + mov R, R
+      + mov R, R
+      + ldr R, [sp, #0x48]
+      + ldurh R, [R, #-0x52]
+      + subs R, R, R
+      + b.hs #0xA
+      + adrp R, #0xA
+      + ldr R, [R, #0xc30]
+      + add R, R, #1
+      + str R, [R, #0xc30]
+      + mov R, #0
+      + mov R, R
+      + ldp R, R, [sp, #0xb0]
+      + ldp R, R, [sp, #0xa0]
+      + ldp R, R, [sp, #0x90]
+      + ldp R, R, [sp, #0x80]
+      + ldp R, R, [sp, #0x70]
+      + ldp R, R, [sp, #0x60]
+      + add sp, sp, #0xc0
+      + retab
+      + adrp R, #0xA
+      + add R, R, #0xd17
+      + adrp R, #0xA
+      + add R, R, #0xa8e
+      + mov R, #0x352
+      + bl #0xA
+      + mov R, R
+      + ldr R, [R, #0xaf4]
+      + add R, R, #0xd7b
+      + add R, R, #0xd41
+      + mov R, R
+      + add R, R, #0xd21
+      + add R, R, #0xa8e
+      + mov R, #0x353
+
 ### [com.apple.kernel] A 0xfffffff00a7d78d8 -> B 0xfffffff00a81b438  triples=7 ratio_blind=0.691 idx_store_added=False
       + sub sp, sp, #0xa0
       + stp R, R, [sp, #0x90]
@@ -4617,116 +4727,6 @@
       + brk #0xA
       + add R, R, #0x536
       + add R, R, #0x5f9
-
-### [com.apple.kernel] A 0xfffffff00a549408 -> B 0xfffffff00a58adac  triples=6 ratio_blind=0.823 idx_store_added=False
-      + rev16 R, R
-      + stp R, R, [sp, #0x30]
-      + stp R, R, [sp, #0x40]
-      + mov R, R
-      + str R, [sp, #0x28]
-      + str R, [sp, #0x24]
-      + ldr R, [sp, #0x28]
-      + ldr R, [sp, #0x24]
-      + stp R, R, [sp, #0x30]
-      + stp R, R, [sp, #0x40]
-      + stp R, R, [sp, #0x24]
-      + ldp R, R, [sp, #0x24]
-      + ldp R, R, [sp, #0x30]
-      + mov R, R
-      + str R, [sp, #0x28]
-      + ldr R, [sp, #0x28]
-      + ldrb R, [R]
-      + and R, R, #0xf0
-      + cmp R, #0x60
-      + b.ne #0xA
-      + ldrh R, [R, #4]
-      + rev R, R
-      + mov R, #0xA
-      + cmp R, R, lsr #16
-      + b.lo #0xA
-      + ldr R, [sp, #0x28]
-      + rev16 R, R
-      + ldrh R, [R, #2]
-      + rev R, R
-      + cmp R, R, lsr #16
-      + b.hi #0xA
-      + ldr R, [sp, #0x28]
-      + ldr R, [R, #0xaf4]
-      + add R, R, #0xd7b
-      + add R, R, #0xd92
-      + bl #0xA
-      + ldr R, [sp, #0x28]
-      + cmp R, R, uxth
-      + b.ls #0xA
-      + adrp R, #0xA
-      + ldr R, [R, #0xc30]
-      + add R, R, #1
-      + str R, [R, #0xc30]
-      + b #0xA
-      + ldr R, [sp, #0x24]
-      + ldr R, [sp, #0x28]
-      + ldr R, [sp, #0x28]
-      + add R, R, #0xdca
-      + add R, R, #0xa8e
-      + mov R, #0x4b4
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + str R, [sp, #0x54]
-      + mov R, R
-      + mov R, R
-      + mov R, #8
-      + bl #0xA
-      + cbz R, #0xA
-      + mov R, R
-      + mov R, #0x1e
-      + mov R, R
-      + bl #0xA
-      + cbnz R, #0xA
-      + mov R, R
-      + and R, R, #0xf0
-      + cmp R, #0x40
-      + b.ne #0xA
-      + and R, R, #0xf
-      + cmp R, #5
-      + b.lo #0xA
-      + ubfiz R, R, #2, #6
-      + mov R, R
-      + str R, [sp, #0x48]
-      + mov R, R
-      + mov R, R
-      + ldr R, [sp, #0x48]
-      + ldurh R, [R, #-0x52]
-      + subs R, R, R
-      + b.hs #0xA
-      + adrp R, #0xA
-      + ldr R, [R, #0xc30]
-      + add R, R, #1
-      + str R, [R, #0xc30]
-      + mov R, #0
-      + mov R, R
-      + ldp R, R, [sp, #0xb0]
-      + ldp R, R, [sp, #0xa0]
-      + ldp R, R, [sp, #0x90]
-      + ldp R, R, [sp, #0x80]
-      + ldp R, R, [sp, #0x70]
-      + ldp R, R, [sp, #0x60]
-      + add sp, sp, #0xc0
-      + retab
-      + adrp R, #0xA
-      + add R, R, #0xd17
-      + adrp R, #0xA
-      + add R, R, #0xa8e
-      + mov R, #0x352
-      + bl #0xA
-      + mov R, R
-      + ldr R, [R, #0xaf4]
-      + add R, R, #0xd7b
-      + add R, R, #0xd41
-      + mov R, R
-      + add R, R, #0xd21
-      + add R, R, #0xa8e
-      + mov R, #0x353
 
 ### [com.apple.kernel] A 0xfffffff00aa7a7ec -> B 0xfffffff00aabf4e4  triples=6 ratio_blind=0.766 idx_store_added=False
       + sub sp, sp, #0xc0
@@ -6261,6 +6261,235 @@
       + mov R, #0x1f6
       + bl #0xA
 
+### [com.apple.kernel] A 0xfffffff00a51f4f4 -> B 0xfffffff00a5608e0  triples=5 ratio_blind=0.635 idx_store_added=False
+      + sub sp, sp, #0x190
+      + stp R, R, [sp, #0x150]
+      + stp R, R, [sp, #0x160]
+      + stp R, R, [sp, #0x170]
+      + stp R, R, [sp, #0x180]
+      + add R, sp, #0x180
+      + str R, [sp, #0x48]
+      + add R, sp, #0x50
+      + str R, [sp, #0x38]
+      + str R, [sp, #0x30]
+      + str R, [sp, #0x2c]
+      + str R, [sp, #0x40]
+      + ldrsb R, [R, #0x64]
+      + mov R, #1
+      + tbz R, #0x1f, #0xA
+      + mov R, #0
+      + cmp R, R
+      + b.lo #0xA
+      + b #0xA
+      + str xzr, [sp, #0x110]
+      + stp q0, q0, [sp, #0xf0]
+      + stp q0, q0, [sp, #0xd0]
+      + cbz R, #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + add R, R, #0xd0
+      + ldr R, [sp, #0x48]
+      + mov R, R
+      + mov R, R
+      + add R, R, #0xd0
+      + ldr R, [sp, #0x48]
+      + ldrsb R, [R, #0x64]
+      + tbz R, #0x1f, #0xA
+      + mov R, R
+      + mov R, R
+      + ldrsb R, [R, #0x64]
+      + tbz R, #0x1f, #0xA
+      + ldr R, [R, #0x5a0]
+      + cmp R, #5
+      + str R, [sp, #0x3c]
+      + b.lo #0xA
+      + mov R, #0
+      + mov R, #0
+      + ldr R, [R, #0x5a8]
+      + add R, R, #1
+      + mov R, #5
+      + cbz R, #0xA
+      + mov R, R
+      + cmp R, R
+      + b.ls #0xA
+      + add R, R, R
+      + cmp R, R
+      + b.lo #0xA
+      + ldrb R, [R]
+      + cmp R, #0xcb
+      + cset R, eq
+      + b #0xA
+      + mov R, #0
+      + mov R, #0
+      + b #0xA
+      + mov R, #0
+      + add R, R, #5
+      + cmp R, R
+      + b.hs #0xA
+      + mov R, #0
+      + b #0xA
+      + add R, R, R
+      + cmp R, R
+      + b.lo #0xA
+      + ldr R, [R]
+      + mov R, R
+      + sub R, R, R
+      + cmp R, R
+      + b.lo #0xA
+      + mov R, #0
+      + cbz R, #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + add R, R, #5
+      + cmp R, R
+      + b.hs #0xA
+      + mov R, #0
+      + cbnz R, #0xA
+      + add R, R, R
+      + add R, R, #5
+      + add R, R, #0xa
+      + cmp R, R
+      + b.ls #0xA
+      + b #0xA
+      + add R, R, R
+      + add R, R, #1
+      + cmp R, R
+      + b.lo #0xA
+      + mov R, #0
+      + ldr R, [R]
+      + cbz R, #0xA
+      + add R, R, R
+      + cmp R, R
+      + b.lo #0xA
+      + mov R, R
+      + add R, R, #5
+      + cmp R, R
+      + b.lo #0xA
+      + cmp R, #0
+      + cset R, ne
+      + and R, R, R
+      + cmp R, #1
+      + b.ne #0xA
+      + stp R, R, [sp, #0x18]
+      + adrp R, #0xA
+      + add R, R, #0xfb0
+      + mov R, R
+      + mov R, #4
+      + mov R, #0
+      + bl #0xA
+      + cmp R, R
+      + b.lo #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + mov R, R
+      + mov R, R
+      + ldp R, R, [sp, #0x18]
+      + ldr R, [sp, #0x3c]
+      + b #0xA
+      + mov R, #0
+      + mov R, R
+      + b #0xA
+      + mov R, #0
+      + mov R, #0
+      + b #0xA
+      + adrp R, #0xA
+      + ldr R, [R, #0xe40]
+      + adrp R, #0xA
+      + add R, R, #0xf6e
+      + stp R, R, [sp]
+      + mov R, R
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0
+      + mov R, R
+      + mov R, #0x10
+      + adrp R, #0xA
+      + add R, R, #0x2ac
+      + bl #0xA
+      + mov R, R
+      + ldr R, [sp, #0x3c]
+      + mov R, R
+      + mov R, R
+      + mov R, #0
+      + mov R, #0
+      + ldr R, [sp, #0x40]
+      + ldr R, [R, #0x4e8]
+      + adrp R, #0xA
+      + add R, R, #0xe38
+      + casa R, R, [R]
+      + cmp R, #0
+      + b.ne #0xA
+      + ldr R, [sp, #0x48]
+      + ldr R, [R, #0x208]
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x30]
+      + ldr R, [sp, #0x2c]
+      + add R, sp, #0x50
+      + cbz R, #0xA
+      + mov R, R
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xfb0
+      + mov R, R
+      + bl #0xA
+      + ldr R, [sp, #0x3c]
+      + mov R, R
+      + mov R, R
+      + b #0xA
+      + str R, [R, #0x208]
+      + str R, [R, #0x200]
+      + ldr R, [sp, #0x40]
+      + ldr R, [R, #0x4e8]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xe38
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xe30
+      + ldr R, [sp, #0x40]
+      + mov R, R
+      + mov R, #0
+      + bl #0xA
+      + mov R, R
+      + ldr R, [sp, #0x3c]
+      + mov R, R
+      + mov R, R
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xe30
+      + mov R, R
+      + bl #0xA
+      + ldr R, [sp, #0x3c]
+      + mov R, R
+      + mov R, R
+      + cmp R, R
+      + b.lo #0xA
+      + brk #0xA
+      + ldp R, R, [sp, #0x180]
+      + ldp R, R, [sp, #0x170]
+      + ldp R, R, [sp, #0x160]
+      + ldp R, R, [sp, #0x150]
+      + add sp, sp, #0x190
+      + ldr R, [sp, #0x48]
+      + add R, R, #0x500
+      + ldr R, [R, #0x500]
+
 ### [com.apple.kernel] A 0xfffffff00a2ecac0 -> B 0xfffffff00a32cec8  triples=4 ratio_blind=0.929 idx_store_added=False
       + add R, R, #0xec8
       + adrp R, #0xA
@@ -7020,235 +7249,6 @@
       + mov R, R
       + mov R, #0x1d
       + movk R, #0x207, lsl #16
-
-### [com.apple.kernel] A 0xfffffff00a51f4f4 -> B 0xfffffff00a5608e0  triples=4 ratio_blind=0.635 idx_store_added=False
-      + sub sp, sp, #0x190
-      + stp R, R, [sp, #0x150]
-      + stp R, R, [sp, #0x160]
-      + stp R, R, [sp, #0x170]
-      + stp R, R, [sp, #0x180]
-      + add R, sp, #0x180
-      + str R, [sp, #0x48]
-      + add R, sp, #0x50
-      + str R, [sp, #0x38]
-      + str R, [sp, #0x30]
-      + str R, [sp, #0x2c]
-      + str R, [sp, #0x40]
-      + ldrsb R, [R, #0x64]
-      + mov R, #1
-      + tbz R, #0x1f, #0xA
-      + mov R, #0
-      + cmp R, R
-      + b.lo #0xA
-      + b #0xA
-      + str xzr, [sp, #0x110]
-      + stp q0, q0, [sp, #0xf0]
-      + stp q0, q0, [sp, #0xd0]
-      + cbz R, #0xA
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + add R, R, #0xd0
-      + ldr R, [sp, #0x48]
-      + mov R, R
-      + mov R, R
-      + add R, R, #0xd0
-      + ldr R, [sp, #0x48]
-      + ldrsb R, [R, #0x64]
-      + tbz R, #0x1f, #0xA
-      + mov R, R
-      + mov R, R
-      + ldrsb R, [R, #0x64]
-      + tbz R, #0x1f, #0xA
-      + ldr R, [R, #0x5a0]
-      + cmp R, #5
-      + str R, [sp, #0x3c]
-      + b.lo #0xA
-      + mov R, #0
-      + mov R, #0
-      + ldr R, [R, #0x5a8]
-      + add R, R, #1
-      + mov R, #5
-      + cbz R, #0xA
-      + mov R, R
-      + cmp R, R
-      + b.ls #0xA
-      + add R, R, R
-      + cmp R, R
-      + b.lo #0xA
-      + ldrb R, [R]
-      + cmp R, #0xcb
-      + cset R, eq
-      + b #0xA
-      + mov R, #0
-      + mov R, #0
-      + b #0xA
-      + mov R, #0
-      + add R, R, #5
-      + cmp R, R
-      + b.hs #0xA
-      + mov R, #0
-      + b #0xA
-      + add R, R, R
-      + cmp R, R
-      + b.lo #0xA
-      + ldr R, [R]
-      + mov R, R
-      + sub R, R, R
-      + cmp R, R
-      + b.lo #0xA
-      + mov R, #0
-      + cbz R, #0xA
-      + cbz R, #0xA
-      + mov R, R
-      + add R, R, #5
-      + cmp R, R
-      + b.hs #0xA
-      + mov R, #0
-      + cbnz R, #0xA
-      + add R, R, R
-      + add R, R, #5
-      + add R, R, #0xa
-      + cmp R, R
-      + b.ls #0xA
-      + b #0xA
-      + add R, R, R
-      + add R, R, #1
-      + cmp R, R
-      + b.lo #0xA
-      + mov R, #0
-      + ldr R, [R]
-      + cbz R, #0xA
-      + add R, R, R
-      + cmp R, R
-      + b.lo #0xA
-      + mov R, R
-      + add R, R, #5
-      + cmp R, R
-      + b.lo #0xA
-      + cmp R, #0
-      + cset R, ne
-      + and R, R, R
-      + cmp R, #1
-      + b.ne #0xA
-      + stp R, R, [sp, #0x18]
-      + adrp R, #0xA
-      + add R, R, #0xfb0
-      + mov R, R
-      + mov R, #4
-      + mov R, #0
-      + bl #0xA
-      + cmp R, R
-      + b.lo #0xA
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + bl #0xA
-      + mov R, R
-      + mov R, R
-      + ldp R, R, [sp, #0x18]
-      + ldr R, [sp, #0x3c]
-      + b #0xA
-      + mov R, #0
-      + mov R, R
-      + b #0xA
-      + mov R, #0
-      + mov R, #0
-      + b #0xA
-      + adrp R, #0xA
-      + ldr R, [R, #0xe40]
-      + adrp R, #0xA
-      + add R, R, #0xf6e
-      + stp R, R, [sp]
-      + mov R, R
-      + mov R, R
-      + adrp R, #0xA
-      + add R, R, #0
-      + mov R, R
-      + mov R, #0x10
-      + adrp R, #0xA
-      + add R, R, #0x2ac
-      + bl #0xA
-      + mov R, R
-      + ldr R, [sp, #0x3c]
-      + mov R, R
-      + mov R, R
-      + mov R, #0
-      + mov R, #0
-      + ldr R, [sp, #0x40]
-      + ldr R, [R, #0x4e8]
-      + adrp R, #0xA
-      + add R, R, #0xe38
-      + casa R, R, [R]
-      + cmp R, #0
-      + b.ne #0xA
-      + ldr R, [sp, #0x48]
-      + ldr R, [R, #0x208]
-      + ldr R, [sp, #0x38]
-      + ldr R, [sp, #0x30]
-      + ldr R, [sp, #0x2c]
-      + add R, sp, #0x50
-      + cbz R, #0xA
-      + mov R, R
-      + mov R, R
-      + adrp R, #0xA
-      + add R, R, #0xfb0
-      + mov R, R
-      + bl #0xA
-      + ldr R, [sp, #0x3c]
-      + mov R, R
-      + mov R, R
-      + b #0xA
-      + str R, [R, #0x208]
-      + str R, [R, #0x200]
-      + ldr R, [sp, #0x40]
-      + ldr R, [R, #0x4e8]
-      + mov R, R
-      + adrp R, #0xA
-      + add R, R, #0xe38
-      + casl R, wzr, [R]
-      + cmp R, R
-      + b.ne #0xA
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + mov R, R
-      + adrp R, #0xA
-      + add R, R, #0xe30
-      + ldr R, [sp, #0x40]
-      + mov R, R
-      + mov R, #0
-      + bl #0xA
-      + mov R, R
-      + ldr R, [sp, #0x3c]
-      + mov R, R
-      + mov R, R
-      + b #0xA
-      + mov R, R
-      + mov R, R
-      + adrp R, #0xA
-      + add R, R, #0xe30
-      + mov R, R
-      + bl #0xA
-      + ldr R, [sp, #0x3c]
-      + mov R, R
-      + mov R, R
-      + cmp R, R
-      + b.lo #0xA
-      + brk #0xA
-      + ldp R, R, [sp, #0x180]
-      + ldp R, R, [sp, #0x170]
-      + ldp R, R, [sp, #0x160]
-      + ldp R, R, [sp, #0x150]
-      + add sp, sp, #0x190
-      + ldr R, [sp, #0x48]
-      + add R, R, #0x500
-      + ldr R, [R, #0x500]
 
 ### [com.apple.kernel] A 0xfffffff00a5bb958 -> B 0xfffffff00a5fe4c4  triples=3 ratio_blind=0.905 idx_store_added=False
       + ldr q0, [R, #0x780]
@@ -8307,6 +8307,418 @@
       + add R, R, #0x485
       + add R, R, #0x8cf
 
+### [com.apple.kernel] A 0xfffffff00a698a6c -> B 0xfffffff00a6db558  triples=3 ratio_blind=0.741 idx_store_added=False
+      + ldr R, [R, #0x818]
+      + cbz R, #0xA
+      + str xzr, [R]
+      + stp R, R, [sp, #0xb8]
+      + adrp R, #0xA
+      + ldr R, [R, #0xa78]
+      + str R, [sp, #0xb0]
+      + add R, R, #0x410
+      + ldr R, [R, #0x654]
+      + add R, R, #0x729
+      + add R, R, #0xba0
+      + add R, R, #0xe0d
+      + ldr R, [sp, #0xc8]
+      + str R, [sp, #0x74]
+      + str R, [sp, #0x90]
+      + add R, R, #0xcc8
+      + str R, [sp, #0x98]
+      + b.eq #0xA
+      + adrp R, #0xA
+      + add R, R, #0xcc0
+      + bl #0xA
+      + add R, R, #0x400
+      + ldr R, [R, #0xc48]
+      + str R, [sp, #0x78]
+      + str wzr, [sp, #0x84]
+      + str xzr, [sp, #0x58]
+      + str xzr, [sp, #0x68]
+      + cmp R, #0
+      + cset R, eq
+      + and R, R, #1
+      + and R, R, R
+      + stp R, R, [sp, #0x50]
+      + add R, R, #0x729
+      + add R, R, #0xba0
+      + str R, [sp, #0x64]
+      + str xzr, [sp, #0x88]
+      + ldr R, [R, #0x654]
+      + add R, R, #0xe76
+      + ldr R, [R, #0x654]
+      + add R, R, #0xecc
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0xf73
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0xf0b
+      + ldr R, [R, #0x654]
+      + add R, R, #0xe2c
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0xf3f
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0xfc9
+      + ldr R, [sp, #0x88]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x75a
+      + add R, R, #0xba0
+      + add R, R, #0x38
+      + ldr R, [sp, #0xb8]
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0xf9c
+      + ldr R, [R, #0x654]
+      + add R, R, #0x74b
+      + add R, R, #0xba0
+      + add R, R, #0x16
+      + ldr R, [R, #0x654]
+      + add R, R, #0x75a
+      + add R, R, #0xba0
+      + add R, R, #0x7c
+      + add R, R, #0x75a
+      + add R, R, #0xba0
+      + add R, R, #0x5a
+      + ldr R, [sp, #0x88]
+      + ldr R, [sp, #0xb8]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x769
+      + add R, R, #0xba0
+      + add R, R, #0xe2
+      + ldr R, [R, #0x654]
+      + add R, R, #0x769
+      + add R, R, #0xba0
+      + add R, R, #0xc0
+      + add R, R, #0x75a
+      + add R, R, #0xba0
+      + add R, R, #0x9e
+      + ldr R, [sp, #0x88]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x769
+      + add R, R, #0xba0
+      + add R, R, #0x104
+      + ldr R, [R, #0x654]
+      + add R, R, #0x769
+      + add R, R, #0xba0
+      + add R, R, #0x126
+      + ldr R, [sp, #0x88]
+      + add R, R, #0x400
+      + add R, R, #0xcc8
+      + ldr R, [R, #0x658]
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + mov R, #0x299
+      + add R, R, #0x3c3
+      + ldr R, [R, #0xb30]
+      + str R, [R, #0xb30]
+      + str R, [sp, #0x84]
+      + mov R, R
+      + str R, [sp, #0xa0]
+      + tbnz R, #0x1f, #0xA
+      + cbz R, #0xA
+      + str R, [sp, #0x48]
+      + tbnz R, #0x1f, #0xA
+      + mov R, R
+      + ldr R, [R, #0x654]
+      + cbz R, #0xA
+      + ldr R, [R, #0x20]
+      + ldp R, R, [sp, #0xa0]
+      + stp R, R, [sp, #0x28]
+      + stp R, R, [sp, #0x18]
+      + sub R, R, #0xa0
+      + str R, [sp, #0x10]
+      + mov R, #0x2a5
+      + stp R, R, [sp]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + mov R, #0
+      + adrp R, #0xA
+      + add R, R, #0x3ec
+      + bl #0xA
+      + add R, R, #0x10
+      + mov R, #1
+      + ldadd R, R, [R]
+      + mov R, #-0xA
+      + add R, R, R
+      + mov R, #2
+      + movk R, #0xA, lsl #16
+      + cmp R, R
+      + b.lo #0xA
+      + ldr R, [R, #0x4e8]
+      + add R, R, #8
+      + mov R, R
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldr R, [sp, #0x88]
+      + cbz R, #0xA
+      + bl #0xA
+      + str R, [sp, #0x64]
+      + str R, [sp, #0x88]
+      + ldr R, [sp, #0x48]
+      + str R, [sp, #0x68]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + ldr R, [R, #0xe8]
+      + cbnz R, #0xA
+      + b #0xA
+      + stp R, R, [sp, #0x40]
+      + add R, R, #0x78
+      + mov R, R
+      + bl #0xA
+      + mov R, R
+      + str R, [sp, #0xa0]
+      + ldp R, R, [sp, #0x40]
+      + cbnz R, #0xA
+      + str R, [sp, #0x40]
+      + add R, R, #0x70
+      + mov R, R
+      + bl #0xA
+      + mov R, R
+      + mov R, R
+      + ldr R, [sp, #0x40]
+      + mov R, R
+      + str R, [sp, #0x48]
+      + tbz R, #0x1f, #0xA
+      + mov R, R
+      + add R, R, #0x78
+      + sub R, R, #0x100
+      + bl #0xA
+      + mov R, R
+      + mov R, R
+      + b #0xA
+      + ldr R, [sp, #0x88]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x778
+      + add R, R, #0xba0
+      + add R, R, #0x16a
+      + ldr R, [R, #0x654]
+      + add R, R, #0x778
+      + add R, R, #0xba0
+      + add R, R, #0x148
+      + ldr R, [sp, #0x88]
+      + cbnz R, #0xA
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + add R, R, #0xcc0
+      + add R, R, #0xcc8
+      + add R, R, #0x400
+      + add R, R, #0xa78
+      + ldr R, [sp, #0x74]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x787
+      + add R, R, #0xba0
+      + add R, R, #0x1fe
+      + ldr R, [sp, #0x58]
+      + ldr R, [sp, #0xb0]
+      + str R, [sp, #0x58]
+      + ldr R, [sp, #0x68]
+      + str R, [sp, #0x48]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x798
+      + add R, R, #0xba0
+      + add R, R, #0x220
+      + str xzr, [sp, #0x48]
+      + ldr R, [R, #0x654]
+      + add R, R, #0x798
+      + add R, R, #0xba0
+      + add R, R, #0x242
+      + ldp R, R, [sp, #0x50]
+      + cbz R, #0xA
+      + ldurb R, [R, #-0x100]
+      + cmp R, #0xff
+      + b.eq #0xA
+      + ldr R, [sp, #0x88]
+      + add R, R, #0x78
+      + sub R, R, #0x100
+      + bl #0xA
+      + ldr R, [R, #0xe0]
+      + cmp R, R
+      + b.hs #0xA
+      + mov R, #1
+      + b #0xA
+      + ldr R, [R, #0x654]
+      + add R, R, #0x787
+      + add R, R, #0xba0
+      + add R, R, #0x1dc
+      + add R, R, #0xba0
+      + ldr R, [R, #0xe8]
+      + cbnz R, #0xA
+      + mov R, #0
+      + ldr R, [R, #0x108]
+      + ldr R, [sp, #0x88]
+      + ldrb R, [R, #0x108]
+      + tbnz R, #7, #0xA
+      + tbz R, #7, #0xA
+      + ldr R, [R, #0x654]
+      + cbz R, #0xA
+      + add R, R, #0x7a7
+      + mov R, #0x25a
+      + stp R, R, [sp, #8]
+      + str R, [sp]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + mov R, #0
+      + adrp R, #0xA
+      + add R, R, #0x264
+      + bl #0xA
+      + b #0xA
+      + tbnz R, #7, #0xA
+      + ldr R, [R, #0x654]
+      + cbz R, #0xA
+      + cbz R, #0xA
+      + ldr R, [R, #0x20]
+      + sub R, R, #0xa0
+      + stp R, R, [sp, #0x18]
+      + adrp R, #0xA
+      + add R, R, #0x7a7
+      + mov R, #0x262
+      + add R, R, #0xba0
+      + add R, R, #0x2a8
+      + bl #0xA
+      + b #0xA
+      + ldr R, [sp, #0x88]
+      + ldr R, [R, #0x30]
+      + ldrh R, [R, #0xd2]
+      + ldr R, [R, #0x30]
+      + ldrh R, [R, #0xd2]
+      + tbnz R, #0, #0xA
+      + tbz R, #0, #0xA
+      + ldr R, [R, #0x654]
+      + cbz R, #0xA
+      + ldr R, [R, #0x20]
+      + sub R, R, #0xa0
+      + stp R, R, [sp, #0x18]
+      + adrp R, #0xA
+      + add R, R, #0x7b6
+      + mov R, #0x273
+      + stp R, R, [sp, #8]
+      + str R, [sp]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + mov R, #0
+      + adrp R, #0xA
+      + add R, R, #0x30e
+      + bl #0xA
+      + mov R, #-1
+      + mov R, #9
+      + b #0xA
+      + tbnz R, #0, #0xA
+      + ldr R, [R, #0x654]
+      + cbz R, #0xA
+      + ldr R, [R, #0x20]
+      + sub R, R, #0xa0
+      + stp R, R, [sp, #0x18]
+      + adrp R, #0xA
+      + add R, R, #0x7b6
+      + mov R, #0x26f
+      + stp R, R, [sp, #8]
+      + mov R, R
+      + str R, [sp]
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + mov R, R
+      + mov R, #0
+      + adrp R, #0xA
+      + add R, R, #0x2ec
+      + ldr R, [sp, #0x64]
+      + mov R, R
+      + ldr R, [R, #0x654]
+      + add R, R, #0x7c6
+      + mov R, #0x27b
+      + add R, R, #0xba0
+      + add R, R, #0x330
+      + ldp R, R, [sp, #0x40]
+      + mov R, R
+      + b #0xA
+      + ldr R, [sp, #0x64]
+      + b.ge #0xA
+      + ldr R, [R, #0x654]
+      + sub R, R, #0xa0
+      + adrp R, #0xA
+      + add R, R, #0x7c6
+      + mov R, #0x27e
+      + stp R, R, [sp, #8]
+      + mov R, R
+      + str R, [sp]
+      + add R, R, #0xba0
+      + mov R, R
+      + add R, R, #0x352
+      + add R, R, #0x7a7
+      + mov R, #0x25c
+      + mov R, R
+      + add R, R, #0xba0
+      + mov R, R
+      + add R, R, #0x286
+      + add R, R, #0x7a7
+      + mov R, #0x264
+      + add R, R, #0xba0
+      + add R, R, #0x2ca
+      + mov R, #-1
+      + mov R, #8
+      + ldp R, R, [sp, #0x40]
+      + ldr R, [R, #0x658]
+      + ldr R, [R, #0x654]
+      + mov R, #0x288
+      + add R, R, #0xba0
+      + add R, R, #0x374
+      + ldr R, [R, #0xb30]
+      + str R, [R, #0xb30]
+      + ldr R, [R, #0x654]
+      + mov R, #0x28d
+      + add R, R, #0xba0
+      + add R, R, #0x39d
+      + add R, R, #0xcc0
+      + ldr R, [R, #0x654]
+      + add R, R, #0xba0
+      + add R, R, #0x18c
+      + ldr R, [R, #0xa78]
+      + str R, [sp, #0x74]
+      + ldr R, [sp, #0x88]
+      + ldr R, [R, #0xc48]
+      + add R, R, #0xba0
+      + add R, R, #0x400
+      + ldr R, [sp, #0x88]
+      + ldr R, [sp, #0xc0]
+      + ldr R, [sp, #0x78]
+      + add R, R, #0xe28
+      + ldr R, [sp, #0x84]
+      + ldr R, [sp, #0x90]
+      + add R, R, #0x400
+      + ldr R, [sp, #0xc8]
+      + add R, R, #0x705
+      + add R, R, #0x66e
+      + add R, R, #0x715
+      + add R, R, #0x66e
+      + add R, R, #0x794
+      + add R, R, #0x66e
+      + ldr R, [R, #0x654]
+      + add R, R, #0x73c
+      + add R, R, #0xba0
+      + add R, R, #0xff6
+      + ldr R, [sp, #0x88]
+      + add R, R, #0x400
+      + ldr R, [sp, #0xc0]
+      + ldr R, [sp, #0x90]
+      + add R, R, #0x410
+      + ldr R, [R, #0x654]
+      + mov R, #0x2e0
+      + add R, R, #0x729
+      + add R, R, #0xba0
+      + add R, R, #0x42e
+      + add R, R, #0xcc0
+      + ldr R, [sp, #0x88]
+
 ### [com.apple.kernel] A 0xfffffff00a582c10 -> B 0xfffffff00a5c4a8c  triples=3 ratio_blind=0.662 idx_store_added=False
       + sub sp, sp, #0x110
       + stp R, R, [sp, #0xb0]
@@ -8721,6 +9133,51 @@
       + add R, R, #0x28b
       + add R, R, #0x1d8
       + mov R, #0x374
+
+### [com.apple.kernel] A 0xfffffff00a4dcad4 -> B 0xfffffff00a51dd84  triples=2 ratio_blind=0.887 idx_store_added=False
+      + ldr R, [R, #0x428]
+      + add R, R, #0x54d
+      + add R, R, #0x8d8
+      + add R, R, #0xd80
+      + cmp R, #0xff
+      + b.eq #0xA
+      + cmn R, #0x40
+      + b.lt #0xA
+      + ldr R, [R, #0x428]
+      + add R, R, #0x54d
+      + add R, R, #0x8ef
+      + b #0xA
+      + ldrb R, [sp, #0x41]
+      + and R, R, #0xf0
+      + cmp R, #0x30
+      + and R, R, #0xf
+      + ccmp R, #2, #0, ne
+      + cset R, eq
+      + cmp R, #1
+      + b.eq #0xA
+      + cbz R, #0xA
+      + strh wzr, [sp, #0x42]
+      + ldrb R, [sp, #0x50]
+      + cmp R, #0xff
+      + b.eq #0xA
+      + cmp R, #0xfe
+      + b.ne #0xA
+      + ldrsb R, [sp, #0x51]
+      + cmn R, #0x40
+      + b.lt #0xA
+      + b #0xA
+      + ldrb R, [sp, #0x51]
+      + and R, R, #0xf0
+      + cmp R, #0x30
+      + and R, R, #0xf
+      + ccmp R, #2, #0, ne
+      + cset R, eq
+      + cmp R, #1
+      + b.eq #0xA
+      + cbz R, #0xA
+      + strh wzr, [sp, #0x52]
+      + add R, R, #0x536
+      + add R, R, #0x5c1
 
 ### [com.apple.kernel] A 0xfffffff00a2ff1dc -> B 0xfffffff00a33f968  triples=2 ratio_blind=0.887 idx_store_added=False
       + and R, R, #0xA
@@ -9818,6 +10275,39 @@
       + mov R, R
       + bl #0xA
 
+### [com.apple.kernel] A 0xfffffff00a204664 -> B 0xfffffff00a2445f4  triples=2 ratio_blind=0.854 idx_store_added=False
+      + stp R, R, [sp, #-0x60]!
+      + stp R, R, [sp, #0x50]
+      + add R, sp, #0x50
+      + add R, R, R, lsl #1
+      + b #0xA
+      + mov R, #0
+      + mov R, #0
+      + mov R, #0
+      + b #0xA
+      + and R, R, #0x10
+      + orr R, R, #0x20
+      + and R, R, #0xf
+      + lsl R, R, R
+      + and R, R, #0xA
+      + b.hi #0xA
+      + add R, R, R, lsl #3
+      + cbnz R, #0xA
+      + ldp R, R, [sp, #0x50]
+      + ldp R, R, [sp], #0x60
+      + add R, R, #0x18
+      + cmp R, R
+      + b.hi #0xA
+      + add R, R, R, lsl #1
+      + add R, R, R, lsl #3
+      + cbz R, #0xA
+      + b #0xA
+      + mov R, #0
+      + cbnz R, #0xA
+      + adrp R, #0xA
+      + add R, R, #0xb20
+      + brk #0xA
+
 ### [com.apple.kernel] A 0xfffffff00a3f50fc -> B 0xfffffff00a435f10  triples=2 ratio_blind=0.832 idx_store_added=False
       + str R, [sp, #0x68]
       + str R, [sp, #0xc0]
@@ -10055,6 +10545,44 @@
       + add R, R, #0x9ee
       + add R, R, #0xb0f
       + add R, R, #0xb1a
+
+### [com.apple.kernel] A 0xfffffff00a306c88 -> B 0xfffffff00a3474bc  triples=2 ratio_blind=0.815 idx_store_added=False
+      + ldr R, [R, #0x8d8]
+      + b.ne #0xA
+      + cbnz R, #0xA
+      + add R, R, #0xd70
+      + tbnz R, #0x16, #0xA
+      + cmp R, #4
+      + b.ne #0xA
+      + b #0xA
+      + cmp R, #5
+      + b.eq #0xA
+      + cmp R, #4
+      + b.eq #0xA
+      + cmp R, #3
+      + b.ne #0xA
+      + tst R, #0xA
+      + mov R, #0xA
+      + csel R, xzr, R, eq
+      + mov R, #0xA
+      + csel R, xzr, R, eq
+      + b #0xA
+      + ldp R, R, [R, #0xb8]
+      + cmp R, R
+      + b.ne #0xA
+      + ldp R, R, [R, #0xa8]
+      + cmp R, R
+      + b.ne #0xA
+      + and R, R, #0xA
+      + b #0xA
+      + ldp R, R, [R, #0xc8]
+      + cbnz R, #0xA
+      + b #0xA
+      + cbz R, #0xA
+      + orr R, R, #0xA
+      + add R, R, #0x1c0
+      + add R, R, #0x480
+      + add R, R, #0x4d0
 
 ### [com.apple.kernel] A 0xfffffff00a52d904 -> B 0xfffffff00a56f094  triples=2 ratio_blind=0.808 idx_store_added=False
       + add R, R, #0x263
@@ -11772,6 +12300,83 @@
       + add R, R, #0xf5c
       + add R, R, #0xe62
 
+### [com.apple.kernel] A 0xfffffff00a550638 -> B 0xfffffff00a592050  triples=1 ratio_blind=0.946 idx_store_added=False
+      + add R, R, #0x80
+      + ldr R, [R, #0x608]
+      + ldr R, [R, #0x4a8]
+      + str R, [R, #0x4a8]
+      + ldr R, [R, #0x4a8]
+      + str R, [R, #0x4a8]
+      + ldr R, [R, #0x4d0]
+      + str R, [R, #0x4d0]
+      + b.ne #0xA
+      + ldurh R, [R, #-0x5c]
+      + sub R, R, #1
+      + and R, R, #0xA
+      + cmp R, #0xf
+      + b.ls #0xA
+      + mov R, #0xa
+      + movk R, #0x209, lsl #16
+      + b #0xA
+      + mov R, #5
+      + sturh R, [R, #-0x5c]
+      + adrp R, #0xA
+      + ldr R, [R, #0x4b8]
+      + add R, R, #1
+      + str R, [R, #0x4b8]
+      + mov R, #4
+      + and R, R, #0xA
+      + adrp R, #0xA
+      + add R, R, #0xef0
+      + ldr R, [R, R, lsl #2]
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + mov R, #1
+      + b #0xA
+      + mov R, #0xa
+      + movk R, #0x209, lsl #16
+      + add R, R, #0xb
+      + mov R, R
+      + mov R, R
+      + ldp R, R, [sp, #0x190]
+      + ldp R, R, [sp, #0x180]
+      + ldp R, R, [sp, #0x170]
+      + ldp R, R, [sp, #0x160]
+      + ldp R, R, [sp, #0x150]
+      + ldp R, R, [sp, #0x140]
+      + add sp, sp, #0x1a0
+      + retab
+      + cbz R, #0xA
+      + ldr R, [R, #0xa0]
+      + str R, [sp, #0xd0]
+      + mov R, R
+      + ldur R, [R, #-0x80]
+      + ldr R, [R, #0x4a8]
+      + str R, [R, #0x4a8]
+      + ldr q0, [R, #0x640]
+      + ldr R, [R, #0x510]
+      + str R, [R, #0x510]
+      + ldr R, [R, #0x4a8]
+      + str R, [R, #0x4a8]
+      + sub R, R, #0x5c
+      + stp R, R, [sp]
+      + sub R, R, #0x5c
+      + stp R, R, [sp]
+      + cbz R, #0xA
+      + cbz R, #0xA
+      + mov R, #0
+      + b #0xA
+      + cbnz R, #0xA
+      + sub R, R, #0x5c
+      + stp R, R, [sp]
+      + ldr R, [R, #0x510]
+      + str R, [R, #0x510]
+      + sub R, R, #0x5c
+      + stp R, R, [sp]
+      + add R, R, #0x190
+      + add R, R, #0xecd
+
 ### [com.apple.kernel] A 0xfffffff00a55e420 -> B 0xfffffff00a5a00ac  triples=1 ratio_blind=0.940 idx_store_added=False
       + sxtw R, R
       + ldr R, [R, #0x10]
@@ -11999,51 +12604,6 @@
       + add R, R, #0xf50
       + add R, R, #0xd5a
       + mov R, #0x28e
-
-### [com.apple.kernel] A 0xfffffff00a4dcad4 -> B 0xfffffff00a51dd84  triples=1 ratio_blind=0.887 idx_store_added=False
-      + ldr R, [R, #0x428]
-      + add R, R, #0x54d
-      + add R, R, #0x8d8
-      + add R, R, #0xd80
-      + cmp R, #0xff
-      + b.eq #0xA
-      + cmn R, #0x40
-      + b.lt #0xA
-      + ldr R, [R, #0x428]
-      + add R, R, #0x54d
-      + add R, R, #0x8ef
-      + b #0xA
-      + ldrb R, [sp, #0x41]
-      + and R, R, #0xf0
-      + cmp R, #0x30
-      + and R, R, #0xf
-      + ccmp R, #2, #0, ne
-      + cset R, eq
-      + cmp R, #1
-      + b.eq #0xA
-      + cbz R, #0xA
-      + strh wzr, [sp, #0x42]
-      + ldrb R, [sp, #0x50]
-      + cmp R, #0xff
-      + b.eq #0xA
-      + cmp R, #0xfe
-      + b.ne #0xA
-      + ldrsb R, [sp, #0x51]
-      + cmn R, #0x40
-      + b.lt #0xA
-      + b #0xA
-      + ldrb R, [sp, #0x51]
-      + and R, R, #0xf0
-      + cmp R, #0x30
-      + and R, R, #0xf
-      + ccmp R, #2, #0, ne
-      + cset R, eq
-      + cmp R, #1
-      + b.eq #0xA
-      + cbz R, #0xA
-      + strh wzr, [sp, #0x52]
-      + add R, R, #0x536
-      + add R, R, #0x5c1
 
 ### [com.apple.kernel] A 0xfffffff00a63a1ac -> B 0xfffffff00a67ce64  triples=1 ratio_blind=0.887 idx_store_added=False
       + add R, R, #0xf0
@@ -12676,3 +13236,1261 @@
       + add R, R, #0x79a
       + add R, R, #0x899
       + add R, R, #0x876
+
+### [com.apple.kernel] A 0xfffffff00a49e7d8 -> B 0xfffffff00a4df940  triples=1 ratio_blind=0.819 idx_store_added=False
+      + mov R, R
+      + str R, [sp, #0x50]
+      + stur R, [R, #-0x88]
+      + str R, [sp, #0x38]
+      + str R, [sp, #0x44]
+      + str R, [sp, #0xc]
+      + stp xzr, R, [sp, #0x10]
+      + mov R, #3
+      + mov R, #1
+      + ldrb R, [R, #0x1e]
+      + ldur R, [R, #-0x88]
+      + stur wzr, [R, #-0x84]
+      + sub R, R, #0x84
+      + mov R, #0x10
+      + mov R, #4
+      + bl #0xA
+      + cbnz R, #0xA
+      + ldur R, [R, #-0x84]
+      + sub R, R, #0x88
+      + ldr R, [R, #0xbf8]
+      + str R, [R, #0xbf8]
+      + ldur R, [R, #-0x88]
+      + ldur R, [R, #-0x88]
+      + str R, [sp, #0x10]
+      + ldur R, [R, #-0x88]
+      + ldr R, [sp, #0xc]
+      + ldr R, [sp, #0x10]
+      + b #0xA
+      + ldr R, [sp, #0xc]
+      + ldr R, [sp, #0x10]
+      + str R, [sp, #0x44]
+      + str R, [sp, #0xc]
+      + str xzr, [sp, #0x48]
+      + str wzr, [sp, #8]
+      + str R, [sp]
+      + str R, [sp, #0x2c]
+      + str R, [sp, #0x30]
+      + ldr R, [sp, #0x44]
+      + stur R, [R, #-0x88]
+      + cbnz R, #0xA
+      + cbz R, #0xA
+      + cmp R, R
+      + b.hs #0xA
+      + cmp R, R
+      + b.hs #0xA
+      + ldur R, [R, #-0x88]
+      + stur wzr, [R, #-0x84]
+      + sub R, R, #0x84
+      + mov R, #0x10
+      + mov R, #4
+      + bl #0xA
+      + cbnz R, #0xA
+      + ldur R, [R, #-0x84]
+      + sub R, R, #0x88
+      + ldr R, [R, #0xbf8]
+      + str R, [R, #0xbf8]
+      + str R, [sp, #0x4c]
+      + ldr R, [R, #0xca0]
+      + ldur R, [R, #-0x88]
+      + ldur R, [R, #-0x88]
+      + ldur R, [R, #-0x88]
+      + ldr R, [R, #0xc8c]
+      + add R, R, #0xd18
+      + ldr R, [sp]
+      + ldr R, [sp, #0x18]
+      + ldr R, [sp, #0x30]
+      + ldr R, [sp, #0x30]
+      + str R, [sp, #0x30]
+      + str R, [sp, #0x18]
+      + ldr R, [sp, #0x4c]
+      + ldr R, [sp, #0x2c]
+      + ldr R, [sp, #0x48]
+      + str R, [sp, #0x48]
+      + str R, [sp]
+      + ldr R, [sp]
+      + str wzr, [sp, #0x48]
+      + str R, [sp, #0x48]
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x48]
+      + ldr R, [sp, #8]
+      + str R, [sp, #8]
+      + ldur R, [R, #-0x88]
+      + ldr R, [sp, #0x48]
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x38]
+      + ldr R, [R, #0x860]
+      + add R, R, #0xad0
+      + ldr R, [sp, #8]
+      + cbnz R, #0xA
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #8]
+      + ldr R, [sp, #8]
+      + ldr R, [sp, #0x48]
+      + cbnz R, #0xA
+      + ldr R, [sp, #8]
+      + ldr R, [sp, #0xc]
+      + ldr R, [sp, #0x10]
+      + cbz R, #0xA
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + mov R, #0
+      + bl #0xA
+      + cmn R, #2
+      + csel R, wzr, R, eq
+      + ldur R, [R, #-0x60]
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldp R, R, [sp, #0x120]
+      + ldp R, R, [sp, #0x110]
+      + ldp R, R, [sp, #0x100]
+      + ldp R, R, [sp, #0xf0]
+      + ldp R, R, [sp, #0xe0]
+      + ldp R, R, [sp, #0xd0]
+      + add sp, sp, #0x130
+      + retab
+      + cbz R, #0xA
+      + cmn R, #0x6c
+      + b.ne #0xA
+      + mov R, #3
+      + b #0xA
+      + cmp R, #0x6a
+      + mov R, #1
+      + cinc R, R, ne
+      + mov R, #0
+      + str R, [R]
+      + cmp R, #0
+      + cset R, eq
+      + ldr R, [sp, #0x48]
+      + cmp R, #0
+      + cset R, gt
+      + ands R, R, R
+      + csel R, R, wzr, ne
+      + add R, R, R
+      + add R, R, R
+      + cbnz R, #0xA
+      + add R, R, #0xd05
+      + add R, R, #0x3f3
+      + mov R, #0xA
+      + bl #0xA
+      + adrp R, #0xA
+      + add R, R, #0x42e
+      + adrp R, #0xA
+      + add R, R, #0x44a
+      + ldr R, [sp, #8]
+      + cbnz R, #0xA
+      + add R, R, #0x4c9
+      + add R, R, #0x44a
+      + brk #0xA
+
+### [com.apple.kernel] A 0xfffffff00a8065a4 -> B 0xfffffff00a84a170  triples=1 ratio_blind=0.815 idx_store_added=False
+      + cbz R, #0xA
+      + ldrb R, [R, #0x71]
+      + sub R, R, #3
+      + cmp R, #2
+      + b.hs #0xA
+      + mov R, #0x2d
+      + b #0xA
+      + add R, R, #0x550
+      + mov R, #2
+      + b #0xA
+      + adrp R, #0xA
+      + add R, R, #0x550
+      + mov R, R
+      + mov R, #0xA
+      + bl #0xA
+      + mov R, R
+      + add R, sp, #8
+      + add R, R, #0xbfa
+      + ldr R, [R, #0x1e8]
+      + add R, R, #0x510
+
+### [com.apple.kernel] A 0xfffffff00aa78938 -> B 0xfffffff00aabd594  triples=1 ratio_blind=0.803 idx_store_added=False
+      + sub sp, sp, #0xa0
+      + stp R, R, [sp, #0x90]
+      + add R, sp, #0x90
+      + str R, [sp, #0x48]
+      + add R, R, #0x1f8
+      + add R, R, #0x1c0
+      + add R, R, #0x1f4
+      + add R, R, #0x250
+      + add R, R, #0x180
+      + add R, R, #0x24c
+      + add R, R, #0x300
+      + add R, R, #0x908
+      + add R, R, #0x2fc
+      + add R, R, #0x918
+      + str wzr, [R, #0xae0]
+      + add R, R, #0xae8
+      + add R, R, #0x8c0
+      + add R, R, #0x980
+      + add R, R, #0x940
+      + add R, R, #0xb00
+      + add R, R, #0xb40
+      + add R, R, #0x8c0
+      + add R, R, #0x900
+      + add R, R, #0xb48
+      + add R, R, #0xb80
+      + add R, R, #0x5c0
+      + add R, R, #0x600
+      + str wzr, [R, #0x5a4]
+      + str wzr, [R, #0x5a8]
+      + str wzr, [R, #0x5ac]
+      + str xzr, [R, #0x5b0]
+      + ldr R, [R, #0xf0]
+      + add R, R, #0x5a0
+      + add R, R, #0x598
+      + str R, [R, #0x90c]
+      + add R, R, #0x59c
+      + ldr R, [R, #0x6b0]
+      + add R, R, #0x558
+      + ldr R, [R, #0x6b0]
+      + add R, R, #0x568
+      + ldr R, [R, #0x6b0]
+      + add R, R, #0x584
+      + str wzr, [R, #0x598]
+      + ldr R, [R, #0x6b0]
+      + add R, R, #0x31d
+      + add R, R, #0x90c
+      + str wzr, [R, #0x90c]
+      + ldr R, [R, #0xf0]
+      + str R, [R, #0x48c]
+      + str R, [R, #0x490]
+      + str R, [R, #0x608]
+      + str wzr, [R, #0x60c]
+      + str wzr, [R, #0x610]
+      + str wzr, [R, #0x614]
+      + str wzr, [R, #0x618]
+      + str wzr, [sp, #0x20]
+      + ldr R, [R, #0x6b0]
+      + add R, R, #0x26
+      + add R, sp, #0x20
+      + ldr R, [sp, #0x20]
+      + ldr R, [R, #0xf90]
+      + str R, [R, #0x888]
+      + add R, R, #0x620
+      + add R, R, #0x9f8
+      + add R, R, #0x9e0
+      + str R, [R, #0x1f0]
+      + add R, R, #0xd80
+      + stp q0, q0, [sp, #0x20]
+      + add R, R, #0x596
+      + add R, sp, #0x20
+      + ldp R, R, [sp, #0x30]
+      + add R, R, #0xf98
+      + add R, R, #0xd70
+      + str R, [R, #0xf98]
+      + ldr R, [R, #0xd70]
+      + str R, [R, #0xd70]
+      + ldr R, [R, #0xd70]
+      + ldr R, [R, #0xf0]
+      + ldr R, [R, #0x310]
+      + ldr R, [R, #0xd10]
+      + str R, [R, #0x320]
+      + str R, [R, #0xe0]
+      + subs R, R, R
+      + b.lo #0xA
+      + str R, [R, #0x1f8]
+      + stp q0, q0, [sp, #0x20]
+      + add R, R, #0x5a3
+      + add R, sp, #0x20
+      + ldp R, R, [sp, #0x30]
+      + ldr R, [sp, #0x48]
+      + ldp R, R, [sp, #0x90]
+      + add sp, sp, #0xa0
+      + add R, R, #0x1f4
+      + add R, R, #0x24c
+      + add R, R, #0x2fc
+      + add R, R, #0x491
+      + add R, R, #0x478
+      + bl #0xA
+      + ldr R, [R, #0xe68]
+      + mov R, #0x58a
+      + adrp R, #0xA
+      + add R, R, #0x4c2
+      + stp R, R, [sp, #0x10]
+      + stp R, R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0x534
+
+### [com.apple.kernel] A 0xfffffff00a9f4190 -> B 0xfffffff00aa38470  triples=1 ratio_blind=0.799 idx_store_added=False
+      + add R, R, #0xdc0
+      + add R, R, #0x738
+      + add R, R, #0x2d8
+      + ldrb R, [R, #0x3d]
+      + tbz R, #0, #0xA
+      + ldr R, [R, #0xd8]
+      + add R, R, #8
+      + ldr R, [R, #0x4e8]
+      + mov R, R
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.eq #0xA
+      + mov R, R
+      + bl #0xA
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + ldr R, [R, #0x928]
+      + ldr R, [R, #0x8a0]
+      + add R, R, #0xdc0
+      + add R, R, #0xe40
+      + add R, R, #0xac8
+      + add R, R, #0xc68
+      + mov R, R
+      + ldp R, R, [sp, #0xa0]
+      + ldp R, R, [sp, #0x90]
+      + ldp R, R, [sp, #0x80]
+      + ldp R, R, [sp, #0x70]
+      + ldp d9, d8, [sp, #0x60]
+      + add sp, sp, #0xb0
+      + retab
+      + mov R, #0x2bc
+      + movk R, #0xA, lsl #16
+      + ldr R, [R, #0x928]
+      + add R, R, #0x34
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + b #0xA
+
+### [com.apple.kernel] A 0xfffffff00a683c2c -> B 0xfffffff00a6c6578  triples=1 ratio_blind=0.798 idx_store_added=False
+      + sub sp, sp, #0x160
+      + stp R, R, [sp, #0x150]
+      + add R, sp, #0x150
+      + str xzr, [sp, #0x120]
+      + stp q0, q0, [sp, #0x100]
+      + stp q0, q0, [sp, #0xe0]
+      + stp q0, q0, [sp, #0xc0]
+      + stp q0, q0, [sp, #0xa0]
+      + stp q0, q0, [sp, #0x80]
+      + stp q0, q0, [sp, #0x60]
+      + stp q0, q0, [sp, #0x40]
+      + str q0, [sp, #0x30]
+      + str xzr, [sp, #0x20]
+      + ldr R, [R, #0xdd8]
+      + str xzr, [sp, #0x28]
+      + add R, sp, #0x20
+      + ldr R, [sp, #0x20]
+      + add R, R, #0x40c
+      + add R, R, #0xfc8
+      + mov R, #0x6d4
+      + add R, R, #0xbc6
+      + add R, R, #0xfc8
+      + mov R, #0x708
+      + str xzr, [sp, #0x120]
+      + stp q0, q0, [sp, #0x100]
+      + stp q0, q0, [sp, #0xe0]
+      + stp q0, q0, [sp, #0xc0]
+      + stp q0, q0, [sp, #0xa0]
+      + stp q0, q0, [sp, #0x80]
+      + stp q0, q0, [sp, #0x60]
+      + stp q0, q0, [sp, #0x40]
+      + str q0, [sp, #0x30]
+      + strb R, [sp, #0x100]
+      + str R, [sp, #0x58]
+      + stur q1, [sp, #0x84]
+      + stur q0, [sp, #0x78]
+      + stur q0, [sp, #0x94]
+      + ldr q1, [sp, #0x80]
+      + strb R, [sp, #0xe8]
+      + str q0, [sp, #0x80]
+      + stur d0, [sp, #0xb4]
+      + str R, [sp, #0xf0]
+      + add R, R, #0x9d8
+      + str R, [sp, #0x30]
+      + str xzr, [sp, #0x38]
+      + add R, R, #0x9d4
+      + add R, sp, #0x30
+      + str R, [sp, #0x28]
+      + ldr R, [sp, #0x28]
+      + and R, R, #0xfe
+      + ldr R, [R, #0xb24]
+      + ldr R, [sp, #0x28]
+      + add R, R, #8
+      + ldr R, [R, #0x4e8]
+      + mov R, R
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldr R, [R, #0x4e8]
+      + add R, R, #8
+      + mov R, R
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + b #0xA
+      + add R, sp, #0x30
+      + add R, sp, #0x28
+      + mov R, #0
+      + mov R, #0
+      + bl #0xA
+      + cbnz R, #0xA
+      + ldr R, [sp, #0x28]
+      + cbnz R, #0xA
+      + adrp R, #0xA
+      + add R, R, #0x452
+      + str R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0x428
+      + bl #0xA
+      + mov R, #0x16
+      + b #0xA
+      + ldr R, [sp, #0x28]
+      + add R, R, #0xcc8
+      + ldr R, [sp, #0x28]
+      + ldp R, R, [sp, #0x150]
+      + add sp, sp, #0x160
+      + ldr R, [sp, #0x28]
+      + ldr R, [sp, #0x28]
+      + bl #0xA
+      + tbnz R, #0, #0xA
+      + mov R, R
+      + mov R, #1
+      + add R, R, #0x452
+      + add R, R, #0x47e
+      + add R, R, #0xcc0
+      + add R, R, #0xcc0
+      + add R, R, #0x9d4
+      + str R, [sp, #0x18]
+      + ldr R, [sp, #0x18]
+      + add R, R, #0x6cf
+      + add R, R, #0xfc8
+      + mov R, #0x757
+      + add R, R, #0x461
+      + add R, R, #0xfc8
+      + mov R, #0x755
+      + mov R, R
+      + str R, [sp, #0x18]
+      + bl #0xA
+      + ldr R, [sp, #0x18]
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + str R, [sp, #0x18]
+      + bl #0xA
+      + ldr R, [sp, #0x18]
+      + cbnz R, #0xA
+      + b #0xA
+
+### [com.apple.kernel] A 0xfffffff00a239100 -> B 0xfffffff00a2793dc  triples=1 ratio_blind=0.798 idx_store_added=False
+      + stp R, R, [sp, #0x20]
+      + b.hs #0xA
+      + cmp R, #0x21
+      + b.ne #0xA
+      + adrp R, #0xA
+      + add R, R, #0
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + adrp R, #0xA
+      + add R, R, #0x2f4
+      + mov R, #1
+      + bl #0xA
+      + adrp R, #0xA
+      + add R, R, #0xf30
+      + ldp R, R, [sp, #0x20]
+      + bl #0xA
+      + cmp R, #0x21
+      + b.eq #0xA
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + str R, [sp, #0x18]
+      + ldr R, [sp, #0x18]
+      + mov R, R
+      + add R, R, #0xe4c
+      + add R, R, #0xe53
+
+### [com.apple.kernel] A 0xfffffff00a2f1118 -> B 0xfffffff00a33151c  triples=1 ratio_blind=0.796 idx_store_added=False
+      + sub sp, sp, #0x1c0
+      + stp R, R, [sp, #0x60]
+      + stp q0, q0, [sp, #0x190]
+      + stp q0, q0, [sp, #0x170]
+      + stp q0, q0, [sp, #0x150]
+      + stp q0, q0, [sp, #0x130]
+      + stp q0, q0, [sp, #0x110]
+      + cmp R, #1
+      + ubfx R, R, #3, #1
+      + csinc R, R, wzr, ne
+      + stp q0, q0, [sp, #0xf0]
+      + cmp R, #1
+      + str R, [sp, #0x34]
+      + b.ne #0xA
+      + ldr R, [R, #0xe8]
+      + add R, R, #1
+      + lsl R, R, #0x1f
+      + str R, [R, #0xe8]
+      + cmp R, R, asr #31
+      + b.eq #0xA
+      + mov R, #0x62e
+      + adrp R, #0xA
+      + add R, R, #0x301
+      + stp R, R, [sp, #8]
+      + str R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0x1e4
+      + bl #0xA
+      + stp R, R, [sp, #0x88]
+      + str R, [sp, #0x98]
+      + add R, R, #0x1e0
+      + ldr R, [sp, #0x34]
+      + ldr R, [sp, #0x98]
+      + ldr R, [sp, #0x34]
+      + ldr R, [sp, #0x98]
+      + ldp R, R, [sp, #0x88]
+      + csel R, wzr, R, eq
+      + cbz R, #0xA
+      + stp xzr, xzr, [sp, #0xd8]
+      + str xzr, [sp, #0xe8]
+      + stp q0, q0, [sp, #0xb0]
+      + str q0, [sp, #0xa0]
+      + str R, [sp, #0xb0]
+      + stp R, R, [sp, #0xb8]
+      + str R, [sp, #0xc8]
+      + stp R, R, [sp, #0x88]
+      + str R, [sp, #0x98]
+      + add R, sp, #0xa0
+      + add R, sp, #0xd8
+      + str R, [sp, #0xa8]
+      + str xzr, [sp, #0xe8]
+      + add R, sp, #0xe8
+      + add R, sp, #0xe0
+      + ldr R, [sp, #0xe0]
+      + ldr R, [sp, #0xe8]
+      + ldr R, [sp, #0xe8]
+      + add R, R, #0x188
+      + ldr R, [sp, #0xe8]
+      + add R, R, #0x188
+      + ldr R, [sp, #0xe8]
+      + add R, R, #0x180
+      + add R, R, #0x180
+      + ldr R, [sp, #0x34]
+      + ldr R, [sp, #0x98]
+      + ldp R, R, [sp, #0x88]
+      + cbz R, #0xA
+      + ldr R, [R, #0xe8]
+      + sub R, R, #1
+      + str R, [R, #0xe8]
+      + cbz R, #0xA
+      + mov R, #0
+      + cbnz R, #0xA
+      + b #0xA
+      + add R, sp, #0xf0
+      + ldp R, R, [sp, #0xf8]
+      + stp R, R, [sp, #0xf8]
+      + str xzr, [sp, #0xf0]
+      + mov R, #0
+      + b #0xA
+      + stp R, R, [sp, #0xf8]
+      + mov R, #0
+      + tst R, #0x20
+      + mov R, #0x10
+      + cinc R, R, ne
+      + str R, [sp, #0x5c]
+      + str R, [sp, #0x38]
+      + ldr R, [sp, #0x50]
+      + str R, [sp, #0x50]
+      + add R, sp, #0xf0
+      + stp R, xzr, [sp, #0x98]
+      + str xzr, [sp, #0xa8]
+      + str xzr, [sp, #0xe0]
+      + add R, R, #0xdd0
+      + str R, [sp, #0x74]
+      + str R, [sp, #0x90]
+      + str R, [sp, #0x48]
+      + ldr R, [sp, #0x98]
+      + str R, [sp, #0x44]
+      + str wzr, [sp, #0x84]
+      + mov R, R
+      + str xzr, [sp, #0x88]
+      + str wzr, [sp, #0x58]
+      + ldr R, [sp, #0x90]
+      + str R, [sp, #0x78]
+      + mov R, R
+      + mov R, #0
+      + ldr R, [sp, #0x90]
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + mov R, #0
+      + ldr R, [sp, #0x98]
+      + ldr R, [sp, #0x78]
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + bl #0xA
+      + ldr R, [sp, #0x90]
+      + ldr R, [sp, #0x88]
+      + ldp R, R, [sp, #0x60]
+      + ldr R, [sp, #0x5c]
+      + b #0xA
+      + mov R, R
+      + bl #0xA
+      + ldp R, R, [sp, #0xe0]
+      + mov R, R
+      + bl #0xA
+      + mov R, R
+      + add R, R, #8
+      + bl #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, #0
+      + mov R, #1
+      + bl #0xA
+      + str xzr, [sp, #0xe0]
+      + mov R, R
+      + bl #0xA
+      + b.gt #0xA
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + bl #0xA
+      + cmp R, #3
+      + b.ne #0xA
+      + ldrb R, [R, #0x2d]
+      + tbz R, #0, #0xA
+      + ldrb R, [R, #0x2c]
+      + orr R, R, #4
+      + strb R, [R, #0x2c]
+      + add R, sp, #0xe0
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe8]
+      + ldr R, [R, #0xa8]
+      + lsr R, R, #1
+      + and R, R, #0xA
+      + add R, sp, #0xe8
+      + mov R, R
+      + bl #0xA
+      + cmp R, #1
+      + b.eq #0xA
+      + cmp R, #2
+      + b.ne #0xA
+      + mov R, R
+      + bl #0xA
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + bl #0xA
+      + add R, R, #8
+      + bl #0xA
+      + mov R, #0
+      + bl #0xA
+      + b #0xA
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + bl #0xA
+      + ldr R, [sp, #0x90]
+      + ldr R, [sp, #0x88]
+      + ldp R, R, [sp, #0x60]
+      + ldr R, [sp, #0x5c]
+      + ldrb R, [R, #0x2d]
+      + and R, R, #1
+      + ldr R, [sp, #0x84]
+      + add R, R, R
+      + str R, [sp, #0x84]
+      + ldr R, [R, #8]
+      + orr R, R, #4
+      + str R, [R, #8]
+      + b #0xA
+      + ldr R, [sp, #0x88]
+      + str R, [sp, #0x88]
+      + str R, [sp, #0x78]
+      + str R, [sp, #0x58]
+      + str R, [sp, #0x58]
+      + ldr R, [sp, #0x74]
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + str xzr, [sp, #0x88]
+      + ldr R, [sp, #0x84]
+      + ldr R, [sp, #0x58]
+      + cset R, ne
+      + ldr R, [sp, #0x44]
+      + orr R, R, R
+      + ldr R, [sp, #0xe0]
+      + cbz R, #0xA
+      + str xzr, [sp, #0xe0]
+      + add R, R, #8
+      + bl #0xA
+      + ldr R, [sp, #0x38]
+      + ldr R, [sp, #0x90]
+      + ldr R, [sp, #0x88]
+      + ldp R, R, [sp, #0x60]
+      + ldr R, [sp, #0x5c]
+      + ldr R, [sp, #0x48]
+      + add R, R, #0xdd0
+      + ldr R, [R, #0x78c]
+      + str R, [R, #0x78c]
+      + add R, sp, #0xa0
+      + str R, [sp, #0x90]
+      + str R, [sp, #0x74]
+      + and R, R, #1
+      + ldr R, [sp, #0x34]
+      + cbz R, #0xA
+      + ldr R, [R, #0xe8]
+      + sub R, R, #1
+      + str R, [R, #0xe8]
+      + cbz R, #0xA
+      + cbnz R, #0xA
+      + ldr R, [R, #0x74]
+      + tbz R, #0, #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, #0
+      + mov R, #0
+      + bl #0xA
+      + mov R, R
+      + ldr R, [R, #0x74]
+      + and R, R, #0xA
+      + str R, [R, #0x74]
+      + ldur R, [R, #-0x60]
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + add sp, sp, #0x1c0
+      + ldp R, R, [sp, #0x50]
+      + ldp R, R, [sp, #0x40]
+      + ldp R, R, [sp, #0x30]
+      + ldp R, R, [sp, #0x20]
+      + ldp R, R, [sp, #0x10]
+      + ldp R, R, [sp], #0x60
+      + retab
+      + mov R, #0
+      + cbz R, #0xA
+      + mov R, #0x65d
+      + add R, R, #0x301
+      + add R, R, #0x2d4
+      + mov R, #0x3e5
+      + add R, R, #0x75d
+      + add R, R, #0x718
+      + mov R, #0x666
+      + add R, R, #0x301
+      + add R, R, #0x316
+      + mov R, #0x65d
+      + add R, R, #0x301
+      + mov R, #0x666
+      + add R, R, #0x301
+      + b #0xA
+      + mov R, #0x637
+      + adrp R, #0xA
+      + add R, R, #0x301
+      + stp R, R, [sp, #8]
+      + str R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0x211
+      + bl #0xA
+
+### [com.apple.kernel] A 0xfffffff00a67e3a0 -> B 0xfffffff00a6c0ed4  triples=1 ratio_blind=0.791 idx_store_added=False
+      + ldr R, [R, #0x548]
+      + str R, [R, #0x548]
+      + ldr R, [R, #0xe30]
+      + str R, [R, #0xe30]
+      + mov R, #0x31
+      + movk R, #0x207, lsl #16
+      + add R, R, #1
+      + mov R, #5
+      + ldr R, [R, #0x800]
+      + str R, [R, #0x800]
+      + mov R, #5
+      + mov R, #0x31
+      + movk R, #0x207, lsl #16
+      + mov R, #0
+      + mov R, #0
+      + mov R, #-1
+      + ldp R, R, [sp, #0xf0]
+      + ldp R, R, [sp, #0xe0]
+      + ldp R, R, [sp, #0xd0]
+      + ldp R, R, [sp, #0xc0]
+      + ldp R, R, [sp, #0xb0]
+      + ldp R, R, [sp, #0xa0]
+      + add sp, sp, #0x100
+      + retab
+      + ldrh R, [R, #0x1e]
+      + tbz R, #0, #0xA
+      + b.hi #0xA
+      + add R, R, #0xe0
+      + add R, R, #0x200
+      + b #0xA
+      + ldr R, [R, #0x30]
+      + ldr R, [R, #0x20]
+      + add R, R, R
+      + ldr R, [R, #0x10]
+      + adds R, R, R, sxtw
+      + b.eq #0xA
+      + cmp R, R
+      + b.hs #0xA
+      + cmp R, R
+      + b.lo #0xA
+      + ldrh R, [R, #2]
+      + tst R, #0xA
+      + b.ne #0xA
+      + mov R, #8
+      + ldr R, [R, #0x800]
+      + str R, [R, #0x800]
+      + add R, R, #0x1a0
+      + ldr R, [R, #0xdd8]
+      + ldr R, [R, #0xdd8]
+      + add R, R, #0x1a8
+      + ldr R, [R, #0xaf8]
+      + ldr R, [R, #0xaf8]
+
+### [com.apple.kernel] A 0xfffffff00a28f71c -> B 0xfffffff00a2cfa84  triples=1 ratio_blind=0.790 idx_store_added=False
+      + sub sp, sp, #0x30
+      + stp R, R, [sp, #0x20]
+      + add R, sp, #0x20
+      + add R, R, #0x47e
+      + add R, R, #0x4a2
+      + str xzr, [sp, #8]
+      + adrp R, #0xA
+      + add R, R, #0x4a6
+      + add R, sp, #8
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + ldr R, [sp, #8]
+      + cmp R, #1
+      + b.ne #0xA
+      + ldr R, [R, #0x360]
+      + orr R, R, #0x100
+      + str R, [R, #0x360]
+      + ldp R, R, [sp, #0x20]
+      + add sp, sp, #0x30
+
+### [com.apple.kernel] A 0xfffffff00a38b828 -> B 0xfffffff00a3cc3b0  triples=1 ratio_blind=0.786 idx_store_added=False
+      + ldr R, [R, #0x58]
+      + add R, R, #0xb38
+      + ldr R, [R, #0xaf8]
+      + add R, R, #0xb30
+      + ldr R, [R, #0x4e8]
+      + mov R, R
+      + casl R, wzr, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + add R, R, #0xb30
+      + adrp R, #0xA
+      + add R, R, #0xb30
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + mov R, R
+      + cbnz R, #0xA
+      + b #0xA
+
+### [com.apple.kernel] A 0xfffffff00a493928 -> B 0xfffffff00a4d4ac0  triples=1 ratio_blind=0.710 idx_store_added=False
+      + sub sp, sp, #0xc0
+      + add R, sp, #0xb0
+      + stur R, [R, #-0x28]
+      + mov R, R
+      + mov R, R
+      + add R, R, #0x190
+      + add R, R, #0x1d0
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + stp xzr, xzr, [R, #-0x40]
+      + stur xzr, [R, #-0x30]
+      + sub R, R, #0x40
+      + ldr q1, [R, #0x400]
+      + stp R, R, [R, #-0x40]
+      + ldur R, [R, #-0x28]
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldp R, R, [sp, #0xb0]
+      + ldp R, R, [sp, #0xa0]
+      + ldp R, R, [sp, #0x90]
+      + add sp, sp, #0xc0
+      + retab
+
+### [com.apple.kernel] A 0xfffffff00a493f20 -> B 0xfffffff00a4d5068  triples=1 ratio_blind=0.710 idx_store_added=False
+      + sub sp, sp, #0xc0
+      + add R, sp, #0xb0
+      + stur R, [R, #-0x28]
+      + mov R, R
+      + mov R, R
+      + add R, R, #0x190
+      + add R, R, #0x1d0
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + stp xzr, xzr, [R, #-0x40]
+      + stur xzr, [R, #-0x30]
+      + sub R, R, #0x40
+      + ldr q1, [R, #0x400]
+      + stp R, R, [R, #-0x40]
+      + ldur R, [R, #-0x28]
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldp R, R, [sp, #0xb0]
+      + ldp R, R, [sp, #0xa0]
+      + ldp R, R, [sp, #0x90]
+      + add sp, sp, #0xc0
+      + retab
+
+### [com.apple.kernel] A 0xfffffff00a91277c -> B 0xfffffff00a9564b4  triples=1 ratio_blind=0.689 idx_store_added=False
+      + sub sp, sp, #0x150
+      + stp R, R, [sp, #0x110]
+      + stp R, R, [sp, #0x120]
+      + stp R, R, [sp, #0x130]
+      + stp R, R, [sp, #0x140]
+      + add R, sp, #0x140
+      + mov R, R
+      + mov R, R
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + stur R, [R, #-0x38]
+      + stur q0, [sp, #0xec]
+      + stp q0, q0, [sp, #0xd0]
+      + stp q0, q0, [sp, #0xb0]
+      + stp q0, q0, [sp, #0x90]
+      + str q0, [sp, #0x80]
+      + mov R, #0xdc
+      + add R, R, #0x5c
+      + mov R, #0x80
+      + bl #0xA
+      + ldr d0, [R, #0x650]
+      + mov R, R
+      + ldr d0, [R, #0x650]
+      + mov R, R
+      + ldur R, [R, #-0x38]
+      + adrp R, #0xA
+      + add R, R, #0
+      + ldr R, [R]
+      + cmp R, R
+      + b.ne #0xA
+      + ldp R, R, [sp, #0x140]
+      + ldp R, R, [sp, #0x130]
+      + ldp R, R, [sp, #0x120]
+      + ldp R, R, [sp, #0x110]
+      + add sp, sp, #0x150
+      + bl #0xA
+
+### [com.apple.kernel] A 0xfffffff00a6b9328 -> B 0xfffffff00a6fc1ac  triples=1 ratio_blind=0.683 idx_store_added=False
+      + sub sp, sp, #0x90
+      + stp R, R, [sp, #0x80]
+      + add R, sp, #0x80
+      + str R, [sp, #0x38]
+      + add R, sp, #0x38
+      + ldr R, [sp, #0x38]
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + mov R, R
+      + add R, R, #8
+      + bl #0xA
+      + ldr R, [R, #0x88]
+      + ldr R, [R, #0x18]
+      + ldrsh R, [R, #0xce]
+      + ldrb R, [R, #6]
+      + stp R, R, [sp, #0x20]
+      + stp R, R, [sp, #0x10]
+      + adrp R, #0xA
+      + add R, R, #0x602
+      + stp R, R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + adrp R, #0xA
+      + add R, R, #0x61c
+      + mov R, #0x10
+      + bl #0xA
+      + b #0xA
+      + b #0xA
+      + ldr R, [sp, #0x38]
+      + ldr R, [R, #0xa68]
+      + cbz R, #0xA
+      + mov R, R
+      + mov R, #1
+      + bl #0xA
+      + mov R, R
+      + adrp R, #0xA
+      + ldr R, [R, #0x470]
+      + cmp R, #3
+      + b.lt #0xA
+      + str R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0
+      + adrp R, #0xA
+      + add R, R, #0xba0
+      + adrp R, #0xA
+      + add R, R, #0x664
+      + mov R, #1
+      + bl #0xA
+      + mov R, #0
+      + cbz R, #0xA
+      + ldr R, [R, #0xcc]
+      + orr R, R, #0xA
+      + str R, [R, #0xcc]
+      + str R, [R, #0xd0]
+      + add R, R, #0x602
+      + add R, R, #0xba0
+      + add R, R, #0x5c6
+      + add R, R, #0x480
+      + ldr R, [R, #0xc50]
+      + str R, [sp, #0x38]
+      + ldr R, [sp, #0x38]
+      + ldp R, R, [sp, #0x80]
+      + add sp, sp, #0x90
+      + add R, R, #0x602
+      + add R, R, #0xba0
+      + add R, R, #0x5f8
+      + mov R, R
+      + ldp R, R, [sp, #0x80]
+      + ldp R, R, [sp, #0x70]
+      + ldp R, R, [sp, #0x60]
+      + ldp R, R, [sp, #0x50]
+      + ldp R, R, [sp, #0x40]
+      + add sp, sp, #0x90
+      + retab
+      + add R, R, #0x478
+      + add R, R, #0x478
+
+### [com.apple.kernel] A 0xfffffff00a9115c8 -> B 0xfffffff00a955118  triples=1 ratio_blind=0.650 idx_store_added=False
+      + stp R, R, [sp, #-0x30]!
+      + add R, sp, #0x20
+      + ldp R, R, [R]
+      + ldp R, R, [R, #0x10]
+      + ldr R, [R, #0x18]
+      + ldr R, [R, #8]
+      + and R, R, #0xA
+      + str R, [R, #8]
+      + cmp R, #3
+      + cmp R, #3
+      + b.ne #0xA
+      + cmp R, #0x84
+      + add R, R, #0xee0
+      + b #0xA
+      + mov R, R
+      + ldr R, [R, #0x28]
+      + ldr R, [R]
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + autda R, R
+      + ldr R, [R, #0x38]!
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + blraa R, R
+      + mov R, R
+      + mov R, R
+      + mov R, #0x2bf
+      + movk R, #0xA, lsl #16
+      + adrp R, #0xA
+      + add R, R, #0xc70
+      + cmp R, R
+      + b.eq #0xA
+      + ldr R, [R, #0x10]
+      + cbnz R, #0xA
+      + b #0xA
+      + ldr R, [R, #0x28]
+      + ldr R, [R, #0x20]
+      + ldr q0, [R, #0xde0]
+      + ldp R, R, [sp], #0x30
+
+### [com.apple.kernel] A 0xfffffff00a9116e4 -> B 0xfffffff00a955288  triples=1 ratio_blind=0.650 idx_store_added=False
+      + stp R, R, [sp, #-0x30]!
+      + add R, sp, #0x20
+      + ldp R, R, [R]
+      + ldp R, R, [R, #0x10]
+      + ldr R, [R, #0x18]
+      + ldr R, [R, #8]
+      + and R, R, #0xA
+      + str R, [R, #8]
+      + cmp R, #3
+      + cmp R, #3
+      + b.ne #0xA
+      + cmp R, #0x84
+      + mov R, R
+      + add R, R, #0xee0
+      + b #0xA
+      + mov R, R
+      + ldr R, [R, #0x28]
+      + ldr R, [R]
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + autda R, R
+      + ldr R, [R, #0x38]!
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + blraa R, R
+      + mov R, R
+      + mov R, R
+      + mov R, #0x2bf
+      + movk R, #0xA, lsl #16
+      + adrp R, #0xA
+      + add R, R, #0xc70
+      + cmp R, R
+      + b.eq #0xA
+      + ldr R, [R, #0x10]
+      + cbnz R, #0xA
+      + b #0xA
+      + ldr R, [R, #0x20]
+      + ldr q0, [R, #0xdf0]
+      + ldp R, R, [sp], #0x30
+
+### [com.apple.kernel] A 0xfffffff00a2421f4 -> B 0xfffffff00a282488  triples=1 ratio_blind=0.636 idx_store_added=False
+      + stp R, R, [sp, #-0x50]!
+      + add R, sp, #0x40
+      + tst R, #0xA
+      + b.eq #0xA
+      + mov R, #4
+      + ldp R, R, [sp, #0x40]
+      + ldp R, R, [sp, #0x30]
+      + ldp R, R, [sp, #0x20]
+      + ldp R, R, [sp, #0x10]
+      + ldp R, R, [sp], #0x50
+      + retab
+      + mov R, R
+      + mov R, R
+      + ldr R, [R, #0x58]
+      + mov R, R
+      + ldr R, [R, #0xe38]
+      + add R, R, #0x482
+      + mov R, #0xA
+      + blraa R, R
+      + cbz R, #0xA
+      + ldr R, [R, #0x58]
+      + cmp R, R
+      + b.eq #0xA
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + adrp R, #0xA
+      + ldr R, [R, #0xe38]
+      + ldr R, [R, #0x1c8]
+      + adrp R, #0xA
+      + add R, R, #0x2d8
+      + adrp R, #0xA
+      + add R, R, #0x4a7
+      + cbz R, #0xA
+      + ubfx R, R, #9, #1
+      + mov R, #1
+      + tst R, #0x600
+      + cset R, ne
+      + tst R, #4
+      + csel R, R, R, ne
+      + tst R, #2
+      + csel R, R, R, eq
+      + cbz R, #0xA
+      + cbnz R, #0xA
+      + adrp R, #0xA
+      + ldrb R, [R, #0x158]
+      + tbnz R, #0, #0xA
+      + sbfx R, R, #0, #1
+      + mov R, #0x35
+      + and R, R, R
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + ldr R, [R]
+      + autda R, R
+      + ldr R, [R, #0x58]!
+      + mov R, R
+      + mov R, R
+      + movk R, #0xA, lsl #48
+      + autda R, R
+      + mov R, R
+      + b #0xA
+      + mov R, R
+      + tbz R, #0, #0xA
+
+### [com.apple.kernel] A 0xfffffff00a6ce790 -> B 0xfffffff00a71179c  triples=1 ratio_blind=0.601 idx_store_added=False
+      + sub sp, sp, #0x70
+      + stp R, R, [sp, #0x50]
+      + stp R, R, [sp, #0x60]
+      + add R, sp, #0x60
+      + mov R, R
+      + mov R, #-1
+      + str R, [R, #0x64]
+      + ldrb R, [R, #0x61]
+      + orr R, R, #4
+      + strb R, [R, #0x61]
+      + ldrb R, [R, #0x60]
+      + and R, R, #0x18
+      + strb R, [R, #0x60]
+      + add R, R, #0xcc8
+      + add R, R, #0x98
+      + mov R, #0x16
+      + b #0xA
+      + cmp R, R
+      + b.hs #0xA
+      + mov R, R
+      + bl #0xA
+      + cbz R, #0xA
+      + add R, R, #0x98
+      + ldr R, [R, #0x68]
+      + cmp R, R
+      + b.hs #0xA
+      + mov R, R
+      + b #0xA
+      + mov R, #0xc
+      + mov R, R
+      + ldp R, R, [sp, #0x60]
+      + ldp R, R, [sp, #0x50]
+      + add sp, sp, #0x70
+      + add R, R, #0xcc0
+      + add R, R, #0xcc0
+      + b #0xA
+      + mov R, R
+      + mov R, R
+      + mov R, R
+      + cbnz R, #0xA
+      + mov R, R
+      + mov R, #0xc02
+      + adrp R, #0xA
+      + add R, R, #0x6c5
+      + adrp R, #0xA
+      + add R, R, #0x739
+      + stp R, R, [sp, #0x10]
+      + stp R, R, [sp]
+      + adrp R, #0xA
+      + add R, R, #0x716
+      + bl #0xA
+      + str R, [sp, #0x28]
+      + mov R, R
+      + ldr R, [sp, #0x28]

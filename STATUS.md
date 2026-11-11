@@ -11904,3 +11904,19 @@ membership now comes from `isa_mnem` via `_is_store_w`; fixed output verified **
 broadened measurement. `test_scanner_tooling.py` → **38 tests** (adds `GuardClassifyWindowTests`).
 The field is descriptive (not a filter), so the corpus scorecard is unchanged; `guard_classify` is
 still 0/5 on the positives (it reports guards, not the store-only 112477 fixes).
+
+**§291.22 — blinded_scan bound-load list was a real FN in a *filter* predicate [F].**
+`blinded_scan.count_triples` gates row inclusion on the ANE-fix "check triple" (added bound load →
+added compare → added conditional branch). Its bound-load membership was a hand alternation
+`ldr|ldur|ldrh|ldrb|ldrsw|ldrsh|ldursb|ldursh`; successive hand lists each omitted real families —
+`ldp` (pair), `ldrsb` (signed byte), the unscaled `ldurb`/`ldurh`, and the acquire loads
+(`ldarb`/`ldapr`/`ldapur`). Measured over the fixed scan set (1456 candidates at ratio ≥ 0.6):
+a plain-load predicate (any `isa_mnem.is_load`, excluding the atomic read-modify-write family
+`ldadd`/`cas`/`swp`, which both reads and writes and is not a bounds load) changes **24 rows'** triple
+count and adds **31 triples**; the hand list produced 748 vs the corrected 779 (a full `is_load`
+that wrongly counted `ldadd`/`cas` would inflate to 862, so the atomic exclusion is deliberate).
+Because the triple count is a *filter* (`if triples:`), 22 previously-dropped kernel rows reappear:
+regenerated `blinded_kernel.txt` **80 → 102 rows**. Membership now comes from `isa_mnem` via
+`_is_bound_load`; `ISA`-self-consistency verified (plain loads True, `ldadd`/`cas`/`swp` False).
+The corpus scorecard is unchanged (`blinded_scan` 0/5 — it ranks guards, not the store-shape
+positives). `test_scanner_tooling.py` → **41 tests** (adds `BlindedBoundLoadTests`).

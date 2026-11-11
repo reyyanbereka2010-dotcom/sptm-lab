@@ -2,7 +2,7 @@
 """Rank delta candidates by newly-gained bounds-check triples, with register
 names blinded so linker/register-allocation churn does not hide structural
 changes. A "check triple" is a maximal run containing an added bound load
-(`ldr`/`ldur`/`ldrh`/`ldrb`/`ldrsw` of `[R, #imm]`) plus an added compare
+(any plain memory load of `[R, ...]`) plus an added compare
 (`cmp`/`subs`/`cmn`) plus an added conditional branch -- the ANE-fix shape.
 
 Optionally also reports whether a register-indexed access follows the check.
@@ -30,10 +30,14 @@ B_PATH = "lab/kc/kernel-24B119.decompressed"
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 BR = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)\b|^cbnz|^cbz|^tbz|^tbnz")
 # A bound can be 16/32/64-bit, so any load width counts, and the comparison can
-# be `cmp`, `subs` or `cmn`.  The original predicate accepted only `ldr` and
-# `cmp`, dropping ANE-shaped checks whose bound is `ldrh`/`ldrsw`/`ldur` or whose
-# comparison is `subs`/`cmn`.
-LD = re.compile(r"^(ldr|ldur|ldrh|ldrb|ldrsw|ldrsh|ldursb|ldursh)\b")
+# be `cmp`, `subs` or `cmn`.  Bound-load membership must accept *every* plain
+# load form.  Successive hand lists (`ldr`; then a slightly longer alternation)
+# each omitted real families -- `ldp` (pair), `ldrsb` (signed byte), the
+# unscaled `ldurb`/`ldurh`, and the acquire loads (`ldarb`/`ldapr`/`ldapur`) --
+# so ANE-shaped checks whose bound came from those forms produced no triple.
+# Membership is therefore derived from `isa_mnem`, minus the atomic
+# read-modify-write family: `ldadd`/`cas`/`swp` both read and write and do not
+# load a static bound, so they are not bound loads.
 CMP = re.compile(r"^(cmp|subs|cmn)\b")
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 # A register-indexed store in a *blinded* stream: every `x`/`w` register is
@@ -51,6 +55,18 @@ def _is_indexed_store(s):
             and isa_mnem.is_store(n, s[len(n):].strip() or None))
 
 
+def _is_bound_load(s):
+    """True if `s` (a blinded "mnemonic op_str" line) is a plain memory load.
+
+    Bound loads are pure reads: the atomic read-modify-write family
+    (`ldadd`/`cas`/`swp`) both reads and writes and is not a bounds load.
+    """
+    if "[" not in s:
+        return False
+    n = s.split(" ", 1)[0]
+    return isa_mnem.is_load(n) and not isa_mnem.is_atomic_rmw(n)
+
+
 def kext(data, name):
     for fo, vm, nm in KF.fileset_entries(data):
         if nm == name:
@@ -66,14 +82,14 @@ def blind(s):
 def count_triples(added):
     """Count ANE-shaped check triples in a blinded added-instruction list.
 
-    A triple is a bound load (`ldr`/`ldur`/`ldrh`/`ldrb`/`ldrsw` of a memory
-    operand) followed within 3 instructions by a compare (`cmp`/`subs`/`cmn`)
-    and then within 3 more by a conditional branch.
+    A triple is a bound load (any plain load of a memory operand) followed
+    within 3 instructions by a compare (`cmp`/`subs`/`cmn`) and then within 3
+    more by a conditional branch.
     """
     n = 0
     i = 0
     while i < len(added):
-        if LD.match(added[i]) and "[" in added[i]:
+        if _is_bound_load(added[i]):
             for k in range(i + 1, min(i + 4, len(added))):
                 if CMP.match(added[k]) and "," in added[k]:
                     for m in range(k + 1, min(k + 4, len(added))):

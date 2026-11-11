@@ -286,6 +286,41 @@ class BlindedIdxStoreTests(unittest.TestCase):
             self.assertFalse(b._is_indexed_store(s), s)
 
 
+class BlindedBoundLoadTests(unittest.TestCase):
+    """blinded_scan's bound-load predicate must accept every plain load form.
+
+    Successive hand lists (`ldr`; then a longer alternation) each omitted real
+    families -- `ldp` (pair), `ldrsb` (signed byte), the unscaled `ldurb`/`ldurh`,
+    and the acquire loads (`ldarb`/`ldapr`/`ldapur`) -- so an ANE-shaped check
+    whose bound came from one of them produced no triple.  Membership now comes
+    from `isa_mnem` minus the atomic read-modify-write family (`ldadd`/`cas`/
+    `swp`), which both reads and writes and is not a bounds load.  Measured on
+    the fixed scan set: 24 rows change triple count, 31 triples added (80 -> 102
+    retained kernel rows).
+    """
+
+    def test_plain_load_forms_are_bound_loads(self):
+        b = _load("blinded_scan")
+        for s in ("ldr R, [R, #0xA]", "ldp R, R, [R, #0xA]", "ldrsb R, [R]",
+                  "ldurb R, [R]", "ldurh R, [R]", "ldarb R, [R]",
+                  "ldapr R, [R]", "ldapur R, [R]"):
+            self.assertTrue(b._is_bound_load(s), s)
+
+    def test_atomic_rmw_and_nonmemory_are_not_bound_loads(self):
+        b = _load("blinded_scan")
+        for s in ("ldadd R, R, [R]", "cas R, R, [R]", "swp R, R, [R]",
+                  "mov R, #1", "cmp R, R"):
+            self.assertFalse(b._is_bound_load(s), s)
+
+    def test_ldp_bound_load_counts_as_triple(self):
+        b = _load("blinded_scan")
+        self.assertEqual(b.count_triples(
+            ["ldp R, R, [R, #0xA]", "cmp R, R", "b.hs #0xA"]), 1)
+        # an atomic RMW is not a bound load, so no triple
+        self.assertEqual(b.count_triples(
+            ["cas R, R, [R]", "cmp R, R", "b.hs #0xA"]), 0)
+
+
 class MemBoundCmpTests(unittest.TestCase):
     """memcmp_guards must detect the *encodable* memory-loaded-bound shape.
 
