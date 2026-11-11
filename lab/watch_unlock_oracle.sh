@@ -127,6 +127,13 @@ log "post-install SSH ready=$ready2"
   run_cmd "dnnotify 20 4"
   echo "--- iokmap 20 4 (CVE-2026-84495 H2 IOSKMapper::free teardown race) ---"
   run_cmd "iokmap 20 4"
+  # The 112611 arm runs the CoreGraphics Type-5 OOB-write chain end to end and is
+  # the in-situ test for the fake-page verifier fix (commit 4bf69e1): it must now
+  # report bytes_changed=0 unless CG actually wrote the page. It is single-shot
+  # and can fault the helper process, so it is LAST — after the panic-prone 84495
+  # probes — and a missing result here costs nothing already logged above.
+  echo "--- 112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ) ---"
+  run_cmd "112611"
 } >> "$LOG" 2>&1
 log "oracle complete; see $LOG"
 exit 0

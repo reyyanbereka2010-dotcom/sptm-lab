@@ -752,6 +752,7 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         ("ave-ntl-exact", "run_cmd \"ave ntl-exact\""),
         ("dnnotify", "run_cmd \"dnnotify 20 4\""),
         ("iokmap", "run_cmd \"iokmap 20 4\""),
+        ("112611", "run_cmd \"112611\""),
     ]
 
     def test_battery_keeps_every_required_arm(self):
@@ -770,6 +771,8 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
                         text.index("run_cmd \"dnnotify 20 4\""))
         self.assertLess(text.index("run_cmd \"dnnotify 20 4\""),
                         text.index("run_cmd \"iokmap 20 4\""))
+        self.assertLess(text.index("run_cmd \"iokmap 20 4\""),
+                        text.index("run_cmd \"112611\""))
 
     def test_readiness_gate_rejects_transport_failures(self):
         # probe_ok() decides when the battery is safe to fire. A hung forwarder
