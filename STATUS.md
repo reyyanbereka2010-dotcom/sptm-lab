@@ -12388,3 +12388,21 @@ panic — so the only exposure is an app crash aborting the tail of the battery.
 changing a reported result.
 
 Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187). `test_scanner_tooling` 61 tests, green.
+
+**§291.48 — 112611 chain added as the final battery arm (in-situ test for the verifier fix) [O].**
+The battery tested the AVE path and the 84495 lifetime probes but never ran the 112611 chain, so the fake-page
+verifier fix from §291.45 would have shipped untested on the phone. `spby_shading_112611()` is self-contained — its
+own anonymous fake page, its own generated PDF, SIGSEGV/SIGBUS/SIGILL handlers on an alt stack, `sigsetjmp` unwind —
+so it is safe to add as a single-shot arm (commit `7c45e6e`).
+
+Ordering: it runs **last**, after `dnnotify`/`iokmap`. Rationale unchanged from §291.43 — a hit is a panic/reboot, so
+every arm whose output we can still use must precede the panic-prone ones. 112611 is single-shot and can fault the
+helper process (not the kernel), which would end the battery; placing it last costs nothing already logged.
+
+Expected in-situ readout after the fix: `bytes_changed=0` (unless CG genuinely wrote the page), `got_exec=0`,
+`oob_confirmed=0` — a clean negative that nonetheless proves the verifier no longer flags its own blended-zero fill.
+
+`WatcherBatteryCoverageTests.REQUIRED_ARMS` now pins ten arms (id/uname/portcount/ipc1race/iosclirace-sel17/uid0/
+iosclirace-double/ave-ntl-exact/dnnotify/iokmap/112611) plus the ordering chain. `sh -n` clean; 61 tests green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187, 480m from 03:59 → until ~11:59).
