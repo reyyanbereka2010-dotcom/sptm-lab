@@ -11655,3 +11655,17 @@ becomes `str x17,[x9]` with `x17=0` — but the flagged indexed store is byte-id
 KRW primitive. `0xa33f0c8` (ratio 0.646, ndiff 2237 ≫ nB) is a mis-paired large function whose
 "added guard" is `cbnz x21`, not a bound. No app-reachable unguarded indexed store was found.
 Artifacts: `results/krw_probe_2026-11-10e/regrename_audit_{kernel,allkexts}.txt`.
+
+**§291.6 — "added bound + indexed store" candidates are internal/loop/masked, not attacker-indexed [O, sampled].**
+Scanned the 28 app-reachable-ish all-kext candidates that carry *both* an added unsigned bound and a
+register-indexed store on the patched side. Sampled the three highest-ratio ones in context:
+apfs `0x9ff25bc→0xa02e7e0` `str x9,[x10,x26,lsl #3]` — the added `cmn w9,#0xc; b.lo` tests `w9`
+(a stack-frame value), **not** the store index `x26`, so it does not dominate the store;
+AGXG14P `0x817b604→0x8187838` `str x9,[x24,x8]` — the index is `lsr x8,x23,#3; and x8,x8,#0x18`,
+masked to four aligned slots (no out-of-range); AppleH11ANEInterface `0x89c6404→0x8a038a4`
+`str xzr,[x9,x10,lsl #3]` — an array-zeroing loop indexed by `x10` running `0..count` (`ldr x8,
+[x28,#0x1b8]`, base `[x28,#0x1a8]`), bounded by the same struct. Pattern for the class: the added
+bound constrains a *different* variable, or the index is mask/loop-bounded. No app-reachable
+attacker-controlled index with a newly added bound that gates the store. (Sampled, not exhaustive;
+reachability to an unprivileged user client is unproven for all of them — ANE/AGX/apfs clients are
+privileged/entitled in the shipping configuration.)

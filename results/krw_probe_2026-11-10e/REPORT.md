@@ -185,6 +185,21 @@ Write-shape triage of the two `guard_store_scan` kernel candidates:
 
 No app-reachable unguarded indexed store was found.
 
+**Sampled "added bound + indexed store" class.** Of the 28 app-reachable-ish all-kext candidates that
+carry both an added unsigned bound and a register-indexed store on the patched side, the three
+highest-ratio ones are not the KRW shape:
+
+- apfs `0x9ff25bc→0xa02e7e0` `str x9,[x10,x26,lsl #3]` — the added `cmn w9,#0xc; b.lo` tests `w9`
+  (a stack-frame value), **not** the store index `x26`; it does not dominate the store.
+- AGXG14P `0x817b604→0x8187838` `str x9,[x24,x8]` — index `lsr x8,x23,#3; and x8,x8,#0x18`,
+  masked to four aligned slots; no out-of-range.
+- AppleH11ANEInterface `0x89c6404→0x8a038a4` `str xzr,[x9,x10,lsl #3]` — an array-zeroing loop
+  indexed by `x10` running `0..count`, bounded by a count/base pair in the same struct.
+
+Pattern: the added bound constrains a *different* variable, or the index is mask/loop-bounded. This
+is a sample of 28, not exhaustive; reachability to an unprivileged user client is unproven for all of
+them (ANE/AGX/apfs clients are privileged/entitled in the shipping configuration).
+
 ---
 
 ## 8. Unresolved questions (recorded, not assumed)
