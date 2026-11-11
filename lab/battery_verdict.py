@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Adjudicate the on-device battery log produced by lab/watch_unlock_oracle.sh.
+
+The battery's oracle is usually *not* a return code: several arms only fail by
+panicking the kernel, and the standing verdict is "no kernel read, no kernel
+write, no uid 0". That makes a noisy log easy to over-read. This tool splits the
+log into its `--- <arm> ---` sections and reduces each to one label:
+
+    HIT        a line that would overturn the standing verdict
+               (uid 0, code execution, a kernel panic, CG wrote our fake page)
+    NOTABLE    a new capability or a surprise, not itself a primitive
+               (IOSKMapper map succeeded, both closes took one client,
+                the 27.x not-ready guard is present on 24A446)
+    NEGATIVE   the arm's own clean marker
+    INFO       id/uname/portcount fact dumps (still scanned for HIT lines)
+    NO-VERDICT nothing recognizable — read the section by hand
+
+Exit status is 1 if any HIT is present, else 0. Only a HIT may be cited as a
+primitive; a NOTABLE is a question, not an answer.
+
+It also reports arms that the watcher is supposed to run but whose section is
+absent from the log (a panic or a dead SSH link truncates the battery).
+
+Usage:
+    battery_verdict.py [LOG] [--watcher PATH] [--json OUT]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+DEFAULT_LOG = REPO / "results" / "krw_probe_2026-11-10e" / "unlock_oracle.log"
+DEFAULT_WATCHER = REPO / "lab" / "watch_unlock_oracle.sh"
+
+SECTION_RE = re.compile(r"^---\s*(.+?)\s*---\s*$")
+RUN_RE = re.compile(r"^\s*run_cmd\s+\"([^\"]+)\"", re.M)
+
+# Ordered: first match wins. Each is (regex, description).
+HIT_RULES = [
+    (re.compile(r"\buid\s*=\s*0\b(?!\d)"), "uid=0 observed"),
+    (re.compile(r"uid\s+\d+\s*→\s*0"), "ucred patched to 0"),
+    (re.compile(r"ROOT ACHIEVED|★★★ ROOT|\*\*\* uid 0 observed \*\*\*"), "root claim"),
+    (re.compile(r"CODE EXECUTION CONFIRMED"), "control-flow hijack"),
+    (re.compile(r"Kernel panic|panicString|\bpanic\(0x"), "kernel panic"),
+    (re.compile(r"bytes=(?!0\b)(\d+)\s+first="), "CoreGraphics wrote the fake page"),
+    (re.compile(r"stable-same-offset=(?!0\b)\d+"), "stable kernel-shaped qword (kread candidate)"),
+]
+
+NOTABLE_RULES = [
+    (re.compile(r"map ok=(?!0\b)(\d+)"), "IOSKMapper map succeeded (H2 reachable)"),
+    (re.compile(r"\[!!\]\s*0xe00002d8"), "27.x not-ready guard present on 24A446"),
+    (re.compile(r"entry-table grows completed=(?!0\b)(\d+)"),
+     "IPC entry-table grew (rescan window open)"),
+]
+
+DOUBLE_CLOSE_RE = re.compile(
+    r"racing double-close cycles:\s*(\d+),\s*successful closes:\s*(\d+)")
+
+# A section whose body is a transport failure did not run at all; it must never
+# be read as a fact dump or a negative.
+TRANSPORT_RE = re.compile(
+    r"kex_exchange|Connection reset by peer|Connection closed|Connection refused|"
+    r"timed out|Operation timed out|no route to host|Host is down", re.I)
+
+NEGATIVE_RULES = [
+    re.compile(r"survived=yes"),
+    re.compile(r"survived:\s*no panic"),
+    re.compile(r"did not fire"),
+    re.compile(r"still uid\s+\d+"),
+    re.compile(r"map ok=0\b"),
+    re.compile(r"kread gate remains CLOSED"),
+    re.compile(r"grows completed=0\b"),
+]
+
+INFO_PREFIXES = ("id", "uname", "portcount")
+
+
+def split_sections(text):
+    """Return [(label, body_text)] for every `--- label ---` block."""
+    sections = []
+    label = None
+    body = []
+    for line in text.splitlines():
+        m = SECTION_RE.match(line)
+        if m:
+            if label is not None:
+                sections.append((label, "\n".join(body)))
+            label = m.group(1)
+            body = []
+        elif label is not None:
+            body.append(line)
+    if label is not None:
+        sections.append((label, "\n".join(body)))
+    return sections
+
+
+def classify(body, label=""):
+    """Return (status, detail, evidence) for one section body."""
+    m = TRANSPORT_RE.search(body)
+    if m:
+        return "ERROR", "transport failure; arm did not run", m.group(0)[:160]
+
+    for rx, desc in HIT_RULES:
+        m = rx.search(body)
+        if m:
+            return "HIT", desc, m.group(0)[:160]
+
+    m = DOUBLE_CLOSE_RE.search(body)
+    if m:
+        cycles, closes = int(m.group(1)), int(m.group(2))
+        if closes > cycles:
+            return ("NOTABLE", "both closes took the same client",
+                    m.group(0)[:160])
+
+    for rx, desc in NOTABLE_RULES:
+        m = rx.search(body)
+        if m:
+            return "NOTABLE", desc, m.group(0)[:160]
+
+    for rx in NEGATIVE_RULES:
+        m = rx.search(body)
+        if m:
+            return "NEGATIVE", m.group(0)[:160], m.group(0)[:160]
+
+    if label.lower().startswith(INFO_PREFIXES):
+        first = next((l.strip() for l in body.splitlines() if l.strip()), "")
+        return "INFO", first[:160], first[:160]
+
+    return "NO-VERDICT", "", ""
+
+
+def expected_arms(watcher_path):
+    """Arm command strings the watcher is supposed to run, in order."""
+    try:
+        text = Path(watcher_path).read_text()
+    except OSError:
+        return []
+    return [m.group(1) for m in RUN_RE.finditer(text)]
+
+
+def adjudicate(text, expected=None):
+    expected = expected or []
+    rows = []
+    for label, body in split_sections(text):
+        status, detail, evidence = classify(body, label)
+        rows.append({"label": label, "status": status,
+                     "detail": detail, "evidence": evidence})
+
+    missing = []
+    for arm in expected:
+        if not any(r["label"].startswith(arm) for r in rows):
+            missing.append(arm)
+
+    counts = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    return {
+        "sections": rows,
+        "missing": missing,
+        "counts": counts,
+        "hits": counts.get("HIT", 0),
+    }
+
+
+def render(report):
+    lines = ["battery_verdict — %d section(s)" % len(report["sections"])]
+    width = max([len(r["label"]) for r in report["sections"]] + [3]) + 2
+    for r in report["sections"]:
+        lines.append("  %-*s %-10s %s" % (width, r["label"][:width],
+                                          r["status"], r["detail"]))
+    if report["missing"]:
+        lines.append("  MISSING arms (battery truncated?): "
+                     + ", ".join(report["missing"]))
+    counts = report["counts"]
+    lines.append("summary: HIT=%d NOTABLE=%d NEGATIVE=%d INFO=%d ERROR=%d NO-VERDICT=%d missing=%d"
+                 % (report["hits"], counts.get("NOTABLE", 0),
+                    counts.get("NEGATIVE", 0), counts.get("INFO", 0),
+                    counts.get("ERROR", 0),
+                    counts.get("NO-VERDICT", 0), len(report["missing"])))
+    if report["hits"]:
+        lines.append("verdict: PRIMITIVE CLAIMED — inspect every HIT before believing it")
+    elif counts.get("ERROR", 0) or len(report["missing"]) > 0:
+        lines.append("verdict: battery did not run to completion; no evidence either way")
+    else:
+        lines.append("verdict: no primitive marker; standing verdict stands")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("log", nargs="?", default=str(DEFAULT_LOG))
+    ap.add_argument("--watcher", default=str(DEFAULT_WATCHER))
+    ap.add_argument("--json", dest="json_out")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args(argv)
+
+    try:
+        text = Path(args.log).read_text(errors="replace")
+    except OSError as e:
+        print("battery_verdict: cannot read %s: %s" % (args.log, e),
+              file=sys.stderr)
+        return 2
+
+    report = adjudicate(text, expected_arms(args.watcher))
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(report, indent=2) + "\n")
+    if not args.quiet:
+        print(render(report))
+    return 1 if report["hits"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

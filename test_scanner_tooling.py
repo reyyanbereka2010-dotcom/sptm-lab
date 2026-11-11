@@ -38,7 +38,9 @@ def _load(name):
     for p in (str(KC), str(REPO / "lab")):
         if p not in sys.path:
             sys.path.insert(0, p)
-    spec = importlib.util.spec_from_file_location(name, KC / f"{name}.py")
+    path = next(p for p in (KC / f"{name}.py", REPO / "lab" / f"{name}.py")
+                if p.exists())
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
     spec.loader.exec_module(mod)
@@ -829,6 +831,91 @@ class ShadingProbeParityTests(unittest.TestCase):
             self.assertIn("PASS", run.stdout)
             self.assertEqual(run.returncode, 0,
                              run.stdout + run.stderr)
+
+
+class BatteryVerdictTests(unittest.TestCase):
+    """`lab/battery_verdict.py` must not turn noise into a primitive claim.
+
+    The standing verdict is "no kernel read, no kernel write, no uid 0", so the
+    adjudicator has to be conservative: only a recognisable uid-0 / code-exec /
+    panic / CG-wrote-our-page line may be a HIT, a dead SSH link must read as
+    ERROR rather than as a fact dump, and a clean arm's own wording (e.g.
+    "survived: no panic") must not trip the panic rule.
+    """
+
+    @staticmethod
+    def _log(*sections):
+        out = []
+        for label, body in sections:
+            out.append(f"--- {label} ---")
+            out.append(body)
+        return "\n".join(out) + "\n"
+
+    def test_uid_zero_is_a_hit(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("uid0", "uid 501 → 0 — the ucred patch is live")))
+        self.assertEqual(rep["hits"], 1)
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+
+    def test_uid_501_is_not_a_hit(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(("id", "uid=501(spby) gid=501 groups=501")))
+        self.assertEqual(rep["hits"], 0)
+
+    def test_no_panic_wording_is_not_a_panic(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("iosclirace", "  survived: no panic. The race did not fire "
+                           "in this window;")))
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(rep["sections"][0]["status"], "NEGATIVE")
+
+    def test_transport_failure_is_error_not_info(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("id", "kex_exchange_identification: read: Connection reset by peer")))
+        self.assertEqual(rep["sections"][0]["status"], "ERROR")
+
+    def test_map_ok_nonzero_is_notable_not_hit(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("iokmap 20 4", "  map ok=3 fail=7 head_reachable=3\n  survived=yes")))
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(rep["sections"][0]["status"], "NOTABLE")
+
+    def test_double_close_both_took_client_is_notable(self):
+        m = _load("battery_verdict")
+        hit = self._log(
+            ("iosclirace double",
+             "  racing double-close cycles: 40, successful closes: 80"))
+        rep = m.adjudicate(hit)
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(rep["sections"][0]["status"], "NOTABLE")
+
+        normal = self._log(
+            ("iosclirace double",
+             "  racing double-close cycles: 40, successful closes: 40"))
+        rep = m.adjudicate(normal)
+        self.assertNotEqual(rep["sections"][0]["status"], "NOTABLE")
+
+    def test_missing_arms_are_reported(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(("uid0", "still uid 501")),
+                           expected=["uid0", "dnnotify 20 4"])
+        self.assertEqual(rep["missing"], ["dnnotify 20 4"])
+
+    def test_clean_battery_keeps_the_standing_verdict(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("id", "uid=501(spby) gid=501 groups=501"),
+            ("ipc1race 20 4", "  entry-table grows completed=3 rounds=40\n"
+                              "  survived=yes  (no kernel abort observed this run)"),
+            ("112611", "no fault — trigger did not fire on this build/version")),
+            expected=["id", "ipc1race 20 4", "112611"])
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(rep["missing"], [])
+        self.assertIn("standing verdict stands", m.render(rep))
 
 
 if __name__ == "__main__":
