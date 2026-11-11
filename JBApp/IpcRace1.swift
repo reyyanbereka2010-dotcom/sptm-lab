@@ -189,10 +189,33 @@ enum IpcRace1 {
                     ctx.lock.lock(); ctx.namedOK += 1; ctx.lock.unlock()
                 }
                 // Allocate the headroom plus margin: this crosses capacity and
-                // so invokes ipc_entry_grow_table.
+                // so invokes ipc_entry_grow_table. The kernel's accounting can
+                // briefly report in_use > table_size while another worker is
+                // changing the space; never let that snapshot create a bogus
+                // or overflowing Swift range.
+                let available = size >= inuse ? (size - inuse) : 1
+                // The table can be larger than the old 4096-port cap after a
+                // prior run.  Keep the burst bounded, but do not silently
+                // stop below capacity: that turns a long campaign into a
+                // pure alloc/destroy stress with zero grow windows.
+                //
+                // `portcount` reports `burst_needed = headroom + 128`; on a
+                // grown table that is > 32768 (e.g. table_size=34133,
+                // headroom=33969 -> 34097), so the old `min(..., 32768)`
+                // ceiling clamped the burst *below* `available` and no round
+                // crossed capacity — the §288 "burst capped 32768 < headroom"
+                // zero-grow result.  But the burst must stay under the
+                // per-process port limit: an uncapped `available + 32` lets the
+                // burst climb with the ratcheted table until `mach_port_allocate`
+                // trips EXC_RESOURCE/PORT_SPACE ("Exceeded per-process Port
+                // Limit 131072") and the kernel kills the helper (observed
+                // 2026-11-11, faulting worker-1 allocate loop).  Size to the
+                // real headroom, capped at 65536: enough to cross a 34133-/
+                // 34097-headroom table, safely below 131072.
+                let burst = min(max(available, 1) + 32, 65536)
                 var batch: [mach_port_t] = []
-                batch.reserveCapacity(max(size - inuse, 1) + 16)
-                for _ in 0..<(max(size - inuse, 1) + 16) {
+                batch.reserveCapacity(burst)
+                for _ in 0..<burst {
                     var p: mach_port_t = 0
                     if mach_port_allocate(mach_task_self_, MACH_PORT_RIGHT_RECEIVE, &p) == KERN_SUCCESS {
                         batch.append(p)
@@ -201,11 +224,14 @@ enum IpcRace1 {
                     }
                 }
                 if batch.isEmpty { break }   // table at max / no memory: no more windows
-                // Release half, keep half to ratchet the high-water mark.
-                var i = 0
-                while i < batch.count {
-                    mach_port_destroy(mach_task_self_, batch[i])
-                    i += 2
+                // The table high-water mark does not shrink when entries are
+                // destroyed, so retaining half of every batch is unnecessary
+                // and eventually kills the harness at the per-process
+                // 131072-port limit before the race can run for its budget.
+                // Free the whole batch after the grow; the enlarged table and
+                // freelist remain in the kernel for the next rescan window.
+                for p in batch {
+                    mach_port_destroy(mach_task_self_, p)
                 }
                 ctx.lock.lock(); ctx.namedFail += 1; ctx.lock.unlock()
             }
@@ -248,7 +274,12 @@ enum IpcRace1 {
                     // prev2 is the old SEND_ONCE right returned by the cancel call;
                     // must be deallocated or the port space leaks one name per loop.
                     if prev2 != 0 { mach_port_deallocate(mach_task_self_, prev2) }
-                    ctx.keepNotify(n, cap: 8192)
+                    // The request was cancelled above, so the sink receive right
+                    // has no remaining purpose. Keeping it alive (or merely
+                    // capping an array of sinks) still grows the process port
+                    // namespace fast enough to terminate the harness before the
+                    // grow/rescan race can run its budget.
+                    mach_port_destroy(mach_task_self_, n)
                 } else {
                     mach_port_destroy(mach_task_self_, n)
                 }
@@ -298,27 +329,33 @@ enum IpcRace1 {
         }
 
         // ---- worker 4..n: entry-table alloc/destroy churn ---------------------
-        for w in 3..<nthreads {
-            group.enter()
-            DispatchQueue.global(qos: .userInitiated).async {
-                defer { group.leave() }
-                if w % 2 == 1 {
-                    // destroy/rebuild pool entries (freelist movement)
-                    while !ctx.stopped() {
-                        let victims = ctx.take(8)
-                        for v in victims { mach_port_destroy(mach_task_self_, v) }
-                        for _ in 0..<8 { _ = ctx.addLive(cap: 4096) }
-                    }
-                } else {
-                    // tight allocate/destroy (name churn)
-                    while !ctx.stopped() {
-                        var p: mach_port_t = 0
-                        if mach_port_allocate(mach_task_self_, MACH_PORT_RIGHT_RECEIVE, &p) == KERN_SUCCESS {
-                            ctx.lock.lock(); ctx.allocOK += 1; ctx.lock.unlock()
-                            mach_port_destroy(mach_task_self_, p)
-                        } else {
-                            ctx.lock.lock(); ctx.allocFail += 1; ctx.lock.unlock()
-                            usleep(200)
+        // Swift traps when constructing a Range whose lower bound exceeds its
+        // upper bound. The public command permits two worker threads, which
+        // intentionally runs only the grow and SEND_NOTIFY workers, so do not
+        // form `3..<nthreads` unless at least one extra worker exists.
+        if nthreads > 3 {
+            for w in 3..<nthreads {
+                group.enter()
+                DispatchQueue.global(qos: .userInitiated).async {
+                    defer { group.leave() }
+                    if w % 2 == 1 {
+                        // destroy/rebuild pool entries (freelist movement)
+                        while !ctx.stopped() {
+                            let victims = ctx.take(8)
+                            for v in victims { mach_port_destroy(mach_task_self_, v) }
+                            for _ in 0..<8 { _ = ctx.addLive(cap: 4096) }
+                        }
+                    } else {
+                        // tight allocate/destroy (name churn)
+                        while !ctx.stopped() {
+                            var p: mach_port_t = 0
+                            if mach_port_allocate(mach_task_self_, MACH_PORT_RIGHT_RECEIVE, &p) == KERN_SUCCESS {
+                                ctx.lock.lock(); ctx.allocOK += 1; ctx.lock.unlock()
+                                mach_port_destroy(mach_task_self_, p)
+                            } else {
+                                ctx.lock.lock(); ctx.allocFail += 1; ctx.lock.unlock()
+                                usleep(200)
+                            }
                         }
                     }
                 }

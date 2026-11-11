@@ -11560,3 +11560,43 @@ updated (6 consumers). Consolidated PZ-style report:
 `results/krw_probe_2026-11-10e/REPORT.md` (confirmed vs hypothesis, FP/FN, A/B table,
 regression, unresolved). **H2 (exploitability) remains unsupported** — no reachable
 out-of-range `ie_request` index; producer unpinned (§143.4).
+
+## 292 — Device oracle `ipc1race` burst-cap defect fixed and validated on MiPhone (2026-11-11)
+
+Continuing the "fix tooling" direction into the device oracle. `results/krw_probe_2026-11-10e/`.
+
+**Defect [O].** `JBApp/IpcRace1.swift:201` sized the grow worker's per-round burst as
+`min(available + 32, 32768)`. `portcount` reports `burst_needed = headroom + 128`; on a grown
+table that exceeds 32768 (table_size=34133, headroom=33969 → 34097), so the burst was clamped
+*below* `available` and no round crossed capacity — the §288 "burst capped 32768 < headroom"
+`grows=0` result. The comment above the line already warned against "stopping below capacity";
+the 32768 ceiling did exactly that.
+
+**First attempt (rejected, observably wrong) [O].** Removing the ceiling (`available + 32`)
+lets the burst climb with the ratcheted table until `mach_port_allocate` trips
+`EXC_RESOURCE / PORT_SPACE — "Exceeded per-process Port Limit (131072)"` and the kernel kills
+the helper. Captured live: `ExcResource_VTDraw-2026-11-11-002519/002643.ips`, faulting thread =
+worker-1 allocate loop (`IpcRace1.run(seconds:threads:) closure #1`), faulting frame
+`mach_port_allocate`. The 32768 cap was load-bearing.
+
+**Fix [O].** `min(max(available, 1) + 32, 65536)` — above the 34097 needed to cross a
+34133-table, safely below the 131072 per-process limit with margin for the notify/sparm workers.
+
+**On-device validation [O].** Rebuilt (`install_spby.sh`) and ran on MiPhone/24A446:
+- fresh table 256 → `ipc1race 20 4`: **`survived=yes`**, `entry-table grows completed=60`
+  (vs §288 grows=0 on mature / §289 grows=44), alloc ok=3,623,920 fail=0, notify
+  register_ok=2,135,390, sparm arm_rounds=17,817, table→68266. No port-space kill.
+- `ipc1race 45 6`: `survived=yes`, 60 grows, alloc ok=13,746,520, notify register_ok=2,199,184,
+  sparm arm_rounds=29,848, 2,229,738 notify calls with 706 `0xf`. No kernel abort.
+- mature table (68266) → `ipc1race 8 4`: `grows=0` (headroom 68032 > the safe 65536 cap —
+  inherent: a table larger than the safe cap cannot be crossed without approaching the
+  131072 per-process limit; the documented app-relaunch reset is the way to re-cross).
+- No panic `.ips` at any point. The helper was later killed by **FRONTBOARD**
+  (`EXC_CRASH/SIGKILL`, `%CPU 229.26%`, `Thermal State: critical`) after the 45s 6-thread
+  campaign — a CPU/thermal watchdog kill, not a kernel fault. `portcount` table ceiling under
+  the cap is ~68266; `id` = uid 501 throughout.
+
+**Objective status: not met.** 60 grow windows × 13.7M allocs produced no kernel abort and no
+kread/kwrite/uid0. The corrected harness reaches more grow/rescan windows than before but the
+request-table index *producer* is still unpinned (§143.4), so the windows do not yield an
+out-of-range `ie_request`. Device artifact logs in `results/krw_probe_2026-11-10e/`.
