@@ -12029,3 +12029,21 @@ Regenerated captures in `results/scanner_eval_2026-11-10_fixed/`: `candidate_mat
 Also made the `why` callee list deterministic (`sorted(new_names) + sorted(gone_names)`; it was set
 iteration order, which wobbled the capture run-to-run). `test_scanner_tooling.py` → **51 tests**
 (adds `CandidateMatrixBoundFlipTests`).
+
+**§291.30 — the installed helper predated the ipc1race burst-cap fix [F]; watcher now installs on unlock.**
+The built `VTDraw.app` in DerivedData was stamped `00:28:17`, three minutes *before* commit `0c3fb03`
+(`IpcRace1: safe burst cap (65536)`, 00:31:34). So the app installed on the device carried the old
+`min(available + 32, 32768)` clamp: on a grown table (`table_size` 34133 / headroom 33969, seen in the
+§288 `portcount` output) the burst stays *below* headroom, no round crosses capacity, `ipc_entry_grow_table`
+never runs, and the rescan window the race targets never opens. Testing the campaign against that build
+would therefore have produced a false "no primitive" run independent of device state.
+Fixed by rebuilding `SPBYHelper` (Debug, `generic/platform=iOS`, signed with the cached iOS Team
+provisioning profile) so the artifact now contains the current `IpcRace1.swift`; it is signed
+(`_CodeSignature`, `embedded.mobileprovision`, team `D74384M94C`, id `com.sptm-lab.SPBYHelper2`).
+`lab/watch_unlock_oracle.sh` now, immediately after the first SSH-ready probe, runs
+`xcrun devicectl device install app` with the rebuilt bundle, relaunches with `--terminate-existing`,
+waits up to 60 s for SSH to answer again, and only then runs the oracle battery — so the campaign tests
+the current sources instead of the stale install. If the install fails it logs that and still runs the
+battery (results then belong to the installed build). `sh -n` clean; watcher relaunched (pid 39196,
+120 m). The device remains locked (`kex_exchange_identification: read: Connection reset by peer`), so
+the battery has not run.

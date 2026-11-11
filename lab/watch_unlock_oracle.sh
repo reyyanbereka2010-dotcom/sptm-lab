@@ -60,6 +60,30 @@ if [ "$ready" -ne 1 ]; then
 fi
 log "helper SSH ready: $(printf '%s' "$o" | head -1)"
 
+# The previously installed build predates the ipc1race burst-cap fix
+# (0c3fb03, 00:31 vs build 00:28): on a grown table its `min(..., 32768)`
+# clamp kept the burst below headroom, so no round crossed capacity and the
+# rescan window the race targets never opened.  Install the freshly built
+# bundle before running the battery so the campaign tests current sources.
+APP_PATH="${SPBY_APP_PATH:-$HOME/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app}"
+log "installing $APP_PATH"
+if xcrun devicectl device install app --device "$UDID" "$APP_PATH" >> "$LOG" 2>&1; then
+  log "install ok"
+else
+  log "install FAILED (battery will run against the installed build)"
+fi
+xcrun devicectl device process launch --device "$UDID" --terminate-existing \
+    "$APP" -- -startHelper >> "$LOG" 2>&1
+i=0
+ready2=0
+while [ "$i" -lt 20 ]; do
+  o="$(run_cmd id)"
+  if probe_ok "$o"; then ready2=1; break; fi
+  i=$(( i + 1 ))
+  sleep 3
+done
+log "post-install SSH ready=$ready2"
+
 {
   echo "==== oracle run $(date '+%Y-%m-%d %H:%M:%S') ===="
   echo "--- id ---"
