@@ -13362,3 +13362,30 @@ Device work resumed with the phone reattached (`devicectl` → `available (paire
 Source state: `JBApp/LifetimeProbes.swift` is still untracked and `JBApp/SSHServer.swift` carries pre-existing tracked edits; neither is staged here. Only this STATUS section is committed.
 
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.90 — 112507 producer pivot: `ipc1race mode=site2` churns request-carrying send-right entries across the grow rescan; negative, and the grow free-list build is confirmed initialized [O, NEGATIVE].**
+
+The default `ipc1race` mixes grow + notify + sparm + entry churn, but its notify worker cancels each registration immediately, so `entry->ie_request` is almost always `IE_REQ_NONE` at the moment the entry is freed. That never builds the state the 112507 consumers index: a send-right entry whose `ie_request` is a live request slot while the entry is being deallocated and the destination port is dying.
+
+**New arm (`ipc1race [secs] [threads] site2`, `JBApp/IpcRace1.swift`).** One owner loop allocates a qlimit-1 destination, extracts six `MACH_MSG_TYPE_MAKE_SEND` rights to it, and arms `SEND_POSSIBLE`/`DEAD_NAME` on each (so every entry carries a live request index). The names are published; slot workers then arm/cancel the *same* entries through `mach_port_request_notification` while the owner destroys the destination receive right with the requests still live (inactive-port walk), deallocates the send rights (Site-2 cancel), and frees the sinks. The grow worker ratchets the space table at the same time, so the unlocked `ipc_entry_grow_table` rescan is copying exactly those entries. Counters: `carrierArms`, `carrierDrops`, `slotArms`, `slotCancels`, `slotMissing`.
+
+**On-device run (build 11:47, installed and relaunched; fresh table 256/171).** `ipc1race 40 6 site2` (`results/krw_probe_2026-11-11a/ipc1race_site2_40s.log`):
+
+```
+entry-table grows completed=60 rounds=486 final_size=68266
+site2 carrier: arms=945360 rounds=157560 slot_arm=2642076 slot_cancel=2679844 stale_name=24656
+sparm: arm_rounds=33283 {0x10000004:33283}
+survived=yes  (no kernel abort observed this run)
+```
+
+That is 945,360 request-carrying entries and 2,679,844 successful cancels (each returning the old send-once right) across 60 grow/rescan windows, plus 33,283 Site-3 `MACH_SEND_NOTIFY` calls, with no fault. `stale_name` is the expected generation mismatch when a slot worker loses the race to the owner's deallocate; it is not a kernel error.
+
+**No panic.** `idevicecrashreport` pulled 36 reports; no `panic*` name and no `panicString` in any file. Newest reports are userspace (SiriSearchFeedback/proactive_event_tracker at 11:48:5x), not the helper. `classify_84495_crash.py` on the pull: `112507-class=0`, `HIT-84495=0`.
+
+**Static closure on the grow free-list.** The source listing of `ipc_port_request_grow` leaves `free` uninitialized in the `otable != NULL` branch, which would be a deterministic Site-4 OOB after the first grow. The 24A446 binary does not do that: after `memcpy` it loads `w8 = [new_base+8]` at `0xfffffff00a214c58` (the old free-list head copied from the old header), seeds the new-element chain with it (`str w8,[x12+8]` / `w8=i` loop at `0xfffffff00a214d18–0xfffffff00a214d3c`), and stores the new head at `0xfffffff00a214d48`. The chain therefore terminates in the old free list, not in garbage. The site2 run also traversed that chain 2.64M times on per-round tables grown from 2 to 8 slots without a fault. The consumer-side `b.hi` remains the only proven A/B delta; no producer is pinned.
+
+Regression: `./venv/bin/python test_scanner_tooling.py` → `Ran 97 tests in 13.804s`, `OK`.
+
+Source state: `JBApp/IpcRace1.swift` (new mode) and `JBApp/SSHServer.swift` (dispatch arm plus pre-existing edits) are modified and left unstaged; `JBApp/LifetimeProbes.swift` is untracked. Only this STATUS section is committed.
+
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
