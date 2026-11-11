@@ -11839,3 +11839,21 @@ The corpus/scorecard is unchanged (`guard_store_scan` 0/5 by design: it is a wri
 (kernel 3 → 4; the extra `0xfffffff00a2f1118→…33151c` `str w9,[x25,w8,uxtw #2]` was already in the
 current delta JSON — the prior capture was stale, not a new signal). `test_scanner_tooling.py`
 → 34 tests (the existing `GuardStoreIdxTests` was retargeted to `is_indexed_store`).
+
+**§291.18 — unlock watcher lost the first unlock window; now keys on SSH readiness [O].**
+The device unlocked at **2026-11-11 02:03:54** and `lab/watch_unlock_oracle.sh` launched the helper,
+but it fired the battery after a fixed `sleep 8` and **every case returned
+`kex_exchange_identification: read: Connection reset by peer`** — the helper's SSH listener was not
+up yet, and the window was lost (device re-locked; SSH resets again). Two defects:
+
+  1. No readiness check between launch and battery.
+  2. The unlock test grepped the launch output for `Locked`, but devicectl is not consistent: a
+     locked attempt can instead report `CoreDeviceError 4016` ("usage assertion requirements"), and a
+     *successful* launch prints that same 4016 warning — so `grep -v Locked` both false-positives
+     (locked → "launched") and the earlier run's real `LAUNCHED` line was a `!Locked` match.
+
+*Fix:* the watcher now keys on the only real signal — the helper answering `id` over `lab/spby_remote.py`.
+Each outer round (re)launches the app, then probes SSH for ~45 s (`probe_ok` rejects
+`reset by peer`/`kex_exchange`/`Connection refused`); on the first good answer it runs the battery and
+exits. No dependence on launch strings or a fixed delay. Relaunched (pid 23602, max 120 m).
+The battery itself is unchanged. The failed 02:04 run is preserved in `unlock_oracle.log`.
