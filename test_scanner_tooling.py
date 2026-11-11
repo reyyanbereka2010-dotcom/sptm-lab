@@ -748,6 +748,7 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         ("ipc1race", "run_cmd \"ipc1race 20 4\""),
         ("iosclirace", "run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
         ("uid0", "run_cmd \"uid0\""),
+        ("iosclirace-double", "run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
         ("ave-ntl-exact", "run_cmd \"ave ntl-exact\""),
         ("dnnotify", "run_cmd \"dnnotify 20 4\""),
         ("iokmap", "run_cmd \"iokmap 20 4\""),
@@ -764,6 +765,8 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         # final arms or a panic would cost the deterministic CVE arms' output.
         text = self.SCRIPT.read_text()
         self.assertLess(text.index("run_cmd \"ave ntl-exact\""),
+                        text.index("run_cmd \"dnnotify 20 4\""))
+        self.assertLess(text.index("run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
                         text.index("run_cmd \"dnnotify 20 4\""))
         self.assertLess(text.index("run_cmd \"dnnotify 20 4\""),
                         text.index("run_cmd \"iokmap 20 4\""))

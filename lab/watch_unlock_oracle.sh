@@ -110,6 +110,8 @@ log "post-install SSH ready=$ready2"
   # are recorded first. (`tsync` already has a 2026-11-08 live result;
   # `sbxread` needs a caller-supplied sandbox-extension token, so neither is
   # runnable standalone here.)
+  echo "--- iosclirace double (both teardowns pass the late [+0xf0] gate; 112477 marker) ---"
+  run_cmd "iosclirace secs=8 churn=2 storm=2 double"
   echo "--- ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value) ---"
   run_cmd "ave ntl-exact"
   # New tooling arm: the two CVE-2026-84495 lifetime probes target the only two
