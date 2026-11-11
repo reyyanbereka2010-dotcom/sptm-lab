@@ -11213,12 +11213,18 @@ count or percentage derived from 12.95M was inflated ~21%. Fixed by dedup on `(f
 so it is corroboration, never truth; the RMW family was resolved against the family table. Affected
 in-image counts: `casl` 6,981, `ldadd` 6,444, `casa` 5,839, `ldxr` 634, … `swp` 33.
 
-**Queued, not done (stated so the next pass does not inherit false confidence).** (1) Phantom instructions
-from a linear sweep — 17,493 `udf` from zero words, plus data that decodes as real mnemonics (e.g.
-`stxrb w5, w7, [x8]` from bytes `05 06 07 08`); needs CFG gating to attribute stores to functions.
-(2) Operand/address-mode false positives: the predicate answers "memory access", not "what it addresses".
-(3) `no_write_delta.py:77` and `resolve_stub.py:46` still call bare `Md.disasm` on short windows, which
-truncates at the first undecodable word — the defect class `arm64_sweep` documents.
+**Left open, and two closed after measurement.** (1) Phantom instructions from a linear sweep — 17,493
+`udf` from zero words, plus data that decodes as real mnemonics (e.g. `stxrb w5, w7, [x8]` from bytes
+`05 06 07 08`); needs CFG gating to attribute stores to functions. (2) Operand/address-mode false
+positives: the predicate answers "memory access", not "what it addresses".
+
+*Closed after measuring.* (3) `no_write_delta.py:77` and `resolve_stub.py:46` called bare `Md.disasm` on
+short windows (the defect class `arm64_sweep` documents). Measured: `no_write_delta` counted **107,754**
+blocker windows where the corrected sweep counts **107,757** — 3 windows were being dropped past an
+undecodable word; `resolve_stub` was **identical** on its 8 stubs but was materialising the whole rest of
+the section to read four instructions. Both now use `disasm_all` (resolve_stub window bounded to 32 B).
+(4) `audit_mnem_sets.py` printed `lost=-N`, which read as if rows were lost when the predicate is a
+superset; now `legacy-not-covered(expect 0)`.
 
 `isa_mnem` self-test passes; `mnem_census.py`, `audit_mnem_sets.py` run clean on both images. The verdict
 is unchanged: **no kernel read/write, no `uid=0`.**

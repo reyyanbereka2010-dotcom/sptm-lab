@@ -11,7 +11,8 @@ of the image.
 - Tool: `lab/kc/mnem_census.py` (new)
 - Predicate: `lab/kc/isa_mnem.py` (changed — see §4)
 - Corpus: `lab/kc/kernel-24A446.decompressed` and `kernel-24B119.decompressed`
-- Audit-harness output: `results/scanner_fp_fn_recheck_audit_20261110_203601.txt`
+- Audit-harness output: `results/scanner_fp_fn_recheck_audit_20261110_204210.txt`
+  (supersedes `…203601.txt`; identical per-set counts, corrected label)
 
 ## 1. Device confirmation (which image is "the" kernel)
 
@@ -143,9 +144,28 @@ Affected mnemonics measured in-image: `casl` 6,981; `ldadd` 6,444; `casa` 5,839;
 against `isa_mnem`. `dc zva` is the one case where VEX and the table agree and
 the predicate was wrong, which is what surfaced the false negative.
 
-## 7. Queued, not done
+## 7. Left open — and two closed after measurement
 
-Stated plainly so the next pass does not inherit false confidence:
+Stated plainly so the next pass does not inherit false confidence.
+
+**Closed (measured, then fixed):**
+
+3. **Truncating disassembly in two scanners — fixed.** `no_write_delta.py:77` and
+   `resolve_stub.py:46` called `Md.disasm` directly on short forward windows,
+   which stops at the first undecodable word (the reason `disasm_all` exists).
+   Measured effect before the fix: `no_write_delta` counted **107,754** blocker
+   windows where the corrected sweep counts **107,757** — 3 windows were being
+   silently dropped past an undecodable word. `resolve_stub` output was
+   **identical** on its 8 target stubs (they are clean code); its window was also
+   the whole remainder of the section, materialised only to read four
+   instructions, so the fix additionally bounds it to 32 bytes. Both now use
+   `disasm_all`.
+4. **Cosmetic — fixed.** `audit_mnem_sets.py` printed `lost=-N`; the label and
+   sign read as if rows were lost when the predicate is a strict superset. Now
+   `legacy-not-covered(expect 0)`, and a non-zero value still trips the existing
+   `!! legacy matched but predicate did NOT` line.
+
+**Still open:**
 
 1. **Phantom instructions.** A linear sweep over `__text` decodes data as
    instructions: 17,493 `udf` (all-zero words) plus statistical artifacts.
@@ -156,13 +176,6 @@ Stated plainly so the next pass does not inherit false confidence:
 2. **Operand/address-mode false positives.** The predicate answers "is this a
    memory access", not "what does it address". Scanners that extract
    `[base, #imm]` can still mis-attribute pre/post-indexed forms. Not audited.
-3. **Truncating disassembly in two scanners.** `no_write_delta.py:77` and
-   `resolve_stub.py:46` call `Md.disasm` directly on short windows; it stops at
-   the first undecodable word (the reason `disasm_all` exists). Bounded to
-   40-byte forward windows, so the loss is small, but it is the same defect
-   class the `arm64_sweep` docstring documents.
-4. **Cosmetic.** `audit_mnem_sets.py` prints `lost=-N`; the sign and label read
-   as if rows were lost when the predicate is a superset.
 
 ## 8. Status impact
 

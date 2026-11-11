@@ -144,7 +144,7 @@ def main():
         print(f"== {name}")
         print(f"   legacy={s['legacy']:8d}   isa_mnem={s['pred']:8d}   "
               f"extra(false-neg surface)={s['pred'] - s['legacy']:8d}   "
-              f"lost={s['legacy'] - s['pred']:d}")
+              f"legacy-not-covered(expect 0)={s['legacy'] - s['pred']:d}")
         if s["extra"]:
             top = ", ".join(f"{k}x{v}" for k, v in s["extra"].most_common(12))
             print(f"   extra mnemonics: {top}")
