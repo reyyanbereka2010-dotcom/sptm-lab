@@ -67,6 +67,12 @@ TRANSPORT_RE = re.compile(
     r"kex_exchange|Connection reset by peer|Connection closed|Connection refused|"
     r"timed out|Operation timed out|no route to host|Host is down", re.I)
 
+# The helper answers an unrecognized command word with `builtin: unknown
+# command '<word>' (try 'help')`. That is not a negative and not a fact dump: the
+# arm never ran, so a renamed/removed battery command would otherwise read as
+# NO-VERDICT and the run would be reported as a clean "standing verdict stands".
+UNKNOWN_CMD_RE = re.compile(r"unknown command '", re.I)
+
 NEGATIVE_RULES = [
     re.compile(r"survived=yes"),
     re.compile(r"survived:\s*no panic"),
@@ -104,6 +110,11 @@ def classify(body, label=""):
     m = TRANSPORT_RE.search(body)
     if m:
         return "ERROR", "transport failure; arm did not run", m.group(0)[:160]
+
+    m = UNKNOWN_CMD_RE.search(body)
+    if m:
+        return ("ERROR", "helper does not implement this command; arm did not run",
+                m.group(0)[:160])
 
     for rx, desc in HIT_RULES:
         m = rx.search(body)

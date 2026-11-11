@@ -814,6 +814,22 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertLess(text.index('run_cmd "112611"'),
                         text.index("battery_verdict.py"))
 
+    def test_every_battery_arm_maps_to_a_dispatch_case(self):
+        # A arm whose command word the helper no longer implements answers
+        # "builtin: unknown command '<word>'", which the log would report as a
+        # clean run. Pin the shell arms against the helper's dispatch table so a
+        # rename on either side fails here instead of on the phone.
+        import re
+        shell = self.SCRIPT.read_text()
+        helper = (REPO / "JBApp" / "SSHServer.swift").read_text()
+        words = re.findall(r'^\s*run_cmd\s+"([^"\s]+)', shell, re.M)
+        self.assertGreaterEqual(len(words), 10)
+        cases = set(re.findall(r'^ {8}case "([^"]+)":', helper, re.M))
+        self.assertTrue(cases, "dispatch table not found in SSHServer.swift")
+        for w in words:
+            with self.subTest(word=w):
+                self.assertIn(w, cases)
+
 
 class ShadingProbeParityTests(unittest.TestCase):
     """`ShadingProbe.c` must not report its own fake-page fill as an OOB write.
@@ -892,6 +908,17 @@ class BatteryVerdictTests(unittest.TestCase):
         rep = m.adjudicate(self._log(
             ("id", "kex_exchange_identification: read: Connection reset by peer")))
         self.assertEqual(rep["sections"][0]["status"], "ERROR")
+
+    def test_unknown_command_is_error_not_a_clean_verdict(self):
+        # A renamed/removed battery command makes the helper print
+        # "builtin: unknown command '<word>'". That must not be reported as a
+        # clean run: the arm did not run.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("dnnotify 20 4",
+             "builtin: unknown command 'dnnotify' (try 'help')")))
+        self.assertEqual(rep["sections"][0]["status"], "ERROR")
+        self.assertNotIn("standing verdict stands", m.render(rep))
 
     def test_map_ok_nonzero_is_notable_not_hit(self):
         m = _load("battery_verdict")
