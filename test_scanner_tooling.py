@@ -814,6 +814,17 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertLess(text.index('run_cmd "112611"'),
                         text.index("battery_verdict.py"))
 
+    def test_battery_includes_the_designed_kern_write_path(self):
+        # `race noCopyDrain` is the repo's only designed kernel-write path
+        # (DART/GPU stale-mapping TOCTOU). The 112611 arm only reaches it if the
+        # CG callback fires (got_exec), which it does not on the standing build,
+        # so the battery must run the write path directly -- and before the
+        # closed-path 112477 arms so a panic there costs nothing above it.
+        text = self.SCRIPT.read_text()
+        self.assertIn('run_cmd "race 8 2 noCopyDrain 16 384"', text)
+        self.assertLess(text.index('run_cmd "race 8 2 noCopyDrain 16 384"'),
+                        text.index('run_cmd "iosclirace secs=12'))
+
     def test_watcher_falls_back_to_lan_when_loopback_forwarder_stalls(self):
         # The :2224 USB forwarder can stay stale while the phone is reachable
         # (2026-11-11: it kept LISTENing while the device was gone). A silently
@@ -968,6 +979,38 @@ class BatteryVerdictTests(unittest.TestCase):
             ("krwprep leak 3",
              "leak samples=3 kernel-shaped-qwords=2 stable-same-offset=2")))
         self.assertEqual(rep2["sections"][0]["status"], "HIT")
+
+    def test_structural_page_is_a_hit(self):
+        # `race` (§4C/§4D) is the only designed kernel-write path. Its milestone
+        # is a structural page (device wrote PTE bytes into a page we map):
+        # `§4D pages: canary=N structured=M others=K of P` with M>0.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "   §4D pages: canary=1 structured=2 other=0 of 4\n"
+             "   §4D wide readback: 2 structured page(s) total; peak 2/4 in one trial")))
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+
+    def test_pte_structured_trial_hit_and_clean(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "   trial 1: verdict=pte pte_structured=true sleep=0.0 duration=0.2")))
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+        clean = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "   §4D pages: canary=1 structured=0 other=0 of 1\n"
+             "   §4E: no hits yet — write path armed, waiting for pte-structured hit to fire")))
+        self.assertEqual(clean["sections"][0]["status"], "NEGATIVE")
+
+    def test_write_fired_without_elevation_is_notable(self):
+        # A hostile DMA write that did not land the ucred patch is a question,
+        # not a root: it must read NOTABLE, never HIT and never a clean negative.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "   §4E: 1 elevation attempt(s), 1 PTE pivot(s) built, 1 write(s) fired, uid unchanged")))
+        self.assertEqual(rep["sections"][0]["status"], "NOTABLE")
 
     def test_missing_arms_are_reported(self):
         m = _load("battery_verdict")

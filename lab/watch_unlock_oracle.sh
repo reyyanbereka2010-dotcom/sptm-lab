@@ -163,6 +163,15 @@ log "post-install SSH ready=$ready2"
   # can fault the helper process, so it comes before the two 112477 arms below.
   echo "--- 112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ) ---"
   run_cmd "112611"
+  # `race noCopyDrain` is the repo's only *designed* kernel-write path: a DART/GPU
+  # stale-mapping TOCTOU (§4C formation) whose §4D milestone is a structural page
+  # (`structured>0`) and whose §4E step fires a DMA write. The 112611 arm above
+  # only reaches cmdRace if the CG callback fires (got_exec), which it does not on
+  # the standing build — so without this arm the battery never exercises the write
+  # path directly. Parameters are the documented H1 config (docs/NEXT_DEVICE_SESSION.md),
+  # not yet run at this width; `structured=0` is the expected negative.
+  echo "--- race 8 2 noCopyDrain 16 384 (§4C/§4D/§4E designed DMA TOCTOU write path) ---"
+  run_cmd "race 8 2 noCopyDrain 16 384"
   # --- closed-path arms, deliberately last -------------------------------------
   # CVE-2026-112477 is settled as a deterministic kernel-panic invariant, not an
   # R/W primitive: results/iosurface_notify_lifetime_verdict_2026-11-10.md shows

@@ -49,6 +49,16 @@ HIT_RULES = [
     (re.compile(r"Kernel panic|panicString|\bpanic\(0x"), "kernel panic"),
     (re.compile(r"bytes=(?!0\b)(\d+)\s+first="), "CoreGraphics wrote the fake page"),
     (re.compile(r"stable-same-offset=(?!0\b)\d+"), "stable kernel-shaped qword (kread candidate)"),
+    # `race` is the repo's only designed kernel-write path (DART/GPU stale-mapping
+    # TOCTOU, §4C/§4D/§4E). Its milestone is a *structural* page: the device wrote
+    # PTE bytes into a page we still map. The per-page line is
+    # `§4D pages: canary=N structured=M other=K of P`; M>0 overturns the standing
+    # verdict for both the read (leak) and write direction. `pte_structured=true`
+    # is the per-trial form. `pte_structured=false`/`structured=0` are clean.
+    (re.compile(r"\bpte_structured=true\b"),
+     "§4D/§4E pte-structured trial hit (kern RW milestone)"),
+    (re.compile(r"\bstructured=(?!0\b)\d+"),
+     "structural PTE bytes in readback (kernel read/write hit)"),
 ]
 
 NOTABLE_RULES = [
@@ -56,6 +66,12 @@ NOTABLE_RULES = [
     (re.compile(r"\[!!\]\s*0xe00002d8"), "27.x not-ready guard present on 24A446"),
     (re.compile(r"entry-table grows completed=(?!0\b)(\d+)"),
      "IPC entry-table grew (rescan window open)"),
+    # §4E fired a hostile DMA write but the target ucred was not in the retyped
+    # page yet: a real write happened, no elevation — a question, not a root.
+    (re.compile(r"§4E:.*?[1-9]\d*\s+write\(s\) fired"),
+     "§4E DMA write fired (no elevation yet)"),
+    (re.compile(r"\bdistinct PAs observed\b"),
+     "physical-address leak from structured readback"),
 ]
 
 DOUBLE_CLOSE_RE = re.compile(
@@ -81,6 +97,9 @@ NEGATIVE_RULES = [
     re.compile(r"map ok=0\b"),
     re.compile(r"kread gate remains CLOSED"),
     re.compile(r"grows completed=0\b"),
+    # `race` clean markers: no structural page and no §4E write attempt.
+    re.compile(r"§4E: no hits yet"),
+    re.compile(r"\bstructured=0\b"),
 ]
 
 INFO_PREFIXES = ("id", "uname", "portcount")
