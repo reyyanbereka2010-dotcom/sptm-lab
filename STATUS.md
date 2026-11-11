@@ -5483,8 +5483,11 @@ non-path literals are the tell, and they fall into the clusters below.
   `%s: rejecting AF_LINK gateway on index %u with unusable link address …`
   (`0xa5004e0`), `%s: route %s on %s%d link address does not fit (sdl_alen %u,
   error %d)` (`0xa6fc1ac`).
-- **`m_adj_sum16` / `m_sum16` signed→unsigned** — `0xa7fcc04`, `0xa7fce5c`;
-  A446 had `%d`, B119 `%u` in `%s: mbuf %p len (%u) < off+len (%u+%u)`.
+- **`m_adj_sum16` / `m_sum16` offset-range hardening** — A446→B119
+  `0xa7b9148`→`0xa7fcc04` and `0xa7b9394`→`0xa7fce5c`; B119 widens the
+  `off + len` endpoint and adds three related 64-bit range checks. The
+  diagnostic changes from `%d` to `%u` in `%s: mbuf %p len (%u) < off+len
+  (%u+%u)`.
 - **skywalk channel/flow/packet validation** — channel flags `SK[%u]: … EINVAL:
   unknown flags 0x%x` / `SYNCF_*` combos (`0xa863850`), `skip cls_len < l3hlen +
   l4hlen` (`0xa8aacac`), `Tx flow port %d != channel port %d` (`0xa8a1428`),
@@ -8685,3 +8688,2467 @@ consumer. It remains an input-validation defect plus an information echo.
 
 Verdict: residual F1OOB consumer lead **CLOSED negative**. Reproducer:
 `lab/kc/plane_region_consumers.py` (exit 0 = negative).
+
+## 175 — developer-root launch and bounded AVE DPB matrix rechecked live: launch token remains uid 501 and private DPB path is rejected (2026-11-08)
+
+Two remaining non-kernel shortcuts were tested against the installed helper on
+MiPhone (iPhone14,6 / A15 / iOS 27.0.1 / 24A446).
+
+### 1. CoreDevice `--user root` is not a uid-0 launch [O]
+
+`xcrun devicectl device process launch --user root --terminate-existing`
+reported success, but its returned process audit token was:
+
+```
+[4294967295, 501, 501, 501, 501, 1200, 0, 3297]
+```
+
+The live helper then reported:
+
+```
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+```
+
+The CoreDevice `spawnexecutable` path likewise rejected root-user encodings and
+`listroots` with CoreDevice error code 5. The developer launch flag is therefore
+not an elevation primitive on this device.
+
+### 2. AppleAVE2 DPB reachability [O]
+
+The repo's bounded `ave dpb`, `ave public`, and `ave ntl` commands were run
+without panic-band values. Public properties and one normal encode returned
+`0`; the private `RCMode`, `UserDPBFramesForFaceTime`, `DPBRequirements`, and
+`DPBElem` setters returned `-12900` (`kVTPropertyNotSupportedErr`). The NTL
+ladder `[1,3,4,8,16]` prepared successfully and did not enter the known
+teardown OOB path.
+
+No kernel write, credential mutation, or uid-0 process resulted. Evidence:
+`results/root_launch_uid0_probe_2026-11-08.md` and
+`results/ave_dpb_matrix_2026-11-08.md`.
+
+## 176 — CLCD/IMF provider setup replayed live: sel15 remains closed at the provider gate (2026-11-08)
+
+The remaining Path-D shape lead was replayed on the same device with the repo
+helper's `clcdfuzz` and `imfbringup` commands. AppleCLCD2 selector 5 accepted
+the pre-setup v0 shape once, but immediate selector 15 returned
+`0xe00002bc`; all post-setup selector-5 variants and selector 15 remained
+`0xe00002bc`, while selector 20 returned `0xe00002c2`. No provider transaction
+was opened, no OOB/write signal appeared, and the helper stayed at uid 501.
+
+Evidence: `results/clcd_imf_setup_2026-11-08.md`.
+
+## 177 — repository IOKit fuzzer replay: AppleAVE2 not openable; JPEG/ANE status paths only (2026-11-08)
+
+The repo source `au_research/repo_fuzz/fuzzers_iokit_ios_iokit_fuzz.c` was
+replayed against the live iPhone14,6 / iOS 27.0.1 / 24A446 helper using the
+bounded in-process `aveuc`, `fuzzsvc`, `selsweep`, and `cfuzz` commands.
+
+The exact registry walk found one `AppleAVE2Driver` node, but types 0 and 6–7
+returned `0xe00002bd` and types 1–5 returned `0xe00002e2`; no connection was
+created and neither static AppleAVE2 dispatch table was reachable from uid 501.
+
+The reachable AppleJPEG, scaler, and ANE surfaces completed 5,760 + 40 + 144
+calls without a crash or helper loss. AppleJPEG selector 3 (88/88-byte shape)
+was content-sensitive (`0xe00002cc` baseline versus `0xe00002bc` for all 2,000
+random-content iterations), but produced no kernel write or privileged return.
+The ANE sweep reached only the previously known status paths; its program
+registration gate remained closed.
+
+Final live check remained `uid=501(mobile) euid=501(mobile) gid=501(mobile)`.
+Evidence: `results/repo_iokit_fuzzer_replay_2026-11-08.md`.
+
+## 178 — extended external AppleAVE2 property/spec probe is rejected at VT boundary (2026-11-08)
+
+The external repository's longer AVE probe was ported into the local helper as
+`ave extprops`. On iPhone14,6 / A15 / iOS 27.0.1 / 24A446, direct session
+creation succeeded and only `NumberOfTemporalLayers=1`, `EncoderUsage=1`, and
+`BaseLayerFrameRate=24` returned success. `RCMode`, `SVENum`, `SVESchedMode`,
+`UserDPBFramesForFaceTime`, `DPBRequirements`, `DPBElem`, `NumTemporalLayers`,
+`EnableTemporalScalability`, and `TemporalLayerCount` all returned
+`-12900`. Supplying the private keys in `encoderSpecification` also created a
+normal session but did not expose a private-key acceptance signal; both paths
+encoded six frames cleanly.
+
+This closes the external AVE DPB/SVE property route for the current A15 build:
+the candidate IPSW DPB count is not reached through these app-visible
+VideoToolbox controls. The helper remained uid 501. Evidence:
+`results/ave_external_property_surface_2026-11-08.md`.
+
+## 179 — mediaplaybackd FigXPC service names accept the repo ping envelope (2026-11-08)
+
+The repo's generic `xpcsend` command sent the external project's FigXPC ping
+operation to `asset`, `formatreader`, `videocompositor`, `videotarget`,
+`samplegenerator`, and `player` mediaplaybackd services. All six returned a
+dictionary with `.ErrorReturn=0`, a server token, and a process-state-monitor
+endpoint. This establishes a live mediated CoreMedia surface, but not a media
+operation or kernel primitive: the generic sender does not build the typed
+pixel-buffer/memory-recipient objects needed by the video compositor path.
+The helper remained uid 501. Evidence:
+`results/mediaplaybackd_ping_surface_2026-11-08.md`.
+
+## 180 — external ANE direct trigger does not match the A15 service (2026-11-08)
+
+The external repository's `app/Sources/ANEExploit.c` was replayed against the
+target. It requires `H11ANEIn` or `AppleH16ANEInterface`, a type-1/type-0
+connection, and the H16 request layout. Neither service is present/openable on
+the A15; the local `H1xANELoadBalancer` equivalent rejects the closest selector
+2/5 shapes with `0xe00002c2` before program creation. No crash, kernel write, or
+privileged return occurred. Evidence:
+`results/external_ane_direct_trigger_2026-11-08.md`.
+
+## 181 — app-reachable hardware AVC encoder surface is clean (2026-11-08)
+
+The local helper's new `ave avc` command created a hardware H.264
+`VTCompressionSession`, prepared it, submitted four NV12 frames, and completed
+five bounded property cases. `EncoderUsage`, `MaxKeyFrameInterval`, and
+`ExpectedFrameRate` were accepted; `BaseLayerFrameRate=30` was rejected with
+`-12900`; all cases prepared and encoded cleanly. The helper remained uid 501.
+
+This gives a real A15 app-reachable encoder anchor for tracing the static
+AppleAVE2 validator/caller pair, but it does not establish that the private
+DPB candidate is reached or that any indexed store is attacker-controlled.
+Evidence: `results/ave_avc_encoder_surface_2026-11-08.md`.
+
+## 182 — AVE NTL ordering recheck still does not retain the large count (2026-11-08)
+
+The local NTL ladder now matches the external repo's ordering: fresh hardware
+HEVC session, `EncoderUsage=1`, then `NumberOfTemporalLayers`. Rungs 1, 7, 13,
+and 15 all returned setter `0` and prepared cleanly. However, the guarded
+`N=16463` path still copied back `readback=1` after setter `0`; the setter-only
+variant also survived with the same readback. No panic-band value was fired,
+and the helper remained uid 501.
+
+Evidence: `results/ave_ntl_ordering_recheck_2026-11-08.md`.
+
+## 183 — IPC request-table grow race now crosses capacity repeatedly; no A-side fault or uid transition (2026-11-08)
+
+The `ipc1race` harness had a silent coverage defect: after a prior run grew the
+process IPC table beyond 4096 entries, its burst cap stopped below capacity and
+the long run produced zero new grow windows. `JBApp/IpcRace1.swift` now permits
+bounded bursts up to 32768 entries. The helper rebuilt, installed, and relaunched
+cleanly; `git diff --check` passed.
+
+On the live iPhone14,6 / A15 / iOS 27.0.1 / 24A446 target, `ipc1race 30 6`
+completed **43 actual entry-table growth windows** (`final_size=34133`), with
+9,721,301 allocations, 1,592,915 successful notification registrations,
+1,576,478 cancellations, and 25,253 SEND_NOTIFY rounds. It survived with no
+kernel panic, fail-safe `brk`, helper loss, device reset, or unexpected return.
+The final identity remained `uid=501 euid=501 gid=501`.
+
+This is a negative live oracle result for the corrected campaign, not a proof
+that the A-side primitive is impossible: the index producer remains unpinned.
+Evidence: `results/ipc1race_growth_recheck_2026-11-08.md`.
+
+## 184 — AppleAVE2 auxiliary arrays reach the kernel but remain bounded (2026-11-08)
+
+The helper's `ave hevc-props` command was extended to create fresh hardware
+HEVC sessions and set `HEVCAuxiliaryIDs` and `HEVCAuxiliaryLayerIDs` at lengths
+3, 4, 8, and 16. Lengths 3, 4, and 8 returned setter/copy `0/0`, prepared,
+encoded one frame, and produced AppleAVE2 logs containing the exact counts and
+elements. Length 16 returned `-12900` from VideoToolbox before kernel
+reachability. A one-item `AuxiliaryLayerProperties` dictionary was also
+rejected with `-12900`.
+
+Static pairing of the 24A446/24B119 AppleAVE2 property printer shows the
+auxiliary count fields shift by 8 bytes in B; the printer has no new count
+guard. The nearby 27.2 `AVE_Client_CheckInfo` bounds apply to other fields and
+the fixed-size record table, not to a newly reachable auxiliary overflow.
+
+The helper stayed alive and the final identity remained `uid=501`. No kernel
+read/write, credential mutation, or uid-0 transition was demonstrated.
+Evidence: `results/ave_auxiliary_arrays_2026-11-08.md`.
+
+## 185 — Workstream-A IOAccessory dispatch is a non-openable vtable path (2026-11-08)
+
+The unresolved `IOAccessoryManager` row at `0xfffffff0098bd7f8` was followed
+through the local symbolized vtable. The apparent indexed dispatch resolves to
+the `IOAccessoryDock9Pin` vtable at `0xfffffff007fccd30`, with entries at
+`+0xe0`, `+0x1b0`, and `+0x1d8` resolving to ordinary virtual methods. The
+register-indexed classification was a post-indexed-load false positive, not a
+raw user-controlled selector.
+
+Live `selsweep svc=IOAccessoryManager pats=4 secs=20` could not open the
+service and made zero calls. A full `ioscensus` walked 1,075 services and found
+32 openable class/type pairs; no IOAccessory or accessory user-client class
+was openable from the helper. The helper remained alive and uid 501.
+
+Evidence: `results/ioaccessory_wsA_followup_2026-11-08.md`.
+
+## 186 — Longer IPC request-table race attempt hit the host timeout (2026-11-08)
+
+The corrected `ipc1race` harness was started with `ipc1race 120 6`. The
+host-side SSH wrapper timed out before final counters were returned, so this
+run is not classified as a kernel-fault negative. Immediate post-run checks
+showed the helper alive and `uid=501(mobile) euid=501(mobile) gid=501(mobile)`;
+no panic, reset, helper loss, privileged return, kernel R/W, or credential
+mutation was observed. The completed 30-second crossing campaign remains the
+bounded negative result. Evidence: `results/ipc1race_long_attempt_2026-11-08.md`.
+
+## 187 — AppleFirmwareKit selector-1 counted copy is a static OOB, but AFK is absent on the A15 target (2026-11-08)
+
+The whole-image dispatch scan's only fresh non-ANE indexed store is
+`com.apple.driver.AppleFirmwareKit` table `0xfffffff007db0270`, selector 1,
+handler `0xfffffff0088db490`. The handler validates the source range, treats
+`IOExternalMethodArguments.structureInputSize` as an 8-byte element count, and
+writes each source pointer to `this+0x108` with an indexed store. The AFK
+shared-memory user-client allocation path passes `0xf0` as its class size, so
+the first nonzero element is outside the declared allocation. This is a real
+static heap-OOB write shape, not the earlier vtable post-index false positive.
+
+Live reachability failed cleanly: `selsweep` reported
+`afksharedmemory`, `AFKSharedMemoryRegion`, and `afk_mem_uc` as not present, and
+`ioscensus` found no AFK class among 1,075 IOService instances and 32 openable
+class/type pairs. No selector call, kernel write, credential mutation, panic,
+or uid transition occurred. Evidence:
+`results/applefirmwarekit_sel1_oob_2026-11-08.md`.
+
+## 188 — CoreMedia descriptor write-arm recheck remains negative (2026-11-08)
+
+The repository's bounded `fdleak -w` probe targeted a newly chosen nonexistent
+file in `/private/var/mobile/Media/iTunes_Control/iTunes`. The app-side create
+returned `EPERM`; the daemon handshake established, but every tested create/open
+option was refused and the path remained absent afterward. The confirmed
+CoreMedia primitive therefore remains read/enumerate/existence-only; it did not
+create a file, mutate credentials, or produce uid 0. Evidence:
+`results/coremedia_fdleak_write_recheck_2026-11-08.md`.
+
+## 189 — Corrected asynchronous IPC campaign remains uid 501 (2026-11-08)
+
+The earlier `ipclong` attempt had a worker lock-order deadlock and never
+completed a round. `JBApp/IpcPortProbe.swift` was corrected so the worker does
+not call `keepNotify` while holding the same `NSLock`; the helper rebuilt,
+installed, and relaunched successfully.
+
+The corrected `ipclong 2 4000 4` campaign completed 389 rounds, with each
+round reporting 5,397–5,400 successful calls out of 5,400 and `survived=yes`.
+The helper remained alive and its final identity was
+`uid=501 euid=501 gid=501`. No panic, reset, kernel R/W, credential mutation,
+or uid-0 transition was observed. Evidence:
+`results/ipclong_recheck_2026-11-08.md`.
+
+## 190 — 27.3-only AppleSPU guards are not app-reachable on A15 (2026-11-08)
+
+The three-way IPSW comparison identified four AppleSPU functions changed only
+in 24C5037i while unchanged between 24A446 and 24B119. The two substantial
+changes map on 24A446 to internal packet/firmware helpers
+`0xfffffff009266214` and `0xfffffff00928add0`; the other two are small internal
+helpers. `handler_scan.py` found no AppleSPU indexed-store dispatch handler in
+the 24A446 IOExternalMethod inventory.
+
+The live registry census found no app-openable `AppleSPUAppInterface` or
+`AppleSPUHIDInterface` child. The five openable SPU-family generic drivers
+(`AppleSPUHIDDriver`, `AppleSPUButtonDriver`, `AppleSPUCT709`,
+`AppleSPUMesaDriver`, and `AppleProxHIDEventDriver`) each accepted the sweep
+but reached only selectors 0, 1, and 2, with 1800 calls per class and no
+variable structure input. The result codes were the same for all five:
+`sel0=0xe00002c5`, `sel1=0`, `sel2=0xe00002cd`.
+
+The helper remained alive and a direct identity check remained
+`uid=501 euid=501 gid=501`; `setuid(0)` returned EPERM. No kernel R/W,
+credential mutation, panic, reset, or uid-0 transition was demonstrated.
+Evidence: `results/applespu_273_delta_reachability_2026-11-08.md`.
+
+## 191 — IPC request-table notification recheck remains uid 501 (2026-11-08)
+
+The IPSW/Ghidra review reconfirmed the request-table writer family at
+`0xfffffff00a21475c`, `0xfffffff00a214eac`, `0xfffffff00a214fe4`, and
+`0xfffffff00a215050`. These routines contain the credible static request-entry
+stores, but they consume the port's encoded request index; they do not provide
+an app-controlled kernel address/value write by themselves.
+
+The fresh bounded device run `ipcfuzz 12000 6` completed with 13,468
+`KERN_SUCCESS` results and two `KERN_INVALID_NAME` results, survived without a
+kernel abort, and left the helper at `uid=501 euid=501 gid=501`. No malformed
+request index, kernel R/W, credential mutation, or uid-0 transition was
+observed. Evidence: `results/ipcfuzz_recheck_2026-11-08.md`.
+
+## 192 — MIG hot-store triage remains bounded (2026-11-08)
+
+The top-ranked MIG indexed-store rows were traced from their server-routine
+roots. The exception-port paths write fixed-size stack tables, the
+`host_processor_info` path validates the flavor and table metadata before its
+indexed store, and the `thread_abort` path uses a kernel CPU-slot index plus a
+constant state value. No user-controlled arbitrary kernel write was
+established. See `results/mig_hot_triage_2026-11-08.md`.
+
+## 193 — ANE program-create gate remains closed on A15 (2026-11-08)
+
+The reachable `H1xANELoadBalancer` type-1 client completed
+`DoProgramConnectANE` but rejected `DoProgramCreate` with
+`0xe00002c2` even with the exact `0xd88`/`0xe8` outer sizes. Descriptor mode
+bytes, parameter fields, fill values, and type 4 were varied without changing
+the result. Static tracing places the failure in the two internal
+`IOMemoryDescriptor` validation/preparation paths before a program object is
+created; the downstream PIBMI indexed access is therefore not reachable. The
+helper remained alive at uid 501. Evidence:
+`results/ane_program_create_gate_2026-11-08.md`.
+
+## 194 — DVT device-path launch does not yield root (2026-11-08)
+
+The raw DVT launch path was retried with `/usr/bin/id`. An empty bundle request
+was rejected; supplying the installed helper bundle returned the helper app
+binary instead of the requested path. No root process or uid transition was
+observed, and the helper remains uid 501. Evidence:
+`results/dvt_device_path_recheck_2026-11-08.md`.
+
+## 195 — IPSW delta SPU/HID recheck remains uid 501 (2026-11-08)
+
+The remaining Workstream-A runtime-dispatch rows were not statically
+resolvable: the dominant slots `0xfffffff007bd0980` and
+`0xfffffff007bd0988` are zero in the 24A446 image and have no matching static
+writer. The 24A446→27.3 candidates in ANE, AGX, IOHID, DCP, IOGPU, Skywalk,
+and USB were filtered against the live service census; USB/Skywalk were not
+app-openable and the other families were already closed by their service/type
+or boundedness checks.
+
+The fresh `fuzzsvc 20 max=96` pass over `AppleSPUButtonDriver`,
+`AppleSPUCT709`, `AppleSPUHIDDriver`, `AppleSPUMesaDriver`, and
+`IOHIDEventDriver` completed 19,200 calls. All five type-2 clients exposed the
+same fixed selectors (`sel0=0xe00002c5`, `sel1=0`, `sel2=0xe00002cd`) and no
+variable structure input, kernel R/W, or write-bearing response.
+
+The helper remained alive at `uid=501 euid=501 gid=501`; `setuid(0)` remained
+denied. No credential mutation, panic/reset, or uid-0 transition occurred.
+Evidence: `results/ipsw_delta_spu_hid_recheck_2026-11-08.md`.
+
+## 196 — Generic kernel indexed-dispatch lead closes; work_interval syscall recheck remains uid 501 (2026-11-08)
+
+The highest-ranked remaining generic-kernel indirect site,
+`0xfffffff00a79db24`, loads an index from object field `+0xb8` and selects a
+callback from the fixed 64-entry table at `0xfffffff00ad43f48`. The surrounding
+switch is the BSD TTY/ioctl family; the matching XNU `TIOCSETD` path bounds the
+line-discipline index against `nlinesw` before assigning `t_line`. No
+user-controlled callback pointer or arbitrary kernel write was established.
+
+The guarded live pass `ksysfuzz one 499 64 5a17c0de` completed all 64
+`work_interval_ctl` calls with `oob=0`, `weak_overrun=0`, and `userfault=0`.
+The helper's ioctl census had no TTY descriptor, so the TTY path is recorded as
+closed statically rather than claimed as a live invocation.
+
+The helper remained alive at `uid=501 euid=501 gid=501`; no kernel R/W,
+credential mutation, panic/reset, or uid-0 transition occurred. Evidence:
+`results/wsA_kernel_struct_dispatch_recheck_2026-11-08.md`.
+
+## 197 — AGX selector-8 / IOSurface wrap recheck remains allocation-bounded (2026-11-08)
+
+The live type-1 `AGXAcceleratorG14P` client was opened from the helper. The
+exact-shape sweep made 92 calls across 23 selectors and reached none; the
+generic-shape pass reached selector 8 with the expected non-BadArgument status.
+The repo's crafted IOSurface path then reached selector 8 with resource type
+`0x82` for both a normal surface and the accepted compressed-plane 32-bit-wrap
+surface.
+
+Large logical geometries backed by 0x10000-byte allocations were accepted by
+IOSurface, but AGX returned a resource span of exactly 0x10000. The normal and
+large controls likewise returned their backing allocation lengths. The
+IOSurfaceAccelerator source and destination controls also showed no read past
+the destination and no corruption in 16 neighbouring victim buffers.
+
+The helper remained at `uid=501 euid=501 gid=501`; `tryroot` continued to
+return EPERM. No kernel R/W, credential mutation, panic/reset, or uid-0
+transition was observed. Evidence:
+`results/agx_iosurface_recheck_2026-11-08.md`.
+
+## 198 — External IOSurface notification/UAF path rechecked on A15; no controllable replacement (2026-11-08)
+
+The external repository's private notification probe was replayed against the
+attached iPhone14,6 with `iosnotify rounds=128 spray=128 workers=4`. All 128
+initial registrations succeeded; after release-with-ID-live, all 128 stale
+registrations and removals also returned success. This reproduces the 24A446
+registration lifetime window, but no fault or write was observed and no ID was
+reused by the bounded surface spray.
+
+The companion `iosclirace churn=2 storm=4 secs=12 sel17=1 delay=1` run completed
+511 open/close cycles, 680 asynchronous selector-17 insert calls, and
+3,077,796 surface create/lookup operations. It produced no `kIOReturnNotReady`
+guard response, no panic, and no device/helper loss. The helper remained at
+`uid=501 euid=501 gid=501`; no kernel R/W, credential mutation, or uid-0
+transition was demonstrated. Existing allocator tracing still places both the
+freed user client and notify node in type-segregated zones, so the live result
+does not yield an attacker-controlled replacement object.
+
+Evidence: `results/iosurface_notify_recheck_2026-11-08.md`.
+
+## 199 — Root-daemon AMFI parser recheck remains a policy rejection (2026-11-08)
+
+The repository's `amfid` harness was replayed against the live root daemon.
+The control input reached code-signature validation and was rejected with the
+normal invalid-signature result. Six thousand distinct mutated SuperBlob
+inputs were then submitted through fresh container files (`amfid fuzz 200`,
+`1000`, and `5000`); all returned ordinary signature failures with
+`loaded/unusual surfaced: 0`.
+
+The daemon remained available, with no crash or hang. A fresh off-book check
+still showed `uid=501 euid=501`; `setuid(0)` returned `EPERM`, and no kernel
+R/W, credential mutation, or uid-0 transition was observed.
+
+Evidence: `results/amfid_parser_recheck_2026-11-08.md`.
+
+## 200 — AppleVideoToolboxParavirtualization archive lead is not reachable on the target (2026-11-08)
+
+The supplied `au_research` archive contains a confirmed uid-501 selector-0
+IOMemoryMap double-release UAF on a macOS VMAPPLE guest, and its status table
+lists the fix at iOS 27 build 24A944. The attached phone is iOS 27.0.1 build
+24A446, so the class was checked against the target rather than discarded by
+version alone.
+
+The 24A446 kernelcache contains the strings
+`AppleVideoToolboxParavirtualization` and
+`AppleVideoToolboxParavirtualizationDriver`, but the live read-only probe
+returned `svc=0 (no instance matched)` for the latter. No connection or
+selector call could be made. The archive itself does not establish an
+arbitrary write or controlled PC even on its macOS VMAPPLE test.
+
+Result: the APVT lead is closed for this iPhone; no crash, kernel R/W,
+credential mutation, or uid-0 transition occurred. Evidence:
+`results/apvt_reachability_2026-11-08.md`.
+
+## 201 — IOSurface UAF recheck with wider churn remains unweaponised (2026-11-08)
+
+The corrected live harness was run as
+`iosclirace churn=4 storm=4 secs=20 sel17=64 delay=0`. It completed 1,639
+open/close cycles, 786 async selector-17 insert calls, 120,501 surface
+create/drop operations, and 6,882,683 lookups without a panic or device loss.
+The 24A446 gate was reached (`notReady=0`), but no stale-object effect was
+observable; the high `other` return count came from Mach-layer failures after
+connection teardown.
+
+A fresh identity check remained `uid=501 euid=501 gid=501`; `tryroot` still
+returned EPERM for setuid/seteuid/setreuid, root-file opens, task ports, and
+privileged host ports. The UAF remains a reachable but unweaponised lead: no
+kernel R/W, credential mutation, or uid-0 transition was demonstrated.
+
+Evidence: `results/iosurface_uaf_recheck_2026-11-08.md`.
+
+## 202 — PlugInKit request protocol reached; entitlement and format gates hold (2026-11-08)
+
+The local PlugInKit framework was resolved to recover the request key/value
+constants and the daemon's request-specific dispatch was checked statically.
+The helper's XPC sender was rebuilt to use the native XPC UUID setter, then
+reinstalled on the attached A15 phone.
+
+Exact `version=3 request=...` messages reached the live `pkd` parser. Static
+constant recovery showed that the UUID field is the plural `uuids`. With a
+correctly typed XPC UUID, `match` returned one `matches` entry containing a
+7,913,472-byte plist-like data object; `ready` reached plugin lookup and
+returned `no such plugin (uuid not found)`. `find` returned `Cannot locate
+PlugIn`; annotate requests reached their annotations-dictionary gate; `add`
+reached and failed the caller entitlement check; and `bulk` returned an empty
+dictionary without a crash or observable state change. No daemon loss, file
+write, kernel R/W, credential mutation, or uid-0 transition occurred.
+
+The helper remained `uid=501 euid=501 gid=501`. The root-daemon branch is
+therefore a reachable protocol surface but not a demonstrated escalation
+primitive. Evidence: `results/pkd_protocol_recheck_2026-11-08.md`.
+
+## 203 — PlugInKit launched Alchemist, but the access grant stayed read-only (2026-11-08)
+
+Using the discovery-instance UUID recovered from the `match` metadata, the live
+`pkd ready` transaction returned a PID for
+`/System/Library/ExtensionKit/Extensions/AlchemistInferenceProvider.appex/AlchemistInferenceProvider`.
+`devicectl` confirmed the executable path for the returned process. The helper
+could not obtain a task port or process credentials for that PID; the app
+sandbox denied both `task_for_pid` and `proc_pidinfo`.
+
+The matching `access` transaction returned a sandbox extension scoped to
+read-only access to the Alchemist `.appex`. Consuming it allowed inspection of
+the extension's `Info.plist` and executable. The plist identifies an
+`InferenceProviderExtension` for `com.apple.modelmanager.inferenceprovider`;
+the executable imports `AlchemistService` and `ModelManagerServices` but did
+not publish a standalone Mach service name. Environment injection was rejected
+by the host-entitlement gate, and persona selection was rejected by the
+persona gate.
+
+The external `SKVLENT/iOS27-Research-Exploits` repository was checked at
+commit `5950f8962163504f44f1a04916e598fd9f42f425`; its own status likewise
+records no kernel R/W. On the attached A15 phone, the authoritative final
+identity remained `uid=501 euid=501 gid=501`; no credential mutation, kernel
+R/W, task port, or uid-0 transition was demonstrated. Evidence:
+`results/pkd_alchemist_launch_2026-11-08.md`.
+
+## 204 — ANE stateful gate and CoreMedia root-directory write recheck (2026-11-08)
+
+The reachable `H1xANELoadBalancer` client was exercised on both user-client
+types 1 and 4 using the repo's exact table-A/table-B shapes. Table-A selector 0
+returned success, but the exact program-create selector 2 still returned
+`0xe00002c2`. The table-B asynchronous selector 2 returned `0xe00002f0` with
+no completion or output, including with nonzero input/output counts. Thus the
+program object needed by `processInputBufferMappingInfo` was not created, and
+the ANE bounds defect did not become a live write primitive.
+
+The CoreMedia descriptor broker's write arm was then pointed at
+`/private/var/root` with a newly chosen probe filename. The helper's direct
+create was denied; every broker flag variant was refused; and the probe file
+remained absent. This closes the remaining read-to-write escalation step for
+that path.
+
+The final live identity was `uid=501 euid=501 gid=501`; `tryroot` continued to
+return EPERM for credential changes, root-directory opens, task ports, and
+privileged host ports. No kernel R/W, credential mutation, or uid-0 transition
+was observed. Evidence: `results/ane_stateful_gate_recheck_2026-11-08.md`.
+
+## 205 — Ghidra delta recheck: AFK has a static counted overwrite, but no live service (2026-11-08)
+
+The external repository was rechecked at commit
+`5950f8962163504f44f1a04916e598fd9f42f425`; its five research branches still
+provide no demonstrated kernel R/W. A fresh lower-threshold 24A446→24B119
+guard/indexed-store pass was then followed by Ghidra decompilation of the
+remaining high-value handlers.
+
+The strongest static result is AppleFirmwareKit selector 1 at
+`0xfffffff0088db490`. Ghidra shows a caller-sized loop copying 8-byte values
+from the structure input buffer into `client + 0x108 + i*8`. The AFK shared
+memory client allocation path uses a `0xf0` object size, so this is a genuine
+static heap-overwrite shape when a nonzero count is accepted. The target phone,
+however, has no `AFKSharedMemoryRegion`, `AFKSharedMemoryUserClient`, or
+equivalent AFK shared-memory service in its live registry; the selector sweep
+made zero calls. No crash, kernel R/W, credential mutation, or uid-0 transition
+was observed.
+
+The other fresh signatures closed as bounded decompressor output copies,
+internal APFS tables/fixed fields, or hardware/internal functions without an
+app-reachable 24A path. Evidence:
+`results/ghidra_delta_write_recheck_2026-11-08.md` and
+`results/applefirmwarekit_sel1_oob_2026-11-08.md`.
+
+## 206 — SPTM §4B hypotheses H1–H3 (NEXT_DEVICE_SESSION.md) all falsified: user-anon and PT-allocator pools are disjoint at every jetsam pressure (2026-11-08)
+
+The three structured §4B TOCTOU formation modes from `docs/NEXT_DEVICE_SESSION.md`
+were run to completion on the attached iPhone14,6 / A15 / iOS 27.0.1 / 24A446
+target. All three were falsified.
+
+### H1 — `noCopyDrain 16 384`: free-list shallowing does not collapse pool disjointness [O]
+
+Command: `race 8 2 noCopyDrain 16 384` (8 iters × 2 rounds × 3 δ, 384 PT-spray zones,
+16 buffer pages, 1472 MB pre-hold drain).
+
+The harness held 1472 MB of anonymous memory across each trial to shallow the
+kernel free list, munmapped the DMA source page (confirmed releasing primitive:
+`dontneed/free/reuse are no-ops on this build`), then immediately sprayed 384
+PT zones (8 MB of PT allocation). All 16 pages of the §4D wide readback returned
+`verdict=canary pte_structured=false` for every δ ∈ {0, 0.05, 0.1}:
+
+```
+delta=0.0:  hits=0/8  verdicts(canary=8  fault=0  pte=0)
+delta=0.05: hits=0/8  verdicts(canary=8  fault=0  pte=0)
+delta=0.1:  hits=0/8  verdicts(canary=8  fault=0  pte=0)
+§4D pages: canary=16 structured=0 other=0 of 16
+```
+
+Falsified per pass criterion: `structured=0`. Even with 1472 MB of pressure and
+384 PT-zone spray, the released user-anon frames are not drawn by the
+page-table allocator. This is consistent with §28's sample-size experiment:
+1024 draws at 768 zones produced 0 structured hits — the pools are architecturally
+separate, not just a probability gap [I].
+
+### H2 — `pressureios`: IOSurface pressure reclaim fires but DART mapping outlives it [O]
+
+Command: `race 6 2 pressureios` (6 iters × 2 rounds × 3 δ, IOSurface-backed src
+texture, purgeable volatile climb).
+
+The harness set the IOSurface to purgeable-volatile and climbed a 1472 MB
+pressure hold. `purged=1` was observed in formation trial 4 (the IOSurface
+entered `empty` state under foreground pressure), but all trials returned
+`src-post: intact` and `structured=0`:
+
+```
+delta=0.0:  hits=0/6  verdicts(canary=6  fault=0  pte=0)
+delta=0.05: hits=0/6  verdicts(canary=6  fault=0  pte=0)
+delta=0.1:  hits=0/6  verdicts(canary=6  fault=0  pte=0)
+§4D pages: canary=1 structured=0 other=0 of 1
+```
+
+Falsified. `purged=1` confirms foreground purgeable reclaim does fire in this
+context (unlike the 2026-10-26 purgeable probe [O]), but the AGX Metal texture
+mapping survived the reclaim and the DMA readback still saw the original canary
+content — consistent with the DART mapping outliving the CPU-side purgeable
+state, but not with the page being retyped. The formation mode does not include
+a PT-churn spray, so even if reclaim happened, no PT allocation race was set up
+against the freed page.
+
+### H3 — `maphold`: reclaim fires but structured=0 [O]
+
+Command: `race 6 2 maphold` (6 iters × 2 rounds × 3 δ).
+
+Formation observed `maphold pre=1472MB RECLAIMED` once (jetsam floor reclaim
+triggered), but all 38 groom observations returned `src-post: intact` and
+`structured=0`:
+
+```
+delta=0.0:  hits=0/6  verdicts(canary=6  fault=0  pte=0)
+delta=0.05: hits=0/6  verdicts(canary=6  fault=0  pte=0)
+delta=0.1:  hits=0/6  verdicts(canary=6  fault=0  pte=0)
+§4D pages: canary=1 structured=0 other=0 of 1
+```
+
+Falsified. Even under jetsam-floor reclaim, the DMA-mapped texture content
+remained intact. The maphold mode includes a 512-zone PT spray after the
+pre-hold release (`maphold spray=512; maphold: pre released churn=4x64
+pressure=512MB`) but produced no structured observation.
+
+### Summary verdict [O]
+
+All three NEXT_DEVICE_SESSION.md hypotheses are falsified by live measurement.
+The core finding is replicated independently by all three paths: **the physical
+page freed by any app-reachable CPU-side release mechanism is not drawn by the
+kernel's page-table allocator.** The user-anon and PT-allocator pools are
+disjoint at every attempted pressure level on this A15 / 24A446 target. This
+closes the SPTM §4B PT-recycling sub-track.
+
+The `pressureios` result adds one new [O] data point: foreground purgeable
+reclaim is reachable in this process context (prior 2026-10-26 probes had
+`purged=0` in that mode), but the DART texture mapping outlives the reclaim and
+the backing page is not retyped — the stale mapping holds the original canary
+content, not PTE data.
+
+**No kernel read/write, credential mutation, or uid-0 transition was
+demonstrated. Final identity: `uid=501(mobile) euid=501(mobile)
+gid=501(mobile)`.** Evidence: live `race` output above (campaign run
+2026-11-08T12:48–12:49 UTC).
+
+## 208 — Rust505/CVE-2026-112611 adapted to the 24A446 crash path (2026-11-08)
+
+The upstream PDF was inert on this target. A separate adapter,
+`lab/tmp_work/poc112611_24a446.py`, now emits the validated 24A446 layout:
+Type-5 shading with a small 2×2 mesh, `/N 1`, 136 component values, and 136
+matching `/Range` pairs. It generates a 10,200-byte PDF without simulating a
+fault or synthetic write result.
+
+The adapted PDF survived the five-second QuickLook preview, while in-process
+`pdfdraw` closed the SSH connection because the helper crashed during rendering.
+The helper was relaunched and remained `uid=501`; no kernel R/W, credential
+mutation, or uid-0 transition occurred. This confirms the repository idea can
+reach the known userspace CoreGraphics crash path on 24A446, but it remains a
+userspace memory-corruption/DoS primitive rather than a kernel write or root
+path. Evidence: `results/cve_2026_112611_adapter_replay_2026-11-08.md`.
+
+## 209 — ANE program-create mapping gate remains unreachable after Ghidra-guided variants (2026-11-08)
+
+Ghidra decompilation of the 24A446 `ANE_DoProgramCreate` path at
+`0xfffffff008a039e4` and its helper `0xfffffff0089fca98` shows that the exact
+outer sizes `0xd88` and `0xe8` are only the first gate. The helper builds two
+`IOMemoryDescriptor` objects with `withAddressRange(address, size, options,
+task)`-like calls, obtains both mapping virtual addresses, and returns before
+the program parser when either address is zero. The PIBMI indexed access is
+therefore downstream of program creation, not directly reachable from the
+current selector input.
+
+The helper was rebuilt with controlled `mem=iosurface|anon` and
+`inner=zero|va` modes. IOSurface-backed and anonymous mlocked pages, with both
+the historical zero inner pointer and the actual descriptor user address, all
+returned `sel0=0` followed by `sel2=0xe00002c2`. The live result falsifies both
+the zero-inner-pointer and IOSurface-backing explanations for the mapping
+failure. No kernel R/W, credential mutation, or uid-0 transition was observed.
+Evidence: `results/ane_program_create_map_gate_2026-11-08.md`.
+
+## 210 — IOSurface shared-map selectors return only root-tracked metadata (2026-11-08)
+
+The remaining IOSurface map-related handlers were checked live with their
+table-A shapes. Selector 36 reached the root-tracked shared-region path and
+returned two ordinary scalar values (`0x7043`, `0x1043f0020` for scalar zero),
+but no structure data or kernel-looking pointer. Scalar `1` returned another
+ordinary pair; `0x100` returned `0xe00002bd`. Selector 38 returned
+`0xe00002bf` for scalar inputs zero and one. Pool selectors 47–49 rejected the
+pinned zero-shaped requests with `0xe00002c2`. This does not expose an
+attacker-selected writable kernel range. No kernel R/W, credential mutation,
+or uid-0 transition was observed. Evidence:
+`results/iosurface_shared_map_recheck_2026-11-08.md`.
+
+## 211 — MiPhone IOSurface notification and lifecycle campaign remains unweaponised (2026-11-08)
+
+The live attached iPhone14,6 campaign ran the external notification probe with
+`iosnotify rounds=256 spray=128 workers=4`: all 256 stale set/remove pairs
+succeeded, but no surface ID was reused and no fault occurred. The lifecycle
+race `iosclirace churn=4 storm=4 secs=30 sel17=64 delay=0` completed 2,598
+open/close cycles, 16,733 asynchronous selector-17 insert calls, 151,432
+surface creations/drops, and 7,563,759 lookups. It produced no
+`kIOReturnNotReady` response, panic, helper loss, or device reset.
+
+The authoritative post-run identity remained `uid=501 euid=501 gid=501`; the
+direct `setuid(0)` probe returned `EPERM`. The reachable IOSurface lifetime
+window remains unweaponised and supplies no verified kernel R/W or uid-0 path.
+Evidence: `results/iosurface_miphone_campaign_2026-11-08.md`.
+
+## 212 — ANE `clientMemoryForType` / `IOConnectMapMemory64` path CLOSED: UC+0x188 descriptor table never populated from app-reachable selectors (2026-11-08)
+
+**Investigation scope.** The wsB memmap inventory ranked ANE `clientMemoryForType`
+at `0xfffffff008a029cc` as the top remaining candidate (HIGH priority) because
+(a) `H1xANELoadBalancer` is reachable from uid 501, (b) it has a live
+`clientMemoryForType` override that maps a type-keyed descriptor, and (c) prior
+probes had only reached the selector layer, not the map layer. This STATUS entry
+closes that path after a full static+live investigation.
+
+**Static analysis [O].**
+
+`clientMemoryForType` at `0x8a029cc` (vtable slot 178, all 5 ANE UC vtables share
+the same implementation):
+
+```asm
+0x8a02a00: LDR x0, [x19, #0x188]   ; x19 = UC self; x0 = descriptor table
+0x8a02a04: CBZ x0, →kIOReturnBadArgument  ; table absent → error
+0x8a02a08: MOV x20, x1             ; x20 = memoryType arg
+0x8a02a0c: BL 0x89ff32c            ; lookup(table, type) → descriptor or NULL
+0x8a02a10: CBZ x0, →kIOReturnBadArgument  ; not found → error
+0x8a02a34: STR x23, [x22, #0x0]    ; *memory = descriptor
+0x8a02a38: MOVZ w8, #1
+0x8a02a3c: STR w8, [x21, #0x0]     ; *options = 1 (kIOMapAnywhere)
+```
+
+The function requires a non-NULL descriptor table at `UC+0x188`. The search for
+all BL callers and all function-pointer references to the two `ANE_MemoryMapRequest`
+functions (`0x89ceac8`, `0x8a04b00`) in the full 64 MB KC returned **zero results**
+in both the text section (BL scan) and data sections (fixup-pointer scan). These
+functions are therefore dispatched exclusively through PAC-authenticated indirect
+calls (`blraa`) from a privileged/kernel-side protocol handler that is never
+exercised from the IOKit user-client dispatch tables.
+
+The ANE UC's `initWithTask` override at `0x8a02468` **reads** `UC+0x188` (via
+helpers at `0x8a03584` / `0x8a0351c`), it does not write it. The descriptor table
+at `UC+0x188` is initialized only by an ANE driver-internal path that is not
+reachable from any IOKit user-client selector accessible to uid 501.
+
+**Live measurement [O].**
+
+New shell command `anemapio [maxType]` added to SPBY Helper, built and installed.
+Run from MiPhone SSH shell with `anemapio 20`:
+
+```
+sel 0 → kr=0x00000000 (success; 0x88-byte zero struct accepted)
+IOConnectMapMemory64 type 0  → kr=0xe00002c2 (kIOReturnBadArgument)
+IOConnectMapMemory64 type 1  → kr=0xe00002c2
+...
+IOConnectMapMemory64 type 20 → kr=0xe00002c2
+```
+
+Sel 0 (`fn 0x8a037a4`) succeeds with a zero-filled 0x88-byte struct but does NOT
+populate `UC+0x188`. All types 0–20 return `kIOReturnBadArgument`, consistent with
+the static finding that the descriptor table is always NULL at the time of the call.
+
+**Verdict.** The ANE `clientMemoryForType` / `IOConnectMapMemory64` path is
+**CLOSED**. The descriptor table required by `clientMemoryForType` is never
+populated from any app-accessible selector or at UC construction time. The
+`ANE_MemoryMapRequest` population mechanism is entitlement/privilege-gated and not
+reachable from uid 501. No `IOConnectMapMemory64` call succeeds; no memory
+descriptor is returned; no kernel R/W, credential mutation, or uid-0 transition
+was demonstrated.
+
+**All wsB memmap inventory candidates are now closed:**
+- ANE `clientMemoryForType` — CLOSED (this entry)
+- IMF `clientMemoryForType` type 3 — CLOSED (§162, 2026-11-06)
+- IOSurface shared-map selectors — CLOSED (§210, 2026-11-08)
+- `kIOMapReadOnly` permission bypass — NEGATIVE (settled in §162)
+
+**Session-wide summary.** No kernel read/write primitive, credential mutation, or
+uid-0 transition has been demonstrated on iPhone14,6 / iOS 27.0.1 / 24A446 from
+uid 501 through any measured path. All 212 STATUS tracks are either closed
+(measured NEGATIVE/CLOSED on-device) or structurally blocked (require kernel rw
+as a prerequisite for the next step). The authoritative identity throughout the
+session remains `uid=501(mobile) euid=501(mobile) gid=501(mobile)`.
+
+## 213 — IOGPU bitmap and VM counter leads rechecked (2026-11-09)
+
+The historical IOGPU bitmap underflow behind CVE-2025-24257 is gated before
+counted-map initialization in 24A446: `IOGPUResource::newResourceGroup` rejects
+capacity values below 64 and then requires a power-of-two capacity. The same
+minimum-capacity sequence is present in the 27.2-era 24B119 and 24B156 kernels,
+so the public small-capacity trigger does not provide a current 27.0.1 path.
+
+The 27.2-era VM diff adds a B-only `vm_entry` shared-lock overflow diagnostic at
+`0xfffffff00aabe6e0`. Its callers now detect the packed shared-count field
+reaching the `0xfffc0000` mask after the atomic `0x40000` increment and enter a
+non-returning assertion/logging path. The added helper only formats the lock
+pointer/state into its own stack frame; no user-controlled destination, length,
+or indirect call was found. The adjacent `vm_object_pl_req_begin` replacement
+adds a 32-bit counter-wrap guard at object offset `+0xe8`; existing 16-bit
+paging/activity guards are present in both generations. These are hardening
+changes, not verified kernel R/W primitives.
+
+The attached MiPhone remains iPhone14,6 / iOS 27.0.1 / 24A446 / uid 501, so the
+27.2-only helper cannot be device-reproduced on it. No overflow trigger or crash
+test was run. Full evidence: `results/iogpu_bitmap_vm_lock_recheck_2026-11-09.md`.
+
+## 214 — AppleJPEG dispatch reachability rechecked; delegate/power gates hold (2026-11-09)
+
+The exact-shape AppleJPEG dispatch2022 sweep reached all ten statically resolved
+selectors on MiPhone. The no-argument entries returned `KERN_SUCCESS`; the
+struct entries returned the already observed `CannotLock` or delegate/not-open
+errors; the power-on sequence remained gated. Post-run identity stayed
+`uid=501/euid=501/gid=501`, `krwprep` remained `target proof: CLOSED` with no
+kread/kwrite backend, and the helper selftest remained 14/14. This is live
+reachability only, not a kernel-memory primitive. Evidence:
+`results/jpeg_reachability_recheck_2026-11-09.md`.
+
+## 215 — IOSurface selector `0x11` returned dispatch success without a primitive (2026-11-09)
+
+The literal `0x11` (decimal selector 17) was called once with its pinned
+24-byte asynchronous shape. It returned `KERN_SUCCESS`, but the table declares
+no output (`structOut=0`, `scalarOut=0`), and the output/pointer scan was empty.
+Post-run identity stayed `uid=501/euid=501/gid=501`, `krwprep` remained closed
+with no kread/kwrite backend, and the helper selftest remained 14/14. This is
+selector reachability/lifecycle evidence, not a kernel read or write.
+Evidence: `results/iosurface_sel11_recheck_2026-11-09.md`.
+
+## 216 — Small indirect-vtable groups rechecked; output/logging paths only (2026-11-09)
+
+The three smallest Workstream-A `instance_vtable` groups with reported copy or
+pointer-store sinks were inspected in the 24A446 kernel. The `0x4b8` group is
+internal IOPM list/lock and state-output handling; its apparent store writes a
+validated result to an output slot. The `0x260` group is an IOService
+message/logging path whose sink only consumes stack-staged values. The `0x208`
+group is the AGX/IOGPU object-output path; its `str x20,[x19]` occurs only after
+an internal object lookup succeeds and stores an internal object pointer to the
+caller-output slot.
+
+On MiPhone, AGX type 1 opened successfully, but selectors 0–7 and 9–39 were
+shape-rejected; selector 8 reached only the `NoResources` resource path in the
+generic sweep. The existing crafted type-0x82 control still bounds the returned
+resource span to the backing allocation. Post-run identity remained uid 501 and
+`krwprep` remained `target proof: CLOSED`, with no kread or kwrite backend.
+
+These rows are **CLOSED as kernel R/W primitives**. Evidence:
+`results/small_indirect_vtable_recheck_2026-11-09.md`.
+
+## 217 — Dense `instance_vtable:0x540` follow-up; NVMe/accessory/watchdog paths closed (2026-11-09)
+
+The next dense indirect-vtable group was split by kext. The IONVMeFamily rows
+have explicit index bounds and overflow checks, with stores into internal
+request/controller state. The IOAccessory row is a static class-union
+over-approximation; its user-client class is not instantiated on MiPhone. The
+kernel-side row is generic IOKit/IOUserClient bookkeeping, and the watchdog
+row is driver state handling.
+
+The only NVMe-related endpoint that opened on MiPhone was
+`AppleEmbeddedNVMeTemperatureSensor` type 2; selectors 0–39 were all
+`BadArgument`. `AppleNVMeUserClient` and `IOAccessoryManagerUserClient` had no
+matching instances, and `AppleARMWatchdogTimer` rejected type 0 at open. The
+device remained uid 501 with no kernel-R/W backend.
+
+This group is **CLOSED as a kernel R/W primitive**. Evidence:
+`results/dense_vtable_followup_2026-11-09.md`.
+
+## 218 — AppleSPU/ALS small stores and scaler property path rechecked (2026-11-09)
+
+The remaining AppleALSColorSensor/AppleSPUCT709 `instance_vtable` targets were
+decoded. Their apparent stores are lock-owner/recursion fields, callback/object
+reference fields, and constructor-owned IOHID state. Destinations are derived
+from internal objects; no caller-controlled address, length, or indexed target
+reaches them.
+
+On MiPhone, AppleSPUCT709 type 2 opened but selectors 0–39 were all
+`kIOReturnBadArgument`. The scaler's exact-size vector was stable across the
+bounded recheck (`c7,f0,c7,c7,c2,0,e2,1,c2,bd,0,0`). `scalerprops` accepted
+only the already-known bounded property shapes; 16 KiB output canaries were
+unchanged on successful and rejected cases. Post-run identity remained uid 501;
+`krwprep` remained CLOSED with kread/kwrite NONE.
+
+The other openable AppleSPU type-2 classes (`AppleSPUHIDDriver`,
+`AppleSPUMesaDriver`, and `AppleSPUButtonDriver`) likewise opened but returned
+`kIOReturnBadArgument` for every selector 0–39 in the bounded sweep.
+
+These small leads are **CLOSED as kernel R/W primitives**. Evidence:
+`results/scaler_spu_small_recheck_2026-11-09.md`.
+
+## 219 — DCP selector-94 guard and aggressive IOSurface UAF attempt remain non-KRW (2026-11-09)
+
+IMF selector 94 does pass its caller scalar directly into the `+0x748` virtual
+path, but the A446 implementations resolve to either an unsupported stub or an
+internal display routine that ignores the scalar. Values `0`, `0xbc`, `0xbd`,
+`0x100`, and `0xffffffff` returned `kIOReturnUnsupported` across client types
+0–3. The 24B119 `w2 <= 0xbc` addition is hardening, not an app-controlled
+kernel write.
+
+The reachable IOSurface selector-17 lifetime path was then stressed with
+8×8 churn/storm workers and a 256-insert selector storm. A 20-second run
+survived 2,817 open/close cycles; a 10-second double-close run survived 13,771
+cycles and 4,041,235 inserts. Its `0x10000003` and `0xfffffecc` returns decode
+to `MACH_SEND_INVALID_DEST` and `MIG_SERVER_DIED`, respectively. No panic,
+replacement object, controlled address/value, credential change, or UID change
+appeared. Post-run selftest was 14/14 and uid remained 501; KRW remained NONE.
+
+The UAF is still a kernel-side lifetime candidate, but it remains **unweaponised
+for kread/kwrite**. Evidence:
+`results/dcp_guard_uaf_exploitability_recheck_2026-11-09.md`.
+
+## 220 — Ranked SE 3 kernel-memory-safety review: decmpfs disclosure confirmed, IOSurface UAF reachable, no KRW (2026-11-09)
+
+The ranked review in `results/kernel_candidate_ranked_review_2026-11-09.md`
+consolidates the A15-relevant candidates without repeating the already-closed
+DCP/SPU/scaler/JPEG/IPC campaigns. The strongest confirmed memory-safety result
+is the decmpfs 113910 read-side disclosure: a fresh three-run
+`chunked-produce0-one` repetition returned 131072 bytes on every run, with
+run-to-run variation in the under-production hole, while the controls remain
+deterministic. This confirms an uninitialized kernel-heap disclosure, not a
+kernel write; no stable pointer offset was established. The corrected pull
+scorer pulled the fresh `r1..r3` captures with 3/3 successful pulls and again
+found zero stable nonzero qwords; the only kernel-ish qword in that pull
+occurred once.
+
+The IOSurface 112477 A/B diff remains a concrete lifecycle-UAF hardening delta
+and the user client is reachable from uid 501. The fresh bounded run completed
+2,533 open/close cycles, 343 selector-17 insert calls, 203,999 surface
+create/drop operations, and 16.6M lookups without a panic, device loss,
+controlled replacement, or integrity change. A double-close run that was
+already in flight before the scope was narrowed also survived 5.08M selector
+inserts and 6.37M lookups; its nonstandard returns were IPC teardown codes.
+This supports reachability and race pressure, not KRW.
+
+The AppleAVE2 comparison is a validation-hardening/configuration change on
+this target. Public HEVC auxiliary arrays accepted only bounded lengths and
+the NTL recheck retained `readback=1` for oversized requests; no public
+property carried the suspected count into the kernel path. The AVE panic
+record's `FAR=0x59` was a fixed/small-object fault, not an attacker-selected
+kernel destination. ANE, IOHID, IOGPU/VM, AFK, CoreGraphics, and IPC remain
+lower-ranked or already-closed as described in the report.
+
+Final evidence state remains `uid=501/euid=501/gid=501`, `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE`. No kernel memory corruption,
+credential modification, or deliberate new crash-triggering test was performed
+for this review.
+
+## 221 — Focused IOSurface/decmpfs evidence audit: disclosure confirmed, UAF execution unobserved (2026-11-09)
+
+The focused audit in `results/iosurface_decmpfs_audit_2026-11-09.md` separates
+the static A/B fix evidence from live execution evidence. For IOSurface selector
+17, 24B119 checks `client+0xf1` under the context lock before insertion and sets
+the same byte before draining/releasing notification nodes. 24A446 has neither
+ordering step. The node retains a client pointer at `node+0x58`, and the
+consumer reads stale-client fields; this is a genuine lifecycle-race/UAF
+candidate. The device runs confirm reachability and race pressure only: no
+stale-object consumption, controlled replacement, fault, integrity change, or
+kernel R/W was observed. No explicit new client retain is shown by the patch;
+the fix is admission-state and teardown ordering.
+
+For decmpfs 113910, REA confirms the B119-only
+`chunk %u produced %lld of %lld expected bytes` string, and the B119 code
+compares produced and expected totals before the error path. The fresh A446
+captures returned 131,072 bytes three times; the first 64-KiB region had
+229/341/16,431 nonzero bytes and the second region was all zero. Eight valid
+controls were byte-stable. This confirms an app-visible read-side disclosure
+consistent with an unwritten kernel-side slot, but zero fresh offsets held the
+same nonzero qword twice. Pointer-shaped values remain unverified heuristics;
+there is no confirmed KASLR leak, kernel address, write sink, or KRW.
+
+## 222 — Pointer-shaped decmpfs values do not resolve to kernel addresses (2026-11-09)
+
+The offline qword audit in `results/decmpfs_pointer_shape_audit_2026-11-09.md`
+chased the existing A446 readback values against every decoded A446
+kernelcache segment. The 50 hostile `produce0` captures, fresh three-run
+captures, and 20 `groom_ports` captures produced **zero** image-range matches.
+The fresh set also had zero same-nonzero qwords at a fixed offset in two or
+more runs; the 50-run set had zero offsets stable in six or more runs.
+
+The largest apparent families are artifacts rather than pointers:
+`0xff949ead...` repeats the raw four-byte sequence `ad 9e 94 ff`, the groomed
+captures contain the expected `0x40/0x42/0x43/0x47/0x49` fill words, and the
+r40 99-qword monotonic run has an all-`0xffffffff` high word consistent with
+structured/sign-extended 32-bit data. Sentinel and mask-like values such as
+`0xfffffffe00000000` and `0xffffffffffffffff` likewise have no image membership.
+
+The one residue family that remains worth tracking is in
+`chunked-produce0-one_r19.bin`: four nearby aligned values
+`0xffffff84af361640`, `0xffffff84af3625d0`, `0xffffff84af361638`, and
+`0xffffff84af3625c8`, with the latter pair each eight bytes below the former.
+It occurs in one run only, has no image match, and has no independent repeat;
+it is therefore an unresolved pointer-shaped hypothesis, not a verified kernel
+pointer or KASLR leak. Earlier `0xfffffef3b05041c8` and
+`0xffffffff04000020` families were also traced to structured foreign-content
+or field-boundary bytes in the archived readbacks.
+
+The device and Python classifiers are intentionally coarse high-bit buckets;
+they do not prove pointer validity. This closes the pointer-shaped-values lead
+as a **verified pointer leak**: no confirmed kernel pointer leak, KASLR oracle,
+kread, kwrite, or uid-0 path was found, and no new device testing was run.
+The four-value `0xffffff84af...` family remains an explicitly unresolved
+single-run hypothesis rather than a positive finding.
+
+## 223 — Non-weaponized KRW frontier recheck: no new reachable sink (2026-11-09)
+
+The focused static recheck is recorded in
+`results/krw_static_frontier_recheck_2026-11-09.md`. It revalidated the two
+strongest write-shaped paths without constructing or firing an exploit. The
+IPC request-table family still has A446 unchecked indexed accesses, but every
+known `ie_request` producer is in range, the unlocked grow-table rescan
+converges, and the corrected device run crossed 43 growth windows without the
+fault. IOSurface 112477 still has stale-list unlink stores and a raw
+`[client+0xd8]` lock-pointer load, but typed allocation prevents a generic
+caller-controlled object from reclaiming the client slot; same-type reuse does
+not provide an arbitrary destination.
+
+AVE and NECP remain incomplete producer/reachability audits, while the static
+AppleFirmwareKit store is not reachable on this SE 3. No candidate currently
+demonstrates both an attacker-controlled kernel destination and value. KRW
+readiness remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`; no new MiPhone run was needed for this recheck.
+
+## 224 — 24B156 A15 small-delta audit adds no new kernel code (2026-11-09)
+
+The local `iPhone14,6_27.2.1_24B156_Restore.ipsw` was confirmed as the A15
+iPhone SE (3rd generation) target. Its extracted kernelcache is compared in
+`results/24B156_small_delta_kernel_audit_2026-11-09.md`.
+
+All 256 fileset entries have byte-identical `__TEXT_EXEC.__text` sections
+against 24B119, including `com.apple.kernel`, IOSurface, AppleAVE2, ANE,
+AppleM2ScalerCSCDriver, DCP, APFS, and AppleFirmwareKit. The kernel
+`__DATA_CONST.__const` section is also identical. The raw file hash difference
+is metadata/build-root/XBS material; the only decmpfs kext string delta is a
+pair of embedded source paths, and its 113 functions are unchanged.
+
+This 27.2.1 artifact therefore introduces no new code-level KRW sink, guard
+regression, or relevant security fix relative to 24B119. The existing A446
+frontier and `kread backend: NONE`, `kwrite backend: NONE`, `target proof:
+CLOSED` status remain unchanged. No MiPhone run was needed for a build with no
+changed executable code.
+
+## 225 — Small VM-lock and route-socket hardening follow-up remains non-KRW (2026-11-09)
+
+The focused follow-up in
+`results/small_kernel_hardening_followup_2026-11-09.md` checked two small
+kernel-side changes that were not part of the closed driver sweeps. The
+24B119 VM-entry shared-lock helper adds an atomic packed-counter wrap check and
+routes the terminal state to a new diagnostic helper that stores only in its
+own stack frame. The helper is shared by the VM-entry cluster, but the bounded
+upward graph did not resolve it to a named `mach_vm_*` wrapper in the stripped
+A15 image. This is hardening/panic containment, not a verified write sink.
+
+The 24B119 route-socket parser also adds the visible `size <= sdl->sdl_alen`
+check plus source/destination range and arithmetic-wrap checks. `PF_ROUTE`
+opens on the existing sandboxed MiPhone helper, but the exact parser was not
+driven by a crafted route message in this pass. The change is consistent with
+malformed-`sockaddr_dl` OOB-read/copy hardening; no attacker-controlled kernel
+destination or value was found.
+
+No crash pressure or MiPhone run was justified by either static result. The
+KRW frontier remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 226 — Smallest residual core-kernel deltas remain hardening, not KRW (2026-11-09)
+
+The follow-up in
+`results/smallest_core_delta_followup_2026-11-09.md` checked the remaining
+small A446→B119 core-kernel changes that were not already closed by the driver,
+NECP, IOSurface, VM-lock, or route-socket reviews.
+
+The most security-relevant residual is `vnode_spec_revokewait` in
+`spec_vnops.c`: B119 authenticates and checks the vnode-side object at `+0xd8`
+and diverts when its state byte has the revoke bit set. This is a lifecycle
+guard, not a caller-controlled pointer or length. The direct-call scan found no
+code callers; two constant-pool references remain consistent with an indirect
+table entry. `vm_map_delete_preflight_submap` adds sealed/transparent-submap
+validation, `fg_removeuipc` adds internal descriptor-window checks and a null
+backing-object fallback, and the compressor, MPSC queue, and special-port
+changes are configuration/assertion/bookkeeping validation.
+
+No residual path demonstrates an attacker-controlled kernel destination and
+value. No new MiPhone run was justified: the live baseline remains uid 501,
+`target proof: CLOSED`, kread NONE, and kwrite NONE. No crash pressure or
+kernel-memory mutation was performed.
+
+## 227 — IOGameController guard hit attributed to 27.3-only diff (2026-11-09)
+
+The apparent IOGameController `b.hi`/`brk` candidate was re-attributed to the
+separate `24B119→24C5037i` comparison. The exact later-build row is
+`0xfffffff0099f56cc→0xfffffff009abd3c8`; it is absent from the target
+`24A446→24B119` comparison. A targeted rerun on
+`com.apple.iokit.IOGameControllerFamily` found 673 functions in each target
+build and zero added-guard candidates.
+
+The actual 24A446 table has only selectors 0–2. Selector 0's store writes an
+internal result into the framework-provided output slot at `client+0x48` after
+internal status/object checks; no caller-controlled kernel destination,
+length, or index is present in the inspected code. The later-build state/index
+guard is therefore not a live 27.0.1 KRW lead. No MiPhone test was justified
+for this corrected attribution; KRW remains `target proof: CLOSED`, kread
+NONE, kwrite NONE.
+
+Evidence: `results/iogamecontroller_delta_attribution_2026-11-09.md`.
+
+## 228 — AppleAVD decode-command guard is a real kernel lead, not KRW (2026-11-09)
+
+The small-driver follow-up found a stronger residual candidate in
+`com.apple.driver.AppleAVD`. The A446→B119 function at
+`0xfffffff0083a48b0`→`0xfffffff0083ccf50` is identified by nearby strings as
+`processFrameDone`; its callers include `dropDecodeCommand`,
+`avdOutbox0ISR`, and `createAndSubmitDecodeCMD`.
+
+The B119 rewrite adds an internal ring-buffer path that clears a slot pointer,
+checks `w8+w24` for wrap, checks the end against `[buffer+0x2c]`, caps the
+length at `0x40`, and only then calls the internal consumer with
+`buffer+8+w8`. This is a recognizable source-buffer bounds hardening change.
+The surrounding function was substantially rewritten, so the exact A446 bug
+class remains a candidate rather than a proven OOB read.
+
+Direct AppleAVD IOKit access remains `kIOReturnNotPrivileged`. Existing
+hardware VideoToolbox decoding is out-of-process and the prior bounded
+multi-field corpus produced typed decode errors with no new crash, panic,
+pointer disclosure, or integrity change. No new MiPhone run was justified,
+and no malformed kernel command state was constructed.
+
+The exact A446 method-table attribution is selector 2 at
+`0xfffffff0083a3b40`, with `structIn=2888`, `structOut=4`, and no async flag.
+Its thunk forwards input fields at `+0x30` and `+0x58` to
+`createAndSubmitDecodeCMD`. This confirms a structured privileged kernel entry
+point, not sandbox reachability; the existing live open result is still
+`kIOReturnNotPrivileged`.
+
+Classification: **kernel memory-safety lead, exact trigger unresolved; no
+attacker-controlled destination/value; no kread/kwrite**. Evidence:
+`results/appleavd_decode_guard_2026-11-09.md`.
+
+The selector-2 provenance follow-up corrected an ambiguity in the initial
+write-up: the thunk's `+0x30` and `+0x58` loads are the standard
+`IOExternalMethodArguments.structureInput` and `structureOutput` fields, not
+offsets inside the user structure. The A446 handler reads the copied input
+through `+0xb41` (within the declared `0xb48` bytes), writes only the
+framework-owned 4-byte result, reduces input `+0x12c` to a nine-slot internal
+ring, and uses `+0xa8`/`+0x10` only for comparisons against existing internal
+records. No raw user pointer becomes a destination. No new MiPhone run was
+justified; see `results/appleavd_selector2_provenance_2026-11-09.md`.
+
+## 229 — Tiny driver second pass finds no new app-reachable sink (2026-11-10)
+
+The second-pass review in
+`results/tiny_driver_second_pass_2026-11-10.md` checked the remaining smallest
+A446→B119 guard-shaped candidates: `IOTimeSyncFamily`, `IOgPTPPlugin`,
+`AppleT8110CLPC`, `IOHIDPowerSource`, and `tmpfs`. The A446 external-method
+inventory has no table for any of those five kexts. Exact disassembly further
+shows internal callback/vtable setup, object-local field validation, lifecycle
+handling, or fixed-table initialization. No user buffer, attacker-controlled
+destination, arbitrary index, or value-to-kernel-store path was found.
+
+No MiPhone test was justified: a selector probe would not reach the changed
+internal bodies, and the prior bounded device observations already showed no
+pointer readback, corruption, uid transition, or kernel abort. The KRW
+frontier remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 230 — Independent app-openable audit rerun remains clean (2026-11-10)
+
+The current virtualenv rerun is recorded in
+`results/openable_audit_recheck_2026-11-10.md`. At depth 8 it rebuilt the
+function-start index, analyzed 36 external-method tables / 298 selectors, and
+reported zero selectors with findings. The companion indexed-store scan found
+154 rows, all in `com.apple.driver.AppleH11ANEInterface`; no other
+app-openable kext produced an indexed-store row. The ANE rows are internal
+state/table operations and do not establish user-indexed out-of-bounds writes
+or an arbitrary kernel destination/value pair.
+
+This fresh audit does not justify a MiPhone probe or change the KRW state:
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 244 — AppleAVD selector-2 provenance excludes the guarded branch (2026-11-10)
+
+`results/appleavd_guard_field_provenance_2026-11-10.md` traces the remaining
+AppleAVD small-driver lead. The A446 selector-2 path calls
+`processFrameDone` with `x5 = 0`; that argument is saved as the source-buffer
+pointer, so the B119-added `buffer+offset+length` guard is skipped on this
+external-method path. The nonzero source-buffer form belongs to internal
+decoder completion/interrupt callers. The selector's scalar fields still
+select only internal records and allocation-relative buffers. This confirms a
+real hardening delta but does not establish sandbox-controlled buffer state,
+an arbitrary kernel destination/value pair, or KRW. No MiPhone test was
+justified. KRW remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 231 — Kernel `copyin` destination recheck finds no arbitrary sink (2026-11-10)
+
+The current virtualenv rerun is recorded in
+`results/copyin_destination_recheck_2026-11-10.md`. It classified 420 A446
+`copyin` call sites: 290 stack, 83 register, 34 register-defined, 7 unknown,
+and 6 memory-backed. Exact disassembly of all 13 non-routine classifications
+found only common wrappers, pmap windows, fixed-size buffers, bounded NECP
+allocations, or validated stack/struct destinations. No caller-controlled
+kernel destination or missing length check was found.
+
+This closes the classifier-generated copyin candidates for the current KRW
+frontier. No MiPhone test was warranted; `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE` remain unchanged.
+
+## 232 — Kernel `copyout` source recheck finds no arbitrary read (2026-11-10)
+
+The fresh verifier run is recorded in
+`results/copyout_source_recheck_2026-11-10.md`. It counted 550 A446
+`copyout` calls and rechecked all 19 flagged sites. Eight were explicitly
+bounded, six were likely-safe helper/min patterns, two used bounded struct
+fields, one used a fixed length, and the two heuristic unclear sites were
+confirmed to use internal frame/record arithmetic or capped allocated data.
+
+The IPC Site2 bounds/register mismatch remains real static bug-shaped code,
+but its 13 callers source the index from internal port/object state rather
+than a user argument; the NECP walker retains its remaining-length check. No
+attacker-controlled kernel source and disclosure length were demonstrated, so
+no MiPhone run was justified. KRW remains `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 233 — Fresh MIG and syscall/Mach-trap recheck remains negative (2026-11-10)
+
+The current virtualenv rerun is recorded in
+`results/mig_syscall_recheck_2026-11-10.md`. `mig_audit.py` parsed 17 server
+routine tables, 351 routine pointers (219 in app-reachable subsystems), and a
+depth-8 closure of 3,314 functions. Its 9,843 heuristic hot rows are not
+vulnerability findings: the smallest apparent hits resolve to fixed-offset
+reply writes, bounded string terminators, bitmap/port-space bookkeeping, or
+shared teardown helpers. The request-table family remains static bug-shaped,
+but its index is still sourced from encoded internal port/object state rather
+than a user argument.
+
+The syscall refresh reports 558 BSD entries, 128 Mach traps, 6,107 reachable
+functions, and 365 changed-and-reachable functions. The existing operand-aware
+A446→B119 comparison still finds zero inserted attacker-indexed stores in that
+surface. No new bounded device oracle was produced, so no MiPhone run was
+warranted. KRW remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 234 — AppleAVD provenance recheck downgrades the decode guard to an internal path (2026-11-10)
+
+The focused follow-up is recorded in
+`results/appleavd_provenance_recheck_2026-11-10.md`. Exact disassembly shows
+that the A446 `processFrameDone` path already masks its record selector, limits
+the local offset to eight slots, and checks the internal 0x40-byte region. The
+sandbox-facing selector-2 submission calls at `0xfffffff0083a8268` and
+`0xfffffff0083a85c8` explicitly pass `x5 = 0`, so the old helper's optional
+source-pointer branch is not driven by the external structure.
+
+B119 adds a separate nine-slot internal ring consumer: it clears the selected
+slot, rejects offset-plus-length wrap, compares the end with the internal
+buffer extent, and caps the transfer at `0x40`. Its corresponding
+`createAndSubmitDecodeCMD` callers also pass `x5 = 0`, while the ring pointer
+is populated from an internal helper result. This is a real validation boundary
+for an internal buffer, but it does not establish an A446 OOB, an
+attacker-controlled kernel destination/source, or a KRW primitive.
+
+Direct AppleAVD opening remains `kIOReturnNotPrivileged` on the SE 3. The
+existing VideoToolbox path does not prove that public decoder input reaches the
+private selector or ring state, so no MiPhone run was justified. The KRW state
+remains `target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend:
+NONE`.
+
+## 235 — Indexed-store tooling coverage fix remains negative (2026-11-10)
+
+`results/openable_idxstore_tool_fix_2026-11-10.md` records a correction to
+`lab/kc/openable_idxstore.py`: the scanner now follows known-function `b`
+tail-call targets and recognizes vector/exclusive/ordered store forms. The
+depth-8 rerun grew from 154 to 497 raw rows, but only 47 unique sites were new;
+they were confined to AppleH11ANEInterface, AppleJPEGDriver, and IOSurface.
+The ANE and JPEG rows resolve to internal bounded tables/loops. IOSurface’s
+remaining 0x20-byte record lead is now closed: its A446 allocation wrapper
+passes `0x31004`, including the XNU `Z_ZERO` bit, and the indexed helper rejects
+source lengths of five or more before copying into five fixed four-byte fields.
+No user destination or user-controlled unbounded index was established; the
+relevant helper bodies are semantically unchanged in 24B119. No new MiPhone
+run was justified because the existing bounded selector-6 creation tests
+already exercised the factory without a crash, kernel-range pointer, or
+privilege change. KRW remains `target proof: CLOSED`, `kread backend: NONE`,
+and `kwrite backend: NONE`.
+
+## 236 — decmpfs pointer classifier corrected and all archived captures replayed (2026-11-10)
+
+`results/decmpfs_exact_classifier_recheck_2026-11-10.md` records a tooling
+correction in `lab/decmpfs_pull_score.py`: high-half qwords are no longer
+reported as kernel pointers unless they fall inside an exact file-backed
+24A446 kernelcache segment. An offline replay mode was added so the complete
+archived set could be checked without another device run. The replay covered
+90 captures and 1,085,440 aligned qwords: exact A446 image matches `0`,
+high-half-but-unverified values `15`, and stable nonzero offsets `0`. The
+underlying decmpfs read disclosure remains confirmed, but no KASLR oracle,
+kernel address, or kernel write was established. Unit tests and compilation
+passed; no MiPhone rerun was justified. KRW remains `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 237 — Fresh MiPhone AVE property recheck remains bounded (2026-11-10)
+
+`results/ave_hevc_props_device_recheck_2026-11-10.md` records a new bounded
+device receipt on iPhone14,6/A15, build 24A446. The two public auxiliary-array
+properties reached the hardware HEVC encoder at lengths 3, 4, and 8 and
+completed one ordinary encode each. Length 16 was rejected by VideoToolbox
+with `-12900`, as was `AuxiliaryLayerProperties`. The helper remained
+`uid=501` and no crash, pointer disclosure, corruption, kernel R/W, or
+credential change occurred.
+
+This confirms only a bounded VideoToolbox→AppleAVE2 subpath. It does not show
+that the values populate the unresolved `AVE_Client_CheckInfo` `pInfo` fields
+or the fixed-size record table from the 24A446→24B119 diff. No further device
+pressure is justified until a property-to-`pInfo` mapping is identified.
+
+The KRW state remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 238 — Independent Site-2 semantic follow-up finds no new kernel sink (2026-11-10)
+
+`results/site2_semantic_followup_2026-11-10.md` records an independent pass
+over all 48 functions emitted by the discarded-bound heuristic. The pass
+checked whether the register selected by each `csel` actually reaches a store
+base, instead of treating nearby `x12` loads as request-table accesses. The
+only functions retaining the exact 16-byte IPC request-index fingerprint are
+the known `ipc_port_request_alloc`, sibling request, `ipc_port_request_cancel`,
+and request-table read paths. The other selected-register stores are
+object-local/fixed-offset fields, bounded internal tables, or initialization
+code; none has an app-controlled destination and value.
+
+This adds static coverage but does not change the IPC producer invariant or
+the device result. No new MiPhone test was justified. KRW remains
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 239 — AVE producer-artifact audit finds no daemon-side mapping artifact (2026-11-10)
+
+`results/ave_producer_artifact_audit_2026-11-10.md` records the workspace
+inventory for the remaining AppleAVE2 producer question. No extracted
+`mediatoolboxd`/VideoToolbox executable is present. The local 27.2.1 H14
+`AppleAVE2FW` base and new artifacts are byte-identical with SHA-256
+`9ed307907d376602e1a36d6c2a0311cccfc73b0b48ec6c854b70759089c13115`, so they
+provide no additional AVE-side diff. The existing MiPhone property receipt
+therefore remains a bounded public encoder result and does not map into the
+private `pInfo` fields.
+
+This identifies the exact artifact blocker and avoids repeating the same
+public-property sweep. No new device run was justified; KRW remains
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 240 — IOSurface selector-17 field provenance narrows the remaining UAF lead (2026-11-10)
+
+`results/iosurface_selector17_field_provenance_2026-11-10.md` follows the
+24-byte selector-17 input through the insertion routine, teardown unlink, and
+notification consumer. The input controls notification metadata (`node+0x20`
+and `node+0x50`), while the client pointer at `node+0x58`, the client lock at
+`client+0xd8`, the table fields at `+0x108/+0x110/+0x118`, and the consumer's
+output slot are kernel-owned. The selected-entry helper checks the internal
+count, range, and arithmetic before writing its kernel-local output slot.
+
+This narrows the finding to a stale-client dereference/lifecycle race rather
+than a direct input-controlled kernel write. It does not prove that the stale
+dereference executes after free, and it does not provide controlled same-type
+reuse or kread/kwrite. Existing bounded MiPhone selector-17 and observer runs
+already establish reachability without observable corruption, so no new
+device test was justified. KRW remains `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 241 — Route-socket `sockaddr_dl` delta remains hardening, not a KRW sink (2026-11-10)
+
+`results/route_sockaddr_dl_exact_diff_2026-11-10.md` follows the small
+24A446→24B119 core-kernel parser change and its three direct route-cluster
+callers. B119 changes the old equality check against `sockaddr+6` into an
+upper-bound check and adds residual-length and wrapped-range checks before the
+remaining parse/copy operation. The A446 body already rejects a mismatched
+helper-produced length, so the exact malformed-input OOB behavior is not
+proven by the diff alone.
+
+The route socket itself is present in the existing app-openable inventory, but
+the specific parser message was not exercised. The audited stores remain
+internal parser/output state; no attacker-controlled kernel destination or
+value was found. This is a small kernel-memory-safety lead, not a kread/kwrite
+primitive, and no MiPhone run was justified for the current objective.
+
+## 242 — IOHID caps-table pair is an OOB-read candidate, not KRW (2026-11-10)
+
+`results/iohid_caps_oob_exact_pair_2026-11-10.md` opens one of the four
+24A446 IOHIDFamily caps-parser functions that lacked the secondary-table index
+check. In A446, `0xfffffff009a0cd14` uses the per-record index from
+`record+8` in an `index * 0x14 + 8` read without comparing it to the table
+count. B119's counterpart, `0xfffffff009a49bcc`, adds the count comparison,
+secondary-table null check, and zero fallback before the read. The resulting
+value is copied into a newly built internal HID record; the destination is not
+an attacker-supplied kernel address and the inspected chain contains no
+copyout. This is a localized OOB-read/disclosure hypothesis, not a kernel
+write or arbitrary kread primitive.
+
+The direct caller chain is `0xfffffff009a5a4c0` → `0xfffffff009a59d88` →
+`0xfffffff009a59bcc`. Existing MiPhone IOHID type-2 reachability stops at the
+fast-path gate/error path and does not demonstrate delivery of a malicious
+`"hid "` descriptor. No new device run was justified. The advisory-only
+CVE-2026-112665 layout-disclosure item remains unlocalized and is not being
+conflated with this CVE-2026-112515-family finding. KRW remains
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 243 — IOHID sibling-pair check confirms a systematic hardening family (2026-11-10)
+
+The remaining three unguarded A446 caps-parser functions were compared with
+their B119 counterparts: `0x9a078ec→0x9a4475c`, `0x9a07b50→0x9a449d8`, and
+`0x9a0cc28→0x9a49ac8`. Each B119 body adds the secondary-table count/null
+guard and a zero fallback before the indexed read. This increases confidence
+that the A446 behavior is a real OOB-read hardening family, but the inspected
+stores remain internal HID-record construction and no copyout or arbitrary
+kernel destination is established. No malformed descriptor or new MiPhone
+run was performed; a concrete descriptor source is still missing. KRW remains
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 245 — Core guard-to-indexed-store revalidation finds only internal bitmaps (2026-11-10)
+
+`results/core_guard_store_revalidation_2026-11-10.md` records an exact
+disassembly review of the three core-kernel pairs emitted by the fresh full
+guard-to-indexed-store scan. The `0xfffffff00a3660c0` pair clears a bit in an
+object-owned bitmap using an index extracted from the same internal object;
+the `0xfffffff00a33f0c8` pair sets a bit in another object-owned bitmap using
+packed object/page state. The `0xfffffff00a7a4984` pair is the previously
+closed fixed-field/PAC-list hardening case. None has a user pointer, external
+method argument, copyin/copyout path, or app-controlled value reaching the
+destination.
+
+MiPhone is connected and paired, but no new device run was justified: the
+revalidated stores are kernel-internal bookkeeping and another selector or
+crash-pressure sweep would repeat closed coverage. KRW remains
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 246 — MiPhone gate and IOHID caps-family recheck remain negative for KRW (2026-11-10)
+
+`results/current_frontier_miphone_recheck_2026-11-10.md` records a fresh
+read-only continuation pass. The repository classifier again found 4
+unguarded caps-table-shaped functions in 24A446 and 0 in 24B119. The exact
+family is the previously localized IOHID secondary-table OOB-read hardening:
+B119 adds the count/null guard before the indexed load, whose result is copied
+into an internal HID record. No attacker-selected kernel destination,
+`copyout`, or arbitrary write was found.
+
+The connected device identity is confirmed as MiPhone / iPhone14,6 / A15,
+iOS 27.0.1 build 24A446, wired, paired, booted, with developer mode enabled.
+The available uid-501 probe only performs `IOServiceOpen` checks and does not
+feed the kernel-side `"hid "` preparsed descriptor; existing provenance work
+places that producer behind the entitlement-gated IOHIDDevice/IOHIDUserDevice
+path. Therefore no new selector run was informative or justified.
+
+KRW remains `target proof: CLOSED`, `kread backend: NONE`, and `kwrite
+backend: NONE`; uid/euid/gid remains `501/501/501`.
+
+## 247 — `vnode_spec_revokewait` tables are fixed callbacks; index provenance remains unresolved (2026-11-10)
+
+`results/vnode_spec_revokewait_indirect_table_recheck_2026-11-10.md` extracts
+the two indirect tables behind the smallest remaining core delta. A446 derives
+the row from `x22 >> 24` and has no local six/seven-row comparison, so an
+invalid internal object field remains a theoretical out-of-range callback
+lookup. However, every decoded A446 slot in the six-row table at
+`0xfffffff00ad44150` and seven-row table at `0xfffffff00ad44690` resolves to
+`__TEXT_EXEC`; the B119 counterparts do the same. The B119 change additionally
+authenticates and checks the vnode-side object at `+0xd8` and diverts when its
+state bit is set.
+
+The direct caller scan remains empty, and the existing indirect-root tags are
+root categories rather than proof that a sandboxed app controls the object or
+its `+0x18` field. The reviewed slice has no copyin/copyout, user-pointer
+destination, or attacker-selected value. This leaves a narrow internal
+type/state hypothesis, not a confirmed UAF, callback hijack, kread, or kwrite.
+No MiPhone run was justified because there is no concrete safe app-controlled
+input for this object. KRW remains `target proof: CLOSED`, `kread backend:
+NONE`, and `kwrite backend: NONE`.
+
+## 248 — CoreCapture delta is internal state normalization and not openable on MiPhone (2026-11-10)
+
+`results/corecapture_small_delta_recheck_2026-11-10.md` records the exact
+24A446→24B119 comparison and one bounded device-side reachability check. Two
+semantic hits are string-pool relocation only. The remaining function is the
+`CCIOService` vtable slot 12 handler; B119 adds 13 repeated clears of bit 8 at
+`x22+8` before internal message-tag handling. The input-derived `x22` record
+has no demonstrated user pointer or attacker-controlled destination, and the
+stores are object-local.
+
+On MiPhone, `CCIOService` was present but all open types 0–7 returned
+`0xe00002e2`; `CCDataPipe` and `CCLogPipe` returned `Unsupported`, and the
+live 1722-node scan reported none of the corecapture classes as openable. The
+candidate is therefore not sandbox-reachable through the tested IOKit surface.
+It remains hardening/protocol normalization, not an OOB/UAF or kread/kwrite
+primitive. KRW remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 249 — AppleDiagnosticDataAccessReadOnly delta is privileged diagnostic refactoring (2026-11-10)
+
+`results/apple_diagnostic_data_access_small_delta_recheck_2026-11-10.md`
+records the next small-driver check. The apparent six-function semantic delta
+contains function-order/layout effects. The real helper mapping preserves the
+`selector <= 3` bound and the bounded internal record-array calculation;
+B119 adds object-state/lock handling and updates layout offsets. The vtable
+method changes a descriptor size from `0x90` to `0xa4`, but the inspected path
+does not expose a user pointer, unchecked user length, copyout, or
+attacker-controlled kernel destination.
+
+On MiPhone, `AppleDiagnosticDataAccessReadOnly` was present in the registry,
+but `IOServiceOpen` types 0–7 all returned `0xe00002c7 (Unsupported)`. Related
+`CCDataPipe` and `CCLogPipe` opens were also unsupported. This is a privileged
+diagnostic-provider lead, not a sandbox-reachable memory-safety finding. No
+new device pressure is justified. KRW remains `target proof: CLOSED`,
+`kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 250 — PF TCP MSS normalizer has a new small kernel memory-safety lead (2026-11-10)
+
+`results/pf_norm_tcp_mss_oob_recheck_2026-11-10.md` records a fresh full-kernel
+delta that was not in the previous small-driver closure set. The A446→B119
+pair is `0xfffffff00a576664` → `0xfffffff00a5b8430`, 161→163 instructions.
+B119 inserts `cmp w12,#4; b.lo` immediately before the 16-bit MSS access at
+`option+2`. The old logic accepted a TCP MSS option length of 2 or 3 after
+checking only `length >= 2` and `length <= remaining`; a truncated final
+option could therefore cause a halfword read past initialized option data and
+a conditional halfword write across the local option-buffer boundary.
+
+The path is entered only when a PF scrub rule has nonzero `max_mss`. PF rule
+configuration is superuser-controlled in the corresponding XNU ioctl path,
+so this is not directly sandbox-configurable by uid 501. Existing system PF
+anchors could still make packet reachability device/configuration-dependent,
+but that state was not established on MiPhone. No malformed packet or crash
+pressure was run. This is a genuine kernel memory-safety candidate, not
+kread/kwrite; KRW remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 251 — IODisplayPort index gate is static hardening; no MiPhone reachability (2026-11-10)
+
+`results/iodp_index_gate_recheck_2026-11-10.md` records the smallest fresh
+driver delta checked after the full guard scan. In the matched 132-instruction
+function, A446 accepts every value except exactly `0x1000` before using the
+value as a 16-byte table index; B119 changes this to `value <= 0xfff`. The
+layout places the table before metadata at `+0x100f8`, so the new check closes
+the old high-index acceptance window. This is a credible internal OOB
+hardening change, not a KRW primitive.
+
+The function has no direct A446 callers and only encoded constant/vtable
+references. A bounded MiPhone `ioscensus` run scanned 1,075 IOService
+instances and found 32 openable class/type pairs, with no returned
+`IODisplayPortFamily`/IODP class. No selector was exercised. The candidate is
+therefore static-only on the current SE 3 evidence; KRW remains `target proof:
+CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+
+## 252 — `m_adj_sum16` adds 64-bit mbuf endpoint checks (2026-11-10)
+
+`results/m_adj_sum16_offset_bounds_recheck_2026-11-10.md` records the exact
+core-kernel pairs `0xfffffff00a7b9148` → `0xfffffff00a7fcc04` (147→150
+instructions) and `0xfffffff00a7b9394` → `0xfffffff00a7fce5c` (36→37
+instructions). A446 used a 32-bit `off + len` endpoint in `m_sum16`; B119
+widens that endpoint before comparing it, and adds three corresponding 64-bit
+`add`/`cmp`/`b.hi` validations in `m_adj_sum16` for the leading, trailing,
+and `dataoff + datalen` ranges. The diagnostics identify
+`m_adj_sum16`/`m_sum16` in `uipc_mbuf2.c`; the same hardening is carried into
+the A446→24B156 (27.2.1) diff.
+
+The A446 image has 11 direct callsites in the core networking image, covering
+IPv4/IPv6 input, TCP/UDP, fragmentation, PF, DLIL, and Skywalk checksum paths.
+This establishes kernel presence and packet-path reachability, not control of
+the internal mbuf metadata by a sandboxed app. The old-build class is best
+described as integer-overflow/invalid-range validation; the diff does not
+independently prove an OOB access, arbitrary read/write, or a crash. No
+malformed packet or crash-pressure test was run, and no new MiPhone run was
+justified. KRW remains `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+## 253 — Small kernel-delta pairing artifact and state-store recheck (2026-11-10)
+
+`results/small_delta_pairing_and_state_recheck_2026-11-10.md` closes two
+compact candidates from the full kernel delta scan.  The apparent
+`0xfffffff00a7480c8` → `0xfffffff00a78b5d0` change is a function-pairing
+artifact: B119 inserted a length-aware helper before the old function.  The
+actual counterpart is `0xfffffff00a78b6c8`, whose 60-instruction mnemonic
+sequence matches A446's 60-instruction function; the inserted helper is not
+an A446 regression.
+
+The adjacent `0xfffffff00a91bb1c`, `0xfffffff00a91bbc8`, and
+`0xfffffff00a91bc74` functions each gain one read-modify-write that clears
+bit 8 at `[x0+0x18]+8`.  The base is an object-derived fixed field, while the
+other stores remain fixed offsets and the indirect callback is authenticated.
+There are no direct A446 `bl` callers, and a bounded non-text fixup scan found
+no decoded direct table reference; the indirect dispatch route remains
+unresolved, but no user-controlled destination or value is established.
+
+No MiPhone run was justified because neither item supplies a concrete
+app-openable interface or safe distinguishing input.  These closures do not
+change the frontier: `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, and uid-0 was not observed.
+
+## 254 — Full guard/index-store driver recheck reconfirms APFS bounds lead, no KRW (2026-11-10)
+
+`results/full_guard_index_store_driver_recheck_2026-11-10.md` records the
+full-kext guard-to-indexed-store sweep. The 31 raw signatures reduce to 11
+unique kext candidates after exact LC_FUNCTION_STARTS pairing and register
+provenance. The apparent core-kernel `a343b9c` hit is again a pairing artifact;
+its exact B119 counterpart is `a384754` and matches at the mnemonic level.
+
+The strongest surviving small lead is the already-documented APFS
+purgeable-file candidate from §147. This pass independently reconfirms it; it
+does not add a new finding. In A446
+functions `0xfffffff009ff25bc` and `0xfffffff009ff2c2c`, a nonzero internal
+record byte can reach object-owned indexed table accesses and a later
+read-modify-write. B119 adds `sub`/`cmn`/`b.lo` range gates that narrow the
+accepted index before those accesses. This is credible old-build internal
+OOB-index hardening, but no evidence establishes sandbox control of the byte,
+the object layout, or the destination. The APFS `spaceman_resize`, DiskImages,
+AppleFSCompression, ASIOKit, AVE2, ApplePPMCPMS, PhoneBTM, and CLPC hits are
+likewise internal/stack/global stores or bounded parser operations.
+
+No device-side test was run: there is no concrete app-openable interface and
+safe distinguishing oracle for these paths. No memory corruption, pointer
+disclosure, kernel read, kernel write, or uid-0 effect was demonstrated.
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 264 — Corrected app-openable indexed-store provenance remains internal (2026-11-10)
+
+`results/openable_indexed_store_provenance_recheck_2026-11-10.md` follows the
+corrected tail-call/atomic-store scan’s 497 reachable rows and 105 sites to
+their callers. The highest-risk IOSurface helper,
+`0xfffffff009c51ad4`, receives five destinations only from
+`0xfffffff009c46b34`: the newly allocated internal record fields
+`+0x04/+0x08/+0x0c/+0x10/+0x14`. Its property count is capped below five, its
+record byte count controls the loop, and values above one byte are rejected.
+The record is a 0x20-byte allocation, so the five four-byte fields remain
+inside the object. The adjacent IOSurface component copier caps its count at
+four and writes only fixed object-local offsets.
+
+The 31 new ANE rows and seven AppleJPEG rows similarly resolve to constructors,
+clear paths, bounded conversions, or fixed object fields. No user-derived
+base/index/length, arbitrary destination, pointer disclosure, or KRW sink was
+found. The relevant IOSurface helper chain is semantically unchanged between
+24A446 and 24B119. No MiPhone input was sent because static provenance closes
+the candidate and a repeated factory call would not test a memory-safety
+property. `kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 255 — Read-only MiPhone PF reachability check remains inconclusive (2026-11-10)
+
+The PF MSS candidate was checked through the existing SPBY SSH endpoint at
+`192.0.2.10` without sending packets or changing state. The device reported
+iPhone14,6 / Darwin 27.0.0 and uid/euid/gid 501/501/501. The endpoint runs a
+built-in interpreter because `/bin/sh` is unavailable; `pfctl` is not exposed
+there and `sysctl net.pf` returned `unknown oid`. This cannot establish
+whether a system scrub rule with nonzero `max_mss` exists, so the candidate's
+reachability remains unknown rather than negative. No malformed TCP option,
+crash pressure, kernel memory access, or credential change was attempted.
+
+The PF lead remains a configuration-dependent memory-safety candidate, not a
+KRW sink: `target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend:
+NONE`.
+
+## 256 — Tiny added-UB driver candidates remain non-KRW (2026-11-10)
+
+`results/tiny_ub_candidate_recheck_2026-11-10.md` records the exact review of
+six prioritized short A446→B119 functions with newly added range-style guards
+from the larger inventory.
+USB networking is the only candidate with a plausible externally supplied
+data path, but A446 already checks the computed record end against both
+driver-owned limits and the stores target parser-owned output records. B119
+adds a minimum-size check; the diff does not independently prove an OOB
+access, user pointer, or arbitrary destination.
+
+IOUSBHostFamily, IOAudioCodecs, AppleInputDeviceSupport, AppleOLYHAL, and
+ApplePMGR reduce to descriptor/state validation, internal ring handling, or
+fixed object updates. No app-facing external-method table was found for these
+six kexts, and the bounded MiPhone identity check remained uid/euid/gid
+`501/501/501`. No malformed device traffic or crash pressure was used.
+
+This pass found no kread, kwrite, pointer disclosure, UAF, or uid transition.
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 257 — AppleUSBDeviceNCM short-row pairing artifact corrected (2026-11-10)
+
+`results/apple_usb_device_ncm_pairing_artifact_recheck_2026-11-10.md` corrects a
+small inventory false positive. The scanner paired A446 teardown
+`0xfffffff00948c994` with B119 `0xfffffff0094c6ce0`, but the latter is the
+following 52-instruction initializer. Exact function boundaries pair the A446
+82-instruction body with B119 `0xfffffff0094c6b98`, also 82 instructions; the
+teardown logic is semantically unchanged and operates on authenticated,
+driver-owned state.
+
+This is not a new USB-device vulnerability, UAF, app-facing arbitrary store,
+kread, or kwrite. No device traffic was sent. MiPhone was only checked
+read-only and remains iPhone14,6/A15, iOS 27.0.1 / 24A446, with no new
+distinguishing device input justified. `kread backend: NONE`; `kwrite backend:
+NONE`; `target proof: CLOSED`.
+
+## 258 — AppleUSBDeviceNCM read/command delta remains non-KRW (2026-11-10)
+
+`results/apple_usb_device_ncm_readbulk_recheck_2026-11-10.md` follows the
+remaining short NCM pair, A446 `0xfffffff00948d01c` to B119
+`0xfffffff0094c74cc`. The A446 callers are the USB completion and link-state
+paths (`bulkReadCompleteGated` and `handleLinkChangeGated`). B119 adds an
+object-identity check and fixed command/state validation; both versions use
+authenticated, driver-owned object fields and fixed internal destinations.
+
+No user pointer, copyout, arbitrary destination/value, UAF, kread, or kwrite
+was found. MiPhone remained available but no malformed/synthetic USB input was
+justified for this driver-only path. `kread backend: NONE`; `kwrite backend:
+NONE`; `target proof: CLOSED`.
+
+## 259 — IPC copyout table bounds hardening is reachable but not KRW (2026-11-10)
+
+`results/kernel_ipc_copyout_bounds_recheck_2026-11-10.md` records the exact
+core-kernel pair `0xfffffff00a203b20` → `0xfffffff00a243b60` (79→84
+instructions). A446 calculates an internal 24-byte table extent and can
+select a zero/invalid entry pointer when the extent exceeds its metadata
+bound, but immediately dereferences that pointer. B119 uses `umull`, an
+explicit extent comparison, and a null/assertion path before the load. This is
+integer-overflow/invalid-state hardening with a possible old-build kernel DoS;
+B119 still fail-stops if the invariant is violated. It is not demonstrated OOB
+corruption.
+
+The call graph reaches the candidate from Mach trap 13,
+`task_dyld_process_info_notify_get_trap`, through the IPC capability-copyout
+path. The trap performs bounded user copy-in/copy-out, but the candidate's
+count, table base, and entry metadata remain kernel-owned; effective control
+of the malformed invariant is unresolved. No malformed IPC state, crash
+pressure, kernel memory access, or credential change was sent to MiPhone.
+
+No pointer disclosure, kread, kwrite, or uid transition was demonstrated.
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 260 — Adjacent IPC allocation bounds checks remain non-KRW (2026-11-10)
+
+`results/kernel_ipc_alloc_bounds_recheck_2026-11-10.md` records the adjacent
+core-kernel pair `0xfffffff00a203c5c` → `0xfffffff00a243cb0` (150→101
+instructions). A446 derives nested 24-byte IPC-table entries and can reach an
+invalid load after a failed metadata-bound check. B119 adds two explicit
+`umull`/range validations before the load and before the nested helper call;
+the invalid path is an explicit `brk #0xbffc` assertion. This is internal
+integer-overflow/table-invariant hardening, not demonstrated OOB corruption.
+
+The path is statically reachable from ordinary Mach trap 26,
+`mach_reply_port`, through IPC-space allocation. The table counts and bases
+remain kernel-owned, and no user-controlled index, arbitrary destination,
+pointer disclosure, kread, or kwrite was found. No port-allocation stress or
+malformed state was sent to MiPhone. `kread backend: NONE`; `kwrite backend:
+NONE`; `target proof: CLOSED`.
+
+## 261 — `ipc_entry_alloc_name` nested-table check remains non-KRW (2026-11-10)
+
+`results/kernel_ipc_entry_alloc_name_bounds_recheck_2026-11-10.md` identifies
+the A446→B119 pair `0xfffffff00a204664` → `0xfffffff00a2445f4` (153→168
+instructions) as the internal `ipc_entry_alloc_name` path. A446 validates the
+user-supplied port-name index and generation, but its existing-entry path can
+derive a nested 24-byte entry offset from kernel-owned table metadata without
+an explicit extent check. B119 adds the `umull`/range guard and fail-stop
+assertion before that load.
+
+The path is statically reachable from ordinary Mach trap 21,
+`_kernelrpc_mach_port_insert_right_trap`; the caller controls the requested
+name, not the nested table count or base. No arbitrary destination, pointer
+disclosure, kread, kwrite, or uid transition was found. No MiPhone port spray,
+malformed IPC state, or crash pressure was used. `kread backend: NONE`;
+`kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 262 — IPC table-walk guard remains read-only hardening (2026-11-10)
+
+`results/kernel_ipc_table_walk_guard_recheck_2026-11-10.md` reviews the
+compact A446→B119 pair `0xfffffff00a203a58` → `0xfffffff00a243a68` (50→62
+instructions). The helper follows authenticated IPC-table metadata and reads
+an `ie_next`-like field from 24-byte entries. A446 lacks an explicit
+`count * 0x18 + 0x18` extent check before continuing the walk; B119 adds an
+overflow-safe check and routes invalid metadata to `brk #0xbffc`.
+
+The helper is statically reachable through Mach trap 13,
+`task_dyld_process_info_notify_get_trap`, but the table base, count, and next
+indices are kernel-owned. The function has no stores, exposes no table data,
+and returns only a status. This is an IPC-table invalid-state hardening lead,
+not a kread, kwrite, pointer disclosure, or uid-0 path. No malformed state or
+crash pressure was sent to MiPhone; its identity was only rechecked
+read-only. `kread backend: NONE`; `kwrite backend: NONE`; `target proof:
+CLOSED`.
+
+## 263 — Core-kernel tiny guard inventory finds no new KRW sink (2026-11-10)
+
+`results/core_kernel_tiny_guard_inventory_recheck_2026-11-10.md` records the
+final static pass over the 14 remaining unmentioned short core-kernel
+A446→B119 rows with added conditional branches. The candidates resolve to
+allocator/object validation, VM or network bookkeeping, callback dispatch, and
+fixed-offset internal state updates. The two network-related groups include
+`nd6_rtr.c` and `nat464_translate_46`, but their observed stores target
+driver-owned structures at fixed offsets; no user-derived address/value pair
+was found.
+
+No candidate exposed a sandbox-controlled index, pointer, copyout, pointer
+disclosure, arbitrary destination, or arbitrary value. Several pairs have
+weak or absent direct-call evidence and may be scanner pairing artifacts. No
+MiPhone malformed input or crash pressure was justified; the device was only
+revalidated read-only as iPhone14,6/A15 on 24A446.
+
+This closes the remaining tiny core-kernel inventory without a new kread,
+kwrite, uid transition, or exploit claim. The existing IPC request-table site
+remains the only nearby write-shaped sequence, but its `ie_request` producer
+is still kernel-owned and prior device attempts were negative or inconclusive.
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED`.
+
+## 265 — CoreGraphics PDF and font advisories localize to userspace fixes (2026-11-10)
+
+`results/coregraphics_recheck_2026-11-09.md` was updated after extracting the
+A15/iPhone14,6 binaries from 24A446 and 24B156. The three CoreGraphics advisories
+are security-fix candidates, not a new kernel-facing regression:
+
+| Advisory | A15 evidence | Assessment |
+|---|---|---|
+| CVE-2026-112611 | `_CGPDFShadingType5Init` grows from 880 to 980 bytes; the old Type-5 path accepted a function range dimension that did not match the color-space component count and could overrun the mesh record. The 24A446 crash receipt is independently recorded in `results/cg_shading_oop_crash_2026-10-29.txt`. | Confirmed userspace OOB-write/DoS path on 24A446; not kernel R/W. |
+| CVE-2026-112610 | `_cmap_convert` grows and the 27.2 security string `CG-SEC-187882136` appears; the patch clamps codespace dimensions and adds mismatch fallback. The embedded-CMap vehicle did not independently reach the residual copy loop. | Static security fix, with the exact old overwrite still only partially localized; not kernel R/W. |
+| CVE-2026-113950 | CoreGraphics font-loader entry points retain their inferred sizes, while the A15 `FontServices.framework/libFontParser.dylib` changes in 71 common functions, including Type 1/CFF charstring and font-entity construction. B156 adds `TBufferedCharStringStreamingContext::Push`/`Pop`; `Push` bounds depth at `0x18`, and `Pop` rejects underflow and validates the indexed operand slot. | Strong evidence of a font-parser memory-safety fix; exact pre-patch write site and CVE-to-function mapping remain unresolved. |
+
+The parser is present in the A15 shared cache and is linked by CoreGraphics through
+the normal `FPFont*` interface. The reachable boundary is an ordinary app or
+renderer process loading font data. Nothing in this diff establishes a kernel
+pointer leak, an IOKit/Mach crossing, credential mutation, uid 0, kread, or kwrite.
+No malformed-font input or additional crash pressure was sent to MiPhone; the
+current evidence did not justify disturbing the active device campaign.
+
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED` for all
+three advisories as kernel primitives. The remaining useful static target is the
+benign caller chain `_CGFontCreateWithDataProvider` → `_FPFontCreateWithData` →
+the changed parser stack helpers.
+
+## 266 — CVE-2026-112688 backboardd repository is userspace-only for this hunt (2026-11-10)
+
+`results/backboardd_112688_repo_review_2026-11-10.md` reviews the public
+CoreMedia Dolby Vision RPU repository. Its retained evidence is a credible
+userspace saved-return-address corruption in launchd-owned `backboardd` on an
+iPhone Duo running 24A94425, with PAC stopping the overwritten return address.
+The reported fixed-value write-1/readback is constrained, build-specific, and
+not an arbitrary write; its zero-control comparison used a different daemon.
+
+The local A446→B119 CoreMedia inventory contains the matching
+`hevcbridgeParseVdrDmDataPayloadExMetadataBlocks` symbol-family change, so the
+parser family is present on the A15 target. However, the repository hard-codes
+24A94425 QuartzCore offsets and has no SE 3 / 24A446 receipt. The existing A446
+probe only showed that `CMGetDMVersionLevelFromRPU` is exported/callable; it did
+not exercise the complete RPU vehicle.
+
+The local A446 CoreMedia image now confirms the old parser logic: the Level-10
+and Level-8 paths skip their count increment above the nominal bound but still
+use the out-of-range count in the subsequent `base + count*stride` destination
+calculation and stores. The B119 body instead branches to cold error handlers
+before those stores (`cmp #4; b.hs` for Level-10 and `cmp #5; b.hs` for
+Level-8). This materially strengthens the userspace OOB-write assessment and
+does not change the kernel-boundary verdict.
+
+This path uses ordinary app → CoreVideo/IOSurface → CoreAnimation →
+`backboardd` processing. It does not expose an IOKit/Mach kernel door, kernel
+pointer, kernel copyout, or kernel-controlled destination. It is therefore a
+userspace memory-corruption candidate, not kread, kwrite, KRW, or uid 0. No
+fixed-byte payload, malformed count, or crash-pressure run was sent to MiPhone.
+
+`kread backend: NONE`; `kwrite backend: NONE`; `target proof: CLOSED` for this
+repository as a kernel primitive.
+
+## 267 — NECP resolver apparent write sink is B119-only (2026-11-10)
+
+`results/necp_resolver_static_diff_2026-11-10.md` compares the A15 resolver
+signature functions `0xfffffff00a51f4f4` (24A446, 248 instructions) and
+`0xfffffff00a5608e0` (24B119, 448 instructions). The previously suspected
+stores at object offsets `+0x200` and `+0x208` are **absent from A446** and are
+introduced in the B119 expanded implementation. A446 instead stores fields and
+list links in newly allocated `0x8004`-byte internal objects, plus a fixed
+state field.
+
+B119 adds a TLV walker with minimum-length, residual-length, pointer-wrap, and
+value-end checks before its parser/copy path. Its new stores target fixed
+fields of the socket/object context; no caller-controlled destination or value
+was established. The existing uid-501 `setsockopt` probe reached the option
+dispatch but returned ordinary errors and did not create the resolver-session
+state used by the B119-only walker.
+
+This corrects the earlier tentative localization of CVE-2026-112507: the
+function rewrite is a hardening/feature difference, but it does not prove an
+A446 OOB write or a kernel-write primitive. No additional MiPhone run is
+justified without a new resolver-session state source. `target proof: CLOSED`;
+`kread backend: NONE`; `kwrite backend: NONE`.
+
+## 268 — 18:57:35 IOSurface notify panic is a stale-client UAF, client is 0x148 not 0x4a0 (2026-11-10)
+
+`results/panic_triage_2026-11-07_185735.md` records the full triage, measured on
+`lab/kc/kernel-24A446.decompressed`. Deliverable of this entry is the correction of the
+working note inherited from the 2026-11-07 session, which attributed the notify UAF to a
+0x4a0 object. That was wrong.
+
+Every backtrace frame in the panic was mapped to static and identified:
+
+| dynamic | static | identity |
+|---|---|---|
+| `0xfffffff048496014` | `0xfffffff00a24a014` | `lck_mtx_lock` `casa x8,x9,[x0+8]`, `far=0x8` |
+| `0xfffffff047ea8408` | `0xfffffff009c5c408` | notify walk, retaddr after `bl 0x9c66018` |
+| `0xfffffff047e95ab4` | `0xfffffff009c49ab4` | IOSurface notify walk entry |
+| `0xfffffff047e992d4` | `0xfffffff009c4d2d4` | IOSurface client notify entrypoint |
+| `0xfffffff047bc2540` | `0xfffffff009976540` | IOGPUFamily completion broadcast |
+| `0xfffffff0463ffe3c` | `0xfffffff0081b3e3c` | AGXG14P completion |
+
+Measured corrections to the object identity:
+
+- `0xfffffff009c57624` is only the `OSMetaClass` **metaclass ctor for `IOSurfaceRoot`**
+  (className `0xfffffff0078a39d8`, classSize `w3=#0x4a0`); it allocates and initializes a
+  metaclass instance, not the notify client. The previous "0x4a0 notify-owner" note
+  mistook it for the callback's deref target.
+- The callback deref target is `*(node+0x58)` = the **`IOSurfaceRootUserClient`**
+  instance, classSize **0x148**, measured on metaclass ctor `0xfffffff009c5ed58` with
+  className `0xfffffff0078a446f` = `IOSurfaceRootUserClient`. Its init
+  (`0xfffffff009c60d40`) allocates the `+0xd8` IOLock; its dtor
+  (`0xfffffff009c61100`) frees `+0xd8`, zeroes it, and releases `+0x108..+0x118`. All
+  the callback's offsets (`+0xd8` lock, `+0x108` port array, `+0x110` count, `+0x118`
+  generation) sit under 0x148.
+- The allocation route is `OSMetaClass::alloc` → `OSObject::operator new` → generic
+  zalloc (`0xfffffff00a2b7f28`, stub `0xfffffff009c7010c`). There is no dedicated
+  IOSurface zone. The row-covering-size for 0x148 belongs to the generic kalloc class
+  table; the exact zone name is not yet measured on device.
+- The write sink, if a controlled `+0xd8 = P` were achieved, is a single
+  `casa x8,x9,[P+8]` writing the per-CPU ownership token (`tpidr_el1+0x4e8`,
+  32-bit-zero-extended, not attacker-chosen) and only when `[P+8]==0`. That is a stale
+  client UAF with a *conditional* non-attacker-value store, not an arbitrary write.
+ It is not a demonstrated primitive.
+
+Trigger attribution stays as before: notify registration outlived the `VTDraw`
+`IOSurfaceRootUserClient` (app died 18:43:23, panic 18:57:35, no VTDraw in the
+153-process stackshot), and a later AGX completion broadcast walked the list into the
+freed client. This remains the CVE-2026-112477 stale-client path; 24B119 hardens
+`setNotify` (`client+0xf1` dying flag at `0x…9c98390`, set at `0x…98614`) but leaves the
+delivery walk unguarded.
+
+## 269 — IOSurface notify is a deterministic DoS, not a privesc primitive (2026-11-10)
+
+`results/iosurface_notify_lifetime_verdict_2026-11-10.md` closes the §268 thread with
+the remaining lifecycle measurements. Three facts decide it:
+
+1. **Teardown never purges the node.** `IOSurfaceRootUserClient` dtor `0x…9c60fd4`
+   frees the `+0x108` array (releasing each entry via `vtable+0x28`), zeroes
+   `+0x108/+0x110`, frees the `+0xd8` IOLock and zeroes it, releases `+0xf8`, and
+   frees the object. It contains no walk of the global notify list (`root+0x188`
+   under `root+0x150`) and no call to the remove path `0x…9c5c2c4`. The only
+   unlink+free of a node is that remove path, and its only callers are the selector
+   0x12 trampoline `0x…9c5fa00` and the internal wrapper `0x…9c63cac`. Therefore
+   every registration leaves a `node+0x58 → dead client` pointer on 24A446 by
+   construction; the 2026-11-07 panic needed no race.
+2. **The registration ABI is measured.** Table A row 0x11: `si=0, structIn=24,
+   async=1`. Handler `0x…9c5f9c4`: `x1=[args+0x10]` (async ref, non-null or
+   `0xe00002c2`), `x2=[args+0x30]` (24-byte struct), `x0=[client+0xe8]` (root),
+   `b insert 0x…9c5c1c0`. Insert dup key is `(node+0x20 == struct[8]) &&
+   (node+0x58 == client)` → `0xe00002c9`; otherwise it links
+   `[node]=head; [head+8]=node; [root+0x190]=node; [node+8]=&root+0x188` and stores
+   `node+0x50 = struct[0x10]`, `node+0x58 = client`.
+3. **Both delivery sinks are non-writes.** `lck_mtx_lock([client+0xd8])` is a
+   conditional 4-byte store of the per-CPU ownership token (cleared by the unlock);
+   the `+0x108` array read is `autda`-authenticated with the slot address as
+   modifier plus an `xpacd` equality check, so a reclaimed client cannot forge an
+   entry — failure is `brk #0xc472`, i.e. another panic.
+
+Verdict: CVE-2026-112477 on 24A446 is a deterministic kernel panic (DoS) with no
+read, leak, or write reachable even under ideal reclaim. Closed as a privesc path.
+Reopening it requires an independent kernel address leak *and* a PAC bypass; neither
+exists in this workspace today. New leads should come from the advisory set's actual
+write classes (ANE 112696/84494, AVE 112468/112469/112470) and not from this panic.
+
+## 270 — CVE-2026-84495 dedicated evidence report, KDK-symbolized, no KRW (2026-11-10)
+
+`results/cve_2026_84495_2026-11-10.md` is the requested five-section report. It uses the
+macOS 26.7.2 KDK (`kernel.release.t8142` + dSYM) to name the stripped iOS core kernel and
+a cross-branch intersection to narrow the 24A446→24B119 patch wave.
+
+Confirmed: 84495 is a core-kernel use-after-free (iOS 27.2 row 8, `Wang Yu`; macOS Tahoe
+26.7.2 lists it alone there and `CVE-2026-86916` separately), 24A446 is affected, 24B119 is
+the fixed reference, and iPhone14,6/A15 is in scope. Localized cleanly by the method:
+**112576** (COW: `_vm_object_get_locked_copy`, new `_vm_fault_need_copy_on_read`,
+`_vm_page_push_to_copy`) and **112476** (mbuf checksum read bounds in `_m_sum16`/
+`_m_adj_sum16`). Not localized: 84495 — it remains a residual of the ~14-CVE iOS delta.
+
+Cross-branch intersection (`cross_branch_patch_match.py`): of 129 macOS 26.7.1→26.7.2 rows,
+21 have a unique iOS A-side match, 17 also changed on iOS, 12 share a byte-identical B-side
+key. Strongest UAF-shaped shared changes: `_ipc_port_dnnotify` (`0xa215e24→0xa255f04`,
+guard/NULL-hardened dead-name walk) and `IOSKMapper::free`
+(`0xaa064c4→0xaa4ab1c`, added release + `ldaddl` refcount drop, sibling `initWithTask`
+changed too — a lifetime-fix shape). Neither is a demonstrated write.
+
+Correction to prior attribution: 112507 and 112474 are **iOS-only**, yet the Mach-port
+request-table wave also changed on macOS 26.7.2 without those credits — so that wave should
+not be attributed to 112507/112474 on branch parity alone.
+
+Verdict: confirmed UAF class, **no kernel read, no kernel write, no uid 0, no jailbreak**.
+No new crash was induced; crash corpus re-reviewed (11-01 AVE2 store abort, 11-07 IOSurface
+notify DoS) — neither is 84495.
+
+## 271 — full 426-row 84495 candidate matrix: 2 plausible, 148 eliminated, 124 deprioritized, 152 unresolved (2026-11-10)
+
+`results/cve_2026_84495_candidate_matrix_2026-11-10.md` classifies every one of the 426
+changed iOS 24A446→24B119 core-kernel pairs with a class (codegen 116 / bounds 85 /
+lifetime 54 / behavioral 82 / unknown 89), a subsystem, a mnemonic-sequence similarity, a
+fixed-reference flag (A-side key vs the macOS 26.7.2 KDK function of the same transferred
+name), and a one-line evidence string. Appendix A holds the 426-row table.
+
+Verdicts: **plausible 2, unresolved 152, deprioritized 124, eliminated 148.**
+
+- Eliminated 148 = 75 pure codegen (no call/branch/bound/atomic delta) + 73 fixed-reference
+  matches where the 24A446 body already equals the fixed macOS function, so the listed change
+  belongs to a B-side mispair (`_fill_procworkqueue`, `_os_ref_release_live_locked_raw`,
+  `_ptmx_kqops_*`, `_dlil_clat46`, IOService RPC thunks). This is the key correction: the
+  426 "pairs" are ordinal pairings inside `SequenceMatcher` replace blocks, not 426
+  confirmed same-function patches.
+- Deprioritized 124 = 75 bounds/guard hardening, 38 lock/counter atomics (classified by
+  context: `casa`/`casl` on `tpidr_el1+0x4e8` is the inlined ticket mutex, not a refcount),
+  2 CVE-2026-112476 mbuf checksum, 1 contradicted 112507/112474 request-table guard, 4
+  NAT64/pbuf feature additions, 5 small codegen with one guard.
+- Unresolved 152 = 68 identity-poor, 57 call-graph-only, 10 VM/COW-cluster (cannot be
+  separated from 112576 on the stripped iOS image), 9 alignment-suspect (similarity <0.35),
+  8 refcount-shaped with no symbol or source identity.
+- Plausible 2 = `IOSKMapper::free` (`0xaa064c4→0xaa4ab1c`, 78→95, sim 0.89, B==fix, added
+  release of `[x19+0x18]` + `ldaddl` refcount drop) and `_ipc_port_dnnotify`
+  (`0xa215e24→0xa255f04`, 61→57, sim 0.71, B==fix, dead-name walk gets NULL/liveness
+  guards). Both are ownership/guard-shaped; **neither contains a store of attacker data to
+  an attacker-chosen address**.
+
+Tools: `lab/kc/candidate_matrix.py`, `lab/kc/candidate_triage.py` (atomic-context
+classifier, fixed-reference check, similarity gate). Outputs: `lab/tmp_work/candidate_matrix.*`
+and `lab/tmp_work/candidate_triage.*`. No new crash, no device run; crash corpus re-checked
+and still disjoint from the matrix.
+
+Verdict unchanged: confirmed UAF class, **no kernel read, no kernel write, no uid 0, no
+jailbreak**.
+
+## 272 — pairing audit: the 426-row 84495 delta is an upper bound; ≤346 are real same-function pairs (2026-11-10)
+
+`lab/kc/alignment_recheck.py` (outputs `lab/tmp_work/alignment_recheck.{json,md,txt}`)
+audits every row of the candidate matrix whose ordinal mnemonic-sequence similarity is
+below 0.60 and searches the B-side neighbourhood (±0x30000) for the true counterpart.
+
+Result: **20 rows audited; 12 below 0.35; 16 demonstrated mispairings** where a better
+B-side match ≥0.60 exists. Of those 16, **9 repairs are near-identical (≥0.90)** — the A
+function did not actually change — 7 of them beyond the 73 `A==fix` rows, **2 repairs are
+ambiguous** (two A rows claim the same B, `0x5ca0e0`), and **4 rows have no better
+counterpart** at all (consistent with a rebuild split/merge).
+
+- Supportable working count of genuinely changed same-function pairs: **≤ 346** (426 − 73
+  `A==fix` − 7 newly-explained near-identical repairs), with 2 ambiguous and 4 orphan rows.
+- 7 rows have a real change but the *listed* delta belongs to a different function and must
+  be re-derived by address: `0xa343268`, `0xa4df7bc`, `0xa7fa970`, `0xaa75b08`, `0xaa31398`,
+  `0xa2fbea4`, `0xa4a0b64`.
+- **No repaired counterpart is an ownership function** — the only transferred names are
+  `sysctl_aotmodebits` and a `_filt_ttyevent` key collision. The plausible shortlist
+  (`IOSKMapper::free`, `_ipc_port_dnnotify`) is unchanged; nothing moves into plausible.
+
+Report section added: `results/cve_2026_84495_candidate_matrix_2026-11-10.md` §9. Verdict
+unchanged: confirmed UAF class, **no kernel read, no kernel write, no uid 0, no jailbreak**.
+
+## 273 — independent re-test of the 148 eliminations and global pairing repair: 87 revoked, final 87 escalated / 182 unresolved / 124 deprioritized / 31 eliminated / 2 plausible (2026-11-10)
+
+Two follow-up passes, both static, added to `results/cve_2026_84495_candidate_matrix_2026-11-10.md`
+as §10–§12.
+
+**`lab/kc/elimination_verify.py`** re-tests the 148 eliminations with representations that did
+not produce them: a capstone-opcode-id semantic-class skeleton, memory accounting split into
+object-relative vs stack-relative (weighted by registers moved, so `ldp`/`stp` fusion stays
+codegen), and KDK key→name transfer for the A key, the ordinal-B key and the best-B key.
+
+Result over 148 rows: **29 confirmed, 87 revoked, 32 unresolved.**
+
+- **59 rows revoked for the `A==fix` premise.** A-side body still matches the macOS 26.7.2
+  function of the same name (seq 0.94–1.00) yet the true iOS counterpart really changes: for all
+  59 the ordinal-B key transfers to no unique KDK name and the best B is the ordinal itself. The
+  old argument — "the vulnerable build already has the fixed code" — does not make the iOS-side
+  delta unreal. **33 of the 59 are one IORPC dispatch/invoke macro change**: an added non-atomic
+  flag-clear (`ldr xN,[obj+8]; and xN,xN,#~0x100; str xN,[obj+8]`) plus `ldp` fusion (ratio
+  `and:ldp:str : ldr` = `1:2:1 : 3`), spanning `OSObject`/`OSAction`/`IOService`/
+  `IOMemoryDescriptor`/`IODispatchQueue`/`IOInterruptDispatchSource`/… thunks. One source change,
+  not 33 fixes; a plain flag RMW, **no UAF shape**. The other 26 have individual deltas
+  (`_pf_normalize_tcpopt` new bound check, `_route6_input` added `ldadd`, `_fill_procworkqueue`
+  large added block, …).
+- **28 codegen eliminations revoked** because object-relative read/write counts changed (25
+  object-reads, 18 object-writes, 7 also skeleton/behaviour) — e.g. `0xa21b840` lost one object
+  read. The old mnemonic-multiset test cannot tell `ldr x,[x8]` from `ldr x,[sp,#n]`; only
+  object traffic is semantic. **3** stack-only rows stayed confirmed on that split.
+- 29 confirmed = 26 `codegen-confirmed` (2 stack-spill-only) + 1 `fixed-ref-codegen-only` +
+  2 `fixed-ref-mispaired-unchanged` (`_os_ref_release_live_locked_raw` → `0xa372c5c`,
+  `_droptap_detach` → `0xa5c8e98`, both seq 1.00).
+
+**`lab/kc/pair_repair.py`** resolves the low-similarity pairings as a global one-to-one
+assignment (`scipy.optimize.linear_sum_assignment`, ±0x40000, dummy unmatched slots).
+Sanity over the full 426-row set: the optimum reproduces the ordinal B on **381/426**, and on
+**256/261 (98.1%)** of already-confident rows (ordinal sim ≥0.90), reassigning 45. It resolves the
+2-row collision to `0x58824c→0x5ca0e0` / `0x58953c→0x5cb56c` and finds 3 `repaired-identical`
+rows (A did not change), incl. the only lifetime-named audited row.
+
+**Structural finding (§11.4):** 20,816 A functions vs 20,841 B, yet **48 0x10000 windows differ
+by >1.6×** in count (`0xa910000` A=246/B=108, `0xa700000` A=253/B=48) — 24B119 is locally
+re-sectioned/reordered, which is the root cause of the ordinal mispairings and of the uniform IORPC
+deltas.
+
+**Consolidated (§12, `lab/kc/final_triage.py`):** final 426-row verdict **escalated 87,
+unresolved 182, deprioritized 124, eliminated 31, plausible 2**; 121 rows changed verdict.
+Eliminations fall 148 → 31; unresolved rises 152 → 182; a new `escalated` bucket (changed, not
+codegen, not fixed, not other-CVE) holds 87 rows (codegen 61, unknown 12, bounds 7, behavioral 4,
+lifetime 3). The plausible shortlist (`IOSKMapper::free`, `_ipc_port_dnnotify`) is **unchanged**;
+no revoked elimination is promoted to a read/write candidate. Verdict unchanged: confirmed UAF
+class, **no kernel read, no kernel write, no uid 0, no jailbreak**.
+
+Tools/outputs: `lab/kc/elimination_verify.py`, `lab/kc/pair_repair.py`, `lab/kc/final_triage.py`,
+`lab/kc/dbg_row.py` → `lab/tmp_work/{elimination_verify,pair_repair,final_triage}.{json,md,txt}`.
+
+## 274 — CVE-2026-84495 device-side test prep: panic classifier, two lifetime probes, session driver (2026-11-10)
+
+Static phase closed; this entry builds the on-device phase for the **two plausible candidates only**
+(`_ipc_port_dnnotify` A `0xfffffff00a215e24–0xa215f18`, `IOSKMapper::free` A
+`0xfffffff00aa064c4–0xaa065fc`). Device is **offline** (SSH `:2224` only lives while the app runs);
+nothing was executed on-device — all artifacts are built and validated on host.
+
+**Oracle.** A hit reboots the phone, so the only evidence surface is the panic `.ips` the device
+drops. Convention pinned from the 11-07 report and §268: **static = runtime − `KernelCache slide`**
+(the `Kernel slide` field differs by `0x8000` and is ignored).
+
+- `lab/kc/func_index.py` — builds/caches `lab/tmp_work/a446_b119_func_index.json` (A 24A446 20878
+  funcs/4329 named, B 24B119 20903/4268) from `kdk_ios_names` + `cross_branch_patch_match.ios_align`.
+  Names resolve on the **B** side; A inherits the paired-B name, which is why the stripped A
+  candidates (`_ipc_port_dnnotify`, `IOSKMapper::free`) are nameable at all.
+- `lab/classify_84495_crash.py` — parses `KernelCache slide`/pc/caller/lr + the `lr:` backtrace,
+  maps to static, and classifies against four disjoint ranges: **H1** `_ipc_port_dnnotify`, **H2**
+  `IOSKMapper::free`, the **112507** request-table band `0xa21475c–0xa21512c`, and the **112477**
+  `lck_mtx_lock` null-lock site. Prints `HIT84495: yes` (exit 2) only on an H1/H2 hit.
+
+**Validation (host, no device):** on the 5 panic `.ips` in `results/` the classifier reproduces the
+§268 ground truth — 11-07 PC `0xfffffff048496014 − 0x3e24c000 = 0xfffffff00a24a014` → `lck_mtx_lock`
+→ `112477-class`; the 11-01 pair → PC `0x83c7d48` outside core text (AppleAVE2 sub-kext). Synthetic
+reports placed in H1, H2 and the 112507 band classify to `HIT-84495`, `HIT-84495`, `112507-class`
+respectively, i.e. `_ipc_port_dnnotify` is distinguished from the 112507 band, as required.
+
+**Probes** (`JBApp/LifetimeProbes.swift`, wired as `dnnotify`/`iokmap` in `SSHServer.swift`, help
+updated, project regenerated with `xcodegen`):
+
+- `dnnotify [SECS] [THREADS]` — registers DEAD_NAME+SEND_POSSIBLE+NO_SENDERS, destroys the port with
+  requests still registered so `ipc_port_destroy → ipc_port_dnnotify` walks a live table, while
+  cancel/register and port-churn classes mutate/recycle slots. Target `_ipc_port_dnnotify`.
+- `iokmap [SECS] [THREADS]` — races `IOConnectMapMemory64`/`UnmapMemory64` on a shared
+  `IOSurfaceRoot` connection pool against `IOServiceClose` (running `IOSKMapper::free`). Target
+  `IOSKMapper::free`.
+- Both bounded (secs ≤300, threads ≤8), non-destructive, no kernel writes.
+
+**Build check:** `xcodegen generate` + full `xcodebuild` device-target compile with signing disabled
+→ **BUILD SUCCEEDED** with the new file in `SPBYHelper.xcodeproj`.
+
+**Driver + plan:** `lab/run_84495_session.sh` installs/launches, waits for SSH, runs H1 then H2,
+detects the SSH drop a panic causes, pulls new `panic*.ips` to `results/panic_pulls_84495_<stamp>/`
+and classifies them (`PULL_ONLY=1` re-fetches after relaunch). `docs/DEVICE_TEST_84495.md` states the
+success criterion (a panic PC in an H1/H2 range), the evidence bar (a clean run falsifies nothing),
+and the attribution gap (a hit proves reachability, not that the CVE is 84495; 84495 stays
+inseparable from 86916).
+
+**Verdict unchanged:** confirmed UAF *class* at two plausible sites, **no kernel read, no kernel
+write, no uid 0, no jailbreak**. All of this is **uncommitted/unpushed**; device is unreachable until
+the operator brings it up.
+
+## 275 — CVE-2026-84495 device-side test: H1 exercised ~16.3 M cycles clean, H2 unreachable (2026-11-10)
+
+MiPhone (iPhone SE 3/A15, `iPhone14,6`, iOS 27.0.1 `24A446`) came up mid-session, so the two
+plausible candidates were driven on-device. Full write-up:
+`results/device_test_84495_2026-11-10.md`. **No kernel panic occurred at any point; nothing was
+claimed beyond what the device showed.**
+
+**H1 `_ipc_port_dnnotify` — reachable, clean.** `dnnotify` runs in a sandboxed `uid-501` app and
+drives `ipc_port_destroy → ipc_port_dnnotify` over live dead-name/send-possible/no-senders request
+tables while other threads register/cancel/churn those slots. **≈16,311,737 destroy-with-requests
+cycles** across the session (≈10.68 M corroborated in saved logs; largest single run `dnnotify 180 8`
+= 2,132,122; 4-round campaign = 8,551,247). Every run `survived=yes` with 40–50 % of cancels landing
+on already-destroyed ports (`kr=0xf`). A clean stress is a null result — the window may not have been
+hit; H1 is not declared safe or hit.
+
+**H2 `IOSKMapper::free` — unreachable, not tested.** `IOSKMapper` is a **skywalk** handle
+(`skmem_arena_mmap → IOSKMapperCreate`, `ioskmap free` = `mach_vm_deallocate`), constructed from
+userland only via **NECP** (`bsd/net/necp_client.c`) or a **custom nexus bind**
+(`bsd/skywalk/nexus/nexus_adapter.c`), both entitlement-gated. Every `IOConnectMapMemory64` on
+`IOSurfaceRoot`/`IOMobileFramebuffer`/`AppleCLCD2`/`AppleJPEGDriver`/`AppleM2ScalerCSCDriver` returned
+`0xe00002c2` (`kIOReturnBadArgument`; literal types rejected, real surface IDs required), and every
+skywalk/network user client was unopenable (`0xe00002c7`/`0xe00002bc`). So `map ok=0` always: no
+mapper created, `free` never runs. Evidence: `results/h2_unreachable_evidence_2026-11-10.md`. The
+`IOSurfaceRoot` premise in `iokmap` was wrong and is now documented in the probe.
+
+**Oracle / independence.** 0 panic reports; a full-corpus classify finds only the pre-existing
+**112477** IOSurface null-lock (`panic-full-2026-11-07-185735.ips`, 3 others no-candidate-range). H1's
+measured bound `[0xa215e24,0xa215f18)` is disjoint from the 112507 band (ends `0xa21512c`, where
+`_ipc_port_mark_in_transit` starts); H2 is in skywalk, not IOSurface. **Code-level independence
+verified; CVE-level identity not proven** — 84495 stays inseparable from 86916 and from the
+request-table wave's suspect 112507/112474 attribution.
+
+**Harness fixes.** The panic pull was corrected to `idevicecrashreport -k` (the app's own
+`ls`/`cat` of CrashReporter is sandbox-denied: "Operation not permitted"). `run_84495_session.sh`
+gained a kill-by-pid relaunch, `cap+90 s` remote timeouts, and a stamped summary. A first 5-round H1
+attempt was **invalidated** (a `cap+30 s` timeout mis-read the probe's join as a wedge and relaunched
+a healthy app each round — pid churn, spurious "connection closed by remote host"); its counters are
+excluded. Replaced by `lab/run_h1_campaign.sh` (bounded rounds, timeout well above cap, relaunch only
+on a genuinely degraded round). A ≥120 s/4-thread run can still degrade the app's GCD pool (probe
+loops read 0 while the main thread answers) — a harness limit, not a kernel fault.
+
+**Verdict (unchanged in substance, now device-backed):** H1 reachable and driven to ~16.3 M cycles
+with **no panic, no kernel memory corruption, no controlled write, no kernel read, no uid 0, no
+jailbreak**; H2 unreachable without an entitled surface; 84495 attribution and any primitive remain
+**unproven**. New files (`results/device_test_84495_2026-11-10.md`,
+`results/h2_unreachable_evidence_2026-11-10.md`, `lab/run_h1_campaign.sh`, edits to
+`docs/DEVICE_TEST_84495.md`, `lab/run_84495_session.sh`, `JBApp/LifetimeProbes.swift`) are
+**uncommitted**.
+
+## 276 — Analysis-tooling false negatives + live targeting of the hidden type-4 clients (2026-11-10)
+
+Continued the "find bugs in the tooling, then drive the surface those bugs hid" thread. Full
+write-up: `results/tooling_bugs_and_live_targeting_2026-11-10.md`. Static (capstone + an
+independent `llvm-objdump` cross-check) plus live, non-destructive IOKit probing. **0 panics, no new
+VTDraw crash, uid stayed 501.**
+
+**Tool bugs.** (1) `openable_idxstore.py` `STORE_MNEMONICS` was a hand list that omitted the whole
+SVE/SME store family (`st1b/st1h/st1w/st1d/st1q`, `st2w`, `st4b/st4w`, `stnt1b/stnt1d`, SME `za`
+stores). LLVM confirmed the encodings; ~301 register-indexed sites exist in app-openable kexts (M2
+Scaler, DispH14P). Fixed via an `st`-prefix `is_store()`. **Measured impact 0 reachable rows**
+(`idxstore_sve_delta.py`: 497 vs 497) — real false negative, inert for this target. (2) `svcscan`
+used the wrong enumerator (an `IORegistryEntryCreateIterator` plane walk that sees only 55
+platform-ish classes); switched to `IOServiceMatching("IOService")` + snapshot, now agreeing with
+`ioscensus` at **1081 nodes / 312 classes / 20 openable**. (3) `ioscensus` opened/released *during*
+iteration (real hazard) — hardened to snapshot-then-open, but **the count did not change (1081 →
+1081)**, so no truncation was actually occurring; reported honestly as hardening, not a fix with an
+effect. (4) `probe NAME TYPE` **ignored the type**, always opening type 0 — the root cause of the
+earlier "ANE/AGX gated" conclusion (`probe H1xANELoadBalancer 1` now `open=0x0(success)`, type 0 =
+`Unsupported`). (5) `ioscensus` and `selsweep` hard-coded `for t in 0...3`, so any client reachable
+only at type 4..7 was invisible; widened to 0..7 and added `type=` to `selsweep`.
+
+**Corrections.** "`ioscensus` misses `IOMobileFramebuffer`" is wrong — that is an instance *name*
+whose class `AppleCLCD2` *is* listed (and `probe IOMobileFramebuffer` succeeds; `iomap`'s
+`kr=0xe00002c2` is the `IOConnectMapMemory64` result, not the open). The "svcscan truncates at 180"
+figure was largely the trailing `180` arg being parsed as `cap` (`spby_remote.py run` joins all
+trailing words into the device command).
+
+**Live reachability.** Post-fix `ioscensus` reports 49 (class,type) pairs (was 32); the extra 17 are
+the type-4..7 clients of `AppleCLCD2`/`AppleJPEGDriver`/`AppleKeyStore`/`AppleM2ScalerCSCDriver` plus
+`H1xANELoadBalancer` @4. Every live-openable class maps into `OPENABLE_KEXTS` — **no app-openable
+kext escaped the scanner's universe**. Selector sweep (7680 calls) reach counts:
+M2Scaler 314, KeyStore 169, CLCD2 29, IOSurfaceRoot 6, AGX 4, JPEG 3, ANE 2, others 3.
+
+**Live targeting.** Driving the newly-visible type-4 clients: `AppleJPEGDriver`, `AppleM2ScalerCSCDriver`
+and `H1xANELoadBalancer` (type 1 vs 4) behaved **identically** to type 0; `AppleCLCD2` diverged on one
+shape — `sel 6 si=3` all-ones returns `0xe00002e3` (type 0) but `0x00000000` (type 4). That is a
+genuine acceptance divergence on a surface the 0..3-only tooling could not reach, **but it is a lead,
+not a finding**: no crash, no OOB evidence, no write, no read. Bounding the `sel 6` handler is the
+open item. New files (`results/tooling_bugs_and_live_targeting_2026-11-10.md`, `toolfix_live_*.txt`,
+`lab/kc/idxstore_coverage_probe.py`, `lab/kc/idxstore_sve_delta.py`) and edits (`JBApp/SSHServer.swift`,
+`lab/kc/openable_idxstore.py`) are **uncommitted**.
+
+## 277 — Both live-observed open leads bounded and closed: CLCD2 sel 6 is a power-state return, IMF sel 5 provider method is unpatched (2026-11-10)
+
+Continued the kernel-R/W push by resolving the two leads §276 left open. Read-only static work
+(capstone 5.0.7 via `venv`, `lab/arm64_sweep.disasm_all`) against the already-collected device
+evidence — **no new malformed input, no crash, uid stayed 501**. Full write-up:
+`results/clcd_sel6_and_imf_sel5_provider_bound_2026-11-10.md`.
+
+**Lead A — `AppleCLCD2` type-4 `sel 6` is benign.** The external-method arg layout
+(`lab/dart_mapper_client_surface.py`) fixes `0x20 = scalarInput`, so the handler `0x9ac92d8`
+reads the low 32 bits of `scalar[0..2]` and its **only store is `s0 -> [self+0xf8]`, a fixed
+kernel offset**. The three scalars then go as ordinary arguments into a virtual method on the
+`[self+0xd8]` sub-object. Type 0 and type 4 are the *same* client class on the *same* dispatch
+table (identical 85-shape / 55-selector reach set, identical codes except this one); the
+divergence is the *per-type sub-object*. The type-0 return `0xe00002e3` is **`kIOReturnNoPower`**
+(IOReturn.h), i.e. a power-state answer, not a memory-safety one. No attacker-chosen
+destination/index/length — closed, not a lead.
+
+**Lead B — the reachable `IMF sel 5` provider method is unpatched and bound-consistent.** `sel 5`
+accepts a 0x6e0 `CLCDTransaction` (`sel 5 pre v0 -> 0`) and calls provider `+0x5a0 =
+0xfffffff008ebec08`; the corpus had traced this only far enough to try (and fail) to open the
+dead, DT-gated `sel 15`. Reading `0x8ebec08` (936 insns): entry gates on
+`[provider+0x5e88]/[provider+0x61b8]`, then 4-iteration loops (`cmp x8,#4`) indexing
+`struct+0x9c/0xac/0x10c` and writing back into `struct+0x432/0x442` and the stack — all indexed
+accesses are fixed `struct+…` bases, no attacker field used as pointer/length/unbounded index.
+**Decisive test:** aligning by the unique `mov w20,#0x58f4` gives A446 `0x8ebec08` ↔ B119
+`0x8ef629c`, both **936 insns, 0 semantic diffs** after canonicalizing hex operands (only a
+uniform +8 provider-field/vtable offset shift). So it is **not a 27.2-patched site** — closed as
+a non-candidate (no patch signal, no observed unbounded use), not as proven-safe.
+
+**Consolidated state unchanged:** `target proof CLOSED / kread NONE / kwrite NONE / uid 501`.
+No new device run was justified — both leads resolve to *no code change between builds* or *no
+attacker-controlled sink*, and `krw_static_frontier_recheck_2026-11-09` already established that
+blind retesting is uninformative. New file (report) is **uncommitted**; `/tmp` scripts not kept.
+
+## 278 — Analysis-tooling false negatives found/fixed/measured, and the IOSurface 112477 blocker re-opened (2026-11-10)
+
+Hunted the analysis tooling for false negatives and re-opened the 112477
+exploitability blocker. Read-only static work (capstone 5.0.7 via `venv`,
+`lab/arm64_sweep.disasm_all`) against 24A446 (+ A/B 24B119) — **no device run, no
+malformed input, uid untouched**. Full write-up:
+`results/tooling_false_negatives_and_112477_reopen_2026-11-10.md`.
+
+**Three tooling bug classes found.** (1) **Hand-enumerated store sets** in seven
+scanners (`openable_idxstore`, `dcp_vtable_audit`, `handler_scan`, `ioctl_audit`,
+`uc_flow_audit`, `uc_size_audit`, `scan_discarded_csel`) omitted the atomic RMW
+writes and/or SVE/SME/vector/ordered families — and `openable_idxstore`'s earlier
+`startswith("st")` "fix" still missed `ldadd/cas/swp`. Centralized on
+`lab/kc/isa_mnem.py` (`is_store` = `st` prefix **plus** the atomic RMW prefixes).
+Whole-kernelcache census (`store_census.py`, 10.7M insns): 1,038,585 store sites,
+each hand list misses **~23,600** (atomic dominant: `casl` 6981, `ldadd` 6444,
+`casa` 5839). **Reachable-set impact measured:** `openable_idxstore` 497→497,
+`dcp_vtable_audit` 41→41, `handler_scan` +130 plain-store counts but **0 new
+indexed-store rows and 0 new arg reads** — real class, inert on the audited
+reachable sets (one live effect: handler `stores` counts). (2) `kext_callers`
+`NO_WRITE` (the "first operand is a source" set) omitted `stnp`/`stxr`/`stxp`/
+atomics, so a `stnp xD,..` between an `adrp xD` and its `add` dropped a real
+function-address reference; fixed via `isa_mnem`, **measured 0 recovered refs
+(inert)**. (3) **Raw `Cs.disasm` function-extent truncation**: 287 function
+extents contain an undecodable word (219 real code, the rest data islands); e.g.
+AppleAVE2 269→280 insns (inline literal pool), AGXG14P 2→9, corecrypto 0→29. Fixed
+by routing eight verdict-pipeline scanners (`func_detail`, `candidate_matrix`,
+`candidate_triage`, `elimination_verify`×2, `batch_detail`, `mac_literals`,
+`alignment_recheck`) and the `adrp` window in `kext_callers` through `disasm_all`.
+Caveat recorded: where the gap is a data island, `disasm_all` decodes data as
+`udf` (a false-positive risk); the trade is intentional. All 18 touched files
+`py_compile` clean; all 16 modules import.
+
+**112477 re-open — one correction, then re-closed.** Re-disassembling the
+lifecycle found a **purge-by-client function `0x9c5c434`** (unlink+free every node
+with `node+0x58 == client`) that the prior verdict's "teardown never purges" did
+not account for. It is reached only through a **client virtual method at vtable
+slot `0x2b8`** (`0x9c613ac`; const ref `0x8077268` = `vtable for
+IOSurfaceRootUserClient + 0x2b8`) and runs only when `[client+0xf0] & 1` is set
+(flag assigned from `0x9c5e898(root, client, [client+0xf8])`). The report's
+destructor `0x9c60fd4` is confirmed purge-free — the purge is a non-destructor
+virtual, so the precise statement is "the dtor does not purge," not "nothing
+purges." Attempted to break both boundary facts and failed: **(i)** the `0x148`
+client allocator is an external stub (`0x9c700fc`) whose zone is **not statically
+resolvable** (unverified gap, not a settled fact); **(ii)** every list mutation
+runs under `root+0x150` and a node is freed only by its own unlink — **no stale
+node**; **(iii)** the write-shaped unlink stores through `node+0`/`node+8`, which
+are never attacker-controlled (typed allocation, never freed-but-linked). Store
+re-check of `insert/remove/walk/consumer` with the fixed predicate adds nothing
+(only `str`/`stp`/`strb`/`sturb`). **Verdict: still kernel-DoS; null result on a
+new write/read primitive.** New files (`results/tooling_false_negatives_and_112477_reopen_2026-11-10.md`,
+`results/store_census_24A446.txt`, `results/disasm_truncation_census_24A446.txt`,
+`lab/kc/isa_mnem.py`, `lab/kc/store_census.py`, `lab/kc/disasm_truncation_census.py`,
+`lab/kc/truncation_example.py`, `lab/kc/dcp_store_delta.py`,
+`lab/kc/handler_store_delta.py`, `lab/kc/no_write_delta.py`,
+`lab/kc/iosurface_purge_gate.py`) and the 16 edited tooling files are **uncommitted**.
+
+## 279 — IOSurface 112477 allocator/zone resolved; §278 "(i)" corrected (2026-11-10)
+
+Follow-up closing the one "unverified gap" left by §278 and correcting a
+misidentification it recorded. Read-only static work on 24A446 (kext
+`com.apple.iokit.IOSurface`), capstone 5.0.7 via `venv` — **no device run, no
+malformed input, uid untouched**. Full write-up:
+`results/iosurface_112477_allocator_resolution_2026-11-10.md`. New decoder:
+`lab/kc/resolve_stub.py` (`__auth_got` chained-fixup slot → real import target).
+
+**Correction.** §278's "(i) the `0x148` client allocator is an external stub
+(`0x9c700fc`)" is **wrong**. `stub 0x9c700fc` → `__auth_got[0x807b0c8]` →
+`0xa8b4f9c` = `OSMetaClass::OSMetaClass(superClass, className, instanceSize)`;
+it is invoked from the class-singleton initializer `0x9c674a0` with
+`x0 = IOSurfaceRootUserClient::gMetaClass (0xaf701e8)`, `x1 =
+"IOSurfaceRootUserClient"`, `w3 = 0x148` — i.e. `0x148` is the *registered*
+instance size, not an allocation. The next function `0x9c674f4` is the paired
+metaclass destructor (`0xa8b5b24`, frees `[this+8]`, poisons `[this]=-1`).
+
+**Gap (i) resolved — the client is a typed `kalloc_type` object.** The
+`MetaClass` vtable `0x80775a8` slot `+0x68` is the class `alloc()`, `0x9c5f11c`:
+`x0 = 0x807a100` (private type descriptor), `w1 = 0x148`, `bl 0x9c7003c`
+(→ `0xa8b85e0` = `__kalloc_type(desc,size)`), then `b 0x9c5f170` installs
+vtable `0x8076fb0` and zeroes `+0x100/+0x110/+0x118/+0x130/+0x140`. The paired
+`operator delete` is stub `0x9c7002c` → `0xa8b8644` = `__kfree_type(desc,ptr,size)`.
+Descriptor `0x807a100`: `[+0x2c] = 0x148`. So the client comes from a
+**per-call-site type-keyed zone**, not `kalloc`'s general size-class pool
+(production type-based mode) — cross-type reclaim blocked; same-type reclaim =
+another `IOSurfaceRootUserClient`.
+
+**The notify node is likewise typed, with a single alloc and two frees.** alloc
+`0x9c5c234` (`insert`) → `0x9c6ff6c` → `0xa921f80` → `kalloc_type` with
+descriptor `0x8079d80`; free `0x9c5c384` (`remove`) → `0x9c6fecc` → `0xa92217c`
+→ `kfree_type` with descriptor `0x8079dc0`; free `0x9c5c4d4` (`purge`) with
+descriptor `0x8079e00`. The three descriptors are byte-identical 0x40-byte type
+views (`[+0x2c] = 0x60`). Whole-`__text` reference census: `0x8079d80` only at
+`0x9c5c230`, `0x8079dc0` only at `0x9c5c380`, `0x8079e00` only at `0x9c5c46c`,
+`0x807a100` only at `0x9c5f080/0x9c5f0b8/0x9c5f130/0x9c5f160` — no third
+allocator and no other free of the node type.
+
+**Why it is still not a primitive (the invariant is zone-independent).** The
+node is freed only inside the same `root+0x150` critical section that unlinks it
+(`remove` `0x9c5c2c4` / `purge` `0x9c5c434`: find-by-walk → unlink → destroy
+`node+0x10` → free → unlock); there is no free-without-unlink and no
+unlink-without-free. The unlink stores only through `node+0`/`node+8`, which are
+written only by insert/remove/purge, never from the input struct, and both
+unlink sites `brk #0xbffd` on a broken TAILQ. So there is no freed-but-linked
+node to reclaim — the allocator question was never load-bearing. **Verdict
+unchanged: kernel DoS, null result on a new read/write primitive.** New file
+(`results/iosurface_112477_allocator_resolution_2026-11-10.md`) and
+`lab/kc/resolve_stub.py` are **uncommitted**; `/tmp` scripts not kept.
+
+## 280 — CVE-2026-112477 device test on MiPhone: clean null (2026-11-10)
+
+Operator-directed device phase for the static 112477 verdict (§278/§279). Ran the selector-17
+notify lifecycle on the live unit. Device MiPhone, iPhone14,6 (T8110), iOS 27.0.1 (24A446),
+helper `com.sptm-lab.SPBYHelper2` (relaunched via `devicectl`) over USB
+(`iproxy 2224 2224 -u <DEVICE_UDID_14_6>` → `127.0.0.1:2224`), `uid=501(mobile)`,
+kernel `27.0.0 … RELEASE_ARM64_T8110`. Full write-up:
+`results/device_test_112477_2026-11-10.md`; raw logs
+`results/device_test_112477_2026-11-10_ios{notify,call17,clirace_sel17}.log`.
+
+**Reachable, no fault.** `ioscall 17 pin async` → `IOServiceOpen kr=0x0`, `ASYNC sel 17 -> 0x0`:
+the notify selector is reachable from the sandboxed app. `iosnotify rounds=256 spray=128
+workers=4 spraynotify` → set ok=512 err=0, remove ok=256 err=0, `stale set-success=256
+stale remove-success=256` (API-level success after teardown — a reachability observation, not a
+fault), `completed without an observed process fault`. `iosclirace secs=12 churn=2 storm=2
+sel17=24` → 135,465 churn open/close cycles, 2,412,061 selector-17 async inserts (ok=1,669,338;
+`0x10000003`=710,101), surface create+drop 71,680, **`survived: no panic`**.
+
+**Null result.** 0 kernel panic `.ips` before and after (`idevicecrashreport -k` empty; full pull
+had no `panic*`/`socd*`), helper still alive, `uid 501`. No kernel memory corruption, no controlled
+write, no kernel read, no uid 0. The 2026-11-07 `112477-class` null-lock panic was **not**
+re-reproduced. Per the static pass this is expected: a clean stress is a null, and the static
+invariant (free only inside the unlink critical section, `brk #0xbffd` TAILQ guards) is what
+bounds the outcome to a panic rather than a primitive. **Verdict unchanged: kernel DoS only; null
+on a new read/write primitive.** All work in this pass is **uncommitted**; `/tmp` scratch pulls not
+kept.
+
+## 281 — 112477 A/B behavioural diff + crash review + scanner audit (2026-11-10)
+
+Consolidated pass resolving the operator's four asks. Full write-up:
+`results/audit_consolidated_112477_behavior_and_scanners_2026-11-10.md`.
+
+**Behavioural diff (24A446 A → 24B119 B).** Both IOSurface kexts have exactly 1330 functions; the notify
+path pairs 1:1. Three functions differ. `insert` (A `0x9c5c1c0` → B `0x9c98390`, +4 ins) gains a gate:
+`ldrb w8,[client+0xf1]; tbz w8,#0,continue; add w20,w20,#0x1b; b ret` → returns `0xe00002d8`
+(kIOReturnNotReady) instead of linking when the client's dead flag is set. `purge` (A `0x9c5c434` →
+B `0x9c98614`, +2 ins) gains `mov w8,#1; strb w8,[client+0xf1]` right after the lock — it sets that
+flag. `purge_virtual` (A `0x9c613ac` ↔ B `0x9c9d594`) is reordered: B calls the internal purge *first*
+(and it sets the flag), A calls it last. `remove`/`flagset`/`dtor`/`consumer`/`porttable_helper` are
+identical (ratio 1.000). Cross-check: `+0xf0` (purge-enabled) exists in both; **`+0xf1` exists only in
+B**, at exactly the insert check and the purge store, on the same object (the client). Callers of the
+internal purge: exactly one in each build (purge_virtual).
+
+**Crash evidence (existing `.ips` only, no new crashes).** 644 reports → 10 kernel-type → **2
+signatures**; 634 userland. Sig A (`112477-class`): pc static `0xa24a014` `lck_mtx_lock`, lr
+`0x9c66060` IOSurface notify consumer, esr `0x96000005` far `0x8`, on 2026-11-07 18:57:35 and 2026-11-08
+15:02:27. Sig B (AppleAVD/AVE, a different bug): pc `AppleAVDUserClient+0x1e878`, lr `AVE_HwC+0x19b48`,
+esr `0x96000046` (WnR=1) far `0x59` — a near-NULL **write** abort, DoS not a controlled write. Dump:
+`results/crash_evidence_static_review_2026-11-10.txt`.
+
+**Scanner false negatives.** Central predicate `lab/kc/isa_mnem.py` gained `is_atomic_rmw` /
+`is_pair_memory`; the eight remaining legacy sets were routed through it. Independent whole-image
+measurement (`lab/kc/audit_mnem_sets.py`, 12,951,104 instructions over com.apple.kernel + 258 kext
+text regions; `results/scanner_false_negative_surface_2026-11-10.txt`) shows every hand set was a
+strict subset with **zero** lost rows: `classify_tables` +456,673, `copyin_dst` +54,774, `vamap`
++1,087,591, `verify_ghidra_leads` +104,014, `necp_tlv_stores` +726,034, `delta_string_fingerprint`
++513,252, `elimination_verify` RMW +702 / PAIRMEM +113. Realized effect measured
+(`results/scanner_fix_verification_2026-11-10.txt`): `necp_tlv_stores` STORE marks 14→36 and
+`elimination_verify` 2/148 rows corrected (0 verdict changes) **changed**; `copyin_dst`,
+`verify_ghidra_leads`, `classify_tables` byte-identical (**inert** on these inputs); the two
+string-fingerprint tools and `vamap` latent. All 10 touched files compile and import; `isa_mnem`
+self-test passes.
+
+**Confirmed vs suspected.** Confirmed: the `+0xf1` dead-flag patch delta and the lifetime defect
+(static); selector-17 reachability from a `uid-501` app (device); the scanner-subset result. Suspected:
+the `112477-class` panic is a *manifestation* of the defect (consistent, not proven; not re-reproduced).
+Disproven: any kernel read/write from the 24-byte selector-17 input; a controlled write from Sig B.
+Unknown: allocator mode; corruption beyond a panic; panic↔bug causation; fixed-build runtime. **No
+kernel read/write, uid 0, or jailbreak is claimed.** Committed in the scanner/cstring-tool audit commit
+(see `git log`).
+
+## 282 — cstring-tool false negatives: two logic defects fixed and validated with zero regressions (2026-11-10)
+
+Follow-up to §281. The remaining unclassified item was the two cstring materialisation tools
+(`lab/kc/delta_string_fingerprint.py`, `lab/kc/fn_strings.py`); the §281 note recorded them as latent
+because their realized delta had not been measured. It now has been. Full addendum:
+`results/scanner_fix_verification_2026-11-10.txt`.
+
+**Two tooling defects (logic, not mnemonic set), verified.**
+
+* **Stale page map.** `fingerprint` kept `pages[reg]` fixed at the `adrp` page and never updated it on a
+  write-back `add xS, xS, #imm`. Later `add xD, xS, #off` / `[xS, #off]` were thus resolved against the
+  page instead of the accumulated value. Whole-kernel page-map vs correct value-tracking (same load branch
+  on both sides): **1,908 literals missed and 1,321 mis-attributed** by the page map.
+* **Dead `adrp+ldr` branch.** The regex required `dest == base` (`(xN), \[xN...\]`), which matches only a
+  nonsensical self-reload. Whole-kernel legacy hits = 0; corrected `base == adrp reg, any dest` hits = 1.
+  `fn_strings` had it worse: its load branch used the *add*-style tuple regex `(xd),(xs),#imm`, which no
+  bracket operand has, so the entire load path was dead.
+
+**Fix (shipped).** Both tools now track a register *value* map (`adrp` installs the page; `add xD,xS,#imm`
+installs `val[xS]+imm`, including write-backs) and invalidate any tracked register on every other
+definition (clobber invalidation, capstone `regs_access`).
+
+**Validation (heuristic-free; this is the regression test).** HEAD `KernelStrings.fingerprint` distinct
+literals = **14,989**; fixed = **14,692**. The **826** per-site losses all have an `add` whose base
+register's last writer is a clobber (`ldr/mov/cmp/ldp/movk/sub/...` = 610) or a stale add-chain
+(`add #imm` = 216); **0** losses have base == `adrp`, and there are **0** `ldr`/`adr`-kind losses. So no
+literal HEAD resolved through a *live* `adrp` is lost — every drop is a stale-base false positive being
+removed, and the fixed tool additionally recovers the 1,908 the page map missed. A "NUL-preceded cstring
+start" filter was tested and **rejected**: genuine kernel literals embedded in `__TEXT_EXEC` right after
+instructions (the `IRQ/FIQ/Asynchronous exception ... while SP1 selected` and `JOP Hash Mismatch` strings)
+are not NUL-preceded, so the filter would delete real strings. It is not shipped.
+
+**Effect on the audit tally.** §281's "1 changed / 5 inert / 2 latent" becomes **3 changed**
+(`necp_tlv_stores`, `elimination_verify`, the two cstring tools) / 3 inert / 1 latent. `fn_adjudicate.py`
+still shows `classify_tables` REAL=33 identical across all four legacy/is_load × ops[1]/by-type modes
+(set **and** operand-tooling gaps latent on this input) and the cstring `ldr`-branch tooling false negative
+= 1. All 12 touched files `py_compile`; `isa_mnem` self-test passes. The 112477 verdict is unchanged:
+kernel DoS only, null on a new read/write primitive.

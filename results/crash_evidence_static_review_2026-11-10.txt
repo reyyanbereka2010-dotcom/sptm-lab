@@ -1,0 +1,19 @@
+total .ips scanned: 644 | kernel panic reports: 10 | userland: 634
+
+== kernel panics ==
+
+SIG pc_static=0x83c7d48 (AppleAVDUserClient::AppleAVDUserClient+0x1e878)
+    lr_static=0x84ddc84 (AVE_HwC::AVE_HwC+0x19b48)  DFSC=0x6 WnR=1  reports=4
+       panic-full-2026-11-08-084055.0002.ips 2026-11-08 08:40:55.00 -0600 far=0x0000000000000059
+       panic-full-2026-11-08-200455.0002.ips 2026-11-08 20:04:55.00 -0600 far=0x0000000000000059
+       panic-base+socd-2026-11-01-134230.000.ips 2026-11-01 13:42:30.00 -0600 far=0x0000000000000059
+       panic-full-2026-11-01-134332.0002.ips 2026-11-01 13:43:32.00 -0600 far=0x0000000000000059
+
+SIG pc_static=0xa24a014 (thread_get_special_reply_port_trap+0xa8d0)
+    lr_static=0x9c66060 (IOSurfaceRoot::IOSurfaceRoot+0x73d8)  DFSC=0x5 WnR=0  reports=3
+       panic-full-2026-11-07-185735.0002.ips 2026-11-07 18:57:35.00 -0600 far=0x0000000000000008
+       panic-full-2026-11-08-150227.0002.ips 2026-11-08 15:02:27.00 -0600 far=0x0000000000000008
+       panic-base+socd-2026-11-07-185735.000.ips 2026-11-07 18:57:35.00 -0600 far=0x0000000000000008
+UNPARSED: ['results/crash_pulls_2026-11-01/Retired/LowBatteryLog-2026-10-31-131623.ips', 'results/crash_pulls_2026-11-01/Retired/LowBatteryLog-2026-11-01-011607.ips', 'results/panic_pulls_2026-11-07/panic-full-2026-11-07-185735.ips']
+
+== userland bug types == {202: 7, 309: 293, 385: 2, 308: 6, 298: 29, 145: 7, 509: 1, 115: 13, 226: 117, 313: 108, 212: 4, 233: 3, 151: 2, 303: 7, 225: 14, 284: 2, 288: 2, 237: 17}

@@ -25,20 +25,30 @@ function, tracks the value in x1 with a small symbolic tag, and reports
 Usage:
   copyin_dst.py [--kext NAME] [--class MEM,ARG] [--ctx N] [--all]
 """
+_REPO = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__))))
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import struct
 import sys
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
 
-sys.path.insert(0, "/path/to/sptm-lab/lab")
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+sys.path.insert(0, _REPO + "/lab")
+sys.path.insert(0, _REPO + "/lab/kc")
 
 from kext_callers import kext_regions, va_of  # noqa: E402
+import isa_mnem  # noqa: E402
 
-KERNEL = "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed"
+KERNEL = _REPO + "/lab/kc/kernel-24A446.decompressed"
 COPYIN = 0xFFFF_FFF0_0A3A_CEC0
 BTI_C = 0xD503245F
+
+# Non-memory instructions whose first operand is the destination register.
+# Memory destinations are taken from isa_mnem so the pair/ordered forms the old
+# tuple omitted (ldp, ldurh, ldxr, ldap...) are no longer mis-tagged as REGDEF.
+_REG_WRITERS = ("mov", "movz", "movk", "movn", "adr", "adrp", "sub", "add",
+                "orr", "and", "lsl", "lsr", "asr", "mvn")
 
 
 def load():
@@ -153,7 +163,7 @@ def classify_call(data, regions, cs, call_va):
     buf, kn, sn = region_bytes(data, regions, fs, n)
     if not buf:
         return "UNKNOWN", [], fs
-    insns = list(cs.disasm(buf, fs))
+    insns = list(disasm_all(cs, buf, fs))
     # keep only the last ~40 instructions before the call
     insns = insns[-48:]
     tag = "UNKNOWN"
@@ -162,21 +172,17 @@ def classify_call(data, regions, cs, call_va):
         m, ops = ins.mnemonic, ins.op_str
         ctx.append((ins.address, m, ops))
         # writes to x1?
-        dst1 = False
-        if m in ("mov", "movz", "movk", "movn", "adr", "adrp", "sub", "add",
-                 "orr", "and", "lsl", "lsr", "asr", "mvn", "ldr", "ldp", "ldur",
-                 "ldrb", "ldrh", "ldrsw", "ldrsb") or m.startswith("csel"):
-            first = ops.split(",")[0].strip()
-            if first == "x1":
-                dst1 = True
+        first = ops.split(",")[0].strip() if ops else ""
+        dst1 = first == "x1" and (isa_mnem.is_load(m) or m in _REG_WRITERS
+                                  or m.startswith("csel"))
         if m == "bl":
             # return value in x0; if x1 follows from x0 we can't see it here
             tag = "UNKNOWN"
         elif dst1:
             r = ops.split(",")
-            if m in ("ldr", "ldp", "ldur", "ldrb", "ldrh", "ldrsw", "ldrsb"):
+            if isa_mnem.is_load(m):
                 tag = "MEM"
-            elif m == "adrp" or "adr" == m:
+            elif m in ("adrp", "adr"):
                 tag = "GLOBAL?"
             elif ops.startswith("x1, sp") or ", sp" in ops.split(",", 1)[1][:6]:
                 tag = "STACK"
