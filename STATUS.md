@@ -12967,3 +12967,30 @@ Two checks on the panic path the three `race` arms make reachable:
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 67241 polling (until ~13:40).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.74 — added an independent post-kern-write-arms end-state `id` check to the battery [O, FIXED].**
+The objective is specifically "did we obtain a kern rw / uid 0". The `uid0` arm runs *before* any attack arm (it is
+the standing-verdict check), so the only in-band elevation signal was each attack arm's *own* report (the `race`
+§4E `🎯 ELEVATED uid=0`, the 112611 nested §4E). If an arm elevated the process but its section was truncated
+(panic / link drop), the elevation would be seen only as an ambiguous `ERROR`.
+
+- **Added** (`lab/watch_unlock_oracle.sh`): a second `run_cmd "id"` after the three kern-write-shaped `race` arms and
+  before the panic-prone closed-path 112477 arms — labelled `id (post-kern-write-arms: independent end-state uid
+  check)`. It reads INFO (`uid=501`) when clean and HIT (`uid=0 observed`) on elevation, so an elevation produced by
+  *any* preceding attack arm is confirmed even if that arm's report was cut off, and a later `iosclirace` panic cannot
+  cost it. `id` is a trivial `getuid`, so it adds no panic risk and ~0.1 s.
+- **Verified:** a 15-section synthetic built from the watcher's exact headers (two `id` sections) adjudicates to
+  `missing=0`, `HIT=0`, `no primitive marker; standing verdict stands`; forcing the post-check line to
+  `uid=0(root) …` flips that section to `HIT (uid=0 observed)`, `HIT=2`, `PRIMITIVE CLAIMED`. Updated
+  `test_battery_includes_the_designed_kern_write_path` to pin the post-check's position (after `race 6 2 maphold`,
+  before `iosclirace`). `WatcherBatteryCoverageTests` 8, `test_scanner_tooling` 88 tests green; full local
+  `unittest` set (`ALL UNIT TESTS PASSED`).
+
+Battery order is now `id, uname, portcount, uid0, ipc1race 20 4, ave ntl-exact, dnnotify 20 4, iokmap 20 4, 112611,
+race 8 2 noCopyDrain 16 384, race 6 2 pressureios, race 6 2 maphold, id (post-check), iosclirace secs=12 …,
+iosclirace secs=8 … double`. Watcher restarted on a consistent copy after the edit — pid **68338** (480m from 05:45 →
+~13:45).
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), and not on the LAN either
+(`discover --timeout 12` → `no SPBYHelper SSH endpoint found`). Standing verdict unchanged: no kernel read, no
+kernel write, no uid 0.
