@@ -1,0 +1,65 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+krwprep — kernel-memory readiness (diagnostic only)
+  target proof: CLOSED until a controlled address change is observed
+  kread backend: NONE
+  kwrite backend: NONE
+race — §4C/§6 campaign on-device (iterations 1, rounds 1, mode noCopyDrain)
+  trace file: /private/var/mobile/Containers/Data/Application/29BDB0A1-FED9-44CF-B2D7-F73193ECDE9D/tmp/race_debug.log
+  noCopyDrain: free-list pre-hold then munmap+spray (see docs/NEXT_DEVICE_SESSION.md H1)
+  fire path: metal-blit-agx — preflight OK (formation noCopyDrain)
+  🧠 exploit core: 1 trials × 1 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-di…
+     formation[1]: src-post: released(unmapped)
+     formation[2]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-di…
+     formation[3]: src-post: released(unmapped)
+     formation[4]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-di…
+     formation[5]: src-post: released(unmapped)
+     formation[6]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-di…
+     formation[7]: src-post: released(unmapped)
+     formation totals: groom 8, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (1 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=1.0830008250195533e-06s duration=0.2024724579987378s
+     — per-trial log @ delta=0.05 (1 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.05500945800122281s duration=0.22155120800016448s
+     — per-trial log @ delta=0.1 (1 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.1050083749996702s duration=0.26330454200069653s
+     delta=0.0: hits=0/1 verdicts(canary=1 fault=0 pte=0)
+     delta=0.05: hits=0/1 verdicts(canary=1 fault=0 pte=0)
+     delta=0.1: hits=0/1 verdicts(canary=1 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+  formation: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | src-post: released(unmapped)
+  formation totals: groom-observed 8/8; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/29BDB0A1-FED9-44CF-B2D7-F73193ECDE9D/tmp/race_debug.log):
+     2026-11-11T03:21:10.329Z noCopy: spray=512 ptZone=8MB
+     2026-11-11T03:21:10.378Z freeGroom done: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-11T03:21:10.435Z fireRead: blit2 begin
+     2026-11-11T03:21:10.438Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T03:21:10.438Z fireRead: blit2 ok
+     2026-11-11T03:21:10.439Z fireRead: getBytes ok len=16384
+     2026-11-11T03:21:10.439Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-11T03:21:10.440Z fireRead: src-post released(unmapped)
+     2026-11-11T03:21:10.440Z §4D pages: canary=1 structured=0 other=0 of 1
+     2026-11-11T03:21:10.454Z capture begin mode=noCopyDrain
+     2026-11-11T03:21:10.455Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T03:21:10.455Z capture done (prime blit ok)
+     2026-11-11T03:21:10.456Z freeGroom begin
+     2026-11-11T03:21:10.562Z noCopyDrain: pre-hold=1536MB held
+     2026-11-11T03:21:10.563Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-11T03:21:10.564Z noCopy: spray=512 ptZone=8MB
+     2026-11-11T03:21:10.606Z freeGroom done: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-11T03:21:10.713Z fireRead: blit2 begin
+     2026-11-11T03:21:10.715Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T03:21:10.716Z fireRead: blit2 ok
+     2026-11-11T03:21:10.716Z fireRead: getBytes ok len=16384
+     2026-11-11T03:21:10.717Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-11T03:21:10.717Z fireRead: src-post released(unmapped)
+     2026-11-11T03:21:10.718Z §4D pages: canary=1 structured=0 other=0 of 1
+  report json (2579 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":1,"iterations_per_round":1,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688],"rounds":1,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":1,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":1,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":1,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":1,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":1,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":1,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.0830008250195533e-06,"trial":1,"trial_duration":0.20247245799873781,"trial_in_round":0,"ts_capture":8278.8708637500004,"ts_fire":8279.0672090410008,"ts_groom":8279.0672079579999,"ts_readback":8279.0733362079991,"verdict":"canary"}],"delta=0.1":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.1050083749996702,"trial":1,"trial_duration":0.26330454200069653,"trial_in_round":0,"ts_capture":8279.3287379159992,"ts_fire":8279.5845108329995,"ts_groom":8279.4795024579998,"ts_readback":8279.5920424579999,"verdict":"canary"}],"delta=0.05":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055009458001222811,"trial":1,"trial_duration":0.22155120800016448,"trial_in_round":0,"ts_capture":8279.0923072080004,"ts_fire":8279.3069608330006,"ts_groom":8279.2519513749994,"ts_readback":8279.3138584160006,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 0.738s
+race verdict: survival or KERN_SUCCESS is not kread/kwrite

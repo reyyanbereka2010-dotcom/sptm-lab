@@ -1,0 +1,22 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+krwprep — kernel-memory readiness (diagnostic only)
+  target proof: CLOSED until a controlled address change is observed
+  kread backend: NONE
+  kwrite backend: NONE
+race mode: targeted ipc1 producer race (resource-heavy)
+ipc1race — K-IPC1 entry-table grow race → request-table OOB index
+  target A/24A446 oracle: panic PC in 0xfffffff00a214000-0xfffffff00a216000
+  fixed  B/24B119 oracle: brk @ desc 0xc7bddc/0xc7bdc8/0xc7bdb4/0xc7bda0
+  a surviving process with normal kr means the producer was NOT hit
+  seeded live pool=64
+  table_size=1024 in_use=299 headroom=725 → start burst=853 (ratcheted per round)
+  run: TIMEOUT (10s cap, workers stopped)
+  entry-table grows completed=40 rounds=360 final_size=34133
+  alloc: ok=64 fail=0
+  notify: register_ok=5273927 cancel_ok=5273927
+  sparm: arm_rounds=9736 {0x10000004:9736}
+  kern_return histogram (5283663 notify calls):
+    kr=0 count=5283663
+  survived=yes  (no kernel abort observed this run)
+  note: a hit is a panic/brk, not a userspace kr; rerun `ipc3snap` for context
+race verdict: survival or KERN_SUCCESS is not kread/kwrite
