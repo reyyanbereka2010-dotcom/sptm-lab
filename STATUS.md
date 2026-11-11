@@ -12248,3 +12248,24 @@ No code change is warranted at any site: the naive superset can only ever *add* 
 one place that matters (`ipc_port_request_table_scan`) the extra flags land on non-fingerprint-gated functions that
 are filtered out before printing. This closes the base-register / substring-match defect class across the scanner
 set. Device still `unavailable` (watcher pid 45187).
+
+**§291.41 — pre-index write-back class across the remaining trackers: result-neutral negatives [N].**
+Companion to §291.38 (the one place the class changed a reported row — `iosurface_purge_gate`). Swept every other
+tool that reads a memory operand's displacement, to confirm the class does not silently alter their output. The
+class is large in the image (171,041 pre-index memory ops; 42,709 reuse their base within 8 insns; 3,157 use an
+argument register x0–x7 as the pre-index base), but a defect only exists where a tracker carries a base *offset*
+across instructions — a per-instruction reader sees the literal `disp`, which **is** the correct effective offset
+for that instruction (write-back applies only afterward):
+
+| tracker | how displacement is used | exposure | result |
+|---|---|---|---|
+| `handler_scan.py:116` | `disp = mem.mem.disp` for one instruction (`base=="x2"` arg reads) | literal disp is correct per-insn | no change |
+| `ioctl_audit.py` / `dcp_vtable_audit.py` / `openable_idxstore.py` | indexed stores, per-instruction operand read | n/a | no change |
+| `uc_size_audit.py` | arg-offset tracker `st[dst]=(tag, o0+imm)`, cross-insn | real target `IOSurface 0xfffffff008077620` → **total candidates: 0** | no change |
+| `uc_flow_audit.py` | same `(tag, off)` model; re-scanned clean | ANE/IOSurface runs clean (recorded) | no change |
+| `vamap.py` (`adrp_add_refs`) | adrp page value carried cross-insn; 915 pre-index ops whose base was an adrp-tracked reg | **no in-repo consumer** (self + comment only) | latent, no result |
+| `fn_adjudicate.py` / `classify_tables.py` | arg-reg window reads, per-instruction | tracked arg regs | no change |
+
+No code change is warranted: the only consumer that *reports* a base-offset across a pre-index write-back was
+`iosurface_purge_gate` (§291.38, fixed), and its own regression tests pin the correction. Device still
+`unavailable` (watcher pid 45187).
