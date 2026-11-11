@@ -125,7 +125,22 @@ def split_sections(text):
 
 
 def classify(body, label=""):
-    """Return (status, detail, evidence) for one section body."""
+    """Return (status, detail, evidence) for one section body.
+
+    HIT rules run *before* the transport / unknown-command checks. A primitive
+    marker is evidence the moment it is received, so a link that drops mid-arm
+    (leaving `structured=3` and `Connection reset by peer` in the same section)
+    must not be reduced to a bare `ERROR` that the verdict reports as "battery
+    did not run to completion" -- that would silently discard the hit. A body
+    with no HIT marker is still read as ERROR when it carries a transport
+    failure or an unknown-command reply, so a dead link cannot masquerade as a
+    fact dump (no transport string matches a HIT rule).
+    """
+    for rx, desc in HIT_RULES:
+        m = rx.search(body)
+        if m:
+            return "HIT", desc, m.group(0)[:160]
+
     m = TRANSPORT_RE.search(body)
     if m:
         return "ERROR", "transport failure; arm did not run", m.group(0)[:160]
@@ -134,11 +149,6 @@ def classify(body, label=""):
     if m:
         return ("ERROR", "helper does not implement this command; arm did not run",
                 m.group(0)[:160])
-
-    for rx, desc in HIT_RULES:
-        m = rx.search(body)
-        if m:
-            return "HIT", desc, m.group(0)[:160]
 
     m = DOUBLE_CLOSE_RE.search(body)
     if m:

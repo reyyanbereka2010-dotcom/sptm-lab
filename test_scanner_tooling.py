@@ -942,6 +942,20 @@ class BatteryVerdictTests(unittest.TestCase):
         self.assertEqual(rep["sections"][0]["status"], "ERROR")
         self.assertNotIn("standing verdict stands", m.render(rep))
 
+    def test_hit_survives_a_mid_arm_transport_drop(self):
+        # A primitive marker is evidence the moment it arrives. If the link
+        # drops after the helper printed it, the section holds both the marker
+        # and a transport string; it must read HIT, not ERROR (which the verdict
+        # reports as "did not run to completion" and would discard the hit).
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "     §4D pages: canary=1 structured=3 other=0 of 4\n"
+             "ssh: command timed out")))
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+        self.assertEqual(rep["hits"], 1)
+        self.assertIn("PRIMITIVE CLAIMED", m.render(rep))
+
     def test_map_ok_nonzero_is_notable_not_hit(self):
         m = _load("battery_verdict")
         rep = m.adjudicate(self._log(
