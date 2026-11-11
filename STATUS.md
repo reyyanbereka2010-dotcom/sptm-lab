@@ -12851,3 +12851,29 @@ Three follow-ups from the §291.65/§291.67 changes, all negative:
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.69 — adjudicator could mask a received primitive when the link dropped mid-arm; HIT rules now run first
+[O, FIXED].**
+`battery_verdict.classify()` checked `TRANSPORT_RE` and `UNKNOWN_CMD_RE` **before** `HIT_RULES`. That order is
+correct for keeping a dead link from reading as a fact dump, but wrong for the case it shadowed: if an arm printed a
+primitive marker and the SSH channel dropped before clean closure, the section body held **both** the marker and a
+transport string, and `classify` returned `ERROR` — so `structured=3`/`pte_structured=true` would be reported as
+"battery did not run to completion; no evidence either way" and the hit discarded. That is the exact false-negative
+the tool exists to prevent, and it matters now because the `race` arm can panic the device (§291.65), which is a
+plausible way for a primitive-bearing section to be cut short.
+
+- **Fix:** evaluate `HIT_RULES` first, then the transport / unknown-command checks. A body with no HIT marker still
+  reads `ERROR` on a transport failure or an unknown-command reply — no `TRANSPORT_RE`/`UNKNOWN_CMD_RE` string matches
+  any HIT rule (verified: `kex_exchange… Connection reset by peer`, `ssh: command timed out`,
+  `builtin: unknown command '…'`), so a dead link cannot become a false HIT.
+- **Verified:** compound `§4D pages: canary=1 structured=3` + `ssh: command timed out` → `HIT (structural PTE bytes
+  in readback)` and `render` says `PRIMITIVE CLAIMED`; pure `kex_exchange…` → `ERROR`; `builtin: unknown command` →
+  `ERROR`. Added `test_hit_survives_a_mid_arm_transport_drop`; `BatteryVerdictTests` 14, `test_scanner_tooling` 87
+  tests green.
+
+Also confirmed while checking the arm's parameters: `race 8 2 noCopyDrain 16 384` parses as `widePages=16`,
+`sprayZones=384` → `bufferLen = 16×16 KB = 256 KB`, `churnSprays = min(384, 768) = 384`, so the arm honors the
+documented H1 config (the 768-zone VA ceiling is not hit) — no defect.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
