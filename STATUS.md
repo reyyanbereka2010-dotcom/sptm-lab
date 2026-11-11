@@ -12494,3 +12494,34 @@ consumer side.
 - No path fabricates a success value; no code changed.
 
 Device still physically absent (`ioreg` Apple-USB count 0, `Device State: unavailable`, watcher pid 45187).
+
+**§291.53 — the 112477 churn never drove its own claimed consumer; notify arm added [O].**
+Reading `cmdIOSCliRace` against its own comment exposed a coverage gap in the primary lead:
+
+- The sel17 branch hammers async sel-17 registrations while `ioClose` tears the client down, and the comment names the
+  win condition as "the next surface op (notify-all-walk → consume-B → worker `0x9c66018`) dereferences the freed
+  client at `[client+0xd8]` / `[client+0x108]`".
+- But the stormers in that same function only call `IOSurfaceCreate` / `IOSurfaceGetID` / `IOSurfaceGetBaseAddress` /
+  `IOSurfaceLookup`. **No notify path is ever driven**, so the stated consumer of a surviving stale node is not
+  exercised by the arm.
+
+Fix without touching the race code: run the existing bounded private notify probe immediately after the churn
+(commit `552d952`), so any registration node that survived the close is walked while it is still in the shared ctx
+list:
+
+```
+iosclirace secs=12 churn=2 storm=4 sel17=24
+iosnotify rounds=64 spray=48 workers=2
+```
+
+`cmdIOSNotify` is self-contained (own receive port, own surfaces, rounds ≤ 256, workers ≤ 4, public IOSurface API) and
+is exactly the `IOSurfaceClientSetSurfaceNotify` / `RemoveSurfaceNotify` path. A clean result is **not** a negative:
+nothing proves it reaches the exact stale node, so the arm is labelled as a walk driver, not an oracle.
+
+Also reordered the cheap deterministic `uid0` ahead of `ipc1race`, so a panic in any race arm can no longer cost the
+standing-verdict check. Battery order is now: id, uname, portcount, uid0, ipc1race, iosclirace-sel17, iosnotify,
+iosclirace-double, ave-ntl-exact, dnnotify, iokmap, 112611.
+
+`sh -n` clean; `WatcherBatteryCoverageTests` pins the new arm and the ordering (uid0 < ipc1race < sel17 < iosnotify <
+double < ave < dnnotify < iokmap < 112611). 77 tests green. Device still `unavailable` (`Last Connection 02:03:00`,
+watcher pid 45187).
