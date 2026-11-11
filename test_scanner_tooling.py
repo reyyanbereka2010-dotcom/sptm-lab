@@ -321,6 +321,31 @@ class BlindedBoundLoadTests(unittest.TestCase):
             ["cas R, R, [R]", "cmp R, R", "b.hs #0xA"]), 0)
 
 
+class BlindedCompareTests(unittest.TestCase):
+    """blinded_scan's compare predicate must accept the conditional chained forms.
+
+    The ANE shape is a bound load feeding an arithmetic compare.  The conditional
+    counterparts `ccmp`/`ccmn` (`cmp a,b; ccmp a,c,#2,hi; b.hi` is a two-sided
+    bounds check) belong to the same family and were omitted, so 2 rows / 3
+    triples were lost on the fixed scan set.  The logical flag-setters
+    (`tst`/`ands`/`bics`) are deliberately excluded: they test bits, which is the
+    flag-gate shape `triage_bitguards` separates from bounds checks.
+    """
+
+    def test_conditional_compares_count(self):
+        b = _load("blinded_scan")
+        self.assertEqual(b.count_triples(
+            ["ldr R, [R, #0xA]", "ccmp R, R, #0xA, hi", "b.hi #0xA"]), 1)
+        self.assertEqual(b.count_triples(
+            ["ldr R, [R, #0xA]", "ccmn R, R, #0xA, eq", "b.eq #0xA"]), 1)
+
+    def test_bit_test_flag_setters_do_not_count(self):
+        b = _load("blinded_scan")
+        for cmp_ in ("tst R, R", "ands R, R, R", "bics R, R, R"):
+            self.assertEqual(b.count_triples(
+                ["ldr R, [R, #0xA]", cmp_, "b.hs #0xA"]), 0, cmp_)
+
+
 class MemBoundCmpTests(unittest.TestCase):
     """memcmp_guards must detect the *encodable* memory-loaded-bound shape.
 

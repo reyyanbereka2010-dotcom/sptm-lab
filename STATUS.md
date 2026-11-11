@@ -11956,3 +11956,15 @@ kexts with `ANYGUARD` replaced by a union including those four conditions, then 
 sets against the shipped fixed-dir JSONs: **0 candidates added, 0 removed**. No fix between 24A446 and
 24B119 introduces a `b.mi`/`b.pl`/`b.vs`/`b.vc`-only guard, so the omission loses nothing on this
 corpus. Recorded as a negative audit; `kext_delta_scan.py` left unchanged.
+
+**§291.26 — blinded_scan compare predicate: conditional `ccmp`/`ccmn` were a real FN [F].**
+`blinded_scan.CMP` was `^(cmp|subs|cmn)`, so an ANE-shaped check whose comparison is a *conditional*
+compare (`cmp a,b; ccmp a,c,#2,hi; b.hi` is the two-sided bounds idiom) produced no triple. Measured
+the defensible broadening — add `ccmp`/`ccmn` only — over the fixed scan set: **2 rows change triple
+count, +3 triples** (kernel capture total 299 → 302; `com.apple.kernel 0xfffffff00a2ecac0` 4→6,
+`0xfffffff00a5726ac` 1→2). The *other* arithmetic-set-flag forms are deliberately excluded: a
+fuller broadening also matched `tst` (42), `bics` (9) and `ands` (5) triples, but those are *bit-tests*
+— the flag-gate shape `triage_bitguards` exists to separate from bounds checks — so admitting them
+would conflate the two classes (measured: 34 rows / +63 triples that are mostly flag-gates). The
+predicate is now `^(cmp|subs|cmn|ccmp|ccmn)`. Corpus scorecard unchanged (`blinded_scan` 0/5 — it
+ranks guards). `test_scanner_tooling.py` → **43 tests** (adds `BlindedCompareTests`).

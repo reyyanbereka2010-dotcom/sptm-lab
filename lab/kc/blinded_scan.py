@@ -30,15 +30,19 @@ B_PATH = "lab/kc/kernel-24B119.decompressed"
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 BR = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)\b|^cbnz|^cbz|^tbz|^tbnz")
 # A bound can be 16/32/64-bit, so any load width counts, and the comparison can
-# be `cmp`, `subs` or `cmn`.  Bound-load membership must accept *every* plain
-# load form.  Successive hand lists (`ldr`; then a slightly longer alternation)
-# each omitted real families -- `ldp` (pair), `ldrsb` (signed byte), the
-# unscaled `ldurb`/`ldurh`, and the acquire loads (`ldarb`/`ldapr`/`ldapur`) --
-# so ANE-shaped checks whose bound came from those forms produced no triple.
-# Membership is therefore derived from `isa_mnem`, minus the atomic
-# read-modify-write family: `ldadd`/`cas`/`swp` both read and write and do not
-# load a static bound, so they are not bound loads.
-CMP = re.compile(r"^(cmp|subs|cmn)\b")
+# be `cmp`, `subs`, `cmn` or their conditional chained forms `ccmp`/`ccmn`
+# (`cmp a,b; ccmp a,c,#2,hi; b.hi` is a two-sided bounds check).  The logical
+# flag-setters (`tst`/`ands`/`bics`) are deliberately *not* compares: they test
+# bits, which is the flag-gate shape `triage_bitguards` separates from bounds
+# checks, so admitting them would conflate the two classes.  Bound-load
+# membership must accept *every* plain load form.  Successive hand lists (`ldr`;
+# then a slightly longer alternation) each omitted real families -- `ldp` (pair),
+# `ldrsb` (signed byte), the unscaled `ldurb`/`ldurh`, and the acquire loads
+# (`ldarb`/`ldapr`/`ldapur`) -- so ANE-shaped checks whose bound came from those
+# forms produced no triple.  Membership is therefore derived from `isa_mnem`,
+# minus the atomic read-modify-write family: `ldadd`/`cas`/`swp` both read and
+# write and do not load a static bound, so they are not bound loads.
+CMP = re.compile(r"^(cmp|subs|cmn|ccmp|ccmn)\b")
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 # A register-indexed store in a *blinded* stream: every `x`/`w` register is
 # folded to `R`, so an indexed address has a bare `R` as its second operand
