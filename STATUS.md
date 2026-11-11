@@ -13221,3 +13221,24 @@ after `race 6 2 maphold` and before the closed-path arms). The write-path covera
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
 (480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.82 — evidence-ordering observation: the two panic-oracle 84495 arms precede the three `race` (kern-rw) arms [N, observation; no change].**
+
+Audited the battery's arm order against its stated principle ("panic-prone/closed-path arms ordered last", `watch_unlock_oracle.sh`). The
+two CVE-2026-84495 arms are *explicitly* panic-oracle arms — the watcher comment says "Their oracle is a *kernel panic*, not a return
+code: a hit reboots the phone" — yet they run at positions 7-8 of 15, while the three `race` arms (the repo's only designed kern-write
+path, §291.75, i.e. the **primary objective's** evidence) run at positions 10-12, after them. So a 84495 panic-hit reboots the phone
+before the `race` arms run and the battery never exercises the kern-write path that session.
+
+- **Why this is NOT a false clean:** if the 84495 arm panics, the SSH link drops and that arm reads `ERROR`; every later arm (including
+  the `race` arms) is absent, so `battery_verdict.py` reports "battery did not run to completion; no evidence either way" — it never
+  implies the write path was tested clean. So the adjudicator is already conservative here; the cost is lost device time, not a wrong
+  verdict.
+- **Risk is low:** the 84495 probes already ran heavier on-device (`dnnotify 180 8` / `iokmap 5 2`,
+  `results/run_84495_summary.md`) and returned clean ("HIT84495: no"), so the battery's lighter `20 4` is unlikely to panic.
+- **Not changed here:** the arm order is the operator's explicit plan (Status §291 next-move order), and reordering changes *which
+  evidence a session collects* — a judgment call, not a defect. Recorded as a recommendation only: if the primary goal is the kern rw,
+  running the three `race` arms before the two 84495 arms would guarantee the write-path evidence survives a 84495 panic.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
+(480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
