@@ -12089,3 +12089,23 @@ stay under the 131072 per-process port cap, and `3..<nthreads` is guarded so the
 trap. (Cosmetic-only: worker-1's `namedFail` counter actually counts rounds, and the worker comment says
 "two workers" where three always run — neither affects a reported result.) Device still `unavailable`
 (last connection 02:03); watcher pid 39196 armed, battery not yet run.
+
+**§291.33 — spby_remote discovery reported the Mac itself as the device [F].**
+`discover()` seeded its candidate list with the host's own LAN address: `local_subnets()` skipped only the
+literal `127.0.0.1`, so every private `/24` of this Mac expanded to include the Mac's own IP. A local
+forwarder binds `*:PORT` — `lsof` shows `iproxy ... TCP *:2224 (LISTEN)` — so `_port_open` of the host's own
+address *succeeds against the local iproxy*. Observed directly: `discover --timeout 10` printed
+`192.0.2.10`, which is this Mac's own `inet` (`192.0.2.10/24`), and `_port_open("192.0.2.10", 2224)` returned
+`True` while the device was `unavailable`. Consequences: `discover` reports the Mac as the device and caches
+it as `last_ip`; `wait` returns `up: <mac>:2224` **immediately with no device attached**; `run` without
+`--host`, and every consumer of the cache (`lab/run_ipc_site2.sh`, `lab/decmpfs_push.py`'s `R.discover()`),
+targets the Mac. A stale cache written before the fix holds `192.0.2.10` (the Mac).
+Fixed: `local_addresses()` now returns `(subnets, addresses)` where `addresses` is every address the host
+owns (loopback included) and the loopback `127.0.0.0/24` is kept out of `subnets` (every host of that net
+would probe as open); the candidate builder is factored into a pure `discovery_candidates(state_ip, nets,
+own)` that drops any own address, and `main()` ignores a *cached* address that is one of the host's own
+(explicit `--host` is still honoured, so the watcher's `--host 127.0.0.1` path is unchanged). After the fix
+`discover(10)` returns `[]` on this host; candidates now start at `192.0.2.1` with `192.0.2.10` and
+`127.0.0.1` removed. Regression test `test_spby_remote.py` (5 tests: own-address exclusion, cached-own
+rejection, cached-non-own kept first, loopback net not expanded, and the end-to-end `discover` returns `[]`
+when only the Mac's own IP answers).

@@ -102,35 +102,62 @@ def _port_open(ip, port=PORT, t=0.5):
         s.close()
 
 
-def local_subnets():
-    """/24s of this Mac's private v4 addresses, from ifconfig."""
-    nets = set()
+def local_addresses():
+    """(subnets, addresses) for this Mac's own private v4 interfaces.
+
+    `addresses` is every address the host itself owns, from `ifconfig` --
+    including loopback.  Discovery must exclude them: a local forwarder
+    (`iproxy`) binds `*:PORT`, so a TCP probe of the host's *own* LAN address
+    succeeds and the Mac looks like a device.  The loopback /24 is kept out of
+    `subnets` for the same reason (every 127.0.0.0/24 host would probe as open),
+    but 127.0.0.1 stays in `addresses` so an explicit `--host 127.0.0.1` still
+    works while a *cached* 127.0.0.1 is rejected.
+    """
+    nets, addrs = set(), set()
     try:
         txt = subprocess.run(["ifconfig"], capture_output=True, text=True,
                              timeout=5).stdout
     except Exception:
-        return []
+        return [], set()
     for line in txt.splitlines():
         line = line.strip()
-        if line.startswith("inet ") and "127.0.0.1" not in line:
-            addr = line.split()[1].split("/")[0]
-            try:
-                ip = ipaddress.ip_address(addr)
-                if ip.is_private:
-                    nets.add(str(ipaddress.ip_network(f"{addr}/24", strict=False)))
-            except ValueError:
-                pass
-    return sorted(nets)
+        if not line.startswith("inet "):
+            continue
+        addr = line.split()[1].split("/")[0]
+        try:
+            ip = ipaddress.ip_address(addr)
+        except ValueError:
+            continue
+        if ip.is_loopback:
+            addrs.add(addr)
+        elif ip.is_private:
+            addrs.add(addr)
+            nets.add(str(ipaddress.ip_network(f"{addr}/24", strict=False)))
+    return sorted(nets), addrs
+
+
+def local_subnets():
+    """/24s of this Mac's private v4 addresses, from ifconfig."""
+    return local_addresses()[0]
+
+
+def discovery_candidates(state_ip, nets, own):
+    """Discovery candidates: the cached IP plus every host of `nets`, minus the
+    host's own addresses (`own`).  Pure so it can be regression-tested."""
+    cands = []
+    if state_ip and state_ip not in own:
+        cands.append(state_ip)
+    for net in nets:
+        cands += [str(h) for h in ipaddress.ip_network(net).hosts()
+                  if str(h) not in own]
+    return list(dict.fromkeys(cands))
 
 
 def discover(timeout=8.0):
     st = load_state()
-    cands, found = [], []
-    if st.get("last_ip"):
-        cands.append(st["last_ip"])
-    for net in local_subnets():
-        cands += [str(h) for h in ipaddress.ip_network(net).hosts()]
-    cands = list(dict.fromkeys(cands))
+    nets, own = local_addresses()
+    cands = discovery_candidates(st.get("last_ip"), nets, own)
+    found = []
 
     def probe(ip):
         return ip if _port_open(ip) else None
@@ -177,7 +204,15 @@ def main():
     ap.add_argument("--timeout", type=float, default=8.0)
     a = ap.parse_args()
 
-    ip = a.host or load_state().get("last_ip")
+    ip = a.host
+    if not ip:
+        cached = load_state().get("last_ip")
+        # A cached entry equal to one of this Mac's own addresses is poison
+        # (see `local_addresses`): a stale cache written before the fix may
+        # hold the host's own LAN IP, and probing it would "succeed" against
+        # the local iproxy.  Fall through to discovery instead.
+        if cached and cached not in local_addresses()[1]:
+            ip = cached
 
     if a.action == "discover":
         found = discover(a.timeout)
