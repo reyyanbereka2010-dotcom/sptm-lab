@@ -13423,3 +13423,11 @@ Regression: `./venv/bin/python test_scanner_tooling.py` → `Ran 97 tests`, `OK`
 Source state: `JBApp/McastRace.swift` is a new untracked file; `JBApp/SSHServer.swift` and `SPBYHelper.xcodeproj/project.pbxproj` carry pre-existing tracked edits (plus the new dispatch/project refs in the working tree) and are left unstaged. Only this STATUS section, the new probe, the result note, and the new logs are committed.
 
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+## 295 — 84495 shared-candidate audit: dnnotify and IOSKMapper excluded; exact site unresolved (2026-11-11)
+
+`results/cve_2026_84495_attribution_audit_2026-11-11.md`.
+
+The two rows previously retained as plausible 84495 candidates are now excluded by source comparison. `_ipc_port_dnnotify` (`0xfffffff00a215e24→0xfffffff00a255f04`) has identical `ipc_port_dnnotify()` source from XNU 12377.1.9 through 12377.121.6; its binary loop reshaping is explained by the generated `KALLOC_ARRAY_TYPE_DECL` iterator after `kalloc.h` gained `__builtin_assume(addr != NULL)`, i.e. compiler/codegen hardening rather than a source-level UAF fix. `IOSKMapper::free` (`0xfffffff00aa064c4→0xfffffff00aa4ab1c`) is also source-identical across the 27.0-era and 27.2 XNU tags; the only IOSkywalk source change is `vmf_guard_object_optout = true` in the mapping allocation path, unrelated to ownership.
+
+All 17 shared iOS/macOS rows are thereby accounted for as dnnotify codegen, IOSkywalk mapping configuration, NAT64/flow/packet work, ptmx/select, mbuf checksum bounds, VM/COW, or other non-84495 changes. The exact 84495 function remains unresolved among stripped/identity-poor iOS rows. No app-reachable trigger, kernel read/write, uid 0, or jailbreak is established.
