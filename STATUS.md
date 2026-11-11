@@ -11228,3 +11228,33 @@ superset; now `legacy-not-covered(expect 0)`.
 
 `isa_mnem` self-test passes; `mnem_census.py`, `audit_mnem_sets.py` run clean on both images. The verdict
 is unchanged: **no kernel read/write, no `uid=0`.**
+
+## 284 — MiPhone kernel-R/W primitive probes re-run: all krwprep gates + 16 race fire paths null (2026-11-10)
+
+Ran the updated kernel-read/write primitive probes on the live MiPhone (iPhone14,6 / A15, build **24A446**,
+iOS 27.0.1, `xnu-13432.2.10~2/RELEASE_ARM64_T8110`) over the USB `usbmuxd` path (`iproxy 2224`,
+`iproxy 5350`). Full report: `results/krw_probe_2026-11-10/krw_primitive_probes_miphone_2026-11-10.md`;
+raw output in the same directory. `192.0.2.10` is this Mac's own LAN IP, not the phone.
+
+**Coverage ("all of them").** `krwprep status | leak 3 | race ipc 30 4 | race ipc1 10 2 | race sptm … |
+all`; `uid0`; `tryroot`; host `lab/kread_probe.py` against the SPTM `:5350` channel; and
+`krwprep race sptm 1 1 <mode>` for **all 16** fire paths — AVE (`classic purgeable volatile poolflush
+pref`), metal-blit-agx (`metal pressure pressureios noCopy noCopyDrain maphold iosurface`), DCP
+(`dcp dcp-register`), scaler (`scaler iosurfacc`).
+
+**Result — null, and fail-closed.** Every gate reported `kread backend: NONE` / `kwrite backend: NONE`;
+leak `stable-same-offset=0`; all four race clients preflight-OK with `hardware_measurement: true`,
+`hits=0`, `§4D 0 structured page(s)`. Where a trial was named `pte` it carried `pte_structured=false` and
+the tool itself flagged it as **not a hit** — no shadow-cache artifact was promoted. `uid0`/`tryroot`:
+`setuid/seteuid/setreuid(0)` → `EPERM`, `task_for_pid` `kr=0x5`, `host_get_special_port` `kr=0x10000003`,
+uid stays `501`. `lab/kread_probe.py` hit the `KernelRWBackend` boundary correctly: the TXM gate returned
+`0xe0000002` (`ERR_NO_KERNEL_PRIMITIVE`) and **no value was promoted to a kread**. Verdict unchanged: **no
+kernel read, no kernel write, no credential change, no `uid=0`.** A null here is not proof of absence — the
+SPTM gate is unimplemented and the DMA campaign lacks the PA/DART-handle leak its own
+`separate_primitive_required` field names.
+
+**Operational finding.** At session start the app's SSH server accepted TCP but reset every handshake
+(`kex_exchange_identification: read: Connection reset by peer`) — consistent with the §170 app-side FD
+exhaustion (fix built, not deployed). Terminating and relaunching `VTDraw` via `devicectl` restored
+service; the SSH channel must be restarted after heavy campaigns (or the FD fix deployed) before a long
+run can complete in one pass.
