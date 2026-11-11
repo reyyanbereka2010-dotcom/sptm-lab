@@ -1035,6 +1035,36 @@ class BatteryVerdictTests(unittest.TestCase):
         self.assertEqual(rep["hits"], 1)
         self.assertIn("PRIMITIVE CLAIMED", m.render(rep))
 
+    def test_arm_refusal_reads_error_not_clean(self):
+        # A DMA preflight failure means the arm never exercised its path. That
+        # must not be reported as a clean "standing verdict stands": the `race`
+        # kern-write arm could refuse and the battery would still imply the
+        # write path was tested. Reads ERROR, like a transport failure.
+        m = _load("battery_verdict")
+        for body in (
+            "race — §4C/§6 campaign on-device (iterations 8, rounds 2, mode noCopyDrain)\n"
+            "  REFUSED: real DMA preflight failed — no MTLDevice\n"
+            "  (no stub AppDmaClient fallback; fix client or mode)",
+            "jrace — §4B/§4E JPEG campaign (iterations 4, rounds 2, mode dontneed-dst)\n"
+            "  preflight failed: Fault(reason: \"JPEG session start refused\")",
+            "race — §4C/§6 campaign on-device\n  core failed: fireRead aborted",
+        ):
+            rep = m.adjudicate(self._log(("race 8 2 noCopyDrain 16 384", body)))
+            self.assertEqual(rep["sections"][0]["status"], "ERROR", body[:40])
+            self.assertEqual(rep["hits"], 0)
+            self.assertIn("did not run to completion", m.render(rep))
+
+    def test_preflight_ok_is_not_error(self):
+        # The success wording (`preflight OK`) must not trip the refusal rule.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("race 8 2 noCopyDrain 16 384",
+             "  fire path: metal-blit-agx — preflight OK (formation noCopyDrain)\n"
+             "     §4D pages: canary=1 structured=0 other=0 of 1\n"
+             "   §4E: no hits yet — write path armed")))
+        self.assertEqual(rep["sections"][0]["status"], "NEGATIVE")
+        self.assertIn("standing verdict stands", m.render(rep))
+
     def test_map_ok_nonzero_is_notable_not_hit(self):
         m = _load("battery_verdict")
         rep = m.adjudicate(self._log(

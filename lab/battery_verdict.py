@@ -89,6 +89,18 @@ TRANSPORT_RE = re.compile(
 # NO-VERDICT and the run would be reported as a clean "standing verdict stands".
 UNKNOWN_CMD_RE = re.compile(r"unknown command '", re.I)
 
+# An arm can refuse to run: a DMA preflight failure returns
+# `REFUSED: real DMA preflight failed — …` (or `preflight failed: …`), and a
+# mid-campaign throw prints `core failed: …`. Either way the arm never exercised
+# its path, so it is NOT a clean negative. Without this rule such a section reads
+# NO-VERDICT (which does not affect the verdict) and the run is reported as a
+# clean "standing verdict stands" -- i.e. the `race` kern-write arm could fail
+# preflight and the battery would still imply the write path was tested clean.
+# Treated like a transport failure: the battery did not run to completion.
+ARM_REFUSED_RE = re.compile(
+    r"REFUSED:\s*real DMA preflight failed|preflight failed:|core failed:",
+    re.I)
+
 NEGATIVE_RULES = [
     re.compile(r"survived=yes"),
     re.compile(r"survived:\s*no panic"),
@@ -165,6 +177,11 @@ def classify(body, label=""):
     m = UNKNOWN_CMD_RE.search(body)
     if m:
         return ("ERROR", "helper does not implement this command; arm did not run",
+                m.group(0)[:160])
+
+    m = ARM_REFUSED_RE.search(body)
+    if m:
+        return ("ERROR", "arm refused to run; path not exercised",
                 m.group(0)[:160])
 
     m = DOUBLE_CLOSE_RE.search(body)
