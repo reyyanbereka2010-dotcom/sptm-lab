@@ -12877,3 +12877,23 @@ documented H1 config (the 768-zone VA ceiling is not hit) — no defect.
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.70 — adjudicator re-read every prior run in the accumulating log; a stale HIT leaked into a clean run
+[O, FIXED].**
+The watcher appends each battery run *and* its verdict to one log (`{ … } >> "$LOG"`, then
+`battery_verdict.py "$LOG" >> "$LOG"`), and restarts are normal (`pid 39196 → 60387 → 63892` today). The
+adjudicator read the whole file, so a second run's verdict folded in the first run's `--- arm ---` sections.
+
+- **Proof:** a synthetic two-run log — run 1 with `§4D pages: … structured=4` (hit), run 2 clean — adjudicated to
+  **`HIT=1 … verdict: PRIMITIVE CLAIMED`**, i.e. a clean run reported a primitive because an earlier run had one.
+  Reachable in practice: any device session after a watcher restart, or any manual `battery_verdict.py <log>` on the
+  accumulated session log.
+- **Fix:** `latest_run(text)` slices to the text after the last `==== oracle run …` banner; `adjudicate()` calls it
+  first. Markerless input (unit tests, ad-hoc logs) is returned unchanged, so nothing else shifts. The watcher's own
+  line-194 invocation is unaffected (its last marker is the current run's).
+- **Verified:** the two-run log now reads `HIT=0 … NEGATIVE (§4E: no hits yet)`; a single-run `structured=4` log still
+  reads `HIT (structural PTE bytes in readback)`; added `test_only_the_latest_run_is_adjudicated`.
+  `BatteryVerdictTests` 15, `test_scanner_tooling` 88 tests green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
