@@ -12213,3 +12213,20 @@ the census complete: both the literal `str/strb/str wzr,[..,#0xf0]` clears and t
 to `IOSurfacePurgeGateTests` (+3: the pre-index pair reports `+0xf0`; a rewritten base drops the shift
 so the trailing `[x21,#-8]` is not an FP; and the real scan contains the `0x9c613dc` row). Suite now 57.
 Device still `unavailable`.
+
+**§291.39 — `candidate_matrix` row-count drift (doc 426 vs current 425) resolved as intended re-pairing, not a lost fix [N].**
+`results/cve_2026_84495_candidate_matrix_2026-11-10.md` states 426 changed rows (73 `A==fix`), while the
+current eval capture `results/scanner_eval_2026-11-10_fixed/candidate_matrix.json` has 425 rows (72
+`A==fix`). Diffing the two (`lab/tmp_work/candidate_matrix.json`, the pre-fix Nov 10 13:00 run, against
+the capture): exactly **1** old-only row and **21** differing common rows. The old-only row is
+`(0xfffffff00a22ece0, 0xfffffff00a26ee88)` = `_i_coal_jetsam_get_taskrole` (A **46** insns) paired with a
+**3**-insn B stub — not a same-function pair, so its removal is a pairing improvement, not a dropped fix.
+Of the 21 differing rows, **6** are the documented `bound_flip` class changes (`unknown`/`codegen` →
+`bounds`: `0xa32ca84`, `0xa33bd80`, `0xa4c7cb8`, `0xa5bb958`, `0xa7b9148`, `0xa7b9394`), and the other 15
+are `why`/size differences from boundary re-pairing (e.g. `0xa3d66b0` now `3437→3438` net **+1** vs the
+old `2851→2928` net +77; `0xa74c534` A now 17 insns vs old 13; several callee-name reorderings such as
+`_strnlen`→`_if_functional_type`), i.e. better-balanced pairings rather than regressions. The dated
+snapshot's substantive conclusion is unchanged in the current triage: the plausible leads remain
+`__ZN10IOSKMapper4freeEv` and `_ipc_port_dnnotify`, no kernel primitive is localized, and the capture
+regenerates byte-identical from the committed tool (§291.35). No code change; the 2026-11-10 report is a
+point-in-time artifact that predates the `bound_flip` fix.
