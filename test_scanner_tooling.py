@@ -513,5 +513,78 @@ class GuardClassifyWindowTests(unittest.TestCase):
             self.assertFalse(g._is_store_w(s), s)
 
 
+class WsAIndirectImageTests(unittest.TestCase):
+    """wsA_indirect's NumPy VA arithmetic and truncating disassembler.
+
+    Two defects in the committed HEAD of lab/kc/wsA_indirect.py:
+
+    * `build_graph` computed ``va + sel.astype(np.int64) * 4`` where `va` is a
+      kernel VA above INT64_MAX.  NumPy coerces the Python int to C long and
+      raises ``OverflowError: Python int too large to convert to C long`` on the
+      first ``__text`` region, so the tool produced no graph at all.  The fix
+      keeps the PC arithmetic unsigned and converts at the graph boundary.
+    * `Func.__init__` disassembled with ``MD.disasm``, which stops at the first
+      undecodable word and silently drops the rest of the function -- 233 of the
+      20,878 ``com.apple.kernel`` functions lose instructions this way.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.w = _load("wsA_indirect")
+
+    def test_build_graph_survives_kernel_va_arithmetic(self):
+        img = self.w.Image(str(KERNEL))
+        edges, raw = self.w.build_graph(img)   # raised OverflowError before fix
+        self.assertGreater(raw, 0)
+        self.assertTrue(edges)
+
+    def test_disasm_all_does_not_truncate_at_undecodable_word(self):
+        import capstone
+        img = self.w.Image(str(KERNEL))
+        md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
+        md.detail = True
+        fn = 0xFFFFFFF00A1F4210      # 91 insns via disasm_all, 8 via disasm
+        code = img.rd(fn, img.end_of(fn) - fn)
+        n_all = sum(1 for _ in self.w.disasm_all(md, code, fn))
+        n_bare = sum(1 for _ in md.disasm(code, fn))
+        self.assertGreater(n_all, n_bare)
+
+
+class WsAMovImmediateNegativeTests(unittest.TestCase):
+    """A plain ``mov Xd, #imm`` must resolve to `unknown`, not to an immediate.
+
+    capstone folds ``movz``/``movn`` into ``mov``, so the ``m in ("movz",
+    "movn")`` branch in `resolve` is dead and those instructions currently reach
+    the generic `unknown` fallback.  Broadening the branch to match ``mov #imm``
+    (the obvious "fix") was measured to be a *regression*: the classifier maps a
+    resolved immediate to ``imm_target`` and reports the immediate itself as a
+    branch target, so 529 null-object PAC-dispatch sites (``mov xN, #0`` used as
+    a load base, e.g. ``ldr x16,[x21]; ldr x8,[x16,#0x28]!; blraa x8,x16``) flip
+    from ``unknown`` to ``imm_target`` with target ``0x0`` / PAC-tag garbage --
+    exactly 0 of them a real in-image target.  This pins the branch as dead.
+    """
+
+    def test_mov_immediate_is_not_resolved_to_an_immediate(self):
+        m = _load("wsA_indirect")
+        import capstone
+        import struct
+
+        class _Stub:
+            def __init__(self, code, base):
+                self.code, self.base = code, base
+
+            def end_of(self, fn):
+                return self.base + len(self.code)
+
+            def rd(self, fn, n):
+                return self.code[:n]
+
+        code = struct.pack("<II", 0xD2800015, 0xD503201F)  # mov x21,#0 ; nop
+        f = m.Func(_Stub(code, 0x1000), 0x1000)
+        r = f.resolve(capstone.arm64.ARM64_REG_X21, 1)
+        self.assertEqual(r[0], "unknown")
+        self.assertNotEqual(r[0], "imm")
+
+
 if __name__ == "__main__":
     unittest.main()

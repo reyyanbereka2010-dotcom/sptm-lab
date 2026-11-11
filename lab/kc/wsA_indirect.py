@@ -51,6 +51,8 @@ Usage
   wsA_indirect.py [--image PATH] [--json OUT] [--show-sites] [--show-sinks]
                   [--follow-depth N] [--limit N]
 """
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import bisect
 import collections
@@ -240,8 +242,12 @@ def build_graph(img):
             continue
         imm = (sub[sel] & np.uint32(0x03FFFFFF)).astype(np.int64)
         imm = np.where(imm & 0x02000000, imm - 0x04000000, imm)
-        pcs = va + sel.astype(np.int64) * 4
-        tgts = pcs + (imm << 2)
+        # Kernel VAs are above INT64_MAX.  Adding a Python VA to a signed
+        # NumPy array makes NumPy coerce the VA to C long and raises
+        # OverflowError before any graph is produced.  Keep the PC arithmetic
+        # unsigned, then use Python ints at the graph boundary.
+        pcs = np.uint64(va) + sel.astype(np.uint64) * np.uint64(4)
+        tgts = pcs + (imm.astype(np.int64) << 2).astype(np.uint64)
         for pc, tgt in zip(pcs.tolist(), tgts.tolist()):
             if not img.in_text(tgt):
                 continue
@@ -372,7 +378,7 @@ class Func:
         self.img = img
         self.fn = fn
         self.end = img.end_of(fn)
-        self.ins = list(MD.disasm(img.rd(fn, self.end - fn), fn))
+        self.ins = list(disasm_all(MD, img.rd(fn, self.end - fn), fn))
         self.defs = collections.defaultdict(list)
         for i, ins in enumerate(self.ins):
             for r in writes(ins):

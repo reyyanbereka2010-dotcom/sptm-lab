@@ -11968,3 +11968,35 @@ fuller broadening also matched `tst` (42), `bics` (9) and `ands` (5) triples, bu
 would conflate the two classes (measured: 34 rows / +63 triples that are mostly flag-gates). The
 predicate is now `^(cmp|subs|cmn|ccmp|ccmn)`. Corpus scorecard unchanged (`blinded_scan` 0/5 — it
 ranks guards). `test_scanner_tooling.py` → **43 tests** (adds `BlindedCompareTests`).
+
+**§291.27 — wsA_indirect build_graph VA arithmetic: hard blocker fixed [F].**
+`wsA_indirect.build_graph` computed branch targets as `pcs = va + sel.astype(np.int64) * 4`
+where `va` is a kernel VA above `INT64_MAX` (`0xfffffff0_...`). NumPy coerces the Python int to a C
+long and raises `OverflowError: Python int too large to convert to C long` on the *first* `__text`
+region, so the committed HEAD produced **no graph at all** (verified: `git show HEAD:...wsA_indirect.py`
+exits rc=1 with that traceback). Fixed by keeping the PC arithmetic unsigned
+(`np.uint64(va) + sel.astype(np.uint64) * np.uint64(4)`, and the sign-extended displacement applied in
+uint64) and converting with `.tolist()` at the graph boundary. After the fix the tool runs (~17 s) and
+yields `direct_closure=9141`, `total_closure=12983`. Also in the same working tree: `Func.__init__`
+now disassembles via `disasm_all` instead of `md.disasm`, which stops at the first undecodable word and
+silently drops the rest of the function — **233** of the 20,878 `com.apple.kernel` functions lose
+instructions that way (e.g. `0xfffffff00a1f4210`: `disasm_all`=91 insns, `md.disasm`=8). Regenerated
+output verified identical to the `md.disasm` variant on the closure/site/target counts, so the
+`disasm_all` change is truncation-hardening, not a results change. `test_scanner_tooling.py` → **46
+tests** (adds `WsAIndirectImageTests`).
+
+**§291.28 — wsA_indirect `movz`/`movn` branch broadening is a negative audit [O, no change].**
+`resolve` handles materialized immediates with `if m in ("movz", "movn"): return ("imm",
+self._mov_imm(d))`, but capstone never emits `movz`/`movn` — it folds them to `mov` with the immediate
+in the operand (`mov x0, #1`, `mov x0, #-1`; mnemonic census: `movz`=0/`movn`=0 in both kernels), so
+the branch is dead and every `mov xN, #imm` reaches the generic `unknown` fallback. Broadening it to
+`m == "mov" and ops[1].type == IMM` was measured (baseline vs fixed, ~17 s each) to be a
+**false-positive generator**, not a fix: **529 sites flip `unknown` → `imm_target`**, `total_closure`
+12983→12986, but the "targets" are all garbage — 524 resolve to `0x0`, 4 to `0xcda1`, 1 to
+`0xffffffffffffffff`; only 1 value is even in kernel-VA range and it is `-1`, i.e. **0 real in-image
+targets**. The flipped sites are the null-object PAC-dispatch shape:
+`mov x21, #0; ldr x16, [x21]; ldr x8, [x16, #0x28]!; blraa x8, x16` — the immediate is a *load base*
+selected by the `tbnz` null guard, not a branch target, and the classifier's `k == "imm"` arm
+unconditionally reports `targets=[root[1]]`. The dead branch is therefore correct as-is; recorded as a
+negative audit with a pinning test (`WsAMovImmediateNegativeTests` asserts a plain `mov xN, #imm`
+resolves to `unknown`), `wsA_indirect.py` left unchanged.
