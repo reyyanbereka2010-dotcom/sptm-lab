@@ -927,5 +927,74 @@ class BatteryVerdictTests(unittest.TestCase):
         self.assertIn("standing verdict stands", m.render(rep))
 
 
+class ClassifierHitPathTests(unittest.TestCase):
+    """`classify_84495_crash.py` has only ever seen negatives in-repo.
+
+    A broken hit path would read a real 84495 panic as `no-candidate-range` —
+    a silent false negative, the worst failure mode for the device oracle. These
+    tests synthesise panic reports that land in each static range and pin the
+    verdict + precedence.
+    """
+
+    SLIDE = 0x3E24C000
+    # Minimal stand-in: in-range addresses never reach func_index, and the
+    # outside-core case only needs an empty function map.
+    INDEX = {"meta": {"text_lo": 0xFFFFFFF007004000,
+                      "text_hi": 0xFFFFFFF00B000000,
+                      "kernel_a": "24A446", "kernel_b": "24B119"},
+             "a": {}, "b": {}}
+
+    def _classify(self, static_pc):
+        import tempfile
+        m = _load("classify_84495_crash")
+        rt = static_pc + self.SLIDE
+        text = (
+            '{"bug_type":"210","os_version":"iPhone OS 27.0.1 (24A446)",'
+            '"timestamp":"t"}\n{\n'
+            '  "panicString" : "panic(cpu 0 caller 0x%x): cb\\n'
+            'KernelCache slide: 0x%x\\nKernelCache base: 0x%x\\n'
+            'at pc 0x%x\\ncaller 0x%x\\n",\n'
+            '  "product" : "iPhone14,6"\n}\n'
+            % (rt, self.SLIDE, static_pc, rt, rt))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "synth.ips"
+            p.write_text(text)
+            return m.classify_file(self.INDEX, str(p))
+
+    def test_h1_pc_is_a_84495_hit(self):
+        lo = 0xFFFFFFF00A215E24
+        rec = self._classify(lo + 0x1C)
+        self.assertEqual(rec["verdict"], "HIT-84495")
+        self.assertEqual(rec["hit"], "_ipc_port_dnnotify")
+
+    def test_h2_pc_is_a_84495_hit(self):
+        lo = 0xFFFFFFF00AA064C4
+        rec = self._classify(lo + 0x40)
+        self.assertEqual(rec["verdict"], "HIT-84495")
+        self.assertEqual(rec["hit"], "IOSKMapper::free")
+
+    def test_112507_band_wins_its_own_label(self):
+        rec = self._classify(0xFFFFFFF00A21482C + 0x10)
+        self.assertEqual(rec["verdict"], "112507-class")
+
+    def test_112477_null_lock_frame(self):
+        rec = self._classify(0xFFFFFFF00A24A014)
+        self.assertEqual(rec["verdict"], "112477-class")
+
+    def test_outside_core_text_is_not_a_hit(self):
+        rec = self._classify(0xFFFFFFF001000000)
+        self.assertEqual(rec["verdict"], "no-candidate-range")
+
+    def test_missing_slide_is_unparseable(self):
+        import tempfile
+        m = _load("classify_84495_crash")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "noslide.ips"
+            p.write_text('{\n  "panicString" : "panic(cpu 0): x\\n",\n'
+                         '  "product" : "iPhone14,6"\n}\n')
+            rec = m.classify_file(self.INDEX, str(p))
+        self.assertEqual(rec["verdict"], "unparseable")
+
+
 if __name__ == "__main__":
     unittest.main()
