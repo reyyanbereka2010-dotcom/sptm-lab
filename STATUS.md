@@ -11733,3 +11733,14 @@ bound (`ldr/ldur/ldrh/ldrb/ldrsw wReg,[..]`) feeding an added compare within 4 i
 set the tool now emits candidates (e.g. kernel `0xa20b788`: `ldrh w9,[x24,#0x3a]; cmp w8,w9; b.hs`),
 where before it emitted none. `test_scanner_tooling.py` → 23 tests (ANE-shape detected; register
 compare not flagged; the unencodable bracket form not matched; out-of-window load dropped).
+
+**§291.12 — blinded_scan check-triple predicate had a narrow-mnemonic FN [O].**
+`lab/kc/blinded_scan.py` ranks candidates by the ANE-shape "check triple": an added bound load, an
+added compare, an added conditional branch. Its predicate accepted only `ldr` and `cmp`, so a check
+whose bound is `ldrh`/`ldrb`/`ldrsw`/`ldur` (a 16/32-bit size is commonly 16-bit) or whose comparison
+is `subs`/`cmn` produced **no** triple. Broadening the load set to `ldr|ldur|ldrh|ldrb|ldrsw|ldrsh|
+ldursb|ldursh` and the compare to `cmp|subs|cmn` (with the load still required to carry a memory
+operand) recovers **+27** candidates over the fixed scan set (198 → 225) — a result-changing recall
+fix. The triple detection was factored into `count_triples(added)` so it is unit-testable;
+`test_scanner_tooling.py` → 25 tests (broadened forms count; a missing branch or a compare with no
+bound load does not).

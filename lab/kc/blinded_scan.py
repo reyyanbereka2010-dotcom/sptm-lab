@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Rank delta candidates by newly-gained bounds-check triples, with register
+names blinded so linker/register-allocation churn does not hide structural
+changes. A "check triple" is a maximal run containing an added bound load
+(`ldr`/`ldur`/`ldrh`/`ldrb`/`ldrsw` of `[R, #imm]`) plus an added compare
+(`cmp`/`subs`/`cmn`) plus an added conditional branch -- the ANE-fix shape.
+
+Optionally also reports whether a register-indexed access follows the check.
+
+Usage:
+  blinded_scan.py [--json F ...] [--min-ratio 0.6] [--kext SUBSTR] [--limit 80]
+"""
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
+import argparse
+import difflib
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import capstone  # noqa: E402
+import kcfileset as KF  # noqa: E402
+import funcstarts  # noqa: E402
+
+A_PATH = "lab/kc/kernel-24A446.decompressed"
+B_PATH = "lab/kc/kernel-24B119.decompressed"
+BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
+BR = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)\b|^cbnz|^cbz|^tbz|^tbnz")
+# A bound can be 16/32/64-bit, so any load width counts, and the comparison can
+# be `cmp`, `subs` or `cmn`.  The original predicate accepted only `ldr` and
+# `cmp`, dropping ANE-shaped checks whose bound is `ldrh`/`ldrsw`/`ldur` or whose
+# comparison is `subs`/`cmn`.
+LD = re.compile(r"^(ldr|ldur|ldrh|ldrb|ldrsw|ldrsh|ldursb|ldursh)\b")
+CMP = re.compile(r"^(cmp|subs|cmn)\b")
+MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+
+
+def kext(data, name):
+    for fo, vm, nm in KF.fileset_entries(data):
+        if nm == name:
+            return KF.Kext(data, fo, vm, nm)
+    return None
+
+
+def blind(s):
+    s = re.sub(r"\b[wx]\d+\b", "R", s)
+    return BIGHEX.sub("0xA", s).strip()
+
+
+def count_triples(added):
+    """Count ANE-shaped check triples in a blinded added-instruction list.
+
+    A triple is a bound load (`ldr`/`ldur`/`ldrh`/`ldrb`/`ldrsw` of a memory
+    operand) followed within 3 instructions by a compare (`cmp`/`subs`/`cmn`)
+    and then within 3 more by a conditional branch.
+    """
+    n = 0
+    i = 0
+    while i < len(added):
+        if LD.match(added[i]) and "[" in added[i]:
+            for k in range(i + 1, min(i + 4, len(added))):
+                if CMP.match(added[k]) and "," in added[k]:
+                    for m in range(k + 1, min(k + 4, len(added))):
+                        if BR.match(added[m]):
+                            n += 1
+                            break
+                    break
+        i += 1
+    return n
+
+
+def funcs(K):
+    txt = None
+    for seg, sect, a, sz, fo in K.sections:
+        if sect == "__text":
+            txt = (a, sz, fo)
+            break
+    if not txt:
+        return {}
+    tva, tsz, tfo = txt
+    _, _, starts = funcstarts.decode(K.data, K.name)
+    starts = sorted(set(starts))
+    out = {}
+    for i, st in enumerate(starts):
+        en = starts[i + 1] if i + 1 < len(starts) else tva + tsz
+        if en <= st or st < tva or en > tva + tsz:
+            continue
+        out[st] = [blind(f"{x.mnemonic} {x.op_str}") for x in
+                   disasm_all(MD, K.data[tfo + (st - tva): tfo + (en - tva)], st)]
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="append", default=None)
+    ap.add_argument("--min-ratio", type=float, default=0.6)
+    ap.add_argument("--kext", default=None)
+    ap.add_argument("--limit", type=int, default=80)
+    args = ap.parse_args(argv)
+    jsons = args.json or ["lab/kc/kext_delta_scan.json",
+                          "lab/kc/kext_delta_scan_kernel.json"]
+    da = open(A_PATH, "rb").read()
+    db = open(B_PATH, "rb").read()
+    cache = {}
+    rows = []
+    for jp in jsons:
+        if not os.path.exists(jp):
+            continue
+        rep = json.load(open(jp))
+        for nm, v in rep.items():
+            if args.kext and args.kext not in nm:
+                continue
+            cands = [c for c in v["cand"] if c["nA"] and c["nB"]
+                     and 0.4 <= c["nA"] / c["nB"] <= 2.5]
+            if not cands:
+                continue
+            if nm not in cache:
+                cache[nm] = (funcs(kext(da, nm)), funcs(kext(db, nm)))
+            fa, fb = cache[nm]
+            for c in cands:
+                ia = fa.get(int(c["a_va"], 16))
+                ib = fb.get(int(c["b_va"], 16))
+                if not ia or not ib:
+                    continue
+                sm = difflib.SequenceMatcher(None, ia, ib, autojunk=False)
+                ratio = sm.ratio()
+                if ratio < args.min_ratio:
+                    continue
+                added = []
+                for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                    if tag in ("insert", "replace"):
+                        added += ib[j1:j2]
+                # find check triples: bound-load ... cmp ... branch
+                triples = count_triples(added)
+                idx_store = any(re.search(r"^(str|stp|stur)\s+R,\s*\[R,\s*R", s) for s in added)
+                if triples:
+                    rows.append((triples, ratio, nm, c, added, idx_store))
+    rows.sort(key=lambda r: (-r[0], -r[1]))
+    for triples, ratio, nm, c, added, idx_store in rows[:args.limit]:
+        print(f"\n### [{nm}] A {c['a_va']} -> B {c['b_va']}  triples={triples} "
+              f"ratio_blind={ratio:.3f} idx_store_added={idx_store}")
+        for s in added:
+            print(f"      + {s}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

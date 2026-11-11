@@ -238,6 +238,28 @@ class GuardStoreIdxTests(unittest.TestCase):
             self.assertFalse(g.STORE_IDX.match(s), s)
 
 
+class BlindedTripleTests(unittest.TestCase):
+    """blinded_scan's ANE-shape triple must accept every bound-load/compare form.
+
+    The original predicate keyed on `ldr` and `cmp` only, so a check whose bound
+    is `ldrh`/`ldrsw`/`ldur` or whose comparison is `subs`/`cmn` produced no
+    triple (recall loss: 27 candidates across the fixed scan set).
+    """
+
+    def test_broadened_load_and_compare_forms_count(self):
+        b = _load("blinded_scan")
+        self.assertEqual(b.count_triples(
+            ["ldrh R, [R, #0xA]", "subs R, R, R", "b.hs #0xA"]), 1)
+        self.assertEqual(b.count_triples(
+            ["ldr R, [R, #0xA]", "cmp R, R", "b.hs #0xA"]), 1)
+
+    def test_missing_branch_or_bound_is_not_a_triple(self):
+        b = _load("blinded_scan")
+        self.assertEqual(b.count_triples(["ldr R, [R, #0xA]", "cmp R, R"]), 0)
+        self.assertEqual(b.count_triples(
+            ["mov R, R", "cmp R, R", "b.hs #0xA"]), 0)
+
+
 class MemBoundCmpTests(unittest.TestCase):
     """memcmp_guards must detect the *encodable* memory-loaded-bound shape.
 
