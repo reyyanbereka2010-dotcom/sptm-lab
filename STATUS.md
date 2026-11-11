@@ -12756,3 +12756,37 @@ Also re-confirmed the `iosclirace` parser accepts the battery's exact tokens (`c
 `sel17=`, bare `double`) and the `expected_arms`/`missing` logic: `run_cmd "…"` (quoted) matches only the eleven
 battery arms, while the readiness-loop `run_cmd id` (unquoted) is correctly ignored. Device still `unavailable`
 (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling (until ~13:08).
+
+**§291.65 — the battery never ran the repo's only designed kernel-write path; added `race noCopyDrain` + its
+structured/§4E oracle [O, FIXED].**
+Auditing arm coverage against the actual objective (obtain a kern rw) found a functional gap that §291.62's "every
+kernel-shaped lead is in the battery" got wrong:
+
+- **The designed write path was unreachable from the battery.** `race` (§4C formation → §4D per-page readback →
+  §4E DMA write) is the repo's only *designed* kernel-write route, and it was **not** a battery arm. The `112611`
+  arm calls `cmdRace(["12","4","noCopyDrain",…])` only inside the `if r.got_exec` branch — i.e. only if the CoreGraphics
+  callback fires, which it does not on the standing build (`exec=no`). So a normal battery run never exercised the write
+  path at all. The 2026-11-10 on-device race use was a side probe (`race 1 1 noCopyDrain`, `krwprep race sptm 2 1
+  maphold`), and the documented H1 config (`race 8 2 noCopyDrain 16 384`, `docs/NEXT_DEVICE_SESSION.md`) had not been
+  run at that width.
+- **Added the arm** (`lab/watch_unlock_oracle.sh`): `run_cmd "race 8 2 noCopyDrain 16 384"`, placed after `112611`
+  and before the closed-path `iosclirace` 112477 arms, so a panic it might cause costs nothing above it. The transport
+  already handles a multi-word arm (`run_cmd "ipc1race 20 4"` is the same shape).
+- **Added the arm's real oracle to the adjudicator** (`lab/battery_verdict.py`), because otherwise a genuine hit would
+  read NO-VERDICT and the run would report "standing verdict stands" — a false clean. HIT rules: `structured=(?!0)\d+`
+  (the `§4D pages: … structured=M …` structural-page milestone — device wrote PTE bytes into a mapped page, overturning
+  "no kernel read/write") and `pte_structured=true` (per-trial form). NOTABLE: `§4E: … N write(s) fired` (a hostile DMA
+  write fired but the ucred was not in the retyped page — a question, not a root) and `distinct PAs observed` (PA leak).
+  NEGATIVE: `§4E: no hits yet`, `structured=0`.
+
+Verified against the arms' real strings: a clean race section reads `NEGATIVE (§4E: no hits yet)`; `structured=3`
+reads `HIT (structural PTE bytes in readback)`; a `§4E` write without elevation reads `NOTABLE`. `BatteryVerdictTests`
++ `WatcherBatteryCoverageTests` grow to 21 tests (added `test_structural_page_is_a_hit`,
+`test_pte_structured_trial_hit_and_clean`, `test_write_fired_without_elevation_is_notable`,
+`test_battery_includes_the_designed_kern_write_path`); `test_scanner_tooling` 85 tests green.
+
+Because `sh` re-reads a running script, the old watcher (pid 60387) was stopped and relaunched on a consistent copy —
+pid **63892**, 480m from 05:24 → until ~13:24. Battery order is now
+`id, uname, portcount, uid0, ipc1race 20 4, ave ntl-exact, dnnotify 20 4, iokmap 20 4, 112611, race 8 2 noCopyDrain 16 384,
+iosclirace secs=12 …, iosclirace secs=8 … double`. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB
+count 0); standing verdict unchanged.
