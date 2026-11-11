@@ -12790,3 +12790,31 @@ pid **63892**, 480m from 05:24 → until ~13:24. Battery order is now
 `id, uname, portcount, uid0, ipc1race 20 4, ave ntl-exact, dnnotify 20 4, iokmap 20 4, 112611, race 8 2 noCopyDrain 16 384,
 iosclirace secs=12 …, iosclirace secs=8 … double`. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB
 count 0); standing verdict unchanged.
+
+**§291.66 — panic-PC classifier false-attributed any panic holding a mutex to 112477; fixed to faulting-PC-only
+[O, FIXED].**
+`classify_84495_crash.py` turns a panic `.ips` into one of `HIT-84495` / `112507-class` / `112477-class` /
+`no-candidate-range`. It never falsely reports `HIT-84495` (that needs the narrow `_ipc_port_dnnotify` /
+`IOSKMapper::free` ranges), but one of its ranges is a **generic function**: `112477-null-lock` is just
+`lck_mtx_lock` (`0xfffffff00a24a000–0x…a24a02c`). `classify_file` matched `112477-frame` **and**
+`112477-null-lock` against *every* parsed address (pc, caller, lr, and backtrace frames), so any panic that merely
+took a mutex somewhere in its stack was labelled `112477-class`.
+
+This matters now because the battery gained a panic-capable DART/GPU arm (`race noCopyDrain`, §291.65): a DART fault
+that happens to pass through `lck_mtx_lock` would have been mis-read as "the 112477 IOSurface bug fired".
+
+- **Proof:** a synthetic panic with `at pc 0xfffffff048cc7358` (core text, no range) and its only backtrace hit
+  `lr: 0xfffffff048496014` → `0xfffffff00a24a014` (`lck_mtx_lock`) read `VERDICT: 112477-class` before the fix.
+- **Fix:** `112477-frame` entries are specific retaddrs and still match any frame; the `112477-null-lock` range now
+  counts only when `role == "pc"` — which is exactly the real 11-07 panic (its faulting `pc` *is* `lck_mtx_lock`,
+  `far=0x8`). After the fix the synthetic panic reads `no-candidate-range`, and
+  `results/panic_pulls_2026-11-07/panic-full-2026-11-07-185735.ips` still reads `112477-class`.
+- **Latent test defect exposed:** `ClassifierHitPathTests._classify` built its synthetic panicString with a literal
+  `\n` (backslash-n) before `at pc`, and `RE_PC` anchors on `\b`, so `…base: 0x…n` + `at pc` had no boundary — `RE_PC`
+  never matched and the address was parsed via `RE_CALLER` as the **caller** role. `test_112477_null_lock_frame` was
+  therefore testing the caller path while its name said frame. Fixed the builder to emit real newlines (so the tests
+  exercise the `pc` role as intended) and added `test_112477_lck_only_in_backtrace_is_not_112477` for the non-PC case.
+  `ClassifierHitPathTests` 7 tests, `test_scanner_tooling` 86 tests green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
