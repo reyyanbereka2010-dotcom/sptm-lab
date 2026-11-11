@@ -12568,3 +12568,27 @@ iosclirace sel17=24 (closed DoS), iosclirace double (closed DoS)
 
 Standing verdict unchanged and now better evidenced: 112477 has no primitive; no kernel read, no kernel write, no
 uid 0. Device still physically absent (`ioreg` Apple-USB count 0, watcher pid 45187 until ~11:59).
+
+**§291.56 — an unrecognized battery arm read as a clean run; arm→dispatch coverage pinned [O, FIXED].**
+Two related gaps in the adjudication path:
+
+1. **`unknown command` was a silent false clean.** If a battery arm's command word is not implemented by the helper
+   (a rename on either side, a feature removed while the watcher kept the arm), the helper answers
+   `builtin: unknown command '<word>' (try 'help')`. `battery_verdict.classify()` matched none of its rules, so the
+   section read `NO-VERDICT`, and `render()` printed `no primitive marker; standing verdict stands` — i.e. a
+   non-existent arm was reported as evidence of a clean battery. Added an early `UNKNOWN_CMD_RE` rule
+   (`unknown command '` → `ERROR`, "helper does not implement this command; arm did not run") so the run reads
+   `battery did not run to completion; no evidence either way`.
+2. **Nothing tied the shell arms to the helper's dispatch table.** All eleven battery command words
+   (`id`, `uname`, `portcount`, `uid0`, `ipc1race`, `ave`, `dnnotify`, `iokmap`, `112611`, `iosclirace`, and the
+   `iosclirace` sub-arm) were verified by hand against `SSHServer.swift`'s `case "..."` table; the new
+   `test_every_battery_arm_maps_to_a_dispatch_case` parses both files and asserts every `run_cmd "word ..."` has a
+   matching `case "word":`, so a rename fails on the host, not on the phone.
+
+Verified on a synthetic log: a `dnnotify` section containing the unknown-command line now reads
+`dnnotify 20 4  ERROR  helper does not implement this command; arm did not run`, summary
+`ERROR=1 ...`, verdict `battery did not run to completion`. `BatteryVerdictTests` + `WatcherBatteryCoverageTests`
+(the latter now 6 tests) both green; `test_scanner_tooling` 79 tests.
+
+Device still physically absent (`Device State: unavailable`, `Last Connection 02:03:00`, `ioreg` Apple-USB count 0,
+watcher pid 45187 until ~11:59). No new on-device evidence; standing verdict unchanged.
