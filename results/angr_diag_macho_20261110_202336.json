@@ -1,0 +1,148 @@
+{
+ "kind": "macho",
+ "when": "2026-11-10T20:23:36",
+ "path": "/path/to/sptm-lab/sptm_27.0.1.bin",
+ "exists": true,
+ "size_bytes": 1196064,
+ "sha256": "92f1f932d0a5bc8b2c47c2b7764f319f9575a04ccb387cc70c3a4d28a2f196e8",
+ "load": {
+  "loaded": true,
+  "sniff": {
+   "magic": "0xfeedfacf",
+   "kind": "macho64",
+   "cputype": "0x0100000c",
+   "cpusubtype": "0xc0000002",
+   "filetype": 2,
+   "filetype_name": "MH_EXECUTE",
+   "cpu": "arm64e",
+   "n_slices": null,
+   "note": "arm64e: pointer-authentication semantics are not modelled; angr/CLE will treat it as aarch64"
+  },
+  "angr_arch": "AARCH64",
+  "angr_bits": 64,
+  "entry": 18446744005645042568,
+  "pic": true,
+  "backend": "MachO",
+  "segments": 8,
+  "sections": [
+   {
+    "name": "__cstring",
+    "vaddr": 18446744005644404912,
+    "memsize": 85410,
+    "executable": false
+   },
+   {
+    "name": "__const",
+    "vaddr": 18446744005644490336,
+    "memsize": 2676,
+    "executable": false
+   },
+   {
+    "name": "__binname",
+    "vaddr": 18446744005644493012,
+    "memsize": 64,
+    "executable": false
+   },
+   {
+    "name": "__chain_starts",
+    "vaddr": 18446744005644493076,
+    "memsize": 20,
+    "executable": false
+   },
+   {
+    "name": "__const",
+    "vaddr": 18446744005644500992,
+    "memsize": 31472,
+    "executable": false
+   },
+   {
+    "name": "__late_const",
+    "vaddr": 18446744005644533760,
+    "memsize": 460864,
+    "executable": false
+   },
+   {
+    "name": "__text",
+    "vaddr": 18446744005645008896,
+    "memsize": 374704,
+    "executable": true
+   },
+   {
+    "name": "__exc",
+    "vaddr": 18446744005645385728,
+    "memsize": 8192,
+    "executable": true
+   },
+   {
+    "name": "__pinst",
+    "vaddr": 18446744005645402112,
+    "memsize": 12,
+    "executable": false
+   },
+   {
+    "name": "__data",
+    "vaddr": 18446744005645418496,
+    "memsize": 15,
+    "executable": false
+   },
+   {
+    "name": "__auth_ptr",
+    "vaddr": 18446744005645418512,
+    "memsize": 24,
+    "executable": false
+   },
+   {
+    "name": "__bss",
+    "vaddr": 18446744005645418624,
+    "memsize": 24488,
+    "executable": false
+   },
+   {
+    "name": "__common",
+    "vaddr": 18446744005645443136,
+    "memsize": 46216,
+    "executable": false
+   },
+   {
+    "name": "__data",
+    "vaddr": 18446744005645500416,
+    "memsize": 98304,
+    "executable": false
+   }
+  ],
+  "cle_notes": [
+   "ERROR: Binary is not using MH_TWOLEVEL namespacing.This isn't properly implemented yet and will degrade results in unpredictable ways.Please open an issue if you encounter this with a binary you can share",
+   "INFO: Found LC_DYSYMTAB @ 0x6d8",
+   "WARNING: LC_UUID is not handled yet",
+   "WARNING: LC_SOURCE_VERSION is not handled yet",
+   "INFO: Parsing exports",
+   "INFO: Parsing 1 symbols",
+   "INFO: Parsing module init/term function pointers",
+   "INFO: Parsing binding bytecode stream",
+   "INFO: Linking /path/to/sptm-lab/sptm_27.0.1.bin",
+   "INFO: Mapping /path/to/sptm-lab/sptm_27.0.1.bin at 0xfffffff027004000",
+   "INFO: Linking cle##externs",
+   "INFO: Mapping cle##externs at 0x0"
+  ],
+  "symbol_count": 1
+ },
+ "entry": 18446744005645042568,
+ "text_section": {
+  "name": "__text",
+  "base": 18446744005645008896,
+  "bytes_analyzed": 256
+ },
+ "text_cross_check": {
+  "base": 18446744005645008896,
+  "code_len": 256,
+  "capstone_count": 64,
+  "capstone_error": null,
+  "vex_blocks": 4,
+  "vex_instructions": 64,
+  "covered_bytes": 256,
+  "verdict": "AGREE",
+  "first_mismatch": null,
+  "stopped_at": null,
+  "capstone_only_tail": 0
+ }
+}

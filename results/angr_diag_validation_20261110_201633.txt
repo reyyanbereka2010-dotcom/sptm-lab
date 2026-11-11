@@ -1,0 +1,134 @@
+# angr_diag.py validation transcript
+# when: 2026-11-10T20:16:33-06:00
+# interpreter (angr): /Users/USER/angr-lab/.venv/bin/python
+# interpreter (project): ./venv/bin/python
+
+== 1. verify (angr venv) ==
+{
+ "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+ "executable": "/Users/USER/angr-lab/.venv/bin/python",
+ "import_errors": {},
+ "versions": {
+  "angr": "10.0.6",
+  "archinfo": "10.0.6",
+  "pyvex": "10.0.6",
+  "capstone": "5.0.9",
+  "cle": "10.0.6",
+  "claripy": null
+ },
+ "capabilities": {
+  "unicorn_concrete_exec": false
+ },
+ "ok": true
+}
+
+== 2. selftest (blobs + harmless Mach-O + unsupported inputs) ==
+{
+ "ok": true,
+ "blobs": [
+  [
+   "prologue_ret",
+   "AGREE"
+  ],
+  [
+   "adrp_ldr_ret",
+   "AGREE"
+  ],
+  [
+   "stp_ldp_ret",
+   "AGREE"
+  ],
+  [
+   "movz_movk_ret",
+   "AGREE"
+  ],
+  [
+   "alu_straightline",
+   "AGREE"
+  ],
+  [
+   "call_then_nop",
+   "PARTIAL_PREFIX"
+  ]
+ ],
+ "macho": "AARCH64",
+ "unsupported": "CLECompatibilityError",
+ "truncated": "struct.error",
+ "json": "/path/to/sptm-lab/results/angr_diag_selftest_20261110_201635.json",
+ "md": "/path/to/sptm-lab/results/angr_diag_selftest_20261110_201635.md"
+}
+
+== 3. real arm64e executable: sptm_27.0.1.bin ==
+loaded arch=AARCH64 entry=0xfffffff0270a0388 backend=MachO segments=8
+sniff: {"magic": "0xfeedfacf", "kind": "macho64", "cputype": "0x0100000c", "cpusubtype": "0xc0000002", "filetype": 2, "filetype_name": "MH_EXECUTE", "cpu": "arm64e", "n_slices": null, "note": "arm64e: pointer-authentication semantics are not modelled; angr/CLE will treat it as aarch64"}
+text __text @ 0xfffffff027098000: cross-check=AGREE cap=64 vex=64 blocks=4 covered=256B
+
+== 4. unsupported: arm64e kext bundle (MH_KEXT_BUNDLE) ==
+DID NOT LOAD: CLECompatibilityError at angr.Project: Unsupported Mach-O file type: 11. Please open an issue if you need support for this
+  classification: CLE does not support this Mach-O file type; the sniffed type is reported in `sniff.filetype_name`
+  sniff: kind=macho64 filetype=MH_KEXT_BUNDLE cputype=0x0100000c
+  note: arm64e: pointer-authentication semantics are not modelled; angr/CLE will treat it as aarch64
+
+== 5. truncated Mach-O ==
+DID NOT LOAD: struct.error at angr.Project: unpack requires a buffer of 8 bytes
+  classification: malformed or truncated binary header
+  sniff: kind=macho64 filetype=MH_EXECUTE cputype=0x0100000c
+
+== 6. non-Mach-O garbage ==
+DID NOT LOAD: CLECompatibilityError at angr.Project: Unable to find a loader backend for /private/var/folders/pk/svbtr4r914q3cry634c3p_v80000gn/T/opencode/angr_demo/notmacho.bin.  Perhaps try the 'blob' loader?
+  classification: no loader backend recognized the file (not a supported Mach-O/ELF)
+  sniff: kind=unknown filetype=None cputype=None
+  note: not a Mach-O magic (treated as raw blob)
+
+== 7. graceful degradation: project venv (py3.9, no angr) ==
+Python 3.9.6
+{
+ "python": "3.9.6 (default, Aug 17 2026, 12:07:42)  [Clang 21.0.0 (clang-2100.3.34.1)]",
+ "executable": "/path/to/sptm-lab/venv/bin/python",
+ "import_errors": {
+  "angr": "ModuleNotFoundError: No module named 'angr'",
+  "archinfo": "ModuleNotFoundError: No module named 'archinfo'",
+  "pyvex": "ModuleNotFoundError: No module named 'pyvex'"
+ },
+ "versions": {
+  "angr": null,
+  "archinfo": null,
+  "pyvex": null,
+  "capstone": "5.0.9",
+  "cle": null,
+  "claripy": null
+ },
+ "capabilities": {
+  "unicorn_concrete_exec": null
+ },
+ "ok": false
+}
+verify exit=0
+-- bytes (capstone only) --
+base=0x1000  len=12  sha256=1521bf456771e13a
+cross-check: VEX_UNAVAILABLE  capstone=3  pyvex=0  jumpkind=None
+  0x1000  stp    x29, x30, [sp, #-0x10]! 
+  0x1004  mov    x29, sp 
+  0x1008  ret     
+
+[json /dev/null]
+-- blob over real __text (capstone only) --
+base=0x100000328  len=32  sha256=41833893ac6e29d9
+cross-check: VEX_UNAVAILABLE  capstone=8  pyvex=0  jumpkind=None
+  0x100000328  sub    sp, sp, #0x20 
+  0x10000032c  stp    x29, x30, [sp, #0x10] 
+  0x100000330  add    x29, sp, #0x10 
+  0x100000334  stur   wzr, [x29, #-4] 
+  0x100000338  str    wzr, [sp, #8] 
+  0x10000033c  str    wzr, [sp, #4] 
+  0x100000340  b      #0x100000344 
+  0x100000344  ldr    w8, [sp, #4] 
+-- macho (angr missing) --
+DID NOT LOAD: ImportError at import: ModuleNotFoundError: No module named 'angr'
+macho exit=3
+
+== 8. exit codes (unpiped) ==
+project venv verify exit=1  (expect 1: angr missing)
+angr venv verify exit=0  (expect 0)
+angr venv macho(sptm) exit=0  (expect 0)
+angr venv macho(kext) exit=3  (expect 3: did not load)
