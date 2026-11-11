@@ -108,6 +108,19 @@ log "post-install SSH ready=$ready2"
   # runnable standalone here.)
   echo "--- ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value) ---"
   run_cmd "ave ntl-exact"
+  # New tooling arm: the two CVE-2026-84495 lifetime probes target the only two
+  # 24A446 functions that survived the static candidate matrix as `plausible`
+  # (H1 `_ipc_port_dnnotify` [0xfffffff00a215e24,0xfffffff00a215f18),
+  #  H2 `IOSKMapper::free`   [0xfffffff00aa064c4,0xfffffff00aa065fc)).
+  # Their oracle is a *kernel panic*, not a return code: a hit reboots the phone
+  # and drops a `.ips` that `lab/classify_84495_crash.py` maps into a candidate
+  # range. Run them LAST so the deterministic CVE arms above are already logged
+  # if a hit panics the device mid-battery. A clean `survived=yes` is a negative,
+  # not proof the bug is absent. Durations bounded well below the code defaults.
+  echo "--- dnnotify 20 4 (CVE-2026-84495 H1 ipc_port_dnnotify request-table walk) ---"
+  run_cmd "dnnotify 20 4"
+  echo "--- iokmap 20 4 (CVE-2026-84495 H2 IOSKMapper::free teardown race) ---"
+  run_cmd "iokmap 20 4"
 } >> "$LOG" 2>&1
 log "oracle complete; see $LOG"
 exit 0
