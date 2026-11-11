@@ -822,7 +822,15 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         # closed-path 112477 arms so a panic there costs nothing above it.
         text = self.SCRIPT.read_text()
         self.assertIn('run_cmd "race 8 2 noCopyDrain 16 384"', text)
+        # The other two documented §4B reclaim primitives (same §4D oracle) run
+        # with the write path, before the closed-path 112477 arms.
+        self.assertIn('run_cmd "race 6 2 pressureios"', text)
+        self.assertIn('run_cmd "race 6 2 maphold"', text)
         self.assertLess(text.index('run_cmd "race 8 2 noCopyDrain 16 384"'),
+                        text.index('run_cmd "iosclirace secs=12'))
+        self.assertLess(text.index('run_cmd "race 6 2 pressureios"'),
+                        text.index('run_cmd "iosclirace secs=12'))
+        self.assertLess(text.index('run_cmd "race 6 2 maphold"'),
                         text.index('run_cmd "iosclirace secs=12'))
 
     def test_watcher_falls_back_to_lan_when_loopback_forwarder_stalls(self):

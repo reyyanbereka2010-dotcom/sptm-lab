@@ -172,6 +172,17 @@ log "post-install SSH ready=$ready2"
   # not yet run at this width; `structured=0` is the expected negative.
   echo "--- race 8 2 noCopyDrain 16 384 (§4C/§4D/§4E designed DMA TOCTOU write path) ---"
   run_cmd "race 8 2 noCopyDrain 16 384"
+  # H2/H3 are the other documented §4B reclaim primitives with the *same* §4D
+  # oracle (`structured>0`): IOSurface pressure purge (H2) and the wired-surface
+  # maphold reclaim (H3) (docs/NEXT_DEVICE_SESSION.md). Both showed the reclaim
+  # prerequisite on device (`purged=1` / `RECLAIMED`) but only at 1x1 width, so
+  # the wider campaign is new evidence; a reclaim without a structured page is
+  # still `structured=0`/`§4E: no hits yet` and reads NEGATIVE. Kept with the
+  # write path, above the closed-path 112477 arms.
+  echo "--- race 6 2 pressureios (H2 IOSurface pressure purge + stale AGX read) ---"
+  run_cmd "race 6 2 pressureios"
+  echo "--- race 6 2 maphold (H3 wired-surface reclaim + spray) ---"
+  run_cmd "race 6 2 maphold"
   # --- closed-path arms, deliberately last -------------------------------------
   # CVE-2026-112477 is settled as a deterministic kernel-panic invariant, not an
   # R/W primitive: results/iosurface_notify_lifetime_verdict_2026-11-10.md shows
