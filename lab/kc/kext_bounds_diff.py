@@ -10,6 +10,8 @@ Usage:
   kext_bounds_diff.py <kext> [--min-guards N] [--top N] [--show K]
   (expects ./kernel-24A446.decompressed and ./kernel-24B119.decompressed)
 """
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import difflib
 import os
@@ -23,7 +25,9 @@ import kext_func_diff as K  # noqa: E402
 
 A_PATH = "kernel-24A446.decompressed"
 B_PATH = "kernel-24B119.decompressed"
-GUARD = re.compile(r"\b(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz)\b")
+# tbz/tbnz are test-bit-and-branch guards; including cbz/cbnz but not them
+# silently dropped bit-test-only fixes (see STATUS 291 / kext_delta_scan).
+GUARD = re.compile(r"\b(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz|tbz|tbnz)\b")
 
 
 def load(path):
@@ -52,7 +56,7 @@ def _canon(ins):
 def norm(blob, va, sections):
     out = []
     for off, body in K.split_functions(blob):
-        ins = [_canon(i) for i in _MD.disasm(body, va + off)]
+        ins = [_canon(i) for i in disasm_all(_MD, body, va + off)]
         out.append((off, body, ins))
     return out
 

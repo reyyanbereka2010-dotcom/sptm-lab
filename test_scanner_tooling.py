@@ -61,6 +61,18 @@ class GuardRegexFixTests(unittest.TestCase):
             self.assertTrue(m.GUARD.match(s), s)
         self.assertFalse(m.GUARD.match("mov x0, x1"))
 
+    def test_other_guard_detectors_accept_tbz_tbnz(self):
+        # Same defect class as ANYGUARD in the sibling detectors.
+        m = _load("kext_fix_diff")
+        for s in ("tbz w9, #0, 0xA", "tbnz w9, #6, 0xA", "cbz x0, 0xA"):
+            self.assertTrue(m.GUARD.match(s), s)
+        b = _load("kext_bounds_diff")
+        for s in ("tbz w9, #0, 0xA", "b.hi 0xA", "cbnz x0, 0xA"):
+            self.assertTrue(b.GUARD.search(s), s)
+        g = _load("memcmp_guards")
+        for s in ("tbz w9, #0, 0xA", "tbnz w9, #6, 0xA", "b.ls 0xA"):
+            self.assertTrue(g.BR.match(s), s)
+
 
 class IpcScannerFixTests(unittest.TestCase):
     """Defect B: all stride-16 encodings + the writeback fingerprint."""

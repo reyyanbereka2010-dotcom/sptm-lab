@@ -9,6 +9,8 @@ matched pairs whose *fixed* side gained a bounds guard
 
 Usage: kext_fix_diff.py <kext> [--top N] [--min-guards N]
 """
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import os
 import re
@@ -23,7 +25,7 @@ A_PATH = "kernel-24A446.decompressed"
 B_PATH = "kernel-24B119.decompressed"
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{6,}")
-GUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz)\b")
+GUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz|tbz|tbnz)\b")
 
 
 def canon(ins):
@@ -37,7 +39,7 @@ def funcs(data, name):
         va, blob = K.get_section(data, sections, "__TEXT", "__text")
     out = []
     for off, body in K.split_functions(blob):
-        raw = list(MD.disasm(body, va + off))
+        raw = list(disasm_all(MD, body, va + off))
         norm = [canon(i) for i in raw]
         out.append({"off": off, "va": va + off, "norm": norm, "raw": raw})
     return out, va, blob

@@ -11600,3 +11600,12 @@ worker-1 allocate loop (`IpcRace1.run(seconds:threads:) closure #1`), faulting f
 kread/kwrite/uid0. The corrected harness reaches more grow/rescan windows than before but the
 request-table index *producer* is still unpinned (§143.4), so the windows do not yield an
 out-of-range `ie_request`. Device artifact logs in `results/krw_probe_2026-11-10e/`.
+
+**§291.2 — same `tbz`/`tbnz` omission fixed across the rest of the guard-regex family [O].** An
+audit sweep of every guard detector showed the omission was not unique to `kext_delta_scan`:
+`kext_bounds_diff.GUARD`, `kext_fix_diff.GUARD` and `memcmp_guards.BR` all counted
+`cbz`/`cbnz` but not `tbz`/`tbnz` — the same inconsistent FN class. All three now accept
+`tbz`/`tbnz`; `test_scanner_tooling.py` gained a parameterised check (9 tests). (`guard_classify`
+keeps its unsigned-bound-only `UB` deliberately; `blinded_scan`, `guard_store_scan`,
+`fn_band_diff`, `dsc_delta*`, `necp_tlv_stores` already included `tbz`/`tbnz`.) Device locked at
+end of this pass, so no further on-device runs; no panic `.ips` present.
