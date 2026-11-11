@@ -12406,3 +12406,27 @@ Expected in-situ readout after the fix: `bytes_changed=0` (unless CG genuinely w
 iosclirace-double/ave-ntl-exact/dnnotify/iokmap/112611) plus the ordering chain. `sh -n` clean; 61 tests green.
 
 Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187, 480m from 03:59 → until ~11:59).
+
+**§291.49 — stale-install trap closed: bundle was an hour behind the ShadingProbe fix [O, FIXED].**
+mtime audit before the next device window:
+
+- `.../DerivedData/.../VTDraw.app/VTDraw.debug.dylib` was built **03:32:00**.
+- `JBApp/ShadingProbe.c` was fixed at **04:39:18** (§291.45).
+
+So the watcher's "Install the freshly built bundle ... so the campaign tests current sources" comment was false for
+this window: the in-situ 112611 arm would have re-run the *buggy* verifier and reported a fabricated
+`oob_confirmed=1` — exactly the FP just fixed, now misread as a device hit.
+
+- **Rebuilt** with `xcodebuild -scheme SPBYHelper -configuration Debug -sdk iphoneos -destination generic/platform=iOS`
+  → `BUILD SUCCEEDED`, dylib mtime **04:48:35**, `codesign` identifier `com.sptm-lab.SPBYHelper2`
+  (TeamIdentifier `D74384M94C`). All battery-arm strings present in the new dylib
+  (`dnnotify`/`iokmap`/`ntl-exact`/`112611`/`iosclirace`/`double`/`krwprep`).
+- **Guard added** (commit `92bb6a9`): before installing, the watcher now runs
+  `find JBApp -type f \( -name '*.swift' -o -name '*.c' -o -name '*.h' \) -newer "$APP_EXE"` and logs
+  `WARNING: bundle is STALE vs sources` plus each offending path. Verified both ways on the host (clean build →
+  no output; freshly touched temp source inside `JBApp` → listed; cleanup → clean again).
+  `WatcherBatteryCoverageTests.test_watcher_flags_a_stale_bundle` pins the `-newer`/`STALE`/`stale-source` markers.
+
+`test_scanner_tooling` 62 tests, green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
+Battery is now: id, uname, portcount, ipc1race, iosclirace-sel17, uid0, iosclirace-double, ave-ntl-exact,
+dnnotify, iokmap, 112611.
