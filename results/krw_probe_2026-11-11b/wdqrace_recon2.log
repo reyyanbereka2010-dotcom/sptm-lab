@@ -1,0 +1,11 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+wdqrace — p->p_wqptr load/retain race (CVE-2026-112474 candidate)
+  A 24A446 fill_procworkqueue: wq=p_wqptr then workq_lock_try (no lock, no retain)
+  B 24B119 p_wq_lock + os_ref_retain(wq); workq_exit takes the same lock
+  oracle: panic; a clean run means NOT hit
+  flavor=PROC_PIDWORKQUEUEINFO(12) size=16 mode=child seconds=6 threads=4 spawners=1
+  probe self=ok(nthreads=9 run=2 blocked=0 state=0) pid1=errno=1
+  spawned=0 reaped=0 calls=0 ok=0 ebusy=0 esrch=0 eperm=0
+  other=[:] spawnErr=[1: 32742]
+  observed max nthreads=0 run=0 blocked=0 states=[:]
+  uid=501 survived=yes

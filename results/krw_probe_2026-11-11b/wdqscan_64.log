@@ -1,0 +1,5 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+wdqscan — PROC_PIDWORKQUEUEINFO reachability over pid 1...64
+  ok=0 esrch=0 errnoHist=[:] short=[0: 64]
+  okPids=[] epermPids=[]
+  self=ok(nthreads=8 run=2 blocked=0 state=0) uid=501
