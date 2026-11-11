@@ -12818,3 +12818,26 @@ that happens to pass through `lck_mtx_lock` would have been mis-read as "the 112
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.67 — `race` arm runtime fits the SSH cap; JPEG (`jrace`) lead is circular; §4E elevation HIT path verified [N].**
+Closed the open item from §291.65: does `race 8 2 noCopyDrain 16 384` risk exceeding the watcher's transport cap and
+being misread as ERROR ("did not run to completion")?
+
+- **Runtime is bounded well under it.** `run_cmd` → `spby_remote.py run` sets `run_to = max(--timeout, 120) = 120 s`.
+  The arm is `iterations=8, rounds=2` → `iterationsPerRound=4`; `coreRunCampaign` runs **3 deltas** (`[0.0, 0.05,
+  0.1]`) × 8 trials = **24 trials**. Prior on-device `race 1 1 noCopyDrain` reported `wall: 0.738 s` for 3 trials
+  (`results/krw_probe_2026-11-10/race/noCopyDrain.txt`), each `trial_duration` ≈ 0.20–0.26 s including the 1536 MB
+  pre-hold and 512-zone spray. Linear extrapolation ⇒ ~6 s for 24 trials; even a large constant factor stays far
+  under 120 s. **No timeout change and no iteration reduction** — changing either would be result-neutral churn.
+- **The other DMA-oriented live oracle cannot be a battery arm.** `jrace`/`jpeg` (AppleJPEGDriver §4B/§4E campaign)
+  fail-closes *before* any campaign: `jpeg: s8 → 0xe00002bc … delegate NULL / ent-gate bit clear`, i.e. it needs
+  **stage C's 4×`kwrite32` entitlement patch** — the very kern-write primitive we are still trying to obtain
+  (`results/toctou_push_2026-11-04.txt`). Its `bgrace`/`gcprobe` siblings are §4B sub-probes of the same AGX path
+  `race` already exercises. Circular dependency ⇒ correctly not the write-path arm; recorded, no change.
+- **HIT precedence for a genuine race elevation verified.** A real hit prints `§4E: … 🎯 ELEVATED uid=0` (and the
+  follow-up `getuid()==0 after DMA write`), and `HIT_RULES` runs before `NOTABLE_RULES`, so the `\buid\s*=\s*0\b(?!\d)`
+  rule fires first and the `§4E: … N write(s) fired` NOTABLE rule cannot mask it. The `0 write(s) fired` / `uid unchanged`
+  forms are clean; verified `structured=3` → HIT and clean → NEGATIVE in §291.65.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
