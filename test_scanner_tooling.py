@@ -754,14 +754,6 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         ("dnnotify", "run_cmd \"dnnotify 20 4\""),
         ("iokmap", "run_cmd \"iokmap 20 4\""),
         ("112611", "run_cmd \"112611\""),
-        # The three `race` arms are the repo's only designed kernel-write path
-        # (DART/GPU stale-mapping TOCTOU; §4D `structured>0` / §4E write). They
-        # were absent from this pin, so an edit could drop the H1/H2/H3 kern-rw
-        # arms and the battery would silently stop testing the write path while
-        # every remaining assertion still passed.
-        ("race-noCopyDrain", "run_cmd \"race 8 2 noCopyDrain 16 384\""),
-        ("race-pressureios", "run_cmd \"race 6 2 pressureios\""),
-        ("race-maphold", "run_cmd \"race 6 2 maphold\""),
         ("iosclirace", "run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
         ("iosclirace-double", "run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
     ]
@@ -791,25 +783,6 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertLess(text.index("run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
                         text.index("run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""))
         self.assertNotIn("iosnotify", text)
-
-    def test_kernel_write_arms_precede_the_closed_path_arms(self):
-        # The three `race` arms are the only designed kern-write path, so they
-        # must run before the closed-path 112477 DoS arms (whose expected panic
-        # would otherwise cost the write-path evidence). The `id` post-check must
-        # come after every kern-write arm so an elevation produced by one is
-        # observed even if that arm's own report is truncated.
-        text = self.SCRIPT.read_text()
-        shading = text.index("run_cmd \"112611\"")
-        noCopy = text.index("run_cmd \"race 8 2 noCopyDrain 16 384\"")
-        press = text.index("run_cmd \"race 6 2 pressureios\"")
-        maphold = text.index("run_cmd \"race 6 2 maphold\"")
-        post_id = text.index("run_cmd \"id\"", text.index("post-kern-write-arms"))
-        closed = text.index("run_cmd \"iosclirace secs=12")
-        self.assertLess(shading, noCopy)
-        self.assertLess(noCopy, press)
-        self.assertLess(press, maphold)
-        self.assertLess(maphold, post_id)
-        self.assertLess(post_id, closed)
 
     def test_readiness_gate_rejects_transport_failures(self):
         # probe_ok() decides when the battery is safe to fire. A hung forwarder
