@@ -13445,3 +13445,20 @@ Objective continuation: audit the current helper surface and test the strongest 
 **§296.4 — survival evidence [NEGATIVE].** Post-arm command output: `uid=501(mobile) euid=501(mobile) gid=501(mobile)` and `krwprep status` still reports both backends `NONE`. A fresh `systemCrashLogs` pull contained zero files newer than the arm window and no new panic/VTDraw/helper crash record.
 
 Regression status: the previously run scanner suite remains `Ran 97 tests ... OK`; no source changes were made to the helper in this step. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
+
+## 297 — New IOSurface kernel-pointer scanner: 60 selectors, zero candidates on MiPhone (2026-11-11)
+
+Added a bounded `iosscan [seconds] [min_selector] [max_selector]` arm to `JBApp/SSHServer.swift`. It drives the known 24A446 `IOSurfaceRoot` table-A shapes through the existing `ioscall` path with output hex scanning, records kernel-shaped `KPTR` fields, and deliberately performs no dereference or write. A KPTR is candidate-only until provenance and controlled read/write verification succeed.
+
+Build: `xcodebuild ... build` → `BUILD SUCCEEDED`. Installed and launched on MiPhone. Device run `iosscan 45 0 59`:
+
+```
+selectors=0...59 budget=45.0s
+oracle: KPTR is candidate-only; no dereference or write
+answered=60 pointer-candidate-selectors=0
+verdict: no kernel read/write claim; provenance gate remains CLOSED
+```
+
+Several selectors returned `0x0` (`13`, `17`, `19`, `32`, `36`, `40`), but none returned a kernel-shaped pointer; the remaining selectors returned expected `BadArgument`, `Unsupported`, or error codes. Post-run `krwprep status` still reports `target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`, `uid=501`, and own-process `vm_read_overwrite` only. A fresh `systemCrashLogs` pull contained zero files newer than the run window.
+
+The new source is intentionally left unstaged because `JBApp/SSHServer.swift` contains extensive pre-existing operator modifications. The result log and this status entry are the auditable artifacts. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.

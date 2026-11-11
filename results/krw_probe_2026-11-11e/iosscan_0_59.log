@@ -1,0 +1,66 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iosscan — bounded IOSurfaceRoot table-A kernel-pointer scan
+  selectors=0...59 budget=45.0s
+  oracle: KPTR is candidate-only; no dereference or write
+  sel 0 SYNC  sel 0 -> 0xe00002c2 | KPTR 0:
+  sel 1 SYNC  sel 1 -> 0xe00002c2 | KPTR 0:
+  sel 2 SYNC  sel 2 -> 0xe00002c2 | KPTR 0:
+  sel 3 SYNC  sel 3 -> 0xe00002c2 | KPTR 0:
+  sel 4 SYNC  sel 4 -> 0xe00002c2 | KPTR 0:
+  sel 5 SYNC  sel 5 -> 0xe00002c2 | KPTR 0:
+  sel 6 SYNC  sel 6 -> 0xe00002bd | KPTR 0:
+  sel 7 SYNC  sel 7 -> 0xe00002c2 | KPTR 0:
+  sel 8 SYNC  sel 8 -> 0xe00002c2 | KPTR 0:
+  sel 9 SYNC  sel 9 -> 0xe00002c2 | KPTR 0:
+  sel 10 SYNC  sel 10 -> 0xe00002c2 | KPTR 0:
+  sel 11 SYNC  sel 11 -> 0xe00002c2 | KPTR 0:
+  sel 12 SYNC  sel 12 -> 0xe00002c2 | KPTR 0:
+  sel 13 SYNC  sel 13 -> 0x00000000 | KPTR 0:
+  sel 14 SYNC  sel 14 -> 0xe00002c2 | KPTR 0:
+  sel 15 SYNC  sel 15 -> 0xe00002c2 | KPTR 0:
+  sel 16 SYNC  sel 16 -> 0xe00002c2 | KPTR 0:
+  sel 17 ASYNC sel 17 -> 0x00000000 | KPTR 0:
+  sel 18 SYNC  sel 18 -> 0xe00002c2 | KPTR 0:
+  sel 19 SYNC  sel 19 -> 0x00000000 | KPTR 0:
+  sel 20 SYNC  sel 20 -> 0xe00002c2 | KPTR 0:
+  sel 21 SYNC  sel 21 -> 0xe00002c2 | KPTR 0:
+  sel 22 SYNC  sel 22 -> 0xe00002c2 | KPTR 0:
+  sel 23 SYNC  sel 23 -> 0xe00002c2 | KPTR 0:
+  sel 24 SYNC  sel 24 -> 0xe00002c2 | KPTR 0:
+  sel 25 SYNC  sel 25 -> 0xe00002c2 | KPTR 0:
+  sel 26 SYNC  sel 26 -> 0xe00002c2 | KPTR 0:
+  sel 27 SYNC  sel 27 -> 0xe00002c2 | KPTR 0:
+  sel 28 SYNC  sel 28 -> 0xe00002c2 | KPTR 0:
+  sel 29 SYNC  sel 29 -> 0xe00002c2 | KPTR 0:
+  sel 30 SYNC  sel 30 -> 0xe00002c1 | KPTR 0:
+  sel 31 SYNC  sel 31 -> 0xe00002c2 | KPTR 0:
+  sel 32 SYNC  sel 32 -> 0x00000000 | KPTR 0:
+  sel 33 SYNC  sel 33 -> 0xe00002c2 | KPTR 0:
+  sel 34 SYNC  sel 34 -> 0xe00002bf | KPTR 0:
+  sel 35 SYNC  sel 35 -> 0xe00002c2 | KPTR 0:
+  sel 36 SYNC  sel 36 -> 0x00000000 | KPTR 0:
+  sel 37 SYNC  sel 37 -> 0xe00002bf | KPTR 0:
+  sel 38 SYNC  sel 38 -> 0xe00002bf | KPTR 0:
+  sel 39 SYNC  sel 39 -> 0xe00002bf | KPTR 0:
+  sel 40 ASYNC sel 40 -> 0x00000000 | KPTR 0:
+  sel 41 SYNC  sel 41 -> 0xe00002c2 | KPTR 0:
+  sel 42 SYNC  sel 42 -> 0xe00002c2 | KPTR 0:
+  sel 43 SYNC  sel 43 -> 0xe00002c2 | KPTR 0:
+  sel 44 SYNC  sel 44 -> 0xe00002c2 | KPTR 0:
+  sel 45 SYNC  sel 45 -> 0xe00002bf | KPTR 0:
+  sel 46 SYNC  sel 46 -> 0xe00002c2 | KPTR 0:
+  sel 47 SYNC  sel 47 -> 0xe00002c2 | KPTR 0:
+  sel 48 SYNC  sel 48 -> 0xe00002c2 | KPTR 0:
+  sel 49 SYNC  sel 49 -> 0xe00002c2 | KPTR 0:
+  sel 50 SYNC  sel 50 -> 0xe00002c2 | KPTR 0:
+  sel 51 SYNC  sel 51 -> 0xe00002c2 | KPTR 0:
+  sel 52 SYNC  sel 52 -> 0xe00002c2 | KPTR 0:
+  sel 53 SYNC  sel 53 -> 0xe00002c2 | KPTR 0:
+  sel 54 SYNC  sel 54 -> 0xe00002c2 | KPTR 0:
+  sel 55 SYNC  sel 55 -> 0xe00002c2 | KPTR 0:
+  sel 56 SYNC  sel 56 -> 0xe00002c2 | KPTR 0:
+  sel 57 SYNC  sel 57 -> 0xe00002c2 | KPTR 0:
+  sel 58 SYNC  sel 58 -> 0xe00002c2 | KPTR 0:
+  sel 59 SYNC  sel 59 -> 0xe00002c2 | KPTR 0:
+  answered=60 pointer-candidate-selectors=0
+  verdict: no kernel read/write claim; provenance gate remains CLOSED
