@@ -18,9 +18,13 @@ omission with a `startswith("st")` test, which is still blind to the atomic RMW
 writes (`ldadd`, `cas`, `swp`) because their mnemonics begin with `ld`/`cas`/`swp`.
 
 Every ARM64 mnemonic that writes a data memory location is captured by prefix
-`st`, or by one of the atomic-RMW families below.  Nothing else in the A64 ISA
-writes general memory with a mnemonic that avoids those prefixes (`prfm` and the
-cache-maintenance `dc/ic` ops do not carry the value semantics we audit).
+`st`, or by one of the atomic-RMW families below, with one exception that is
+not a mnemonic matter at all: `dc zva, Xt` zeroes a 64-byte block and carries
+no store mnemonic.  `is_store` resolves it from the operand when one is passed,
+and over-approximates to True when it is not (measured: 73 `dc zva` in each of
+24A446 / 24B119, vs 2 `dc civac` + 1 `dc cisw` which are *not* data writes).
+`prfm` prefetches and the remaining cache-maintenance ops carry no data-value
+semantics and are excluded.
 """
 
 ATOMIC_RMW_PREFIXES = (
@@ -54,26 +58,39 @@ def is_pair_memory(mnemonic):
     return mnemonic in _PAIR_MEM_EXACT or mnemonic.startswith("casp")
 
 
-def is_store(mnemonic):
+def is_store(mnemonic, op_str=None):
     """True if the instruction writes a data memory location.
 
     Superset of every historical hand list; measured deltas are reported as
     extra candidate rows, never as removed ones.
+
+    `dc zva` is the one data write in the A64 ISA that carries no store
+    mnemonic: it zeroes a 64-byte block.  Every other `dc` op is cache
+    maintenance, not a data write, so the operand decides.  Pass `op_str` when
+    it is available (`dc` is then resolved exactly); without it the answer is
+    over-approximated to True, which is the safe direction for an audit (a
+    scanner may over-report a write, never miss one).
     """
+    if mnemonic == "dc":
+        if op_str is None:
+            return True
+        return op_str.replace(" ", "").startswith("zva")
     return mnemonic.startswith("st") or is_atomic_rmw(mnemonic)
 
 
-def is_load(mnemonic):
+def is_load(mnemonic, op_str=None):
     """True if the instruction reads a data memory location.
 
     Includes the atomic RMW reads (`ldadd`/`cas`/`swp`) and every `ld*` form
-    (scalar, pair, vector/SVE, ordered/exclusive).
+    (scalar, pair, vector/SVE, ordered/exclusive).  `op_str` is accepted for
+    call-site symmetry with :func:`is_store` but is not needed: no load form
+    depends on its operand to be recognised.
     """
     return mnemonic.startswith("ld") or is_atomic_rmw(mnemonic)
 
 
-def is_memory_op(mnemonic):
-    return is_store(mnemonic) or is_load(mnemonic)
+def is_memory_op(mnemonic, op_str=None):
+    return is_store(mnemonic, op_str) or is_load(mnemonic)
 
 
 def _selftest():
@@ -113,6 +130,16 @@ def _selftest():
         assert is_pair_memory(m), ("missed pair", m)
     for m in ("str", "ldr", "ldur", "stur", "cas", "ldadd", "nop"):
         assert not is_pair_memory(m), ("false pair", m)
+
+    # `dc zva` zeroes a 64-byte block: a data write with no store mnemonic.
+    # Without an operand string the answer is over-approximated to True; with
+    # one, only `zva` counts.
+    assert is_store("dc") is True, "dc without operand must over-approximate"
+    assert is_store("dc", "zva, x0") is True, "dc zva must be a store"
+    assert is_store("dc", "civac, x0") is False, "dc civac is not a data store"
+    assert is_store("dc", "cisw, x0") is False, "dc cisw is not a data store"
+    assert is_memory_op("dc", "zva, x0") is True
+    assert is_load("dc", "zva, x0") is False, "dc zva does not load"
     print("isa_mnem self-test: OK")
 
 

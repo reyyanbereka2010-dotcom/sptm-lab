@@ -11152,3 +11152,73 @@ still shows `classify_tables` REAL=33 identical across all four legacy/is_load �
 (set **and** operand-tooling gaps latent on this input) and the cstring `ldr`-branch tooling false negative
 = 1. All 12 touched files `py_compile`; `isa_mnem` self-test passes. The 112477 verdict is unchanged:
 kernel DoS only, null on a new read/write primitive.
+
+## 283 — store/load predicate rechecked in both directions: 0 FP, 1 real FN fixed, 100% coverage (2026-11-10)
+
+§281–282 proved `hand_list ⊆ isa_mnem` — a **set-inclusion** statement about the false-negative fix. It
+never tested `isa_mnem` against ground truth, so a predicate that admitted a non-store, or missed a store
+family absent from every hand list, was invisible by construction. Full report:
+`results/scanner_fp_fn_recheck_2026-11-10.md`; harness output:
+`results/scanner_fp_fn_recheck_audit_20261110_203601.txt`.
+
+**Method.** New tool `lab/kc/mnem_census.py` walks every `__text`/`__TEXT_EXEC` region with `disasm_all`
+and censuses the *actual* mnemonic domain (not invented test cases). Ground truth is an explicit ARM ARM
+family table enumerated **by family name, not prefix** (a prefix oracle would share the predicate's bug
+class). Unknown mnemonics are never assumed harmless: any mnemonic carrying a memory-family prefix or with
+a VEX memory `Store` is escalated. pyvex corroborates via its own lifting IR, independent of Capstone's
+mnemonic strings.
+
+**Result — 24A446 and 24B119, identical verdicts.**
+
+| | 24A446 | 24B119 |
+|---|---|---|
+| text regions (deduplicated) | 257 | 257 |
+| instructions | 10,704,760 | 10,760,592 |
+| distinct mnemonics (`dc` split by operand) | 464 | 464 |
+| false positives | **0** | **0** |
+| false negatives | **1 → 0** | **1 → 0** |
+| escalated / unadjudicated | **0** | **0** |
+| coverage | **100.0000%** | **100.0000%** |
+
+**The one real false negative.** `dc zva, Xt` zeroes a 64-byte block — a data write with no store
+mnemonic; the old predicate returned False. Measured **73 instructions, all in `com.apple.kernel`**, in a
+10.7M-instruction image. The other `dc` forms present (`civac` ×2, `cisw` ×1) are cache maintenance and
+correctly excluded, so the fix is operand-aware rather than "treat `dc` as a store":
+
+```python
+def is_store(mnemonic, op_str=None):
+    if mnemonic == "dc":
+        if op_str is None:
+            return True          # over-approximate: safe direction for an audit
+        return op_str.replace(" ", "").startswith("zva")
+    return mnemonic.startswith("st") or is_atomic_rmw(mnemonic)
+```
+
+Backward compatible; one-argument call sites over-approximate in the *safe* direction. The ~13 call sites
+that pass only the mnemonic will count ≤3 non-`zva` `dc` rows per image as stores — safe, not exact;
+passing `ins.op_str` there is queued.
+
+**Device fact.** `ideviceinfo -k BuildVersion` → **24A446**, `ProductVersion` → **27.0.1**: the phone boots
+the A image, so 24A446 is the correct target — and B119 agrees anyway. No device-side test was needed; the
+question is whether the static classifier is correct.
+
+**Defect found in the prior audit harness (§281).** `lab/kc/audit_mnem_sets.py` counted the core kernel
+**twice** — `kext_regions()` already yields `com.apple.kernel`'s `__TEXT_EXEC`, which the harness appended
+again from the fileset list. Reported **12,951,104** instructions / 258 regions; measured double count
+**+2,247,734 words**; corrected total **10,704,760** / 257 regions, which now checksums exactly against
+`mnem_census.py`. Set-inclusion conclusions are unaffected (a duplicate is the same instruction), but any
+count or percentage derived from 12.95M was inflated ~21%. Fixed by dedup on `(fileoff, size)`.
+
+**Where pyvex is not an authority.** VEX lifts `cas` as neither load nor store and `ldadd` as load-only,
+so it is corroboration, never truth; the RMW family was resolved against the family table. Affected
+in-image counts: `casl` 6,981, `ldadd` 6,444, `casa` 5,839, `ldxr` 634, … `swp` 33.
+
+**Queued, not done (stated so the next pass does not inherit false confidence).** (1) Phantom instructions
+from a linear sweep — 17,493 `udf` from zero words, plus data that decodes as real mnemonics (e.g.
+`stxrb w5, w7, [x8]` from bytes `05 06 07 08`); needs CFG gating to attribute stores to functions.
+(2) Operand/address-mode false positives: the predicate answers "memory access", not "what it addresses".
+(3) `no_write_delta.py:77` and `resolve_stub.py:46` still call bare `Md.disasm` on short windows, which
+truncates at the first undecodable word — the defect class `arm64_sweep` documents.
+
+`isa_mnem` self-test passes; `mnem_census.py`, `audit_mnem_sets.py` run clean on both images. The verdict
+is unchanged: **no kernel read/write, no `uid=0`.**

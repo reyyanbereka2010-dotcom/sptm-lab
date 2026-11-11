@@ -79,7 +79,17 @@ LEGACY = {
 
 
 def text_regions(data):
-    """(fileoff, filesize, vmaddr, name) for the core kernel + every kext __text."""
+    """(fileoff, filesize, vmaddr, name) for the core kernel + every kext __text.
+
+    Deduplicated on (fileoff, filesize): `kext_regions` already yields the core
+    kernel's `__TEXT_EXEC` section, so appending it again from the fileset
+    section list would count every core-kernel instruction twice.  The earlier
+    revision did exactly that and reported 12,951,104 instructions where the
+    image holds ~10.71M (see results/scanner_fp_fn_recheck_2026-11-10.md).
+    Set-inclusion results are unaffected (a duplicate row is the same
+    instruction), but any instruction count or percentage derived from the old
+    total was inflated by ~21%.
+    """
     out = []
     from kcfileset import load_kernel
     _d, ks = load_kernel(DEFAULT)
@@ -90,7 +100,14 @@ def text_regions(data):
     for f0, f1, va, kn, sn in kext_regions(data):
         if (sn or "").endswith("__text"):
             out.append((f0, f1 - f0, va, kn))
-    return out
+    seen = set()
+    uniq = []
+    for f0, sz, va, nm in out:
+        if (f0, sz) in seen:
+            continue
+        seen.add((f0, sz))
+        uniq.append((f0, sz, va, nm))
+    return uniq
 
 
 def main():
