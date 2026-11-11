@@ -728,5 +728,46 @@ class IOSurfacePurgeGateTests(unittest.TestCase):
             "STORE +0xf0  0xfffffff009c613dc  sturb wzr, [x21, #-8]", rows)
 
 
+class WatcherBatteryCoverageTests(unittest.TestCase):
+    """The unlock watcher must keep exercising the newest on-device tooling.
+
+    `lab/watch_unlock_oracle.sh` is the only path that runs the on-device battery
+    autonomously, so an arm silently dropped from it means that tooling is never
+    tested on the phone. The two CVE-2026-84495 lifetime probes (`dnnotify`/
+    `iokmap`) were added to the battery after the AVE arm; pin every required arm
+    so a later edit cannot drop one without failing here.
+    """
+
+    SCRIPT = REPO / "lab" / "watch_unlock_oracle.sh"
+
+    # (label, literal substring that must appear in a `run_cmd` arm)
+    REQUIRED_ARMS = [
+        ("id", "run_cmd \"id\""),
+        ("uname", "run_cmd \"uname\""),
+        ("portcount", "run_cmd \"portcount\""),
+        ("ipc1race", "run_cmd \"ipc1race 20 4\""),
+        ("iosclirace", "run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
+        ("uid0", "run_cmd \"uid0\""),
+        ("ave-ntl-exact", "run_cmd \"ave ntl-exact\""),
+        ("dnnotify", "run_cmd \"dnnotify 20 4\""),
+        ("iokmap", "run_cmd \"iokmap 20 4\""),
+    ]
+
+    def test_battery_keeps_every_required_arm(self):
+        text = self.SCRIPT.read_text()
+        for label, literal in self.REQUIRED_ARMS:
+            with self.subTest(arm=label):
+                self.assertIn(literal, text)
+
+    def test_84495_probes_run_last(self):
+        # A hit panics/reboots the phone, so the two lifetime probes must be the
+        # final arms or a panic would cost the deterministic CVE arms' output.
+        text = self.SCRIPT.read_text()
+        self.assertLess(text.index("run_cmd \"ave ntl-exact\""),
+                        text.index("run_cmd \"dnnotify 20 4\""))
+        self.assertLess(text.index("run_cmd \"dnnotify 20 4\""),
+                        text.index("run_cmd \"iokmap 20 4\""))
+
+
 if __name__ == "__main__":
     unittest.main()
