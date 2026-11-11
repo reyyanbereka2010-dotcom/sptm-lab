@@ -12300,3 +12300,21 @@ Three checks on the newest on-device tooling, all runnable without the device:
    dispatch strings (`dnnotify`/`iokmap`/`ntl-exact`) present in the rebuilt bundle
    (`VTDraw.debug.dylib`), and both `DnnotifyRace.run`/`IokMapperProbe.run` defined + dispatched
    (`SSHServer.swift` L948/L953). Device still `unavailable` (watcher pid 45187); battery pending.
+
+**§291.44 — H1/H2 probe-logic audit: H1 path is reachable, H2 is a documented inert route [N].**
+Read `JBApp/LifetimeProbes.swift` end-to-end to confirm each probe can actually reach the kernel path it names
+(an unreachable probe would make "test new tooling" vacuous):
+
+- **H1 `DnnotifyRace`** registers `DEAD_NAME`+`SEND_POSSIBLE`+`NO_SENDERS` on a fresh receive port and then
+  `mach_port_destroy`es that port *with the requests still registered* — the documented trigger for
+  `ipc_port_destroy → ipc_port_dnnotify` walking a live request table. Two further classes mutate the same
+  slots (`cancel` 0-sink frees request nodes; churn recycles ports). Path is reachable from uid-501.
+- **H2 `IokMapperProbe`** is honest about being inert: the header records that `IOSKMapper` is a skywalk object
+  reached only via entitlement-gated NECP / nexus-adapter, so every `IOConnectMapMemory64` on `IOSurfaceRoot`
+  returns `0xe00002c2` (`kIOReturnBadArgument`); `map ok=0` means **not exercised**, never "not buggy".
+- Latent (result-neutral, no code change): H2 resolves `mach_task_self_` through `dlsym(IOKit)` whereas H1 uses
+  the `Darwin` global directly. If the IOKit handle does not expose that symbol transitively, `iokmap` bails at
+  the dlsym guard and prints nothing. Either way the probe ends in the same documented negative (`map ok=0`), so
+  the audit changes no reported result and the uncommitted Swift source is left untouched.
+
+Device still `unavailable` (watcher pid 45187, `Last Connection 02:03:00`). Battery pending; no new evidence.
