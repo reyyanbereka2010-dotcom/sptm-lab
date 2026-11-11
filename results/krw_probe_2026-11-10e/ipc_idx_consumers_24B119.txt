@@ -1,0 +1,31 @@
+kernel: lab/kc/kernel-24B119.decompressed
+__TEXT_EXEC base 0xfffffff00a231000
+request-table functions (ldr [x0,#0x68]! + autda 0xb9dc): 10
+  of which index consumers (deref'd stride-16): 6
+
+=== request-table functions ===
+  0xfffffff00a25475c  rt-load@0xfffffff00a254770  insns=58  -> index-consumer (add-lsl)
+  0xfffffff00a254844  rt-load@0xfffffff00a254854  insns=72  -> index-consumer (add-lsl)
+  0xfffffff00a254964  rt-load@0xfffffff00a25499c  insns=348  -> index-consumer (add-lsl)
+  0xfffffff00a254ed4  rt-load@0xfffffff00a254ef8  insns=99  -> index-consumer (add-lsl,ubfiz)
+  0xfffffff00a255060  rt-load@0xfffffff00a255064  insns=48  -> index-consumer (add-lsl,ubfiz)
+  0xfffffff00a255120  rt-load@0xfffffff00a255130  insns=59  -> index-consumer (add-lsl,ubfiz)
+  0xfffffff00a255f04  rt-load@0xfffffff00a255f08  insns=57  -> walk/teardown (no stride-16 index)
+  0xfffffff00a25909c  rt-load@0xfffffff00a2590bc  insns=79  -> walk/teardown (no stride-16 index)
+  0xfffffff00a2633e4  rt-load@0xfffffff00a263420  insns=69  -> walk/teardown (no stride-16 index)
+  0xfffffff00a267620  rt-load@0xfffffff00a267798  insns=200  -> walk/teardown (no stride-16 index)
+
+=== index consumers (candidate OOB shapes) ===
+  0xfffffff00a25475c  encodings=add-lsl  derefs=1
+        [add-lsl] x10, x9, x8, lsl #4  ->  0xfffffff00a2547e0 ldr w11, [x10, #8]
+  0xfffffff00a254844  encodings=add-lsl  derefs=1
+        [add-lsl] x8, x11, x10, lsl #4  ->  0xfffffff00a2548fc ldr w9, [x8, #8]
+  0xfffffff00a254964  encodings=add-lsl  derefs=1
+        [add-lsl] x12, x9, x10, lsl #4  ->  0xfffffff00a254d54 str w8, [x12, #8]
+  0xfffffff00a254ed4  encodings=add-lsl  derefs=1
+        [add-lsl] x8, x9, x10, lsl #4  ->  0xfffffff00a254f64 ldr x9, [x8]
+  0xfffffff00a255060  encodings=add-lsl  derefs=1
+        [add-lsl] x8, x9, x10, lsl #4  ->  0xfffffff00a2550d4 ldr x8, [x8]
+  0xfffffff00a255120  encodings=add-lsl,ubfiz  derefs=2
+        [ubfiz] x9, x2, #4, #0x20  ->  0xfffffff00a2551a0 ldr x10, [x9]
+        [add-lsl] x9, x8, x10, lsl #4  ->  0xfffffff00a2551a0 ldr x10, [x9]

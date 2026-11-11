@@ -11,6 +11,8 @@ Usage:
 """
 from __future__ import annotations
 
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import struct
 import sys
@@ -42,7 +44,7 @@ def disasm_fn(md: Cs, text: bytes, base_va: int, fn_va: int, next_va: int | None
     if off < 0 or off >= len(text):
         return []
     blob = text[off:end]
-    return list(md.disasm(blob, fn_va))
+    return list(disasm_all(md, blob, fn_va))
 
 
 def fn_has_b9dc_table(insns) -> bool:
@@ -54,17 +56,51 @@ def fn_has_b9dc_table(insns) -> bool:
     return False
 
 
-def fn_stride16_index(insns) -> bool:
-    for ins in insns:
-        if ins.mnemonic == "ubfiz" and "#4" in ins.op_str and "#0x20" in ins.op_str:
+def fn_rt_fingerprint(insns) -> bool:
+    """True iff the function loads the request-table pointer itself:
+
+        ldr  xN, [xM, #0x68]!     ; ipc_port.ip_requests (authenticated)
+        movk xK, #0xb9dc, lsl #48
+        autda xN, xK
+
+    A bare `movk #0xb9dc` is NOT unique to this code (kalloc-zone helpers and
+    other PAC-diverse functions carry it), so the writeback load is the real
+    marker; requiring it removes the false positives the bare-movk test let in.
+    """
+    for i, ins in enumerate(insns):
+        if ins.mnemonic != "ldr" or "#0x68]!" not in ins.op_str:
+            continue
+        win = insns[i + 1 : i + 9]
+        if (any(y.mnemonic == "movk" and "0xb9dc" in y.op_str.lower() for y in win)
+                and any(y.mnemonic == "autda" for y in win)):
             return True
     return False
+
+
+def fn_stride16_index(insns):
+    """Return the scale-by-16 encoding(s) present, or None.
+
+    `ubfiz Xd, Xn, #4, #0x20`, `add Xd, Xn, Wm, uxtw #4` and
+    `add Xd, Xn, Xm, lsl #4` are equal-semantics index scalings; the original
+    test accepted only the first, so it missed the strongest sites
+    (`..._sparm` uses `uxtw #4`; the free/read paths use `lsl #4`).
+    """
+    encs = set()
+    for ins in insns:
+        o = ins.op_str.replace(" ", "")
+        if ins.mnemonic == "ubfiz" and ("#4,#0x20" in o or "#4,#32" in o):
+            encs.add("ubfiz")
+        elif ins.mnemonic == "add" and "uxtw#4" in o:
+            encs.add("add-uxtw")
+        elif ins.mnemonic == "add" and "lsl#4" in o:
+            encs.add("add-lsl")
+    return encs or None
 
 
 def fn_site2_discarded_bounds(insns) -> bool:
     """cmp … csel … then ldr/str with reg that appeared in add x12, x8, x10, lsl #4."""
     text = " ".join(f"{i.mnemonic} {i.op_str}" for i in insns)
-    if "ubfiz" not in text or "csel" not in text:
+    if not fn_stride16_index(insns) or "csel" not in text:
         return False
     for i, ins in enumerate(insns):
         if ins.mnemonic != "csel":
@@ -100,23 +136,29 @@ def main() -> int:
         insns = disasm_fn(md, text, text_va, fn_va, nxt)
         if len(insns) < 8:
             continue
-        b9 = fn_has_b9dc_table(insns)
-        st = fn_stride16_index(insns)
+        fp = fn_rt_fingerprint(insns)        # true request-table function
+        b9 = fn_has_b9dc_table(insns)        # weak movk marker (FP-prone)
+        st = fn_stride16_index(insns)        # set of scale-16 encodings, or None
         s2 = fn_site2_discarded_bounds(insns)
-        score = (4 if s2 else 0) + (2 if b9 else 0) + (1 if st else 0)
-        if score >= 3:
-            scored.append((score, fn_va, len(insns), b9, st, s2))
+        score = (4 if fp else 0) + (2 if st else 0) + (1 if b9 else 0) + (1 if s2 else 0)
+        # A request-table consumer MUST carry the table-pointer writeback load;
+        # the bare movk #0xb9dc marker alone is not unique (kalloc-zone helpers
+        # carry it) and admitting those was the scanner's false-positive class.
+        if fp:
+            scored.append((score, fn_va, len(insns), fp, b9, st, s2))
 
     scored.sort(key=lambda x: (-x[0], x[1]))
     print(f"kernel: {args.kernel}")
     print(f"__TEXT_EXEC base {text_va:#x} size {len(text)}")
-    print(f"candidates (score>=3): {len(scored)}\n")
-    for score, va, nins, b9, st, s2 in scored[: args.top]:
+    print(f"request-table functions (fingerprint-gated): {len(scored)}\n")
+    for score, va, nins, fp, b9, st, s2 in scored[: args.top]:
         flags = []
+        if fp:
+            flags.append("rt-load-fingerprint")
         if b9:
             flags.append("movk-0xb9dc")
         if st:
-            flags.append("ubfiz-16")
+            flags.append("stride16{," + ",".join(sorted(st)) + "}")
         if s2:
             flags.append("site2-csel+ldr/x12")
         print(f"  {va:#x}  ins={nins}  score={score}  [{', '.join(flags)}]")

@@ -1,0 +1,24 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ioscensus: walk all IOService instances; IOServiceOpen t0..t7
+  scanned 1081 IOService instances
+  openable (class,type) pairs: 49
+    AGXAcceleratorG14P  open types: 1
+    AHSTemperatureReporter  open types: 2
+    AppleARMPMUPowerSensor  open types: 2
+    AppleARMPMUTempSensor  open types: 2
+    AppleCLCD2  open types: 0,1,2,3,4,5,6,7
+    AppleEmbeddedNVMeTemperatureSensor  open types: 2
+    AppleICA60  open types: 2
+    AppleJPEGDriver  open types: 0,1,2,3,4,5,6,7
+    AppleKeyStore  open types: 0,1,2,3,4,5,6,7
+    AppleM2ScalerCSCDriver  open types: 0,1,2,3,4,5,6,7
+    AppleM68Buttons  open types: 2
+    AppleMesaShim  open types: 2
+    AppleProxHIDEventDriver  open types: 2
+    AppleSPUButtonDriver  open types: 2
+    AppleSPUCT709  open types: 2
+    AppleSPUHIDDriver  open types: 2
+    AppleSPUMesaDriver  open types: 2
+    H1xANELoadBalancer  open types: 1,4
+    IOHIDEventDriver  open types: 2
+    IOSurfaceRoot  open types: 0

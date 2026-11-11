@@ -1,0 +1,9 @@
+[*] stage B (ucred-capture payload + magic readback)
+[*] B: app mode — safe verify stub (not kernel ucred capture)
+[*] B: app mode — in-app knock test only (not kernel execution)
+[*] B: delivering payload (24 bytes, 24-byte chunks) ...
+[*] B: executing payload ...
+[+] B: in-app knock validated — magic readback 0x53504259 (not kernel exec)
+[*] opening TXM handoff gate
+[!] gate: call gate probe failed: 0xe0000002
+[O] app helper returns 0xe0000002 for queryLayout/txmHandoff — not a kernel stub

@@ -1,0 +1,28 @@
+kernel: lab/kc/kernel-24A446.decompressed
+__TEXT_EXEC base 0xfffffff00a1f1000
+request-table functions (ldr [x0,#0x68]! + autda 0xb9dc): 10
+  of which index consumers (deref'd stride-16): 5
+
+=== request-table functions ===
+  0xfffffff00a21475c  rt-load@0xfffffff00a214770  insns=52  -> index-consumer (add-lsl)
+  0xfffffff00a21482c  rt-load@0xfffffff00a21483c  insns=68  -> walk/teardown (no stride-16 index)
+  0xfffffff00a21493c  rt-load@0xfffffff00a214974  insns=348  -> index-consumer (add-lsl)
+  0xfffffff00a214eac  rt-load@0xfffffff00a214ed0  insns=78  -> index-consumer (add-uxtw)
+  0xfffffff00a214fe4  rt-load@0xfffffff00a214fe8  insns=27  -> index-consumer (ubfiz)
+  0xfffffff00a215050  rt-load@0xfffffff00a215060  insns=55  -> index-consumer (add-lsl,ubfiz)
+  0xfffffff00a215e24  rt-load@0xfffffff00a215e28  insns=61  -> walk/teardown (no stride-16 index)
+  0xfffffff00a218f00  rt-load@0xfffffff00a218f20  insns=79  -> walk/teardown (no stride-16 index)
+  0xfffffff00a22323c  rt-load@0xfffffff00a223278  insns=69  -> walk/teardown (no stride-16 index)
+  0xfffffff00a227478  rt-load@0xfffffff00a2275f0  insns=200  -> walk/teardown (no stride-16 index)
+
+=== index consumers (candidate OOB shapes) ===
+  0xfffffff00a21475c  encodings=add-lsl  derefs=1
+        [add-lsl] x12, x9, x8, lsl #4  ->  0xfffffff00a2147ec str x9, [x12]
+  0xfffffff00a21493c  encodings=add-lsl  derefs=1
+        [add-lsl] x12, x9, x10, lsl #4  ->  0xfffffff00a214d2c str w8, [x12, #8]
+  0xfffffff00a214eac  encodings=add-uxtw  derefs=1
+        [add-uxtw] x8, x8, w2, uxtw #4  ->  0xfffffff00a214f08 ldr x9, [x8]
+  0xfffffff00a214fe4  encodings=ubfiz  derefs=1
+        [ubfiz] x9, x2, #4, #0x20  ->  0xfffffff00a215024 ldr x8, [x8, x9]
+  0xfffffff00a215050  encodings=add-lsl  derefs=1
+        [add-lsl] x12, x8, x10, lsl #4  ->  0xfffffff00a2150e0 ldr x9, [x12]

@@ -14,6 +14,8 @@ that A lacks. That is the ANE-fix shape.
 Usage:
   kext_delta_scan.py [--kext NAME] [--top N] [--min-added N] [--json OUT]
 """
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 import argparse
 import difflib
 import json
@@ -33,7 +35,12 @@ B_PATH = "lab/kc/kernel-24B119.decompressed"
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 # unconditional-flag guard style added by a fix
 UBOUND = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc)\b")
-ANYGUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cs|cc|eq|ne|ge|gt|le|lt)|brk|cbz|cbnz)\b")
+# tbz/tbnz are test-bit-and-branch guards: an added single-bit check (the
+# ANE-fix / flag-gate shape) is a control-flow guard exactly like cbz. They
+# were omitted here originally, which silently dropped tbz/tbnz-only fixes
+# from every candidate list and from everything that reads this JSON
+# (blinded_scan, guard_store_scan, crisp_fixes, guard_classify, kext_delta_3way).
+ANYGUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cs|cc|eq|ne|ge|gt|le|lt)|brk|cbz|cbnz|tbz|tbnz)\b")
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = False
@@ -67,7 +74,7 @@ def load_fns(data, txt, starts):
             continue
         body = data[tfo + (st - tva): tfo + (end - tva)]
         norm, mne = [], []
-        for ins in MD.disasm(body, st):
+        for ins in disasm_all(MD, body, st):
             op = BIGHEX.sub("0xA", ins.op_str)
             norm.append(f"{ins.mnemonic} {op}".strip())
             mne.append(ins.mnemonic)

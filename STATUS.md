@@ -11504,3 +11504,43 @@ panic `.ips`; process alive.
 Both strongest frontier write-shapes (IPC request-table, IOSurface 112477) remain reachable but
 not usable; each still needs a separate corruption/lifetime primitive that no reachable path
 provides.
+
+## 291 — Tooling fixes: `ANYGUARD` regex dropped `tbz`/`tbnz`; IPC scanner's `ubfiz`-only stride + bare-`movk` fingerprint (FNs + FPs) corrected; A/B request-table family re-confirmed (2026-11-11)
+
+Operator direction was to stop re-running exhausted device oracles and **fix the tooling** instead.
+Two shipped-scanner defects from §286/§288/§289 were corrected in place, with regression tests.
+
+**Defect A — `lab/kc/kext_delta_scan.py` `ANYGUARD` omitted `tbz`/`tbnz` [O].** The "added
+control-flow guard" regex matched only `b.*`/`brk`/`cbz`/`cbnz`, so a fix whose added guard is a
+single-bit test-and-branch (`tbz`/`tbnz`) was dropped from every candidate list — and from
+`blinded_scan`/`guard_store_scan`/`crisp_fixes`/`guard_classify`/`kext_delta_3way`, which consume
+`kext_delta_scan`'s JSON. Fixed by adding `tbz|tbnz` to `ANYGUARD` (and the same omission in
+`ane_fix_diff.py` `GUARD`). Quantified on `com.apple.driver.AppleH11ANEInterface`: **368 of 2698
+(13.6%) newly-added guards in that one kext are `tbz`/`tbnz`** — a real, previously-invisible class.
+
+**Defect B — `lab/kc/ipc_port_request_table_scan.py`: FN + FP [O].** (1) The stride-16 index
+predicate accepted only `ubfiz #4,#0x20`, missing the equal-semantics `add Wd, Wn, Wm, uxtw #4`
+(Site-3 `..._sparm`) and `add Xd, Xn, Xm, lsl #4` (Site-1 read/type, Site-2, free/cancel, grow) —
+the §288/§289 false negatives. (2) The table marker was a bare `movk #0xb9dc`, which is not unique
+to the request-table code (`0xa215638`, a kalloc-zone helper, carries it) — the false-positive
+class. Fixed by (a) widening the predicate to all three encodings and (b) gating candidates on the
+unambiguous table-pointer writeback load `ldr xN,[xM,#0x68]!` + `movk #0xb9dc` + `autda` (from
+`lab/kc/ipc_idx_consumers.py`). Result on 24A446: exactly the **10** request-table functions, the
+3 previously-missed sites now present, and the `0xa215638` FP gone.
+
+**Independent A/B re-confirmation [O].** Re-ran the corrected consumer scanner on both builds
+(A `24A446`, B `24B119`): 10 request-table functions in each; A has 5 index consumers, B has 6
+(the free/cancel and read/type functions grew; one A walk/teardown function split into a B
+consumer). Instruction-level diff of the paired functions (new `lab/kc/dump_action_diff.py`)
+confirms §143: **B adds an explicit `cmp <end>, <bound>` + `b.hi → brk` bound check (and a
+`cbz` null-check) at each indexed site that A reaches without** — e.g. Site-3 A `0xa214eac`
+`add x8,x8,w2,uxtw #4; ldr x9,[x8]` vs B `0xa254ed4` `add x8,x8,#0x10; cmp x8,x11; b.hi`. The
+patch localizes to the request-table consumers; the *index producer* remains unpinned (§143.4).
+
+**Validation.** New `test_scanner_tooling.py` (8 tests) pins: `ANYGUARD`/`GUARD` accept
+`tbz`/`tbnz`; the IPC scanner detects all three stride-16 encodings; the bare-`movk` helper is not
+a fingerprint; removing the writeback load drops the fingerprint. `test_ipc_idx_consumers.py`
+(11 tests) pins the corrected enumeration. Full suite (`test_*.py`, 11 files) + `py_compile` pass.
+Device state unchanged and not re-run: uid 501, no kread/kwrite/uid0, no panic `.ips`. Artifacts:
+`results/krw_probe_2026-11-10e/` (`ipc_port_request_table_scan_FIXED_24A446.txt`,
+`ipc_idx_consumers_24{A446,B119}.txt`, `ab_*.txt`).

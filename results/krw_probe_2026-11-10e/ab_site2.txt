@@ -1,0 +1,112 @@
+### A 24A446 0xfffffff00a21475c  (52 insns)
+   0  bti     c
+   1  ldrb    w8, [x0, #1]
+   2  tst     w8, #7
+   3  b.eq    #0xfffffff00a21481c
+   4  mov     x17, x0
+   5  ldr     x16, [x17, #0x68]!
+   6  cbz     x16, #0xfffffff00a214814
+   7  movk    x17, #0xb9dc, lsl #48
+   8  autda   x16, x17
+   9  cbz     x16, #0xfffffff00a214814
+  10  ubfiz   x8, x16, #0xe, #0xe
+  11  and     x9, x16, #0xffffffffffffc000
+  12  orr     x9, x9, #0x4000000000
+  13  and     x10, x16, #0x10
+  14  orr     x10, x10, #0x20
+  15  and     x11, x16, #0xf
+  16  lsl     x10, x10, x11
+  17  and     x11, x16, #0xffffffffffffffe0
+  18  tst     x16, #0x4000000000
+  19  csel    x10, x8, x10, eq
+  20  csel    x9, x9, x11, eq
+  21  ldr     w8, [x9, #8]
+  22  cbz     w8, #0xfffffff00a214814
+  23  lsl     x11, x8, #4
+  24  add     x11, x11, #0x10
+  25  add     x12, x9, x8, lsl #4
+  26  eor     x16, x9, x12
+  27  tst     x16, #-0x40000000000000
+  28  b.eq    #0xfffffff00a2147d4
+  29  movk    x12, #0xc8a2, lsl #48
+  30  cmp     x11, x10
+  31  csel    x10, xzr, x12, hi
+  32  ldr     w11, [x10, #8]
+  33  str     w11, [x9, #8]
+  34  str     w1, [x10, #8]
+  35  orr     x9, x3, x2
+  36  str     x9, [x12]
+  37  cmp     x3, #3
+  38  b.ne    #0xfffffff00a214808
+  39  ldr     w9, [x0, #0x10]
+  40  tbnz    w9, #6, #0xfffffff00a214808
+  41  orr     w9, w9, #0x40
+  42  str     w9, [x0, #0x10]
+  43  mov     w0, #0
+  44  str     w8, [x4]
+  45  ret     
+  46  mov     w0, #3
+  47  ret     
+  48  pacibsp 
+  49  stp     x29, x30, [sp, #-0x10]!
+  50  mov     x29, sp
+  51  bl      #0xfffffff00aa6c060
+### B 24B119 0xfffffff00a25475c  (58 insns)
+   0  bti     c
+   1  ldrb    w8, [x0, #1]
+   2  tst     w8, #7
+   3  b.eq    #0xfffffff00a254834
+   4  mov     x17, x0
+   5  ldr     x16, [x17, #0x68]!
+   6  cbz     x16, #0xfffffff00a254818
+   7  movk    x17, #0xb9dc, lsl #48
+   8  autda   x16, x17
+   9  cbz     x16, #0xfffffff00a254818
+  10  ubfiz   x8, x16, #0xe, #0xe
+  11  and     x9, x16, #0xffffffffffffc000
+  12  orr     x9, x9, #0x4000000000
+  13  and     x10, x16, #0x10
+  14  orr     x10, x10, #0x20
+  15  and     x11, x16, #0xf
+  16  lsl     x10, x10, x11
+  17  and     x11, x16, #0xffffffffffffffe0
+  18  tst     x16, #0x4000000000
+  19  csel    x10, x8, x10, eq
+  20  csel    x9, x9, x11, eq
+  21  ldr     w8, [x9, #8]
+  22  cbz     w8, #0xfffffff00a254818
+  23  lsl     x11, x8, #4
+  24  add     x11, x11, #0x10
+  25  cmp     x11, x10
+  26  b.hi    #0xfffffff00a254820
+  27  add     x10, x9, x8, lsl #4
+  28  eor     x16, x9, x10
+  29  tst     x16, #-0x40000000000000
+  30  b.eq    #0xfffffff00a2547dc
+  31  movk    x10, #0xc8a2, lsl #48
+  32  cbz     x10, #0xfffffff00a254828
+  33  ldr     w11, [x10, #8]
+  34  str     w11, [x9, #8]
+  35  str     w1, [x10, #8]
+  36  orr     x9, x3, x2
+  37  str     x9, [x10]
+  38  cmp     x3, #3
+  39  b.ne    #0xfffffff00a25480c
+  40  ldr     w9, [x0, #0x10]
+  41  tbnz    w9, #6, #0xfffffff00a25480c
+  42  orr     w9, w9, #0x40
+  43  str     w9, [x0, #0x10]
+  44  mov     w0, #0
+  45  str     w8, [x4]
+  46  ret     
+  47  mov     w0, #3
+  48  ret     
+  49  mov     x10, #0
+  50  cbnz    x10, #0xfffffff00a2547e0
+  51  adrp    x8, #0xfffffff007c7b000
+  52  add     x8, x8, #0xd50
+  53  brk     #0xbffc
+  54  pacibsp 
+  55  stp     x29, x30, [sp, #-0x10]!
+  56  mov     x29, sp
+  57  bl      #0xfffffff00aab0c7c
