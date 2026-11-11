@@ -798,6 +798,15 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertIn("STALE", text)
         self.assertIn("stale-source", text)
 
+    def test_battery_log_is_adjudicated_at_the_end(self):
+        # The last run's log was over-read by hand. The watcher must reduce it to
+        # per-arm labels so only a parsed HIT can be cited as a primitive.
+        text = self.SCRIPT.read_text()
+        self.assertIn("battery_verdict.py", text)
+        self.assertIn("==== battery verdict", text)
+        self.assertLess(text.index('run_cmd "112611"'),
+                        text.index("battery_verdict.py"))
+
 
 class ShadingProbeParityTests(unittest.TestCase):
     """`ShadingProbe.c` must not report its own fake-page fill as an OOB write.

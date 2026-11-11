@@ -153,5 +153,12 @@ log "post-install SSH ready=$ready2"
   echo "--- 112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ) ---"
   run_cmd "112611"
 } >> "$LOG" 2>&1
+
+# Reduce the run to per-arm labels. Only a HIT line may be cited as a primitive;
+# a missing arm means the battery was truncated (panic or dead link). Reading the
+# log happens before the appended output, so this is safe with the same path.
+echo "==== battery verdict $(date '+%Y-%m-%d %H:%M:%S') ====" >> "$LOG"
+python3 lab/battery_verdict.py "$LOG" >> "$LOG" 2>&1 || true
+
 log "oracle complete; see $LOG"
 exit 0
