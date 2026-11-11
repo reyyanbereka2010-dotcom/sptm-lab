@@ -26,7 +26,14 @@ LOG="$OUT_DIR/unlock_oracle.log"
 mkdir -p "$OUT_DIR"
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
-run_cmd() { python3 lab/spby_remote.py --host 127.0.0.1 run "$1" 2>&1; }
+# Readiness host. The USB forwarder (`iproxy`) is the primary path, but its link
+# can stay stale after the phone reattaches (2026-11-11: the :2224 forwarder kept
+# LISTENing while the device was gone, and every probe read as a KEX reset). The
+# helper's SSH server is also reachable on the LAN, so if the loopback path never
+# answers in a round, discover once and switch. A host is only accepted when the
+# helper actually answers `id` (probe_ok), so a foreign :2224 listener cannot win.
+HOST="${SPBY_HOST:-127.0.0.1}"
+run_cmd() { python3 lab/spby_remote.py --host "$HOST" run "$1" 2>&1; }
 probe_ok() {
   # Any non-empty answer that is not one of these transport failures counts as
   # "helper answered".  A hung forwarder surfaces as a *timeout* (not a reset),
@@ -51,6 +58,19 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     j=$(( j + 1 ))
     sleep 3
   done
+  # Loopback never answered this round: the USB forwarder may be stale even
+  # though the phone is fine. Try the LAN path once before burning the round.
+  if [ "$ready" -ne 1 ] && [ "$HOST" = "127.0.0.1" ]; then
+    lan="$(python3 lab/spby_remote.py discover --timeout 5 2>/dev/null | head -1)"
+    if [ -n "$lan" ]; then
+      lo="$(python3 lab/spby_remote.py --host "$lan" run id 2>&1)"
+      if probe_ok "$lo"; then
+        HOST="$lan"; o="$lo"; ready=1
+        log "loopback forwarder stale; switched to LAN host $lan"
+      fi
+    fi
+  fi
+  if [ "$ready" -eq 1 ]; then break; fi
   if [ $(( round % 3 )) -eq 1 ]; then
     log "round $round: not ready ($(printf '%s' "$o" | head -1))"
   fi

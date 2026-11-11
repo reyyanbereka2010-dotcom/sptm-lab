@@ -814,6 +814,17 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertLess(text.index('run_cmd "112611"'),
                         text.index("battery_verdict.py"))
 
+    def test_watcher_falls_back_to_lan_when_loopback_forwarder_stalls(self):
+        # The :2224 USB forwarder can stay stale while the phone is reachable
+        # (2026-11-11: it kept LISTENing while the device was gone). A silently
+        # lost unlock window is the worst outcome, so the watcher must try LAN
+        # discovery once per round before giving up on the round.
+        text = self.SCRIPT.read_text()
+        self.assertIn('HOST="${SPBY_HOST:-127.0.0.1}"', text)
+        self.assertIn('--host "$HOST"', text)
+        self.assertIn("discover", text)
+        self.assertIn("loopback forwarder stale", text)
+
     def test_every_battery_arm_maps_to_a_dispatch_case(self):
         # A arm whose command word the helper no longer implements answers
         # "builtin: unknown command '<word>'", which the log would report as a
