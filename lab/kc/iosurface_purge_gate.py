@@ -31,37 +31,77 @@ KEXT = "com.apple.iokit.IOSurface"
 # would report an unrelated prologue/save as "teardown writes +0xf0".
 STACK_BASES = ("sp", "wsp", "fp", "x29")
 
+# A branch/return ends the local register state; drop any tracked pre-index
+# write-back so a stale shift cannot leak into a later function's addressing.
+def _is_control_flow(mnemonic):
+    return mnemonic == "b" or mnemonic in ("br", "blr", "bl", "ret") \
+        or mnemonic.startswith("b.") or mnemonic in ("cbz", "cbnz", "tbz", "tbnz")
+
+
+def _regs_written(ins):
+    """Registers this instruction writes, via capstone's own liveness info."""
+    try:
+        _, w = ins.regs_access()
+        return {ins.reg_name(r) for r in w}
+    except Exception:
+        return set()
+
 
 def report_lines(insns):
     """Scan one decoded function list and return the report lines.
 
     Pure (no I/O) so the +0xf0 store census and the vtable-slot walk can be
     regression-tested against known encodings.
+
+    The offset of a field access is not always the literal `disp`.  The purge
+    walk is emitted as a pre-indexed head-pointer idiom:
+
+        ldr x16, [x21, #0xf8]!     ; x21 += 0xf8
+        sturb wzr, [x21, #-8]      ; clears *(x20 + 0xf0)
+
+    so a literal ``disp == 0xf0`` filter misses the write that clears the
+    purge gate.  A small, bounded base-displacement tracker folds those
+    pre-index write-backs into the effective offset; it is cleared on any
+    write to the base register and at every branch boundary.
     """
     out = []
+    shift = {}   # base register -> displacement accumulated from pre-index `!`
     for i, ins in enumerate(insns):
         mem = [op for op in ins.operands
                if op.type == capstone.arm64.ARM64_OP_MEM]
         if not mem:
+            if _is_control_flow(ins.mnemonic):
+                shift.clear()
+            else:
+                for r in _regs_written(ins):
+                    shift.pop(r, None)
             continue
         m = mem[0].mem
-        disp = m.disp
         base = ins.reg_name(m.base) if m.base else "?"
-        if base in STACK_BASES:
-            continue
-        # (a) any store touching +0xf0
-        if is_store(ins.mnemonic) and disp == 0xf0:
-            out.append(f"STORE +0xf0  {ins.address:#x}  {ins.mnemonic} {ins.op_str}")
-        # (b) vtable slot 0x2b8 load, and the call right after
-        if ins.mnemonic.startswith("ldr") and disp == 0x2b8 and m.index == 0:
-            ctx = []
-            for nxt in insns[i + 1:i + 5]:
-                ctx.append(f"{nxt.address:#x} {nxt.mnemonic} {nxt.op_str}")
-                if nxt.mnemonic.startswith("blr") or nxt.mnemonic.startswith("braa"):
-                    break
-            out.append(f"CALL slot 0x2b8  {ins.address:#x}  {ins.mnemonic} {ins.op_str}"
-                       f"  base={base}")
-            out.extend("      " + c for c in ctx)
+        wrote = _regs_written(ins)
+        if base not in STACK_BASES:
+            disp = m.disp + shift.get(base, 0)
+            # (a) any store touching +0xf0
+            if is_store(ins.mnemonic) and disp == 0xf0:
+                out.append(f"STORE +0xf0  {ins.address:#x}  {ins.mnemonic} {ins.op_str}")
+            # (b) vtable slot 0x2b8 load, and the call right after
+            if ins.mnemonic.startswith("ldr") and disp == 0x2b8 and m.index == 0:
+                ctx = []
+                for nxt in insns[i + 1:i + 5]:
+                    ctx.append(f"{nxt.address:#x} {nxt.mnemonic} {nxt.op_str}")
+                    if nxt.mnemonic.startswith("blr") or nxt.mnemonic.startswith("braa"):
+                        break
+                out.append(f"CALL slot 0x2b8  {ins.address:#x}  {ins.mnemonic} {ins.op_str}"
+                           f"  base={base}")
+                out.extend("      " + c for c in ctx)
+        # A pre-index memory op (`...[xN, #imm]!`) updates its base in place by
+        # the same `imm`, so the next use of xN carries the accumulated shift.
+        if base not in STACK_BASES and getattr(ins, "writeback", False) \
+                and "]!" in ins.op_str:
+            shift[base] = shift.get(base, 0) + m.disp
+            wrote.discard(base)
+        for r in wrote:
+            shift.pop(r, None)
     return out
 
 

@@ -694,6 +694,39 @@ class IOSurfacePurgeGateTests(unittest.TestCase):
             self.assertNotIn("[x29,", r)
             self.assertNotIn("[fp,", r)
 
+    def test_preindex_writeback_clears_are_recovered(self):
+        m = _load("iosurface_purge_gate")
+        # The purge walk's gate clear is a pre-indexed head-pointer idiom:
+        #   ldr x16, [x21, #0xf8]!   ; x21 += 0xf8
+        #   sturb wzr, [x21, #-8]    ; clears *(x20 + 0xf0)
+        # A literal `disp == 0xf0` filter misses it, so fold the base write-back
+        # into the effective offset.
+        insns = self._insns([0xF84F8EB0, 0x381F82BF])
+        self.assertEqual(
+            m.report_lines(insns),
+            ["STORE +0xf0  0x1004  sturb wzr, [x21, #-8]"])
+
+    def test_preindex_shift_is_dropped_when_base_is_rewritten(self):
+        m = _load("iosurface_purge_gate")
+        # `mov x21, x0` after the pre-index load replaces x21, so the trailing
+        # `[x21, #-8]` no longer folds to +0xf0 (would be a stale-shift FP).
+        insns = self._insns([0xF84F8EB0, 0xAA0003F5, 0x381F82BF])
+        self.assertEqual(m.report_lines(insns), [])
+
+    def test_real_scan_recovers_the_purge_virtual_gate_clear(self):
+        m = _load("iosurface_purge_gate")
+        with open(KERNEL, "rb") as fh:
+            data = fh.read()
+        rows = []
+        for f0, f1, va, kn, sn in m.kext_regions(data):
+            if kn != "com.apple.iokit.IOSurface" or not sn.endswith("__text"):
+                continue
+            rows += m.report_lines(list(m.disasm_all(m.MD, data[f0:f1], va)))
+        # 0x9c613dc is the A-side `purge_virtual` gate clear, encoded as
+        # `sturb wzr, [x21, #-8]` after `ldr x16, [x21, #0xf8]!`.
+        self.assertIn(
+            "STORE +0xf0  0xfffffff009c613dc  sturb wzr, [x21, #-8]", rows)
+
 
 if __name__ == "__main__":
     unittest.main()

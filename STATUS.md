@@ -12189,3 +12189,27 @@ spill can no longer be reported as the purge call. After the fix only the real o
 Regression tests `IOSurfacePurgeGateTests` (`test_scanner_tooling.py`, +3: a synthetic `[sp,#0xf0]` store is
 dropped while the `[x0,#0xf0]` field store is kept; a `[x29,#0xf0]` store is dropped; and a real scan of the
 IOSurface kext yields no `STORE` row with a stack/frame base). Suite now 54 tests. Device still `unavailable`.
+
+**§291.38 — `iosurface_purge_gate.py` missed the pre-index write-back gate clear [F, fixed].**
+Follow-on to §291.37 in the same census. The purge walk clears the gate with a pre-indexed
+head-pointer idiom, not a literal `+0xf0` displacement:
+
+```
+ldr   x16, [x21, #0xf8]!   ; x21 += 0xf8  (write-back)
+sturb wzr, [x21, #-8]      ; clears *(x20 + 0xf0)
+```
+
+The filter `is_store(ins.mnemonic) and disp == 0xf0` sees `disp == -8` on the store, so the A-side
+`purge_virtual` (`0x9c613ac`) gate clear at **`0x9c613dc` was missing** from the census — a false
+negative in the exact function the tool exists to inspect. Fixed with a small, bounded base-displacement
+tracker inside `report_lines`: a pre-index memory op (`...[xN, #imm]!`) folds `imm` into the tracked
+offset for `xN`'s subsequent uses; the shift is dropped on any write to the base register (via
+capstone's own `regs_access`) and cleared at every branch/return boundary so it cannot leak across
+functions. After the fix the census gains exactly the one expected row
+(`STORE +0xf0  0xfffffff009c613dc  sturb wzr, [x21, #-8]`) and **no** spurious rows appear — the
+other eight field stores and the `ldr x16,[x8,#0x2b8]; braa` slot-0x2b8 call are unchanged. This makes
+the census complete: both the literal `str/strb/str wzr,[..,#0xf0]` clears and the pre-indexed
+`sturb ...,[..,#-8]` clear of the `[client+0xf0]` gate byte are now reported. Regression tests added
+to `IOSurfacePurgeGateTests` (+3: the pre-index pair reports `+0xf0`; a rewritten base drops the shift
+so the trailing `[x21,#-8]` is not an FP; and the real scan contains the `0x9c613dc` row). Suite now 57.
+Device still `unavailable`.
