@@ -214,5 +214,29 @@ class RegRenameCanonTests(unittest.TestCase):
         self.assertEqual(r.canon(ia), r.canon(ib))
 
 
+class GuardStoreIdxTests(unittest.TestCase):
+    """guard_store_scan's write-shape predicate must catch every indexed store.
+
+    The original STORE_IDX required an `x`-register index and listed only
+    `str|stur|stp`, so a write-shaped store via a `w` index
+    (`str w8,[x10,w28,uxtw #2]`) or via `st1`/`stxr`/`stlxr` was silently
+    dropped (false negative on the write-primitive shape).
+    """
+
+    def test_w_index_and_ldxr_stores_match(self):
+        g = _load("guard_store_scan")
+        for s in ("str x11, [x10, x9, lsl #3]", "str x0, [x19, x8]",
+                  "str w8, [x10, w28, uxtw #2]", "stxr w8, x9, [x10, x11, lsl #3]",
+                  "stp x0, x1, [x2, x3, lsl #3]"):
+            self.assertTrue(g.STORE_IDX.match(s), s)
+
+    def test_immediate_offset_and_loads_do_not_match(self):
+        g = _load("guard_store_scan")
+        for s in ("str x9, [x10, #0x8]", "str x9, [x10]",
+                  "str x9, [x8, #0x20]", "ldr x9, [x10, x11, lsl #3]",
+                  "mov x0, x1"):
+            self.assertFalse(g.STORE_IDX.match(s), s)
+
+
 if __name__ == "__main__":
     unittest.main()

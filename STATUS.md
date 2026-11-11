@@ -11679,3 +11679,14 @@ missed the 3 IOSurface lifetime fixes; with the `tbz`/`tbnz` widening it now loc
 `[kern-ipc-reqtable-ctrl]`; the `candidate_matrix`/`candidate_triage` scorecards are unchanged). The
 two remaining IOSurface fixes (`purge`, `purge_virtual`) add *no branch* — plain dead-flag stores — so
 a guard-shape scanner cannot see them by construction (scope limitation, not a defect).
+
+**§291.8 — guard_store_scan write-shape predicate had an FN (w-index / stxr stores) [O].**
+`guard_store_scan.STORE_IDX` required an `x`-register index and listed only `str|stur|stp`, so a
+write-shaped store via a **w** index (`str w9,[x25,w8,uxtw #2]`) or via `st1`/`stxr`/`stlxr` was
+silently dropped. Fixed the regex to accept `[wx]\d+` (with `[^\]]+,\s*[wx]\d+` so an immediate
+offset `[x10,#0x8]` still does not match) and to include `st1|stxr|stlxr`; `stp` handling is now
+correct too (the old form never matched `stp` because its bracket is not the first operand). Effect on
+the fixed corpus/dist scans: kernel write-shape signatures 2→**4** (`0xa2f1118` is new —
+`str w9,[x25,w8,uxtw #2]`, `w8` clamped by `cmp w22,#0x1f; csel w8,w22,w24,lo`, a bounded counter
+increment; the class is internal bounded arrays, not an attacker index). `test_scanner_tooling.py`
+→ 19 tests.
