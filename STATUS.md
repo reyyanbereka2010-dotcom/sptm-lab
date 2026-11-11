@@ -11627,3 +11627,13 @@ Also confirmed the request-table fingerprint is not under-matching: `0xa42b350` 
 correctly rejected by the `#0x68` + `#0xb9dc` fingerprint. `test_scanner_tooling.py` now 12 tests
 (bit-gate vs bounds classification; other-PAC-diversifier rejection). Artifacts:
 `results/krw_probe_2026-11-10e/triage_bitguards_kernel.txt`, `kds_kernel_fixed.json`.
+
+**§291.4 — A/B parity + adjacent-scanner audit (negative results recorded) [O].** Ran the fixed
+`ipc_port_request_table_scan` on the patched build (24B119): also exactly **10** fingerprint-gated
+request-table functions (addresses shifted by the ~+0x40000 relink), so the fix gives A/B parity,
+not an A-only artifact. Audited the sibling targeted CVE scanner `iohid_caps_table_scan.py`
+(112515 IOHIDFamily caps table): although its fingerprint is weak (`"#0x14" in body`) and its gate
+test only inspects the instruction immediately after `cmp`, the A/B result is still clean and
+localizing — A: 8 caps-shaped functions, 4 unguarded (the fix sites) / 4 gated; B: 8/8 gated, 0
+unguarded. No defect warrants a change there. `results/krw_probe_2026-11-10e/`
+(`ipc_port_request_table_scan_FIXED_24B119.txt`, `iohid_caps_scan_AB.txt`).
