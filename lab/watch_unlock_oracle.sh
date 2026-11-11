@@ -183,6 +183,13 @@ log "post-install SSH ready=$ready2"
   run_cmd "race 6 2 pressureios"
   echo "--- race 6 2 maphold (H3 wired-surface reclaim + spray) ---"
   run_cmd "race 6 2 maphold"
+  # Independent end-state check for the objective ("did we obtain a kern rw /
+  # uid 0?"). The `uid0` arm above runs *before* any attack arm; this one runs
+  # after every kern-write-shaped arm and before the panic-prone closed-path
+  # arms, so an elevation produced by any of them is caught even if that arm's
+  # own report was truncated. Reads INFO (uid=501) when clean, HIT on uid=0.
+  echo "--- id (post-kern-write-arms: independent end-state uid check) ---"
+  run_cmd "id"
   # --- closed-path arms, deliberately last -------------------------------------
   # CVE-2026-112477 is settled as a deterministic kernel-panic invariant, not an
   # R/W primitive: results/iosurface_notify_lifetime_verdict_2026-11-10.md shows

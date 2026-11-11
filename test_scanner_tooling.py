@@ -832,6 +832,14 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
                         text.index('run_cmd "iosclirace secs=12'))
         self.assertLess(text.index('run_cmd "race 6 2 maphold"'),
                         text.index('run_cmd "iosclirace secs=12'))
+        # An independent end-state uid check after the kern-write arms: the
+        # `uid0` arm runs before them, so this is the one that confirms an
+        # elevation from any attack arm (and sits above the closed-path arms).
+        self.assertGreaterEqual(text.count('run_cmd "id"'), 2)
+        self.assertLess(text.rindex('run_cmd "id"'),
+                        text.index('run_cmd "iosclirace secs=12'))
+        self.assertGreater(text.rindex('run_cmd "id"'),
+                           text.index('run_cmd "race 6 2 maphold"'))
 
     def test_watcher_falls_back_to_lan_when_loopback_forwarder_stalls(self):
         # The :2224 USB forwarder can stay stale while the phone is reachable
