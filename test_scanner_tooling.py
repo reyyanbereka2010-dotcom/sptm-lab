@@ -768,6 +768,18 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         self.assertLess(text.index("run_cmd \"dnnotify 20 4\""),
                         text.index("run_cmd \"iokmap 20 4\""))
 
+    def test_readiness_gate_rejects_transport_failures(self):
+        # probe_ok() decides when the battery is safe to fire. A hung forwarder
+        # surfaces as a *timeout* / *connection closed*, not only a reset; if
+        # those were accepted the watcher would run the battery against a dead
+        # link and log a bogus "oracle complete".
+        text = self.SCRIPT.read_text()
+        gate = text.split("probe_ok()", 1)[1].split("}", 1)[0]
+        for marker in ("reset by peer", "kex_exchange", "timed out",
+                       "Connection closed"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, gate)
+
 
 class ShadingProbeParityTests(unittest.TestCase):
     """`ShadingProbe.c` must not report its own fake-page fill as an OOB write.

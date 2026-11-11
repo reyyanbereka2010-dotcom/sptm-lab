@@ -28,8 +28,12 @@ mkdir -p "$OUT_DIR"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 run_cmd() { python3 lab/spby_remote.py --host 127.0.0.1 run "$1" 2>&1; }
 probe_ok() {
+  # Any non-empty answer that is not one of these transport failures counts as
+  # "helper answered".  A hung forwarder surfaces as a *timeout* (not a reset),
+  # so the timeout/closed forms must be rejected too -- otherwise a dead link
+  # fires the battery and the log records a bogus "oracle complete".
   [ -n "$1" ] && ! printf '%s' "$1" | grep -qiE \
-      "reset by peer|kex_exchange|Connection refused|no route"
+      "reset by peer|kex_exchange|Connection refused|no route|timed out|Connection closed|Operation timed out|Host is down|Permission denied"
 }
 
 deadline=$(( $(date +%s) + MIN * 60 ))
