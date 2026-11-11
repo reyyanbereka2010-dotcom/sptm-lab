@@ -12541,3 +12541,30 @@ every sweep bit pattern would be wrong and the 112611 write conclusions would be
   denote a decimal within half an ulp of the double, so they parse back to the same value. No defect.
 
 Device still physically absent (`ioreg` Apple-USB count 0, `Device State: unavailable`). No new on-device evidence.
+
+**§291.55 — correction: the 112477 notify arm was the wrong call; battery re-ordered [O].**
+After adding `iosnotify` as a walk-driver behind the sel17 churn (§291.53) I read
+`results/iosurface_notify_lifetime_verdict_2026-11-10.md` in full. It settles the CVE the other way:
+
+- teardown `0x9c60fd4` never walks `root+0x188` and never calls remove, so every registration a dying client made
+  leaves a dangling node **deterministically** — no race needed;
+- the later delivery walk (`0x9c5c3c0` → `0x9c66018`) is therefore guaranteed to fire;
+- both sinks are PAC-hardened: `ldr x0,[client+0xd8]; bl lck_mtx_lock` writes only a per-CPU ownership token
+  conditionally, and `0x9c6599c` authenticates the array entry with the **slot address** as PAC modifier
+  (`autda`/`xpacd`, failure is `brk` = panic);
+- verdict: `primitive : kernel panic (DoS). NOT an R/W primitive, even with ideal reclaim`, and the document's own
+  instruction is *"do not spend device reboots on it"*.
+
+Consequence for my own edit: `iosnotify` after a client churn would have converted the battery into a guaranteed
+reboot **before** the AVE, 84495 H1/H2 and 112611 arms — spending the one device window on a closed DoS path. Reverted
+(commit `f8f7fc3`), and both 112477 arms demoted behind every arm that can still produce a new fact:
+
+```
+id, uname, portcount, uid0, ipc1race, ave ntl-exact, dnnotify, iokmap, 112611,
+iosclirace sel17=24 (closed DoS), iosclirace double (closed DoS)
+```
+
+`WatcherBatteryCoverageTests` now asserts `iosnotify` is absent and pins the full order. 77 tests green.
+
+Standing verdict unchanged and now better evidenced: 112477 has no primitive; no kernel read, no kernel write, no
+uid 0. Device still physically absent (`ioreg` Apple-USB count 0, watcher pid 45187 until ~11:59).
