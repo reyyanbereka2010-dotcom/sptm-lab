@@ -11744,3 +11744,29 @@ operand) recovers **+27** candidates over the fixed scan set (198 → 225) — a
 fix. The triple detection was factored into `count_triples(added)` so it is unit-testable;
 `test_scanner_tooling.py` → 25 tests (broadened forms count; a missing branch or a compare with no
 bound load does not).
+
+**§291.13 — phantom/narrow predicate sweep (handler_scan fixed; three negatives recorded) [O].**
+Systematic check: extract every mnemonic-shaped literal used in `lab/kc/*.py` predicates and diff it
+against the set capstone actually emits for both kernels (2,246,344 / 2,251,325 instructions, 323
+distinct mnemonics). `movz`/`movn` are never emitted (capstone prints `mov` when it can alias), and
+`ubfm`/`sbfm` are always printed as `ubfx`/`ubfiz`/`sbfx`/`sbfiz`.
+
+*Fixed:* `lab/kc/handler_scan.py`'s `bounds_ops` tuple was `("cmp","cmpn","tst","and","ands","ubfx",
+"ubfiz","bfxil","ubfm","sbfm","bic","and")`. `cmpn` is not an AArch64 mnemonic (the negation compare
+is `cmn`) and `ubfm`/`sbfm` never appear, so three entries could never match; it also omitted
+`cmn`/`subs`/`adds`/`sbfx`/`sbfiz`. Factored to `BOUND_OPS` in emitted-alias form. Measured on
+`results/kctriage_all_24A446.json`: ANE handler `0xfffffff00897c4a0` bounds 68→73, AppleFirmwareKit
+`0xfffffff0088db490` bounds 3→7 (same 4-handler set; no verdict flip, but a handler with only
+`cmn`/`subs` checks previously reported `bounds=0`). `test_scanner_tooling.py` → 27 tests.
+
+*Negatives (no change — predicate is complete for the actual data):*
+  - `ipc_idx_consumers.stride16`: a bare `lsl xD,xN,#4` (the `ubfm #60,#59` alias) is a fifth
+    equal-semantics stride-16 form. Broadened per-function it gains **0** sites — the form occurs in
+    none of the 10 request-table fingerprint functions, and the consumer set is unchanged (6/6 A and
+    B). An earlier whole-`__text` run that appeared to gain ~199 sites was a scoping artifact
+    (`analyze()` is per-function; running it over the tail counts unrelated `lsl #4` in the kernel).
+  - `dcp_vtable_audit.classify`: mask set `("ubfx","ubfm","and","ands")` omits the emitted
+    `sbfx/sbfiz/ubfiz/bfi/bfxil`, but broadening reclassifies **0 of 41** indexed stores
+    (`near-compare=7, unclassified=34` unchanged on 24A446).
+  - `uc_flow_audit` `m in ("movz","movk")`: the dead `movz` entry is harmless — `mov` with an
+    immediate is already snapshotted as `("CONST", imm)` by the preceding branch.

@@ -293,5 +293,28 @@ class MemBoundCmpTests(unittest.TestCase):
         self.assertEqual(g.mem_bound_cmps(added, window=4), [])
 
 
+class HandlerBoundsOpsTests(unittest.TestCase):
+    """handler_scan's bounds-op set must use mnemonics capstone emits.
+
+    The historical tuple contained `cmpn`/`ubfm`/`sbfm`, none of which capstone
+    ever prints (the negation compare is `cmn`; `ubfm`/`sbfm` are disassembled as
+    the `ubfx`/`ubfiz`/`sbfx`/`sbfiz` alias).  It also omitted `cmn`/`subs`/
+    `adds`, so a handler whose checks were only `cmn`/`subs` reported
+    `bounds=0` and was under-ranked.  Measured effect on the kctriage handlers:
+    ANE 68 -> 73 bounds-ops, FirmwareKit 3 -> 7 (same handler set).
+    """
+
+    def test_emit_accurate_forms_present(self):
+        h = _load("handler_scan")
+        for m in ("cmp", "cmn", "subs", "adds", "tst", "and", "ands",
+                  "ubfx", "ubfiz", "sbfx", "sbfiz", "bfxil"):
+            self.assertIn(m, h.BOUND_OPS, m)
+
+    def test_phantom_mnemonics_absent(self):
+        h = _load("handler_scan")
+        for m in ("cmpn", "ubfm", "sbfm"):
+            self.assertNotIn(m, h.BOUND_OPS, m)
+
+
 if __name__ == "__main__":
     unittest.main()
