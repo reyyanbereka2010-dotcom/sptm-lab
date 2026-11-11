@@ -12278,3 +12278,25 @@ constructs its own `MD` solely to print `mnemonic op_str` (line 86); every `.ope
 instruction stream returned by `xref_scan.disasm_text`, whose module-level `MD` sets `detail = True`. Running it
 confirms the operands are populated (`adrp -> cstring page 0xfffffff007439000: 66 site(s)`). No change. The
 operand-detail class is otherwise clean. Device still `unavailable` (watcher pid 45187).
+
+**§291.43 — on-device 84495 probe wiring verified; watcher battery now covers H1/H2 [O].**
+Three checks on the newest on-device tooling, all runnable without the device:
+
+1. **H1/H2 static ranges are exact.** The ranges `LifetimeProbes.swift` embeds (and
+   `classify_84495_crash.py` keys on) were re-derived from `funcstarts` over
+   `lab/kc/kernel-24A446.decompressed`: H1 `_ipc_port_dnnotify` = `[0xfffffff00a215e24, 0xfffffff00a215f18)`
+   (size `0xf4`, func idx 412) and H2 `IOSKMapper::free` = `[0xfffffff00aa064c4, 0xfffffff00aa065fc)`
+   (size `0x138`, idx 18801). Both `lo` and `hi` are exact function starts — no over/under-capture.
+2. **Classifier ranges are exact and disjoint.** All four `RANGES` in `classify_84495_crash.py` land on
+   function starts; the 112507 band `[0xfffffff00a21475c,0xfffffff00a21512c)` is the union of **6**
+   request-table functions, all fully inside, and is disjoint from the two 84495 ranges and the 112477
+   null-lock range. End-to-end run over the 5 pulled panic `.ips` reproduces the known verdict:
+   the 2026-11-07 pair classifies `112477-class`, the three 2026-11-01 reports `no-candidate-range`,
+   `HIT-84495=0`. No defect.
+3. **Watcher battery now exercises H1/H2.** `lab/watch_unlock_oracle.sh` ran the AVE arm but not the
+   two 84495 lifetime probes, so the newest tooling would not have been tested on-device. Added
+   `dnnotify 20 4` and `iokmap 20 4` as the *final* arms (commit `1a6ec10`), after `ave ntl-exact`, so a
+   hit panic cannot cost the deterministic CVE arms already logged. Verified `sh -n` clean, all three
+   dispatch strings (`dnnotify`/`iokmap`/`ntl-exact`) present in the rebuilt bundle
+   (`VTDraw.debug.dylib`), and both `DnnotifyRace.run`/`IokMapperProbe.run` defined + dispatched
+   (`SSHServer.swift` L948/L953). Device still `unavailable` (watcher pid 45187); battery pending.
