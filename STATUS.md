@@ -13462,3 +13462,13 @@ verdict: no kernel read/write claim; provenance gate remains CLOSED
 Several selectors returned `0x0` (`13`, `17`, `19`, `32`, `36`, `40`), but none returned a kernel-shaped pointer; the remaining selectors returned expected `BadArgument`, `Unsupported`, or error codes. Post-run `krwprep status` still reports `target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`, `uid=501`, and own-process `vm_read_overwrite` only. A fresh `systemCrashLogs` pull contained zero files newer than the run window.
 
 The new source is intentionally left unstaged because `JBApp/SSHServer.swift` contains extensive pre-existing operator modifications. The result log and this status entry are the auditable artifacts. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
+
+## 298 — decmpfs disclosure + Mach-port grooming correlation: heap influence, no stable kernel address (2026-11-11)
+
+Tested the only confirmed app-reachable disclosure against deliberate kernel-heap grooming rather than repeating an ungroomed leak. Ran `decmpfs groom-ports 20`, immediately followed by `krwprep leak 8` on MiPhone.
+
+The grooming phase showed attacker-controlled residue reaching the disclosed 64-KiB slot: multiple rounds reported `pattern_hits=2048`, `4096`, or `2048` bytes (with 12 sprayed port objects and 16/16 kernel messages). The follow-on eight decmpfs samples completed, but reported only `kernel-shaped-qwords=2` and `stable-same-offset=0`; verdict remained `unstable/absent; kread gate remains CLOSED`.
+
+This confirms heap influence over the disclosure buffer but does not provide a stable kernel pointer, KASLR anchor, chosen-object address, or arbitrary read/write target. No write was attempted. The existing `kread backend: NONE`, `kwrite backend: NONE`, and target-proof gate remain correct.
+
+Artifacts: `results/krw_probe_2026-11-11f/groom_ports_20.log`, `results/krw_probe_2026-11-11f/leak_after_groom_8.log`. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
