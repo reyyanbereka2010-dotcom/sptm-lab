@@ -11935,3 +11935,14 @@ regressions are real: e.g. `com.apple.iokit.IOHIDFamily` (`orr w8,w9,w8` masked-
 at `mrs x8, spsel`); the nearer defs are not classifiable, so 2 candidates lose their `bit-gate`
 verdict. The shipped conservative list is a deliberate design (find the nearest *classifiable*
 producer), not a recall gap. Recorded as a negative audit; `triage_bitguards.py` left unchanged.
+
+**§291.24 — memcmp_guards.BOUND hand load list: broadening is a negative audit [O, no change].**
+`memcmp_guards.BOUND` recognises a bound load with a single hand alternation and a single destination
+register (`ldr|ldur|ldrh|ldrb|ldrsw|ldursb|ldursh|ldursw` then `Xd, [`), so an added bound loaded by a
+pair load (`ldp`), a signed byte load (`ldrsb`), an unscaled byte/halfword load (`ldurb`/`ldurh`) or
+an acquire load (`ldarb`/`ldapr`/`ldapur`) would not pair with the added compare and the ANE shape
+would be missed. Measured over the fixed scan set: swapped `BOUND` for a union predicate (any
+`isa_mnem` plain load — non-atomic — with one-or-more destination registers) and recounted
+`mem_bound_cmps`. Result: **149 candidates with a bound-cmp either way, 0 whose presence changes** —
+the ANE-shaped hits in this corpus all use single-register scalar bound loads, so the hand list loses
+nothing here. Recorded as a negative audit; `memcmp_guards.py` left unchanged.
