@@ -429,5 +429,29 @@ class GuardStoreIndexedTests(unittest.TestCase):
         self.assertIs(g.isa_mnem.is_store("stp"), True)
 
 
+class GuardClassifyWindowTests(unittest.TestCase):
+    """guard_classify's window store/load membership must be isa_mnem-driven.
+
+    The window after a candidate guard was filtered with hand lists
+    `str|stur|stp|st1|stxr|stlxr` and `ldr|ldur|ldp|ld1|ldxr`, so a guard that
+    dominates a byte/halfword store (the off-by-one write shape) was reported
+    as gating nothing.  Measured on the fixed scan set: 25 of 157 guard windows
+    change, e.g. `guard@B 0xfffffff008e746ec: b.lo` now reports
+    `stores_after=['strb w9, [x23, #9]', 'strb w9, [x23, x8]']`.
+    """
+
+    def test_byte_halfword_stores_are_writes(self):
+        g = _load("guard_classify")
+        for s in ("strb w9, [x23, #9]", "strb w9, [x23, x8]",
+                  "strh w8, [x20, #0xdc]", "sturh wzr, [x20, #0x8]"):
+            self.assertTrue(g._is_store_w(s), s)
+
+    def test_non_stores_are_not_writes(self):
+        g = _load("guard_classify")
+        for s in ("ldr w8, [x21, #0xf1]", "ldrb w8, [x26, #0xd30]",
+                  "mov w8, #1", "cmp w19, w8", "nop"):
+            self.assertFalse(g._is_store_w(s), s)
+
+
 if __name__ == "__main__":
     unittest.main()

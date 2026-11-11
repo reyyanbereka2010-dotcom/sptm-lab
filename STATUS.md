@@ -11890,3 +11890,17 @@ Result (**547 s**, 6 paired-changed hits + 22 new-in-B, **433 indexed-store site
 **0** idx entries, **0** guard→store pairs and **0** new-in-B-only sites. The corpus contains
 `strb`/`strh`/`str`/`str q0` indexed stores but no `sturb`/`sturh`/`sttr*`/`stxr*` indexed store, so
 the hand list loses nothing here. Recorded as a negative audit; `fn_band_diff.py` left unchanged.
+
+**§291.21 — guard_classify window store/load membership: hand list was a real FN [F].**
+`guard_classify.py` prints, for each candidate guard, the memory accesses it dominates in a 12-insn
+window: `stores = re.match(r"^(str|stur|stp|st1|stxr|stlxr)\b", w)`, `loads = re.match(r"^(ldr|ldur|
+ldp|ld1|ldxr)\b", w)`. Both lists are hand-typed and omit the byte/halfword families, so a guard
+dominating an off-by-one byte write — the exact write shape we hunt — reported `stores_after=[]`.
+Measured against a broadened predicate (`isa_mnem.is_store`/`is_load`) over the fixed scan set
+(`results/scanner_eval_2026-11-10_fixed/kext_delta_scan.json`): **25 of 157 guard windows change**,
+e.g. `guard@B 0xfffffff008e746ec: b.lo` now reports
+`stores_after=['strb w9, [x23, #9]', 'strb w9, [x23, x8]']` (was `[]`). Fixed in place: window
+membership now comes from `isa_mnem` via `_is_store_w`; fixed output verified **identical** to the
+broadened measurement. `test_scanner_tooling.py` → **38 tests** (adds `GuardClassifyWindowTests`).
+The field is descriptive (not a filter), so the corpus scorecard is unchanged; `guard_classify` is
+still 0/5 on the positives (it reports guards, not the store-only 112477 fixes).
