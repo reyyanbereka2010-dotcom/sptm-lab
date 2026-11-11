@@ -70,6 +70,24 @@ log "helper SSH ready: $(printf '%s' "$o" | head -1)"
 # rescan window the race targets never opened.  Install the freshly built
 # bundle before running the battery so the campaign tests current sources.
 APP_PATH="${SPBY_APP_PATH:-$HOME/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app}"
+# "Installs current sources" is only true if the bundle was actually rebuilt
+# after the last edit.  Seen 2026-11-11: the DerivedData bundle was from 03:32
+# while JBApp/ShadingProbe.c had been fixed at 04:39, so the battery would have
+# exercised the stale verifier and its false positive.  Compare mtimes and scream.
+APP_EXE="$APP_PATH/VTDraw.debug.dylib"
+[ -f "$APP_EXE" ] || APP_EXE="$APP_PATH/VTDraw"
+if [ -f "$APP_EXE" ]; then
+  stale="$(find JBApp -type f \( -name '*.swift' -o -name '*.c' -o -name '*.h' \) \
+            -newer "$APP_EXE" 2>/dev/null | head -5)"
+  if [ -n "$stale" ]; then
+    log "WARNING: bundle is STALE vs sources (battery would test old code):"
+    printf '%s\n' "$stale" | while IFS= read -r f; do log "  stale-source: $f"; done
+  else
+    log "bundle is newer than every JBApp source (current)"
+  fi
+else
+  log "WARNING: no app executable at $APP_EXE; stale-check skipped"
+fi
 log "installing $APP_PATH"
 if xcrun devicectl device install app --device "$UDID" "$APP_PATH" >> "$LOG" 2>&1; then
   log "install ok"

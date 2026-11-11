@@ -786,6 +786,16 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, gate)
 
+    def test_watcher_flags_a_stale_bundle(self):
+        # The battery installs a DerivedData bundle and its comment claims that
+        # means "current sources". On 2026-11-11 the bundle was an hour older
+        # than the ShadingProbe fix, so the comment was false and the run would
+        # have tested the buggy verifier. Pin the mtime guard.
+        text = self.SCRIPT.read_text()
+        self.assertIn("-newer", text)
+        self.assertIn("STALE", text)
+        self.assertIn("stale-source", text)
+
 
 class ShadingProbeParityTests(unittest.TestCase):
     """`ShadingProbe.c` must not report its own fake-page fill as an OOB write.
