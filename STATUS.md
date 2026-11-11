@@ -13332,3 +13332,19 @@ Closed the two open static leads from §147 with read-only disassembly (A446 vs 
 Static frontier after this pass: §147 closed, NECP closed. No static candidate on 24A446 currently has a demonstrated path to kernel R/W. Device still unreachable from the host (`devicectl` both UDIDs "unavailable", `idevice_id -l` empty) — no runs this pass.
 
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.88 — MiPhone back: CoreDevice re-pair + forwarder restart; 15/15 battery clean; §291.17's five byte/halfword write-shape signatures triaged negative [O, NEGATIVE].**
+
+Device work returned, then the untriaged tail of the write-shape list was closed with read-only disassembly.
+
+- **Connectivity repair (new host/device state).** The phone enumerated (`idevice_id -l` → `<DEVICE_UDID_14_6>`, `ideviceinfo -s` live), but `devicectl` refused to launch with `The device must be paired before it can be connected` **even after a successful `idevicepair pair`** (lockdown pairing and CoreDevice pairing are separate records). The repair is `xcrun devicectl manage pair --device <udid>`, after which the device reads `available (paired)`; `idevicepair` alone is not enough. The `iproxy` listeners (36 min old) had survived the replug while holding a dead usbmux session — every SSH attempt reset KEX — so both forwarders were restarted and the helper relaunched. SSH then answered `uid=501`.
+- **Battery (`results/krw_probe_2026-11-10e/unlock_oracle.log`, 08:57:05–08:58:51, build 04:48 with no newer `JBApp` sources):** **15/15 arms**, `HIT=0 NOTABLE=3 NEGATIVE=6 INFO=4 NO-VERDICT=2 missing=0`, verdict `no primitive marker; standing verdict stands`. The three NOTABLEs are the same set as §291.86: `ipc1race` (entry-table grew; survives), `112611` (userspace CG write), `iosclirace double` (both closes took the same client).
+- **Write arms clean.** All three `race` arms: every trial `pte_structured=false`, `§4D wide readback: 0 structured page(s)`, `§4E: no hits yet`; post-arm `id` = `uid=501`. `ipc1race`: `survived=yes`, 60 grows across 301 rounds → `final_size=68266`, 1,745,581 notifies (`kr=0` 1,744,149 / `kr=0xf` 1,432), no kernel abort; no new `.ips` in `~/Library/Logs/CrashReporter`.
+- **AppleAVE2 `0x84f48cc→0x8520bbc` — mis-pair, not an added bound.** The store's index mask (`and x14,x10,#0xff`) and its loop gate (`cmp w8,#0x3f; b.hi`, A `0x84f49f4`) exist **identically in A**; the flagged `cbz w14`/`tbz w2`/`b.eq` guards are also present in A (`0x84f4a3c–0x84f4a54`, with A's register numbers). A 433 insns vs B 428 makes the ordered diff pair shifted regions. The real bound is the `0x3f` count: max index `0x3f` → `sp+0x20c0+0x1f8 = sp+0x22b8`, inside the `0x22d0` frame.
+- **AppleMesaSEPDriver `0x8e3d3a0→0x8e74100` — constant index.** `strb w9,[x23,x8]` has `x8` set to an **immediate** 7 or 8 (`0x8e74710`/`0x8e74704`), and A already stores with 7 (`0x8e3d978`). The `b.lo`/`b.hs` pair selects 7 vs 8 from state; neither bounds the store index.
+- **IOAudioCodecs `0x98d7d20→0x99146d8` — value check, not index check.** `strb w0,[x8,x23]` is filled by a length-bounded loop (`ldp [x19+0x20]; sub end-start; cmp len,idx; b.hi`) that is unchanged in A (`0x98d7eac–0x98d7ec4`, no `cbz`); B's added `cbz w0` (`0x9914838`) tests a helper's return value, not `x23`. Matches the pre-existing `cmp;b.hi` note at `STATUS.md:6651`.
+- The other nine signatures were already closed: apfs ×2 (§291.87), kernel ×4 (§291.5–§291.8), AVE2 ×3 in the same bitmap loop (§291.9). **All 14 signatures in the fixed scan set are now triaged; none is an attacker-controlled index gated by a newly added bound.**
+
+Static frontier unchanged: no candidate on 24A446 has a demonstrated path to kernel R/W. Device is currently reachable (paired, helper up) but the battery produced no new primitive.
+
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
