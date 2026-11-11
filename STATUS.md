@@ -12948,3 +12948,22 @@ timeout. Standard behaviour: if the timeout elapses before every probe future co
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 67241 polling (480m from
 05:40 → until ~13:40), running the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write,
 no uid 0.
+
+**§291.73 — panic-mid-battery end-to-end verified; 84495 any-frame match reconsidered and kept [N].**
+Two checks on the panic path the three `race` arms make reachable:
+
+- **A device panic mid-battery never reads as a clean run.** A synthetic log with `id … 112611` clean and the
+  `race 8 2 noCopyDrain 16 384` section truncated (`§4D pages: … structured=0` then
+  `kex_exchange_identification: read: Connection reset by peer`) adjudicates to `ERROR` for that arm, four downstream
+  arms `missing`, and `verdict: battery did not run to completion; no evidence either way` — the hit-or-inconclusive
+  outcome, not `standing verdict stands`. Confirms the §291.69 ordering (HIT first, then transport) composes with the
+  `missing`/`ERROR` rules: a truncated arm is ambiguous, never falsely negative.
+- **`classify_84495_crash` keeps any-frame matching for the 84495 ranges — by design, unlike the `lck_mtx_lock`
+  fix.** The two 84495 ranges are *specific* functions (`_ipc_port_dnnotify`, `IOSKMapper::free`), so a backtrace hit
+  is meaningful signal, not background noise; recall matters because a corrupted-pointer 84495 fault can surface in a
+  callee with the buggy function only on the stack. That is the same rationale as the `112477-frame` retaddr set
+  (specific, any-frame). The §291.66 restriction to `role=="pc"` applies only to the *generic* `lck_mtx_lock` range,
+  which is ubiquitous in backtraces. No change.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 67241 polling (until ~13:40).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
