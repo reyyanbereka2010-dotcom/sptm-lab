@@ -586,5 +586,65 @@ class WsAMovImmediateNegativeTests(unittest.TestCase):
         self.assertNotEqual(r[0], "imm")
 
 
+class CandidateMatrixBoundFlipTests(unittest.TestCase):
+    """candidate_matrix must recover a localized *predicate-flip* bound fix.
+
+    `bounds` was assigned only when a compare was *net added* plus a new branch
+    (`bnd_add and cfg_add`).  A real bound fix can instead *replace* the compare
+    -- widen the checked quantity and invert the branch sense, e.g.
+    `cmp w9,w10; b.lo` -> `cmp x10,w9,uxtw; b.hi` -- so the compare mnemonic
+    count is unchanged and the row fell to `codegen`/`unknown`.  Measured on the
+    24A446->24B119 kernel scan, `bound_flip` reassigns exactly 6 rows: the two
+    corpus positives (kern-msum16 0xfffffff00a7b9394, kern-madjsum16
+    0xfffffff00a7b9148) plus 4 same-shape localized edits, and pulls in none of
+    the wholesale rewrites (net +/-32..77) that an ungated rule admitted.
+    """
+
+    class _I:
+        def __init__(self, mnemonic):
+            self.mnemonic = mnemonic
+
+    @classmethod
+    def _body(cls, *mnemonics):
+        return [cls._I(m) for m in mnemonics]
+
+    def test_recovers_localized_predicate_flip(self):
+        m = _load("candidate_matrix")
+        # kern-msum16: `cmp w9,w10; b.lo` -> `cmp x10,w9,uxtw; b.hi`
+        self.assertTrue(m.bound_flip(
+            {"mov": 1, "b.hi": 1}, {"b.lo": 1},
+            self._body("cmp", "b.lo", "ret"),
+            self._body("cmp", "b.hi", "ret"), net=1))
+        # kern-madjsum16: same shape, three times
+        self.assertTrue(m.bound_flip(
+            {"add": 3, "b.hi": 3}, {"b.lo": 3},
+            self._body("cmp", "b.lo"), self._body("cmp", "b.hi"), net=3))
+
+    def test_rejects_wholesale_rewrite_with_incidental_branch_swap(self):
+        m = _load("candidate_matrix")
+        # a large rewrite that happens to swap a branch is not a bound fix
+        self.assertFalse(m.bound_flip(
+            {"bti": 26, "mov": 26, "b": 26, "b.eq": 1},
+            {"movk": 1, "b.ne": 1},
+            self._body("cmp"), self._body("cmp"), net=77))
+
+    def test_rejects_added_branch_without_replacement(self):
+        m = _load("candidate_matrix")
+        self.assertFalse(m.bound_flip(
+            {"b.hi": 1}, {}, self._body("cmp"), self._body("cmp", "b.hi"), net=1))
+
+    def test_rejects_when_no_bound_op_in_body(self):
+        m = _load("candidate_matrix")
+        self.assertFalse(m.bound_flip(
+            {"b.hi": 1}, {"b.lo": 1},
+            self._body("mov", "b.lo"), self._body("mov", "b.hi"), net=0))
+
+    def test_rejects_when_net_size_delta_too_large(self):
+        m = _load("candidate_matrix")
+        self.assertFalse(m.bound_flip(
+            {"b.hi": 1}, {"b.lo": 1, "mov": 5, "add": 5},
+            self._body("cmp"), self._body("cmp"), net=-10))
+
+
 if __name__ == "__main__":
     unittest.main()

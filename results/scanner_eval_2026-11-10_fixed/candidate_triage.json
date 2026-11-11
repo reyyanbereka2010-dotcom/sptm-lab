@@ -2048,27 +2048,6 @@
   "evidence": "delta (+add+2,sub,stur,b / --) has insufficient identity: no symbol, no source literal, no call/atomic signal"
  },
  {
-  "ios_a": 18446744005161175684,
-  "ios_b": 18446744005161440228,
-  "name_a": null,
-  "name_b": null,
-  "klass": "unknown",
-  "subsystem": "unknown",
-  "net": -3,
-  "insns_a": 169,
-  "insns_b": 166,
-  "both": "n/n",
-  "files": [],
-  "callees": [],
-  "delta": "+b,b.ne / -mov+3,cbz,b.eq",
-  "atomics": "",
-  "sim": 0.645,
-  "fixref": "",
-  "verdict": "unresolved",
-  "attribution": "",
-  "evidence": "delta (+b,b.ne / -mov+3,cbz,b.eq) has insufficient identity: no symbol, no source literal, no call/atomic signal"
- },
- {
   "ios_a": 18446744005161205916,
   "ios_b": 18446744005161470856,
   "name_a": null,
@@ -2109,27 +2088,6 @@
   "verdict": "unresolved",
   "attribution": "",
   "evidence": "delta (+mov,ldr,cmp,csel / --) has insufficient identity: no symbol, no source literal, no call/atomic signal"
- },
- {
-  "ios_a": 18446744005161237888,
-  "ios_b": 18446744005161503380,
-  "name_a": null,
-  "name_b": null,
-  "klass": "unknown",
-  "subsystem": "unknown",
-  "net": 2,
-  "insns_a": 420,
-  "insns_b": 422,
-  "both": "n/n",
-  "files": [],
-  "callees": [],
-  "delta": "+cbnz+2,ldr,adrp / -b,cbz",
-  "atomics": "",
-  "sim": 0.979,
-  "fixref": "",
-  "verdict": "unresolved",
-  "attribution": "",
-  "evidence": "delta (+cbnz+2,ldr,adrp / -b,cbz) has insufficient identity: no symbol, no source literal, no call/atomic signal"
  },
  {
   "ios_a": 18446744005161239568,
@@ -2422,29 +2380,6 @@
   "verdict": "unresolved",
   "attribution": "",
   "evidence": "delta (+- / -add+3,cmp+2,b.hs,b.lo) has insufficient identity: no symbol, no source literal, no call/atomic signal"
- },
- {
-  "ios_a": 18446744005162859704,
-  "ios_b": 18446744005163126592,
-  "name_a": null,
-  "name_b": null,
-  "klass": "unknown",
-  "subsystem": "network",
-  "net": -3,
-  "insns_a": 1230,
-  "insns_b": 1227,
-  "both": "n/n",
-  "files": [
-   "xnu/bsd/net/rtsock.c"
-  ],
-  "callees": [],
-  "delta": "+b.ls / -cbz,cmp,b.hi,b.hs",
-  "atomics": "",
-  "sim": 0.997,
-  "fixref": "",
-  "verdict": "unresolved",
-  "attribution": "",
-  "evidence": "delta (+b.ls / -cbz,cmp,b.hi,b.hs) has insufficient identity: no symbol, no source literal, no call/atomic signal"
  },
  {
   "ios_a": 18446744005162998852,
@@ -4013,6 +3948,27 @@
   "evidence": "adds bound/compare ops (+ldr+8,cmp+4,adrp+4,b.ne+2 / -mov+16); guard hardening on an existing path, no refcount or lifetime operation"
  },
  {
+  "ios_a": 18446744005161175684,
+  "ios_b": 18446744005161440228,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "unknown",
+  "net": -3,
+  "insns_a": 169,
+  "insns_b": 166,
+  "both": "n/n",
+  "files": [],
+  "callees": [],
+  "delta": "+b,b.ne / -mov+3,cbz,b.eq",
+  "atomics": "",
+  "sim": 0.645,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "",
+  "evidence": "adds bound/compare ops (+b,b.ne / -mov+3,cbz,b.eq); guard hardening on an existing path, no refcount or lifetime operation"
+ },
+ {
   "ios_a": 18446744005161212028,
   "ios_b": 18446744005161477008,
   "name_a": null,
@@ -4032,6 +3988,27 @@
   "verdict": "deprioritized",
   "attribution": "",
   "evidence": "adds bound/compare ops (+ldr+26,add+16,str+10,adrp+7 / --); guard hardening on an existing path, no refcount or lifetime operation"
+ },
+ {
+  "ios_a": 18446744005161237888,
+  "ios_b": 18446744005161503380,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "unknown",
+  "net": 2,
+  "insns_a": 420,
+  "insns_b": 422,
+  "both": "n/n",
+  "files": [],
+  "callees": [],
+  "delta": "+cbnz+2,ldr,adrp / -b,cbz",
+  "atomics": "",
+  "sim": 0.979,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "",
+  "evidence": "adds bound/compare ops (+cbnz+2,ldr,adrp / -b,cbz); guard hardening on an existing path, no refcount or lifetime operation"
  },
  {
   "ios_a": 18446744005161319616,
@@ -4432,6 +4409,29 @@
   "evidence": "adds bound/compare ops (+add+3,cmp+3,b.hi+3,mov+2 / -b.ne); guard hardening on an existing path, no refcount or lifetime operation"
  },
  {
+  "ios_a": 18446744005162859704,
+  "ios_b": 18446744005163126592,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "network",
+  "net": -3,
+  "insns_a": 1230,
+  "insns_b": 1227,
+  "both": "n/n",
+  "files": [
+   "xnu/bsd/net/rtsock.c"
+  ],
+  "callees": [],
+  "delta": "+b.ls / -cbz,cmp,b.hi,b.hs",
+  "atomics": "",
+  "sim": 0.997,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "",
+  "evidence": "adds bound/compare ops (+b.ls / -cbz,cmp,b.hi,b.hs); guard hardening on an existing path, no refcount or lifetime operation"
+ },
+ {
   "ios_a": 18446744005162897748,
   "ios_b": 18446744005163164624,
   "name_a": null,
@@ -4793,6 +4793,29 @@
   "evidence": "adds bound/compare ops (+add+2,mov+2,adrp+2,ldr / -cbz,b.eq); guard hardening on an existing path, no refcount or lifetime operation"
  },
  {
+  "ios_a": 18446744005163858264,
+  "ios_b": 18446744005164131524,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "network",
+  "net": -2,
+  "insns_a": 656,
+  "insns_b": 654,
+  "both": "n/n",
+  "files": [
+   "xnu/bsd/netinet/in.c"
+  ],
+  "callees": [],
+  "delta": "+ldr,b.ne / -mov+2,b.eq,cbz",
+  "atomics": "",
+  "sim": 0.933,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "",
+  "evidence": "adds bound/compare ops (+ldr,b.ne / -mov+2,b.eq,cbz); guard hardening on an existing path, no refcount or lifetime operation"
+ },
+ {
   "ios_a": 18446744005164770316,
   "ios_b": 18446744005165043496,
   "name_a": null,
@@ -4902,6 +4925,52 @@
   "verdict": "deprioritized",
   "attribution": "",
   "evidence": "adds bound/compare ops (+mov+2,b,and,cbz / -cmp,ldrb,sxtb); guard hardening on an existing path, no refcount or lifetime operation"
+ },
+ {
+  "ios_a": 18446744005165945160,
+  "ios_b": 18446744005166222340,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "network",
+  "net": 3,
+  "insns_a": 147,
+  "insns_b": 150,
+  "both": "Y/n",
+  "files": [
+   "uipc_mbuf2.c"
+  ],
+  "callees": [],
+  "delta": "+add+3,b.hi+3 / -b.lo+3",
+  "atomics": "",
+  "sim": 0.97,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "CVE-2026-112476",
+  "evidence": "_m_adj_sum16 in uipc_mbuf2.c; macOS control names it; 64-bit endpoint checks (`add x/cmp x/b.hi`) are a read-bounds fix, not a lifetime fix"
+ },
+ {
+  "ios_a": 18446744005165945748,
+  "ios_b": 18446744005166222940,
+  "name_a": null,
+  "name_b": null,
+  "klass": "bounds",
+  "subsystem": "network",
+  "net": 1,
+  "insns_a": 36,
+  "insns_b": 37,
+  "both": "Y/n",
+  "files": [
+   "uipc_mbuf2.c"
+  ],
+  "callees": [],
+  "delta": "+mov,b.hi / -b.lo",
+  "atomics": "",
+  "sim": 0.959,
+  "fixref": "",
+  "verdict": "deprioritized",
+  "attribution": "CVE-2026-112476",
+  "evidence": "_m_sum16 in uipc_mbuf2.c; macOS control names it; 64-bit endpoint checks (`add x/cmp x/b.hi`) are a read-bounds fix, not a lifetime fix"
  },
  {
   "ios_a": 18446744005166069976,
@@ -5237,29 +5306,6 @@
   "evidence": "small local delta (+adrp,str,cbz / -cmp,csel) with at most a single guard/branch; no lifetime mechanism, no call-graph change"
  },
  {
-  "ios_a": 18446744005163858264,
-  "ios_b": 18446744005164131524,
-  "name_a": null,
-  "name_b": null,
-  "klass": "codegen",
-  "subsystem": "network",
-  "net": -2,
-  "insns_a": 656,
-  "insns_b": 654,
-  "both": "n/n",
-  "files": [
-   "xnu/bsd/netinet/in.c"
-  ],
-  "callees": [],
-  "delta": "+ldr,b.ne / -mov+2,b.eq,cbz",
-  "atomics": "",
-  "sim": 0.933,
-  "fixref": "",
-  "verdict": "deprioritized",
-  "attribution": "",
-  "evidence": "small local delta (+ldr,b.ne / -mov+2,b.eq,cbz) with at most a single guard/branch; no lifetime mechanism, no call-graph change"
- },
- {
   "ios_a": 18446744005165499700,
   "ios_b": 18446744005165775748,
   "name_a": null,
@@ -5323,29 +5369,6 @@
   "verdict": "deprioritized",
   "attribution": "",
   "evidence": "small local delta (+cbz,ldrh / -ldr) with at most a single guard/branch; no lifetime mechanism, no call-graph change"
- },
- {
-  "ios_a": 18446744005165945748,
-  "ios_b": 18446744005166222940,
-  "name_a": null,
-  "name_b": null,
-  "klass": "codegen",
-  "subsystem": "network",
-  "net": 1,
-  "insns_a": 36,
-  "insns_b": 37,
-  "both": "Y/n",
-  "files": [
-   "uipc_mbuf2.c"
-  ],
-  "callees": [],
-  "delta": "+mov,b.hi / -b.lo",
-  "atomics": "",
-  "sim": 0.959,
-  "fixref": "",
-  "verdict": "deprioritized",
-  "attribution": "CVE-2026-112476",
-  "evidence": "_m_sum16 in uipc_mbuf2.c; macOS control names it; 64-bit endpoint checks (`add x/cmp x/b.hi`) are a read-bounds fix, not a lifetime fix"
  },
  {
   "ios_a": 18446744005168815736,
@@ -6231,29 +6254,6 @@
   "verdict": "deprioritized",
   "attribution": "",
   "evidence": "RMW atomic delta (+mov+8,ldr+2,b+2,add / -tbnz) is atomics: ticket-lock, not an object refcount operation"
- },
- {
-  "ios_a": 18446744005165945160,
-  "ios_b": 18446744005166222340,
-  "name_a": null,
-  "name_b": null,
-  "klass": "unknown",
-  "subsystem": "network",
-  "net": 3,
-  "insns_a": 147,
-  "insns_b": 150,
-  "both": "Y/n",
-  "files": [
-   "uipc_mbuf2.c"
-  ],
-  "callees": [],
-  "delta": "+add+3,b.hi+3 / -b.lo+3",
-  "atomics": "",
-  "sim": 0.97,
-  "fixref": "",
-  "verdict": "deprioritized",
-  "attribution": "CVE-2026-112476",
-  "evidence": "_m_adj_sum16 in uipc_mbuf2.c; macOS control names it; 64-bit endpoint checks (`add x/cmp x/b.hi`) are a read-bounds fix, not a lifetime fix"
  },
  {
   "ios_a": 18446744005160976036,

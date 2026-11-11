@@ -1647,8 +1647,8 @@
   "name_b": null,
   "files_a": [],
   "files_b": [],
-  "klass": "unknown",
-  "why": "cfg:+1;net:-3;size:169->166",
+  "klass": "bounds",
+  "why": "cfg:+1;bound-flip;net:-3;size:169->166",
   "added": {
    "b": 1,
    "b.ne": 1
@@ -1896,8 +1896,8 @@
   "name_b": null,
   "files_a": [],
   "files_b": [],
-  "klass": "unknown",
-  "why": "cfg:+2;net:+2;size:420->422",
+  "klass": "bounds",
+  "why": "cfg:+2;bound-flip;net:+2;size:420->422",
   "added": {
    "ldr": 1,
    "adrp": 1,
@@ -3656,7 +3656,7 @@
    "xnu/bsd/net/pf_pbuf.c"
   ],
   "klass": "behavioral",
-  "why": "callee:+9/-0 [_pbuf_destroy,_pbuf_sync,_nat464_insert_frag46];bound-op:4;cfg:+10;net:+148;size:90->238",
+  "why": "callee:+9/-0 [_nat464_insert_frag46,_nat464_synthesize_ipv6,_pbuf_destroy];bound-op:4;cfg:+10;net:+148;size:90->238",
   "added": {
    "pacibsp": 1,
    "sub": 1,
@@ -3725,7 +3725,7 @@
    "xnu/bsd/net/pf_pbuf.c"
   ],
   "klass": "lifetime",
-  "why": "rmw-atom:+3;callee:+8/-4 [_nat464_synthesize_ipv4,_bcmp,_nat464_translate_46];bound-op:9;cfg:+11;net:+30;size:219->249",
+  "why": "rmw-atom:+3;callee:+8/-4 [_bcmp,_nat464_synthesize_ipv4,_nat464_insert_frag46];bound-op:9;cfg:+11;net:+30;size:219->249",
   "added": {
    "sub": 8,
    "ldr": 3,
@@ -3901,8 +3901,8 @@
   "files_b": [
    "xnu/bsd/net/rtsock.c"
   ],
-  "klass": "unknown",
-  "why": "cfg:+1;net:-3;size:1230->1227",
+  "klass": "bounds",
+  "why": "cfg:+1;bound-flip;net:-3;size:1230->1227",
   "added": {
    "b.ls": 1
   },
@@ -4094,7 +4094,7 @@
   ],
   "files_b": [],
   "klass": "behavioral",
-  "why": "callee:+0/-8 [_strnlen,_panic,_memcpy];bound-op:5;cfg:+5;net:-206;size:244->38",
+  "why": "callee:+0/-8 [_memcmp,_memcpy,_panic];bound-op:5;cfg:+5;net:-206;size:244->38",
   "added": {
    "bti": 1,
    "ldrb": 3,
@@ -4159,7 +4159,7 @@
    "lock_rw_old.c"
   ],
   "klass": "lifetime",
-  "why": "rmw-atom:+1;callee:+1/-7 [_memcmp,_snprintf,_if_functional_type];bound-op:7;cfg:+14;net:-171;size:423->252",
+  "why": "rmw-atom:+1;callee:+1/-7 [_memcmp,_if_functional_type,_snprintf];bound-op:7;cfg:+14;net:-171;size:423->252",
   "added": {
    "b": 10,
    "ldrh": 11,
@@ -4220,7 +4220,7 @@
    "lock_rw_old.c"
   ],
   "klass": "behavioral",
-  "why": "callee:+5/-7 [_strnlen,_memcpy,_snprintf];net:-150;size:575->425",
+  "why": "callee:+5/-7 [_if_functional_type,_memcpy,_snprintf];net:-150;size:575->425",
   "added": {
    "stp": 11,
    "str": 1,
@@ -6047,8 +6047,8 @@
   "files_b": [
    "xnu/bsd/netinet/in.c"
   ],
-  "klass": "codegen",
-  "why": "cfg:+1;net:-2;size:656->654",
+  "klass": "bounds",
+  "why": "cfg:+1;bound-flip;net:-2;size:656->654",
   "added": {
    "ldr": 1,
    "b.ne": 1
@@ -7909,7 +7909,7 @@
   "files_a": [],
   "files_b": [],
   "klass": "lifetime",
-  "why": "rmw-atom:+6;callee:+11/-1 [_lck_ticket_contended,___lck_ticket_invalid_panic,___bzero];bound-op:7;cfg:+9;net:+115;size:85->200",
+  "why": "rmw-atom:+6;callee:+11/-1 [___bzero,___lck_ticket_invalid_panic,_lck_ticket_contended];bound-op:7;cfg:+9;net:+115;size:85->200",
   "added": {
    "sub": 1,
    "stp": 1,
@@ -8129,7 +8129,7 @@
   "files_a": [],
   "files_b": [],
   "klass": "behavioral",
-  "why": "callee:+4/-7 [_csblob_get_identity,_cs_identity_get,_csproc_get_platform_binary];bound-op:14;cfg:+31;net:+20;size:875->895",
+  "why": "callee:+4/-7 [_csblob_get_identity,_cs_identity_get,_csproc_get_blob];bound-op:14;cfg:+31;net:+20;size:875->895",
   "added": {
    "sub": 1,
    "stp": 2,
@@ -9030,8 +9030,8 @@
   "files_b": [
    "uipc_mbuf2.c"
   ],
-  "klass": "unknown",
-  "why": "cfg:+3;net:+3;size:147->150",
+  "klass": "bounds",
+  "why": "cfg:+3;bound-flip;net:+3;size:147->150",
   "added": {
    "add": 3,
    "b.hi": 3
@@ -9057,8 +9057,8 @@
   "files_b": [
    "uipc_mbuf2.c"
   ],
-  "klass": "codegen",
-  "why": "cfg:+1;net:+1;size:36->37",
+  "klass": "bounds",
+  "why": "cfg:+1;bound-flip;net:+1;size:36->37",
   "added": {
    "mov": 1,
    "b.hi": 1
@@ -12615,7 +12615,7 @@
   "files_a": [],
   "files_b": [],
   "klass": "lifetime",
-  "why": "rmw-atom:+1;callee:+4/-1 [__ZN14IOPMrootDomain31releaseDriverKitSyncedAssertionEy,__ZN14IOPMrootDomain18releasePMAssertionEy];bound-op:2;cfg:+4;net:+15;size:205->220",
+  "why": "rmw-atom:+1;callee:+4/-1 [__ZN14IOPMrootDomain18releasePMAssertionEy,__ZN14IOPMrootDomain31releaseDriverKitSyncedAssertionEy];bound-op:2;cfg:+4;net:+15;size:205->220",
   "added": {
    "add": 3,
    "mov": 6,
@@ -13089,7 +13089,7 @@
    "vm_entry_lock.c"
   ],
   "klass": "behavioral",
-  "why": "callee:+1/-6 [_panic,_kernel_preempt_check,___vm_entry_lock_invalid_panic];bound-op:4;net:-106;size:141->35",
+  "why": "callee:+1/-6 [_panic,___vm_entry_lock_invalid_panic,_kernel_preempt_check];bound-op:4;net:-106;size:141->35",
   "added": {
    "lsr": 2,
    "ubfx": 1,

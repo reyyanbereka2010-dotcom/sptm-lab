@@ -10,7 +10,7 @@ Corpus: 5 positives (documented fixes) + 7 negatives (4 identical, 3 changed-non
 | blinded_scan.py | all | 0/5 | 0/0 | 0 | 0 | 0/3 |
 | guard_store_scan.py | all | 0/5 | 0/0 | 0 | 0 | 0/3 |
 | crisp_fixes.py | all | 3/5 | 0/3 | 0 | 0 | 0/3 |
-| candidate_matrix.py | kernel | 2/2 | 0/2 | 0 | 1 | 3/3 |
+| candidate_matrix.py | kernel | 2/2 | 2/2 | 0 | 1 | 3/3 |
 | candidate_triage.py | kernel | 2/2 | 0/2 | 0 | 0 | 3/3 |
 
 ## Per-function detail
@@ -20,8 +20,8 @@ Corpus: 5 positives (documented fixes) + 7 negatives (4 identical, 3 changed-non
 | ios-insert-112477 | fix | lifetime | LOC(c) miss(guard) | — | — | LOC(F) n/a(near-identical) | · | · | rank221/251 chg2370 sim0.11 |
 | ios-purge-112477 | fix | lifetime | LOC(c) miss(store) | — | — | LOC(F) n/a(near-identical) | · | · | rank221/251 chg2370 sim0.11 |
 | ios-purge_virtual-112477 | fix | lifetime | LOC(c) miss(store) | — | — | LOC(F) n/a(near-identical) | · | · | rank221/251 chg2370 sim0.11 |
-| kern-msum16-112476 | fix | bounds | LOC(F) ok(bounds) | — | — | — | LOC(c) miss(codegen vs bounds) | LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476 | rank250/251 chg11276 sim0.19 |
-| kern-madjsum16-112476 | fix | bounds | LOC(F) ok(bounds) | — | — | — | LOC(c) miss(unknown vs bounds) | LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476 | rank250/251 chg11276 sim0.19 |
+| kern-msum16-112476 | fix | bounds | LOC(F) ok(bounds) | — | — | — | LOC(F) ok(bounds) | LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476 | rank250/251 chg11276 sim0.19 |
+| kern-madjsum16-112476 | fix | bounds | LOC(F) ok(bounds) | — | — | — | LOC(F) ok(bounds) | LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476 | rank250/251 chg11276 sim0.19 |
 | ios-remove-ctrl | neg-identical | - | — | — | — | — | · | · | rank221/251 chg2370 sim0.11 |
 | ios-flagset-ctrl | neg-identical | - | — | — | — | — | · | · | rank221/251 chg2370 sim0.11 |
 | ios-dtor-ctrl | neg-identical | - | — | — | — | — | · | · | rank221/251 chg2370 sim0.11 |

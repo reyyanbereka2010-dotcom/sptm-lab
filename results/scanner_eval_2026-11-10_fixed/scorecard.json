@@ -101,7 +101,7 @@
     "kern-madjsum16-112476"
    ],
    "positives_missed": [],
-   "mechanism_correct": 0,
+   "mechanism_correct": 2,
    "fp_identical_flagged_fix": [],
    "fp_identical_localized": [],
    "fp_changed_nonfix_flagged_fix": [
@@ -184,7 +184,7 @@
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
     "crisp_fixes": "\u2014",
-    "candidate_matrix": "LOC(c) miss(codegen vs bounds)",
+    "candidate_matrix": "LOC(F) ok(bounds)",
     "candidate_triage": "LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476",
     "patch_hunt": "rank250/251 chg11276 sim0.19"
    }
@@ -198,7 +198,7 @@
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
     "crisp_fixes": "\u2014",
-    "candidate_matrix": "LOC(c) miss(unknown vs bounds)",
+    "candidate_matrix": "LOC(F) ok(bounds)",
     "candidate_triage": "LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476",
     "patch_hunt": "rank250/251 chg11276 sim0.19"
    }

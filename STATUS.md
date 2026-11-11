@@ -12000,3 +12000,32 @@ selected by the `tbnz` null guard, not a branch target, and the classifier's `k 
 unconditionally reports `targets=[root[1]]`. The dead branch is therefore correct as-is; recorded as a
 negative audit with a pinning test (`WsAMovImmediateNegativeTests` asserts a plain `mov xN, #imm`
 resolves to `unknown`), `wsA_indirect.py` left unchanged.
+
+**§291.29 — candidate_matrix misses localized predicate-flip bound fixes [F].**
+`candidate_matrix` assigned `bounds` only via `bnd_add and cfg_add`, where both counts are *net added*
+mnemonics. A bound-check fix can instead **replace** the compare: the fix widens the checked quantity
+and inverts the branch sense, so the compare mnemonic count is unchanged and the row falls through.
+Both kernel corpus positives have that shape —
+`kern-msum16` (`0xfffffff00a7b9394`): `add w10,w2,w8; cmp w9,w10; b.lo` →
+`mov w10,w2; add x10,x10,w8,uxtw; cmp x10,w9,uxtw; b.hi` (36/37 insns, 5 changed runs);
+`kern-madjsum16` (`0xfffffff00a7b9148`): the same 64-bit widening + `b.lo`→`b.hi` three times
+(147/150 insns) — so `candidate_matrix` scored **0/2 mechanism** (`kern-msum16`→`codegen`,
+`kern-madjsum16`→`unknown`), even though it localized both (`2/2`).
+Fixed with an extracted, locality-gated predicate (`bound_flip`): a change is a bound-flip when a
+conditional branch is present in **both** the added and removed mnemonic deltas (the predicate is
+swapped), a `BOUND` op appears in each body (a compare is in play), and the edit is **localized**
+(`tot_changed <= 12` and `|net| <= 4`). Result over all 425 changed core-kernel pairs: **6 rows**
+change class, and no others — the 2 positives plus 4 same-shape localized edits; the `codegen`/`unknown`
+distribution moves 117/87 → 115/83 and `bounds` 85 → 91. Register-churn is not involved (the blinded
+mnemonic ratio equals the raw ratio exactly for both positives), so the miss was structural, not a
+disassembler artifact. An **ungated** version of the rule (`branch_repl and bnd_body` only) was
+measured and rejected: it flips **19** rows, most of them wholesale rewrites (`net` −32 … +77, e.g.
+`0xfffffff00a586fb8` adds 26×`bti`/26×`mov`/26×`b`) that merely happen to swap a branch — a
+false-positive generator, not a fix.
+Regenerated captures in `results/scanner_eval_2026-11-10_fixed/`: `candidate_matrix.json`,
+`candidate_triage.json` (consumes the matrix), `scorecard.json`, `REPORT.md`. Scorecard:
+`candidate_matrix` mechanism **0/2 → 2/2** (`LOC(F) ok(bounds)` for both; the `fixflag` set is
+`klass in {bounds, lifetime}`, so they also gain the fix flag); every other tool's line is unchanged.
+Also made the `why` callee list deterministic (`sorted(new_names) + sorted(gone_names)`; it was set
+iteration order, which wobbled the capture run-to-run). `test_scanner_tooling.py` → **51 tests**
+(adds `CandidateMatrixBoundFlipTests`).
