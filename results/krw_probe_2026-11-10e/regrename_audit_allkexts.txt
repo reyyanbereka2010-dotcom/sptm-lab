@@ -1,0 +1,16 @@
+candidates in results/krw_probe_2026-11-10e/kds_allkexts_fixed.json: 1128
+after register-rename canonicalisation: {"pure-rename": 25, "real": 1103, "unresolved": 0}
+
+real deltas (register-canonical), 1103 shown by smallest delta:
+  nd=    1 ratio=0.98   +guards= 1 0xfffffff008766384 -> 0xfffffff00879302c  com.apple.driver.AppleDCP
+  nd=    1 ratio=0.973  +guards= 1 0xfffffff0098d5818 -> 0xfffffff009912170  com.apple.driver.IOAudioCodecs
+  nd=    1 ratio=0.963  +guards= 1 0xfffffff00822f014 -> 0xfffffff00823b204  com.apple.driver.ASIOKit
+  nd=    2 ratio=0.976  +guards= 1 0xfffffff008f26414 -> 0xfffffff008f5e788  com.apple.driver.AppleOLYHAL
+  nd=    2 ratio=0.974  +guards= 1 0xfffffff00917dcf0 -> 0xfffffff0091b6ee8  com.apple.driver.AppleSEPKeyStore
+  nd=    2 ratio=0.96   +guards= 1 0xfffffff009fb12d4 -> 0xfffffff009fed41c  com.apple.security.sandbox
+  nd=    2 ratio=0.956  +guards= 2 0xfffffff009fb1a60 -> 0xfffffff009fedba8  com.apple.security.sandbox
+  nd=    2 ratio=0.941  +guards= 1 0xfffffff009fb1418 -> 0xfffffff009fed560  com.apple.security.sandbox
+  nd=    2 ratio=0.937  +guards= 1 0xfffffff008a27e20 -> 0xfffffff008a51c10  com.apple.driver.AppleH11ANEInterface
+  nd=    2 ratio=0.934  +guards= 1 0xfffffff009fba50c -> 0xfffffff009ff6688  com.apple.security.sandbox
+  nd=    2 ratio=0.919  +guards= 1 0xfffffff008a17a9c -> 0xfffffff008a41794  com.apple.driver.AppleH11ANEInterface
+  nd=    2 ratio=0.919  +guards= 1 0xfffffff009d69910 -> 0xfffffff009da52ac  com.apple.iokit.IOUSBHostFamily

@@ -11637,3 +11637,21 @@ test only inspects the instruction immediately after `cmp`, the A/B result is st
 localizing — A: 8 caps-shaped functions, 4 unguarded (the fix sites) / 4 gated; B: 8/8 gated, 0
 unguarded. No defect warrants a change there. `results/krw_probe_2026-11-10e/`
 (`ipc_port_request_table_scan_FIXED_24B119.txt`, `iohid_caps_scan_AB.txt`).
+
+**§291.5 — register-rename artifacts are a minority of the candidate lists; write-shape triage negative [O].**
+The ordered-normalized delta scanners fold immediates but **not** register renames, so a relink that
+merely reallocates registers (`mov x25,x4`→`mov x24,x2`) can appear as an "added guard". New tool
+`lab/kc/regrename_audit.py` canonicalises registers (renumbered by first appearance, width-preserving,
+vector views kept, `sp`/`wzr`/`xzr` untouched) in **every** operand position — destination/source as
+well as memory base/index — and re-diffs A/B. Result: core kernel **7/516 (1.4%)** and all-kexts
+**25/1128 (2.2%)** candidates are pure register-rename artifacts; the lists are *not* rename-dominated,
+so the added-guard signal is real. (An earlier `canon()` renamed only inside memory brackets; the
+rewrite and a synthetic self-test now pin it — 17 tests in `test_scanner_tooling.py`.)
+Triaged the two `guard_store_scan` kernel write-shape candidates: `0xa7a4984` (ratio 0.793,
+`str x0,[x19,x8]`) is a **real** validate-then-store hardening — B adds `cbz x20` (null check) and
+`cmn w8,#1; b.eq` (negative check on a sign-extended loaded byte) before the store, and the store
+becomes `str x17,[x9]` with `x17=0` — but the flagged indexed store is byte-identical A/B with an
+*immediate* index (`mov w8,#I`), i.e. a linked-list/array insert, **not** an added bound and not a
+KRW primitive. `0xa33f0c8` (ratio 0.646, ndiff 2237 ≫ nB) is a mis-paired large function whose
+"added guard" is `cbnz x21`, not a bound. No app-reachable unguarded indexed store was found.
+Artifacts: `results/krw_probe_2026-11-10e/regrename_audit_{kernel,allkexts}.txt`.

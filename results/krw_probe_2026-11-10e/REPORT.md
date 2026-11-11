@@ -156,7 +156,38 @@ pointer — and is correctly rejected by the `#0x68` + `#0xb9dc` fingerprint.
 
 ---
 
-## 7. Unresolved questions (recorded, not assumed)
+## 7. Register-rename artifacts and write-shape triage
+
+The ordered-normalized delta scanners fold immediates but **not** register renames, so a relink that
+only reallocates registers (`mov x25,x4` → `mov x24,x2`) can surface as an "added guard". New tool
+`lab/kc/regrename_audit.py` canonicalises registers (renumbered by first appearance, width-preserving,
+vector views kept, `sp`/`wzr`/`xzr` untouched) in every operand position and re-diffs A/B:
+
+| scope | candidates | pure-rename | real | unresolved |
+|---|---|---|---|---|
+| core kernel (`kds_kernel_fixed.json`) | 516 | 7 (1.4%) | 509 | 0 |
+| all kexts (`kds_allkexts_fixed.json`) | 1128 | 25 (2.2%) | 1103 | 0 |
+
+So the candidate lists are **not** rename-dominated; the added-guard signal is real. The first
+`canon()` only renamed registers inside memory brackets and a synthetic self-test caught it; the
+rewrite renames everywhere and the behaviour is pinned by regression tests (`test_scanner_tooling.py`,
+now 17 tests).
+
+Write-shape triage of the two `guard_store_scan` kernel candidates:
+
+- `0xa7a4984 → 0xa7e8424` (ratio 0.793, `str x0,[x19,x8]`) — a **real** validate-then-store
+  hardening: B adds `cbz x20` (null check) and `cmn w8,#1; b.eq` (negative check on a sign-extended
+  loaded byte) before the store, and the store becomes `str x17,[x9]` with `x17=0`. But the flagged
+  indexed store is byte-identical A/B with an *immediate* index (`mov w8,#I`) — a linked-list/array
+  insert, **not** an added bound, not a KRW primitive.
+- `0xa33f0c8 → 0xa37fd68` (ratio 0.646, ndiff 2237 ≫ nB) — a mis-paired large function; its "added
+  guard" is `cbnz x21`, not a bound.
+
+No app-reachable unguarded indexed store was found.
+
+---
+
+## 8. Unresolved questions (recorded, not assumed)
 
 1. **Index producer.** No app-reachable path yielding `type != NONE` with a request-slot
    link (`ie_next` aliasing `ie_request` at `+0xc`) was found (§143.4). The rescan path is

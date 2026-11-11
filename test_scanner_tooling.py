@@ -157,5 +157,62 @@ class BitGuardTriageTests(unittest.TestCase):
         self.assertEqual(verdict, "bit-gate")
 
 
+class RegRenameCanonTests(unittest.TestCase):
+    """register-canonicalizing diff must separate rename artifacts from deltas.
+
+    A relink can reallocate registers with no code change (`mov x25, x4` ->
+    `mov x24, x2`, `tbz w26, #b` -> `tbz w6, #b`).  The ordered-normalized
+    scanners fold immediates but not renames, so such a function can appear as
+    an "added guard" candidate.  regrename_audit.canon must canonicalise
+    registers in *every* operand position (destination/source as well as memory
+    base/index), or a pure rename is misreported as a real delta.
+    """
+
+    @staticmethod
+    def _mk(mn, op):
+        from types import SimpleNamespace
+        return SimpleNamespace(mnemonic=mn, op_str=op)
+
+    def test_pure_rename_canonicalises_equal(self):
+        r = _load("regrename_audit")
+        a = [self._mk("mov", "x25, x4"), self._mk("tbz", "w26, #0x3, #0xA"),
+             self._mk("ldr", "x8, [x19, x9, lsl #3]"),
+             self._mk("fadd", "v0.2d, v1.2d, v2.2d")]
+        b = [self._mk("mov", "x24, x2"), self._mk("tbz", "w6, #0x3, #0xA"),
+             self._mk("ldr", "x20, [x1, x3, lsl #3]"),
+             self._mk("fadd", "v5.2d, v3.2d, v4.2d")]
+        self.assertEqual(r.canon(a), r.canon(b))
+
+    def test_real_delta_is_not_canonicalised_equal(self):
+        r = _load("regrename_audit")
+        a = [self._mk("mov", "x25, x4")]
+        b = [self._mk("mov", "x24, x2"), self._mk("str", "x0, [x1]")]
+        self.assertNotEqual(r.canon(a), r.canon(b))
+
+    def test_hex_literal_is_not_read_as_register(self):
+        # `0x19` must not be rewritten as a rename of x19, and `#0x3` folded.
+        r = _load("regrename_audit")
+        self.assertEqual(r.canon([self._mk("cmp", "x8, #0x19")]),
+                         ["cmp Rx0, #0xA"])
+
+    def test_stack_pointer_and_zr_are_preserved(self):
+        r = _load("regrename_audit")
+        self.assertEqual(r.canon([self._mk("stp", "x0, x1, [sp, #-0x20]")]),
+                         ["stp Rx0, Rx1, [sp, #-0x20]"])
+
+    def test_known_rename_artifact_pair_is_pure(self):
+        # 0xa87d428 -> 0xa8c1404 (tbnz/tbz-only candidate) is a register-rename
+        # artifact: identical once registers are canonicalised.
+        r = _load("regrename_audit")
+        if not (KC / "kernel-24A446.decompressed").exists():
+            self.skipTest("missing kernel images")
+        k = r.KCache()
+        ia = k.insns(KC / "kernel-24A446.decompressed", 0xFFFFFFF00A87D428)
+        ib = k.insns(KC / "kernel-24B119.decompressed", 0xFFFFFFF00A8C1404)
+        self.assertIsNotNone(ia)
+        self.assertIsNotNone(ib)
+        self.assertEqual(r.canon(ia), r.canon(ib))
+
+
 if __name__ == "__main__":
     unittest.main()

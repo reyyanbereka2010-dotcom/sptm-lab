@@ -1,0 +1,19 @@
+candidates in results/krw_probe_2026-11-10e/kds_kernel_fixed.json: 516
+after register-rename canonicalisation: {"pure-rename": 7, "real": 509, "unresolved": 0}
+
+real deltas (register-canonical), 509 shown by smallest delta:
+  nd=    1 ratio=0.987  +guards= 1 0xfffffff00a765344 -> 0xfffffff00a7a89c8  com.apple.kernel
+  nd=    2 ratio=0.963  +guards= 1 0xfffffff00a576664 -> 0xfffffff00a5b8430  com.apple.kernel
+  nd=    2 ratio=0.938  +guards= 1 0xfffffff00a362288 -> 0xfffffff00a3a2e54  com.apple.kernel
+  nd=    2 ratio=0.938  +guards= 1 0xfffffff00a3649e4 -> 0xfffffff00a3a55b8  com.apple.kernel
+  nd=    2 ratio=0.938  +guards= 1 0xfffffff00a392a7c -> 0xfffffff00a3d3674  com.apple.kernel
+  nd=    2 ratio=0.262  +guards=32 0xfffffff00aa31e54 -> 0xfffffff00aa76438  com.apple.kernel
+  nd=    3 ratio=0.95   +guards= 1 0xfffffff00a7a3960 -> 0xfffffff00a7e710c  com.apple.kernel
+  nd=    4 ratio=0.944  +guards= 1 0xfffffff00a7a132c -> 0xfffffff00a7e4a28  com.apple.kernel
+  nd=    4 ratio=0.911  +guards= 1 0xfffffff00a76ccd0 -> 0xfffffff00a7b0400  com.apple.kernel
+  nd=    4 ratio=0.876  +guards= 1 0xfffffff00a34fcc0 -> 0xfffffff00a390884  com.apple.kernel
+  nd=    6 ratio=0.853  +guards= 1 0xfffffff00a7a7e70 -> 0xfffffff00a7eb94c  com.apple.kernel
+  nd=    7 ratio=0.909  +guards= 1 0xfffffff00a5825c0 -> 0xfffffff00a5c4420  com.apple.kernel
+  nd=    7 ratio=0.835  +guards= 1 0xfffffff00a58379c -> 0xfffffff00a5c5678  com.apple.kernel
+  nd=    7 ratio=0.795  +guards= 1 0xfffffff00a7b9394 -> 0xfffffff00a7fce5c  com.apple.kernel
+  nd=    7 ratio=0.776  +guards= 1 0xfffffff00a38b8ec -> 0xfffffff00a3cc4ac  com.apple.kernel
