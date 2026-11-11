@@ -12897,3 +12897,30 @@ adjudicator read the whole file, so a second run's verdict folded in the first r
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.71 — battery broadened to the other two documented §4B reclaim primitives (H2/H3), same §4D oracle [O, FIXED].**
+The battery exercised only H1 (`race 8 2 noCopyDrain 16 384`) of the §4B reclaim track. `docs/NEXT_DEVICE_SESSION.md`
+lists H2 (`race 6 2 pressureios`, IOSurface pressure purge + stale AGX read) and H3 (`race 6 2 maphold`,
+wired-surface reclaim + spray) as the other primary hypotheses, and their success criterion is the **same** milestone:
+`structured > 0` on the per-page §4D scan — a kern-read/write hit. The 2026-11-10 session ran all 15 fire-path modes
+but only at `1×1` width; H2/H3 at campaign width are new evidence, and both already showed the reclaim
+*prerequisite* on device (`pressureios`: `PURGED at 1472MB … purged=1`; `maphold`: `pre=… RECLAIMED`), i.e. the PT
+recycling precondition was live while no structured page appeared.
+
+- **Added** (`lab/watch_unlock_oracle.sh`, after the H1 arm, before the closed-path 112477 arms):
+  `run_cmd "race 6 2 pressureios"` and `run_cmd "race 6 2 maphold"`. Both are valid `cmdRace` modes; the H2/H3 clean
+  output carries `§4D pages: … structured=0` and `§4E: no hits yet`, so the arm-agnostic §291.65 rules already label
+  them NEGATIVE and a real structural page HIT — no adjudicator change needed. Runtime is small (`wall: 0.896s` for
+  the H2 mode at 1×1, `2.415s` for a 4×2 race), well under the 120 s cap.
+- **Verified:** a 14-section synthetic built from the watcher's exact headers adjudicates to `missing=0`,
+  `HIT=0`, `no primitive marker; standing verdict stands`, with all three race arms reading
+  `NEGATIVE (§4E: no hits yet)`; `race 6 2 pressureios` with `structured=2` reads `HIT (structural PTE bytes in
+  readback)`. `WatcherBatteryCoverageTests` 8, `test_scanner_tooling` 88 tests green.
+
+Battery order is now `id, uname, portcount, uid0, ipc1race 20 4, ave ntl-exact, dnnotify 20 4, iokmap 20 4, 112611,
+race 8 2 noCopyDrain 16 384, race 6 2 pressureios, race 6 2 maphold, iosclirace secs=12 …, iosclirace secs=8 … double`.
+Note: `sh` re-reads a running script, so the live watcher (pid 63892) already has these arms; its own re-read is
+consistent because no arm is mid-execution while the device is offline.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
