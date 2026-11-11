@@ -942,6 +942,25 @@ class BatteryVerdictTests(unittest.TestCase):
         self.assertEqual(rep["sections"][0]["status"], "ERROR")
         self.assertNotIn("standing verdict stands", m.render(rep))
 
+    def test_only_the_latest_run_is_adjudicated(self):
+        # The watcher appends every run to one log (and restarts happen), so a
+        # prior run's HIT must not leak into the verdict for a later clean run.
+        m = _load("battery_verdict")
+        text = (
+            "==== oracle run 2026-11-11 03:00:00 ====\n"
+            "--- race 8 2 noCopyDrain 16 384 ---\n"
+            "     §4D pages: canary=1 structured=4 other=0 of 4\n"
+            "==== battery verdict 2026-11-11 03:05:00 ====\n"
+            "verdict: PRIMITIVE CLAIMED — inspect every HIT before believing it\n"
+            "==== oracle run 2026-11-11 04:00:00 ====\n"
+            "--- race 8 2 noCopyDrain 16 384 ---\n"
+            "     §4D pages: canary=1 structured=0 other=0 of 1\n"
+            "   §4E: no hits yet — write path armed\n")
+        rep = m.adjudicate(text)
+        self.assertEqual(rep["hits"], 0)
+        self.assertEqual(len(rep["sections"]), 1)
+        self.assertEqual(rep["sections"][0]["status"], "NEGATIVE")
+
     def test_hit_survives_a_mid_arm_transport_drop(self):
         # A primitive marker is evidence the moment it arrives. If the link
         # drops after the helper printed it, the section holds both the marker

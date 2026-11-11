@@ -104,6 +104,23 @@ NEGATIVE_RULES = [
 
 INFO_PREFIXES = ("id", "uname", "portcount")
 
+# The watcher appends each run (and its verdict) to one accumulating log, so the
+# newest run is the one that starts after the last `==== oracle run ...` banner.
+RUN_MARKER_RE = re.compile(r"^====\s*oracle run\b.*$", re.M)
+
+
+def latest_run(text):
+    """Return the newest battery run's slice of an accumulating log.
+
+    After a watcher restart the log holds every prior run's `--- arm ---`
+    sections and their verdicts. Adjudicating the whole file would re-report a
+    HIT that only an earlier run produced, so scope to the text after the last
+    `==== oracle run ...` marker. Markerless input (unit tests, ad-hoc logs) is
+    returned unchanged.
+    """
+    marks = list(RUN_MARKER_RE.finditer(text))
+    return text[marks[-1].start():] if marks else text
+
 
 def split_sections(text):
     """Return [(label, body_text)] for every `--- label ---` block."""
@@ -185,6 +202,7 @@ def expected_arms(watcher_path):
 
 def adjudicate(text, expected=None):
     expected = expected or []
+    text = latest_run(text)
     rows = []
     for label, body in split_sections(text):
         status, detail, evidence = classify(body, label)
