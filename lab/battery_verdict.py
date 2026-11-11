@@ -7,7 +7,7 @@ write, no uid 0". That makes a noisy log easy to over-read. This tool splits the
 log into its `--- <arm> ---` sections and reduces each to one label:
 
     HIT        a line that would overturn the standing verdict
-               (uid 0, code execution, a kernel panic, CG wrote our fake page)
+               (uid 0, code execution, a kernel panic)
     NOTABLE    a new capability or a surprise, not itself a primitive
                (IOSKMapper map succeeded, both closes took one client,
                 the 27.x not-ready guard is present on 24A446)
@@ -47,7 +47,6 @@ HIT_RULES = [
     (re.compile(r"ROOT ACHIEVED|★★★ ROOT|\*\*\* uid 0 observed \*\*\*"), "root claim"),
     (re.compile(r"CODE EXECUTION CONFIRMED"), "control-flow hijack"),
     (re.compile(r"Kernel panic|panicString|\bpanic\(0x"), "kernel panic"),
-    (re.compile(r"bytes=(?!0\b)(\d+)\s+first="), "CoreGraphics wrote the fake page"),
     (re.compile(r"stable-same-offset=(?!0\b)\d+"), "stable kernel-shaped qword (kread candidate)"),
     # `race` is the repo's only designed kernel-write path (DART/GPU stale-mapping
     # TOCTOU, §4C/§4D/§4E). Its milestone is a *structural* page: the device wrote
@@ -84,6 +83,24 @@ NOTABLE_RULES = [
      "§4E DMA write fired (no elevation yet)"),
     (re.compile(r"\bdistinct PAs observed\b"),
      "physical-address leak from structured readback"),
+    # 112611 (`cmdShading112611`) prints `bytes=N first=+0x…` only when
+    # `oob_confirmed`, i.e. CoreGraphics modified the app's own anonymous fake
+    # page. Two reasons this is NOTABLE, not a HIT:
+    #   1. It is a *userspace* signal. The page is the helper app's own mmap;
+    #      the write is made by in-process CoreGraphics (the same process that
+    #      calls CGContextDrawPDFPage). It is not a kernel read/write and does
+    #      not overturn "no kernel read, no kernel write, no uid 0" -- the repo
+    #      itself classifies 112611 as "Confirmed userspace OOB-write/DoS path
+    #      on 24A446; not kernel R/W" (Status §10465).
+    #   2. It fires on *every* run. The chain reaches and writes the fake page
+    #      deterministically in practice (8/8 on-device runs, 2026-11-11:
+    #      bytes=1,2,3,1,1,5,1,2): if it stayed a HIT the battery would report
+    #      "PRIMITIVE CLAIMED" every time and the word would carry no signal.
+    # Only the arm's *endgame* -- `CODE EXECUTION CONFIRMED` (callback fired) or
+    # `uid=0` -- overturns the verdict and stays a HIT. The kernel-write path is
+    # the `race` §4D/§4E rules above, which remain HITs.
+    (re.compile(r"\bbytes=(?!0\b)\d+\s+first="),
+     "112611 CoreGraphics wrote our fake page (userspace OOB-write signal)"),
 ]
 
 DOUBLE_CLOSE_RE = re.compile(

@@ -952,9 +952,14 @@ class BatteryVerdictTests(unittest.TestCase):
 
     The standing verdict is "no kernel read, no kernel write, no uid 0", so the
     adjudicator has to be conservative: only a recognisable uid-0 / code-exec /
-    panic / CG-wrote-our-page line may be a HIT, a dead SSH link must read as
+    panic line may be a HIT, a dead SSH link must read as
     ERROR rather than as a fact dump, and a clean arm's own wording (e.g.
     "survived: no panic") must not trip the panic rule.
+
+    The 112611 arm's `bytes=N first=+0x…` line ("CoreGraphics wrote our fake
+    page") is a *userspace* signal that fires on every run, so it is NOTABLE,
+    not a HIT -- otherwise the battery would report "PRIMITIVE CLAIMED" every
+    time. Its endgame (`CODE EXECUTION CONFIRMED` / `uid=0`) stays a HIT.
     """
 
     @staticmethod
@@ -1064,6 +1069,46 @@ class BatteryVerdictTests(unittest.TestCase):
              "   §4E: no hits yet — write path armed")))
         self.assertEqual(rep["sections"][0]["status"], "NEGATIVE")
         self.assertIn("standing verdict stands", m.render(rep))
+
+    def test_112611_cg_page_write_is_notable_not_a_primitive_hit(self):
+        # The real on-device 112611 section (2026-11-11, current build). The
+        # `bytes=N first=+0x…` line means in-process CoreGraphics wrote the
+        # app's OWN fake page -- a userspace OOB-write signal, not kernel R/W,
+        # and it fires on every run (8/8). It must read NOTABLE, and the battery
+        # must NOT report a primitive claim for it.
+        m = _load("battery_verdict")
+        body = (
+            "112611 — CVE-2026-112611 exploit chain\n"
+            "pdf=2994b page=0x121ec8000 tried=1 exec=no pac_sigill=no uid=501 "
+            "fault_addr=0xc000000001034885\n"
+            "fault caught but callback did not fire (fake page not reached)\n"
+            "  fault_page=0x0000000121ec8000 bytes=1 first=+0x20\n"
+            "  sample: 006d480301000000c06d480301000000c06d480301000000c06d48")
+        rep = m.adjudicate(self._log(
+            ("112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ)", body)))
+        self.assertEqual(rep["sections"][0]["status"], "NOTABLE")
+        self.assertEqual(rep["hits"], 0)
+        self.assertIn("standing verdict stands", m.render(rep))
+        self.assertNotIn("PRIMITIVE CLAIMED", m.render(rep))
+
+    def test_112611_code_execution_is_still_a_hit(self):
+        # The arm's endgame still overturns the verdict: a fired callback or a
+        # uid-0 result must stay a HIT even though the page-write line is not.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("112611", "112611 — CVE-2026-112611 exploit chain\n"
+                       "★★★ CODE EXECUTION CONFIRMED ★★★\n"
+                       "  sp_privilege_callback() fired\n"
+                       "  fault_page=0x0000000121ec8000 bytes=1 first=+0x20")))
+        self.assertEqual(rep["hits"], 1)
+        self.assertEqual(rep["sections"][0]["status"], "HIT")
+        self.assertIn("PRIMITIVE CLAIMED", m.render(rep))
+
+    def test_112611_uid_zero_is_a_hit(self):
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("112611", "  uid=0 ← setuid(0) succeeded — ROOT ACHIEVED via 112611 direct path")))
+        self.assertEqual(rep["hits"], 1)
 
     def test_map_ok_nonzero_is_notable_not_hit(self):
         m = _load("battery_verdict")
