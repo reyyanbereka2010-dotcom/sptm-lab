@@ -12269,3 +12269,12 @@ for that instruction (write-back applies only afterward):
 No code change is warranted: the only consumer that *reports* a base-offset across a pre-index write-back was
 `iosurface_purge_gate` (§291.38, fixed), and its own regression tests pin the correction. Device still
 `unavailable` (watcher pid 45187).
+
+**§291.42 — `detail=False` operand-read heuristic: single hit is a tool false positive [N].**
+Swept every `lab/**` tool that reads `.operands` for one that disassembles with capstone `detail` left off (which
+yields empty operands and would silently drop every operand-based finding). Of the 43 hits, only
+`probe_types.py` carries a `Cs(...)` without `detail = True`. Verified it is not a defect: `probe_types.py`
+constructs its own `MD` solely to print `mnemonic op_str` (line 86); every `.operands` access is on the
+instruction stream returned by `xref_scan.disasm_text`, whose module-level `MD` sets `detail = True`. Running it
+confirms the operands are populated (`adrp -> cstring page 0xfffffff007439000: 66 site(s)`). No change. The
+operand-detail class is otherwise clean. Device still `unavailable` (watcher pid 45187).
