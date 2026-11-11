@@ -11920,3 +11920,18 @@ regenerated `blinded_kernel.txt` **80 → 102 rows**. Membership now comes from 
 `_is_bound_load`; `ISA`-self-consistency verified (plain loads True, `ldadd`/`cas`/`swp` False).
 The corpus scorecard is unchanged (`blinded_scan` 0/5 — it ranks guards, not the store-shape
 positives). `test_scanner_tooling.py` → **41 tests** (adds `BlindedBoundLoadTests`).
+
+**§291.23 — triage_bitguards.PRODUCER broadening is a negative audit (2 regressions, no change).**
+`triage_bitguards._dest` decides whether an instruction defines the GPR that a `tbz`/`tbnz` tests:
+it returns the destination only when the mnemonic is in the hand list `PRODUCER` (loads, `mov`/`movz`/
+`movk`, logic, shifts, `add`/`sub`/`extr`, the atomic RMW family, `bl`/`blr`, `csel`/`csinc`). Any
+other defining instruction makes `_dest` return `None`, so the backward scan *skips* it and keeps
+looking for a producer whose *kind* the classifier can name. Measured whether widening the list to
+"any GPR-defining instruction" (minus stores/branches/flag-ops/system ops) changes the verdicts:
+over the fixed scan set (**465** bit-guard candidates) **12 classify differently** — verdict
+transitions `{mixed/unknown → mixed/unknown: 10, bit-gate → mixed/unknown: 2}`. The accepted-broaden
+regressions are real: e.g. `com.apple.iokit.IOHIDFamily` (`orr w8,w9,w8` masked-flag → now stops at
+`bic w8,w8,w26`), and `com.apple.kernel A 0xfffffff00a2338a8` (`ldr x8,[x8]` struct-field → now stops
+at `mrs x8, spsel`); the nearer defs are not classifiable, so 2 candidates lose their `bit-gate`
+verdict. The shipped conservative list is a deliberate design (find the nearest *classifiable*
+producer), not a recall gap. Recorded as a negative audit; `triage_bitguards.py` left unchanged.
