@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """Find candidates where 24B119 added a bounds check whose bound is loaded from
-memory -- `cmp wX, [xY+off]`, `subs`, `ccmp ... , [..]` -- paired with an added
-conditional branch. That is the ANE-fix shape (`cmp w19, [x22+0x48]; b.hs`).
+memory and then compared, paired with an added conditional branch.  That is the
+ANE-fix shape:
+
+    ldr  w8, [x22, #0x48]     ; bound (loaded from memory)
+    cmp  w19, w8              ; index vs bound
+    b.hs <fail>
+
+ARM64 `cmp`/`subs`/`ccmp` cannot take a memory operand, so the shape cannot be
+written `cmp w19, [x22+0x48]`; the compare is a separate instruction and the
+bound is loaded into a register first.  (The original predicate tested for the
+unencodable `cmp ..., [..]` form and therefore never matched anything.)
 
 Usage:
   memcmp_guards.py [--json F ...] [--min-ratio 0.5] [--kext SUBSTR] [--limit N]
@@ -24,7 +33,37 @@ A_PATH = "lab/kc/kernel-24A446.decompressed"
 B_PATH = "lab/kc/kernel-24B119.decompressed"
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 BR = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)\b|^cbnz|^cbz|^tbz|^tbnz")
-MEMOP = re.compile(r"\bcmp\b.*\[|^subs\b.*\[|^ccmp\b.*\[")
+# A relational (bounds) branch; the ANE fix uses b.hs.
+RELBR = re.compile(r"^b\.(hi|lo|hs|ls|cc|cs|gt|ge|lt|le)\b")
+# The encodable shape: an added memory load of the *bound* ...
+BOUND = re.compile(
+    r"^(ldr|ldur|ldrh|ldrb|ldrsw|ldursb|ldursh|ldursw)\s+([wx]\d+),\s*\[")
+# ... feeding an added compare of the index against that register.
+CMPR = re.compile(r"^(cmp|subs|cmn)\s+([wx]\d+),\s*([wx]\d+)")
+
+
+def mem_bound_cmps(added, window=4):
+    """Return [(cmp, load)] where an added memory load of a bound (the second
+    compare operand) feeds an added compare, within `window` instructions.
+
+    `cmp`/`subs`/`cmn` have no memory operand in ARM64, so the bound must be
+    materialised by a preceding load; this recovers the documented shape
+    (`ldr w8,[x22,#0x48]; cmp w19,w8`).
+    """
+    out = []
+    for j, s in enumerate(added):
+        g = CMPR.match(s)
+        if not g:
+            continue
+        want = g.group(3)
+        for k in range(max(0, j - window), j):
+            lg = BOUND.match(added[k])
+            if lg and lg.group(2) == want:
+                out.append((s, added[k]))
+                break
+    return out
+
+
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 
 
@@ -95,13 +134,13 @@ def main(argv=None):
                 for tag, i1, i2, j1, j2 in sm.get_opcodes():
                     if tag in ("insert", "replace"):
                         added += ib[j1:j2]
-                memcmp = [s for s in added if MEMOP.search(s)]
-                brs = [s for s in added if BR.match(s)]
-                if memcmp and brs:
+                memcmp = mem_bound_cmps(added)
+                relbrs = [s for s in added if RELBR.match(s)]
+                if memcmp and relbrs:
                     print(f"\n##### [{nm}] A {c['a_va']} -> B {c['b_va']} "
                           f"ratio={c['ratio']} nA={c['nA']} nB={c['nB']}")
-                    print(f"   memcmp+: {memcmp}")
-                    print(f"   branch+: {brs}")
+                    print(f"   bound-cmp+: {memcmp}")
+                    print(f"   rel-branch+: {relbrs}")
                     shown += 1
                     if shown >= args.limit:
                         return 0

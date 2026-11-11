@@ -11717,3 +11717,19 @@ app); AppleH11ANEInterface `0x899ad70→0x89ac524` — arithmetic-overflow guard
 the added bound is on an internal/derived length or index, not a directly user-supplied one. No
 normal-app-reachable attacker-indexed read gated by the patch. (Sampled, not exhaustive; reachability
 of the apfs parser from an unprivileged app is via a crafted filesystem image, a separate threat.)
+
+**§291.11 — memcmp_guards had a structural false negative (unencodable predicate) [O].**
+`lab/kc/memcmp_guards.py` was written to find "a bounds check whose bound is loaded from memory"
+(the ANE-fix shape), but its predicate was
+`MEMOP = r"\bcmp\b.*\[|^subs\b.*\[|^ccmp\b.*\["`, i.e. it required the memory bracket *inside* the
+compare. **ARM64 `cmp`/`subs`/`ccmp` have no memory-operand form**, so that predicate can never match
+a real instruction: verified two ways — an independent reimplementation over the whole fixed scan set
+(kernel + 84 kexts) found **0** added `cmp`/`subs`/`ccmp` with a memory operand among ~117k added
+instructions, and a direct capstone sweep of both kernels' `__text` found **0** `cmp`-with-memory
+instructions in A or B. The tool therefore returned an empty list for *every* input (a structural FN,
+not a narrow predicate on one shape). Fixed to detect the encodable pair: an added memory load of the
+bound (`ldr/ldur/ldrh/ldrb/ldrsw wReg,[..]`) feeding an added compare within 4 instructions
+(`cmp/sub/cmn ..., wReg`), gated by an added relational branch (`b.hi/lo/hs/ls/...`). On the fixed scan
+set the tool now emits candidates (e.g. kernel `0xa20b788`: `ldrh w9,[x24,#0x3a]; cmp w8,w9; b.hs`),
+where before it emitted none. `test_scanner_tooling.py` → 23 tests (ANE-shape detected; register
+compare not flagged; the unencodable bracket form not matched; out-of-window load dropped).

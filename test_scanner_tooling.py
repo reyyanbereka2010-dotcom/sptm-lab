@@ -238,5 +238,38 @@ class GuardStoreIdxTests(unittest.TestCase):
             self.assertFalse(g.STORE_IDX.match(s), s)
 
 
+class MemBoundCmpTests(unittest.TestCase):
+    """memcmp_guards must detect the *encodable* memory-loaded-bound shape.
+
+    ARM64 `cmp`/`subs`/`ccmp` cannot take a memory operand, so the bound is
+    loaded into a register first (`ldr w8,[x22,#0x48]; cmp w19,w8; b.hs`).  The
+    original predicate tested for an unencodable `cmp ..., [..]` and so could
+    never match any real instruction (structural false negative).
+    """
+
+    def test_ane_shape_load_feeds_compare(self):
+        g = _load("memcmp_guards")
+        added = ["ldr w8, [x22, #0x48]", "cmp w19, w8", "b.hs #0xA"]
+        self.assertEqual(g.mem_bound_cmps(added), [("cmp w19, w8",
+                                                   "ldr w8, [x22, #0x48]")])
+
+    def test_compare_without_bound_load_is_not_flagged(self):
+        g = _load("memcmp_guards")
+        # x8 comes from a register move, not a memory bound load.
+        self.assertEqual(g.mem_bound_cmps(["mov w8, w1", "cmp w19, w8"]), [])
+
+    def test_unencodable_bracket_compare_does_not_match(self):
+        g = _load("memcmp_guards")
+        # `cmp w19, [x22, #0x48]` is not a real ARM64 instruction; ensure the
+        # old (bracket-in-compare) reading is not what the tool keys on.
+        self.assertEqual(g.mem_bound_cmps(["cmp w19, [x22, #0x48]",
+                                           "b.hs #0xA"]), [])
+
+    def test_bound_load_too_far_from_compare_is_dropped(self):
+        g = _load("memcmp_guards")
+        added = (["ldr w8, [x22, #0x48]"] + ["nop"] * 6 + ["cmp w19, w8"])
+        self.assertEqual(g.mem_bound_cmps(added, window=4), [])
+
+
 if __name__ == "__main__":
     unittest.main()
