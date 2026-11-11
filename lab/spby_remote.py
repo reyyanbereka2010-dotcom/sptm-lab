@@ -164,10 +164,18 @@ def discover(timeout=8.0):
 
     with cf.ThreadPoolExecutor(max_workers=64) as ex:
         futs = {ex.submit(probe, ip): ip for ip in cands}
-        for fut in cf.as_completed(futs, timeout=timeout):
-            r = fut.result()
-            if r:
-                found.append(r)
+        try:
+            for fut in cf.as_completed(futs, timeout=timeout):
+                r = fut.result()
+                if r:
+                    found.append(r)
+        except cf.TimeoutError:
+            # Best-effort LAN scan. A slow or filtered subnet must not raise out
+            # of here: callers pipe stderr away (the watcher's LAN fallback,
+            # `discover --timeout 5 2>/dev/null`), so an exception would be
+            # invisible and the fallback silently skipped -- losing a real
+            # unlock window. Keep whatever answered inside the timeout.
+            pass
     found.sort(key=lambda x: (x != st.get("last_ip"), x))
     return found
 

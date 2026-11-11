@@ -14,6 +14,7 @@ the subnets so no 127.0.0.0/24 host is probed) while still honouring an
 explicit `--host`.
 """
 
+import time
 import unittest
 from unittest.mock import patch
 
@@ -58,6 +59,35 @@ class DiscoveryCandidateTests(unittest.TestCase):
              patch.object(S, "_port_open",
                           side_effect=lambda ip, *a, **k: ip == "192.0.2.10"):
             self.assertEqual(S.discover(1.0), [])
+
+    def test_slow_subnet_does_not_raise(self):
+        # A slow/filtered /24 must not raise cf.TimeoutError out of discover():
+        # the watcher's LAN fallback runs `discover --timeout 5 2>/dev/null`, so
+        # an exception would be invisible and the fallback silently skipped.
+        def slow_open(ip, *a, **k):
+            time.sleep(0.2)
+            return False
+
+        with patch.object(S, "load_state", return_value={"last_ip": None}), \
+             patch.object(S, "local_addresses",
+                          return_value=(["192.0.2.0/24"], {"192.0.2.10"})), \
+             patch.object(S, "_port_open", side_effect=slow_open):
+            self.assertEqual(S.discover(0.05), [])
+
+    def test_slow_subnet_still_returns_a_fast_answer(self):
+        # A candidate that answers before the timeout is reported even if other
+        # probes are still running when it elapses.
+        def mixed_open(ip, *a, **k):
+            if ip == "192.0.2.99":
+                return True
+            time.sleep(0.3)
+            return False
+
+        with patch.object(S, "load_state", return_value={"last_ip": None}), \
+             patch.object(S, "local_addresses",
+                          return_value=(["192.0.2.0/24"], {"192.0.2.10"})), \
+             patch.object(S, "_port_open", side_effect=mixed_open):
+            self.assertEqual(S.discover(0.1), ["192.0.2.99"])
 
 
 if __name__ == "__main__":
