@@ -11669,3 +11669,13 @@ bound constrains a *different* variable, or the index is mask/loop-bounded. No a
 attacker-controlled index with a newly added bound that gates the store. (Sampled, not exhaustive;
 reachability to an unprivileged user client is unproven for all of them — ANE/AGX/apfs clients are
 privileged/entitled in the shipping configuration.)
+
+**§291.7 — the ANYGUARD fix measurably recovers a documented corpus fix [O].** Re-ran the ground-truth
+evaluation (`lab/kc/scanner_eval.py`) with the fixed scanners into
+`results/scanner_eval_2026-11-10_fixed/`. `kext_delta_scan` previously localized 2/5 positives and
+missed the 3 IOSurface lifetime fixes; with the `tbz`/`tbnz` widening it now localizes **3/5** —
+`ios-insert-112477` (`0x9c5c1c0`, adds `ldrb w8,[client+0xf1]; tbz w8,#0`) is recovered with
+`added_guards=['tbz w8, #0, #0xA']`, and **no new false positive** appears (`fp_changed_nonfix` stays
+`[kern-ipc-reqtable-ctrl]`; the `candidate_matrix`/`candidate_triage` scorecards are unchanged). The
+two remaining IOSurface fixes (`purge`, `purge_virtual`) add *no branch* — plain dead-flag stores — so
+a guard-shape scanner cannot see them by construction (scope limitation, not a defect).

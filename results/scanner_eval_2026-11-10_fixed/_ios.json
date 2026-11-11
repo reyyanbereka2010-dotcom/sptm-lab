@@ -1,0 +1,1 @@
+{"com.apple.iokit.IOSurface": {"nA": 1330, "nB": 1330, "cand": [{"a_va": "0xfffffff009c5c1c0", "b_va": "0xfffffff009c98390", "nA": 65, "nB": 69, "ratio": 0.955, "added_ub": [], "added_guards": ["tbz w8, #0, #0xA"]}]}}
