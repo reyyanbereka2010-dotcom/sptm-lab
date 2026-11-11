@@ -19,6 +19,7 @@ Run with the project venv (capstone):
 """
 
 import importlib.util
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -867,6 +868,49 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         for w in words:
             with self.subTest(word=w):
                 self.assertIn(w, cases)
+
+
+class ShellDriverTimeoutTests(unittest.TestCase):
+    """`spby_remote.py run` takes the SSH read timeout as `--timeout N`.
+
+    A bare numeric positional after the remote command (e.g.
+    `run "$1" "${2:-60}"`) is joined into the command string, so the timeout
+    silently stays at its 120 s floor and the driver's own budget is ignored
+    (`lab/run_h1_campaign.sh` did exactly this, defeating the very
+    timeout-budgeting it exists for). The timeout must be a `--timeout` flag,
+    as every other driver already passes it.
+    """
+
+    LAB = REPO / "lab"
+    # A numeric / arithmetic / parameter-expansion token directly after the
+    # quoted remote command, i.e. a positional where `--timeout` was intended.
+    BAD = [
+        re.compile(r'\brun\s+"\$1"\s+"\$\{?[0-9]'),        # run "$1" "${2:-60}"
+        re.compile(r'\brun\s+"[^"]*"\s+\$\(\('),           # run "…" $((…))
+        re.compile(r'\brun\s+"[^"]*"\s+"\$\{?[0-9]'),      # run "…" "${…}"
+        # run "…" 60, but not a redirect (`2>&1`, `2>>log`, `2>/dev/null`)
+        re.compile(r'\brun\s+"[^"]*"\s+[0-9]+\b(?!\s*>)'),
+    ]
+
+    def test_no_driver_passes_timeout_as_a_positional(self):
+        files = sorted(self.LAB.glob("*.sh"))
+        self.assertTrue(files, "no lab/*.sh drivers found")
+        checked = 0
+        for sh in files:
+            text = sh.read_text().replace("\\\n", " ")  # join continuations
+            for n, line in enumerate(text.splitlines(), 1):
+                if "spby_remote.py" not in line or " run " not in line:
+                    continue
+                checked += 1
+                for rx in self.BAD:
+                    m = rx.search(line)
+                    if m is not None:
+                        self.fail(
+                            f"{sh.name}:{n}: timeout passed positionally "
+                            f"({m.group(0)!r}); use `--timeout N` before `run`")
+        # The tracked watcher always invokes `spby_remote.py run`, so a scan of
+        # zero calls would mean the drivers moved and this check went vacuous.
+        self.assertGreaterEqual(checked, 1)
 
 
 class ShadingProbeParityTests(unittest.TestCase):

@@ -13022,3 +13022,31 @@ structural page or a uid patch, so none is a kern-rw oracle and none warrants a 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN
 (`discover --timeout 12` → `no SPBYHelper SSH endpoint found`); watcher pid **68338** polling (480m from 05:45 → ~13:45) with the
 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.76 — `lab/run_h1_campaign.sh` passed its read timeout as a positional; `spby_remote` joined it into the remote command
+[O, FIXED].**
+Auditing the on-device drivers, `lab/run_h1_campaign.sh` (the standalone H1 `_ipc_port_dnnotify` campaign) invoked the transport as
+`run "$1" "${2:-60}"` and, inline, `run "dnnotify $DUR $TH" $((DUR + 60))`. `lab/spby_remote.py` takes its SSH read timeout as
+`--timeout N`; a bare positional is appended to the command string instead. Verified: `run "dnnotify 75 4" 135` sends
+**`dnnotify 75 4 135`** and the read timeout stays `max(default 8, 120) = 120 s`.
+
+- **Why it changes results:** the driver's own header states its purpose is correct timeout budgeting — "remote read timeout MUST
+  exceed the probe cap by a comfortable margin, because joining the worker threads after the cap takes real time". With `DUR=75`
+  it intends a 135 s read timeout but gets 120 s; if joining the 4 worker threads takes >45 s past the cap, `ssh_run` returns
+  `ssh: command timed out`, the round's output carries no `loops=`, the `alive` check still passes, and the driver logs
+  "no loops but SSH up -> app degraded, relaunching" — a **false degraded/wedge mis-read**, the exact failure the driver exists
+  to avoid. The outer `timeout $((DUR + 90))` cannot mask it (165 s > the inner 120 s).
+- **Fix:** pass `--timeout` like every other driver (`lab/run_*`): `--timeout "${2:-60}" run "$1"`, and
+  `--timeout $((DUR + 60)) run "dnnotify $DUR $TH"`. (`dnnotify`'s own arg parser clamps `seconds`/`threads`, so the stray 4th
+  arg was inert — the damage was purely the lost timeout budget.)
+- **Regression test:** added `ShellDriverTimeoutTests.test_no_driver_passes_timeout_as_a_positional`, which scans every
+  `lab/*.sh` for a numeric / `$((…))` / `"${…}"` positional directly after a quoted `spby_remote.py run` command, excluding
+  shell redirects (`2>&1`, `2>>log`, `2>/dev/null`). It passes on the fixed tree and flags the pre-fix text
+  (`run "$1" "${2` and `run "dnnotify $DUR $TH" $((`). `test_scanner_tooling` 89 tests green; all eight local suites green.
+
+Scope note: `lab/run_*.sh` are untracked local drivers in this workspace (only `run_lab.sh`/`verify_inputs.sh`/`watch_unlock_oracle.sh`
+are tracked), so the fix lands on disk here and the tracked test pins the invariant; the driver itself is intentionally not added
+to git, matching the repo's existing treatment of the `run_*` scratch drivers.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from
+05:45 → ~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
