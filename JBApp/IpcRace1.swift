@@ -383,7 +383,9 @@ enum IpcRace1 {
             lines.append(String(format: "    kr=%#x count=%d", UInt32(bitPattern: kr), n))
         }
         lines.append("  survived=yes  (no kernel abort observed this run)")
-        lines.append("  note: a hit is a panic/brk, not a userspace kr; rerun `ipc3snap` for context")
+        lines.append("  note: a hit is a panic/brk, not a userspace kr. After reboot run")
+        lines.append("        `portcount` for the IPC table state and capture the panic log")
+        lines.append("        from the device console (the in-process state is gone).")
         return lines
     }
 

@@ -11770,3 +11770,14 @@ is `cmn`) and `ubfm`/`sbfm` never appear, so three entries could never match; it
     (`near-compare=7, unclassified=34` unchanged on 24A446).
   - `uc_flow_audit` `m in ("movz","movk")`: the dead `movz` entry is harmless — `mov` with an
     immediate is already snapshotted as `("CONST", imm)` by the preceding branch.
+
+**§291.14 — on-device tooling coherence: ipc1race pointed at a nonexistent command [O].**
+`JBApp/IpcRace1.swift` ended each run with "rerun `ipc3snap` for context", but no `ipc3snap`
+command is registered (the SSH dispatcher has only `ipcfuzz`/`ipclong`/`ipc1race`; every other
+`case` token was checked). After a panic the in-process state is also gone, so an in-app post-hoc
+snapshot is not possible in either build. Reworded to point at the existing `portcount` command and
+to capture the panic log from the console after reboot. (Takes effect on the next app build; the
+installed helper is unchanged and the oracle is unaffected.)
+*A systematic check for this class* — every backtick-quoted token in `JBApp/*.swift` diffed against
+the full `case "..."` token set — found no other reference to a missing command (remaining hits are
+Swift variable names and kernel symbol names, not commands).
