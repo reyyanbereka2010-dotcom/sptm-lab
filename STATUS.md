@@ -12120,3 +12120,31 @@ wrong since the modes were introduced. No recorded run depends on a default: eve
 mode (`run_full_blitz.sh` `race 8 2 noCopy 16 512`, `run_autonomous_root_5h.sh` `race 8 3 classic 8 128`, …),
 so this changes no stored result. Recorded as a finding; not "fixed" because which default is intended
 (metal per the help, classic per `cmdRace`, maphold per `raceStage`) is ambiguous and no result turns on it.
+
+**§291.35 — capture-freshness / offset-chain / iosclirace / command-coverage audit [N].**
+Four independent checks, all negative (no result-changing defect):
+1. **Stale-capture class cleared for the one result-changing commit.** `lab/kc/candidate_matrix.py`'s
+   mtime (03:27:44) postdates `results/…_fixed/candidate_matrix.json` (03:26:21) and `scorecard.json`
+   (03:27:21), which is the exact shape of the earlier stale-artifact defects. Regenerating the capture from
+   the committed tool (`candidate_matrix.py --json`) produces **425 rows, byte-identical JSON** to the
+   committed capture, so the scorecard's `candidate_matrix` 2/2 localized + 2/2 mechanism result is current;
+   the mtime gap was a cosmetic touch after the run, not a stale capture. (All other captures also postdate
+   their tools: `blinded` 03:02:25 > `.py` 03:02:00; `guard` 02:04:05 > 02:01:39; `kext_delta_scan`
+   01:56:39 > 01:53:45; `crisp` 11-11 > tool 11-09.)
+2. **krw offset chain consistent end-to-end.** `offsets_27.0.1.json` values (24/24/40/24/28/32) equal
+   `kc_offsets.py`'s `BUILT_IN_DB["27.0.1"]` (0x18/0x18/0x28/0x18/0x1c/0x20), and `sptm_jb.py`
+   `KernelElevator.__init__` reads exactly those keys (`proc_ucred_offset`, the two-step pair, `ucred_direct`).
+   `elevate()` correctly prefers `ucred_direct` (`ucred_direct:1` sets the scratch[8] thread→thread_ro→ucred
+   path), so the JSON's `proc_ucred_offset:24` (= the 27.x `p_proc_ro` offset, not a proc→ucred offset) is
+   never mis-used as a direct ucred offset. No mismatch.
+3. **`cmdIOSCliRace` (battery arm for CVE-2026-112477) coherent.** `parseInt`-style `num()` defaults match the
+   help; the wake port is allocated once per churner and `mach_port_deallocate`d at churner exit; the insert
+   hammer is joined (`grp.wait(timeout:+2)`) before the connection is closed, `stop.deallocate()`d, and
+   `doubleRacingClose` joins both closers before the next cycle so handles cannot leak; `sel17` clamps to
+   `0…4096`; `delay` clamps to `0…20000`. Nothing refuses or mis-sizes the race.
+4. **No documented command is untested.** Cross-referencing the 47 commands in `helpText` against `results/`
+   (7654 files scanned) shows every one has at least one recorded on-device run; the low-count ones
+   (`anecseq`, `anepdesc`, `aneprog`, `dirace`, `anecall`) have dedicated result files
+   (`results/ane_stateful_gate_recheck_2026-11-08.md`, `results/krw_probe_2026-11-10b/dirace_2_1_8.txt`, …),
+   not just `help` output.
+Device still `unavailable` (last connection 02:03); watcher pid 39196 armed to 05:32:41; battery not yet run.
