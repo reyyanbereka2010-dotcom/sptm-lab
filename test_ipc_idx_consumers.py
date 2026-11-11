@@ -24,16 +24,17 @@ REPO = Path(__file__).resolve().parent
 KC = REPO / "lab" / "kc"
 KERNEL = KC / "kernel-24A446.decompressed"
 
-# 24A446 ground truth (see results/krw_probe_2026-11-10d/).
+# 24A446 ground truth (see results/krw_probe_2026-11-10e/).
 SITE1_READ = 0xFFFFFFF00A214FE4   # ubfiz stride-16
 SITE2 = 0xFFFFFFF00A21475C        # add-lsl stride-16
+WALK_INDEX = 0xFFFFFFF00A21482C   # add-lsl index, consumed via tag/bound use
 SITE3 = 0xFFFFFFF00A214EAC        # add-uxtw stride-16
 SITE4 = 0xFFFFFFF00A215050        # add-lsl + ubfiz
 GROW = 0xFFFFFFF00A21493C         # add-lsl stride-16 (table grow)
 KALLOC_HELPER = 0xFFFFFFF00A215638  # movk #0xb9dc, but NOT a request-table fn
 WALK1 = 0xFFFFFFF00A215E24        # fingerprint only (walk/teardown)
 WALK2 = 0xFFFFFFF00A22323C        # fingerprint only (walk/teardown)
-EXPECTED_CONSUMERS = sorted([SITE1_READ, SITE2, SITE3, SITE4, GROW])
+EXPECTED_CONSUMERS = sorted([SITE1_READ, SITE2, WALK_INDEX, SITE3, SITE4, GROW])
 EXPECTED_FN_COUNT = 10
 SITE2_RT_LOAD = 0xFFFFFFF00A214770
 
@@ -155,7 +156,12 @@ class KernelEnumerationTests(unittest.TestCase):
     def test_ten_request_table_functions(self):
         self.assertEqual(len(scan().fp_fns), EXPECTED_FN_COUNT)
 
-    def test_five_index_consumers(self):
+    def test_six_index_consumers(self):
+        # Site-1 read (0xa214fe4), Site-2 (0xa21475c), the free-list walk
+        # (0xa21482c), Site-3 (0xa214eac), Site-4 (0xa215050) and the grow path
+        # (0xa21493c).  The walk at 0xa21482c is included because its scaled
+        # address is consumed via the tag/bound use even though the relink
+        # leaves it without a direct in-window dereference.
         self.assertEqual(scan().consumers, EXPECTED_CONSUMERS)
 
     def test_kalloc_zone_helper_is_not_a_consumer(self):

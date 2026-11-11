@@ -108,13 +108,25 @@ def analyze(insns):
             continue
         dst, enc = s
         pat = re.compile(rf"\b{dst}\b")
-        derefs = []
+        derefs, used = [], False
         for j in range(i + 1, min(i + DEREF_WINDOW, len(insns))):
             t = insns[j]
-            if t.mnemonic in DEREF_MNEMONICS and pat.search(t.op_str):
+            if not pat.search(t.op_str):
+                continue
+            # `dst` appears as a *source* operand of a later instruction when it
+            # is not that instruction's destination -> the scaled address was
+            # consumed (dereferenced, tag-checked, or bound-compared).  Testing
+            # "read at all" instead of "directly dereferenceable in-window"
+            # avoids a liveness false negative: the relink reallocates registers
+            # so the same index math can feed a `csel`/`eor` tag check rather
+            # than a load, and a bare-deref test then drops a real consumer
+            # (e.g. A 0xa21482c, which B reports as a consumer at 0xa254844).
+            if t.op_str.split(",")[0].strip() != dst:
+                used = True
+            if t.mnemonic in DEREF_MNEMONICS:
                 derefs.append(f"{t.address:#x} {t.mnemonic} {t.op_str}")
-        scales.append((ins.address, enc, ins.op_str, derefs))
-    return fp, scales, [s for s in scales if s[3]]
+        scales.append((ins.address, enc, ins.op_str, derefs, used))
+    return fp, scales, [s for s in scales if s[4]]
 
 
 def main():
@@ -156,16 +168,17 @@ def main():
     print("=== request-table functions ===")
     for f, fp, scales, n in fp_fns:
         encs = sorted({s[1] for s in scales})
-        deref = [s for s in scales if s[3]]
+        deref = [s for s in scales if s[4]]
         kind = f"index-consumer ({','.join(encs)})" if deref else "walk/teardown (no stride-16 index)"
         print(f"  {f:#x}  rt-load@{fp:#x}  insns={n}  -> {kind}")
 
     print("\n=== index consumers (candidate OOB shapes) ===")
     for f, fp, deref, n in consumers:
         encs = sorted({s[1] for s in deref})
-        print(f"  {f:#x}  encodings={','.join(encs)}  derefs={len(deref)}")
+        print(f"  {f:#x}  encodings={','.join(encs)}  index-uses={len(deref)}")
         for s in deref[:3]:
-            print(f"        [{s[1]}] {s[2]}  ->  {s[3][0]}")
+            tgt = s[3][0] if s[3] else "(consumed; no direct deref in window)"
+            print(f"        [{s[1]}] {s[2]}  ->  {tgt}")
 
     if args.diff and os.path.exists(args.diff):
         old = set()

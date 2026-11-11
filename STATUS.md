@@ -11544,3 +11544,19 @@ a fingerprint; removing the writeback load drops the fingerprint. `test_ipc_idx_
 Device state unchanged and not re-run: uid 501, no kread/kwrite/uid0, no panic `.ips`. Artifacts:
 `results/krw_probe_2026-11-10e/` (`ipc_port_request_table_scan_FIXED_24A446.txt`,
 `ipc_idx_consumers_24{A446,B119}.txt`, `ab_*.txt`).
+
+**§291.1 — corrected tool's own liveness FN fixed (found via the A/B) [O].** Re-running the
+corrected consumer scanner on both builds gave A=5 / B=6 consumers — a *difference between
+builds*, which would be a false finding. Inspection (`ab_newconsumer_24844.txt`) showed A
+`0xa21482c` **does** compute `add x8,x11,x10,lsl #4` (and the `add x13,x8,#0x10; cmp x13,x12;
+b.hi` bound), but the scaled register is reused for the PAC tag check instead of being
+directly dereferenced in the window, so the deref-only test dropped it while B's relink
+(`0xa254844`) kept it live. The 5-vs-6 delta was therefore a **register-liveness artifact,
+not a code delta** — and a genuine false negative in the corrected tool. Fixed
+`ipc_idx_consumers.analyze` to treat the scaled register as consumed when it appears as a
+*source* operand of any later in-window instruction. After the fix **A and B both report 6
+consumers** and the walk `0xa21482c` is correctly classified. `test_ipc_idx_consumers.py`
+updated (6 consumers). Consolidated PZ-style report:
+`results/krw_probe_2026-11-10e/REPORT.md` (confirmed vs hypothesis, FP/FN, A/B table,
+regression, unresolved). **H2 (exploitability) remains unsupported** — no reachable
+out-of-range `ie_request` index; producer unpinned (§143.4).
