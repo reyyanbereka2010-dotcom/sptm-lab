@@ -12318,3 +12318,31 @@ Read `JBApp/LifetimeProbes.swift` end-to-end to confirm each probe can actually 
   the audit changes no reported result and the uncommitted Swift source is left untouched.
 
 Device still `unavailable` (watcher pid 45187, `Last Connection 02:03:00`). Battery pending; no new evidence.
+
+**§291.45 — `ShadingProbe.c` fake-page verifier was a guaranteed false positive (112611 chain) [O, FIXED].**
+Auditing the third new on-device component (`JBApp/ShadingProbe.c`, the CVE-2026-112611 OOB-write → uid-0 chain)
+turned up a real defect that changes the reported result.
+
+- `sp_fill_fake_page()` writes a PAC-signed callback at every 8-byte slot, then **overwrites the even slots** with a
+  second, blended-zero variant. The result is a page where even slots carry the blended signature and odd slots the
+  address-diversity signature.
+- The verifier counted `fake_page[i] != expected`, recomputing `expected` for **every** slot with the
+  address-diversity variant only. So all even slots mismatched the blended fill: on the device page every even slot
+  byte counts as "changed", making `res.oob_confirmed = (changed > 0)` **deterministically true** regardless of
+  whether CoreGraphics ever wrote the page — and `cmdShading112611` then always prints "OOB write hit but no READ
+  fault intercepted" + a `fault_page/bytes/first=+0x0` line.
+- Reproduced off-device: a host harness (deterministic ptrauth stubs; the real intrinsics lower to no-ops on plain
+  arm64 macOS) fills a 256-byte page with the documented two-pass semantics and runs the shipped verifier →
+  `changed=126 first=0` (fabricated "hit"); with the fix → `changed=0 first=-1`.
+- **Fix:** the slot-signing rule now lives once, in `ShadingProbe.h`
+  (`sp_fake_slot_disc`/`sp_fake_slot_ptr`/`sp_fake_page_changed`), selecting the variant per slot parity
+  (`off & 8`); both the filler and the verifier call it, so their expected bytes cannot disagree. Refactored the
+  two-pass filler into a single parity-keyed pass with identical stored bytes.
+- **Regression test:** `lab/kc/shading_probe_parity_test.c` (compiled + run by
+  `test_scanner_tooling.ShadingProbeParityTests`), pinned as proven to fail on the shipped logic (rc=1) and pass on
+  the fix. `-arch arm64 -fsyntax-only` on `ShadingProbe.c` is clean (the pre-existing `__ss.__pc` line only fails
+  an ad-hoc `-arch arm64e` invocation; the project builds arm64).
+- Latent, result-neutral, not changed: the same `__pc` fixup would not compile for arm64e, and the exploit chain
+  itself remains speculative. Standing verdict unchanged: no kernel read/write, no uid 0.
+
+`test_scanner_tooling` now 60 tests, all green. Device still `unavailable` (watcher pid 45187).
