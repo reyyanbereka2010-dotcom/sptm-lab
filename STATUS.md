@@ -12636,3 +12636,26 @@ absent (`Device State: unavailable`, `Last Connection 02:03:00`, Apple-USB count
 (480m from 05:08 → ~13:08). All five local suites green (`test_scanner_tooling`,
 `test_spby_remote`, `test_kernel_rw_boundary`, `test_ipc_idx_consumers`, `test_exploit_core`); standing verdict
 unchanged.
+
+**§291.59 — offsets file is properly sourced; devicectl's model name for the MiPhone UDID conflicts with `uname`
+(open question, resolvable only on-device).**
+Two checks while the device is absent.
+
+- **`offsets_27.0.1.json` is not a placeholder.** `source: kc_offsets.py`, `build: 27.0.1`, a recorded
+  `kernelcache_sha256`, and every field marked `built-in verified DB`; the two-step
+  `proc +0x18 → p_proc_ro`, `p_proc_ro +0x28 → p_ucred` and `cr_uid/cr_ruid/cr_svuid` at `+0x18/+0x1c/+0x20` match
+  what `KernelElevator` and the device output string (`SSHServer.swift:1297`) both state, and `ucred_direct: 1` cites
+  a 24A446 stage-B basis. No drift from the committed consumer.
+- **Open question — device identity.** `xcrun devicectl list devices` currently reports the MiPhone UDID
+  `<DEVICE_UDID_14_6>` as **iPhone 15 Pro (iPhone16,1)**, while the device's own `uname` on the last live
+  session was `RELEASE_ARM64_T8110 iPhone14,6` and `HardwarePlatform=t8110`. T8110 is the iPhone14,6/A16-class part;
+  iPhone16,1 is T8130/A17-class and would have a **different kernelcache**, which would invalidate the static
+  addresses the arms key on (`_ipc_port_dnnotify` `0xfffffff00a215e24`, `IOSKMapper::free` `0xfffffff00aa064c4`, the
+  112507 band). All three devices are `unavailable` right now, so this cannot be re-verified from the host; the
+  pairing record may simply be stale/wrong. It is **not** acted on: the tooling pins `model="iPhone14,6"`, consistent
+  with the `uname` evidence, and the battery's first two arms (`id`, `uname`) re-establish ground truth on-device and
+  are reported as `INFO` by `battery_verdict`. If a returned device reports anything other than
+  `RELEASE_ARM64_T8110 / iPhone14,6`, the static-address arms must be re-derived before their results are trusted.
+
+Device physically absent (`ioreg` Apple-USB count 0; `discover` finds no LAN endpoint; `Last Connection 02:03:00`).
+Watcher pid 60387 polling (480m from 05:08 → ~13:08). Standing verdict unchanged.
