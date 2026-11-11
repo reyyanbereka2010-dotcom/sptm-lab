@@ -11946,3 +11946,13 @@ would be missed. Measured over the fixed scan set: swapped `BOUND` for a union p
 `mem_bound_cmps`. Result: **149 candidates with a bound-cmp either way, 0 whose presence changes** —
 the ANE-shaped hits in this corpus all use single-register scalar bound loads, so the hand list loses
 nothing here. Recorded as a negative audit; `memcmp_guards.py` left unchanged.
+
+**§291.25 — kext_delta_scan.ANYGUARD: adding signed/overflow cond-branches is a negative audit [O].**
+`ANYGUARD` (the candidate gate: `b.{hi,lo,hs,ls,cs,cc,eq,ne,ge,gt,le,lt}|brk|cbz|cbnz|tbz|tbnz`)
+omits the signed/overflow conditional branches `b.mi`/`b.pl`/`b.vs`/`b.vc`. Because `ANYGUARD` gates
+every candidate row (and thus drives `blinded_scan`/`guard_store_scan`/`crisp_fixes`/`triage_bitguards`),
+an omitted form is a potential filter FN. Measured by recomputing `diff_one` over all **256** common
+kexts with `ANYGUARD` replaced by a union including those four conditions, then diffing candidate
+sets against the shipped fixed-dir JSONs: **0 candidates added, 0 removed**. No fix between 24A446 and
+24B119 introduces a `b.mi`/`b.pl`/`b.vs`/`b.vc`-only guard, so the omission loses nothing on this
+corpus. Recorded as a negative audit; `kext_delta_scan.py` left unchanged.
