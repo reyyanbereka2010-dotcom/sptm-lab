@@ -646,5 +646,54 @@ class CandidateMatrixBoundFlipTests(unittest.TestCase):
             self._body("cmp"), self._body("cmp"), net=-10))
 
 
+class IOSurfacePurgeGateTests(unittest.TestCase):
+    """`iosurface_purge_gate.py` must not report stack slots as client fields.
+
+    The +0xf0 census answers "does teardown write the purge-gate field?".  A
+    `[sp, #0xf0]` (or `[x29, #0xf0]`) store is a stack frame slot, so counting
+    it would report an unrelated prologue/save as a write to the gate.
+    """
+
+    @staticmethod
+    def _insns(words, addr=0x1000):
+        import capstone
+        md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
+        md.detail = True
+        out = []
+        for w in words:
+            out.extend(md.disasm(w.to_bytes(4, "little"), addr))
+            addr += 4
+        return out
+
+    def test_stack_store_is_not_a_client_field_store(self):
+        m = _load("iosurface_purge_gate")
+        # `stp x27, x28, [sp, #0xf0]` (stack) then `str wzr, [x0, #0xf0]` (field)
+        insns = self._insns([0xA90F73FB, 0xB900F01F])
+        rows = m.report_lines(insns)
+        self.assertEqual(rows, ["STORE +0xf0  0x1004  str wzr, [x0, #0xf0]"])
+
+    def test_frame_pointer_store_is_not_a_client_field_store(self):
+        m = _load("iosurface_purge_gate")
+        # `str w0, [x29, #0xf0]` — same offset, frame-pointer base.
+        insns = self._insns([0xB900F3A0])
+        self.assertEqual(m.report_lines(insns), [])
+
+    def test_real_scan_excludes_every_stack_base_row(self):
+        m = _load("iosurface_purge_gate")
+        with open(KERNEL, "rb") as fh:
+            data = fh.read()
+        rows = []
+        for f0, f1, va, kn, sn in m.kext_regions(data):
+            if kn != "com.apple.iokit.IOSurface" or not sn.endswith("__text"):
+                continue
+            rows += m.report_lines(list(m.disasm_all(m.MD, data[f0:f1], va)))
+        store_rows = [r for r in rows if r.startswith("STORE")]
+        self.assertTrue(store_rows, "expected at least one +0xf0 field store")
+        for r in store_rows:
+            self.assertNotIn("[sp,", r)
+            self.assertNotIn("[x29,", r)
+            self.assertNotIn("[fp,", r)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -12171,3 +12171,21 @@ This closes the "test new tooling" gap for the command surface: every other adde
 recorded run, and the one genuinely untested standalone command is now scheduled on the device's next unlock.
 Watcher restarted with the updated battery (pid 45187, 480m). Device still `unavailable` (last connection
 02:03).
+
+**§291.37 — `iosurface_purge_gate.py` reported stack slots as client +0xf0 writes [F, fixed].**
+The +0xf0 census answers "does teardown write the purge-gate field?" — the `IOSurfaceRootUserClient` notify-node
+purge (vtable slot 0x2b8, `0x9c613ac`) runs its list walk only when `[client+0xf0] & 1`. The scan's store filter
+was `is_store(ins.mnemonic) and disp == 0xf0` with **no base-register exclusion**, so it also reported stack
+frame slots as gate writes. Observed before the fix: 5 of the 13 `STORE +0xf0` rows were `stp …, [sp, #0xf0]`
+(`0x9c404c0`, `0x9c40930`, `0x9c418a0`, `0x9c4e5fc`, `0x9c65850`, `0x9c6591c` — prologue saves of x28/x27/q0/…),
+i.e. unrelated instructions counted as "teardown writes +0xf0". Fixed by factoring a pure, testable
+`report_lines(insns)` that rejects any memory operand whose base is a stack/frame register
+(`STACK_BASES = sp, wsp, fp, x29`); the same guard also applies to the vtable-slot 0x2b8 walk, so a `[sp,#0x2b8]`
+spill can no longer be reported as the purge call. After the fix only the real object-field stores remain
+(`stp q0,q0,[x0,#0xf0]` `0x9c54b10`; `str wzr,[x0,#0xf0]` `0x9c576b0`/`0x9c57c7c`; `str w25,[x21,#0xf0]`
+`0x9c58c38`; `str w24,[x21,#0xf0]` `0x9c58e08`; `str wzr,[x19,#0xf0]` `0x9c59860`; `strb w0,[x19,#0xf0]`
+`0x9c6139c`) plus the `ldr x16,[x8,#0x2b8]; braa` indirect call at `0x9c57ff0`. The 112477 mechanism reading
+("purge/`purge_virtual` reorder the walk and touch `+0xf0`") is unchanged — the fix removes only noise.
+Regression tests `IOSurfacePurgeGateTests` (`test_scanner_tooling.py`, +3: a synthetic `[sp,#0xf0]` store is
+dropped while the `[x0,#0xf0]` field store is kept; a `[x29,#0xf0]` store is dropped; and a real scan of the
+IOSurface kext yields no `STORE` row with a stack/frame base). Suite now 54 tests. Device still `unavailable`.
