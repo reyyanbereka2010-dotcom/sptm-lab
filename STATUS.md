@@ -12065,3 +12065,27 @@ deterministic; the earlier apparent `total_closure` 12983 → 12986 movement was
 diffing against a **stale temp capture** produced by a different source state, not a property
 of the `STORE` set. Recorded as a negative; `wsA_indirect.py` left unchanged (the replacement
 changes no result, so per the fix-only-if-it-changes-results rule it is not applied).
+
+**§291.32 — mnemonic-set sweep clean; watcher/launch surface verified [N].**
+Swept every remaining hand-enumerated store/load list in `lab/kc` against `isa_mnem`:
+`handler_scan.py` keeps `STORE`/`LOAD` (`:60`) but the scan path uses `is_store`/`is_load` (`:103`–`:120`), so
+they are dead; `handler_store_delta.py` uses `OLD_STORE` **deliberately** (it is the historical-vs-`isa_mnem`
+diff tool, `:48`); `wsA_indirect.py` `STORE` is the measured-inert latent gap of §291.31; `disasm.py:41`
+(`add/ldr/str/...`) only gates a hexdump `; -> resolved` annotation and no scanner imports the module; and
+`necp_tlv_stores.py:33` `interesting` is a **display allowlist** whose `STORE` mark is already
+`isa_mnem.is_store` (`:35`,`:38`). `audit_mnem_sets.py` still reports the historical sets (it copies them
+verbatim as documentation), but the owning scanners have all been routed through `isa_mnem`
+(commits `377e30e`, `6205d69`, `7c399b6`), confirmed by grepping the current files: no decision-path hand
+list remains. No result-changing defect; no change applied.
+Also verified the on-unlock path's launch surface, since a mismatch there would waste the unlock window:
+the watcher's `APP=com.sptm-lab.SPBYHelper2` equals the built bundle's `CFBundleIdentifier`, and
+`-- -startHelper` equals the argument `ContentView.swift:161` checks (`contains("-startHelper")`).
+The readiness gate is sound: `spby_remote.py run` propagates the ssh error text unchanged
+(`ssh_run` returns `stdout+stderr`, `LogLevel=ERROR`), so `probe_ok`'s
+`reset by peer|kex_exchange|Connection refused|no route` filter rejects every observed not-ready state and
+accepts the real `uid=501(mobile)` answer. `IpcRace1.run` audited end-to-end: COPY_SEND is used only after
+`mach_port_insert_right(..., MAKE_SEND)` grants the send right, the request sink is destroyed every round to
+stay under the 131072 per-process port cap, and `3..<nthreads` is guarded so the two-thread invocation cannot
+trap. (Cosmetic-only: worker-1's `namedFail` counter actually counts rounds, and the worker comment says
+"two workers" where three always run — neither affects a reported result.) Device still `unavailable`
+(last connection 02:03); watcher pid 39196 armed, battery not yet run.
