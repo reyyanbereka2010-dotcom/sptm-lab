@@ -13472,3 +13472,19 @@ The grooming phase showed attacker-controlled residue reaching the disclosed 64-
 This confirms heap influence over the disclosure buffer but does not provide a stable kernel pointer, KASLR anchor, chosen-object address, or arbitrary read/write target. No write was attempted. The existing `kread backend: NONE`, `kwrite backend: NONE`, and target-proof gate remain correct.
 
 Artifacts: `results/krw_probe_2026-11-11f/groom_ports_20.log`, `results/krw_probe_2026-11-11f/leak_after_groom_8.log`. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
+
+## 299 — Selector-17 stale-notification oracle: reachable, no post-close message (2026-11-11)
+
+Ran the existing narrow lifecycle oracle on the freshly installed helper: `ios17observe surfaces=256 wait=1000` on MiPhone.
+
+```
+ios17observe: surfaces=256 wait=1000ms uid=501
+selector17 async=0x00000000 close=0x00000000
+surfaces created+dropped=256 post-close messages=0
+oracle: INCONCLUSIVE_NO_POST_CLOSE_MESSAGE (bounded wait is not a negative)
+no kernel address/value interpretation performed
+```
+
+This confirms selector-17 registration and client teardown are reachable from uid 501, but it does not demonstrate stale consumption, controlled same-type reuse, a kernel address leak, or a kernel write. No sentinel was interpreted as kernel data and no write was attempted. The next missing ingredient remains a controlled replacement object or a stable kernel address; without either, this candidate cannot be connected to the R/W oracle.
+
+Artifact: `results/krw_probe_2026-11-11g/ios17observe_256.log`. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
