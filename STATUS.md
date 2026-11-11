@@ -12592,3 +12592,26 @@ Verified on a synthetic log: a `dnnotify` section containing the unknown-command
 
 Device still physically absent (`Device State: unavailable`, `Last Connection 02:03:00`, `ioreg` Apple-USB count 0,
 watcher pid 45187 until ~11:59). No new on-device evidence; standing verdict unchanged.
+
+**§291.57 — 112507 arm drives all four mutator classes (negative); watcher gets a LAN fallback [N, O].**
+Two things while the device is absent.
+
+**Negative — `ipc1race` really does drive its claimed consumers.** After the sel17 gap (§291.53), the other lead was
+checked the same way. `IpcRace1.run` always starts the `grow` worker (ratcheting `ipc_entry_grow_table` by allocating
+`min(max(headroom,1)+32, 65536)` above capacity and destroying the batch) and the `notify` worker
+(`mach_port_request_notification` register-then-cancel over `DEAD_NAME`/`SEND_POSSIBLE`/`NO_SENDERS`), plus the
+`sparm` worker (qlimit-1 dest, fill, then `MACH_SEND_NOTIFY` to arm `ipc_port_request_sparm` — Site 3). The
+`nthreads=4` battery call also enables the extra `churn` worker (`3..<4` → `w=3`, odd → pool destroy/rebuild). All
+four sites the CVE names are exercised; no comment/code mismatch, so no change.
+
+**Fix — loopback-only readiness could lose the window silently.** Every probe went to `--host 127.0.0.1` (the
+`:2224` `iproxy`). That forwarder's USB link is dead today but it still LISTENs, so each probe reads as a KEX reset;
+if the phone returns and that forwarder stays stale, the watcher would loop to its deadline and never notice. The
+helper's SSH server is also reachable on the LAN, so the watcher now keeps `HOST` (default `127.0.0.1`, override via
+`SPBY_HOST`) and, when the loopback path fails a round, runs `discover` once and switches to the LAN host — but only
+if that host actually answers `id` (`probe_ok`), so a foreign `:2224` listener cannot win (commit `cef6450`).
+
+Because `sh` re-reads a running script command-by-command, the old pid 45187 (started 03:59 on the pre-edit script)
+was stopped and relaunched on a consistent copy: pid **60387**, 480m from 05:08 → until ~13:08. `test_scanner_tooling`
+80 tests green. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); no new on-device
+evidence, standing verdict unchanged.
