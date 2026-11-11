@@ -316,5 +316,83 @@ class HandlerBoundsOpsTests(unittest.TestCase):
             self.assertNotIn(m, h.BOUND_OPS, m)
 
 
+class StateStoreCandidateTests(unittest.TestCase):
+    """kext_delta_scan must see a *store-side* lifetime fix, not only branches.
+
+    The candidate predicate was `len(added_guards) >= min_added`, so a fix whose
+    only A->B delta is a new state-flag store (no branch) was dropped.  Measured
+    on results/scanner_eval_2026-11-10_fixed/corpus.json: guard-only localizes
+    3/5 positives; adding the store arm localizes 5/5 (adds `ios-purge` and
+    `ios-purge_virtual`, both CVE-2026-112477).
+    """
+
+    def test_state_store_accepts_flag_writes(self):
+        m = _load("kext_delta_scan")
+        for s in ("strb w8, [x20, #0xf1]", "strb wzr, [x20, #0xf0]",
+                  "strh w8, [x23, #0xdc]", "sturb wzr, [x20, #0x8]"):
+            self.assertIsNotNone(m.state_store(s), s)
+
+    def test_state_store_rejects_non_flag_writes(self):
+        m = _load("kext_delta_scan")
+        for s in ("str xzr, [x8, #0x700]",      # 64-bit, not a flag
+                  "strb w23, [sp, #0x78]",       # stack slot
+                  "strb w9, [wsp, #0x10]",       # stack slot (32-bit sp)
+                  "stp w23, wzr, [sp, #0x78]",   # pair/stack
+                  "ldr w8, [x21, #0xf1]",        # load, not store
+                  "mov w8, #1"):
+            self.assertIsNone(m.state_store(s), s)
+
+    @staticmethod
+    def _fn(va, norm):
+        return {"va": va, "norm": list(norm),
+                "mne": tuple(s.split(" ", 1)[0] for s in norm),
+                "h": hash(tuple(norm))}
+
+    # An unchanged body so a small added edit keeps the pair near-identical,
+    # as in a real fix (the store arm requires ratio >= 0.8).
+    BASE = ["nop"] * 50
+
+    def test_diff_one_emits_store_only_candidate(self):
+        m = _load("kext_delta_scan")
+        fa = [self._fn(0x1000, self.BASE + ["ret"])]
+        fb = [self._fn(0x2000, self.BASE + ["mov w8, #1",
+                                            "strb w8, [x20, #0xf1]", "ret"])]
+        c = m.diff_one(fa, fb, 1)
+        self.assertEqual(len(c), 1)
+        self.assertEqual(c[0]["added_guards"], [])
+        self.assertEqual(c[0]["added_store"], ["strb w8, [x20, #0xf1]"])
+        self.assertEqual(c[0]["signal"], "store")
+
+    def test_diff_one_still_emits_guard_candidate(self):
+        m = _load("kext_delta_scan")
+        fa = [self._fn(0x1000, ["ldr w8, [x21, #0xf1]", "ret"])]
+        fb = [self._fn(0x2000, ["ldr w8, [x21, #0xf1]", "tbz w8, #0, 0xA",
+                                "ret"])]
+        c = m.diff_one(fa, fb, 1)
+        self.assertEqual(len(c), 1)
+        self.assertEqual(c[0]["added_guards"], ["tbz w8, #0, 0xA"])
+        self.assertEqual(c[0]["signal"], "guard")
+
+    def test_diff_one_marks_guard_plus_store(self):
+        m = _load("kext_delta_scan")
+        fa = [self._fn(0x1000, self.BASE + ["ret"])]
+        fb = [self._fn(0x2000, self.BASE + ["mov w8, #1",
+                                            "strb w8, [x20, #0xf1]",
+                                            "tbz w8, #0, 0xA", "ret"])]
+        c = m.diff_one(fa, fb, 1)
+        self.assertEqual(len(c), 1)
+        self.assertEqual(c[0]["signal"], "guard+store")
+
+    def test_diff_one_drops_large_unrelated_store_diff(self):
+        m = _load("kext_delta_scan")
+        # a byte store buried in a large, low-similarity rewrite is not a fix
+        a_body = [f"mov x{i}, x1" for i in range(40)] + ["ret"]
+        b_body = ([f"mov x{i}, x2" for i in range(40)]
+                  + ["strb w8, [x20, #0x8]", "ret"])
+        self.assertEqual(
+            m.diff_one([self._fn(0x1000, a_body)], [self._fn(0x2000, b_body)], 1),
+            [])
+
+
 if __name__ == "__main__":
     unittest.main()

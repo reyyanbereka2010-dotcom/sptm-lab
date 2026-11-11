@@ -11790,3 +11790,34 @@ and re-running `classify_added` over every bit-test candidate in the fixed scan 
 `added_ub` empty) changes **0** verdicts (`bit-gate=393, mixed/unknown=72` in both). The producer
 search also walks back only 12 instructions and the tested flag is normally loaded with a plain
 `ldrb`, so the omission does not manifest here. No change.
+
+**§291.16 — kext_delta_scan was structurally blind to store-side lifetime fixes [O].**
+`diff_one` emitted a candidate only when the changed function gained `>= min_added`
+*control-flow guards* (`ANYGUARD`). A lifetime/dead-flag fix whose only A→B delta is a new
+**state store** (no new branch) was dropped entirely, so the scanner could never localize the
+store half of the live CVE-2026-112477 IOSurface lead.
+
+Measured against the ground-truth corpus (`results/scanner_eval_2026-11-10_fixed/corpus.json`),
+guard-only localizes **3/5** positives and misses both store-side fixes:
+  * `ios-purge` (`0xfffffff009c5c434`): B adds `mov w8,#1; strb w8,[x20,#0xf1]` — `added_guards=[]`.
+  * `ios-purge_virtual` (`0xfffffff009c613ac`): B adds `strb wzr,[x20,#0xf0]` (+ reorder) — `added_guards=[]`.
+
+*Fix:* added a `STATE_STORE` predicate (byte/halfword **scalar** store to a non-stack field —
+the shape of a flag/status/lifetime byte; `[sp/…]`, `wsp`, zero-register bases and 64-bit stores
+are excluded) and a store arm to `diff_one`: a changed pair is also a candidate when it adds a
+state store **and** `len(adds) <= STORE_MAX_ADDS (8)` **and** `ratio >= STORE_MIN_RATIO (0.8)`
+— a weaker signal than a bounds branch, so it is gated to small, near-identical functions. Each
+candidate now carries `added_store` and `signal` (`guard`/`store`/`guard+store`); store-only rows
+have an empty `added_guards`, so every guard-keyed consumer (blinded_scan, guard_store_scan,
+crisp_fixes, guard_classify, triage_bitguards, regrename_audit) skips them unchanged.
+
+*Measured on the regenerated fixed scan set* (255 kexts + kernel): candidates **1644 → 2390**
+(guard 1643, store-only 746, guard+store 1). `scanner_eval.py` now reports
+**`kext_delta_scan` positives localized 5/5** (was 3/5), `mechanism_correct 2/5` unchanged
+(the two store-side fixes are mechanism-classed `lifetime`, which this tool does not claim),
+identical-negative FP **0**, changed-non-fix flagged **1** (`kern-ipc-reqtable-ctrl`, unchanged),
+changed-non-fix localized **2/3** (`kern-ipc-reqtable-ctrl`, `kern-codegen-ctrl-2`, unchanged).
+No new true-negative is flagged. The `adds<=8`/`ratio>=0.8` gate keeps `kern-codegen-ctrl-1` out
+(an uncapped store arm would flag it, 3/3 vs 2/3 changed-non-fix localized — measured).
+`scanner_eval.py`'s tool note (still said "ANYGUARD omits tbz/tbnz") and `klass` derivation were
+corrected to read the new `signal`. `test_scanner_tooling.py` → 33 tests.

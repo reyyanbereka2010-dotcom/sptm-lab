@@ -41,6 +41,40 @@ UBOUND = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc)\b")
 # from every candidate list and from everything that reads this JSON
 # (blinded_scan, guard_store_scan, crisp_fixes, guard_classify, kext_delta_3way).
 ANYGUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cs|cc|eq|ne|ge|gt|le|lt)|brk|cbz|cbnz|tbz|tbnz)\b")
+# A lifetime / dead-flag fix commonly adds only a *state store* -- a byte or
+# halfword write to a field of an object -- with no new branch, which the
+# guard-only predicate cannot see.  Measured on the ground-truth corpus
+# (results/scanner_eval_2026-11-10_fixed/corpus.json): the guard-only rule
+# localizes 3/5 positives and misses both store-side CVE-2026-112477 fixes --
+# `purge` (+`mov w8,#1; strb w8,[x20,#0xf1]`) and `purge_virtual`
+# (+`strb wzr,[x20,#0xf0]`).  A flag store is a weaker fix signal than a
+# bounds branch, so it is admitted only for small, near-identical functions.
+STATE_STORE = re.compile(r"^(strb|sturb|sttrb|stlrb|strh|sturh|sttrh|stlrh)\b")
+STORE_MAX_ADDS = 8
+STORE_MIN_RATIO = 0.8
+_BRACKET = re.compile(r"\[([^\]]*)\]")
+_STACK_BASE = ("sp", "wsp", "xzr", "wzr")
+
+
+def state_store(s):
+    """The added *state-flag* store in a normalized diff line, or None.
+
+    Byte/halfword scalar store to a field of a register-held object (a flag,
+    status or lifetime byte).  Stack slots and zero-register bases are
+    excluded: those are spills or pointer clears, not flags.  The normalized
+    line already has every 4+-digit immediate folded to `0xA`, which does not
+    affect the base-register test.
+    """
+    if not STATE_STORE.match(s):
+        return None
+    m = _BRACKET.search(s)
+    if not m:
+        return None
+    base = m.group(1).split(",")[0].strip()
+    if base in _STACK_BASE:
+        return None
+    return s
+
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = False
@@ -109,7 +143,15 @@ def align(fa, fb):
 
 
 def diff_one(fa, fb, min_added):
-    """Return candidate records for one kext."""
+    """Return candidate records for one kext.
+
+    A candidate is a changed function where the *fixed* build added at least
+    `min_added` control-flow guards, **or** a small, near-identical change that
+    adds a state-flag store (a store-side lifetime fix).  `signal` records
+    which.  Store-only candidates carry an empty `added_guards`, so every
+    guard-keyed consumer (blinded_scan, guard_store_scan, triage_bitguards, ...)
+    skips them unchanged.
+    """
     out = []
     pairs = align(fa, fb)
     for ia, ib in pairs:
@@ -125,13 +167,20 @@ def diff_one(fa, fb, min_added):
                 dels += a["norm"][i1:i2]
         added_ub = [s for s in adds if UBOUND.match(s)]
         added_guards = [s for s in adds if ANYGUARD.match(s)]
-        if len(added_guards) < min_added:
+        added_store = [s for s in adds if state_store(s)]
+        ratio = sm.ratio()
+        is_guard = len(added_guards) >= min_added
+        is_store = (bool(added_store) and len(adds) <= STORE_MAX_ADDS
+                    and ratio >= STORE_MIN_RATIO)
+        if not (is_guard or is_store):
             continue
-        ratio = difflib.SequenceMatcher(None, a["norm"], b["norm"], autojunk=False).ratio()
         out.append({
             "a_va": f"{a['va']:#x}", "b_va": f"{b['va']:#x}",
             "nA": len(a["norm"]), "nB": len(b["norm"]), "ratio": round(ratio, 3),
             "added_ub": added_ub, "added_guards": added_guards,
+            "added_store": added_store,
+            "signal": ("guard+store" if (is_guard and is_store)
+                       else ("guard" if is_guard else "store")),
         })
     return out
 

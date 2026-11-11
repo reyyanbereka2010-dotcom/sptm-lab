@@ -24,13 +24,12 @@
    "positives_applicable": 5,
    "positives_localized": [
     "ios-insert-112477",
+    "ios-purge-112477",
+    "ios-purge_virtual-112477",
     "kern-msum16-112476",
     "kern-madjsum16-112476"
    ],
-   "positives_missed": [
-    "ios-purge-112477",
-    "ios-purge_virtual-112477"
-   ],
+   "positives_missed": [],
    "mechanism_correct": 2,
    "fp_identical_flagged_fix": [],
    "fp_identical_localized": [],
@@ -152,7 +151,7 @@
    "label": "fix",
    "expected_mechanism": "lifetime",
    "tools": {
-    "kext_delta_scan": "\u2014",
+    "kext_delta_scan": "LOC(c) miss(store)",
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
     "crisp_fixes": "\u2014",
@@ -166,7 +165,7 @@
    "label": "fix",
    "expected_mechanism": "lifetime",
    "tools": {
-    "kext_delta_scan": "\u2014",
+    "kext_delta_scan": "LOC(c) miss(store)",
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
     "crisp_fixes": "\u2014",

@@ -115,12 +115,15 @@ def build_tools(d):
     tools.append(Tool(
         "kext_delta_scan", "delta", "kext_delta_scan.py",
         scope="all", localized=set(kscan),
-        klass={va: ("unsigned-bound" if c.get("added_ub") else "guard")
+        klass={va: ("unsigned-bound" if c.get("added_ub")
+                    else c.get("signal", "guard"))
                for va, c in kscan.items()},
         fixflag=kscan_fix,
-        note="candidate = changed function that gained >=1 control-flow guard; "
-             "fix-signal = an added unsigned bound branch (b.hi/lo/hs/ls/cs/cc). "
-             "ANYGUARD omits tbz/tbnz."))
+        note="candidate = changed function that gained >=1 control-flow guard "
+             "(incl. tbz/tbnz/cbz/cbnz/brk) or a small near-identical change "
+             "that adds a state-flag store (byte/halfword to a non-stack "
+             "field); fix-signal = an added unsigned bound branch "
+             "(b.hi/lo/hs/ls/cs/cc)."))
 
     # --- blinded_scan --------------------------------------------------------
     blind = read_line_vAs([os.path.join(d, "blinded_IOSurface.txt"),
