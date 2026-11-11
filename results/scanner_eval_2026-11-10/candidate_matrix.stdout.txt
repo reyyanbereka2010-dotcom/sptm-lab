@@ -1,0 +1,272 @@
+classified 425 changed pairs
+  lifetime     54
+  behavioral   82
+  bounds       85
+  codegen     117
+  unknown      87
+with a KDK name: 85
+with a source-file hit: 156
+both-branch: 17 ; identical: 12
+
+== lifetime (54) ==
+  fffffff00a3379bc -> fffffff00a3786a0  ?                                  vm_pageout.c             rmw-atom:+2;net:+12;size:2335->2347
+  fffffff00a34e340 -> fffffff00a38eee8  ?                                                           rmw-atom:+1;bound-op:1;cfg:+1;net:+9;size:175->184
+  fffffff00a38b828 -> fffffff00a3cc3b0  ?                                                           rmw-atom:+1;bound-op:1;cfg:+2;net:+14;size:49->63
+  fffffff00a3ac520 -> fffffff00a3ed140  ?                                                           rmw-atom:+1;cfg:+2;net:+13;size:195->208
+  fffffff00a4217fc -> fffffff00a462638  ?                                                           rmw-atom:+2;callee:+2/-0;bound-op:2;cfg:+2;net:+38;size:166->204
+  fffffff00a4617c8 -> fffffff00a4a286c  ?                                  bpf.c                    rmw-atom:+2;callee:+1/-2;bound-op:5;cfg:+4;net:+13;size:689->702
+  fffffff00a4647d8 -> fffffff00a4a58bc  ?                                  bpf.c                    rmw-atom:+4;bound-op:4;cfg:+6;net:+44;size:186->230
+  fffffff00a4a0b64 -> fffffff00a4e1ecc  _dlil_clat46                       xnu/bsd/net/dlil_subr.c  rmw-atom:+3;callee:+8/-4 [_nat464_synthesize_ipv4,_bcmp,_nat464_translate_46];bound-op:9;cfg:+11;net:+30;size:219->249
+  fffffff00a4df120 -> fffffff00a520168  ?                                  lock_rw_old.c            rmw-atom:+1;callee:+1/-7 [_memcmp,_snprintf,_if_functional_type];bound-op:7;cfg:+14;net:-171;size:423->252
+  fffffff00a4f5650 -> fffffff00a536b44  ?                                  xnu/bsd/netinet6/ip6_out rmw-atom:+3;bound-op:1;cfg:+3;net:+21;size:541->562
+  fffffff00a51f4f4 -> fffffff00a5608e0  ?                                                           rmw-atom:+2;callee:+4/-0 [_memcpy];bound-op:21;cfg:+25;net:+200;size:248->448
+  fffffff00a52d904 -> fffffff00a56f094  ?                                  xnu/bsd/net/necp_client. rmw-atom:+4;bound-op:5;cfg:+6;net:+65;size:492->557
+  fffffff00a582484 -> fffffff00a5c4280  ?                                                           rmw-atom:+4;bound-op:2;cfg:+3;net:+25;size:79->104
+  fffffff00a5836a4 -> fffffff00a5c554c  ?                                                           rmw-atom:+3;net:+13;size:62->75
+  fffffff00a5852dc -> fffffff00a5c71d4  ?                                                           rmw-atom:+1;bound-op:5;cfg:+4;net:+49;size:543->592
+  fffffff00a5b2330 -> fffffff00a5f468c  ?                                  igmp.c                   rmw-atom:+2;bound-op:5;cfg:+6;net:+42;size:198->240
+  fffffff00a5b297c -> fffffff00a5f4dbc  ?                                  igmp.c                   rmw-atom:+2;bound-op:5;cfg:+6;net:+46;size:235->281
+  fffffff00a5b5438 -> fffffff00a5f7efc  ?                                  xnu/bsd/netinet/igmp.c   rmw-atom:+2;bound-op:5;cfg:+6;net:+42;size:1298->1340
+  fffffff00a5bd8c8 -> fffffff00a60042c  ?                                  xnu/bsd/netinet/in.c     rmw-atom:+2;callee:+2/-0;bound-op:2;cfg:+4;net:+35;size:156->191
+  fffffff00a5c425c -> fffffff00a606e54  ?                                  xnu/bsd/netinet/in_mcast rmw-atom:+3;callee:+1/-0;bound-op:4;cfg:+6;net:+56;size:625->681
+  fffffff00a5f7e1c -> fffffff00a63aae8  ?                                  xnu/bsd/kern/uipc_mbuf.c rmw-atom:+1;callee:+1/-0;bound-op:1;cfg:+3;net:+0;size:6704->6704
+  fffffff00a663c98 -> fffffff00a6a6988  ?                                  xnu/bsd/netinet6/esp_inp rmw-atom:+1;bound-op:1;cfg:+2;net:-56;size:1816->1760
+  fffffff00a67a994 -> fffffff00a6bd4dc  ?                                                           rmw-atom:+1;callee:+0/-1;net:+5;size:509->514
+  fffffff00a67c0b4 -> fffffff00a6bec10  ?                                  icmp6.c                  rmw-atom:+1;callee:+1/-0;bound-op:1;cfg:+2;net:-12;size:887->875
+  fffffff00a67db88 -> fffffff00a6c06b4  ?                                                           rmw-atom:+1;callee:+1/-0;bound-op:1;cfg:+1;net:+2;size:518->520
+  fffffff00a683c2c -> fffffff00a6c6578  ?                                  xnu/bsd/netinet6/in6.c   rmw-atom:+2;callee:+1/-0;bound-op:1;cfg:+3;net:+28;size:495->523
+  fffffff00a6912dc -> fffffff00a6d3d30  ?                                  xnu/bsd/netinet6/ip6_out rmw-atom:+1;bound-op:2;cfg:+6;net:+44;size:3133->3177
+  fffffff00a69e48c -> fffffff00a6e0fd0  ?                                  xnu/bsd/netinet6/in6_mca rmw-atom:+3;callee:+1/-0;bound-op:4;cfg:+6;net:+56;size:663->719
+  fffffff00a6a9010 -> fffffff00a6ebc48  ?                                  xnu/bsd/netinet6/mld6.c  rmw-atom:+2;bound-op:5;cfg:+6;net:+42;size:1176->1218
+  fffffff00a6ab4f0 -> fffffff00a6ee1d0  ?                                  mld6.c                   rmw-atom:+2;bound-op:5;cfg:+6;net:+46;size:235->281
+  fffffff00a6ad1a0 -> fffffff00a6eff74  ?                                  mld6.c                   rmw-atom:+2;bound-op:5;cfg:+6;net:+42;size:202->244
+  fffffff00a6ad4c8 -> fffffff00a6f0344  ?                                  xnu/bsd/netinet6/mld6.c  rmw-atom:+1;callee:+1/-1;net:+1;size:896->897
+  fffffff00a6b9ec8 -> fffffff00a6fcd64  ?                                  xnu/bsd/netinet6/ip6_inp rmw-atom:+1;bound-op:3;cfg:+3;net:+13;size:862->875
+  fffffff00a6bc4f8 -> fffffff00a6ff3c8  ?                                  xnu/bsd/netinet6/nd6_nbr rmw-atom:+1;bound-op:3;cfg:+3;net:+15;size:1448->1463
+  fffffff00a6c3e6c -> fffffff00a706de8  ?                                  xnu/bsd/netinet6/ip6_inp rmw-atom:+1;net:+7;size:351->358
+  fffffff00a6c43e8 -> fffffff00a707380  ?                                  nd6_rtr.c                rmw-atom:+1;bound-op:1;cfg:+1;net:+2;size:1510->1512
+  fffffff00a6ca574 -> fffffff00a70d518  ?                                  xnu/bsd/netinet6/nd6_rtr rmw-atom:+5;callee:+5/-0 [_bcmp];bound-op:13;cfg:+19;net:+128;size:583->711
+  fffffff00a6d35f8 -> fffffff00a7169f8  _route6_input                                               rmw-atom:+1;callee:+1/-1;bound-op:1;cfg:+1;net:+2;size:105->107
+  fffffff00a6d6e34 -> fffffff00a71a23c  ?                                  xnu/bsd/netinet6/ip6_inp rmw-atom:+1;net:+2;size:1490->1492
+  fffffff00a6f754c -> fffffff00a73a95c  ?                                                           rmw-atom:+2;callee:+2/-0;bound-op:2;cfg:+3;net:+23;size:99->122
+  fffffff00a6fa200 -> fffffff00a73d66c  _fill_procworkqueue                                         rmw-atom:+6;callee:+11/-1 [_lck_ticket_contended,___lck_ticket_invalid_panic,___bzero];bound-op:7;cfg:+9;net:+115;size:85->200
+  fffffff00a72fd08 -> fffffff00a773218  ?                                  task.c                   rmw-atom:+1;bound-op:1;cfg:+1;net:+10;size:2221->2231
+  fffffff00a7346e8 -> fffffff00a777c20  ?                                  task.c                   rmw-atom:+1;callee:+1/-1;bound-op:1;cfg:+1;net:+10;size:564->574
+  fffffff00a73f248 -> fffffff00a782800  ?                                  kern_fork.c              rmw-atom:+1;bound-op:1;cfg:+2;net:+8;size:641->649
+  fffffff00a7a38a0 -> fffffff00a7e6f9c  _ptmx_kqops_process                                         rmw-atom:+2;callee:+2/-0;bound-op:4;cfg:+5;net:+44;size:48->92
+  fffffff00a7a3ac8 -> fffffff00a7e7278  _ptmx_kqops_touch                                           rmw-atom:+2;callee:+2/-0;bound-op:4;cfg:+5;net:+44;size:52->96
+  fffffff00a7a3b98 -> fffffff00a7e73f8  _ptmx_kqops_event                                           rmw-atom:+2;callee:+2/-0;bound-op:5;cfg:+5;net:+76;size:26->102
+  fffffff00a7a3c00 -> fffffff00a7e7590  ?                                  tty_ptmx.c               rmw-atom:+3;callee:+2/-0;bound-op:6;cfg:+10;net:+68;size:64->132
+  fffffff00a818ec4 -> fffffff00a85cabc  ?                                                           rmw-atom:+2;bound-op:2;cfg:+4;net:+19;size:218->237
+  fffffff00a9ebac8 -> fffffff00aa2fbd4  ?                                                           rmw-atom:+3;bound-op:3;cfg:+3;net:+51;size:370->421
+  fffffff00a9ec2bc -> fffffff00aa30494  ?                                                           rmw-atom:+3;bound-op:3;cfg:+3;net:+51;size:177->228
+  fffffff00a9f3e5c -> fffffff00aa38100  ?                                                           rmw-atom:+1;callee:+4/-1 [__ZN14IOPMrootDomain31releaseDriverKitSyncedAssertionEy,__ZN14IOPMrootDomain18releasePMAssertionEy];bound-op:2;cfg:+4;net:+15;size:205->220
+  fffffff00a9f4190 -> fffffff00aa38470  ?                                                           rmw-atom:+1;bound-op:2;cfg:+2;net:+18;size:160->178
+  fffffff00aa064c4 -> fffffff00aa4ab1c  __ZN10IOSKMapper4freeEv                                     rmw-atom:+1;callee:+3/-0;bound-op:1;cfg:+4;net:+17;size:78->95
+
+== behavioral (82) ==
+  fffffff00a203c5c -> fffffff00a243cb0  ?                                                           callee:+1/-1;bound-op:1;cfg:+2;net:-49;size:150->101
+  fffffff00a2358d8 -> fffffff00a275aa8  ?                                  exception.c              callee:+3/-0;bound-op:2;cfg:+3;net:+58;size:596->654
+  fffffff00a239100 -> fffffff00a2793dc  ?                                  host.c                   callee:+2/-0 [_mpsc_daemon_queue_activate];bound-op:2;cfg:+3;net:+18;size:75->93
+  fffffff00a2392c8 -> fffffff00a2795ec  ?                                                           callee:+0/-3;net:-51;size:105->54
+  fffffff00a2421f4 -> fffffff00a282488  ?                                                           callee:+1/-0 [_IOTaskHasEntitlement];bound-op:1;cfg:+2;net:+5;size:169->174
+  fffffff00a28f71c -> fffffff00a2cfa84  ?                                                           callee:+1/-0;bound-op:1;cfg:+2;net:+15;size:52->67
+  fffffff00a29b430 -> fffffff00a2db7d4  ?                                  ipc_policy.c             callee:+2/-2 [_ipc_triage_policy_violation_and_expect_deny,_panic];cfg:+4;net:+25;size:309->334
+  fffffff00a2f1118 -> fffffff00a33151c  ?                                  vm_object_internal.h     callee:+2/-0;bound-op:5;cfg:+19;net:+128;size:1029->1157
+  fffffff00a2f2c2c -> fffffff00a333230  ?                                  vm_fault.c               callee:+2/-1;net:+28;size:3843->3871
+  fffffff00a2f8c00 -> fffffff00a339330  ?                                  vm_object_internal.h     callee:+1/-5 [_vm_object_lock_try];net:-237;size:2440->2203
+  fffffff00a2fbea4 -> fffffff00a33c1ac  _os_ref_release_live_locked_raw                             callee:+5/-1 [_vm_object_lock_try];bound-op:2;cfg:+3;net:+51;size:12->63
+  fffffff00a30c7fc -> fffffff00a34d02c  ?                                                           callee:+1/-0;bound-op:12;cfg:+13;net:+54;size:395->449
+  fffffff00a333a34 -> fffffff00a374388  ?                                  lock_ticket.c            callee:+1/-0 [_panic];bound-op:3;cfg:+6;net:+51;size:43->94
+  fffffff00a333b94 -> fffffff00a3745b4  ?                                  lock_ticket.c            callee:+1/-0 [_panic];bound-op:3;cfg:+6;net:+51;size:41->92
+  fffffff00a343268 -> fffffff00a383de4  ?                                                           callee:+0/-1;net:-43;size:53->10
+  fffffff00a369abc -> fffffff00a3aa600  ?                                                           callee:+1/-0 [___vm_entry_lock_valid_panic];bound-op:1;cfg:+1;net:+6;size:32->38
+  fffffff00a369b3c -> fffffff00a3aa698  ?                                                           callee:+1/-0 [___vm_entry_lock_valid_panic];bound-op:1;cfg:+1;net:+4;size:34->38
+  fffffff00a3aa454 -> fffffff00a3eb054  ?                                  arm_init_sptm.c          callee:+2/-2;bound-op:3;cfg:+9;net:+8;size:1541->1549
+  fffffff00a3c26f4 -> fffffff00a4034e8  ?                                  commpage.c               callee:+1/-0;net:+4;size:457->461
+  fffffff00a42f958 -> fffffff00a470880  ?                                                           callee:+1/-1;bound-op:4;cfg:+7;net:+47;size:662->709
+  fffffff00a45f100 -> fffffff00a4a0194  ?                                  bpf.c                    callee:+1/-1;net:-2;size:1241->1239
+  fffffff00a493928 -> fffffff00a4d4ac0  ?                                                           callee:+0/-2;net:-20;size:134->114
+  fffffff00a493f20 -> fffffff00a4d5068  ?                                                           callee:+0/-2;net:-20;size:134->114
+  fffffff00a49b574 -> fffffff00a4dc684  ?                                  xnu/bsd/kern/uipc_mbuf.c callee:+2/-2 [_dlil_clat64];bound-op:3;cfg:+3;net:+22;size:959->981
+  fffffff00a49e7d8 -> fffffff00a4df940  ?                                  xnu/bsd/kern/uipc_mbuf.c callee:+2/-1 [_dlil_clat46];cfg:+4;net:-20;size:956->936
+
+== bounds (85) ==
+  fffffff00a2039c0 -> fffffff00a2439c4  ?                                                           bound-op:1;cfg:+3;net:+3;size:38->41
+  fffffff00a203a58 -> fffffff00a243a68  ?                                                           bound-op:2;cfg:+3;net:+12;size:50->62
+  fffffff00a203b20 -> fffffff00a243b60  ?                                                           bound-op:1;cfg:+3;net:+5;size:79->84
+  fffffff00a204664 -> fffffff00a2445f4  ?                                                           bound-op:1;cfg:+4;net:+15;size:153->168
+  fffffff00a20b788 -> fffffff00a24b754  ?                                                           bound-op:1;cfg:+2;net:+13;size:937->950
+  fffffff00a21475c -> fffffff00a25475c  ?                                                           bound-op:1;cfg:+3;net:+6;size:52->58
+  fffffff00a21482c -> fffffff00a254844  ?                                                           bound-op:1;cfg:+2;net:+4;size:68->72
+  fffffff00a214eac -> fffffff00a254ed4  ?                                                           bound-op:3;cfg:+5;net:+21;size:78->99
+  fffffff00a214fe4 -> fffffff00a255060  ?                                                           bound-op:3;cfg:+5;net:+21;size:27->48
+  fffffff00a215050 -> fffffff00a255120  ?                                                           bound-op:2;cfg:+4;net:+4;size:55->59
+  fffffff00a22323c -> fffffff00a2633e4  _mach_port_dnrequest_info                                   bound-op:1;cfg:+3;net:+0;size:69->69
+  fffffff00a2300e8 -> fffffff00a27020c  ?                                  coalition.c              bound-op:1;cfg:+2;net:+6;size:62->68
+  fffffff00a2338a8 -> fffffff00a2739e4  ?                                                           bound-op:1;cfg:+2;net:+37;size:242->279
+  fffffff00a23d018 -> fffffff00a27d270  ?                                                           bound-op:1;cfg:+5;net:+15;size:203->218
+  fffffff00a281eb8 -> fffffff00a2c21f8  ?                                                           bound-op:1;cfg:+1;net:-2;size:140->138
+  fffffff00a2e7a20 -> fffffff00a327e28  ?                                  vm_param.h               bound-op:1;cfg:+1;net:+0;size:303->303
+  fffffff00a2ecac0 -> fffffff00a32cec8  ?                                  vm_param.h               bound-op:2;cfg:+2;net:-1;size:867->866
+  fffffff00a2ff1dc -> fffffff00a33f968  ?                                  lock_rw.c                bound-op:5;cfg:+7;net:+31;size:219->250
+  fffffff00a304578 -> fffffff00a344da0  ?                                  vm_map.c                 bound-op:2;cfg:+2;net:+1;size:172->173
+  fffffff00a306c88 -> fffffff00a3474bc  ?                                                           bound-op:1;cfg:+3;net:-1;size:198->197
+  fffffff00a31dc98 -> fffffff00a35e5c0  ?                                                           bound-op:1;cfg:+2;net:+6;size:47->53
+  fffffff00a3299e4 -> fffffff00a36a324  ?                                                           bound-op:4;cfg:+4;net:+8;size:567->575
+  fffffff00a33587c -> fffffff00a376390  ?                                                           bound-op:11;cfg:+11;net:+116;size:2036->2152
+  fffffff00a34fcc0 -> fffffff00a390884  ?                                                           bound-op:1;cfg:+1;net:+0;size:113->113
+  fffffff00a350324 -> fffffff00a390ee8  ?                                                           bound-op:2;cfg:+1;net:+4;size:91->95
+  fffffff00a362288 -> fffffff00a3a2e54  ?                                                           bound-op:1;cfg:+1;net:+2;size:64->66
+  fffffff00a3649e4 -> fffffff00a3a55b8  ?                                                           bound-op:1;cfg:+1;net:+2;size:64->66
+  fffffff00a365794 -> fffffff00a3a6370  ?                                  vm_upl.c                 bound-op:2;cfg:+2;net:-2;size:587->585
+  fffffff00a392144 -> fffffff00a3d2d08  ?                                                           bound-op:1;cfg:+1;net:+13;size:323->336
+  fffffff00a392a7c -> fffffff00a3d3674  ?                                                           bound-op:1;cfg:+1;net:+2;size:64->66
+  fffffff00a3d66b0 -> fffffff00a4174b4  ?                                  machine_routines_common. bound-op:2;cfg:+2;net:+1;size:3437->3438
+  fffffff00a3f50fc -> fffffff00a435f10  ?                                  vfs_cluster.c            bound-op:4;cfg:+3;net:+10;size:1367->1377
+  fffffff00a42b350 -> fffffff00a46c224  ?                                  vfs_syscalls.c           bound-op:1;cfg:+3;net:+21;size:1163->1184
+  fffffff00a437528 -> fffffff00a47850c  ?                                                           bound-op:2;cfg:+2;net:+6;size:240->246
+  fffffff00a439068 -> fffffff00a47a064  ?                                  vfs_vnops.c              bound-op:2;cfg:+2;net:+12;size:746->758
+  fffffff00a44e78c -> fffffff00a48f810  ?                                  spec_vnops.c             bound-op:1;cfg:+3;net:+11;size:237->248
+  fffffff00a45c268 -> fffffff00a49d310  ?                                  bpf.c                    bound-op:1;cfg:+1;net:-4;size:106->102
+  fffffff00a45d640 -> fffffff00a49e6d0  ?                                  bpf.c                    bound-op:1;cfg:+1;net:+1;size:667->668
+  fffffff00a45e1e4 -> fffffff00a49f278  ?                                  bpf.c                    bound-op:2;cfg:+2;net:+0;size:401->401
+  fffffff00a460ad8 -> fffffff00a4a1b64  ?                                                           bound-op:1;cfg:+1;net:+1;size:276->277
+  fffffff00a460f28 -> fffffff00a4a1fb8  ?                                                           bound-op:1;cfg:+1;net:+5;size:25->30
+  fffffff00a4baeac -> fffffff00a4fbe90  ?                                  xnu/bsd/net/route.c      bound-op:4;cfg:+5;net:+17;size:171->188
+  fffffff00a4d1154 -> fffffff00a5123d0  ?                                  lock_rw_old.c            bound-op:5;cfg:+6;net:+10;size:956->966
+  fffffff00a4daea4 -> fffffff00a51c148  ?                                                           bound-op:2;cfg:+1;net:+3;size:128->131
+  fffffff00a4dcad4 -> fffffff00a51dd84  ?                                  lock_rw_old.c            bound-op:8;cfg:+8;net:+24;size:263->287
+  fffffff00a4dd620 -> fffffff00a51e930  ?                                  lock_rw_old.c            bound-op:8;cfg:+8;net:+24;size:262->286
+  fffffff00a50ba38 -> fffffff00a54cd7c  ?                                                           bound-op:4;cfg:+6;net:+67;size:2265->2332
+  fffffff00a5214cc -> fffffff00a562bd8  ?                                                           bound-op:1;cfg:+1;net:+11;size:2763->2774
+  fffffff00a548bc8 -> fffffff00a58a500  _nat464_translate_icmp_ip          xnu/bsd/net/pf_pbuf.c    bound-op:1;cfg:+1;net:+7;size:218->225
+  fffffff00a549034 -> fffffff00a58a988  ?                                                           bound-op:2;cfg:+2;net:+14;size:152->166
+  fffffff00a549294 -> fffffff00a58ac20  _nat464_translate_46                                        bound-op:1;cfg:+1;net:+6;size:93->99
+  fffffff00a549408 -> fffffff00a58adac  ?                                  xnu/bsd/net/nat464_utils bound-op:7;cfg:+8;net:+29;size:513->542
+  fffffff00a55e420 -> fffffff00a5a00ac  _pf_nat64_ipv6                                              bound-op:2;cfg:+1;net:+6;size:80->86
+  fffffff00a560008 -> fffffff00a5a1cac  ?                                  pf.c                     bound-op:1;cfg:+1;net:+14;size:90->104
+  fffffff00a564b08 -> fffffff00a5a6834  ?                                  xnu/bsd/netinet6/ip6_out bound-op:3;cfg:+3;net:+20;size:281->301
+  fffffff00a5726ac -> fffffff00a5b4428  ?                                  xnu/bsd/net/pf_norm.c    bound-op:2;cfg:+2;net:+12;size:686->698
+  fffffff00a573164 -> fffffff00a5b4f10  ?                                  xnu/bsd/net/pf_norm.c    bound-op:1;cfg:+1;net:+1;size:608->609
+  fffffff00a5749e0 -> fffffff00a5b6778  ?                                  xnu/bsd/net/pf_norm.c    bound-op:1;cfg:+4;net:+32;size:766->798
+  fffffff00a5755d8 -> fffffff00a5b73f0  ?                                  xnu/bsd/net/pf_norm.c    bound-op:1;cfg:+1;net:-19;size:643->624
+  fffffff00a576664 -> fffffff00a5b8430  _pf_normalize_tcpopt               xnu/bsd/net/pf_norm.c    bound-op:1;cfg:+1;net:+2;size:161->163
+  fffffff00a596d9c -> fffffff00a5d9090  ?                                  xnu/bsd/net/content_filt bound-op:3;cfg:+7;net:+26;size:595->621
+  fffffff00a5b2648 -> fffffff00a5f4a4c  ?                                  xnu/bsd/netinet/igmp.c   bound-op:1;cfg:+4;net:+15;size:205->220
+  fffffff00a69a40c -> fffffff00a6dcf28  ?                                  xnu/bsd/netinet6/in6_src bound-op:2;cfg:+6;net:+10;size:302->312
+  fffffff00a6abe40 -> fffffff00a6eebd8  ?                                  xnu/bsd/netinet6/mld6.c  bound-op:1;cfg:+4;net:+15;size:209->224
+  fffffff00a738134 -> fffffff00a77b69c  ?                                                           bound-op:2;cfg:+1;net:+18;size:72->90
+  fffffff00a76ccd0 -> fffffff00a7b0400  ?                                                           bound-op:1;cfg:+1;net:+0;size:698->698
+  fffffff00a77fe18 -> fffffff00a7c34e8  _mbuf_inet_cksum                                            bound-op:2;cfg:+3;net:+6;size:24->30
+  fffffff00a7a4984 -> fffffff00a7e8424  ?                                  tty_ptmx.c               bound-op:1;cfg:+1;net:+4;size:138->142
+  fffffff00a7a74d4 -> fffffff00a7eaf94  _ubc_msync                         vm_param.h               bound-op:3;cfg:+1;net:+7;size:65->72
+  fffffff00a7d78d8 -> fffffff00a81b438  ?                                                           bound-op:1;cfg:+5;net:+30;size:347->377
+  fffffff00a8065a4 -> fffffff00a84a170  _null_getnewvnode                                           bound-op:1;cfg:+1;net:+10;size:76->86
+  fffffff00a81fbf0 -> fffffff00a863850  ?                                  xnu/bsd/skywalk/channel/ bound-op:8;cfg:+11;net:+116;size:951->1067
+  fffffff00a835088 -> fffffff00a878eb8  ?                                                           bound-op:1;cfg:+2;net:+1;size:274->275
+  fffffff00a85d5ec -> fffffff00a8a1428  _tx_lookup_flow                                             bound-op:3;cfg:+3;net:+61;size:218->279
+  fffffff00a866d7c -> fffffff00a8aacac  ?                                  xnu/bsd/skywalk/nexus/fl bound-op:7;cfg:+10;net:+80;size:1737->1817
+  fffffff00a887374 -> fffffff00a8cb2e8  ?                                  xnu/bsd/skywalk/nexus/ne bound-op:1;cfg:+4;net:+0;size:1310->1310
+  fffffff00a88924c -> fffffff00a8cd15c  ?                                  xnu/bsd/skywalk/nexus/ne bound-op:1;cfg:+1;net:-41;size:742->701
+  fffffff00a891664 -> fffffff00a8d544c  ?                                                           bound-op:1;cfg:+1;net:-28;size:187->159
+  fffffff00a894764 -> fffffff00a8d84bc  ?                                  lock_rw_old.c            bound-op:1;cfg:+1;net:-2;size:427->425
+  fffffff00a89517c -> fffffff00a8d8ecc  ?                                  xnu/bsd/skywalk/nexus/ne bound-op:1;cfg:+1;net:-33;size:243->210
+  fffffff00a911ee4 -> fffffff00a955f8c  __ZN9IOService20NewUserClient_Invo                          bound-op:1;cfg:+3;net:+23;size:46->69
+  fffffff00a9e6a74 -> fffffff00aa2ab88  ?                                                           bound-op:1;cfg:+1;net:-1;size:25->24
+  fffffff00a9e6ae8 -> fffffff00aa2abf8  ?                                                           bound-op:1;cfg:+1;net:-1;size:42->41
+  fffffff00a9fa96c -> fffffff00aa3eca0  ?                                                           bound-op:1;cfg:+6;net:+68;size:146->214
+  fffffff00aa78938 -> fffffff00aabd594  ?                                  vm_param.h               bound-op:1;cfg:+1;net:-3;size:547->544
+
+== unknown (87) ==
+  fffffff00a215e24 -> fffffff00a255f04  _ipc_port_dnnotify                                          cfg:+2;net:-4;size:61->57
+  fffffff00a21b360 -> fffffff00a25b4fc  ?                                                           cfg:+2;net:+3;size:154->157
+  fffffff00a22f19c -> fffffff00a26f298  _i_coal_jetsam_set_taskrole        coalition.c              net:+7;size:124->131
+  fffffff00a236f14 -> fffffff00a2771cc  ?                                                           cfg:+1;net:+6;size:83->89
+  fffffff00a284098 -> fffffff00a2c43d0  ?                                  task.c                   bound-op:1;net:+12;size:964->976
+  fffffff00a2dbbd8 -> fffffff00a31bfe0  ?                                  thread_call.c            net:-3;size:241->238
+  fffffff00a2dbf9c -> fffffff00a31c398  ?                                  thread_call.c            net:+3;size:986->989
+  fffffff00a2f72b8 -> fffffff00a3379fc  ?                                  vm_object_internal.h     net:-5;size:164->159
+  fffffff00a2fe098 -> fffffff00a33e81c  ?                                  vm_object_internal.h     net:+2;size:904->906
+  fffffff00a3010f8 -> fffffff00a341900  ?                                                           bound-op:1;net:+8;size:266->274
+  fffffff00a318cec -> fffffff00a3595f4  ?                                  vm_map.c                 bound-op:1;net:+8;size:836->844
+  fffffff00a32ca84 -> fffffff00a36d3e4  ?                                                           cfg:+1;net:-3;size:169->166
+  fffffff00a33409c -> fffffff00a374b88  ?                                                           net:+3;size:98->101
+  fffffff00a334eb4 -> fffffff00a3759b0  ?                                                           bound-op:1;net:+6;size:36->42
+  fffffff00a33bd80 -> fffffff00a37ca94  ?                                                           cfg:+2;net:+2;size:420->422
+  fffffff00a33c410 -> fffffff00a37d12c  ?                                                           net:-13;size:75->62
+  fffffff00a33c53c -> fffffff00a37d224  ?                                                           bound-op:1;net:-4;size:10->6
+  fffffff00a33ca04 -> fffffff00a37d6dc  ?                                  vm_pageout.c             net:-14;size:1366->1352
+  fffffff00a33f0c8 -> fffffff00a37fd68  ?                                  vm_pageout.c             cfg:+2;net:-65;size:2089->2024
+  fffffff00a35163c -> fffffff00a392208  ?                                  vm_resident.c            net:+5;size:250->255
+  fffffff00a352798 -> fffffff00a393378  ?                                  vm_resident.c            net:-5;size:324->319
+  fffffff00a3660c0 -> fffffff00a3a6c94  ?                                  vm_upl.c                 bound-op:2;net:-36;size:1378->1342
+  fffffff00a36dea4 -> fffffff00a3aea10  ?                                                           bound-op:1;net:+7;size:69->76
+  fffffff00a3dbda4 -> fffffff00a41cbac  ?                                  jitbox.c                 bound-op:1;net:+3;size:74->77
+  fffffff00a45a1ec -> fffffff00a49b2a0  ?                                                           net:-3;size:39->36
+  fffffff00a464088 -> fffffff00a4a5160  ?                                                           net:+3;size:169->172
+  fffffff00a498c38 -> fffffff00a4d9d30  ?                                                           cfg:+4;net:+6;size:57->63
+  fffffff00a4b3fbc -> fffffff00a4f4fbc  ?                                  xnu/bsd/net/if_redirect. net:-7;size:522->515
+  fffffff00a4c7cb8 -> fffffff00a508f40  ?                                  xnu/bsd/net/rtsock.c     cfg:+1;net:-3;size:1230->1227
+  fffffff00a4e9c44 -> fffffff00a52b11c  ?                                  xnu/bsd/skywalk/packet/p cfg:+1;net:+7;size:1226->1233
+  fffffff00a554548 -> fffffff00a595fb0  ?                                  xnu/bsd/net/pf.c         net:+31;size:3776->3807
+  fffffff00a582c10 -> fffffff00a5c4a8c  ?                                                           cfg:+4;net:+9;size:370->379
+  fffffff00a586fb8 -> fffffff00a5c8f74  ?                                                           cfg:+1;net:+77;size:968->1045
+  fffffff00a587ed8 -> fffffff00a5c9fc8  ?                                                           bound-op:4;net:+4;size:22->26
+  fffffff00a588194 -> fffffff00a5ca294  ?                                                           bound-op:7;net:+7;size:46->53
+  fffffff00a58824c -> fffffff00a5ca368  ?                                                           bound-op:15;net:+15;size:10->25
+  fffffff00a5882a8 -> fffffff00a5ca400  ?                                                           cfg:+1;net:+77;size:968->1045
+  fffffff00a5891c8 -> fffffff00a5cb454  ?                                                           bound-op:4;net:+4;size:22->26
+  fffffff00a589484 -> fffffff00a5cb720  ?                                                           bound-op:7;net:+7;size:46->53
+  fffffff00a58953c -> fffffff00a5cb7f4  ?                                                           bound-op:15;net:+15;size:10->25
+  fffffff00a5ffc6c -> fffffff00a642938  ?                                  xnu/bsd/netinet/tcp_outp cfg:+2;net:-6;size:4068->4062
+  fffffff00a63e6e0 -> fffffff00a681464  _flow_divert_ctloutput                                      bound-op:1;net:+8;size:102->110
+  fffffff00a68ded0 -> fffffff00a6d09b4  ?                                  ip6_input.c              cfg:+1;net:-32;size:1879->1847
+  fffffff00a68fc2c -> fffffff00a6d2690  _ip6_process_hopopts                                        net:-4;size:181->177
+  fffffff00a6945f4 -> fffffff00a6d70f8  ?                                  xnu/bsd/netinet6/ip6_out bound-op:2;net:-6;size:287->281
+  fffffff00a698a6c -> fffffff00a6db558  ?                                  xnu/bsd/netinet6/in6_src cfg:+8;net:+12;size:1554->1566
+  fffffff00a6a6e50 -> fffffff00a6e9a74  _sysctl_set_v6_compliance_profile                           net:+5;size:41->46
+  fffffff00a773cec -> fffffff00a7b741c  ?                                                           net:-5;size:33->28
+  fffffff00a77523c -> fffffff00a7b8958  ?                                                           net:-19;size:71->52
+  fffffff00a79d3d8 -> fffffff00a7e0ac0  ?                                                           net:+5;size:1414->1419
+  fffffff00a7a6fac -> fffffff00a7eaa78  _ubc_upl_abort_range                                        net:-3;size:23->20
+  fffffff00a7afbc0 -> fffffff00a7f3694  ?                                  thread_call.c            cfg:+2;net:-6;size:133->127
+  fffffff00a7b9148 -> fffffff00a7fcc04  ?                                  uipc_mbuf2.c             cfg:+3;net:+3;size:147->150
+  fffffff00a7d36b4 -> fffffff00a817180  ?                                  xnu/bsd/kern/uipc_usrreq cfg:+1;net:+22;size:832->854
+  fffffff00a7d5098 -> fffffff00a818bbc  _unp_dispose                                                cfg:+2;net:+10;size:67->77
+  fffffff00a7d6de0 -> fffffff00a81a92c  ?                                  xnu/bsd/kern/uipc_usrreq net:+5;size:442->447
+  fffffff00a81ecec -> fffffff00a862930  ?                                                           net:+7;size:633->640
+  fffffff00a846220 -> fffffff00a88a054  ?                                                           net:+7;size:399->406
+  fffffff00a85a924 -> fffffff00a89e774  ?                                  xnu/bsd/skywalk/nexus/fl net:-5;size:2697->2692
+  fffffff00a877348 -> fffffff00a8bb3b8  ?                                  xnu/bsd/skywalk/nexus/fl net:-22;size:1595->1573
+  fffffff00a878c34 -> fffffff00a8bcc4c  ?                                  xnu/bsd/skywalk/nexus/fl cfg:+1;net:-15;size:1114->1099
+  fffffff00a8835ec -> fffffff00a8c75c0  ?                                  xnu/bsd/skywalk/nexus/ne net:-14;size:142->128
+  fffffff00a8844b4 -> fffffff00a8c8458  ?                                                           net:-6;size:105->99
+  fffffff00a8856b0 -> fffffff00a8c963c  ?                                  xnu/bsd/skywalk/nexus/ne net:-6;size:762->756
+  fffffff00a88890c -> fffffff00a8cc880  ?                                                           net:-25;size:235->210
+  fffffff00a88ea48 -> fffffff00a8d28b4  ?                                  xnu/bsd/skywalk/nexus/ne net:-13;size:195->182
+  fffffff00a88f8a0 -> fffffff00a8d36d8  ?                                  xnu/bsd/skywalk/nexus/ne net:-20;size:212->192
+  fffffff00a891d40 -> fffffff00a8d5ab8  ?                                                           cfg:+1;net:-8;size:458->450
+  fffffff00a898704 -> fffffff00a8dc590  _netif_gso_tcp_segment_mbuf        xnu/bsd/skywalk/nexus/ne net:-22;size:616->594
+  fffffff00a89b0e4 -> fffffff00a8def18  ?                                  xnu/bsd/skywalk/nexus/ne net:-18;size:177->159
+  fffffff00a911bf4 -> fffffff00a955ce4  ?                                                           net:-27;size:68->41
+  fffffff00a911e44 -> fffffff00a955ed0  ?                                                           net:+7;size:40->47
+  fffffff00a914ccc -> fffffff00a958b68  ?                                                           net:+11;size:306->317
+  fffffff00a9161e0 -> fffffff00a95a0ac  ?                                                           net:+5;size:170->175
+  fffffff00a916488 -> fffffff00a95a368  ?                                                           net:+3;size:152->155
+  fffffff00a917a5c -> fffffff00a95b96c  __ZN24IOBufferMemoryDescriptor8Dis                          net:+3;size:61->64
+  fffffff00a9199bc -> fffffff00a95d918  __ZN25IOInterruptDispatchSource9_D                          net:+5;size:271->276
+  fffffff00a91a9e4 -> fffffff00a95e968  __ZN25IODataQueueDispatchSource9_D                          net:+7;size:373->380
+  fffffff00a91cb9c -> fffffff00a960b68  __ZN35IOServiceNotificationDispatc                          net:+4;size:211->215
+  fffffff00a91e0a8 -> fffffff00a962094  __ZN40IOServiceStateNotificationDi                          net:+4;size:182->186
+  fffffff00a91eb78 -> fffffff00a962b74  ?                                                           net:+4;size:90->94
+  fffffff00a91f5b8 -> fffffff00a9635c8  ?                                                           net:+4;size:90->94
+  fffffff00a91fff8 -> fffffff00a96401c  __ZN12IOUserServer9_DispatchEPS_5I                          net:+5;size:132->137
+  fffffff00aa31398 -> fffffff00aa7599c  ?                                                           bound-op:1;net:-59;size:77->18
+  fffffff00aa5bfb0 -> fffffff00aaa0b40  ?                                                           cfg:+2;net:+35;size:152->187
+  fffffff00aa761ec -> fffffff00aabae94  _vm_fault_init                                              net:-9;size:29->20
+  fffffff00aa840b4 -> fffffff00aac8e80  ?                                  tb_codec.c               bound-op:5;net:+5;size:11->16
+
+[written results/scanner_eval_2026-11-10/candidate_matrix.json]
+[written results/scanner_eval_2026-11-10/candidate_matrix.csv]
+EXIT=0

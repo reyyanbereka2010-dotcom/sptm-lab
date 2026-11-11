@@ -11310,3 +11310,38 @@ pools → LIKELY_DATA. `--selftest` asserts the B/BL, PAC, `bti` and literal mas
 No change to the standing verdict: still **no kernel read, no kernel write, no `uid=0`**; this pass is
 static tooling/findings only.
 
+## 286 — A/B delta scanners scored against a labelled ARM64 function corpus (2026-11-10)
+
+Built the first **independently labelled** vulnerable/patched function corpus in the repo and scored the
+A/B delta scanner family against it. Read-only static work. Corpus:
+`results/scanner_eval_2026-11-10/corpus.json` — positives are the exactly-localized in-repo fixes
+(CVE-2026-112477 IOSurface `insert`/`purge`/`purge_virtual`; CVE-2026-112476 `_m_sum16`/`_m_adj_sum16`),
+negatives are 4 byte-identical IOSurface controls (identical under full-immediate folding) plus 3
+changed-but-not-a-fix controls. Harness: `lab/kc/scanner_eval.py`; report:
+`results/scanner_eval_2026-11-10/REPORT.md` (+ `scorecard.md`/`.json`). All scanners re-run fresh; the
+three 112477 pairs and both mbuf pairs were re-disassembled and match the documented deltas.
+
+**Fix localization.** `kext_delta_scan` **2/5** (both mbuf, kernel scope, `+ub`), misses all three
+IOSurface; `blinded_scan`/`guard_store_scan`/`crisp_fixes` **0/5**; `candidate_matrix`/`candidate_triage`
+**2/2 in scope** (core-kernel only); `patch_hunt` ranks the fix kexts at the bottom (IOSurface 221/251,
+kernel 250/251). Cause: **`ANYGUARD` (`kext_delta_scan.py:38`) omits `tbz`/`tbnz`**, so `insert`'s `tbz`
+gate is never emitted; because `blinded_scan`/`guard_store_scan`/`crisp_fixes` all consume its
+guard-gated `cand`, the miss propagates to the whole kext chain (single point of failure). The kext and
+kernel scopes are disjoint by construction — no tool sees both images' fixes.
+
+**Mechanism.** `kext_delta_scan` labels the mbuf pair correctly (`+ub`). `candidate_matrix` **misses
+both** — `_m_sum16`→`codegen`, `_m_adj_sum16`→`unknown` — because `bounds` (`candidate_matrix.py:196`)
+needs an *added* bound mnemonic, and the fix *replaces* `cmp wN,wM` with `cmp xN,xM,uxtw` (count
+unchanged), incrementing only `CFG` (`b.hi`). `candidate_triage` attributes the right CVE
+(`CVE-2026-112476`) with correct prose but leaves `verdict=deprioritized`, `klass=codegen/unknown`.
+
+**FP/FN.** No scanner flagged an identical control. The one recurring FP is the `ipc_port_request_table`
+guard (`+ub` in `kext_delta_scan`; `bounds` in `candidate_matrix`); `candidate_triage` is the only layer
+that marks it non-attributable. Four defects recorded (not fixed — tools are user work): the `ANYGUARD`
+omission; the `candidate_matrix` `bounds` blind spot; and **`candidate_triage.py:53-54` is missing
+`lab/` on `sys.path`**, so it fails clean from the repo root (needs `PYTHONPATH=lab`); `patch_hunt` still
+uses address-fragile `canon_insns` instead of `semdiff`.
+
+With 5 positives / 7 negatives these are per-function observations, not a detection rate. Standing
+verdict unchanged: **no kernel read, no kernel write, no `uid=0`**.
+

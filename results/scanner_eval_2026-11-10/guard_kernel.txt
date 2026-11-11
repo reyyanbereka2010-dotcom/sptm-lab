@@ -1,0 +1,12 @@
+=== 3 added-guard -> register-indexed-store signatures ===
+
+[com.apple.kernel] A 0xfffffff00a7a4984 -> B 0xfffffff00a7e8424  ratio=0.793  guard@0xfffffff00a7e8590: b.eq #0xA
+    idx_stores=['str x0, [x19, x8]']
+    other_stores=['str x9, [x0, #0x18]']
+
+[com.apple.kernel] A 0xfffffff00a7a4984 -> B 0xfffffff00a7e8424  ratio=0.793  guard@0xfffffff00a7e859c: b.ne #0xA
+    idx_stores=['str x0, [x19, x8]']
+    other_stores=['str x9, [x0, #0x18]']
+
+[com.apple.kernel] A 0xfffffff00a33f0c8 -> B 0xfffffff00a37fd68  ratio=0.646  guard@0xfffffff00a3812cc: cbnz x21, #0xA
+    idx_stores=['str x11, [x10, x9, lsl #3]']

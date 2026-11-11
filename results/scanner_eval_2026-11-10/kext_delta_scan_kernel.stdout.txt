@@ -1,0 +1,297 @@
+kexts common: 1 (loaded in 0.0s)
+  com.apple.kernel                                                     fnsA=20799 fnsB=20824 cand=497 +ub=1065 (13.0s)
+wrote results/scanner_eval_2026-11-10/kext_delta_scan_kernel.json
+
+=== 79 candidate functions with newly-added unsigned bounds ===
+
+com.apple.kernel  A 0xfffffff00a90f35c -> B 0xfffffff00a953164  +ub=26 ratio=0.617 nA=1741 nB=1577
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a50ba38 -> B 0xfffffff00a54cd7c  +ub=13 ratio=0.631 nA=2265 nB=2332
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a866d7c -> B 0xfffffff00a8aacac  +ub=13 ratio=0.846 nA=1737 nB=1817
+    + b.hi #0xA
+    + b.ls #0xA
+    + b.lo #0xA
+    + b.ls #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a49b574 -> B 0xfffffff00a4dc684  +ub=9 ratio=0.72 nA=959 nB=981
+    + b.hi #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a20b788 -> B 0xfffffff00a24b754  +ub=9 ratio=0.74 nA=937 nB=950
+    + b.hs #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a887374 -> B 0xfffffff00a8cb2e8  +ub=9 ratio=0.799 nA=1310 nB=1310
+    + b.hs #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a6ca574 -> B 0xfffffff00a70d518  +ub=6 ratio=0.649 nA=583 nB=711
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.ls #0xA
+    + b.ls #0xA
+    + b.ls #0xA
+    + b.ls #0xA
+
+com.apple.kernel  A 0xfffffff00a33587c -> B 0xfffffff00a376390  +ub=6 ratio=0.698 nA=2036 nB=2152
+    + b.hs #0xA
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a914ccc -> B 0xfffffff00a958b68  +ub=6 ratio=0.735 nA=306 nB=317
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a5be4a8 -> B 0xfffffff00a601098  +ub=6 ratio=0.752 nA=714 nB=716
+    + b.ls #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a33f0c8 -> B 0xfffffff00a37fd68  +ub=5 ratio=0.646 nA=2089 nB=2024
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.ls #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a549408 -> B 0xfffffff00a58adac  +ub=5 ratio=0.69 nA=513 nB=542
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.ls #0xA
+    + b.lo #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a4baeac -> B 0xfffffff00a4fbe90  +ub=5 ratio=0.875 nA=171 nB=188
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.ls #0xA
+    + b.hi #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a55a934 -> B 0xfffffff00a59c418  +ub=4 ratio=0.845 nA=506 nB=559
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a835088 -> B 0xfffffff00a878eb8  +ub=4 ratio=0.885 nA=274 nB=275
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a3aa454 -> B 0xfffffff00a3eb054  +ub=3 ratio=0.635 nA=1541 nB=1549
+    + b.ls #0xA
+    + b.lo #0xA
+    + b.ls #0xA
+
+com.apple.kernel  A 0xfffffff00a550638 -> B 0xfffffff00a592050  +ub=3 ratio=0.684 nA=1194 nB=1214
+    + b.hs #0xA
+    + b.lo #0xA
+    + b.ls #0xA
+
+com.apple.kernel  A 0xfffffff00a63a1ac -> B 0xfffffff00a67ce64  +ub=3 ratio=0.729 nA=252 nB=269
+    + b.hs #0xA
+    + b.hs #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a5749e0 -> B 0xfffffff00a5b6778  +ub=3 ratio=0.784 nA=766 nB=798
+    + b.ls #0xA
+    + b.ls #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a91a9e4 -> B 0xfffffff00a95e968  +ub=3 ratio=0.789 nA=373 nB=380
+    + b.lo #0xA
+    + b.lo #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a67e3a0 -> B 0xfffffff00a6c0ed4  +ub=3 ratio=0.791 nA=601 nB=479
+    + b.hi #0xA
+    + b.hs #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a81fbf0 -> B 0xfffffff00a863850  +ub=3 ratio=0.828 nA=951 nB=1067
+    + b.lo #0xA
+    + b.ls #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a512db8 -> B 0xfffffff00a55417c  +ub=3 ratio=0.862 nA=1846 nB=1872
+    + b.lo #0xA
+    + b.hi #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a7b9148 -> B 0xfffffff00a7fcc04  +ub=3 ratio=0.869 nA=147 nB=150
+    + b.hi #0xA
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a674994 -> B 0xfffffff00a6b75a4  +ub=3 ratio=0.898 nA=315 nB=315
+    + b.hs #0xA
+    + b.hs #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a7d5098 -> B 0xfffffff00a818bbc  +ub=2 ratio=0.639 nA=67 nB=77
+    + b.hs #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a877348 -> B 0xfffffff00a8bb3b8  +ub=2 ratio=0.667 nA=1595 nB=1573
+    + b.hs #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00aa7a7ec -> B 0xfffffff00aabf4e4  +ub=2 ratio=0.722 nA=515 nB=568
+    + b.lo #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a23d018 -> B 0xfffffff00a27d270  +ub=2 ratio=0.751 nA=203 nB=218
+    + b.ls #0xA
+    + b.ls #0xA
+
+com.apple.kernel  A 0xfffffff00a2ff1dc -> B 0xfffffff00a33f968  +ub=2 ratio=0.78 nA=219 nB=250
+    + b.hi #0xA
+    + b.ls #0xA
+
+com.apple.kernel  A 0xfffffff00a677e50 -> B 0xfffffff00a6baa60  +ub=2 ratio=0.795 nA=214 nB=181
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a549034 -> B 0xfffffff00a58a988  +ub=2 ratio=0.805 nA=152 nB=166
+    + b.hs #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a6912dc -> B 0xfffffff00a6d3d30  +ub=2 ratio=0.822 nA=3133 nB=3177
+    + b.hs #0xA
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a68ded0 -> B 0xfffffff00a6d09b4  +ub=2 ratio=0.883 nA=1879 nB=1847
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a2fe098 -> B 0xfffffff00a33e81c  +ub=2 ratio=0.89 nA=904 nB=906
+    + b.hi #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a5bb958 -> B 0xfffffff00a5fe4c4  +ub=2 ratio=0.905 nA=656 nB=654
+    + b.hi #0xA
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a5f7e1c -> B 0xfffffff00a63aae8  +ub=2 ratio=0.94 nA=6704 nB=6704
+    + b.ls #0xA
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a7a74d4 -> B 0xfffffff00a7eaf94  +ub=1 ratio=0.613 nA=65 nB=72
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a582484 -> B 0xfffffff00a5c4280  +ub=1 ratio=0.634 nA=79 nB=104
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a239100 -> B 0xfffffff00a2793dc  +ub=1 ratio=0.643 nA=75 nB=93
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a52d904 -> B 0xfffffff00a56f094  +ub=1 ratio=0.667 nA=492 nB=557
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a573164 -> B 0xfffffff00a5b4f10  +ub=1 ratio=0.672 nA=608 nB=609
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a5726ac -> B 0xfffffff00a5b4428  +ub=1 ratio=0.673 nA=686 nB=698
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a2f8c00 -> B 0xfffffff00a339330  +ub=1 ratio=0.678 nA=2440 nB=2203
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a63df8c -> B 0xfffffff00a680cd0  +ub=1 ratio=0.68 nA=298 nB=314
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a77fe18 -> B 0xfffffff00a7c34e8  +ub=1 ratio=0.704 nA=24 nB=30
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a91bb1c -> B 0xfffffff00a95fac8  +ub=1 ratio=0.713 nA=43 nB=44
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a91bbc8 -> B 0xfffffff00a95fb78  +ub=1 ratio=0.713 nA=43 nB=44
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a91bc74 -> B 0xfffffff00a95fc28  +ub=1 ratio=0.713 nA=43 nB=44
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a8065a4 -> B 0xfffffff00a84a170  +ub=1 ratio=0.716 nA=76 nB=86
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a549294 -> B 0xfffffff00a58ac20  +ub=1 ratio=0.719 nA=93 nB=99
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a203b20 -> B 0xfffffff00a243b60  +ub=1 ratio=0.736 nA=79 nB=84
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a31dc98 -> B 0xfffffff00a35e5c0  +ub=1 ratio=0.74 nA=47 nB=53
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a4d1154 -> B 0xfffffff00a5123d0  +ub=1 ratio=0.75 nA=956 nB=966
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a4647d8 -> B 0xfffffff00a4a58bc  +ub=1 ratio=0.755 nA=186 nB=230
+    + b.lo #0xA
+
+com.apple.kernel  A 0xfffffff00a5b2648 -> B 0xfffffff00a5f4a4c  +ub=1 ratio=0.767 nA=205 nB=220
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a6abe40 -> B 0xfffffff00a6eebd8  +ub=1 ratio=0.767 nA=209 nB=224
+    + b.hs #0xA
+
+com.apple.kernel  A 0xfffffff00a88924c -> B 0xfffffff00a8cd15c  +ub=1 ratio=0.768 nA=742 nB=701
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00a214eac -> B 0xfffffff00a254ed4  +ub=1 ratio=0.78 nA=78 nB=99
+    + b.hi #0xA
+
+com.apple.kernel  A 0xfffffff00aa78938 -> B 0xfffffff00aabd594  +ub=1 ratio=0.781 nA=547 nB=544
+    + b.lo #0xA

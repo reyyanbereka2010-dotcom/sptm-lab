@@ -1,0 +1,305 @@
+{
+ "corpus": "/path/to/sptm-lab/results/scanner_eval_2026-11-10/corpus.json",
+ "positives": [
+  "ios-insert-112477",
+  "ios-purge-112477",
+  "ios-purge_virtual-112477",
+  "kern-msum16-112476",
+  "kern-madjsum16-112476"
+ ],
+ "negatives_identical": [
+  "ios-remove-ctrl",
+  "ios-flagset-ctrl",
+  "ios-dtor-ctrl",
+  "ios-porttable_helper-ctrl"
+ ],
+ "negatives_changed_nonfix": [
+  "kern-ipc-reqtable-ctrl",
+  "kern-codegen-ctrl-1",
+  "kern-codegen-ctrl-2"
+ ],
+ "scorecard": {
+  "kext_delta_scan": {
+   "scope": "all",
+   "positives_applicable": 5,
+   "positives_localized": [
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "positives_missed": [
+    "ios-insert-112477",
+    "ios-purge-112477",
+    "ios-purge_virtual-112477"
+   ],
+   "mechanism_correct": 2,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [
+    "kern-ipc-reqtable-ctrl"
+   ],
+   "changed_nonfix_localized": [
+    "kern-ipc-reqtable-ctrl",
+    "kern-codegen-ctrl-2"
+   ]
+  },
+  "blinded_scan": {
+   "scope": "all",
+   "positives_applicable": 5,
+   "positives_localized": [],
+   "positives_missed": [
+    "ios-insert-112477",
+    "ios-purge-112477",
+    "ios-purge_virtual-112477",
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "mechanism_correct": 0,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [],
+   "changed_nonfix_localized": []
+  },
+  "guard_store_scan": {
+   "scope": "all",
+   "positives_applicable": 5,
+   "positives_localized": [],
+   "positives_missed": [
+    "ios-insert-112477",
+    "ios-purge-112477",
+    "ios-purge_virtual-112477",
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "mechanism_correct": 0,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [],
+   "changed_nonfix_localized": []
+  },
+  "crisp_fixes": {
+   "scope": "all",
+   "positives_applicable": 5,
+   "positives_localized": [],
+   "positives_missed": [
+    "ios-insert-112477",
+    "ios-purge-112477",
+    "ios-purge_virtual-112477",
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "mechanism_correct": 0,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [],
+   "changed_nonfix_localized": []
+  },
+  "candidate_matrix": {
+   "scope": "kernel",
+   "positives_applicable": 2,
+   "positives_localized": [
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "positives_missed": [],
+   "mechanism_correct": 0,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [
+    "kern-ipc-reqtable-ctrl"
+   ],
+   "changed_nonfix_localized": [
+    "kern-ipc-reqtable-ctrl",
+    "kern-codegen-ctrl-1",
+    "kern-codegen-ctrl-2"
+   ]
+  },
+  "candidate_triage": {
+   "scope": "kernel",
+   "positives_applicable": 2,
+   "positives_localized": [
+    "kern-msum16-112476",
+    "kern-madjsum16-112476"
+   ],
+   "positives_missed": [],
+   "mechanism_correct": 0,
+   "fp_identical_flagged_fix": [],
+   "fp_identical_localized": [],
+   "fp_changed_nonfix_flagged_fix": [],
+   "changed_nonfix_localized": [
+    "kern-ipc-reqtable-ctrl",
+    "kern-codegen-ctrl-1",
+    "kern-codegen-ctrl-2"
+   ]
+  }
+ },
+ "detail": [
+  {
+   "id": "ios-insert-112477",
+   "label": "fix",
+   "expected_mechanism": "lifetime",
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "ios-purge-112477",
+   "label": "fix",
+   "expected_mechanism": "lifetime",
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "ios-purge_virtual-112477",
+   "label": "fix",
+   "expected_mechanism": "lifetime",
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "kern-msum16-112476",
+   "label": "fix",
+   "expected_mechanism": "bounds",
+   "tools": {
+    "kext_delta_scan": "LOC(F) ok(bounds)",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "LOC(c) miss(codegen vs bounds)",
+    "candidate_triage": "LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476",
+    "patch_hunt": "rank250/251 chg11276 sim0.19"
+   }
+  },
+  {
+   "id": "kern-madjsum16-112476",
+   "label": "fix",
+   "expected_mechanism": "bounds",
+   "tools": {
+    "kext_delta_scan": "LOC(F) ok(bounds)",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "LOC(c) miss(unknown vs bounds)",
+    "candidate_triage": "LOC(c) klass=deprioritized/v=deprioritized/attr=CVE-2026-112476",
+    "patch_hunt": "rank250/251 chg11276 sim0.19"
+   }
+  },
+  {
+   "id": "ios-remove-ctrl",
+   "label": "negative-identical",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "ios-flagset-ctrl",
+   "label": "negative-identical",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "ios-dtor-ctrl",
+   "label": "negative-identical",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "ios-porttable_helper-ctrl",
+   "label": "negative-identical",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "\u00b7",
+    "candidate_triage": "\u00b7",
+    "patch_hunt": "rank221/251 chg2370 sim0.11"
+   }
+  },
+  {
+   "id": "kern-ipc-reqtable-ctrl",
+   "label": "negative-unrelated-changed",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "LOC(F)",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "LOC(F)",
+    "candidate_triage": "LOC(c)",
+    "patch_hunt": "rank250/251 chg11276 sim0.19"
+   }
+  },
+  {
+   "id": "kern-codegen-ctrl-1",
+   "label": "negative-unrelated-changed",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "\u2014",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "LOC(c)",
+    "candidate_triage": "LOC(c)",
+    "patch_hunt": "rank250/251 chg11276 sim0.19"
+   }
+  },
+  {
+   "id": "kern-codegen-ctrl-2",
+   "label": "negative-unrelated-changed",
+   "expected_mechanism": null,
+   "tools": {
+    "kext_delta_scan": "LOC(c)",
+    "blinded_scan": "\u2014",
+    "guard_store_scan": "\u2014",
+    "crisp_fixes": "\u2014",
+    "candidate_matrix": "LOC(c)",
+    "candidate_triage": "LOC(c)",
+    "patch_hunt": "rank250/251 chg11276 sim0.19"
+   }
+  }
+ ]
+}
