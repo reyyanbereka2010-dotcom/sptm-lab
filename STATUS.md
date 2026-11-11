@@ -12615,3 +12615,24 @@ Because `sh` re-reads a running script command-by-command, the old pid 45187 (st
 was stopped and relaunched on a consistent copy: pid **60387**, 480m from 05:08 → until ~13:08. `test_scanner_tooling`
 80 tests green. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); no new on-device
 evidence, standing verdict unchanged.
+
+**§291.58 — kernel-read entry points are fail-closed (negative audit).**
+Audited the two host-side "kernel read" entry points, since a false positive there would be the single most damaging
+tooling defect.
+
+- `lab/kread_probe.py`: fail-closed top to bottom. `connect`/`open` failure → exit 1; `run_stage_b` failure → exit 2;
+  `open_call_gate` failure → exit 3 with `[O] app helper returns 0xe0000002 for queryLayout/txmHandoff — not a kernel
+  stub`; and any `KernelRWUnavailable` on the read chain → exit 4 with `[O] raw SPTM replies remain status-only and
+  were not reported as qwords`. Success (exit 0) is only reachable through a real `KernelRWBackend` that the repo does
+  not ship. No path prints a wire status as a qword; no change.
+- `cmdKRWPrep.leakStage` (`JBApp/SSHServer.swift:1107`): deletes prior `chunked-produce0-one_r*.bin` captures first
+  (so a positive cannot be inherited from an earlier run), then requires a value that is non-zero, kernel-shaped
+  (`>= 0xffff_0000_0000_0000`), and byte-identical at the same offset across *every* sample before counting it. It
+  labels the result `candidate only; still no arbitrary kernel read`. The logic matches the tool's own claim; no
+  change.
+
+Both are the right shape: evidence-gated, and honest that a candidate is not a primitive. Device still physically
+absent (`Device State: unavailable`, `Last Connection 02:03:00`, Apple-USB count 0). Watcher pid 60387 polling
+(480m from 05:08 → ~13:08). All five local suites green (`test_scanner_tooling`,
+`test_spby_remote`, `test_kernel_rw_boundary`, `test_ipc_idx_consumers`, `test_exploit_core`); standing verdict
+unchanged.
