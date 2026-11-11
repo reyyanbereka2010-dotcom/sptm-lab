@@ -13267,3 +13267,30 @@ Device still absent, so no on-device step. Re-ran the read-only host checks that
   so the battery will test current sources.
 
 No defect found in this pass; nothing changed. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.84 — the untracked offset-consuming long-shot drivers audited (negative audit result) [N].**
+
+The `offsets_27.0.1.json` consumer sweep (background job) also surfaced two drivers that are not part of the battery and had not been
+read: `lab/run_autonomous_root_5h.sh` and `lab/run_root_only_loop.sh` (both untracked local scratch), plus the read probe
+`lab/kread_probe.py`. Read all three:
+
+- **`kread_probe.py` is fail-closed.** It drives `SPTMBypass.kread64` / `.current_proc_or_ucred`, both of which route through
+  `_require_kernel_rw()` and raise `KernelRWUnavailable` when no `rw_backend` is attached (`sptm_jb.py:528-571`); the probe catches it
+  and returns 4 with "raw SPTM replies remain status-only and were not reported as qwords". `KernelElevator.elevate()` likewise raises
+  up front (`sptm_jb.py:627-631`). So neither the probe nor the host elevator can promote a wire status to a kread — consistent with
+  `krwprep`'s `kread/kwrite backend: NONE` gate. No defect.
+- **The two loops detect root from the helper's own `id`, not the adjudicator — but without a false-positive path.** Both use
+  `spby_remote.py … run "id" | grep -q 'uid=0'`. `cmdID` (`SSHServer.swift:1020-1027`) prints exactly
+  `uid=<n>(<name>) euid=<n>(<name>) gid=<n>(<name>)`, so on the real non-root device the line is `uid=501(mobile) euid=501(mobile)
+  gid=501(mobile)` — no `uid=0` substring (type. `euid=0` would match, but only occurs when already root). Transport failures
+  (`ssh: command timed out`, KEX reset) contain no `uid=0`, so a dead link is a false *negative*, never a false ROOT. Verified the
+  three shapes directly.
+- **They comply with the `--timeout` invariant.** `ShellDriverTimeoutTests.test_no_driver_passes_timeout_as_a_positional` globs
+  `lab/*.sh` (so it covers both) and is green: `run_autonomous_root_5h.sh`'s `remote()` puts `--timeout "${2:-120}"` before `run`, and
+  `run_root_only_loop.sh` passes `--timeout 240 run "…"`.
+
+The one deviation from convention — these loops *log* `*** ROOT uid=0 ***` from a raw grep rather than a `battery_verdict.py` HIT — is a
+citation-scope concern in untracked local scratch, not a detection bug, and they are not the battery. No change made (avoiding churn on
+files outside version control).
+
+Device still absent; standing verdict unchanged: no kernel read, no kernel write, no uid 0.
