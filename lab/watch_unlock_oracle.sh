@@ -120,49 +120,42 @@ log "post-install SSH ready=$ready2"
   run_cmd "uid0"
   echo "--- ipc1race 20 4 (CVE-2026-112507 request-table campaign) ---"
   run_cmd "ipc1race 20 4"
-  echo "--- iosclirace secs=12 churn=2 storm=4 sel17=24 (CVE-2026-112477 IOSurface UAF) ---"
-  run_cmd "iosclirace secs=12 churn=2 storm=4 sel17=24"
-  # The sel17 branch's stormers only create/lookup surfaces; they never drive the
-  # notify path the teardown finding names as the stale-node consumer
-  # (notify-all-walk -> consume-B -> worker 0x9c66018). Run the private notify
-  # probe immediately after the churn so any registration node that survived the
-  # close is walked while it is still in the shared ctx list. Bounded
-  # (rounds<=256, workers<=4), self-contained, public IOSurface API only. A clean
-  # result is NOT a negative: nothing proves this reaches the exact stale node.
-  echo "--- iosnotify rounds=64 spray=48 workers=2 (drive notify walk over surviving stale nodes) ---"
-  run_cmd "iosnotify rounds=64 spray=48 workers=2"
-  # New tooling arm: `ave ntl-exact` (`ntlExactSetterReadback`) is the untested
-  # standalone command — it is `ave ntl` plus a VTSessionCopyProperty readback
-  # of NumberOfTemporalLayers, over the same session-per-rung lifecycle and the
-  # same below-threshold values [1,7,13,15] that the safe `ave ntl` ladder
-  # already ran on-device without panic. Kept last so the two CVE arms above
-  # are recorded first. (`tsync` already has a 2026-11-08 live result;
-  # `sbxread` needs a caller-supplied sandbox-extension token, so neither is
-  # runnable standalone here.)
-  echo "--- iosclirace double (both teardowns pass the late [+0xf0] gate; 112477 marker) ---"
-  run_cmd "iosclirace secs=8 churn=2 storm=2 double"
+  # `ave ntl-exact` (`ntlExactSetterReadback`) is `ave ntl` plus a
+  # VTSessionCopyProperty readback of NumberOfTemporalLayers, over the same
+  # session-per-rung lifecycle and the same below-threshold values [1,7,13,15]
+  # that the safe `ave ntl` ladder already ran on-device without panic.
   echo "--- ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value) ---"
   run_cmd "ave ntl-exact"
-  # New tooling arm: the two CVE-2026-84495 lifetime probes target the only two
-  # 24A446 functions that survived the static candidate matrix as `plausible`
+  # The two CVE-2026-84495 lifetime probes target the only two 24A446 functions
+  # that survived the static candidate matrix as `plausible`
   # (H1 `_ipc_port_dnnotify` [0xfffffff00a215e24,0xfffffff00a215f18),
   #  H2 `IOSKMapper::free`   [0xfffffff00aa064c4,0xfffffff00aa065fc)).
   # Their oracle is a *kernel panic*, not a return code: a hit reboots the phone
   # and drops a `.ips` that `lab/classify_84495_crash.py` maps into a candidate
-  # range. Run them LAST so the deterministic CVE arms above are already logged
-  # if a hit panics the device mid-battery. A clean `survived=yes` is a negative,
-  # not proof the bug is absent. Durations bounded well below the code defaults.
+  # range. A clean `survived=yes` is a negative, not proof the bug is absent.
   echo "--- dnnotify 20 4 (CVE-2026-84495 H1 ipc_port_dnnotify request-table walk) ---"
   run_cmd "dnnotify 20 4"
   echo "--- iokmap 20 4 (CVE-2026-84495 H2 IOSKMapper::free teardown race) ---"
   run_cmd "iokmap 20 4"
   # The 112611 arm runs the CoreGraphics Type-5 OOB-write chain end to end and is
   # the in-situ test for the fake-page verifier fix (commit 4bf69e1): it must now
-  # report bytes_changed=0 unless CG actually wrote the page. It is single-shot
-  # and can fault the helper process, so it is LAST — after the panic-prone 84495
-  # probes — and a missing result here costs nothing already logged above.
+  # report bytes_changed=0 unless CG actually wrote the page. Single-shot and it
+  # can fault the helper process, so it comes before the two 112477 arms below.
   echo "--- 112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ) ---"
   run_cmd "112611"
+  # --- closed-path arms, deliberately last -------------------------------------
+  # CVE-2026-112477 is settled as a deterministic kernel-panic invariant, not an
+  # R/W primitive: results/iosurface_notify_lifetime_verdict_2026-11-10.md shows
+  # teardown never purges root+0x188, the later walk is guaranteed, and both
+  # callback sinks are PAC-hardened (autda/xpacd against the slot address) or
+  # write a non-attacker per-CPU token. That document's own instruction is not to
+  # spend device reboots on it. It is kept only because the arms were already in
+  # the campaign, and moved behind every arm that can still produce a new fact:
+  # a panic here (which is the expected outcome) now costs nothing above.
+  echo "--- iosclirace secs=12 churn=2 storm=4 sel17=24 (CVE-2026-112477; closed DoS) ---"
+  run_cmd "iosclirace secs=12 churn=2 storm=4 sel17=24"
+  echo "--- iosclirace secs=8 churn=2 storm=2 double (112477 late-gate double close; closed DoS) ---"
+  run_cmd "iosclirace secs=8 churn=2 storm=2 double"
 } >> "$LOG" 2>&1
 
 # Reduce the run to per-arm labels. Only a HIT line may be cited as a primitive;

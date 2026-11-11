@@ -749,13 +749,12 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
         ("portcount", "run_cmd \"portcount\""),
         ("uid0", "run_cmd \"uid0\""),
         ("ipc1race", "run_cmd \"ipc1race 20 4\""),
-        ("iosclirace", "run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
-        ("iosnotify", "run_cmd \"iosnotify rounds=64 spray=48 workers=2\""),
-        ("iosclirace-double", "run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
         ("ave-ntl-exact", "run_cmd \"ave ntl-exact\""),
         ("dnnotify", "run_cmd \"dnnotify 20 4\""),
         ("iokmap", "run_cmd \"iokmap 20 4\""),
         ("112611", "run_cmd \"112611\""),
+        ("iosclirace", "run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
+        ("iosclirace-double", "run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
     ]
 
     def test_battery_keeps_every_required_arm(self):
@@ -765,23 +764,24 @@ class WatcherBatteryCoverageTests(unittest.TestCase):
                 self.assertIn(literal, text)
 
     def test_84495_probes_run_last(self):
-        # A hit panics/reboots the phone, so the two lifetime probes must be the
-        # final arms or a panic would cost the deterministic CVE arms' output.
+        # A hit panics/reboots the phone, so the arms whose results we still need
+        # must precede the panic-prone ones, and the closed-path 112477 DoS arms
+        # (see results/iosurface_notify_lifetime_verdict_2026-11-10.md) must be
+        # last of all so their expected panic costs nothing.
         text = self.SCRIPT.read_text()
         self.assertLess(text.index("run_cmd \"uid0\""),
                         text.index("run_cmd \"ipc1race 20 4\""))
-        self.assertLess(text.index("run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
-                        text.index("run_cmd \"iosnotify rounds=64 spray=48 workers=2\""))
-        self.assertLess(text.index("run_cmd \"iosnotify rounds=64 spray=48 workers=2\""),
-                        text.index("run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""))
         self.assertLess(text.index("run_cmd \"ave ntl-exact\""),
-                        text.index("run_cmd \"dnnotify 20 4\""))
-        self.assertLess(text.index("run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""),
                         text.index("run_cmd \"dnnotify 20 4\""))
         self.assertLess(text.index("run_cmd \"dnnotify 20 4\""),
                         text.index("run_cmd \"iokmap 20 4\""))
         self.assertLess(text.index("run_cmd \"iokmap 20 4\""),
                         text.index("run_cmd \"112611\""))
+        self.assertLess(text.index("run_cmd \"112611\""),
+                        text.index("run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""))
+        self.assertLess(text.index("run_cmd \"iosclirace secs=12 churn=2 storm=4 sel17=24\""),
+                        text.index("run_cmd \"iosclirace secs=8 churn=2 storm=2 double\""))
+        self.assertNotIn("iosnotify", text)
 
     def test_readiness_gate_rejects_transport_failures(self):
         # probe_ok() decides when the battery is safe to fire. A hung forwarder
