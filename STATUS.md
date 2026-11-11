@@ -12362,3 +12362,29 @@ answering `id`, which is the right signal — but `probe_ok()` only rejected res
   edit cannot silently narrow the gate back.
 
 Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187). `test_scanner_tooling` now 61 tests, green.
+
+**§291.47 — the 112477 battery arm exercised only one of the two teardown triggers [O, COVERAGE FIXED].**
+`cmdIOSCliRace` implements two distinct triggers for the 24A446 teardown-ordering defect:
+
+- `sel17=N` — async sel-17 registrations hammered on `conn` while a **single** `ioClose` tears it down; the win is a
+  late registration surviving into the shared ctx list (`ctx+0x188`) that the next surface op dereferences after
+  the client is freed. This is the path that could yield a UAF.
+- `double` — two `IOServiceClose` calls raced on the *same* `conn` per cycle, so both teardowns can pass the late
+  `[+0xf0]` gate clear and both run op A; the not-found panic is the designed failure marker. Ignored whenever
+  `sel17 > 0` (the two branches are exclusive: `if doubleClose { doubleRacingClose } else { ioClose }`).
+
+The battery ran only `iosclirace secs=12 churn=2 storm=4 sel17=24`, so the second trigger was never exercised
+on-device. Added `iosclirace secs=8 churn=2 storm=2 double` (commit `5918b26`) ahead of the AVE/84495 arms — it is
+bounded at 8s, uses public IOKit lifecycle calls, and its only persistent effect is the designed reboot. Also pinned
+in `WatcherBatteryCoverageTests.REQUIRED_ARMS` plus an ordering assertion (double arm before the panic-prone
+84495 probes).
+
+**Latent, recorded, not changed:** in the sel17 branch the `stop` flag is an `UnsafeMutablePointer<Bool>` allocated
+per cycle, set, then `grp.wait(timeout: .now() + 2)` and `stop.deallocate()`. If a worker were still blocked inside
+`IOConnectCallAsyncMethod` past 2s, the deallocate is a use-after-free of our own flag. It cannot fabricate a kernel
+hit — a userspace UAF would kill the app, not panic the kernel, and `classify_84495_crash.py` would show no kernel
+panic — so the only exposure is an app crash aborting the tail of the battery. The closed-connection calls return
+`0xe00002bc` promptly, so the window is not reachable in practice; changing the lifetime would add churn without
+changing a reported result.
+
+Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187). `test_scanner_tooling` 61 tests, green.
