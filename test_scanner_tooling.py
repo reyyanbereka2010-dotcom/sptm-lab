@@ -1055,9 +1055,12 @@ class ClassifierHitPathTests(unittest.TestCase):
         text = (
             '{"bug_type":"210","os_version":"iPhone OS 27.0.1 (24A446)",'
             '"timestamp":"t"}\n{\n'
-            '  "panicString" : "panic(cpu 0 caller 0x%x): cb\\n'
-            'KernelCache slide: 0x%x\\nKernelCache base: 0x%x\\n'
-            'at pc 0x%x\\ncaller 0x%x\\n",\n'
+            # Real newlines, not literal `\\n`: `RE_PC`/`RE_CALLER` anchor on `\b`,
+            # so a preceding 'n' would suppress the match and silently move these
+            # addresses onto a different role.
+            '  "panicString" : "panic(cpu 0 caller 0x%x): cb\n'
+            'KernelCache slide: 0x%x\nKernelCache base: 0x%x\n'
+            'at pc 0x%x\ncaller 0x%x\n",\n'
             '  "product" : "iPhone14,6"\n}\n'
             % (rt, self.SLIDE, static_pc, rt, rt))
         with tempfile.TemporaryDirectory() as td:
@@ -1084,6 +1087,31 @@ class ClassifierHitPathTests(unittest.TestCase):
     def test_112477_null_lock_frame(self):
         rec = self._classify(0xFFFFFFF00A24A014)
         self.assertEqual(rec["verdict"], "112477-class")
+
+    def test_112477_lck_only_in_backtrace_is_not_112477(self):
+        # `112477-null-lock` is the *generic* `lck_mtx_lock` function. Matched on a
+        # non-PC frame it would re-label any DART/GPU panic that merely holds a
+        # mutex; only the faulting PC is a 112477 marker (the real 11-07 panic had
+        # lck_mtx_lock as its pc). A panic whose pc is elsewhere and whose only
+        # backtrace hit is lck_mtx_lock must read no-candidate-range.
+        import tempfile
+        m = _load("classify_84495_crash")
+        pc = 0xFFFFFFF00AA7B358           # core text, not a candidate range
+        lr = 0xFFFFFFF00A24A014           # lck_mtx_lock, non-PC frame only
+        text = (
+            '{"bug_type":"210","os_version":"iPhone OS 27.0.1 (24A446)",'
+            '"timestamp":"t"}\n{\n'
+            '  "panicString" : "panic(cpu 0 caller 0x%x): cb\n'
+            'KernelCache slide: 0x%x\nKernelCache base: 0x%x\n'
+            'at pc 0x%x\ncaller 0x%x\nlr: 0x%x\n",\n'
+            '  "product" : "iPhone14,6"\n}\n'
+            % (pc + self.SLIDE, self.SLIDE, pc, pc + self.SLIDE,
+               pc + self.SLIDE, lr + self.SLIDE))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "dart.ips"
+            p.write_text(text)
+            rec = m.classify_file(self.INDEX, str(p))
+        self.assertEqual(rec["verdict"], "no-candidate-range")
 
     def test_outside_core_text_is_not_a_hit(self):
         rec = self._classify(0xFFFFFFF001000000)
