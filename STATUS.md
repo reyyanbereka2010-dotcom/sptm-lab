@@ -12841,3 +12841,13 @@ being misread as ERROR ("did not run to completion")?
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.68 — end-to-end adjudicator check against the real watcher headers; install-stale gate and 112507-band match are non-defects [N].**
+Three follow-ups from the §291.65/§291.67 changes, all negative:
+
+- **The new `race` arm cannot read as a false MISSING.** `expected_arms` derives arm strings from the watcher's `run_cmd "…"` lines (bare strings, e.g. `race 8 2 noCopyDrain 16 384`), while the section headers carry parenthetical suffixes (`--- race 8 2 noCopyDrain 16 384 (§4C/§4D/§4E …) ---`). Matching is `label.startswith(arm)`, so the suffix is tolerated. Built a synthetic log from the **exact 12 `echo "--- … ---"` headers** the watcher writes with clean bodies and adjudicated against the live watcher: **`missing=0`, no `ERROR`**, verdict `no primitive marker; standing verdict stands`; the `race` section reads `NEGATIVE (§4E: no hits yet)`. The only two `NO-VERDICT` rows are `uid0` and `ave ntl-exact` — the result-neutral ones already recorded in §291.64.
+- **The stale-bundle warning is advisory by design, not a broken gate.** The watcher logs `WARNING: bundle is STALE vs sources` and then installs and runs anyway (commit 92bb6a9), because the watcher's entire purpose is to not lose an unlock window; the explicit rebuild lives in `lab/install_spby.sh` (`xcodebuild … build`). This is only a risk for **helper-side (`JBApp/`) changes**, and there are none pending: the newest `JBApp/*.{swift,c,h}` is older than the 04:48 bundle exe (`find JBApp -newer $APP_EXE` is empty), so the next battery run tests current sources. My §291.65/§291.67 changes are host-side (`lab/`), so no rebuild is required. Recorded, no change.
+- **The classifier's `112507-band` any-frame match is low-risk.** Unlike the generic `lck_mtx_lock` range (which §291.66 restricted to the faulting PC), the `112507-band` is the union of four *specific* `ipc_port_request_{cancel,type,sparm,alloc}` functions — a DART/GPU panic does not transit the IPC request-table code, so a frame hit there is meaningful signal, not background noise. Left as-is; tightening it would be result-neutral churn.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
