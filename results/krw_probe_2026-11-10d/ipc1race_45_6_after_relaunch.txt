@@ -1,0 +1,17 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipc1race — K-IPC1 entry-table grow race → request-table OOB index
+  target A/24A446 oracle: panic PC in 0xfffffff00a214000-0xfffffff00a216000
+  fixed  B/24B119 oracle: brk @ desc 0xc7bddc/0xc7bdc8/0xc7bdb4/0xc7bda0
+  a surviving process with normal kr means the producer was NOT hit
+  seeded live pool=64
+  table_size=256 in_use=217 headroom=39 → start burst=167 (ratcheted per round)
+  run: TIMEOUT (45s cap, workers stopped)
+  entry-table grows completed=44 rounds=553 final_size=34133
+  alloc: ok=13297048 fail=0
+  notify: register_ok=2123506 cancel_ok=2103506
+  sparm: arm_rounds=36674 {0x10000004:36674}
+  kern_return histogram (2160709 notify calls):
+    kr=0 count=2160180
+    kr=0xf count=529
+  survived=yes  (no kernel abort observed this run)
+  note: a hit is a panic/brk, not a userspace kr; rerun `ipc3snap` for context

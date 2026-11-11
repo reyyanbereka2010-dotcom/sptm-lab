@@ -11420,3 +11420,51 @@ windows were crossed concurrently with the Site-3 sparm producer churn with no f
 
 **Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
 Report + logs are the only new files (no tooling edits — scanner is user work; defect recorded).
+
+## 289 — IPC request-table index consumers: corrected fingerprint enumeration finds no new consumer; `ipc1race` dosed 2× on a fresh table survives (2026-11-10)
+
+Continuation of §288. Report + raw logs: `results/krw_probe_2026-11-10d/`; corrected scanner
+`lab/kc/ipc_idx_consumers.py` (new; the shipped scanner is left untouched). Read-only static
+audit plus one bounded device race. Null; verdict unchanged.
+
+**Widening the stride predicate alone is not sound.** The shipped
+`ipc_port_request_table_scan.py` scores on a bare `movk #0xb9dc` "fingerprint", which is **not
+unique** to the request-table code; a widened stride test therefore throws false positives. The
+unambiguous marker is the writeback load of `ipc_port.ip_requests`: `ldr xN,[xM,#0x68]!` followed
+by `movk xK,#0xb9dc,lsl #48; autda xN,xK`. Anchoring on that load enumerates **10** request-table
+functions: Site-4 `..._alloc` `0xa21475c` (add-lsl), Site-2b `0xa21482c` (add-lsl, chained),
+`ipc_port_request_grow` `0xa21493c` (add-lsl), Site-3 `..._sparm` `0xa214eac` (**add-uxtw**),
+Site-1 `..._type` read `0xa214fe4` (ubfiz), Site-2 `..._cancel` `0xa215050` (add-lsl+ubfiz), plus
+four stride-less functions that only walk/clear the table (`0xa215e24` dnnotify, `0xa218f00`
+teardown, `0xa22323c` walk, `0xa227478`). **5 direct index consumers + 1 chained — exactly the
+§143 Site-1..4 + grow set. No new attacker-indexed consumer.**
+
+**Both scanners are measurably incomplete.** Shipped scanner vs the 10-function ground truth:
+false negatives `0xa21493c` (grow, add-lsl), `0xa214eac` (Site-3, add-uxtw), `0xa214fe4` (Site-1
+read) — Site-3/grow score 2 because both predicates hard-require `ubfiz`, Site-1 scores 3 but has
+no `csel→ldr/str x12`; 2 of its 12 displayed candidates touch the table without being index
+consumers (`0xa21482c`, `0xa22323c`); **8 of 12 are pure false positives** (no `[x0,#0x68]!`
+fingerprint). The corrected tool's first draft FP'd on `0xa215638` (a kalloc-zone helper with an
+unrelated `movk #0xb9dc` and a loop-bounded index); the fingerprint anchor removed it. The
+corrected tool still cannot see `0xa21482c`'s index (re-derived into `x13`) — documented.
+
+**Provenance (unchanged from §143).** `grow`'s index `w27` is bounded (`cmp w27,w11; b.hs`);
+Site-3's index is `w2 ← caller 0xa20b788 mov x2,x26; w26=[x0+0xc]` (`st->dest_request =
+dest_entry->ie_request`) with an upstream `ip_active` guard; Site-2's clamp writes `x10` while the
+derefs use raw `x12`; Site-1 read is an unguarded `ubfiz x9,x2,#4,#0x20; ldr x8,[x8,x9]`. A
+request-table index is only ever written a `< count` value, `IE_REQ_NONE`, or the rescan snapshot,
+and the table only grows — no app-reachable deterministic producer.
+
+**Device — dosed 2× on a fresh table.** Relaunch reset the table to `170`; `ipc1race 45 6`:
+`entry-table grows completed=44`, rounds=553, final_size=34133; notify register_ok=2,123,506 /
+cancel_ok=2,103,506; `sparm arm_rounds=36,674` (≈2× §288's 17,832); alloc ok=13,297,048;
+histogram kr=0 2,160,180 / kr=0xf 529; **`survived=yes`**, no abort in band
+`0xa214000`–`0xa216000`. The grow count stayed **44** — the entry table only grows
+(170→…→34133), so the rescan budget is saturated per process space (the §143.6 caveat, now
+measured at 2× dose).
+
+**Gate re-check:** `id` uid 501; `uid0` EPERM; `krwprep status` CLOSED/NONE/NONE; `krwprep leak 3`
+`kernel-shaped-qwords=1`/`stable-same-offset=0`; SPTM `kread_probe.py :5350` gate `0xe0000002`.
+No panic `.ips`; process alive.
+
+**Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**

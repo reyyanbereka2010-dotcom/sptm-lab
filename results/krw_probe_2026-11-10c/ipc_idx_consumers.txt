@@ -1,0 +1,19 @@
+kernel: lab/kc/kernel-24A446.decompressed
+__TEXT_EXEC base 0xfffffff00a1f1000
+functions with any idx*16 scale: 473
+request-table consumers (movk-0xb9dc + deref'd idx*16): 4
+
+=== consumers, by encoding ===
+  0xfffffff00a21493c  insns=348  encodings=add-lsl  derefs=1   <== NOT in original scanner output
+        [add-lsl] x12, x9, x10, lsl #4  ->  0xfffffff00a214d2c str w8, [x12, #8]
+  0xfffffff00a214eac  insns=78  encodings=add-uxtw  derefs=1   <== NOT in original scanner output
+        [add-uxtw] x8, x8, w2, uxtw #4  ->  0xfffffff00a214f08 ldr x9, [x8]
+  0xfffffff00a215050  insns=55  encodings=add-lsl  derefs=1
+        [add-lsl] x12, x8, x10, lsl #4  ->  0xfffffff00a2150e0 ldr x9, [x12]
+  0xfffffff00a215638  insns=218  encodings=add-lsl  derefs=1   <== NOT in original scanner output
+        [add-lsl] x9, x8, x21, lsl #4  ->  0xfffffff00a215830 ldr w22, [x9, #8]
+
+new consumers missed by original: 3
+  0xfffffff00a21493c
+  0xfffffff00a214eac
+  0xfffffff00a215638

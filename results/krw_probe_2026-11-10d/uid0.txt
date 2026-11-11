@@ -1,0 +1,7 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+setuid(0) → rc=-1, errno=1 (Operation not permitted); getuid() still 501
+On iOS 27.x a mobile process cannot setuid(0) from userspace. Root here
+requires the stage-C kernel write primitive to patch this proc's ucred
+(proc →+0x18→ p_proc_ro →+0x28→ p_ucred; cr_uid +0x18 / cr_ruid +0x1c /
+cr_svuid +0x20 → 0 — offsets_27.0.1.json). The primitive is the open
+research milestone (§4E), not a flag we can flip from userspace.

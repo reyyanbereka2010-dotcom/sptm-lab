@@ -1,0 +1,13 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+krwprep — kernel-memory readiness (diagnostic only)
+  target proof: CLOSED until a controlled address change is observed
+  kread backend: NONE
+  kwrite backend: NONE
+leak: decmpfs xattr gate=passed
+=== decmpfs repeat start (x3) ===
+r1 chunked-produce0-one: stat=131072 read=131072B other=183 small-int=19 user-range=24 zero=16158
+r2 chunked-produce0-one: stat=131072 read=131072B other=186 small-int=10 user-range=8 zero=16180
+r3 chunked-produce0-one: stat=131072 read=131072B other=189 small-int=10 user-range=10 zero=16175
+=== decmpfs repeat end ===
+leak samples=3 kernel-shaped-qwords=1 stable-same-offset=0
+leak verdict: unstable/absent; kread gate remains CLOSED
