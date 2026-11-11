@@ -12479,3 +12479,18 @@ Recorded, not changed: `classify_84495_crash.py:74` uses `open(path).read()` wit
 "fix only result-changing defects" rule it is left alone.
 
 `test_scanner_tooling` 77 tests, green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
+
+**§291.52 — kernel-rw consumer is fail-closed; audited, no change [N].**
+The point of a primitive is to patch ucred, so `KernelElevator.elevate()` and the backend adapter were audited as the
+consumer side.
+
+- `elevate()` refuses to run without `bypass.has_kernel_rw` (`rw_backend is not None`) and raises
+  `KernelRWUnavailable` otherwise; a 0 from `current_proc_or_ucred()` is a hard error, not a status slot.
+- `SPTMKernelAgentBackend._read_reply` raises when the peer reports `ERR_NO_KERNEL_PRIMITIVE`, and `_write_reply`
+  raises on any non-`SPTM_SUCCESS` status, so a status-only wire reply cannot be consumed as kernel data.
+- Offset use matches `offsets_27.0.1.json`: `ucred_direct` present → `proc` is already the ucred; else the 27.x
+  two-step `proc +0x18 → p_proc_ro`, `p_proc_ro +0x28 → p_ucred`; then `cr_uid/cr_ruid/cr_svuid` at
+  `+0x18/+0x1c/+0x20`, followed by a `kread64` readback of `cr_uid`.
+- No path fabricates a success value; no code changed.
+
+Device still physically absent (`ioreg` Apple-USB count 0, `Device State: unavailable`, watcher pid 45187).
