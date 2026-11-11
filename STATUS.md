@@ -12047,3 +12047,21 @@ the current sources instead of the stale install. If the install fails it logs t
 battery (results then belong to the installed build). `sh -n` clean; watcher relaunched (pid 39196,
 120 m). The device remains locked (`kex_exchange_identification: read: Connection reset by peer`), so
 the battery has not run.
+
+**§291.31 — wsA_indirect STORE hand list: latent gap, measured inert [N].**
+`STORE` (`wsA_indirect.py:93`) is a hand list of plain/SVE stores without the atomic
+exclusion stores (`stxr`, `stlxr`, `stxp`, `stlxp`, `stl1`–`stl4`). It is **redundant** in
+`writes()` (`:338`, `m in STORE or m.startswith("st")` already matches every `st*`) but
+**load-bearing** in `sink_scan()` (`:654`, `if m in STORE`), where an atomic exclusion-store
+sink would be dropped. `isa_mnem.is_store` returns `True` for all eight, and
+`mem_of()` scans *any* operand for a `MEM`, so it would parse the `stxr`-family address
+(`stxr w8, x9, [x10]`) correctly if such a form reached the sink scan.
+Audited by variant: extending `STORE` with the eight atomic stores produces **byte-identical**
+output — `direct_closure` 9141, `total_closure` 12983, `sites` 13105, `sinks` 2238, JSON equal,
+0 sink delta — so on this image the added mnemonics yield no new sink (none with a
+register-relative/resolved-pointer address occurs in the scanned new-indirect-target function
+set). Two consecutive runs of the shipped tool are also byte-identical, i.e. the tool is
+deterministic; the earlier apparent `total_closure` 12983 → 12986 movement was an artifact of
+diffing against a **stale temp capture** produced by a different source state, not a property
+of the `STORE` set. Recorded as a negative; `wsA_indirect.py` left unchanged (the replacement
+changes no result, so per the fix-only-if-it-changes-results rule it is not applied).
