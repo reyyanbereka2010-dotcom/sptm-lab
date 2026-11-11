@@ -13496,3 +13496,21 @@ Audited the remaining controlled-object-replacement hypothesis for IOSurface sel
 More importantly, both node free sites unlink the node under the root lock before destroying/freeing it, and the list-link stores are guarded by invariant traps. The only stale field is `node+0x58` (`client`), consumed by the delivery path; its audited stores remain kernel-local and PAC/lock guarded, with no input-derived destination. A same-type replacement cannot turn this path into an arbitrary kernel write without an additional unobserved corruption primitive.
 
 This closes the branch as a DoS/lifecycle candidate, not a kernel R/W route. The existing MiPhone observer remains only an inconclusive reachability oracle (`async=0`, `close=0`, `post-close messages=0`). No new sentinel arm is justified by the sink/allocator evidence. Standing verdict unchanged: kread/kwrite backends `NONE`, target proof `CLOSED`, uid 501, no kernel read/write, no uid 0, no jailbreak.
+
+## 301 — Generic IOKit output-pointer scanner: 8,640 calls, zero KPTR candidates (2026-11-11)
+
+Added `fuzzscan`, a scan mode over the existing declared-shape `fuzzsvc` harness. It opens each selected service, submits zero-filled inputs across 40 known scalar/structure tuples, and checks successful scalar and structure outputs for kernel-shaped qwords. It never dereferences a returned value and never performs a write.
+
+Build/install evidence: `xcodebuild ... build` → `BUILD SUCCEEDED`; installed and launched on MiPhone. Device run:
+
+```
+fuzzsvc: 6 service(s), 8.0s budget, selectors 0..<36, 40 shapes
+... IOSurfaceRoot, IOMobileFramebuffer, AppleJPEGDriver, H1xANELoadBalancer, AGXAccelerator, AppleCLCD2 ...
+total calls: 8640
+output-pointer candidates=0
+verdict: candidate-only; no dereference, address validation, or write
+```
+
+Several methods returned success and ordinary error codes, including IOSurface selector 19/32 and IMF selectors 4/7/18/25/28, but no successful output contained a kernel-shaped qword. Post-run survival evidence remains `uid=501(mobile) euid=501(mobile) gid=501(mobile)`, `target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`. Regression suite: `Ran 97 tests ... OK`.
+
+This broadens the disclosure audit but does not produce a kernel address or controlled sink, so no sentinel read/write backend was wired. The `JBApp/SSHServer.swift` source change remains unstaged because the file contains extensive unrelated operator edits; the auditable log is `results/krw_probe_2026-11-11h/fuzzscan.log`.
