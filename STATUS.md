@@ -12456,3 +12456,26 @@ Verdicts are wired into the watcher's tail (commit `6ea153f`), so every future r
 transport → `ERROR` (was `INFO` before the fix), `map ok>0` → NOTABLE not HIT, double-close `closes>cycles` →
 NOTABLE, missing-arm detection, and a clean battery keeping the standing verdict. `test_scanner_tooling` 71 tests,
 green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
+
+**§291.51 — crash classifier had no positive control; hit path now pinned [O].**
+`lab/classify_84495_crash.py` is the only oracle that can turn a device panic into a 84495 verdict, and every run so far
+had been on negatives (`HIT-84495=0`). A broken hit path would report a real panic as `no-candidate-range` — a silent
+false negative on the exact evidence that would matter.
+
+Built a synthetic panic report (header JSON + `panicString` with `KernelCache slide` / `at pc` / `caller`) and ran the
+real tool:
+
+- PC at `0xfffffff00a215e40` (H1 `_ipc_port_dnnotify` + 0x1c) → `**84495-plausible-1**`, `VERDICT: HIT-84495
+  hit=_ipc_port_dnnotify`, `HIT84495: YES`, exit code 2.
+- Same run classified the `caller` and `lr` frames into the same range — no misattribution.
+
+Added `ClassifierHitPathTests` (commit `7a39cdd`, 6 tests) covering: H1 → HIT, H2 `IOSKMapper::free` → HIT,
+`112507-band` → `112507-class`, `112477-null-lock` → `112477-class`, outside-core → `no-candidate-range`, missing
+slide → `unparseable`. The stub index is only reachable for the outside-core case, so these run in ~10 ms rather than
+loading the kernel index.
+
+Recorded, not changed: `classify_84495_crash.py:74` uses `open(path).read()` without a context manager (the
+`ResourceWarning` in the test log). CPython closes it on refcount drop and it changes no verdict, so per the
+"fix only result-changing defects" rule it is left alone.
+
+`test_scanner_tooling` 77 tests, green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
