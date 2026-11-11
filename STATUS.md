@@ -12994,3 +12994,31 @@ iosclirace secs=8 … double`. Watcher restarted on a consistent copy after the 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), and not on the LAN either
 (`discover --timeout 12` → `no SPBYHelper SSH endpoint found`). Standing verdict unchanged: no kernel read, no
 kernel write, no uid 0.
+
+**§291.75 — `race` is the sole campaign-driven kern-rw oracle; the remaining IOSurface read/leak probes are triaged, no new arm [N].**
+Swept the helper's full command table (`JBApp/SSHServer.swift` dispatch, ~110 commands) for a second *designed* kern-read/write
+oracle the battery does not cover. Only `cmdRace` reaches the campaign (`coreRunCampaign` / `MTLBlitClient` / `RaceTrace`), so the
+§4D `structured>0` / §4E elevation oracle is reached *only* by the `race` family — which the battery now exercises in all three
+reclaim modes (H1 `noCopyDrain`, H2 `pressureios`, H3 `maphold`, §291.71). No other command emits a `structured=` / `pte_structured=`
+/ elevation marker.
+
+Read/leak-shaped candidates, each already settled on device:
+
+- **`iosleak6`** (IOSurfaceRoot sel 6 descriptor readback, counts kernel-range qwords) — ran on-device
+  (`results/krw_probe_2026-11-10e/iosleak6.txt`): `kr=0x0 outSz=3176 … kernel-range ptrs=0`; the 12 non-zero u64s are all
+  *below* `0xfffffff000000000` (user VA). No leak; re-running identical params is exhausted.
+- **`ios34`** (sel 34 kernel-read oracle) — handler precondition-blocked: `kr=0xe00002bf` (`UC+0xF8` parent/attached-surface
+  precondition), no output produced (`results/krw_probe_2026-11-10d/iosurface_pivot_2026-11-10.md`).
+- **`surfoext`** (`kIOSurfaceMemoryRegion` external backing) — does not engage: `surfSentinel=0` ≠ `0xbeefcafe`, pages stay
+  `WIRED(madvise-noop)`; the §4B external-backing route is unavailable on this build.
+- **`reuseprobe`** (§4B recycling-depth probe) — by construction cannot be a negative: XNU zero-fills reused anon frames, so a
+  canary miss proves nothing; its own output defers to the campaign's `§4D` *structured* scan ("which is what … the campaign's
+  per-page §4D scan measures, not this command").
+
+The remaining untriaged dispatch words (`metalfuzz`, `agxfuzz`, `mtfuzz`, `clastfuzz`-family `clcdfuzz`, `scalerfuzz`, `astcfuzz`,
+`iosrace`, `imfrace`, …) are fuzzers or per-service canary/rc probes: they report `kr`/canary counts and survive/fault, not a
+structural page or a uid patch, so none is a kern-rw oracle and none warrants a battery arm. Recorded; no code change.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN
+(`discover --timeout 12` → `no SPBYHelper SSH endpoint found`); watcher pid **68338** polling (480m from 05:45 → ~13:45) with the
+14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
