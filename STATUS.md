@@ -11877,3 +11877,16 @@ fixed scan set (225 rows, `--limit 100000`): **5 rows flip `idx_store_added` Fal
 (FairPlayIOKit, AppleFSCompressionTypeZlib, UDIFDiskImage, IOAudioCodecs, ASIOKit). The field is
 informational (not a filter), so the corpus scorecard is unchanged. `test_scanner_tooling.py` → 36
 tests.
+
+**§291.20 — fn_band_diff.IDXSTORE hand list: broadening is a negative audit [O, no change].**
+The write-primitive lens (`kext_idxstore_delta` → `fn_band_diff.IDXSTORE`) uses a hand alternation
+`(str|stur|strh|strb|st1)` / `(stp|stnp)` for the *store* half of a register-indexed access. It omits
+the unscaled/ordered/atomic byte-halfword families (`sturb`/`sturh`/`sttrb`/`sttrh`/`stlrb`/`stlrh`)
+and the exclusive forms (`stxr`/`stlxr`). Measured whether that omission loses any real hit: re-ran
+the full 255-kext sweep once with the predicate replaced by a union (`isa_mnem.is_store` + a
+two-register index operand) and classified every reported site against the original regex.
+
+Result (**547 s**, 6 paired-changed hits + 22 new-in-B, **433 indexed-store sites**): the union adds
+**0** idx entries, **0** guard→store pairs and **0** new-in-B-only sites. The corpus contains
+`strb`/`strh`/`str`/`str q0` indexed stores but no `sturb`/`sturh`/`sttr*`/`stxr*` indexed store, so
+the hand list loses nothing here. Recorded as a negative audit; `fn_band_diff.py` left unchanged.
