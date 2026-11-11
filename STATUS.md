@@ -11821,3 +11821,21 @@ No new true-negative is flagged. The `adds<=8`/`ratio>=0.8` gate keeps `kern-cod
 (an uncapped store arm would flag it, 3/3 vs 2/3 changed-non-fix localized — measured).
 `scanner_eval.py`'s tool note (still said "ANYGUARD omits tbz/tbnz") and `klass` derivation were
 corrected to read the new `signal`. `test_scanner_tooling.py` → 33 tests.
+
+**§291.17 — guard_store_scan missed byte/halfword register-indexed stores [O].**
+`guard_store_scan`'s write-primitive predicate (`STORE_IDX`) was a hand regex whose mnemonic
+alternation `str|stur|stp|st1|stxr|stlxr` omitted the byte/halfword scalar stores, so a
+register-indexed `strb`/`strh` — the classic off-by-one OOB-write shape — produced no signature
+even when B added a guard over it. Store membership now comes from `isa_mnem.is_store` (the in-repo
+single source of truth), and the index is detected by a bracket-second-operand regex
+(`IDX_OPERAND`), replacing both the mnemonic list and the unused `LOAD` constant.
+
+*Measured on the regenerated fixed scan set* (255 kexts + kernel): signatures **9 → 14**; the 5 new
+ones are byte/halfword indexed stores behind added guards —
+`[AppleAVE2] … strb w6,[x22,w4,uxtw]` + `strb w10,[x13,w9,uxtw]`/`strb w9,[x19,x11]`,
+`[AppleMesaSEPDriver] … strb w9,[x23,x8]` (×2 guards), `[IOAudioCodecs] … strb w0,[x8,x23]`.
+The corpus/scorecard is unchanged (`guard_store_scan` 0/5 by design: it is a write-shape locator).
+`guard_kernel.txt`/`guard_IOSurface.txt` capture inputs regenerated with the fixed tool
+(kernel 3 → 4; the extra `0xfffffff00a2f1118→…33151c` `str w9,[x25,w8,uxtw #2]` was already in the
+current delta JSON — the prior capture was stale, not a new signal). `test_scanner_tooling.py`
+→ 34 tests (the existing `GuardStoreIdxTests` was retargeted to `is_indexed_store`).

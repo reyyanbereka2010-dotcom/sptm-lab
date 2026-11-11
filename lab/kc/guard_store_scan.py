@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capstone  # noqa: E402
+import isa_mnem  # noqa: E402
 import kcfileset as KF  # noqa: E402
 import funcstarts  # noqa: E402
 
@@ -26,16 +27,26 @@ B_PATH = "lab/kc/kernel-24B119.decompressed"
 
 BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 GUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)|cbz|cbnz|tbz|tbnz|brk)\b")
-# Register-indexed store: any store mnemonic whose memory operand has a second
-# component that is a general register (the index), e.g. `str x9,[x10,x26,lsl #3]`
-# or `str w8,[x10,w28,uxtw #2]`.  The index may be x or w, the base may be x
-# (an immediate offset such as `[x10,#0x8]` is *not* an index).  Restricting the
-# mnemonic list to `str|stur|stp` and the index to `x\d+` (the original form)
-# dropped write-shaped stores via w-indexes and via st1/stxr/stlxr.
-STORE_IDX = re.compile(
-    r"^(str|stur|stp|st1|stxr|stlxr)\b.*\[\s*[^,\]]+,\s*[wx]\d+\b")
-STORE = re.compile(r"^(str|stur|stp|st1|stxr|stlxr)\b")
-LOAD = re.compile(r"^(ldr|ldur|ldp|ld1|ldxr)\b")
+# Register-indexed store: a store whose memory operand has a second component
+# that is a general register (the index), e.g. `str x9,[x10,x26,lsl #3]` or
+# `strb w6,[x22,w4,uxtw]`.  An immediate offset (`[x10,#0x8]`) is *not* an index.
+# Store membership comes from `isa_mnem` (the single source of truth for "is
+# this a memory write"): the original hand list `str|stur|stp|st1|stxr|stlxr`
+# omitted the byte/halfword stores, so a register-indexed `strb`/`strh` -- the
+# classic off-by-one OOB-write shape -- was invisible.  Measured on the fixed
+# scan set: 9 -> 14 signatures (5 new byte/halfword indexed stores in AppleAVE2,
+# AppleMesaSEPDriver and IOAudioCodecs).
+IDX_OPERAND = re.compile(r"\[\s*[^,\]]+,\s*[wx]\d+\b")
+
+
+def _is_store(s):
+    n = s.split(" ", 1)[0]
+    return isa_mnem.is_store(n, s[len(n):].strip() or None)
+
+
+def is_indexed_store(s):
+    """True for a memory *store* whose address uses a register index."""
+    return bool(IDX_OPERAND.search(s)) and _is_store(s)
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = False
@@ -128,8 +139,8 @@ def main(argv=None):
                                 guards.append(k)
                 for gp in guards:
                     win = cb[gp:gp + args.ctx]
-                    idx_stores = [w for w in win if STORE_IDX.match(w)]
-                    all_stores = [w for w in win if STORE.match(w)]
+                    idx_stores = [w for w in win if is_indexed_store(w)]
+                    all_stores = [w for w in win if _is_store(w)]
                     if idx_stores:
                         report.append({
                             "kext": nm, "a": c["a_va"], "b": c["b_va"],

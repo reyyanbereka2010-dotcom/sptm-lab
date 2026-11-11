@@ -217,25 +217,28 @@ class RegRenameCanonTests(unittest.TestCase):
 class GuardStoreIdxTests(unittest.TestCase):
     """guard_store_scan's write-shape predicate must catch every indexed store.
 
-    The original STORE_IDX required an `x`-register index and listed only
-    `str|stur|stp`, so a write-shaped store via a `w` index
-    (`str w8,[x10,w28,uxtw #2]`) or via `st1`/`stxr`/`stlxr` was silently
-    dropped (false negative on the write-primitive shape).
+    Two false negatives were fixed here: the original STORE_IDX required an
+    `x`-register index and listed only `str|stur|stp` (missed a write-shaped
+    store via a `w` index, `str w8,[x10,w28,uxtw #2]`, and via `st1`/`stxr`/
+    `stlxr`); then the list still omitted the byte/halfword stores, so a
+    register-indexed `strb`/`strh` — the classic off-by-one OOB-write shape —
+    was dropped. Membership now comes from `isa_mnem` (single source of truth).
     """
 
-    def test_w_index_and_ldxr_stores_match(self):
+    def test_w_index_and_scalar_stores_match(self):
         g = _load("guard_store_scan")
         for s in ("str x11, [x10, x9, lsl #3]", "str x0, [x19, x8]",
                   "str w8, [x10, w28, uxtw #2]", "stxr w8, x9, [x10, x11, lsl #3]",
-                  "stp x0, x1, [x2, x3, lsl #3]"):
-            self.assertTrue(g.STORE_IDX.match(s), s)
+                  "stp x0, x1, [x2, x3, lsl #3]",
+                  "strb w6, [x22, w4, uxtw]", "strh w9, [x23, x8]"):
+            self.assertTrue(g.is_indexed_store(s), s)
 
     def test_immediate_offset_and_loads_do_not_match(self):
         g = _load("guard_store_scan")
         for s in ("str x9, [x10, #0x8]", "str x9, [x10]",
-                  "str x9, [x8, #0x20]", "ldr x9, [x10, x11, lsl #3]",
-                  "mov x0, x1"):
-            self.assertFalse(g.STORE_IDX.match(s), s)
+                  "str x9, [x8, #0x20]", "strb w0, [sp, #0x78]",
+                  "ldr x9, [x10, x11, lsl #3]", "mov x0, x1"):
+            self.assertFalse(g.is_indexed_store(s), s)
 
 
 class BlindedTripleTests(unittest.TestCase):
@@ -392,6 +395,15 @@ class StateStoreCandidateTests(unittest.TestCase):
         self.assertEqual(
             m.diff_one([self._fn(0x1000, a_body)], [self._fn(0x2000, b_body)], 1),
             [])
+
+
+class GuardStoreIndexedTests(unittest.TestCase):
+    """guard_store_scan's store membership is now isa_mnem-driven."""
+
+    def test_store_membership_is_isa_mnem_driven(self):
+        g = _load("guard_store_scan")
+        self.assertIs(g.isa_mnem.is_store("strb"), True)
+        self.assertIs(g.isa_mnem.is_store("stp"), True)
 
 
 if __name__ == "__main__":
