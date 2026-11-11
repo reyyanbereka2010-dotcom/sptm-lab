@@ -12109,3 +12109,14 @@ own)` that drops any own address, and `main()` ignores a *cached* address that i
 `127.0.0.1` removed. Regression test `test_spby_remote.py` (5 tests: own-address exclusion, cached-own
 rejection, cached-non-own kept first, loopback net not expanded, and the end-to-end `discover` returns `[]`
 when only the Mac's own IP answers).
+
+**§291.34 — `race` help text claims a default mode the code does not use [N].**
+`helpText` documents the `race` mode as "default metal = GPU blit through AGX on our own purgeable-released
+buffer", but the code has *three* different defaults at its two entry points: `cmdRace` uses
+`args.dropFirst(2).first ?? "classic"` (`SSHServer.swift:2917`, dispatch → `AVEDmaClient`/videotoolbox), while
+`raceStage()`'s `krwprep race sptm` path uses `args.dropFirst(4).first ?? "maphold"` (`:1179`). Both the help
+line and the `cmdRace` default trace to the same original commit (`c111568`, 2026-10-29), so the text has been
+wrong since the modes were introduced. No recorded run depends on a default: every caller passes an explicit
+mode (`run_full_blitz.sh` `race 8 2 noCopy 16 512`, `run_autonomous_root_5h.sh` `race 8 3 classic 8 128`, …),
+so this changes no stored result. Recorded as a finding; not "fixed" because which default is intended
+(metal per the help, classic per `cmdRace`, maphold per `raceStage`) is ambiguous and no result turns on it.
