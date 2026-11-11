@@ -11258,3 +11258,55 @@ SPTM gate is unimplemented and the DMA campaign lacks the PA/DART-handle leak it
 exhaustion (fix built, not deployed). Terminating and relaunching `VTDraw` via `devicectl` restored
 service; the SSH channel must be restarted after heavy campaigns (or the FD fix deployed) before a long
 run can complete in one pass.
+
+## 285 — `phantom_cfg.py`: three CFG bugs fixed, validated against Capstone; 202/208 phantom stores (2026-11-10)
+
+Completed the read-only phantom-instruction CFG pass (`lab/kc/phantom_cfg.py`, new) over both
+decompressed kernels. It asks the complement of the mnemonic census: which of the 10.7M linearly swept
+words are *executed code* vs data the sweep decoded as instructions. Report:
+`results/cfg_phantom_2026-11-10/phantom_cfg_reachability_2026-11-10.md` (raw runs + `.json` alongside).
+The census (`6205d69`) is untouched and its decoded totals are reused as a checksum.
+
+**Three bugs found and fixed.**
+
+1. **`bl` treated as `b`** — the unconditional-branch test used mask `0x7C000000`, which excludes bit 31
+   and so matched `BL` (`0x94000000`) as `B` (`0x14000000`). In the core `com.apple.kernel` `__text`,
+   **101,984 of 101,990 `bl`** lost their fallthrough and call seed; a 107-word span at
+   `0xfffffff00a1f7998` went 20/107 → 107/107 reached. Fix: `0xFC000000`. Coverage 40.28% → 95.11%.
+2. **PAC two-register indirect families missing** — `braa Xn,Xm` (`0xD71F0800`, mask `0xFFFFFC00`) and
+   `blraa Xn,Xm` (`0xD73F0800`), plus `brab`/`blrab`, were not in `_BR_MASKS`/`_BLR_MASKS`. `braa`
+   (23,657) fell through as a plain instruction despite being *terminal*; `blraa` (193,602) kept its
+   fallthrough but was **not** marked indirect, so its function was not flagged. All four families (and
+   `ERETAA`/`ERETAB` terminals) added. Coverage 95.11% → 93.33%: that fall is correct — the earlier
+   number was inflated by unreachable `braa` tails.
+3. **`resolved_func` returned a numpy bool** — `(p_ind[b]-p_ind[a])==0` on a numpy array yields
+   `np.bool_`, and the caller tested `if rf is True`, which is `False` for `np.True_`. The "fully
+   resolved" LIKELY_DATA rule therefore reported **0** and every unreached word got the wrong reason
+   ("reachable indirect transfer in function"). Fixed to a Python `bool`. Fixing it alone would have
+   labelled **29,779 `bti` branch-target landing pads** (indirect-only *code*) as data, so a `bti`
+   landing-pad veto was added; and a new PC-relative literal-load data signal (encoding mask
+   `0x3B000000`/`0x18000000`, validated **0 FP / 0 FN** vs Capstone over all 10.7M words) replaced the
+   slow detail pass.
+
+**Buckets** (A = 24A446, B = 24B119). CONFIRMED_CODE A **9,990,788** (93.3303%) / B **10,015,146**
+(93.0724%); UNRESOLVED A **712,269** / B **743,635** (dominated by `bti` landing pads: 680,674 / 712,104;
+then reached-indirect-in-function 31,595 / 31,531); LIKELY_DATA A **1,703** / B **1,811** (c = 1,474 /
+1,573, zero-fill 194 / 203, literal-load 35 / 35). Decoded totals match the census exactly.
+
+**Candidate phantoms** — LIKELY_DATA words whose bytes decode as a **store**: **202** (A) / **208** (B)
+across 20 mnemonics (`str` 137, `stp` 17, `strb` 10, `stxrb` 9, `stnp` 8, `stur` 2, …), almost all in
+`com.apple.kec.Libm`. `0xfffffff00815d9a8` is a Libm literal pool word read by a reachable `ldr d2` and
+decoded as `stur x0,[x0]` — the exact failure mode the pass targets. These are **not** `isa_mnem`
+false positives: the mnemonic is a real store; the *bytes are not code*.
+
+**Independent validation** (`--validate`, both images): decode agreement `step()` vs Capstone control-flow
+**groups** (not a mnemonic table) → **0 mismatches / 10,704,760** and **0 / 10,760,592**; walk closure
+(every reached word's in-corpus successors reached) → **0 + 0** both; function-boundary coverage over
+`LC_FUNCTION_STARTS` → 176,555 fully reached / 515 partial-with-indirect / **146** suspicious (A) and
+176,775 / 515 / **147** (B). The 146/147 "suspicious" spans decompose bimodally: FairPlayIOKit spans are
+100% `bti` (indirect-only code → UNRESOLVED, never called data), Libm/kernel spans are 0 `bti` literal
+pools → LIKELY_DATA. `--selftest` asserts the B/BL, PAC, `bti` and literal masks.
+
+No change to the standing verdict: still **no kernel read, no kernel write, no `uid=0`**; this pass is
+static tooling/findings only.
+

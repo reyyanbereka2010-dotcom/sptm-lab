@@ -1,0 +1,107 @@
+image: lab/kc/kernel-24A446.decompressed
+text regions: 257   instructions (linear sweep): 10,704,760
+kexts with LC_FUNCTION_STARTS: 256   without: 0
+fixpoint passes: 2
+
+== CONFIRMED_CODE      9,990,788  (93.3303%)
+== UNRESOLVED            712,269  ( 6.6538%)
+== LIKELY_DATA             1,703  ( 0.0159%)
+== (sum)                    10,704,760
+
+-- UNRESOLVED, why the CFG cannot rule out code --
+        680,674  unreached branch-target landing pad (bti)
+         31,595  reachable indirect transfer in function (br/blr target unresolved)
+
+-- LIKELY_DATA, positive evidence --
+          1,474  unreachable span, control flow fully resolved
+            194  zero-fill run
+             35  PC-relative literal-load target
+
+-- LIKELY_DATA that are STORE mnemonics (candidate phantoms) --
+   str                 137
+        str b2, [x9, #0x979] @ 0xfffffff00815c4b4 [com.apple.kec.Libm]
+        str b28, [x5, #0x4e9] @ 0xfffffff00815c4dc [com.apple.kec.Libm]
+        str b12, [x4, #0x951] @ 0xfffffff00815c4ec [com.apple.kec.Libm]
+   stp                  17
+        stp x22, x11, [x26, #-0x20] @ 0xfffffff00815c6b0 [com.apple.kec.Libm]
+        stp d5, d22, [x3, #0x58] @ 0xfffffff00815c710 [com.apple.kec.Libm]
+        stp w29, w5, [x19, #-0x74] @ 0xfffffff00815c8d8 [com.apple.kec.Libm]
+   strb                 10
+        strb w0, [x23, #0xe9b] @ 0xfffffff00815d454 [com.apple.kec.Libm]
+        strb w11, [x16, #0x11] @ 0xfffffff00815e168 [com.apple.kec.Libm]
+        strb w19, [x5, #0x703] @ 0xfffffff00a15a9a0 [com.apple.kec.corecrypto]
+   stxrb                 9
+        stxrb w7, w5, [x16] @ 0xfffffff0088c7ff0 [com.apple.AppleFSCompression.AppleFSCompressionTypeZlib]
+        stxrb w7, w5, [x16] @ 0xfffffff0088c8074 [com.apple.AppleFSCompression.AppleFSCompressionTypeZlib]
+        stxrb w7, w5, [x16] @ 0xfffffff0094dae70 [com.apple.kec.Compression]
+   stnp                  8
+        stnp q0, q0, [x0] @ 0xfffffff00815d3b8 [com.apple.kec.Libm]
+        stnp x0, x0, [x0] @ 0xfffffff00815d3c8 [com.apple.kec.Libm]
+        stnp x29, x3, [x8, #0x1b0] @ 0xfffffff00815daa0 [com.apple.kec.Libm]
+   st4                   2
+        st4 {v0.16b, v1.16b, v2.16b, v3.16b}, [x0], x0 @ 0xfffffff00815d0ac [com.apple.kec.Libm]
+        st4 {v0.16b, v1.16b, v2.16b, v3.16b}, [x0], x0 @ 0xfffffff00815d0bc [com.apple.kec.Libm]
+   st1h                  2
+        st1h {z13.d}, p3, [x10, z19.d] @ 0xfffffff00815d430 [com.apple.kec.Libm]
+        st1h {z13.d}, p3, [x10, z19.d] @ 0xfffffff00815d440 [com.apple.kec.Libm]
+   stur                  2
+        stur x0, [x0] @ 0xfffffff00815d9a8 [com.apple.kec.Libm]
+        stur wzr, [x29, #-4] @ 0xfffffff00a3b4a84 [com.apple.kernel]
+   st2g                  2
+        st2g x1, [x2], #-0x690 @ 0xfffffff00815df40 [com.apple.kec.Libm]
+        st2g x1, [x2], #-0x690 @ 0xfffffff00815e5c0 [com.apple.kec.Libm]
+   st3                   2
+        st3 {v21.h, v22.h, v23.h}[4], [x6], x0 @ 0xfffffff00815df98 [com.apple.kec.Libm]
+        st3 {v21.h, v22.h, v23.h}[4], [x6], x0 @ 0xfffffff00815e5e8 [com.apple.kec.Libm]
+   ldumaxah              2
+        ldumaxah w5, w15, [x27] @ 0xfffffff00a15a9b4 [com.apple.kec.corecrypto]
+        ldumaxah w5, w15, [x27] @ 0xfffffff00a162854 [com.apple.kec.corecrypto]
+   st1q                  1
+        st1q {za0h.q[w15, 0]}, p0, [x28, x21, lsl #4] @ 0xfffffff00815c670 [com.apple.kec.Libm]
+   stlxrb                1
+        stlxrb w13, w17, [x15] @ 0xfffffff00815cbb0 [com.apple.kec.Libm]
+   stlurh                1
+        stlurh w0, [x0] @ 0xfffffff00815d468 [com.apple.kec.Libm]
+   ldclral               1
+        ldclral w25, w25, [x15] @ 0xfffffff00815d474 [com.apple.kec.Libm]
+   st1                   1
+        st1 {v0.b}[8], [x0] @ 0xfffffff00815d478 [com.apple.kec.Libm]
+   st4h                  1
+        st4h {z31.h, z0.h, z1.h, z2.h}, p4, [x9, x24, lsl #1] @ 0xfffffff00815d538 [com.apple.kec.Libm]
+   sttr                  1
+        sttr x4, [x29, #0xc4] @ 0xfffffff00815dc08 [com.apple.kec.Libm]
+   sturb                 1
+        sturb w0, [x0] @ 0xfffffff00815e820 [com.apple.kec.Libm]
+   strh                  1
+        strh w21, [x8, #0xf58] @ 0xfffffff00a3931a8 [com.apple.kernel]
+
+-- top mnemonics per bucket --
+   LIKELY_DATA: udfx382, nopx149, strx137, bx83, ldrx82, movx67, addx62, adrpx58, mrsx40, cmpx30, tbnzx27, andx27
+   UNRESOLVED: movx133202, movkx97312, eorx88665, addx71074, ldrx63714, andx29538, strx24204, subx21350, btix17254, ldrbx15087, cmpx14118, bx10909
+
+-- validation --
+  decode agreement (step vs Capstone groups): 10,704,760 insns, 0 mismatch(es)  [82.4s]
+  walk closure (reached -> successors reached): 0 same-region + 0 cross-region unreached successor(s); 253021 target(s) outside the corpus  [10.8s]
+  function boundaries (LC_FUNCTION_STARTS): 176555 fully reached, 515 partial-with-indirect (expected), 146 partial without any indirect transfer (suspicious)  [16.3s]
+     unreached decoded instructions in those spans: 31,466
+           29,779  bti landing-pad run (code -> UNRESOLVED)
+              178  zero-fill run (LIKELY_DATA)
+               35  PC-relative literal-load target (LIKELY_DATA)
+            1,474  fully-resolved function, no bti pad (LIKELY_DATA)
+                0  reachable indirect transfer in function (UNRESOLVED)
+     (span/reach in raw 4-byte words; remaining columns decoded)
+     kext                                                       addr    span   reach  unrech     bti   zero   lit  resolv    ind
+     com.apple.driver.FairPlayIOKit               0xfffffff0095b0cbc   23259      42   23217   23217      0     0       0      0
+     com.apple.driver.FairPlayIOKit               0xfffffff0096d1294    5000       2    4998    4998      0     0       0      0
+     com.apple.driver.FairPlayIOKit               0xfffffff0096cc95c     364      41     323     323      0     0       0      0
+     com.apple.driver.FairPlayIOKit               0xfffffff00973e424     458     152     306     306      0     0       0      0
+     com.apple.kec.Libm                           0xfffffff00815c340     608      69     208       0      5     2     201      0
+     com.apple.driver.FairPlayIOKit               0xfffffff0096cd608     208       5     203     203      0     0       0      0
+     com.apple.driver.FairPlayIOKit               0xfffffff0095c7828     340     152     188     188      0     0       0      0
+     com.apple.driver.FairPlayIOKit               0xfffffff0096468cc     200      39     161     161      0     0       0      0
+     com.apple.kec.Libm                           0xfffffff00815cf7c     389      74     137       0      2     7     128      0
+     com.apple.kernel                             0xfffffff00a39b6b4     493     367     125       0      0     0     125      0
+     com.apple.kec.Libm                           0xfffffff00815d810     638      92      99       0      4     4      91      0
+     com.apple.driver.FairPlayIOKit               0xfffffff009725b68    6077    5983      94      94      0     0       0      0
+
+[json results/cfg_phantom_2026-11-10/phantom_cfg_24A446.json]
