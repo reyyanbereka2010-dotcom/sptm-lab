@@ -12733,3 +12733,26 @@ checking"*, fixed 27.2, Tim Michaud) and names concrete A446/B119 instruction pa
 
 No change. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling
 (480m from 05:08 → ~13:08). Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.64 — HIT coverage of the adjudicator verified against the arms' real output strings; four result-neutral
+NO-VERDICT labels recorded [N].**
+Tested `battery_verdict` by feeding it synthetic logs built from the *actual* strings each battery arm emits (Swift/C
+sources, not invented), to prove the "sole authority" fires on every path a primitive could take:
+
+- **HIT paths all fire** (verified against real renderings): `id` with `uid=0(root)` → HIT (`uid=0 observed`);
+  `uid0` success string `uid 501 → 0 — the ucred patch is live` → HIT (`ucred patched to 0`); `112611` with
+  `exec=YES` + `★★★ CODE EXECUTION CONFIRMED` + `ROOT ACHIEVED` → HIT; `112611` with only
+  `bytes=24 first=+0x10` (fake-page write, no exec) → HIT (`CoreGraphics wrote the fake page`); and the benign
+  `bytes=0`/`no fault` form → NEGATIVE. Exit 1 on any HIT, 0 otherwise. No false HIT on the clean forms.
+- **Four arms read NO-VERDICT on their real clean output** (result-neutral): `uid0`, `ave ntl-exact`,
+  `iosclirace … sel17=24`, `iosclirace … double`. This is cosmetic: HIT rules are evaluated *before* everything
+  else, so a NO-VERDICT section can never mask a primitive, and the final verdict is still
+  `no primitive marker; standing verdict stands`. Per the "fix only defects that change results" rule, no change.
+  The one worth naming: the `uid0` arm (the standing-verdict check) has no matching NEGATIVE rule — the existing
+  `still uid\s+\d+` instead matches `cmdTryRoot`'s `verdict: still uid 501`, and `tryroot` is *not* a battery arm.
+  Latent only; recorded, not changed.
+
+Also re-confirmed the `iosclirace` parser accepts the battery's exact tokens (`churn=`, `storm=`, `secs=`,
+`sel17=`, bare `double`) and the `expected_arms`/`missing` logic: `run_cmd "…"` (quoted) matches only the eleven
+battery arms, while the readiness-loop `run_cmd id` (unquoted) is correctly ignored. Device still `unavailable`
+(`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling (until ~13:08).
