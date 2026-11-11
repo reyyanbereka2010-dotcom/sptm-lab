@@ -11704,3 +11704,16 @@ signatures: 4 core kernel, 3 AppleAVE2, 2 apfs. All triaged in context:
 Conclusion: the added bound either constrains a different variable or the index is mask/loop-bounded.
 No app-reachable attacker-controlled index with a newly added gating bound. Device still locked, so
 the on-device oracle cannot be run to attempt the primitive. `guard_store_scan_FIXED.txt`.
+
+**§291.10 — indexed-load hunt (kernel-read shape) also negative [O, sampled].** A newly gated indexed
+*load* is the kernel-read shape. Across the app-reachable-ish kexts there are 62 candidates carrying
+both an added unsigned bound and a register-indexed load on the patched side. Sampled the top ones:
+apfs `0xa09e12c→0xa0daa68` (`ldrsw x16,[x17,x16,lsl #2]`) — the added guards are a run of wire-format
+validation (`cmp x8,x9;b.lo`, `subs x9,x4,#4;b.lo`, `ldrh w8,[x3,#2];cmp x9,x8;b.lo`, `cmp w8,#0x2f;b.hi`)
+on a parsed structure, i.e. a filesystem-image parser (reachable only with a crafted FS, not a normal
+app); AppleH11ANEInterface `0x899ad70→0x89ac524` — arithmetic-overflow guards (`adds x12,x12,x8;b.lo`,
+`cmn x11,x13;b.hs`, `cmp x12,x13;b.hi`) on internal sums; apfs `0xa091bc4→0xa0ce3cc` —
+`ubfx w28,w28,#2,#4; cmp w28,#7; b.hs` bounds a 4-bit derived index. Pattern matches §291.6/§291.9:
+the added bound is on an internal/derived length or index, not a directly user-supplied one. No
+normal-app-reachable attacker-indexed read gated by the patch. (Sampled, not exhaustive; reachability
+of the apfs parser from an unprivileged app is via a crafted filesystem image, a separate threat.)
