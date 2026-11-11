@@ -13431,3 +13431,17 @@ Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
 The two rows previously retained as plausible 84495 candidates are now excluded by source comparison. `_ipc_port_dnnotify` (`0xfffffff00a215e24→0xfffffff00a255f04`) has identical `ipc_port_dnnotify()` source from XNU 12377.1.9 through 12377.121.6; its binary loop reshaping is explained by the generated `KALLOC_ARRAY_TYPE_DECL` iterator after `kalloc.h` gained `__builtin_assume(addr != NULL)`, i.e. compiler/codegen hardening rather than a source-level UAF fix. `IOSKMapper::free` (`0xfffffff00aa064c4→0xfffffff00aa4ab1c`) is also source-identical across the 27.0-era and 27.2 XNU tags; the only IOSkywalk source change is `vmf_guard_object_optout = true` in the mapping allocation path, unrelated to ownership.
 
 All 17 shared iOS/macOS rows are thereby accounted for as dnnotify codegen, IOSkywalk mapping configuration, NAT64/flow/packet work, ptmx/select, mbuf checksum bounds, VM/COW, or other non-84495 changes. The exact 84495 function remains unresolved among stripped/identity-poor iOS rows. No app-reachable trigger, kernel read/write, uid 0, or jailbreak is established.
+
+## 296 — MiPhone tooling audit: decmpfs leak gate and noCopyDrain DMA arm negative (2026-11-11)
+
+Objective continuation: audit the current helper surface and test the strongest untried tooling on MiPhone. Artifacts: `results/krw_probe_2026-11-11d/`.
+
+**§296.1 — readiness audit [NEGATIVE].** Current helper dispatch exposes `krwprep`, `race`, `probe`, IPC races, and the diagnostic read/write boundary commands. `krwprep status` reports `target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`; self `vm_read_overwrite` succeeds only for the app's own mapping. The helper remains `uid=501(mobile)`, `/var/root` and `/private/var/root` are denied, and no sandbox bypass is present.
+
+**§296.2 — decmpfs leak retest [NEGATIVE].** `krwprep leak 8` passed the xattr gate and produced 8 samples, 12 kernel-shaped qwords, and `stable-same-offset=0`; verdict: `unstable/absent; kread gate remains CLOSED`. No address was accepted as a kernel read target.
+
+**§296.3 — new high-risk DMA arm [NEGATIVE].** Ran `race 8 4 noCopyDrain 128 64` on the connected MiPhone. The real hardware measurement completed 24 trials across deltas 0, 0.05, and 0.1: each delta reported `hits=0/8`, `fault=0`, `pte=0`, `pte_structured=false`, and `§4D structured=0` with all readbacks classified as canary. The report states `hardware_measurement=true`, `separate_primitive_required=true`, and supplies no physical-address/DART-handle leak. No controlled kernel write or readback occurred.
+
+**§296.4 — survival evidence [NEGATIVE].** Post-arm command output: `uid=501(mobile) euid=501(mobile) gid=501(mobile)` and `krwprep status` still reports both backends `NONE`. A fresh `systemCrashLogs` pull contained zero files newer than the arm window and no new panic/VTDraw/helper crash record.
+
+Regression status: the previously run scanner suite remains `Ran 97 tests ... OK`; no source changes were made to the helper in this step. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
