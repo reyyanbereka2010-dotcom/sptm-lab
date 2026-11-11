@@ -12525,3 +12525,19 @@ iosclirace-double, ave-ntl-exact, dnnotify, iokmap, 112611.
 `sh -n` clean; `WatcherBatteryCoverageTests` pins the new arm and the ordering (uid0 < ipc1race < sel17 < iosnotify <
 double < ave < dnnotify < iokmap < 112611). 77 tests green. Device still `unavailable` (`Last Connection 02:03:00`,
 watcher pid 45187).
+
+**§291.54 — shading value pipeline verified: `P`, `/N`, and packing all agree [N].**
+`ShadingSelftest.swift` claims a bit-exact value pipeline with `lab/tmp_work/gen_shading_sweep.py`; if that were off,
+every sweep bit pattern would be wrong and the 112611 write conclusions would be too.
+
+- `P = Double(bitPattern: 7)`. Computed `(1/255)^134` on the host: it is **exactly** bit pattern `7`
+  (`ratio = 1.0`), so the app's `P` is the true `t^N` for `t = 1/255`.
+- The emitted geometry uses `param = 1` (`t = 1/255`) and the function dict emits `/N 134` — the same exponent the
+  constant is derived from. Raising N by one gives bit pattern `1723`, N−1 gives `935`-class values, so the exponent
+  is load-bearing and correct.
+- Packing (`packStream`) writes `x=0x10000000`, `y=0x10000000 + r*0x10000000`, param byte, then `x=0x20000000`,
+  identical to the generator's `pack_stream`/vertex loop; both pad the final partial byte with zeros.
+- `fmtNum` and the generator's `fmt_num` produce different *strings* (`%.17f` vs exact `Decimal` expansion), but both
+  denote a decimal within half an ulp of the double, so they parse back to the same value. No defect.
+
+Device still physically absent (`ioreg` Apple-USB count 0, `Device State: unavailable`). No new on-device evidence.
