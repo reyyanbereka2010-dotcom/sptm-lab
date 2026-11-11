@@ -12659,3 +12659,11 @@ Two checks while the device is absent.
 
 Device physically absent (`ioreg` Apple-USB count 0; `discover` finds no LAN endpoint; `Last Connection 02:03:00`).
 Watcher pid 60387 polling (480m from 05:08 → ~13:08). Standing verdict unchanged.
+
+**§291.60 — identity open question closed: T8110 is authoritative, `iPhone16,1` is a known product-type quirk.**
+Follow-up to §291.59. `devicectl` for the MiPhone UDID reports `Marketing Name: iPhone 15 Pro`, `Product Type:
+iPhone16,1`, and `Thinning Product Type: iPhone14,6` in one record — self-contradictory. Prior in-repo captures settle
+it: `HardwarePlatform t8110`, `ProductType iPhone16,1`, `HardwareModel D49AP`, `BoardId 16`, `arm64e`, and live
+`uname` `RELEASE_ARM64_T8110 iPhone14,6`. This is the already-documented quirk (`ideviceinfo` ProductType reads
+`iPhone16,1`/D49AP while `HardwarePlatform=t8110`), not a second device. Static addresses keyed to T8110/24A446 stand;
+no change, open question closed. Watcher pid 60387 still polling; device `unavailable`.
