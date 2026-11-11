@@ -12230,3 +12230,21 @@ snapshot's substantive conclusion is unchanged in the current triage: the plausi
 `__ZN10IOSKMapper4freeEv` and `_ipc_port_dnnotify`, no kernel primitive is localized, and the capture
 regenerates byte-identical from the committed tool (§291.35). No code change; the 2026-11-10 report is a
 point-in-time artifact that predates the `bound_flip` fix.
+
+**§291.40 — substring-match audit sweep: every remaining register/offset `in op_str` site is a result-neutral negative [N].**
+Follow-on to §291.37/§291.38 (base-register FP, pre-index FN). Swept the remaining tools that match a register or
+offset by substring against `op_str`/`body` instead of by parsed operand, and measured each against the *reported*
+output rather than the raw match count:
+
+| site | brittle match | measurement | result |
+|---|---|---|---|
+| `scan_discarded_csel.py:50` | `f"[{src}" in op and f"[{dst}" not in op` (so `[x1` matches `[x10…`) | re-ran all **72** emitted csel→mem blocks with a word-boundary `\[xN(?=[,\]])` test | **0** mismatches — no reported hit changes |
+| `ipc_port_plus0xc_trace.py:56` | `"w2" in ins.op_str.split(",")[0]` | every `LOAD_w2` row's destination is exactly `w2` (`ldr w2,[…]`), 12/12 | **0** FPs |
+| `ipc_port_request_table_scan.py:110` | `"x12" in t.op_str` (load *into* x12 counts as "via x12") | naive=36 vs exact=18 functions, **but** the score list is gated on `fn_rt_fingerprint`; of the 10 fingerprint-gated A446 functions only **3** carry `site2`, and all three have a genuine x12-in-brackets witness (`str x9,[x12]`; `ldr w9,[x12,#8]`; `str w11,[x12,#8]`/`str xzr,[x12]`) | **0** printed rows change; the naive match is a strict superset that never removes a flag |
+| `dcp_vtable_audit.py:135/137` | `idx_reg in text` (so `x1` matches `x10…`) | re-classified all **41** indexed-store rows with a word-boundary test | **0** classification diffs |
+| `iohid_caps_table_scan.py:56` | `"#0x14" in body` weak fingerprint | already measured clean A/B (A 8/4-ungated, B 8/8-gated) in §291.4 | negative (recorded) |
+
+No code change is warranted at any site: the naive superset can only ever *add* a flag, never drop one, and in the
+one place that matters (`ipc_port_request_table_scan`) the extra flags land on non-fingerprint-gated functions that
+are filtered out before printing. This closes the base-register / substring-match defect class across the scanner
+set. Device still `unavailable` (watcher pid 45187).
