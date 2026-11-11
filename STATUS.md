@@ -12924,3 +12924,27 @@ consistent because no arm is mid-execution while the device is offline.
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 63892 polling (until ~13:24).
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.72 — `spby_remote.discover()` crashed on a slow subnet, silently dropping the watcher's LAN fallback
+[O, FIXED].**
+`discover()` runs its candidate probes under `cf.as_completed(futs, timeout=timeout)` with no handler for the
+timeout. Standard behaviour: if the timeout elapses before every probe future completes, `as_completed` raises
+`concurrent.futures.TimeoutError`, which propagates out of `discover()`.
+
+- **Why it changes results:** the watcher's stale-forwarder recovery is
+  `discover --timeout 5 2>/dev/null | head -1` (`lab/watch_unlock_oracle.sh`). stderr is discarded, so the traceback
+  is invisible and `lan` is empty — the LAN fallback is silently skipped, and the round is burned even though the
+  phone is reachable on the LAN. That is exactly the "lost unlock window" the fallback exists to prevent (§291.35
+  area). `decmpfs_push.py` calls `discover()` too and would crash instead of reporting "no device".
+- **Proof:** a patched `_port_open` that sleeps 1 s over a /24 fails `discover(0.5)` with
+  `concurrent.futures._base.TimeoutError: 253 (of 253) futures unfinished`.
+- **Fix:** catch `cf.TimeoutError` around the completion loop and keep whatever answered inside the timeout
+  (probes are individually socket-bounded, so the pool drains quickly on exit). Discovery stays best-effort and never
+  raises.
+- **Verified:** added `test_slow_subnet_does_not_raise` (slow /24 → `[]`, no exception) and
+  `test_slow_subnet_still_returns_a_fast_answer` (a candidate answering before the deadline is still returned);
+  `test_spby_remote` 7 tests green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 67241 polling (480m from
+05:40 → until ~13:40), running the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write,
+no uid 0.
