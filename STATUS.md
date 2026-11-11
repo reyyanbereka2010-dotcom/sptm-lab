@@ -13488,3 +13488,11 @@ no kernel address/value interpretation performed
 This confirms selector-17 registration and client teardown are reachable from uid 501, but it does not demonstrate stale consumption, controlled same-type reuse, a kernel address leak, or a kernel write. No sentinel was interpreted as kernel data and no write was attempted. The next missing ingredient remains a controlled replacement object or a stable kernel address; without either, this candidate cannot be connected to the R/W oracle.
 
 Artifact: `results/krw_probe_2026-11-11g/ios17observe_256.log`. Standing verdict unchanged: no kernel read, no kernel write, no uid 0, no jailbreak.
+
+## 300 — Selector-17 controlled-replacement branch closed by allocator and sink audit (2026-11-11)
+
+Audited the remaining controlled-object-replacement hypothesis for IOSurface selector 17. `IOSurfaceRootUserClient` instances are allocated/freed through a private `kalloc_type` descriptor (`0x807a100`, size `0x148`); notification nodes use a separate typed descriptor (`0x8079d80`, size `0x60`) with exactly one allocation and two frees. The client and node therefore do not share a type-keyed reclaim path in the production configuration.
+
+More importantly, both node free sites unlink the node under the root lock before destroying/freeing it, and the list-link stores are guarded by invariant traps. The only stale field is `node+0x58` (`client`), consumed by the delivery path; its audited stores remain kernel-local and PAC/lock guarded, with no input-derived destination. A same-type replacement cannot turn this path into an arbitrary kernel write without an additional unobserved corruption primitive.
+
+This closes the branch as a DoS/lifecycle candidate, not a kernel R/W route. The existing MiPhone observer remains only an inconclusive reachability oracle (`async=0`, `close=0`, `post-close messages=0`). No new sentinel arm is justified by the sink/allocator evidence. Standing verdict unchanged: kread/kwrite backends `NONE`, target proof `CLOSED`, uid 501, no kernel read/write, no uid 0, no jailbreak.
