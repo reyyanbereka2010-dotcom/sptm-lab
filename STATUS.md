@@ -12346,3 +12346,19 @@ turned up a real defect that changes the reported result.
   itself remains speculative. Standing verdict unchanged: no kernel read/write, no uid 0.
 
 `test_scanner_tooling` now 60 tests, all green. Device still `unavailable` (watcher pid 45187).
+
+**§291.46 — watcher readiness gate accepted a hung forwarder as "ready" [O, FIXED].**
+Follow-on from the 02:04 false fire. The old watcher fired on devicectl's `LAUNCHED`; the rewrite keys on the helper
+answering `id`, which is the right signal — but `probe_ok()` only rejected reset/refused strings, so a **hung**
+`iproxy` (a dead USB link that leaves `*:2224` LISTENing, pid 58878 today) would surface as an `ssh` *timeout* or
+`Connection closed` and still count as ready. That would fire the battery against a dead link and log a bogus
+`oracle complete`, exactly the failure shape of the 02:04 run.
+
+- Extended the rejection regex to `timed out|Connection closed|Operation timed out|Host is down|Permission denied`
+  (commit `5fb27e6`).
+- Behaviour check: `reset by peer` → not-ready, `command timed out` → not-ready, `Connection closed` → not-ready,
+  real `uid=501(spby) …` → READY, empty → not-ready.
+- `WatcherBatteryCoverageTests.test_readiness_gate_rejects_transport_failures` pins the four markers, so a future
+  edit cannot silently narrow the gate back.
+
+Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187). `test_scanner_tooling` now 61 tests, green.
