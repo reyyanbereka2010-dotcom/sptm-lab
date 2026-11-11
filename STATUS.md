@@ -11690,3 +11690,17 @@ the fixed corpus/dist scans: kernel write-shape signatures 2→**4** (`0xa2f1118
 `str w9,[x25,w8,uxtw #2]`, `w8` clamped by `cmp w22,#0x1f; csel w8,w22,w24,lo`, a bounded counter
 increment; the class is internal bounded arrays, not an attacker index). `test_scanner_tooling.py`
 → 19 tests.
+
+**§291.9 — write-shape (added-guard + indexed-store) hunt exhausted [O].** With the fixed
+`guard_store_scan` predicate, the whole fixed scan set yields **9** added-guard→indexed-store
+signatures: 4 core kernel, 3 AppleAVE2, 2 apfs. All triaged in context:
+- kernel `0xa7a4984` — real validate-then-store but the indexed store is unchanged A/B with an
+  immediate index (§291.5); `0xa33f0c8` — mis-pair; `0xa2f1118` — `str w9,[x25,w8,uxtw #2]` with `w8`
+  clamped by `cmp w22,#0x1f; csel w8,w22,w24,lo` (§291.8).
+- **AppleAVE2** `0x84f48cc→0x8520bbc` (app-reachable via VideoToolbox) — index `and x14,x10,#0xff`,
+  masked to 0..255; a bitmap bit-set at `x12` (`ldr/orr/bic/tst/csel/str`); the trailing `cbz w14` is
+  unrelated. Bounded by the mask.
+- **apfs** `0x9ff25bc` — the added `cmn w9,#0xc; b.lo` tests `w9`, not the store index `x26` (§291.6).
+Conclusion: the added bound either constrains a different variable or the index is mask/loop-bounded.
+No app-reachable attacker-controlled index with a newly added gating bound. Device still locked, so
+the on-device oracle cannot be run to attempt the primitive. `guard_store_scan_FIXED.txt`.
