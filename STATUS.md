@@ -12148,3 +12148,26 @@ Four independent checks, all negative (no result-changing defect):
    (`results/ane_stateful_gate_recheck_2026-11-08.md`, `results/krw_probe_2026-11-10b/dirace_2_1_8.txt`, …),
    not just `help` output.
 Device still `unavailable` (last connection 02:03); watcher pid 39196 armed to 05:32:41; battery not yet run.
+
+**§291.36 — untested-new-tooling sweep; `ave ntl-exact` added to the on-unlock battery [F/N].**
+Cross-referenced every command added in the uncommitted working tree (41 `case` labels in the
+`SSHServer.swift` diff) against `results/` (excluding `build_*` artifacts). Exactly two standalone
+candidate commands had **no** recorded on-device evidence by command name *or* output string:
+`ave ntl-exact` (`ntlExactSetterReadback`) and `sbxread`. A third, `tsync`, has a recorded live result
+(`results/miphone_live_probe_2026-11-08.md`: the typed `isMSGServiceAvailable:` NSXPC probe was exercised
+on MiPhone with both ordinary and privileged bootstrap options, both timed out, the helper survived, and the
+post-run oracle reported `uid=501`).
+- `ntl-exact` is `ave ntl` (`ntlSafeLadder`) plus a `VTSessionCopyProperty` readback of
+  `NumberOfTemporalLayers`: identical session-per-rung lifecycle, identical below-threshold values
+  `[1,7,13,15]`, same `create → EncoderUsage → setter → prepare → invalidate` order. The already-run safe
+  ladder (`results/ave_ntl_external_ladder_2026-11-08.md`) uses the same path without panic, so `ntl-exact`
+  is as safe as the arm it extends. It was added as the **last** arm of the on-unlock battery in
+  `lab/watch_unlock_oracle.sh` (after `id`/`uname`/`portcount`/`ipc1race 20 4`/`iosclirace …`/`uid0`), so
+  the two CVE arms are still recorded first.
+- `sbxread` is deliberately not run: it consumes a **caller-supplied** sandbox-extension token
+  (`sbxread TOKEN PATH`), so it is not standalone-runnable and cannot be exercised by the battery without a
+  token from another context.
+This closes the "test new tooling" gap for the command surface: every other added command already has a
+recorded run, and the one genuinely untested standalone command is now scheduled on the device's next unlock.
+Watcher restarted with the updated battery (pid 45187, 480m). Device still `unavailable` (last connection
+02:03).

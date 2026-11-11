@@ -98,6 +98,16 @@ log "post-install SSH ready=$ready2"
   run_cmd "iosclirace secs=12 churn=2 storm=4 sel17=24"
   echo "--- uid0 (stage-C/D, expected errNoKernelPrimitive) ---"
   run_cmd "uid0"
+  # New tooling arm: `ave ntl-exact` (`ntlExactSetterReadback`) is the untested
+  # standalone command — it is `ave ntl` plus a VTSessionCopyProperty readback
+  # of NumberOfTemporalLayers, over the same session-per-rung lifecycle and the
+  # same below-threshold values [1,7,13,15] that the safe `ave ntl` ladder
+  # already ran on-device without panic. Kept last so the two CVE arms above
+  # are recorded first. (`tsync` already has a 2026-11-08 live result;
+  # `sbxread` needs a caller-supplied sandbox-extension token, so neither is
+  # runnable standalone here.)
+  echo "--- ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value) ---"
+  run_cmd "ave ntl-exact"
 } >> "$LOG" 2>&1
 log "oracle complete; see $LOG"
 exit 0
