@@ -31,6 +31,7 @@ SITE2 = 0xFFFFFFF00A21475C
 SITE3 = 0xFFFFFFF00A214EAC
 SITE1_READ = 0xFFFFFFF00A214FE4
 KALLOC_HELPER = 0xFFFFFFF00A215638  # movk #0xb9dc but NOT a request-table fn
+OTHER_PAC_AUTH = 0xFFFFFFF00A42B350   # movk #0xd6ef @ #0xd8! — different pointer
 
 
 def _load(name):
@@ -121,6 +122,39 @@ class IpcScannerFixTests(unittest.TestCase):
     def test_fingerprint_drops_when_writeback_load_removed(self):
         insns = [i for i in self._by[SITE2] if "#0x68]!" not in i.op_str]
         self.assertFalse(self.ipc.fn_rt_fingerprint(insns))
+
+    def test_other_pac_diversifier_is_not_rt_fingerprint(self):
+        # 0xa42b350 loads `ldr x16,[x17,#0xd8]!` and authenticates with
+        # movk #0xd6ef — a *different* PAC-diversified pointer.  Requiring the
+        # #0x68 offset AND the 0xb9dc diversifier must reject it; a bare
+        # `autda`/`movk` test would wrongly admit it as a request-table fn.
+        self.assertFalse(self.ipc.fn_rt_fingerprint(self._by[OTHER_PAC_AUTH]))
+
+
+class BitGuardTriageTests(unittest.TestCase):
+    """tbz/tbnz-only added guards must be told apart from bounds guards.
+
+    Widening ANYGUARD recovered real control-flow guards, but a single-bit
+    test-and-branch whose operand is a *loaded struct field* or a *call return*
+    is a flag/state gate, not a bounds check.  triage_bitguards.classify_added
+    must say so, or a tbz/tbnz-only candidate would be mistaken for a recovered
+    bounds fix.
+    """
+
+    def test_struct_field_bit_test_is_bit_gate(self):
+        t = _load("triage_bitguards")
+        verdict, kinds = t.classify_added(
+            KC / "kernel-24A446.decompressed", KC / "kernel-24B119.decompressed",
+            0xFFFFFFF00A392A7C, 0xFFFFFFF00A3D3674, ["tbz w8, #0, #0xA"])
+        self.assertEqual(verdict, "bit-gate")
+        self.assertTrue(kinds and kinds[0][2].startswith("bit-gate"))
+
+    def test_call_return_bit_test_is_bit_gate(self):
+        t = _load("triage_bitguards")
+        verdict, kinds = t.classify_added(
+            KC / "kernel-24A446.decompressed", KC / "kernel-24B119.decompressed",
+            0xFFFFFFF00A5214CC, 0xFFFFFFF00A562BD8, ["tbz w0, #0, #0xA"])
+        self.assertEqual(verdict, "bit-gate")
 
 
 if __name__ == "__main__":

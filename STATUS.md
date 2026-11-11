@@ -11609,3 +11609,21 @@ audit sweep of every guard detector showed the omission was not unique to `kext_
 keeps its unsigned-bound-only `UB` deliberately; `blinded_scan`, `guard_store_scan`,
 `fn_band_diff`, `dsc_delta*`, `necp_tlv_stores` already included `tbz`/`tbnz`.) Device locked at
 end of this pass, so no further on-device runs; no panic `.ips` present.
+
+**§291.3 — triage of the tbz/tbnz-only candidates the ANYGUARD fix surfaced [O].** The widened
+`ANYGUARD` (STATUS 291) recovered 1080 added `tbz`/`tbnz` guards across 516 core-kernel
+candidates; 223 candidates contain at least one, and 108 have *no* added unsigned bound at all
+(they were entirely invisible before the fix). New tool `lab/kc/triage_bitguards.py` classifies
+each added bit-test by the instruction that produces the tested register. On the 19 `tbz`/`tbnz`-
+only candidates: 5 are low-ratio (0.009–0.24) alignment artifacts; the 14 high-ratio ones are
+**flag/state gates, not bounds checks** — e.g. `0xa392a7c` adds `ldrb w8,[x24,#0x30]; tbz w8,#0`
+(field flag), `0xa5214cc` adds `bl; tbz w0,#0` (call-return status), `0xa514c20` tests bit 0x22 of
+a global flag word. Full run over the 223: **81 bit-gate, 115 bounds(+ub), 27 mixed/unknown.**
+Conclusion: the `tbz`/`tbnz` widening is a correct *recall* fix (it finds real single-bit guards)
+but a bit-test alone is **not** evidence of a bounds fix; the KRW-relevant signal remains an added
+`cmp` + `b.hi` unsigned bound around an indexed access. No new reachable bound check was found.
+Also confirmed the request-table fingerprint is not under-matching: `0xa42b350` carries
+`ldr x16,[x17,#0xd8]!` + `movk #0xd6ef` + `autda` (a *different* PAC-diversified pointer), and is
+correctly rejected by the `#0x68` + `#0xb9dc` fingerprint. `test_scanner_tooling.py` now 12 tests
+(bit-gate vs bounds classification; other-PAC-diversifier rejection). Artifacts:
+`results/krw_probe_2026-11-10e/triage_bitguards_kernel.txt`, `kds_kernel_fixed.json`.

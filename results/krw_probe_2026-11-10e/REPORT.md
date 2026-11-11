@@ -118,9 +118,11 @@ part of the delta.
 
 ## 5. Independent validation / regression
 
-- `test_scanner_tooling.py` — 8 tests: guard regex accepts `tbz`/`tbnz`; all three stride-16
-  encodings detected; bare-`movk` helper is not a fingerprint; removing the writeback load
-  drops the fingerprint.
+- `test_scanner_tooling.py` — 12 tests: guard regex accepts `tbz`/`tbnz` (all guard
+  detectors); all three stride-16 encodings detected; bare-`movk` helper is not a fingerprint;
+  removing the writeback load drops the fingerprint; a different PAC diversifier
+  (`#0xd8`/`0xd6ef`) is not a fingerprint; a loaded-field bit-test and a call-return bit-test are
+  classified `bit-gate`, not bounds.
 - `test_ipc_idx_consumers.py` — 11 tests: 10 request-table functions; 6 consumers
   (`0xa21475c`, `0xa21482c`, `0xa21493c`, `0xa214eac`, `0xa214fe4`, `0xa215050`);
   `0xa215638` not a consumer; walk/teardown functions fingerprint-only.
@@ -129,7 +131,32 @@ part of the delta.
 
 ---
 
-## 6. Unresolved questions (recorded, not assumed)
+## 6. tbz/tbnz candidate triage (added after the ANYGUARD fix)
+
+The widened `ANYGUARD` recovered 1080 added `tbz`/`tbnz` guards across 516 core-kernel
+candidates; 223 candidates carry at least one, and 108 have no added unsigned bound at all
+(invisible before the fix). New tool `lab/kc/triage_bitguards.py` classifies each added bit-test
+by the instruction that produces the tested register.
+
+| class | count (of 223) | meaning |
+|---|---|---|
+| `bounds(+ub)` | 115 | also has an added `cmp`+`b.hi` unsigned bound — the KRW-relevant shape |
+| `bit-gate` | 81 | single-bit test on a loaded struct field / call return — flag/state gate |
+| `mixed/unknown` | 27 | producer not resolvable in a short backward window |
+
+Of the 19 `tbz`/`tbnz`-only candidates (no unsigned bound), 5 are low-ratio alignment
+artifacts and the 14 high-ratio ones are all `bit-gate`: e.g. `0xa392a7c` adds
+`ldrb w8,[x24,#0x30]; tbz w8,#0`, `0xa5214cc` adds `bl; tbz w0,#0`, `0xa514c20` tests bit
+`0x22` of a global flag word. **A bit-test alone is not a bounds fix**; the widening is a
+correct recall fix, but it does not surface a new reachable bounds check.
+
+Independent check that the request-table fingerprint is not under-matching: `0xa42b350`
+carries `ldr x16,[x17,#0xd8]!` + `movk #0xd6ef` + `autda` — a *different* PAC-diversified
+pointer — and is correctly rejected by the `#0x68` + `#0xb9dc` fingerprint.
+
+---
+
+## 7. Unresolved questions (recorded, not assumed)
 
 1. **Index producer.** No app-reachable path yielding `type != NONE` with a request-slot
    link (`ie_next` aliasing `ie_request` at `+0xc`) was found (§143.4). The rescan path is
