@@ -12430,3 +12430,29 @@ this window: the in-situ 112611 arm would have re-run the *buggy* verifier and r
 `test_scanner_tooling` 62 tests, green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
 Battery is now: id, uname, portcount, ipc1race, iosclirace-sel17, uid0, iosclirace-double, ave-ntl-exact,
 dnnotify, iokmap, 112611.
+
+**§291.50 — mechanical adjudicator for the battery log; over-reading is now a tool error [O].**
+The 02:04 run was read by hand and needed a paragraph of reasoning to establish that nothing had run at all. That is
+exactly the kind of small-sample judgement that turns noise into a claim, so the log now has a parser
+(`lab/battery_verdict.py`, commit `30ff963`): it splits `--- <arm> ---` sections and labels each
+
+- `HIT` — would overturn the standing verdict: `uid=0`, `uid N → 0`, `ROOT ACHIEVED`, `CODE EXECUTION CONFIRMED`,
+  `Kernel panic`/`panicString`/`panic(0x`, `bytes>0 first=` (CG wrote our fake page), `stable-same-offset>0`
+  (kread candidate).
+- `NOTABLE` — new capability/surprise, not a primitive: `map ok>0` (IOSKMapper reachable), both double-closes taking
+  one client, the 27.x `0xe00002d8` not-ready guard on 24A446, `entry-table grows completed>0`.
+- `ERROR` — transport failure; the arm did not run.
+- `NEGATIVE` / `INFO` / `NO-VERDICT` as before.
+
+It also derives the expected arms from the watcher's own `run_cmd "..."` lines and reports
+`MISSING arms (battery truncated?)`, so a panic or dead link cannot masquerade as a clean run. Exit status is 1 only
+on a HIT.
+
+Verified on the real log: the 02:04 false fire now reads six `ERROR` sections + five missing arms and prints
+`verdict: battery did not run to completion; no evidence either way` — the correct reading, produced mechanically.
+Verdicts are wired into the watcher's tail (commit `6ea153f`), so every future run is self-adjudicated.
+
+8 regression tests (`BatteryVerdictTests`) cover: uid-0 → HIT, uid 501 → not HIT, `survived: no panic` → not a panic,
+transport → `ERROR` (was `INFO` before the fix), `map ok>0` → NOTABLE not HIT, double-close `closes>cycles` →
+NOTABLE, missing-arm detection, and a clean battery keeping the standing verdict. `test_scanner_tooling` 71 tests,
+green. Device still `unavailable` (`Last Connection 02:03:00`, watcher pid 45187).
