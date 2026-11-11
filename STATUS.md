@@ -13050,3 +13050,32 @@ to git, matching the repo's existing treatment of the `run_*` scratch drivers.
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from
 05:45 → ~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.77 — a `race`/`jrace` arm that refused preflight read as a clean "standing verdict stands" (false clean)
+[O, FIXED].**
+
+The `race` kern-write arms are the battery's only designed path to a kern rw. On a DMA preflight failure `cmdRace` returns *without running the
+campaign*:
+
+```text
+  REFUSED: real DMA preflight failed — <error>
+  (no stub AppDmaClient fallback; fix client or mode)
+```
+
+`jrace` returns `  preflight failed: Fault(reason: …)`, and a mid-campaign throw prints `  core failed: …`. None of these matched any
+`battery_verdict` rule, so such a section read `NO-VERDICT` — and `render` only escalates on `HIT`, `ERROR`, or a missing arm, so a refused
+`race` arm let the verdict print **`no primitive marker; standing verdict stands`** as if the write path had been exercised and found clean. That
+is the mirror of §291.69: there a received hit was discarded, here a *non-run* was laundered into a clean negative. It is reachable — a prior
+battery arm can leave the AGX/Metal path degraded, or the mode's formation can fail to set up, and the arm then refuses.
+
+- **Fix:** `ARM_REFUSED_RE = r"REFUSED:\s*real DMA preflight failed|preflight failed:|core failed:"` → `ERROR ("arm refused to run; path not
+  exercised")`, evaluated after `HIT`/transport/unknown-command and before the NOTABLE/NEGATIVE rules. Treated like a transport failure:
+  `render` now prints `battery did not run to completion; no evidence either way`, which is the honest reading when an arm never ran. The
+  success wording `… preflight OK …` does not match the rule.
+- **Verified:** a `REFUSED: real DMA preflight failed` body → `ERROR` + "did not run to completion"; a clean body with `preflight OK` +
+  `§4D pages: … structured=0` + `§4E: no hits yet` → `NEGATIVE` + "standing verdict stands". Added
+  `test_arm_refusal_reads_error_not_clean` (three refusal wordings) and `test_preflight_ok_is_not_error`; `BatteryVerdictTests` 17,
+  `test_scanner_tooling` 91 tests green.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from 05:45 →
+~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
