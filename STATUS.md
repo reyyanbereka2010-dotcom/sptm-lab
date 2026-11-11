@@ -13079,3 +13079,40 @@ battery arm can leave the AGX/Metal path degraded, or the mode's formation can f
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from 05:45 →
 ~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.78 — the `race` §4E elevation to `uid=0` is stubbed: a hit can demonstrate the write, never the elevation [N / lead].**
+Audited the write path's final step (the objective is a kern rw; a structured PTE page is the repo's milestone for it, and `uid=0` is the step
+past it). `MTLBlitClient.fireWrite` (`JBApp/ExploitCore.swift` L1803) is a real mechanism — it fills `dst`/`dstTex` with the payload and issues
+a **reversed blit `dst → src`**, writing through the still-translated stale `src` PA (the DART window held until `flush()`); its own note says
+`[D]: not yet exercised on-device`.
+
+But the only elevation attempt, `KernelElevator.attempt` (L3018), **pivots a PTE and stops**: it calls `buildPivotPayload`, which replaces one
+structural PTE's PA field with an *already-observed* kernel PA ("the safest first write"), then `fireWrite`s that page and returns
+`elevated = (uidAfter == 0)`. It never targets the credential, so `uidAfter` stays 501 — `ELEVATED uid=0` is unreachable by construction.
+The credential chain is declared and unused:
+
+| constant | value | references |
+|---|---|---|
+| `procProcRoOffset` | 24 | 1 (definition only) |
+| `procRoUcredOffset` | 40 | 1 |
+| `ucredUidOffset` | 24 | 1 |
+| `ucredRuidOffset` | 28 | 1 |
+| `ucredSvuidOffset` | 32 | 1 |
+
+`grep` finds no `cr_uid`/`p_ucred` patch anywhere in `JBApp/*`; the host-side elevator (`sptm_jb.py` `KernelElevator.elevate`) *does* patch
+`cr_uid`/`cr_ruid`/`cr_svuid` from the two-step chain, but is gated on `bypass.has_kernel_rw` ("no such backend is shipped for iOS 27.0.1") —
+circular, same as the app. These app constants match `offsets_27.0.1.json` (`proc_proc_ro_offset:24`, `proc_ro_ucred_offset:40`,
+`ucred_uid_offset:24`, `ucred_ruid_offset:28`, `ucred_svuid_offset:32`), so the *values* are right; the *use* is missing.
+
+Consequence for the battery, none: the primitive the objective names (a kern rw) manifests as `§4D pages: … structured=M` / `pte_structured=true`,
+and those are already HIT rules (§291.65); the `uid0` arm and the post-kern-write `id` arm (§291.74) independently catch a real elevation from
+any other route. What the audit fixes is the *expectation*: a `race` hit will read `HIT (structural PTE bytes in readback)` plus a `NOTABLE`
+(`§4E … write(s) fired`), **not** `🎯 ELEVATED uid=0`, until the follow-on ucred write is implemented.
+
+**Lead (next device session, only after a `structured>0` hit):** use the pivot to read one kernel page, traverse
+`proc → +24 p_proc_ro → +40 p_ucred`, then `fireWrite` `cr_uid`/`cr_ruid`/`cr_svuid` (+24/+28/+32) to 0 — the multi-stage step that turns the
+demonstrated write into `uid=0`. Not implemented here: it cannot be validated without the device (absent), and a blind kernel write risks a
+panic, so it is recorded rather than applied.
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling (480m from 05:45 →
+~13:45) with the 14-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
