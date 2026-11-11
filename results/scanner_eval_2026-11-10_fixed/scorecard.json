@@ -78,11 +78,12 @@
   "crisp_fixes": {
    "scope": "all",
    "positives_applicable": 5,
-   "positives_localized": [],
-   "positives_missed": [
+   "positives_localized": [
     "ios-insert-112477",
     "ios-purge-112477",
-    "ios-purge_virtual-112477",
+    "ios-purge_virtual-112477"
+   ],
+   "positives_missed": [
     "kern-msum16-112476",
     "kern-madjsum16-112476"
    ],
@@ -140,7 +141,7 @@
     "kext_delta_scan": "LOC(c) miss(guard)",
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
-    "crisp_fixes": "\u2014",
+    "crisp_fixes": "LOC(F) n/a(near-identical)",
     "candidate_matrix": "\u00b7",
     "candidate_triage": "\u00b7",
     "patch_hunt": "rank221/251 chg2370 sim0.11"
@@ -154,7 +155,7 @@
     "kext_delta_scan": "LOC(c) miss(store)",
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
-    "crisp_fixes": "\u2014",
+    "crisp_fixes": "LOC(F) n/a(near-identical)",
     "candidate_matrix": "\u00b7",
     "candidate_triage": "\u00b7",
     "patch_hunt": "rank221/251 chg2370 sim0.11"
@@ -168,7 +169,7 @@
     "kext_delta_scan": "LOC(c) miss(store)",
     "blinded_scan": "\u2014",
     "guard_store_scan": "\u2014",
-    "crisp_fixes": "\u2014",
+    "crisp_fixes": "LOC(F) n/a(near-identical)",
     "candidate_matrix": "\u00b7",
     "candidate_triage": "\u00b7",
     "patch_hunt": "rank221/251 chg2370 sim0.11"

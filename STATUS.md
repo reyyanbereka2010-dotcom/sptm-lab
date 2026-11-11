@@ -11857,3 +11857,23 @@ Each outer round (re)launches the app, then probes SSH for ~45 s (`probe_ok` rej
 `reset by peer`/`kex_exchange`/`Connection refused`); on the first good answer it runs the battery and
 exits. No dependence on launch strings or a fixed delay. Relaunched (pid 23602, max 120 m).
 The battery itself is unchanged. The failed 02:04 run is preserved in `unlock_oracle.log`.
+
+**§291.19 — eval captures regenerated from the fixed delta set; blinded_scan idx-store FN [O].**
+The `results/scanner_eval_2026-11-10_fixed/` downstream captures (`blinded_*`, `crisp_*`) had been
+generated from the *stale* committed `lab/kc/kext_delta_scan*.json` (Nov 6) rather than from the
+directory's own `kext_delta_scan*.json`, so the scorecard was internally inconsistent after the
+§291.16 store-arm change. Regenerated every capture from the directory's delta JSONs with the fixed
+tools: `blinded_IOSurface.txt` (0 rows), `blinded_kernel.txt` (80 rows), `crisp_IOSurface.txt` (3 rows),
+`crisp_kernel.txt` (48 rows). `scanner_eval.py` now reports **`crisp_fixes` 3/5** (was 0/5) — it
+localizes all three CVE-2026-112477 IOSurface fixes (`insert`, `purge`, `purge_virtual`) — with
+identical-negative FP 0 and changed-non-fix FP 0 (it is a localization tool; `mechanism_correct 0/3`
+is by design). `kext_delta_scan` stays 5/5; `blinded_scan`/`guard_store_scan` stay 0/5.
+
+Separately, `blinded_scan`'s reported `idx_store_added` field used an inline hand regex
+`^(str|stp|stur)\s+R,\s*\[R,\s*R` that omitted the byte/halfword stores, so a register-indexed
+`strb`/`strh` behind a check triple reported `False`. Membership now comes from `isa_mnem.is_store`
+via `_is_indexed_store` (the register fold makes an indexed address `[R, R]`). Measured on the full
+fixed scan set (225 rows, `--limit 100000`): **5 rows flip `idx_store_added` False → True**
+(FairPlayIOKit, AppleFSCompressionTypeZlib, UDIFDiskImage, IOAudioCodecs, ASIOKit). The field is
+informational (not a filter), so the corpus scorecard is unchanged. `test_scanner_tooling.py` → 36
+tests.

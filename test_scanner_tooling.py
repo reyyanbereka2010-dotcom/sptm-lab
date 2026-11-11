@@ -263,6 +263,29 @@ class BlindedTripleTests(unittest.TestCase):
             ["mov R, R", "cmp R, R", "b.hs #0xA"]), 0)
 
 
+class BlindedIdxStoreTests(unittest.TestCase):
+    """blinded_scan's `idx_store_added` field must see byte/halfword stores.
+
+    The field's inline regex listed only `str|stp|stur`, so a register-indexed
+    `strb`/`strh` — the off-by-one OOB-write shape — reported
+    `idx_store_added=False`.  Membership now comes from `isa_mnem`; the register
+    fold turns every `x`/`w` reg into `R`, so an indexed address is `[R, R]`.
+    Measured on the fixed scan set: 5 rows flip to True.
+    """
+
+    def test_byte_halfword_indexed_stores_detected(self):
+        b = _load("blinded_scan")
+        for s in ("str R, [R, R]", "str R, [R, R, lsl #3]",
+                  "strb R, [R, R]", "strh R, [R, R]"):
+            self.assertTrue(b._is_indexed_store(s), s)
+
+    def test_immediate_offset_and_loads_rejected(self):
+        b = _load("blinded_scan")
+        for s in ("str R, [R, #0x8]", "strb R, [R, #0x2d]",
+                  "str R, [sp, #0x78]", "ldr R, [R, R, lsl #3]"):
+            self.assertFalse(b._is_indexed_store(s), s)
+
+
 class MemBoundCmpTests(unittest.TestCase):
     """memcmp_guards must detect the *encodable* memory-loaded-bound shape.
 

@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capstone  # noqa: E402
+import isa_mnem  # noqa: E402
 import kcfileset as KF  # noqa: E402
 import funcstarts  # noqa: E402
 
@@ -35,6 +36,19 @@ BR = re.compile(r"^b\.(hi|lo|hs|ls|cs|cc|gt|ge|lt|le|eq|ne)\b|^cbnz|^cbz|^tbz|^t
 LD = re.compile(r"^(ldr|ldur|ldrh|ldrb|ldrsw|ldrsh|ldursb|ldursh)\b")
 CMP = re.compile(r"^(cmp|subs|cmn)\b")
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+# A register-indexed store in a *blinded* stream: every `x`/`w` register is
+# folded to `R`, so an indexed address has a bare `R` as its second operand
+# (`[R, R]`, `[R, R, lsl #3]`), while an immediate offset keeps its `#imm`.
+# Store membership comes from `isa_mnem`; the original inline regex listed only
+# `str|stp|stur`, so a register-indexed `strb`/`strh` reported
+# `idx_store_added=False`.
+IDX_OPERAND = re.compile(r"\[\s*[^,\]]+,\s*R\b")
+
+
+def _is_indexed_store(s):
+    n = s.split(" ", 1)[0]
+    return (bool(IDX_OPERAND.search(s))
+            and isa_mnem.is_store(n, s[len(n):].strip() or None))
 
 
 def kext(data, name):
@@ -134,7 +148,8 @@ def main(argv=None):
                         added += ib[j1:j2]
                 # find check triples: bound-load ... cmp ... branch
                 triples = count_triples(added)
-                idx_store = any(re.search(r"^(str|stp|stur)\s+R,\s*\[R,\s*R", s) for s in added)
+                idx_store = any(
+                    _is_indexed_store(s) for s in added)
                 if triples:
                     rows.append((triples, ratio, nm, c, added, idx_store))
     rows.sort(key=lambda r: (-r[0], -r[1]))
