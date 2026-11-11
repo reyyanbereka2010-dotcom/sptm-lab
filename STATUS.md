@@ -13201,3 +13201,23 @@ is the write-side twin of §291.79 (there: the adjudicator missed the milestone;
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
 (480m from 05:45 → ~13:45). Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.81 — battery-coverage pin for the `race` arms: NOT a defect (negative audit result) [N].**
+
+Audited `WatcherBatteryCoverageTests` (`test_scanner_tooling.py`) for an arm silently dropped from the battery. I first read only
+`REQUIRED_ARMS` (which lists `id`, `uname`, `portcount`, `uid0`, `ipc1race`, `ave ntl-exact`, `dnnotify`, `iokmap`, `112611` and the
+two `iosclirace` arms) and concluded the three `race` arms were unpinned — then committed a pin for them (29d192c). That conclusion
+was **wrong**: the same test class already has `test_battery_includes_the_designed_kern_write_path` (present at `d733e8b`), which
+asserts `run_cmd "race 8 2 noCopyDrain 16 384"`, `run_cmd "race 6 2 pressureios"` and `run_cmd "race 6 2 maphold"` are present and
+each precedes `run_cmd "iosclirace secs=12`, plus the post-`race` `id` end-state check (`text.count('run_cmd "id"') >= 2`, last `id`
+after `race 6 2 maphold` and before the closed-path arms). The write-path coverage was already pinned; my addition duplicated it.
+
+- **Action:** reverted 29d192c (`56428c8`). No behavior change; the existing pin stands.
+- **Lesson recorded:** `REQUIRED_ARMS` is one of several pins in the class, not the whole coverage — a coverage audit must read
+  every `test_*` method before calling an arm unpinned. The only genuinely un-pinned item was the *intra*-`race` ordering
+  (`112611` < `noCopyDrain` < `pressureios` < `maphold`), which is result-neutral (reordering those three does not change any
+  adjudicated verdict), so it is recorded here rather than added — no churn.
+- **Verified:** `test_scanner_tooling` 94 tests green after the revert (back to the pre-§291.81 count).
+
+Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
+(480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
