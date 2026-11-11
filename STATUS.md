@@ -11468,3 +11468,39 @@ measured at 2× dose).
 No panic `.ips`; process alive.
 
 **Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
+
+## 290 — IOSurface pivot: never-tested oracles null (`ios34` handler-blocked, `surfoext` external backing inert); gates re-closed (2026-11-10)
+
+The audit step said: force the request-table grow/rescan race (done — `ipc1race` §288/§289, 44
+grows, survived), and on survival pivot to the other strongest frontier write-shape, IOSurface,
+with a bounded device test and a gate re-check. This entry is that pivot. Report + logs:
+`results/krw_probe_2026-11-10d/iosurface_pivot_2026-11-10.md` and the same directory. Null.
+
+**112477 not re-run.** The IOSurface-notify device phase is already complete and concluded DoS-only
+(`results/device_test_112477_2026-11-10.md`): `iosnotify` 256-round spray (stale set/remove-success
+256/256), `ioscall 17 pin async` kr=0x0, `iosclirace` 2.41M sel-17 inserts / 135k churn, all
+`survived: no panic`. Re-running adds nothing; the *unrun* IOSurface coverage is the two oracles
+below.
+
+**`ios34` — IOSurfaceRoot selector 34 (kernel-read oracle), never run before.** Handler
+`0xfffffff009c60130`, surface ID as the only scalar, 3176-byte struct out; harness counts
+kernel-range qwords. Result: `prime(sel6 create)=0x0` but `kr=0xe00002bf` — the handler returns
+before any ID lookup at the `UC+0xF8` (parent/attached-surface) precondition (`0xe00002bf` from
+`0xfffffff009c7017c`). **Kernel-read path blocked at the handler precondition; nothing disclosed.**
+
+**`surfoext` — external-memory IOSurface backing, never run before.** Tests whether an IOSurface
+made with `kIOSurfaceMemoryRegion` = an anon-mmap VA keeps pages non-wired (the §4B external-backing
+premise). Result: `surfSentinel=0x00000000` (≠ our `0xbeefcafe` sentinel) and `surfReadBack=0x0` —
+the surface base is **not** our external region; `madv_rc=0` with `mmapReadBack` still the sentinel
+(`wiring=WIRED(madvise-noop)`) — pages stayed resident. **The external-backing path does not
+engage**, so no §4B formation route via `kIOSurfaceMemoryRegion`.
+
+**Gate re-check (post-IOSurface):** `id` uid 501; `krwprep status` CLOSED/NONE/NONE; `krwprep leak
+3` `kernel-shaped-qwords=4` but **`stable-same-offset=0`** (offsets shuffled `+0x2898`/`+0x28c8`/
+`+0x40d8` between runs — noise, not a read); SPTM `kread_probe.py :5350` gate `0xe0000002`. No
+panic `.ips`; process alive.
+
+**Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
+Both strongest frontier write-shapes (IPC request-table, IOSurface 112477) remain reachable but
+not usable; each still needs a separate corruption/lifetime primitive that no reachable path
+provides.
