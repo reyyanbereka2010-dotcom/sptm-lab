@@ -11781,3 +11781,12 @@ installed helper is unchanged and the oracle is unaffected.)
 *A systematic check for this class* — every backtick-quoted token in `JBApp/*.swift` diffed against
 the full `case "..."` token set — found no other reference to a missing command (remaining hits are
 Swift variable names and kernel symbol names, not commands).
+
+**§291.15 — triage_bitguards LOAD predicate audited (negative, no change) [O].**
+`triage_bitguards.LOAD` matches `ldr/ldrb/ldrh/ldursb/ldursh/ldur/ldursw/ldrsw` but not the
+acquire/unprivileged/sign-extending loads (`ldar`, `ldapr`, `ldaxr`, `ldxr`, `ldtr*`, `ldrsb`,
+`ldrsh`), so a bit-gate on an atomically-loaded flag would classify as `unknown`. Broadening the set
+and re-running `classify_added` over every bit-test candidate in the fixed scan set (465 rows,
+`added_ub` empty) changes **0** verdicts (`bit-gate=393, mixed/unknown=72` in both). The producer
+search also walks back only 12 instructions and the tested flag is normally loaded with a plain
+`ldrb`, so the omission does not manifest here. No change.
