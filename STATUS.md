@@ -12667,3 +12667,23 @@ it: `HardwarePlatform t8110`, `ProductType iPhone16,1`, `HardwareModel D49AP`, `
 `uname` `RELEASE_ARM64_T8110 iPhone14,6`. This is the already-documented quirk (`ideviceinfo` ProductType reads
 `iPhone16,1`/D49AP while `HardwarePlatform=t8110`), not a second device. Static addresses keyed to T8110/24A446 stand;
 no change, open question closed. Watcher pid 60387 still polling; device `unavailable`.
+
+**§291.61 — decmpfs leak arm considered for the battery; declined (exhausted), and its HIT rule pinned [N].**
+Chasing the one `battery_verdict` HIT rule that no battery arm can produce (`stable-same-offset=(?!0)`) led to
+`krwprep leak`, the decmpfs info-leak path and the only kread-candidate mechanism in the helper. Checked whether it
+belongs in the on-device battery:
+
+- It is runnable over SSH: `stepZeroGate` creates a temp file and sets `com.apple.decmpfs`, then
+  `repeatSweep(times:, only: ["chunked-produce0-one"])` needs the pushed vector tree
+  (`Documents/decmpfs_vectors/manifest.json` + per-config `decmpfs.hex`/`original.bin`), which exists on the host
+  (`results/decmpfs_vectors/chunked-produce0-one`) and can be laid down with `lab/decmpfs_push.py`.
+- **But the oracle is already exhausted.** Recorded runs show `leak samples=3 kernel-shaped-qwords=2
+  stable-same-offset=0`, `samples=3 … qwords=4 … =0`, `samples=4 … qwords=25 … =0`, `samples=8 … qwords=5/357 …
+  =0` — the "kernel-shaped" qwords are noise; stability is zero every time. Per the standing decision to not re-run
+  exhausted oracles without a new reason, adding a push step plus the arm would spend on-device time for no new fact,
+  so it is **not** added.
+
+The rule is kept as a defensive net and is now pinned by `test_stable_same_offset_is_a_hit`: `=0` → not a HIT,
+`=2` → HIT. That is the only HIT rule with no producing arm, and it now cannot be silently weakened. `test_scanner_tooling`
+81 tests green. Device still `unavailable` (`Last Connection 02:03:00`); watcher pid 60387 polling. Standing verdict
+unchanged.
