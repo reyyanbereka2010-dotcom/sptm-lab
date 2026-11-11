@@ -13407,3 +13407,19 @@ Regression: `./venv/bin/python test_scanner_tooling.py` → `Ran 97 tests in 12.
 Source state: `JBApp/WqPtrRace.swift` is a new untracked file; `JBApp/SSHServer.swift`, `JBApp/JBAppApp.swift` and `SPBYHelper.xcodeproj/project.pbxproj` carry pre-existing tracked edits and are left unstaged. Only this STATUS section, the two new KDK delta tools, the new probe, and the result artifacts are committed.
 
 Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+## 294 — IGMP/MLD multicast arm: joins reachable on MiPhone, churn negative; zero-ref path is interface-detach-only (2026-11-11)
+
+Continuing 112474 localization with the multicast lifetime family. `results/cve_2026_112474_multicast_2026-11-11.md`, `results/krw_probe_2026-11-11c/`.
+
+**§294.1 — membership joins are app-reachable in this container [O].** New arm `JBApp/McastRace.swift` (`mcjoin`, `mcrace`) wired into `JBApp/SSHServer.swift`. On MiPhone/24A446 as uid 501, `mcjoin` joins `239.255.255.250` on the kernel-selected interface and `239.255.43.21` on `lo0`/`pdp_ip0`/`en2`, plus `ff02::1` on `lo0`/`en0`/`pdp_ip0`/`awdl0`/`llw0`/`utun0` — every join returns `OK`, despite the app carrying no `com.apple.developer.networking.multicast` entitlement. `multicast_loop=OK`; `sendto 224.0.0.1:9` returns `EHOSTUNREACH` (routing, not permission). The membership join/leave path is therefore genuinely testable here.
+
+**§294.2 — the changed zero-transition is not on the app leave path [O].** The six iOS changed symbols in the family (`_igi_remref`, `_igmp_timeout`, `_in_joingroup`, `_in6_mc_join`, `_mld_timeout`, `_mli_remref`) are all also changed in the pure macOS 27.0.1→27.2 delta. But `_in_leavegroup`, `_in6_mc_leave`, `_inm_remref` and `_in6m_remref` are absent from the 426-row iOS changed set: the app's last-leave path is byte-identical between 24A446 and 24B119. In `xnu-12377.121.6`, `igmp_domifattach` takes two `igi` references (igi_head + caller), and `igi_delete` at interface teardown drains `igi_gq`/`igi_v2q`/relq and releases the igi_head reference; an app join/leave only drops the inm's own igi reference, so `igi_remref` cannot reach its zero branch (the new relq-drain block) from `setsockopt`. The B-side deferral is an interface-detach-vs-timeout hardening path.
+
+**§294.3 — device churn negative [NEGATIVE].** Three bounded arms: `mcrace 30 4 fast` → sockets=1,712,142, joins_ok=1,712,142, drops=0; `mcrace 45 6 leave` → sockets=2,928,667, joins=drops=2,928,667; `mcrace 60 8 mix` → sockets=3,551,845, joins_ok=3,551,845, drops=1,776,058. Zero join/drop/socket errors in all three, `survived=yes`. `systemCrashLogs` pulled to `lab/tmp_work/crashlogs_1111c`: no panic, no `VTDraw` crash, no `ExcResource`; the only panic-matching files are `forceReset-full` from 08:10/08:50, outside the 13:0x–13:2x window. Consistent with §294.2: not the app-reachable 112474 site.
+
+Regression: `./venv/bin/python test_scanner_tooling.py` → `Ran 97 tests`, `OK`.
+
+Source state: `JBApp/McastRace.swift` is a new untracked file; `JBApp/SSHServer.swift` and `SPBYHelper.xcodeproj/project.pbxproj` carry pre-existing tracked edits (plus the new dispatch/project refs in the working tree) and are left unstaged. Only this STATUS section, the new probe, the result note, and the new logs are committed.
+
+Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
