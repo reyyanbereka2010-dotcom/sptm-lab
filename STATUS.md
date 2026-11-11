@@ -12707,3 +12707,29 @@ on-device battery:
 So every kernel-shaped lead the repo has is in the battery; the omissions are userspace/OOP paths, not kernel ones.
 No change. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling
 (480m from 05:08 → ~13:08). Standing verdict: no kernel read, no kernel write, no uid 0.
+
+**§291.63 — 112507 attribution resolved; no `necpfuzz` battery arm needed [N].**
+Closed the ambiguity from the checkpoint: `results/verdict_ipc_port_request_24A446_2026-11-05.md` and
+`results/exploitables_instead_of_devmode_2026-11-04.md` attached CVE-2026-112507 to two different mechanisms. The
+detailed, instruction-level verdict is the authority: **112507 is the `ipc_port_request_*` family OOB** — a deleted
+`ipc_port_request_table_get()` bound check leaving `type` (read), `cancel`/`alloc` (write) and `sparm` (RMW)
+dereferencing an unchecked `ie_request` index; it matches the advisory text (*"out-of-bounds write … improved bounds
+checking"*, fixed 27.2, Tim Michaud) and names concrete A446/B119 instruction pairs at
+`0xfffffff00a214fe4/…215050/…214eac/…21475c`.
+
+- **The "NECP TLV" line was an earlier hypothesis for the same CVE number.** `necpfuzz` is still labelled
+  `(112507 reach)` in the helper help, but `results/necp_112507_miphone_recheck_2026-11-09.md` already ran it on
+  device: the bounded probe reached the socket-option machinery (`0x1120`, incl. the private `TCP_MULTIPATH` mode and
+  the loopback subflow prerequisite) and got only ordinary validation returns — `EINVAL`/`ENOENT`/`ENOPROTOOPT` —
+  with `uid/euid/gid 501/501/501`, `krwprep` target proof `CLOSED`, kread/kwrite `NONE`, sandbox intact, no crash.
+  Its own verdict: *"an app-reachable socket-option surface, not the vulnerable resolver-parser store or a kernel
+  write primitive"*, and it has no driveable next step from uid 501.
+- **Therefore the battery needs no `necpfuzz` arm.** The primary 112507 mechanism arm is already `ipc1race 20 4`
+  (all four `ipc_port_request_*` consumers verified driven in §291.57), and the NECP surface probe is a settled
+  negative whose repeat would reproduce the same EINVALs (added: re-running an exhausted surface probe is exactly
+  the standing "don't re-run exhausted oracles" case). The verdict itself recommends closing the family as
+  **latent / not pinnable from uid 501** — its primitives are a PAC-signed pointer (`alloc`), 8 zero bytes
+  (`cancel`) and an OR of `0x1` (`sparm`), none an arbitrary write, and §3 shows no non-racy producer.
+
+No change. Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0); watcher pid 60387 polling
+(480m from 05:08 → ~13:08). Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
