@@ -46,23 +46,23 @@ BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 _KCACHE = {}
 
 
-def _kload(path):
-    path = str(path)
-    if path in _KCACHE:
-        return _KCACHE[path]
+def _kload(path, name="com.apple.kernel"):
+    key = (str(path), name)
+    if key in _KCACHE:
+        return _KCACHE[key]
     data = Path(path).read_bytes()
-    _n, sections, _r = kext_sections(data, "com.apple.kernel")
+    _n, sections, _r = kext_sections(data, name)
     tva, text = get_section(data, sections, "__TEXT_EXEC", "__text")
     if not text:
         tva, text = get_section(data, sections, "__TEXT", "__text")
-    starts = sorted(funcstarts.decode(data, "com.apple.kernel")[2])
-    _KCACHE[path] = (text, tva, starts)
-    return _KCACHE[path]
+    starts = sorted(funcstarts.decode(data, name)[2])
+    _KCACHE[key] = (text, tva, starts)
+    return _KCACHE[key]
 
 
-def _finsns(path, addr):
+def _finsns(path, addr, name="com.apple.kernel"):
     import bisect
-    text, tva, starts = _kload(path)
+    text, tva, starts = _kload(path, name)
     i = bisect.bisect_left(starts, addr)
     if i >= len(starts) or starts[i] != addr:
         return None
@@ -105,15 +105,16 @@ def norm(insns):
     return [f"{i.mnemonic} {BIGHEX.sub('0xA', i.op_str)}".strip() for i in insns]
 
 
-def classify_added(ka, kb, a_va, b_va, added_guards):
+def classify_added(ka, kb, a_va, b_va, added_guards, name="com.apple.kernel"):
     """Return (verdict, [ (guard, producer_insn, kind) ]).
 
     A and B are *different* kernels with different function-start tables, so
-    each address must be decoded against its own kernel.
+    each address must be decoded against its own kernel, and the kext ``name``
+    selects the right fileset entry (non-kernel kexts have their own text).
     """
     import difflib
-    a = _finsns(ka, a_va)
-    b = _finsns(kb, b_va)
+    a = _finsns(ka, a_va, name)
+    b = _finsns(kb, b_va, name)
     if a is None or b is None:
         return "unknown(addr-not-fn-start)", []
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
@@ -190,7 +191,7 @@ def main(argv=None):
         else:
             verdict, kinds = classify_added(
                 Path(args.kernel_a), Path(args.kernel_b),
-                int(c["a_va"], 16), int(c["b_va"], 16), c["added_guards"])
+                int(c["a_va"], 16), int(c["b_va"], 16), c["added_guards"], nm)
         counts[verdict] = counts.get(verdict, 0) + 1
         if idx >= args.top:
             continue
