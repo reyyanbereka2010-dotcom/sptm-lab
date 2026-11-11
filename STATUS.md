@@ -13242,3 +13242,28 @@ before the `race` arms run and the battery never exercises the kern-write path t
 
 Device still `unavailable` (`Last Connection 02:03:00`, Apple-USB count 0), not on the LAN; watcher pid **68338** polling
 (480m from 05:45 → ~13:45) with the 15-arm battery. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
+
+**§291.83 — host-side tooling re-verification while the device is absent (negative audit result) [N].**
+
+Device still absent, so no on-device step. Re-ran the read-only host checks that sit on the kern-rw post-hit path:
+
+- **Compile/import sweep clean.** `venv/bin/python -m py_compile` over `lab/*.py`, `lab/kc/*.py` and top-level `*.py`: all clean.
+- **ucred offset chain consistent (confirmation, no defect).** `offsets_27.0.1.json` `proc_proc_ro_offset=24 / proc_ro_ucred_offset=40 /
+  ucred_uid_offset=24 / ucred_ruid_offset=28 / ucred_svuid_offset=32` equals `lab/kc_offsets.py` `BUILT_IN_DB["27.0.1"]`
+  (`0x18 / 0x28 / 0x18 / 0x1C / 0x20`) equals `JBApp/ExploitCore.swift` `KernelElevator` constants (`24/40/24/28/32`) equals the
+  `SSHServer.swift:1297` output text. The *values* agree end-to-end; the *use* remains the §291.78 stub (PTE pivot only), unchanged.
+- **`battery_verdict` multi-token arm matching — no false "missing".** `expected_arms()` returns the full quoted command (e.g.
+  `race 8 2 noCopyDrain 16 384`) and `adjudicate()` matches with `label.startswith(arm)`; the watcher labels those sections with the
+  full command as a prefix (`--- race 8 2 noCopyDrain 16 384 (… ) ---`), so each multi-token `race`/`ave`/`iosclirace` arm matches and
+  none reads as MISSING.
+- **§291.79 wide-readback rule boundary (confirmation).** Direct `classify()`: `§4D wide readback: {1,3,10} structured page(s)` → HIT;
+  `…: 0 structured page(s)` → not a HIT. Emitter literal (`SSHServer.swift:3062/3066`, `§4D wide readback:` / `PA leak sample:`)
+  matches the rule prefix.
+- **15 real clean `race` logs stay clean.** No transport/refused substring in `results/krw_probe_2026-11-10/race/*.txt`; adjudicating
+  each yields no HIT (exit 0) — no false positive and no false transport-ERROR under the new rules.
+- **Watcher healthy and bundle current.** pid 68338 alive (round 61); `probe_ok` rejects `reset by peer`/KEX/timeout forms and only
+  accepts a helper that answers `id`, with a LAN fallback — so the stale `:2224` reset path cannot fire the battery, and the watcher
+  will pick up the device when it returns. No `JBApp/*.swift|*.c|*.h` is newer than the installed `VTDraw.debug.dylib` (Nov 11 04:48),
+  so the battery will test current sources.
+
+No defect found in this pass; nothing changed. Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
