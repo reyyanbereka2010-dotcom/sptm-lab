@@ -1,0 +1,26 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+anemapio: sel0 kr=0x00000000 (populate descriptor table)
+  sel0 output[0..7]: 00 00 00 00 00 00 00 00
+anemapio: IOConnectMapMemory64 sweep types 0..20
+  type 0  ---   kr=0xe00002c2
+  type 1  ---   kr=0xe00002c2
+  type 2  ---   kr=0xe00002c2
+  type 3  ---   kr=0xe00002c2
+  type 4  ---   kr=0xe00002c2
+  type 5  ---   kr=0xe00002c2
+  type 6  ---   kr=0xe00002c2
+  type 7  ---   kr=0xe00002c2
+  type 8  ---   kr=0xe00002c2
+  type 9  ---   kr=0xe00002c2
+  type 10 ---   kr=0xe00002c2
+  type 11 ---   kr=0xe00002c2
+  type 12 ---   kr=0xe00002c2
+  type 13 ---   kr=0xe00002c2
+  type 14 ---   kr=0xe00002c2
+  type 15 ---   kr=0xe00002c2
+  type 16 ---   kr=0xe00002c2
+  type 17 ---   kr=0xe00002c2
+  type 18 ---   kr=0xe00002c2
+  type 19 ---   kr=0xe00002c2
+  type 20 ---   kr=0xe00002c2
+anemapio: no types mapped — clientMemoryForType still empty after sel0

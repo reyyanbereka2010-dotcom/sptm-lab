@@ -1,0 +1,11 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+aveuc: exact AppleAVE2Driver registry-node/type sweep
+  node=1 type=0 open=0xe00002bd conn=0x0
+  node=1 type=1 open=0xe00002e2 conn=0x0
+  node=1 type=2 open=0xe00002e2 conn=0x0
+  node=1 type=3 open=0xe00002e2 conn=0x0
+  node=1 type=4 open=0xe00002e2 conn=0x0
+  node=1 type=5 open=0xe00002e2 conn=0x0
+  node=1 type=6 open=0xe00002bd conn=0x0
+  node=1 type=7 open=0xe00002bd conn=0x0
+  registry_nodes=1630 matching_nodes=1

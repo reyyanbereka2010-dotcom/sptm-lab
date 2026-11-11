@@ -1,0 +1,7 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+aneoob: H1xANELoadBalancer type 1 conn=0x7b096f uid=501 lc=0x1 fill=0x0
+  sel0 (DoProgramConnectANE): kr=0x00000000 outputSz=136
+  sel0 out nonzero=2 first: +0x54=01 +0x63=80
+  buffers: IOSurface-backed (pre-wired kernel-accessible)
+  sel2 (DoProgramCreate): kr=0xe00002c2  desc=0x102f2c000 param=0x102f30000 fill=0x01 inner=zero
+  sel2 failed 0xe00002c2 — map getVirtualAddress still zero or desc wrong

@@ -11345,3 +11345,41 @@ uses address-fragile `canon_insns` instead of `semdiff`.
 With 5 positives / 7 negatives these are per-function observations, not a detection rate. Standing
 verdict unchanged: **no kernel read, no kernel write, no `uid=0`**.
 
+
+## 287 — KRW tooling audit + live MiPhone battery (incl. never-tested oracles): null, uid 501 (2026-11-10)
+
+Two halves: an audit of the tooling that *gates* a kernel-R/W conclusion, and a fresh bounded
+on-device battery that exercises the newest commands. Report:
+`results/krw_probe_2026-11-10b/REPORT.md`; raw logs in the same directory.
+
+**Target.** Device `MiPhone` over USB (`iproxy 2224 2224` → `127.0.0.1:2224`; `iproxy 5350 5350`
+→ SPTM agent). `ideviceinfo` ProductType reads `iPhone16,1`/`D49AP` but `HardwarePlatform=t8110`
+and the app `uname` is `… RELEASE_ARM64_T8110 iPhone14,6`, 27.0.1 / 24A446 — so the T8110
+`kernel-24A446.decompressed` offsets apply.
+
+**Host audit.** (1) The fail-closed KRW contract is genuinely tested: `test_kernel_rw_boundary.py`
+asserts an unattached `SPTMBypass` raises `KernelRWUnavailable` on kread/kwrite and that
+`KernelElevator` touches no wire with no backend — so `kread/kwrite backend: NONE` is a real gate.
+(2) Full host suite **8/8 PASS**. (3) No raw `Cs.disasm` remains in `lab/kc` (truncation class
+closed). (4) `ipc_port_plus0xc_trace.py` gates the IPC `ie_request` producer question but tests
+stores with `startswith("str")` (misses `stur`/`stp`/`stnp`/atomRMW); re-measured against the
+8 Site2-caller functions with the full predicate → **18 vs 18 `+0xc` stores, 0 missed** — inert,
+same real-but-inert class as §278. Delta scanners answer "changed how"; reachability scanners
+answer "reachable at all"; a primitive needs both plus an attacker-indexed/lengthed sink, which
+every lead still lacks.
+
+**Device battery — null.** `id` uid 501; `uid0` setuid(0) EPERM. `krwprep status` target proof
+CLOSED / kread NONE / kwrite NONE; `/var/root` denied errno 1. `krwprep leak 3` → 3 samples,
+6 kernel-shaped qwords, **`stable-same-offset=0`** (kread gate CLOSED). `krwprep race ipc 8 4` →
+17478/17480 KERN_SUCCESS, survived. SPTM `kread_probe.py` (:5350) → gate `0xe0000002` (not a
+kernel stub). **Never-tested oracles:** `csymfuzz phase1/phase3` → all baseline `count = 0`, no
+crash; `spawnprobe` → `posix_spawn` EPERM; `anemapio` → sel0 ok but `IOConnectMapMemory64` types
+0..20 all `0xe00002c2`, nothing mapped; `aveuc` → all open types denied; `scalerprops` → return
+codes/canary only; `aneoob type=1 lc=1` → sel0 ok, sel2 `0xe00002c2` (registration-blocked, §146);
+`dirace` → no `AppleDiskImageDevice` instance (unreachable); `ios17observe` →
+`INCONCLUSIVE_NO_POST_CLOSE_MESSAGE`. **84495 lifetimes:** `dnnotify 6 3` (945k owner loops,
+2.8M registers) and `iokmap 6 3` (370k map fails, 156k closes) both `survived=yes`, no panic PC
+in either oracle band.
+
+**Verdict unchanged: no kernel read, no kernel write, no `uid=0`, no panic; uid 501 throughout.**
+Report + logs are the only new files (this pass produced no tooling edits).

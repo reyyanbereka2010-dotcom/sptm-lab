@@ -1,0 +1,2 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+spawnprobe: image=app-bundle iterations=1 spawned=0 child_exit0=0 spawnErrors=[1: 1] waitErrors=[:] uid=501

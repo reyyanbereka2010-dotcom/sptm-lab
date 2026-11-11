@@ -1,0 +1,2 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+Darwin localhost 27.0.0 Darwin Kernel Version 27.0.0: Thu Aug 13 21:40:46 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8110 iPhone14,6
