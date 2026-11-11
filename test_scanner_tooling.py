@@ -953,6 +953,22 @@ class BatteryVerdictTests(unittest.TestCase):
         rep = m.adjudicate(normal)
         self.assertNotEqual(rep["sections"][0]["status"], "NOTABLE")
 
+    def test_stable_same_offset_is_a_hit(self):
+        # The only kread-candidate marker. No current battery arm emits it (the
+        # decmpfs leak oracle is exhausted: stable-same-offset=0 across 3/4/8-
+        # sample runs), so this rule is defensive — but it must stay live so a
+        # future arm producing it is never read as a negative.
+        m = _load("battery_verdict")
+        rep = m.adjudicate(self._log(
+            ("krwprep leak 3",
+             "leak samples=3 kernel-shaped-qwords=2 stable-same-offset=0\n"
+             "leak verdict: unstable/absent; kread gate remains CLOSED")))
+        self.assertEqual(rep["hits"], 0)
+        rep2 = m.adjudicate(self._log(
+            ("krwprep leak 3",
+             "leak samples=3 kernel-shaped-qwords=2 stable-same-offset=2")))
+        self.assertEqual(rep2["sections"][0]["status"], "HIT")
+
     def test_missing_arms_are_reported(self):
         m = _load("battery_verdict")
         rep = m.adjudicate(self._log(("uid0", "still uid 501")),
