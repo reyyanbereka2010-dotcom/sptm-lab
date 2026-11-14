@@ -15873,3 +15873,57 @@ uid:            501
 ```
 
 No KASLR leak.  No bypass.  No kernel primitives.
+
+---
+
+## §322 — AppleCLCD2 exhaustive sweep sel 0–255 — 2026-11-14 [O]
+
+**Method:** `clcd2 sweep 255` — tries each selector 0–255 with 14 (si, so, sos) shape patterns
+in order (cheapest first), records the first kr=0 for each selector.  Needed because
+IOMobileFramebuffer validates exact scalar counts: passing so=8 on a sel-1-out selector
+returns an error, so a single-shape sweep finds nothing.
+
+**Findings:** Exactly **18 selectors accessible from uid 501**, all in sel ≤ 127; sel 128–255
+returned no kr=0 across all 14 patterns.
+
+| sel | shape      | value(s) / notes                              |
+|-----|-----------|-----------------------------------------------|
+|   4 | so=1       | 0x115b6–0x115b9 (varies) — display timing counter |
+|   7 | so=1       | 0x0                                            |
+|   8 | so=2       | 0x2ee (750), 0x536 (1334) — framebuffer dims   |
+|  14 | si=2,so=1  | 0x0                                            |
+|  18 | so=1       | 0x1 — boolean                                  |
+|  25 | so=1       | 0x1 — boolean                                  |
+|  26 | void       | (no output)                                    |
+|  28 | so=1       | 0x146 (326) — display PPI                      |
+|  29 | sos=8      | 0x40133d404082f1dd (IEEE 754 double ≈ 4.80)    |
+|  49 | si=1,so=1  | 0x1 — boolean                                  |
+|  57 | so=1       | 0x1 — boolean                                  |
+|  77 | so=1       | changes run-to-run (Δ≈207M / 24MHz ≈ 8.6s = inter-run gap) → **mach_absolute_time / display VSS timer**; exceeds PA upper bound (0x1000000000) — NOT a PA |
+|  80 | so=1       | 0xFFFFFFFFFFFFFFFE — `classify()` flags as [kernel-data/other?] but this is **-2 as int64**, not a pointer (a valid t8110 KVA would need a ~4 TB KASLR slide) |
+|  82 | so=1       | 0x7                                            |
+|  90 | so=1       | 0x146 (326) — PPI (same as sel 28)             |
+|  91 | so=1       | 0x115b4 — display timing (same family as sel 4)|
+|  92 | so=1       | 0x115b4 — same as sel 91                       |
+|  98 | so=1       | 0x0                                            |
+
+**KPTR hits: 0.**
+sel 80 is a `classify()` false positive: 0xFFFFFFFFFFFFFFFE = −2 as int64.  Any valid t8110
+kernel pointer (image base `0xfffffff027004000`, slide ≤ a few MB) looks like `0xfffffff0xxxxxxxx`,
+not `0xfffffffffffffffe`.
+
+**PA hits: 0.**
+sel 77 exceeds the PA-range upper bound in `classify()` (0x1000000000 = 68.7 GB): the value
+is a live timer, not a physical address.
+
+Evidence: `results/clcd2_sweep_0_255_2026-11-14.txt`.
+
+**Standing verdict (unchanged):**
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak.  No bypass.  No kernel primitives.
