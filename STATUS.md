@@ -15384,3 +15384,78 @@ kwrite backend: NONE (no device-confirmed write yet)
 uid:            501
 ```
 
+
+---
+
+## §315 — Audit of §314 census: corrected evidence grades (2026-11-14) [O/I]
+
+### Methodology
+
+`tight_dispatch_census.py` scans `__DATA_CONST` and `__DATA` for runs of ≥3 consecutive
+valid `IOExternalMethodDispatch2022` entries (40-byte stride; fn decoded via 4-byte
+chained-fixup pointer; fn must land in `__TEXT_EXEC`; scalar counts ≤16; struct sizes
+≤16 KB). Deduplication removes sub-tables (suffix overlaps). Post-dedup: 45 raw tables,
+1 exact fn-array duplicate removed → **44 unique configurations**. All structural results
+are [I] unless independently confirmed [O].
+
+### Corrected census counts
+
+| Metric | §314 claim | Corrected | Evidence |
+|--------|-----------|-----------|----------|
+| Unique dispatch tables | 45 | **44** | 1 exact duplicate: `0x8077eb8`↔`0x8078818` (n=5) |
+| Unique selectors | 350 | **345** | After removing dup's 5 selectors |
+| All-zero size tables | 6 | 6 | [I] weakest; possibly non-dispatch |
+| Nonzero size tables | 39 | **38** (unique) | [I] structural match |
+
+### Evidence grade corrections
+
+**What §314 called "kread", "kwrite", "kptr":**
+
+- **struct_out (so2>0)** — the kernel *will* copy that many bytes to userspace. Content is
+  unknown (may be zeros, counts, driver state). NOT a proven kread without layout analysis
+  showing kernel memory at a chosen address is what gets copied. Downgraded: **struct_out
+  candidate [I]**.
+
+- **struct_in (st>0)** — the selector accepts a userspace buffer. NOT a proven kwrite to
+  kernel memory without proof the driver stores the input at a reachable kernel VA. Downgraded:
+  **struct_in candidate [I]**.
+
+- **scalar_out (so>0)** — the selector returns scalar(s) to userspace. NOT a proven kernel
+  pointer leak; scalars can be error codes, indices, or driver state. Downgraded:
+  **scalar_out candidate [I]**.
+
+- **Service attribution** — all table→service mappings are [I] (fn range heuristic). No
+  cross-reference against kext symbol tables or IOKit registry confirmed any of the 43
+  non-JPEG tables to a specific driver class.
+
+### Deduplication note: "paired tables" (same fn0, different full fn-arrays)
+
+Seven clusters share fn0 but differ past sel0 — these are genuinely distinct tables (likely
+different client types or registered nub objects of the same driver), NOT the same table
+appearing twice. The 44-unique count is after removing only the one true exact duplicate.
+
+### 6-metric summary (user-requested)
+
+1. **Total unique candidate selectors:** 345 (across 44 unique tables)
+2. **Previously investigated candidates:** 10 (JPEG sels 0–9; tested on-device §314 [O],
+   entitlement-gated — all other §306–§313 fuzzscan/probe results used *old-style*
+   `IOExternalMethodDispatch`, not 2022-style, so they do not overlap this census)
+3. **Newly discovered candidates:** 335 (43 tables × avg ~7.8 sels each)
+4. **Candidates with verified app reachability (uid 501):** 10 (JPEG, open kr=0 [O];
+   but s1/s3 blocked `kIOReturnCannotLock` without stage C ent patches; none of the
+   335 new candidates have been probed on-device)
+5. **Candidates with independently demonstrated security defects:** **0**
+6. **Confirmed kernel reads and writes:** **0** (kread backend: NONE; kwrite backend: NONE)
+
+### Standing status
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+§314's "50 candidate primitives" claim reflects *structurally plausible candidate surfaces*,
+not exploitable reads/writes. The count is real (60 scalar-out + 15 large-struct-in + 37
+write+read = 112 overlapping primitive selector occurrences across 44 unique tables); none
+has been tested on-device or shown to yield kernel memory content.
