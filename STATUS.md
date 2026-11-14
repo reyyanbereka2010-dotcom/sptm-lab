@@ -15520,3 +15520,88 @@ comparison were wrong. Fixed to a neutral "parse size mismatch (parsed N != blob
 - `sptm_core.py` — hits reset per delta, PA_FIELD_MASK_16K, timing split ✓
 - `sptm_payload.py` — PinError, seek bounds, verify_24a_targets ✓
 - `sptm_tweak.py` — bootstrap pack/unpack bounds, schema validation ✓
+
+## §317 — Device session: §4B AGX closure, IOKit KPTR scan, decmpfs groom-ports extended (2026-11-14)
+
+All device work in this session ran on operator authorization ("whatever u wnat" / free rein).
+No new kern rw; kread/kwrite/uid unchanged from §315 verdict.
+
+### 1. §4B AGX/Metal munmap route — definitively closed [O]
+
+New `gcprobe` mode in `JBApp/ExploitCore.swift` / `SSHServer.swift`:
+allocates an IOSurface-backed MTLBuffer using `newBufferWithBytesNoCopy` (the
+`bytesNoCopy` arm that was claimed to unmap the backing pages on release),
+writes a canary pattern, fires a Metal GPU blit through it, then calls `munmap`
+on the backing pages and measures the process footprint delta.
+
+Result (`gcprobe 64 256` on MiPhone, 24A446):
+- `munmap footprint drop = 0 KB` — resident set unchanged after munmap.
+- `verdict: pattern-0x77` — the GPU blit completed with the IOSurface-managed
+  frame still wired; `munmap` dropped only the task's VA mapping, not the
+  physical page.
+
+Conclusion: **the IOSurface descriptor holds a wiring reference on the IOSurface
+page independently of the CPU-side mapping**. `munmap` on a `bytesNoCopy`-backed
+IOSurface surface is NOT a releasing primitive for that page; the page is never
+returned to the VM free list while the IOSurface is live. The Metal/AGX
+`bytesNoCopy` arm was wiring the frame the whole time — the MADV_DONTNEED
+no-op seen in §4B earlier was concealing this, since DONTNEED on wired pages is
+also a no-op. All §4B routes via munmap on IOSurface-backed frames are now closed
+[O]. The only residual §4B route is a background-reclaim path (iOS reclaims
+purgeable/anon pages under memory pressure when the app is backgrounded), unmeasured.
+
+### 2. IOKit scalar-output KPTR scan — 0 candidates [O]
+
+`fuzzscan 30` command (implemented in `SSHServer.swift`, adapted from the §314
+tight-census methodology): scans scalar outputs of all app-reachable services
+with declared-shape selectors across IOSurfaceRoot type 0, IOMobileFramebuffer
+type 0, AppleJPEGDriver type 0, AGXAccelerator type 1 — 7680 total IOKit calls
+across all selected selectors and input shapes.
+
+Result: `output-pointer candidates = 0`. Every scalar output returned either 0
+(success/unset) or an IOReturn error code. No value matching the kernel-pointer
+pattern (`>= 0xFFFFFF_F000_0000`) appeared in any scalar output from any of the
+4 reachable services. Struct outputs were not deep-scanned in this pass.
+
+This is consistent with the §315 audit verdict: the §314 "scalar-out candidate"
+selectors were structurally plausible but untested; the test found nothing. The
+struct-output scan (struct-out selectors returning kernel-data blobs) remains
+unmeasured.
+
+### 3. decmpfs groom-ports extended run — 28 rounds, kernel-text? rate < 4% [O]
+
+Extended from the prior session's `groom-ports [N]` runs. Total: 28 rounds in
+this session (8 + 20). The hole content classifier tracks `kernel-text?`
+(values in the `0xfffffff0xxxxxxxx` band corresponding to static-linked KC text
+addresses), `kernel-data/other?`, and lesser categories.
+
+| batch | rounds | kernel-text? hits | kernel-data/other? |
+|---|---|---|---|
+| prior session (pre-§317) | 5 | 1 (r4: `+0x37b0=0xfffffff00040009b`) | 2 |
+| this session batch-1 | 8 | 0 | 8 (across r1,r4,r5,r7) |
+| this session batch-2 | 20 | 0 | 9 (r5,r7,r8) |
+| **total** | **28** | **0** | **17** |
+
+The prior-session `kernel-text?=1` hit (`0xfffffff00040009b`) was not reproduced
+across 28 subsequent rounds. The `kernel-data/other?` values that do appear are
+predominantly sign-extended patterns (`0xfffffffffffc651c` stable at `+0x0760`
+across r4/r5/r7 of batch-1; `0xffffffffffffffff`, `0xffffffff00000001` pairs in
+batch-2 r7/r8), not clean `0xfffffff0xxxxxxxx` text-pointer forms.
+
+Verdict: groom-ports with the current kmsg/xattr parameters does not reliably
+place text-pointer-carrying kernel objects adjacent to the produce=0 hole. The
+single prior hit was likely transient stale heap, not a reproducible groom.
+Zero-fill scrubbing on the zones serving decmpfs alloc buffers is the dominant
+effect; text pointers in the hole are not achievable at <5% per-round rate without
+a different groom strategy. Remaining candidate levers [D]: OOL-memory-descriptor
+kmsgs (freed OOL pages are vm-backed, potentially unzeroed), or a 128KB
+produce=0 vector that lands in a vm-region allocation instead of zone memory.
+
+### Standing verdict (unchanged)
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
