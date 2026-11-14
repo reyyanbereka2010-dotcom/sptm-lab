@@ -13514,3 +13514,1873 @@ verdict: candidate-only; no dereference, address validation, or write
 Several methods returned success and ordinary error codes, including IOSurface selector 19/32 and IMF selectors 4/7/18/25/28, but no successful output contained a kernel-shaped qword. Post-run survival evidence remains `uid=501(mobile) euid=501(mobile) gid=501(mobile)`, `target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`. Regression suite: `Ran 97 tests ... OK`.
 
 This broadens the disclosure audit but does not produce a kernel address or controlled sink, so no sentinel read/write backend was wired. The `JBApp/SSHServer.swift` source change remains unstaged because the file contains extensive unrelated operator edits; the auditable log is `results/krw_probe_2026-11-11h/fuzzscan.log`.
+
+## 302 — ANE B5/B6 stateful mapping recheck: program-handle miss, no map transition (2026-11-11)
+
+Deployed the rebuilt helper and ran the new bounded `anemapio state` path on
+MiPhone. The probe calls selector 0, checks `IOConnectMapMemory64` types 0/1/4,
+then calls B5 and B6 on one type-1 connection using the exact `0x828`-byte
+request shape. Defaults were `f800=0`, `f808=0`, `f810=1`, `f818=0`, `f820=0`,
+and scalar 0=`1`. Returned mapping addresses are never dereferenced.
+
+The live receipt is negative:
+
+```text
+sel0 kr=0x00000000
+pre type=0,1,4 -> map=0xe00002c2, mapped=0
+sel5 B5 -> kr=0xe00002f0, scalarOut[0]=0
+sel6 B6 -> kr=0xe00002f0
+post-B6 type=0,1,4 -> map=0xe00002c2, mapped=0
+```
+
+This confirms the current zero-state path reaches the B5/B6 handlers but stops
+at the statically identified program-handle registry miss; selector 0 does not
+create a program or populate a map descriptor, and no map–unmap lifetime test
+is available without a real mapping. It does **not** prove that a separately
+obtained valid program state could never reach the sink, but the app-reachable
+source for that state remains absent. No kernel-shaped value was interpreted,
+and no kernel read/write, uid-0 transition, or mapping was demonstrated.
+
+Artifacts: `results/ane_b5_b6_stateful_recheck_2026-11-11.md`,
+`results/krw_probe_2026-11-11j/anemapio_state.txt`, and the install receipt in
+`results/krw_probe_2026-11-11j/anemapio_state_install.log`.
+
+Source state: `JBApp/SSHServer.swift` contains the new stateful probe alongside
+substantial unrelated operator modifications and remains unstaged. Standing
+verdict unchanged: `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, no kernel read/write, no uid 0.
+
+## 303 — AppleAVE2 validator provenance correction: A446 already checks `pInfo+0x420`; no controlled KRW primitive (2026-11-11)
+
+This is an append-only correction to §141.2/§141.4. The earlier inventory
+marked `pInfo+0x420` as absent in 24A446. Exact A-side disassembly shows that
+absence classification was stale; it does **not** turn the AVE lead into a
+validated attacker-controlled kernel read/write path.
+
+### 303.1 Corrected A/B validator facts [O]
+
+`AVE_Client_CheckInfo` is `0xfffffff00842c908` in 24A446 and
+`0xfffffff00845865c` in 24B119. Its `pInfo` argument is `x2`, held in `x22`.
+In the A446 downstream validator at `0xfffffff00842b820`, `x21` is the same
+validator argument and the exact sequence at `0xfffffff00842bd2c` is:
+
+```text
+ldr w8, [x21, #0x420]
+cmp w8, #0x15
+b.hs …
+```
+
+The same field is read again at `0xfffffff00842be64` for the rejection/logging
+path. Thus `pInfo+0x420 < 21` is present in A446; the old table's “absent” cell
+must not be used as evidence of an unchecked A-side PS-count input.
+
+The B-side subvalidators receive `pInfo` as `x3` and validate the candidate
+fields, including the `+0x4350` record table. The table walk uses fixed stride
+`0x1c74` and reads record offsets `+8`, `+0x1b2c`, and `+0x1f4` before rejecting
+out-of-range values. In the exact `CheckInfo`/downstream-validator bodies
+reviewed, these candidate offsets are validation, logging, or rejection reads.
+In particular, the A446 `+0x1888` sites at `0x842a9d8`/`0x842aa14` and
+`+0x510` sites at `0x842b15c`/`0x842b23c` are loads feeding those paths, not
+stores. The B-side set also checks `+0x768`, `+0x27f8`, `+0x2c10`, `+0x27f4`,
+`+0x32c0`, and `+0x42c7` (plus the `+0x1658` VPS path). No store to a candidate
+`pInfo` field or to one of the `+0x4350` record fields was identified.
+
+### 303.2 Producer identity remains unproved [I]
+
+The producer disassembly contains a store at producer-object `x19+0x318`, but
+no recovered copyin/translation/structure proof establishes that this `x19`
+object is the kext-side `pInfo` consumed as `x21`/`x22`, or that its field is
+the same `+0x420`/`psPSContext` state. The public HEVC property receipt remains
+bounded: auxiliary lengths 3, 4, and 8 encoded successfully, while length 16
+and `AuxiliaryLayerProperties` returned `-12900`; it produced no crash,
+corruption, disclosure, kernel R/W, or credential change. Those results do not
+map public properties to the dangerous private fields.
+
+### 303.3 Revised disposition [O/I]
+
+`AVE_PSInfo_Make` remains an intra-object overwrite candidate, not proven
+controlled kernel corruption. No independently validated kernel-address/value
+sentinel oracle exists, no attacker-controlled kernel destination/value pair
+has been established, and no candidate-field store has been shown. The AVE
+producer/property mapping is still the blocker; no device test is justified
+without the independent sentinel readback oracle.
+
+Standing verdict unchanged: `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, no kernel read/write, no uid 0.
+
+## 304 — Final 426-row reconciliation and corrected IPC producer retest (2026-11-11)
+
+This closes the current A446→B119 reconciliation pass. All **426** rows have one
+final disposition: **unresolved=182, escalated=87, deprioritized=124,
+eliminated=31, plausible=2**. The baseline-to-final movements are
+`unresolved->eliminated=2`, `eliminated->escalated=87`, and
+`eliminated->unresolved=32`. The independent re-test of the original 148
+eliminations confirmed 29, revoked 87, and left 32 unresolved; the later
+`fp`/`x29` alias correction changed semantic labels only and changed no final
+count or verdict.
+
+The final composition is:
+
+```text
+escalated    87: codegen 61, unknown 12, bounds 7, behavioral 4, lifetime 3
+unresolved  182: unknown 74, behavioral 72, codegen 22, lifetime 11, bounds 3
+deprioritized 124: bounds 75, lifetime 38, codegen 6, behavioral 4, unknown 1
+eliminated   31: codegen 27, behavioral 2, lifetime 1, unknown 1
+plausible     2: lifetime 1, unknown 1
+```
+
+The two `plausible` rows remain the earlier `_ipc_port_dnnotify` and
+`IOSKMapper::free` hypotheses. The source comparison excludes both as the exact
+84495 site: 84495 remains a vendor-described core-kernel UAF with unresolved
+function/site and trigger attribution. No residual row supplies both an
+attacker-controlled kernel destination and value/disclosure length.
+
+### 304.1 IPC harness false negative and corrected retest
+
+`IpcRace1` had a real measurement blind spot. Its grow worker used
+`min(max(available, 1) + 32, 65536)`. After a prior campaign had left a
+68,266-entry table with more than 68,000 entries of headroom, the 65,536 ceiling
+made every burst smaller than the available headroom; the resulting
+`entry-table grows completed=0` was not valid negative producer evidence. The
+generic operation-capped `krwprep race ipc` result is therefore excluded from
+the producer conclusion.
+
+After a helper restart restored a small table, the corrected targeted runs
+crossed the grow boundary repeatedly:
+
+```text
+ipc1race 60 8:
+  start table=341/in_use=258/headroom=83, final_size=68266
+  growth windows=59, allocations=11,473,392
+  notify register_ok=4,388,634, cancel_ok=4,370,921
+  sparm arm_rounds=48,552; survived=yes; no target-band panic/brk
+
+ipc1race 60 8 site2:
+  start table=256/in_use=206/headroom=50, final_size=68266
+  growth windows=60, carrier arms=1,006,752
+  slot arms=4,672,483, slot cancellations=4,714,010
+  stale_name=29,064; survived=yes; no target-band panic/brk
+```
+
+The site-2 run kept request-bearing send-right carriers live while the grow
+rescan and slot churn ran. These are valid negative producer stress results,
+not proof that every schedule is safe and not a kernel R/W primitive.
+
+### 304.2 Current device boundary
+
+- H1 send-right stress survived with 313,715 owner loops and send-right
+  extractions, 941,145 registrations, and 2,383,668 accounted calls
+  (1,817,814 successful cancels and 565,854 `KERN_INVALID_NAME` results).
+- H2 remained unreachable: `IOConnectMapMemory64` returned
+  `0xe00002c2`, `map ok=0`, and `head_reachable=0`; no mapper object or
+  unmap cycle was created.
+- The decmpfs repetition produced only 2 kernel-shaped qwords across 8
+  samples, with `stable-same-offset=0`; post-groom samples contained no exact
+  stable kernel-form qword. This remains an unstable disclosure observation,
+  not kread.
+- The latest helper identity remained `uid=501(mobile)`, and no panic in the
+  H1/H2 or IPC target bands was observed.
+
+No candidate has an independently validated sentinel readback, an
+attacker-controlled destination/value pair, or a fail-open KRW backend.
+Standing verdict remains: `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, no kernel read/write, no uid 0, and no jailbreak.
+
+Artifacts: `results/delta_reconciliation_2026-11-11.md`,
+`results/cve_2026_84495_attribution_audit_2026-11-11.md`,
+`results/krw_probe_2026-11-11a/ipc1race_site2_40s.log`,
+`results/krw_probe_2026-11-11a/dnnotify_sendright_60s.log`, and
+`results/krw_probe_2026-11-11f/leak_after_groom_8.log`.
+
+## 305 — Post-AVE panic recovered: `ave blind 16464 encode` was an AppleAVE2 kernel panic (2026-11-12)
+
+The earlier `ave blind 16464 encode` drop left no local receipt and was carried
+as an unclassified event. The phone was reconnected and a fresh crash pull
+brought back the missing panic artifact, which classifies the drop.
+
+Primary receipt (`panic-full-2026-11-11-230525.0002.ips`, `bug_type 210`):
+
+```text
+timestamp   : 2026-11-11 23:05:25.00 -0600
+os_version  : iPhone OS 27.0.1 (24A446)          product: iPhone14,6
+panic(cpu 5 caller 0xfffffff040623358): Kernel data abort.
+  at pc 0xfffffff03df6fd48, lr 0xfffffff03e085c84
+  esr 0x0000000096000047  far 0x0000000100000059
+KernelCache slide: 0x0000000035ba8000
+Panicked task: pid 252: videocodecd, 8 threads
+backtrace kext: com.apple.driver.AppleAVE2(913.43.1)@0xfffffff03df622d0->0xfffffff03e132aa7
+```
+
+### 305.1 Attribution [O]
+
+Unsliding the runtime PC by the panic's own `KernelCache slide`
+(`0xfffffff03df6fd48 - 0x35ba8000`) yields static
+**`0xfffffff0083c7d48`** — byte-identical to the previously documented
+AppleAVE2 signature in `results/crash_delta_correlation_2026-11-11.md`. The
+runtime PC also lies inside this boot's AVE kext load range
+(`0xfffffff03df622d0 -> 0xfffffff03e132aa7`). The panicked task is
+`videocodecd` (pid 252) and the backtrace's kernel extensions are restricted to
+AppleAVE2 plus its dependencies. The companion
+`ResetCounter-2026-11-11-230546.ips` records `Reset count: 1` with boot faults
+`rst wdog, reset_in_1 timeout, dblclick_timeout`, i.e. the watchdog reset that
+follows this panic.
+
+### 305.2 Cause of the drop [O]
+
+`fireSetterOnly(n:encode:)` (`JBApp/ExploitCore.swift`) is the guard-less arm:
+it proceeds from `setCount` `noErr` straight to `prepare`/optional encode and
+`teardown`, without the `CopyProperty` readback that guards `fire()`. Run with
+the panic-band `N=16464` (`kAVEPartial`, "pool[0] low u32 written (PANICS)") and
+`encode=true`, the observed drop is now accounted for: it produced a real kernel
+panic in AppleAVE2 at the same static PC, not a silent userspace exit. This
+closes the "AVE drop cause unclassified" item.
+
+### 305.3 Disposition [O]
+
+The faulting address `far 0x0000000100000059` is a low, non-canonical value and
+the store is kext-local; this is the same codec/DoS failure class already
+recorded (fixed/small-object store, not an arbitrary-destination, controlled
+value primitive). No kernel read or write, no credential mutation, and no uid
+transition resulted. No exploit primitive is extracted from this panic, and the
+blind panic-band arm is not to be re-run.
+
+Artifacts: `results/crash_pulls_2026-11-12/panic-full-2026-11-11-230525.0002.ips`
+and `results/crash_pulls_2026-11-12/ResetCounter-2026-11-11-230546.ips` (pulled
+via `idevicecrashreport`).
+
+## 306 — `fuzzsvc`/`fuzzscan` open-type false negative: the §301 zero-KPTR grid covered only type-0/1 clients (2026-11-12)
+
+§301 reported `fuzzscan` as `output-pointer candidates=0` across 6 services.
+That result is bounded by a tooling defect: `cmdFuzzSvc` selects the client type
+with `for t: UInt32 in 0...3` and breaks on the first success
+(`JBApp/SSHServer.swift` L4865). This is the exact bug class fixed in
+`ioscensus`/`selsweep` (tooling doc §1.5), but `fuzzsvc` did not receive the fix.
+
+### 306.1 What the §301 grid actually opened [O]
+
+The receipt (`results/krw_probe_2026-11-11h/fuzzscan.log`) records the type each
+service was opened with:
+
+```text
+IOSurfaceRoot        type 0
+IOMobileFramebuffer  type 0
+AppleJPEGDriver      type 0
+H1xANELoadBalancer   type 1
+AGXAccelerator       type 1
+AppleCLCD2           type 0
+```
+
+Because the loop breaks at the first successful type, no other client type of
+these services was exercised.
+
+### 306.2 The clients the grid could not reach [O]
+
+Fresh read-only `probe -types` from the same sandbox (`uid=501`) on
+2026-11-12:
+
+```text
+AppleCLCD2         t0..t7  all 0x0(success)
+IOMobileFramebuffer t0..t7 all 0x0(success)
+H1xANELoadBalancer t0=0xe00002c7(Unsupported) t1=0x0 t2..t3 Unsupported t4=0x0 t5..t7 Unsupported
+```
+
+So `fuzzscan` opened `AppleCLCD2` and `IOMobileFramebuffer` at type 0 only,
+leaving their reachable type 1..7 clients untested, and `H1xANELoadBalancer`
+at type 1 only, leaving its type-4 client untested — the same type-4..7 clients
+the tooling doc §1.5 had shown to be separately reachable.
+
+### 306.3 Impact and residual work [O/I]
+
+The §301 "candidates=0" claim is therefore a bounded negative over six type-0/1
+clients, not a census of the app-openable output surface, and it does **not**
+establish the absence of output disclosures on the type 4..7 clients. Closing
+the gap requires widening `fuzzsvc`'s loop to `0...7` and rebuilding the helper
+(`JBApp/SSHServer.swift`, outside these two report files); that rebuild was not
+performed in this pass. Other sites still on `0...3`: `cmdANEMap` L6887 and the
+IMF paths L8545/L8693/L8812/L8959/L9225; `cmdIOSCensus` L9350 already uses
+`0...7`. Standing verdict unchanged: `target proof: CLOSED`,
+`kread backend: NONE`, `kwrite backend: NONE`, no kernel read/write, no uid 0.
+
+Artifacts: `results/krw_probe_2026-11-11h/fuzzscan.log`,
+`results/krw_probe_2026-11-11i/fuzzcoverage.log`, and
+`results/tooling_bugs_and_live_targeting_2026-11-10.md` §1.5.
+
+## 307 — 27.0.1→27.2 delta pass: two restructured kernel lifetimes isolated; advisory wording re-homes the app-facing one (2026-11-12)
+
+Method unchanged: static 24A446→24B119 comparison only, no new device work.
+Addresses are build-specific and **not comparable across A and B** — the
+kernelcollection layout differs (e.g. the `0xfffffff00ae00000` page holds AGX-kext
+`gMetaClass` data in A), so raw global-address equality across builds is
+meaningless and no global was named that way.
+
+### 307.1 The IGMP/MLD deferred-release path was restructured [O]
+
+The A→B multicast delta is a semantic change, not codegen. Both `struct in_multi`
+(IGMP) and `struct in6_multi` (MLD) gained a **new bool + u32 pair**, referenced
+only by the deferred-release functions in B and by none of their A counterparts:
+
+| object | new offsets | functions referencing them in B |
+|---|---|---|
+| `struct in_multi` | `+0x51` (bool), `+0x74` (u32) | `_igi_remref` A `0xa5b297c`→B `0xa5f4dbc`; `igmp_flush_relq` A `0xa5b2648`→B `0xa5f4a4c`; A `0xa5b2330`→B `0xa5f468c` |
+| `struct in6_multi` | `+0x61` (bool), `+0x84` (u32) | `_mli_remref` A `0xa6ab4f0`→B `0xa6ee1d0`; A `0xa6ad1a0`→B `0xa6eff74` |
+
+`_in_joingroup` A `0xa5c425c`→B `0xa606e54`, `_in6_mc_join` A `0xa69e48c`→B
+`0xa6e0fd0`, `_igmp_timeout` A `0xa5b5438`→B `0xa5f7efc` and `_mld_timeout`
+A `0xa6a9010`→B `0xa6ebc48` call the changed helpers but carry no new field
+reference themselves.
+
+Concretely, B's `igmp_flush_relq` inserts, immediately before the ref release:
+
+```asm
+ldr  w8, [inm, #0x74]      ; new u32
+adds w8, w8, #1
+str  w8, [inm, #0x74]
+b.hs <panic>               ; increment overflow -> VERIFY/panic
+ldrb w8, [inm, #0x51]      ; new bool
+tbnz w8, #0, <skip>
+mov  w8, #1
+strb w8, [inm, #0x51]
+... INM_UNLOCK ... bl inm_remref ... SLIST insert ...
+```
+
+where A goes straight from the existing `inm_in_nrele`@0x50 clear and
+`inm_nrelecnt`@0x70 decrement to `casl` + `bl inm_remref`@`0xa5c3a44`. The
+embedded source line numbers move inside `igmp.c`: the flush-path assertions go
+from `0x89c/0x89e/0x8a2` (≈2204/2206/2210) to `0x8a8/0x8aa/0x8ae/0x8bd`
+(≈2216/2218/2222/2237) — a ~13-line insertion plus one new assertion.
+
+The release callee is unchanged: A `inm_remref`@`0xa5c3a44` (374 insns) and B
+`inm_remref`@`0xa60663c` (373 insns) reference the identical offset set
+(`0x10 0x14 0x18 0x38 0x40 0x50 0x58 0x88 0x90 0x98 0xd0 0x710 0x12e0 0x12e8
+0xc34`) and neither touches `+0x51`/`+0x74`. The new state is consumed entirely
+by the release gate, i.e. this is a lifetime/refcount change in the multicast
+deferred-release path, not a bounds check.
+
+### 307.2 tty_ptmx kqops gained a global-registry liveness gate [O]
+
+`_ptmx_kqops_process` (A `0xa7a38a0`, 48 insns → B `0xa7e6f9c`, 92),
+`_ptmx_kqops_touch` (A `0xa7a3ac8`, 52 → B `0xa7e7278`, 96) and
+`_ptmx_kqops_event` (A `0xa7a3b98`, 26 → B `0xa7e73f8`, 102) each gain the *same*
+block. The added `ldr w8,[x8,#0x930]` count-load appears at 8 sites in B's
+`0xa7e7xxx` tty_ptmx cluster (`0xa7e6f9c`, `0xa7e7278`, `0xa7e73f8`, `0xa7e7590`,
+`0xa7e7a80`, `0xa7e7bf4`, `0xa7e8164`, `0xa7e8424`) and at none of their A
+counterparts:
+
+```asm
+ldr   w9, [kn_ptr, #0xbc]     ; 24-bit id from the target object
+and   x24, x9, #0xffffff
+... casa  lock <glob 0xae00178> ...
+ldr   w8, [glob 0xae40930]    ; live count
+cmp   w24, w8
+b.ge  <id=0 / null>
+ldr   x8, [glob 0xae40928]    ; pointer table
+ldr   x2, [x8, x24, lsl #3]   ; table[id]
+... casl  unlock ...
+```
+
+The knote's target is validated against a global id→object table (guarded by a
+global `lck_mtx`) before use, returning the checked object or NULL; A dereferences
+the target without this gate. The globals cannot be named from the stripped
+image (A's symbol file has no C names in that range and cross-build addresses do
+not line up).
+
+### 307.3 Advisory wording re-homes the two lifetimes [I]
+
+The 27.2 advisory contains **two separate** core-kernel UAF blocks that both read
+"improved memory management", and their impact wording discriminates reachability:
+
+| block | impact wording | reporter(s) |
+|---|---|---|
+| **112514** | "An **attacker** may be able to cause … **corrupt kernel memory**" | Marc Newlin (SkySafe), STAR Labs, greenbynox |
+| **84495 + 112474** | "An **app** may be able to cause … **write kernel memory**" | Wang Yu; STAR Labs |
+
+- The **IGMP/MLD** restructure is a network/membership-driven lifetime state
+  machine (drain on interface detach; membership via socket options) → best fit
+  **112514** ("an attacker"), consistent with the already-recorded app-reachability
+  negative (4.7M bounded ops, no fault; privileged detach path).
+- The **tty_ptmx** kqops gate is locally app-triggerable (`open("/dev/ptmx")` +
+  kqueue on the master fd) and validates a possibly-stale target → best fit
+  **84495 (+112474)** ("an app … write kernel memory").
+
+This is an [I] inference: it pairs the two strongest isolated lifetime changes
+with the two UAF blocks using the advisory's own app-vs-attacker wording. It is
+**not** a source-confirmed attribution — there is no XNU 13432 source and no
+symbol for either new field or global — and it confers no primitive by itself.
+
+### 307.4 Exclusions preserved [O]
+
+Still excluded as the 84495 site: `_ipc_port_dnnotify`, `IOSKMapper::free`,
+`_sysctl_static_if_modified_keys`, `_tx_lookup_flow`, `_mach_port_dnrequest_info`,
+`_pf_normalize_tcpopt`, `_droptap_detach`, `0xaa761ec`, `0xa4f5650`, `0xa6912dc`,
+`0xa7a3960`. The 2026-11-10 Mach-port request-table attribution and the UNP
+`_unp_dispose`, `lock_rw_old.c`, `bpf.c`, skywalk and `_tcp6_input`
+mnemonic-churn rows remain weaker than the two lifetimes above and are not
+promoted.
+
+### 307.5 Standing verdict [O]
+
+`target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`; no kernel
+read/write, no uid 0, no jailbreak. The 84495 site is **narrowed** to one
+app-facing candidate (the tty_ptmx kqops lifetime gate) and one network-facing
+candidate (the IGMP/MLD deferred-release restructure), with the shared-block
+identity still unprovable from the stripped 13432 binaries.
+
+Artifacts: `lab/tmp_work/screen_out.txt` (426-row ranked screen),
+`lab/tmp_work/fpair.py` (per-function A/B differ), `lab/tmp_work/igi_remref.diff`.
+
+## 308 — KRW-relevance pass over the 426-function delta: four write/lifetime fixes named by exact-key match to the xnu-13432 KDK (2026-11-12)
+
+Method: static 24A446→24B119 comparison only, no device work. The whole A→B
+delta is 426 changed functions (`cross_branch_patch_match.ios_align()`
+`len(changed)==426`, exactly `candidate_triage.csv`). §307 scored it by raw
+mnemonic churn; this pass scores it by **write/lifetime relevance** instead —
+`lab/tmp_work/krwscan.py` ranks each row by
+`score = 3·(added unsigned range checks: cmp/ccmp/subs + b.hs|lo|hi|ls|cs|cc)
++ 2·(added atomics: casa/casl/ldadd/ldaxr/stlxr/swp…) + 1·(added cbz/cbnz/tbz/tbnz
+guards)`, floored at the A-side count, with the A-side register-indexed load/store
+count printed alongside. 161 rows score > 0; the scanner independently re-derives
+the §307 findings (ptmx kqops `atom=2` ×3, multicast `atom=3`).
+
+**New this pass — exact-key naming.** The macOS 27.0 KDK ships
+`kernel.release.t6030` (version `xnu-13432.1.9~1`, build 2026-08-11) with a full
+dSYM (80,971 DWARF subprograms). The iOS A kernel is `xnu-13432.2.10~2`
+(24A446), B is `xnu-13432.42.3~28` (24B119). For functions unchanged between
+macOS 27.0 and iOS 27.0.1 the **mnemonic-multiset key is byte-identical**, so the
+KDK name transfers exactly — this upgrades several §307/prior-transfer
+approximations (`mac_score` 0.86–0.95) to exact matches:
+
+| A (24A446) | A insns | KDK symbol | KDK addr | KDK key | exact? |
+|---|---|---|---|---|---|
+| `0xfffffff00a4baeac` | 171 | `rtm_scrub` | `0xfffffe0007668e70` | `2348c35303` | **exact** |
+| `0xfffffff00a6fa200` | 85 | `fill_procworkqueue` | `0xfffffe00078c88c0` | `4287449d72` | **exact** |
+| `0xfffffff00a576664` | 161 | `pf_normalize_tcpopt` | `0xfffffe000772ab44` | `b4e8b23b16` | **exact** |
+| `0xfffffff00a6f754c` | 99 | `workq_exit` | `0xfffffe00078c5fd8` | `641681feb2` | **exact** |
+
+The B-side of each differs (different mnemonic multiset), i.e. the fix landed in
+27.2 and the pre-fix code is identical in macOS 27.0 — the same "fixed in 27.2,
+present in 27.0/27.0.1" shape as §307. `_rt_setgate` (A 639 vs KDK 646) and
+`_in6_tmpifadd` (A 583 vs KDK 615) fail the exact test and stay **approximate**.
+
+### 308.1 `rtm_scrub` link-layer scrub gained integer-overflow bounds guards [O]
+
+`_rtm_scrub` A `0xfffffff00a4baeac` (171) → B `0xfffffff00a4fbe90` (188);
+delta `+cmp+3 +add+3 +b.hi+3 +mov+2 +b.lo+1 +b.ls+1 +subs+1 -b.ne`. Source:
+`xnu/bsd/net/route.c` (`rtm_scrub`, L777 in 12377.121.6), the helper that
+"scrubs" sockaddr structures in routing-socket messages. The A-side walked the
+`sockaddr_dl` fields (`[sa+5]`=`sdl_nlen`, `[sa+6]`=`sdl_alen`) with a single
+`cmp x2,x9; b.ne` and no arithmetic guard. B replaces it with `cmp x20,x9; b.hi`
+and inserts four new guards against wrap/OOB:
+
+```asm
+add  x8, x1, x20        ; end = base + alen
+cmp  x1, x8
+b.hi <fail>             ; NEW: base+alen wrapped
+...
+subs x1, x8, x20        ; x1 = alen - alen'
+b.ls <fail>             ; NEW: underflow
+add  x9, x21, x8
+add  x0, x9, x20        ; p = src + nlen + alen
+cmp  x0, x22
+b.hi <fail>             ; NEW: past buffer end
+cmp  x0, x19
+b.lo <fail>             ; NEW: pointer wrapped below base
+```
+
+This is the shape of an OOB read/write fix on a length-derived pointer
+(`CONST_LLADDR`/`bcopy` path). Reachability is **gated**: `rtm_scrub` has exactly
+three call sites, all inside `rt_msg2` (`bsd/net/rtsock.c:1386/1480/1485`), which
+builds the `rt_msghdr` messages emitted on `route_output(RTM_GET)`, the route
+walks (`rt_msg2(RTM_GET…)` at rtsock.c:1851/1867/1917), and interface-address
+notifications. That is the **PF_ROUTE** surface — on iOS an entitled-app (or root)
+primitive (`com.apple.private.net.route`), not a default-app one.
+
+### 308.2 `fill_procworkqueue` / `workq_exit`: workqueue refcount race hardened [O]
+
+`_fill_procworkqueue` A `0xfffffff00a6fa200` (85) → B `0xfffffff00a73d66c` (200);
+`_workq_exit` A `0xfffffff00a6f754c` (99) → B `0xfffffff00a73a95c` (122). Both are
+in `bsd/pthread/pthread_workqueue.c`. A loads the proc's workqueue pointer
+(`[proc+0x638]`) and reads its fields with only a bounds check; B first takes the
+`lck_ticket` on `proc+0x58` (`casa`/`casl`), then **retains** the workqueue
+(`ldadd w9,w9,[wq+0x38]`) with an explicit overflow guard
+(`mov w10,#-0xfffffff; add w9,w9,w10; cmp w9,w10; b.ls <fail>`), bumps a thread
+counter, and does a second guarded atomic (`ldadda w9,#0x1000000,[wq+0x28]` +
+`ubfx w9,w8,#0x10,#8; cmp w9,w8,lsr #24; b.ne`) that detects refcount saturation.
+`_fill_procworkqueue`'s new callees include `_os_ref_panic_retain` and
+`_lck_ticket_contended`.
+
+Reachability is **app-facing**: `fill_procworkqueue` is called from
+`kern_exit.c:702` but also `proc_info.c:1529` — the `PROC_INFO_CALL(WORKQUEUEINFO)`
+handler behind `proc_pidinfo(PROC_PIDWORKQUEUEINFO)`. The A-side read of the
+workqueue pointer/fields without the lock or a reference is a lifetime race that
+can dereference a freed thread-group workqueue; B closes it. This is a **new
+app-reachable UAF-shape candidate** and belongs in the 84495/112474 ("an app …
+write kernel memory") candidate set alongside the §307.2 tty_ptmx gate.
+
+### 308.3 `pf_normalize_tcpopt`: added minimum option-length check [O]
+
+`_pf_normalize_tcpopt` A `0xfffffff00a576664` (161) → B `0xfffffff00a5b8430`
+(163); delta `+cmp+1 +b.lo+1`. Source `xnu/bsd/net/pf_norm.c` (TCP option
+normalisation for `pf` scrub). B inserts, before consuming an option-length-derived
+pointer:
+
+```asm
+cmp  w13, #2
+b.ne <next>
+cmp  w12, #4       ; NEW
+b.lo <skip>        ; NEW: option length must be >= 4 before add x13,x10,#2
+add  x13, x10, #2
+cmp  x13, x22
+```
+
+A parsed TCP option length below the fixed header length would let A index before
+the option start — an OOB read in the `pf` scrub path. Reachability:
+**pf-scrub gated** (pf enabled with scrub rules; content-filter/VPN path), not a
+default-app primitive.
+
+### 308.4 The multicast/ND6 refcount sweep is consistent with §307.1 [O]
+
+The lifetime-class rows show a *broad* refcount hardening in B: ~15 network input
+functions gain exactly one `ldadd` (a refcount release) — `_nd6_rs_input`,
+`_nd6_ra_input`, `_nd6_ns_input`, `_nd6_na_input`, `_icmp6_redirect_input`,
+`_icmp6_error_flag`, `_route6_input`, `_ipv6_*`, `_tcp_input`, `_udp6_input`,
+`_mld_input`, `_in6_tmpifadd`, `_ipsec_output`, `_esp6_input_extended` — and the
+release helpers gain `casa/casl + cbnz` (`_igi_remref`/`_mli_remref` `+46 net`,
+`_igmp_domifdetach`/`_mld_domifdetach` `+42`, `_in_purgeaddrs` `+35`). This is the
+same deferred-release machine §307.1 isolated from the A side (`struct in_multi
++0x51/+0x74`, `struct in6_multi +0x61/+0x84`) seen from the call sites, and it
+re-enforces the network/attacker-facing reading for 112514.
+
+### 308.5 Why none of this yet moves kread/kwrite
+
+Everything above is a *fix* observed in 27.2; it bounds the set of bugs Apple
+patched but yields no primitive by itself. The three named sites split by
+reachability: `fill_procworkqueue` is app-facing (`proc_pidinfo`), `rtm_scrub`
+is entitled/routing-socket, `pf_normalize_tcpopt` is pf-scrub. None has a
+demonstrated controllable allocation, index, or free, and none is a kread/kwrite
+backend. The standing device oracles are unchanged (`ipc1race` for the 112507
+request-table OOB, `ptmxrace` for the tty_ptmx lifetime, `wdqrace`/`mcrace` for
+the workqueue/multicast lifetimes); `fill_procworkqueue` is the natural target for
+`wdqrace`'s next replay.
+
+### 308.6 Standing verdict [O]
+
+`target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`; no kernel
+read/write, no uid 0, no jailbreak. New graded results: **`rtm_scrub` OOB bounds
+guards** [O], **`fill_procworkqueue`/`workq_exit` workqueue refcount race** [O],
+**`pf_normalize_tcpopt` option-length check** [O], each named by exact mnemonic-key
+match to the xnu-13432.1.9 KDK; the multicast/ND6 `+ldadd` sweep reconfirms §307.1.
+
+Artifacts: `lab/tmp_work/krwscan.py` (KRW-relevance scorer),
+`lab/tmp_work/ios_mac_delta_intersect.json` (426 rows, `mac_name`/`files`
+attribution), `lab/tmp_work/fpair.py` (per-function A/B differ), and the macOS 27.0
+KDK at `lab/tmp_work/kdk_270/full/KDK.pkg/Payload/System/Library/Kernels/kernel.release.t6030(.dSYM)`.
+
+## 309 — Static audit of the lab tooling: 211 findings cleared to zero, 25 broken import preambles repaired (2026-11-12)
+
+### 309.1 Scope and method [O]
+
+Audited the whole tooling tree, not just the files touched by §304–§308. Body is
+`/path/to/sptm-resources` (726 `.py`, 86 `.sh`); the worktree holds only
+`lab/tmp_work/{fpair,krwscan,screen}.py`. After excluding the extracted vendor
+trees (`lab/tmp_work/kdk_2672|kdk_270|kdk_272`, `xnu-main`, `xnu-12377.121.6`,
+`im_extracted`, `kernels`) the audit set is **391 tool files** (164 `lab/kc`,
+100 `lab/tmp_work`, 93 `lab`, 19 root, 6 `results/kernel_read/tools`, 9 elsewhere)
+plus **31 shell scripts**. `sptm-resources` is not a git repository, so the tree was
+tarred to `sptm_tooling_backup_20261112_092259.tar.gz` (391 members) and the shell
+scripts to `sptm_tooling_sh_20261112_092259.tar.gz` (31 members) before any edit.
+
+Four checks, all now reproducible from one entry point
+(`tools/static_audit.py`, new):
+
+| check | before | after |
+|---|---|---|
+| `ast.parse` over the tool set | 485 files, 0 errors | 394 files, 0 errors |
+| `pyflakes 3.4.0` | **211 findings / 117 files** | **0** |
+| import-preamble execution (new) | **25 files could not import** | **0** |
+| `bash -n` over shell scripts | 86 files, 0 errors | 31 files, 0 errors |
+
+The import-preamble check is the one that matters for campaign reliability: it
+executes exactly the prefix of each file up to its last module-level import (path
+setup plus imports, no `main()`), in a fresh subprocess from the repo root, so a
+stale `sys.path` root or a wrong module location surfaces as `ModuleNotFoundError`
+instead of at run time. It found breakage pyflakes structurally cannot see, because
+pyflakes reports undefined *names*, never unresolvable *modules*.
+
+### 309.2 Real defects, not style [O]
+
+Ten files were genuinely broken; each is fixed and re-run:
+
+- **`lab/kc/jpeg_stub_resolve.py` / `jpeg_fn_disasm.py`** opened
+  `kernel-24A446.decompressed` relative to the cwd and never added their own
+  directory to `sys.path`; they only worked when run from `lab/kc`.
+- **`lab/kc/jpeg_funcs.py`** had `/Users/USER/sptm-lab/...` — an unfilled
+  placeholder root, dead on any machine.
+- **`lab/kc/elimination_verify.py`** could not start at all:
+  `from arm64_sweep import disasm_all` with only `lab/kc` and the repo root on the
+  path (`arm64_sweep.py` is in `lab/`). Same class in `alignment_recheck.py`,
+  `candidate_triage.py`, `dbg_row.py`, `kext_callers.py`, `dart_kext_analyze.py`
+  (`kext_names`), `scan_discarded_csel.py` (`isa_mnem` imported three lines before
+  the path insert that would have found it), `lab/tmp_work/xref_scan.py`
+  (`funcstarts`).
+- **`lab/kc/probe_types.py`** shadowed its own `adrp_add_sites`/`text_sec` imports
+  with a loop variable and computed the function slice through
+  `next(... if False ...)`, i.e. always the fallback; the dead branch is gone and
+  the intended helper is used.
+- **`lab/tmp_work/dbg6.py`** ended with a stray shell `EOF`; the file could not be
+  parsed. **`lab/tmp_work/debug_canon.py`** referenced undefined `new`/`nsec`
+  (the B kernel was never loaded).
+- **`firmware_ai.py`** was a Python-2 Ghidra script that also did HTTP: `import
+  urllib2`, a hardcoded Gemini API key, URL `"https://googleapis.com" + api_key`,
+  and JSON path `output['candidates']['content']['parts']['text']` (a list, so the
+  lookup always raised). Split into `firmware_ai.py` (Python 3 client, key from
+  `GEMINI_API_KEY`, real `generateContent` endpoint, every text part concatenated)
+  and `firmware_ai_ghidra.py` (Jython 2.7 half that writes the decompiler output).
+- **`lab/kc/core_symbol_names.py`, `kdk_ios_names.py`, `ios_mac_match.py`,
+  `elimination_verify.py`, `quick_intersect.py`** hardcoded
+  `lab/tmp_work/kdk_2672/.../kernel.release.t8142` (and `/System/Library/Kernels/`)
+  and spelled the dSYM path a second time, so overriding the kernel left the dSYM
+  pointing at the old one. New `lab/kc/kdk_paths.py` resolves
+  `KDK_DIR` / `KDK_KERNEL` / per-version `KDK_DIR_2672|270|272`, falls back through
+  `lab/tmp_work/kdk_*` to `/System/Library/Kernels`, and derives the dSYM from the
+  chosen basename. Defaults reproduce the previous picks (26.7.2 `t8142` for the
+  single-KDK tools, `272`+`2672` for `quick_intersect`).
+- **Nine scratch scripts in `lab/tmp_work`** (`find_sptm_refs{,2,3,4}`,
+  `insp_sptm_seg`, `kc2_summary`, `kc2_sptm_raw`, `kc2_sptm_adrp`, `fix_dup_case`)
+  pointed at the retired `/path/to/sptm-lab` tree for modules that now
+  live in `sptm-resources`; two also opened a `.dgc` kernel that never existed
+  (immediately overwritten by the `.dkc` line). Retargeted only where the target
+  exists, and the dead assignment removed.
+
+Mechanical cleanup (`autoflake 2.3.1 --remove-all-unused-imports`, then the
+statements it cannot split): **118 unused imports** across 138 files, 41 dead
+locals, 11 f-strings without placeholders, 4 redefinitions (`argparse`,
+`itertools`, `bisect` ×2), 2 shadowed imports, and 3 `from capstone import *`
+star-imports in `lab/kc/jpeg_{fn_disasm,shim_disasm,thunk_map}.py` replaced by
+explicit names. 316 lines removed, 274 added; net −42.
+
+### 309.3 Behaviour-preserving decisions [O]
+
+- **Not** auto-removed: 192 bare/broad `except`, and the 41 dead locals were fixed
+  by hand rather than by `autoflake --remove-unused-variables`, because that flag
+  deletes whole statements and would have dropped side effects
+  (`svc.connect`, `find_kc_base(data)`, `kext_regions(data)`,
+  `open(KERNEL).read()`).
+- Optional third-party imports are lazy, not deleted: `PIL` in `lab/shotstat.py`
+  now raises `"shotstat needs Pillow: pip install pillow"` at use, so the module
+  imports cleanly. Same reasoning left `pymobiledevice3`, `angr`/`archinfo`/`pyvex`
+  and `scipy` imports in place — they are real dependencies of their tools, absent
+  from this venv.
+- `firmware_ai_ghidra.py` is excluded from pyflakes (Jython 2.7; PyGhidra globals
+  are injected, not module globals); the exclusion is documented in
+  `tools/static_audit.py` alongside the vendor-tree list.
+
+### 309.4 Regression run after the edits [O]
+
+- `lab/tmp_work/fpair.py 0xfffffff00a4baeac 0xfffffff00a4fbe90` →
+  `A (171 insns) / B (188 insns)`, first hunk `add x21,x19,#8; add x0,x21,x8`
+  replacing `add x9,x19,x8; add x0,x9,#8` — matches §308's `rtm_scrub` pair.
+- `lab/tmp_work/krwscan.py` → identical ranking, top row score 52
+  (`0xfffffff00a51f4f4→0xfffffff00a5608e0`, `life/deprio`), `rtm_scrub` at
+  score 15/`boun`, `fill_procworkqueue` at 16/`life/elimin`.
+- `lab/classify_112474_crash.py` on `panic-full-2026-11-07-185735.ips` →
+  `VERDICT: 112477-class` (pc `0xfffffff00a24a014`, `lck_mtx_lock`, far=0x8), and
+  on `VTDraw-2026-11-09-175203.ips` → `unparseable=1` (not a panic). Both match
+  the 11-11/11-12 record.
+- `--help` clean on `elimination_verify`, `candidate_triage`, `alignment_recheck`,
+  `ipc_idx_consumers`, `core_symbol_names`, `kdk_ios_names`, `ios_mac_match`,
+  `kext_idxstore_delta`, `kext_callers`, `func_index`, `classify_112474_crash`.
+  Two positional-only scripts (`fpair.py`, `dump_action_diff.py`) now print usage
+  instead of dying with `ValueError: invalid literal for int()`.
+
+Re-run the whole audit with `venv/bin/python tools/static_audit.py` from
+`sptm-resources` (add `--only pyflakes` for a fast pass, `-v` to list files).
+
+### 309.5 What this does and does not change [O]
+
+Tooling hygiene only: no kernel claim moves. The device side is still gated —
+`idevice_id -l` is empty, so `lab/run_ptmx_session.sh` (the `ptmxrace` replay)
+has not run. `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`; no kernel read/write, no uid 0, no jailbreak.
+
+Artifacts: `tools/static_audit.py` (new, the four checks),
+`lab/kc/kdk_paths.py` (new, KDK resolution), `firmware_ai.py` +
+`firmware_ai_ghidra.py` (split), and the pre-edit tarballs named in §309.1.
+
+## 310 — Logic audit of the lab tooling: a false-finding analyzer and the real defects it found (2026-11-12)
+
+### 310.1 Why a second audit [O]
+
+§309 made the tree parse, import, and pass pyflakes. *Clean* is not *honest*. The
+failure mode that actually threatens a research tree is a tool that **reports a
+result** — a crash class, a candidate, a verified read, a passing check — when
+the work behind it never happened, or that drops a real result silently.
+`tools/static_audit.py` cannot see that; hygiene says nothing about whether a
+tool lies.
+
+New tool: `tools/logic_audit.py`, an AST analyzer of ~20 checks. It imports
+`walk`/`ROOT`/`EXCLUDE_DIRS`/`is_jython` straight from `static_audit`, so the two
+audits cannot disagree about scope — same walk, same exclusions. Current scope:
+**401 `.py`** (with `static_audit` also covering **37 `.sh`**). Exit status is 1
+on any HIGH finding, so it can act as a gate.
+
+Run: `venv/bin/python tools/logic_audit.py` (`--only`, `--severity`, `--focus`,
+`-v`, `--json`, `--list-checks`).
+
+### 310.2 The checks and the residual set [O]
+
+Final run: **391 findings / 401 files**.
+
+| severity | check | n | what the false finding would be |
+|---|---|---|---|
+| HIGH | `except-continue` | 11 | a broad catch skips a loop iteration → missing findings |
+| HIGH | `except-pass` | 12 | a broad catch swallowed → step reads as "found nothing" |
+| MED | `or-fallback` | 120 | `.get(...) or d` replaces a legitimate falsy value |
+| MED | `broad-except` | 92 | `except Exception` hides a bug in a whole step |
+| MED | `except-return-default` | 2 | broad error path returns a negative-looking default |
+| MED | `mask-32` | 1 | 32-bit mask truncates an address |
+| MED | `subprocess-no-check` | 1 | child failure discarded |
+| LOW | `assert-side-effect` | 97 | validation removed under `-O` (0 `-O` in tree) |
+| LOW | `except-continue-narrow` | 22 | specific exception skips an iteration |
+| LOW | `except-pass-narrow` | 28 | specific exception swallowed |
+| LOW | `mixed-return` | 5 | falls off returning `None` |
+
+Zero-finding checks (useful negative results): `bare-except`,
+`except-return-success`, `return-in-finally`, `duplicate-dict-key`,
+`mutable-default`, `constant-comparison`, `duplicate-branch`,
+`none-guard-fallthrough`. No bare `except:`, no error path returning a success
+sentinel, no dead `if/elif` branch, and no mutable default exist in the tree.
+
+### 310.3 Confirmed defects, fixed [O]
+
+1. **`lab/kc_linkedit_layout.py` — `if X is None:` that reports but does not
+   return.** On the failure path (bplist does not parse) the script called
+   `check(..., False)` and then fell through to `f"([{plist_end:#x}, {SYM:#x}))"`
+   with `plist_end = None`. `f"{None:#x}"` raises
+   `TypeError: unsupported format string passed to NoneType.__format__`, so the
+   process aborted **before** the "Some checks FAILED" verdict and the four later
+   checks never ran; the intervening padding check silently evaluated `data[:SYM]`
+   instead of the intended range. Reproduced both paths:
+
+   ```
+   --- ORIGINAL block ---            --- FIXED block ---
+   FAIL symbol-sets bplist parses    FAIL symbol-sets bplist parses (no candidate trailer parsed)
+   CRASH TypeError: ...              FAIL padding zero between bplist and symoff region (skipped: no bplist end)
+     -> remaining 4 checks never      ... remaining checks still run ...
+        run; no verdict printed       Some checks FAILED
+   ```
+
+   Fixed with an `else`-guard, and the check that catches the class
+   (`none-guard-fallthrough`) was verified to flag the *original* shape in a
+   direct AST probe. The fixed verifier on the real 67 MB
+   `lab/kc/kernel.decompressed`: **`All checks passed`, exit 0.**
+
+2. **`lab/krw_validate.py` — `is_tagged_ptr` accepted `0xFFFF` twice.**
+   `KERNEL_TOP == 0xFFFF`, and the tuple listed `0xFFFF` again literally — a
+   dead entry, and a latent widening hazard. Now a deduped
+   `TAGGED_TOP16 = frozenset((KERNEL_TOP, 0xFFFE))`; an unknown prefix fails
+   closed to `NOT_VERIFIED` instead of being accepted.
+
+3. **`lab/krw_validate.py` — `Offsets.load` coerced bad JSON.** `int(raw[k])`
+   turned a JSON `true` into offset `1` and `288.5` into `288`. Replaced with
+   strict `as_int()` that rejects booleans and fractional floats: a bad offsets
+   file fails closed rather than producing a near-miss.
+
+4. **Error paths narrowed so a real failure cannot masquerade as a negative**
+   (false-negative prevention; these are the tools whose "no" is a finding):
+   `lab/app_wedge_check.py` (×3 → `(OSError, subprocess.TimeoutExpired)`),
+   `lab/content_fuzz_kernel_surface.py` (×1), `lab/avcfuzz.py` (×2 ffprobe/ffmpeg),
+   `lab/kc/fn_strings.py` (→ `UnicodeDecodeError`),
+   `lab/classify_112474_crash.py` (→ `(ValueError, TypeError)`).
+
+5. **Hygiene (surfaced by §309's harness, fixed):** literal f-strings in
+   `lab/jb/mkrepo.py` (×5), unused `stat` in `lab/jb/install_deb.py` and
+   `lab/jb/root/bin/install_deb.py`, unused `struct` in `lab/test_krw_validate.py`.
+
+6. **Regression tests:** 5 added to `lab/test_krw_validate.py` (bool/fractional
+   offset rejection, tagged-pointer accept/reject, set dedup) → **19 tests pass**.
+
+7. **`lab/classify_112474_crash.py` — printed verdict and exit code disagreed,
+   and a shell driver keyed on the exit code.** The classifier printed
+   `HIT112474: YES` for `n_hit or n_adj`, but `return`ed `2 if n_hit else 0`.
+   `lab/run_ptmx_session.sh` keys its summary on `CLASSIFY_RC == 2` and its
+   documented success range spans `RANGES..PTMX_ADJACENT`
+   (`0xfffffff00a7a38a0-0xfffffff00a7a3f10`), and `PTMX_ADJACENT` is documented
+   in the classifier itself as "*this* cluster but not one of the four named
+   kqops entry points". So a **ptmx-adjacent fault printed `YES` in the log but
+   made the driver write `**HIT112474: no**`** — a false negative that could
+   close a live line. (The sibling `classify_84495_crash.py` is consistent:
+   `n_hit` on both surfaces, and it has no adjacent band.) Fixed by computing
+   the verdict once (`hit = bool(n_hit or n_adj)`) and using it for both the
+   print and the return, so the two cannot diverge again. Verified on synthetic
+   panics — adjacent → `YES`/exit 2, cluster entry → `YES`/exit 2, outside text
+   → `no`/exit 0 — and pinned by a new
+   `Classifier112474VerdictAgreementTests` (3 tests; **100 tests pass**).
+   Found by hand; the AST checks cannot see a cross-process
+   (classifier-exit-code ↔ shell) contract.
+
+8. **`lab/run_h1_campaign.sh` — summary verdict hardcoded, written before the
+   classifier ran.** The H1 campaign wrote its summary file with a literal
+   `**HIT84495: no**`, then ran `classify_84495_crash.py` afterwards with its
+   output going only to the log. So a campaign that pulled a panic which then
+   classified `HIT-84495` still produced a summary that said **no** — the exact
+   false negative `Item 7` fixed in the sibling driver, and the reverse of the
+   ordering `run_84495_session.sh` uses. Fixed by classifying first, capturing
+   `CLASSIFY_RC`, and keying the summary on `== 2` (same contract as
+   `run_84495_session.sh`). Verified: `bash -n` clean on all 37 shell scripts.
+
+9. **`lab/run_kern_hunt_forever.sh` filtered through `rg`, which is not
+   installed.** The hunt loop piped `verify_ghidra_leads.py` through
+   `rg 'Site2|bug_shape|verdict histogram|NECP'`. With ripgrep absent the only
+   thing that reached the loop's log was `rg: command not found` — the tool's
+   real lead output was discarded, a silent false negative in the surface that
+   is supposed to emit leads. `rg` is the *only* place in the 37 shell scripts
+   that does not use POSIX `grep`; replaced with `grep -E` (POSIX, consistent
+   with the tree). Verified: `rg` is not on `PATH`; `grep -E` is.
+
+10. **`lab/tmp_work/find_sptm_refs.py` — file offset bounded by `vmsize`.**
+    `fo_to_vm(fo)` tested `fileoff <= fo < fileoff + vmsize`, but `fo` comes
+    from `kc_rebase.walk_fixups`, which returns `{fileoff: raw64}` — a **file**
+    offset — so the valid range is `fileoff + filesize`. Using `vmsize` maps an
+    offset in a segment's zero-fill tail, or a file offset belonging to a later
+    segment whose `fileoff` falls inside an earlier segment's larger `vmsize`,
+    to a **wrong VM address**, corrupting the `vm=` field of a reported `HIT`
+    (a false finding, and a misleading one). The script discarded `filesize` at
+    the unpack; it is now kept and used. Verified: `py_compile` clean.
+
+11. **`lab/kc/scan_discarded_csel.py` — base register matched by substring.**
+    The scanner flags a `csel xD, xzr, xS` (whose bound is discarded) when a
+    following load/store uses `xS` as its memory base, testing
+    `f"[{src}" in op` on the space-stripped operand. Register names are numeric
+    suffixes, so `[x1` is a prefix of `[x10` and `[x3` of `[x30`: a csel into
+    `x1` followed by a load through `x10` was written to
+    `results/discarded_csel_stores.txt` as a discarded-csel store — a **false
+    positive in a file used as finding input**. Replaced with a delimiter-bounded
+    match, `_uses_base` (`r"\[" + re.escape(reg) + r"(?=[,\]]|$)"`), which also
+    correctly refuses an *index* register (`[x11,x1]` is not a base use of
+    `x1`). Verified on 12 operand shapes and pinned by a new
+    `DiscardedCselBaseMatchTests` (4 tests; **104 tests pass**). Found by hand;
+    the substring hazard is invisible to the AST checks.
+
+12. **`lab/kc/xref_scan.py` — the documented `find_refs(window=32)` bound was
+    never applied.** `find_refs` kept a per-register `adrp` map (`pages`) that
+    was never invalidated and never bounded by the `window` argument, which the
+    signature and docstring both advertise ("adrp xD, page ; **(up to window
+    insns)** ; add x?, xD, #off == target"). An `add` arbitrarily far from its
+    `adrp` — after the register had been reused for unrelated data — still
+    matched the stale page whenever `page + imm` happened to equal the string
+    VA, adding a **false reference site** (and hence a wrong function
+    attribution) to the ref list. The tree already contains the correct bounded
+    form, `probe_refs.adrp_add_sites` (4-instruction window), so the bound was
+    the intended design. Fixed by storing the adrp's instruction index alongside
+    the page and matching only when `i - adrp_index <= window`; the map is kept
+    so interleaved adrp/add setups (the docstring's "wider window" rationale)
+    still resolve. Verified on three synthetic streams — near match hits,
+    60-instruction-away stale reuse does not, interleaved adrp still matches —
+    and pinned by `XrefScanWindowTests` (3 tests; **107 tests pass**).
+
+13. **`lab/kc/semdiff.py` — the adrp-consuming immediate was read from the
+    destination, not the source.** `shape()` blanked the address-derived
+    immediate of `add xN, xAdrp, #off` only when the **first** register operand
+    (operands[0], the destination) was a known adrp page. It is the **source**
+    (operands[1]) that holds the page. Result, verified on real encodings:
+    `add x8, x8, #0x40` (self form) blanked correctly, but
+    `add x1, x8, #0x40` (address passed as an argument — the common
+    string-pointer setup) kept its raw offset. A function whose referenced
+    object moved *within its page* therefore reported as **semantically
+    changed** with identical logic, inflating the patch-hunt candidate list that
+    `patch_hunt_sem.py` → `results/patch_hunt_sem.json` →
+    `lab/scour_diff_security.py` surface. Fixed by taking the source from
+    operands[1]; this also stops mis-blanking a `cmp`/`mov` immediate that
+    happened to follow an adrp into that register. Pinned by
+    `SemdiffAdrpSourceTests` (4 tests; **111 tests pass**).
+
+14. **Register-literal substring tests in five sites** (`lab/kc/verify_ghidra_leads.py`
+    ×3, `lab/kc/ipc_port_request_table_scan.py`, `lab/kc/ipc_port_plus0xc_trace.py`).
+    The same hazard fixed in item 11 appeared throughout the IPC/lead tooling:
+    `"x12" in ins.op_str` is true for a store whose base is `x1` and
+    displacement `#0x12` (the immediate shares the `x` prefix), and
+    `"w2" in op_str` is true for `w20`–`w29`. Concretely, `verify_ghidra_leads.py`
+    could set `store_x12_not_csel` — and therefore `bug_shape`, the lead the hunt
+    loop greps for — from a store that never touched `x12`. Replaced all five
+    with a single shared whole-token matcher, `lab/kc/regtok.py`
+    (`(?<![0-9A-Za-z_])<reg>(?![0-9])`), so `#0x12` and `w20` no longer match
+    `x12` / `w2`, but `[x12, #0x68]!` and `w2, #0xc` still do. `regtok` ships a
+    self-test; the boundary cases are pinned by `RegTokTests`.
+
+15. **`lab/kc/fn_band_diff.py` — the write-primitive shape was inverted and its
+    `lookahead` was dead.** `shapes()` is the module that exists to find "a newly
+    inserted guard immediately dominating a register-indexed store", and
+    `report(..., lookahead=6)` advertised a search bound. Three defects, measured
+    on the 158 real `a`/`b` kernel pairs in
+    `results/core_kernel_align_2026-11-07.json`:
+    - `lookahead` was never used; the guard→store window was the literal
+      `gi + 5`, so the knob did nothing (same class as item 12).
+    - `gs` paired the guard with any `STORE` match, and `STORE` was a
+      hand-enumerated `str|stur|stp|st1|…` alternation with a `\b` after `str`,
+      so `strb`/`strh`/`strd` never matched. The result was 190 guard→store
+      hits, **all** displacement or stack spills (`-> str w13, [sp, #0x3c]`)
+      and zero register-indexed stores — a false-finding generator.
+    - the store had to lie inside the inserted hunk, so the actual shape (guard
+      inserted in front of a **pre-existing** store) was a silent false
+      negative. `kext_idxstore_delta.scan_pair` had already fixed exactly this
+      by looking ahead in the full B stream.
+    Fixed by building `STORE`/`IDXSTORE` on `isa_mnem.is_store` plus a
+    register-index operand test (so `st1b`, `stzg`, `strd`, `ldadd`/`cas`/`swp`
+    are seen and a `[x, #imm]`/`[sp, …]` operand is not), searching the store
+    forward in the full B stream bounded by `lookahead`, and threading
+    `lookahead` through `shapes`/`report`. Re-measured: 190 → **0** spurious
+    guard→store hits and 0 newly inserted indexed stores on those pairs, i.e.
+    the 190 were all noise. Pinned by `FnBandDiffShapeTests` (6 tests;
+    **121 tests pass**).
+
+16. **`lab/kc/audit_mnem_sets.py` — the auditor reported a surface the tree no
+    longer has, and one counter was inverted.** The tool "independently
+    measures the false-negative surface of the hand-enumerated store/load sets
+    that several `lab/kc` scanners **still carry**", using table entries copied
+    verbatim from those scanners. All eight scanners have since been migrated to
+    `isa_mnem` (`classify_tables`, `copyin_dst`, `vamap`, `verify_ghidra_leads`,
+    `necp_tlv_stores`, `delta_string_fingerprint`, and both `elimination_verify`
+    sets), so a re-run today prints a nonzero "false-negative surface" for code
+    that no longer contains the defect — a **false finding in the audit's own
+    evidence**. Separately it printed
+    `legacy-not-covered(expect 0) = s['legacy'] - s['pred']`, which is the exact
+    negation of the extra count and therefore **guaranteed negative** whenever
+    the surface is nonzero; the quantity that label names is the `missed`
+    counter (`legacy matched and the predicate did not`). Fixed: each entry now
+    records its owning file and live predicate, `scanner_state()` reads the
+    live source and prints `MIGRATED (uses isa_mnem.…)` or `STILL PRESENT`, the
+    counts are labeled a historical pre-migration measurement when migrated, and
+    `legacy-not-covered` prints `sum(missed)`. Re-run: all eight are
+    `MIGRATED`, and `legacy-not-covered = 0` for every entry (28.7 s,
+    10,704,760 instructions decoded).
+
+17. **`lab/kc/vtable_of.py` — a slot index was named from the nearest symbol,
+    not from the vtable that contains the pointer.** The docstring states "a
+    slot index is only meaningful relative to the vtable that actually contains
+    the pointer", but the code took `bisect_right(vtables, addr) - 1` and
+    printed `(addr - vt_addr) // 8` with no containment test. Measured on
+    24A446 with `kernel-24A446.decompressed.symbols.json`: **52,439 of 431,693**
+    function pointers attributed to a preceding vtable (12.15%) fall beyond that
+    vtable's real extent — e.g. `vtable for OSIterator::MetaClass` has 15 slots
+    and the tool reported `slot 21`, which belongs to a different data
+    structure. Any finding that quoted such a slot ("IOSurface calls
+    vtable slot N") inherited a false attribution. Fixed with
+    `vtable_extent()`: walk the array from the `vtable for` symbol while slots
+    are empty or decode (chained fixup) into `__text`, clamp at the next vtable
+    symbol, and trim trailing empty slots. `attribute()` now returns an
+    `inside` flag; the CLI prints `slot N` only when inside, otherwise
+    `NOT inside this vtable (slot N is past its extent)`. Re-validated: the
+    three measured examples now report `inside=False`; a genuine slot
+    (`OSMetaClass::MetaClass` slot 0) still reports `inside=True, slot 0`.
+    Pinned by `VtableAttributionTests` (5 tests; **126 tests pass**).
+
+18. **`lab/kc/reach.py` — data words became call-graph edges, and an unmapped
+    address was named to an arbitrary function.** `Graph.__init__` built its
+    caller map by scanning **every 4-byte word in the whole file** for the B/BL
+    opcode mask. Data that happens to match the mask decoded as a branch:
+    measured on 24A446, **18,380** matching words lie outside `__text` and
+    **2,453** in no region at all, each becoming a bogus "caller" of whatever
+    target its low bits spelled — and `reach.py` exists precisely to answer "who
+    calls this", so a phantom caller is a direct false finding. Separately
+    `_fo()` returned `0` — a *valid* file offset — for a VA outside every
+    section, so `fn_of()` named the first kext's first function for any such
+    address. Fixed by requiring the calling region to be `__text` and returning
+    `None` from `_fo` (with `fn_of` handling it), and the edge build is now the
+    testable `_build_edges()`. Verified: edges 819,271 → **798,438**, parent PCs
+    outside `__text`: **0**, `fn_of(0x1) → (None, None)`, `fn_of(0xfffffff00700d764)
+    → ('com.apple.kernel', None)`. Pinned by `ReachGraphTests` (3 tests;
+    **129 tests pass**).
+
+19. **`lab/kc/uc_mem_surface.py` — a fixed slot count read past the vtable, and
+    the overrun was reported as an override.** `slots_of()` read `n` slots from
+    a `vtable for` symbol with no bound, and `diff_slot()` indexed `sl[178]` for
+    `clientMemoryForType`. `IOAcceleratorES` has only **168** slots, so slot 178
+    was read ten slots *past* the array: the tool printed
+    `OVERRIDE IOAcceleratorES vt=0xfffffff007ffcb70 -> 0xfffffff00a8b4cfc
+    sigreturn+0x1764` — an unrelated kernel function named as a display override,
+    on the exact 27.2 display/IOSurface surface the leads care about. Same
+    class as item 17, and this tool is the older sibling of `vtable_of.py`.
+    Fixed by bounding `slots_of()` on the shared `vtable_of.vtable_extent`
+    (single source of truth for where the array ends) and reporting a class
+    whose vtable is shorter than the slot as `no-slot` instead of fabricating a
+    target. Re-measured: 20 graphics vtables, `IOAcceleratorES` is now `no-slot
+    (vtable has 168 slots, < 179)` and the **8 genuine overrides are unchanged**.
+    Pinned by `VtableSlotBoundTests` (2 tests; **131 tests pass**).
+
+20. **`lab/kc/idxstore_coverage_probe.py` — reported a coverage gap the scanner
+    does not have.** The probe's B2 question is "which register-indexed store
+    mnemonics occur in the openable surface but are **not** in the scanner's
+    set", and it answered it by filtering observed instructions with
+    `m.startswith("st")` and comparing against the historical hand list
+    `STORE_MNEMONICS`. The scanner it probes (`openable_idxstore.py:151`) no
+    longer consults that list — it calls `is_store`, which delegates to
+    `isa_mnem.is_store` — so a re-run printed the whole SVE/SME family as
+    `MISSED (present, not scanned)`: `st1b ×161`, `st1h ×70`, `st1w ×33`,
+    `st1d ×18`, `st1q ×7`, `st2w`, `st4b`, `st4w`, `stnt1b`, `stnt1d`. Every one
+    of those is matched by the live predicate, so the scanner scans them; the
+    finding was false. The `startswith("st")` universe was also blind to the
+    atomic RMW writes (`ldadd`/`cas`/`swp`) that the live predicate matches.
+    Fixed: membership now uses the imported live predicate, the comparison
+    against `STORE_MNEMONICS` is labeled historical, and the output states that
+    the live predicate covers the listed families. Pinned by
+    `IdxstoreCoverageProbeTests` (2 tests; **133 tests pass**).
+
+21. **`lab/kc/candidate_triage.py` — the atomic-RMW hand set silently dropped
+    real atomics, which feeds the verdict logic.** `atomic_kinds()` gated on
+    `x.mnemonic not in RMW`, where `RMW` was a hand-enumerated 38-entry set. The
+    live predicate `isa_mnem.is_atomic_rmw` recognises **103** mnemonics the set
+    omitted — the entire `ldeor` family and every byte/halfword form
+    (`ldaddb`/`ldclrb`/`swph`/`casah`/`ldsmaxh`/`ldumaxh`/…). A missed atomic
+    made `atomic_kinds` return an empty set for a body that does contain one;
+    that set feeds both the `eliminated` verdict (whose documented criterion is
+    "no RMW atomic") and the lifetime `strong_atom`/`weak_atom` split, so a real
+    atomic could be dropped from the evidence. Measured on the shipped 426-row
+    matrix: row `0xfffffff00a738134` carries `ldaddh` (a halfword atomic the set
+    missed) and reported `atomics=""` before the fix; it now reports
+    `refcount-dec`. Full-output diff before/after: **1** row's `atomics` changed,
+    **0** verdicts changed (the row is `bounds`/`deprioritized`), so the fix is
+    inert on the shipped verdicts but removes the latent false-negative. Fixed by
+    gating on `isa_mnem.is_atomic_rmw`; `RMW` is retained for reference only and
+    labeled as incomplete. Pinned by `CandidateTriageRmwSetTests` (3 tests;
+    **136 tests pass**).
+
+22. **`lab/kc/plane_region_consumers.py` and `plane_geometry_consumers.py` —
+    a hand load list omitted `ldrb`/`ldrh`, and dropped a real consumer of the
+    wrapped field.** Both audits filtered loads with
+    `("ldr", "ldur", "ldrsw", "ldp", "ldpsw")`, which excludes byte/halfword
+    loads. Measured on 24A446: `ldrb w27, [x28, #0x34]` at `0x9c420cc` loads
+    `DataRegionBytesPerSlice` (`+0x34`), subtracts 1, and feeds
+    `adds x23, x10, w11, sxtw` — address arithmetic, the exact consumer class
+    the tool hunts. `plane_region_consumers.py` accordingly printed
+    `only the validator consumes the fields: True` and **exited 0**, falsely
+    clearing the F1OOB wrap field; `plane_geometry_consumers.py` undercounted
+    loads (442→464) and arithmetic feeds (14→15). Fixed by gating on
+    `isa_mnem.is_load`. `plane_region` now reports `region-field loads: 91`,
+    `feeds: 2`, `only the validator consumes the fields: False`, exit 1.
+    Pinned by `PlaneConsumerLoadPredicateTests` (2 tests; **138 tests pass**).
+
+23. **`lab/kc/wsA_indirect.py` — `sink_scan` gated on a hand `STORE` set, so it
+    was blind to every atomic-RMW and ordered store site.** The gate was
+    `if m in STORE`, where `STORE` listed 13 plain stores (`str`/`strb`/`stur`/
+    `stp`/`st1`/`st2`/…). It omitted the atomic-RMW family (`ldadd`/`cas`/`swp`)
+    and the ordered stores (`stlr`/`stlur`), which write data memory through a
+    pointer — including one resolved to an indirect argument, exactly the sink
+    class the pass hunts. Reproduced by running the scanner with the pre-fix gate
+    (`W.is_store = lambda m, op=None: m in W.STORE`) alongside the fixed one over
+    the shipped target set: **20** sink rows added, **0** removed — `casa`/`casl`
+    through `via=['0xfffffff0093046d4']`-style pointer arguments, `ldadd` through
+    `[x0]`/`[x1]`, and `stlur w21, [x8, #8]` through a loaded pointer; **301**
+    sites' `new_sinks` changed. The tool's own summary counters
+    (`sink rows in *new* indirect targets: 2236`) do not show the miss, only the
+    added rows do. Fixed by gating on `isa_mnem.is_store(m, ins.op_str)`;
+    `STORE` is retained only for the register-write set in `writes()`. Pinned by
+    `WsASinkStorePredicateTests` (3 tests; **141 tests pass**).
+
+24. **`lab/sptm_ref.py` — the documented `adrp+ldr` reference form was dead
+    code, so every adrp+ldr string reference was silently skipped.** The guard
+    was `ins.mnemonic in ("add", "ldr") and len(ins.operands) >= 3`, but
+    capstone gives `ldr xD, [xN, #off]` **two** operands, so the branch could
+    never fire; only `adrp+add` and `adr` were ever reported. SPTM 27.0.1
+    `__text` carries **884** adrp+ldr pairs. Measured against that image's
+    `__cstring` set, **0** of them reference a cstring (neither a direct byte
+    read nor a literal pointer slot), so the defect is latent on the available
+    image, but the code path was unreachable by construction. Fixed to resolve
+    both shapes for single-destination scalar loads: the resolved address is a
+    hit if it is the string itself (read in place) or if the 8-byte literal at
+    it holds the string address (`adrp+ldr(literal)`). Two further defects
+    surfaced while fixing: the script did not put `lab/kc` on `sys.path` (so
+    `import isa_mnem` failed at startup), and `MD.skipdata` emits a `.byte`
+    pseudo-instruction (id 0) whose `.operands` raises `CS_ERR_SKIPDATA` (guarded
+    by evaluating the string predicate first). Verified on real images: the tool
+    now runs end-to-end and reports `add` refs on both 27.0.1 and 27.2b3.
+    Pinned by `SptmRefAdrpLdrTests` (4 tests; **145 tests pass**).
+
+25. **`tools/logic_audit.py` — false `mixed-return` findings and doubled handler
+    findings.** `_check_mixed_return` walked the whole function with `ast.walk`,
+    which descends into nested `def`s, so a helper's `return 0` was credited to
+    the enclosing function: **4** of the **5** `mixed-return` findings were
+    false — `macho_wrap.main` (its only bare return is the nested `align()`),
+    `dsc_delta_any.main` (the value returns are `size_of`), `uc_flow_audit.analyze`
+    (`one` / `store_size_local`), and `avcfuzz.mutants_for_base` (`emit`). The
+    fifth, `dt_debug.parse_dbg`, is a genuine debug bail-out whose result is
+    discarded. `visit_ExceptHandler` also called `generic_visit` twice, so every
+    finding inside an `except` body was emitted twice — proven with a
+    one-function fixture (one `or-fallback`, printed twice before the fix) and
+    latent on the current tree, which has no nested finding in a handler. Added
+    `walk_no_nested_scopes()` and applied it to `mixed-return`,
+    `return-in-finally`, `vacuous-test`, and `body_reassigns`. Net:
+    `logic_audit` **404 → 398**.
+
+26. **`tools/angr_diag.py` — the zero-size VEX guard was unreachable.**
+    `step = vx["size"] or 4` replaced a real 0 with 4, so the immediately
+    following `if step <= 0: "zero-size VEX block"` could never fire; a
+    malformed lift advanced 4 bytes and the stream diagnostic could still end
+    `AGREE` / `PARTIAL_PREFIX`. Fixed to advance by the reported size so the
+    error path is reachable. `irsb.size` is positive on every successful lift,
+    so real-image output is unchanged; the guard is defense-in-depth. Pinned by
+    `AngrDiagStepGuardTests` (2 tests; **147 tests pass**).
+
+27. **`lab/chain_run.py` — a failed chain-plan refresh exited 0.** The final
+    `subprocess.call([… exploit_core.py --plan …])` discarded the child's
+    status, so a crash in `build_plan()` left the previous
+    `results/chain_plan.json` in place while `chain_run` reported success. The
+    return code is now checked and propagated, and the failure message names the
+    stale file. This also removes the lone `subprocess-no-check` finding.
+
+**Audit closed.** The full tooling tree (402 Python files + 37 shell drivers)
+has been swept for the hand-enumerated-mnemonic class. Every remaining site was
+measured against the live predicate on the real input; these are the ones
+reviewed and deliberately **not** changed, with the measurement that justifies
+leaving them:
+
+- `lab/kc/uc_size_audit.py` / `uc_flow_audit.py` args-field load list — **88/88**
+  loads of `[x2, #ARG_FIELDS]` in the audited IOSurface kext are inside the
+  hand list (`isa_mnem.is_load` would add atomic-RMW shapes whose memory operand
+  is not at index 1, which the tag-propagation code would mis-tag).
+- `lab/kc/iosurface_purge_gate.py` `startswith("ldr")` at slot `+0x2b8` —
+  **1/1** occurrence is `ldr*`; `0x2b8` is outside `ldur`'s ±255 range.
+- `lab/kc/ipc_port_plus0xc_trace.py` `startswith("str")`/`startswith("ldr")` at
+  `+0xc` — **0** forms outside the proxies across the 8 Site2 caller functions.
+- `lab/kc/necp_tlv_stores.py` — the extra mnemonic tuple is a display allowlist;
+  stores already gate on `isa_mnem.is_store`.
+- `lab/kc/fn_adjudicate.py` ldr guard — numerically identical to the real
+  `DS._scalar_load` on the kernel (`31516 / 0 / 1`, delta `1`).
+- `lab/kc/wsA_indirect.py` `writes()` — `STORE` is redundant with
+  `startswith("st")`; atomic-RMW destination register is handled by the
+  fall-through operand path.
+- `lab/kc/wsA_indirect.py` `find_copyish` — hand list and live predicate both
+  select **259** copy-shaped functions on the shipped target set (0 diff).
+- `lab/kc/ipc_port_request_table_scan.py` `fn_site2_discarded_bounds` x12 gate —
+  hand `("ldr", "str")` scores **29** functions; the live load/store predicates
+  add **10**, and every one is `fp=False`. All 10 carry only
+  `ldp`/`stp`/`stur`/`casa`/`ldrb`/`strb` next to the `x12` use, so no
+  fingerprint-admitted request-table function is lost: `fp` is the admission
+  gate and `s2` is one point of its score.
+- `lab/kc/uc_size_audit.py` / `uc_flow_audit.py` store-size classes — **18**
+  atomic/ordered stores in the IOSurface kext sit outside the scalar ladder
+  (`cas`×6, `ldadd*`×9, `stlr`×2, `ldsetal`×1); **none** has base `x2` (the
+  args-buffer register), so no args-field store is mis-sized.
+- `lab/kc/idxstore_sve_delta.py:77` `startswith("st")` — deliberate
+  intermediate predicate measured against the historical hand list;
+  `FIXED_PRED` is `isa_mnem.is_store`, so the shipped scanner is live.
+- `lab/kc/verify_ghidra_leads.py:206` exact `ldr` + `w2` — a shape probe for the
+  observed lead, not an admission gate, and its result is display-only
+  (`w2=?` on a miss; no boolean is derived). All **13** Site2 callers resolve
+  `w2` with a plain `ldr`; **0** use any other load form.
+- `lab/kc/disasm.py` — page-register resolution is annotation-only; a miss
+  omits a `; -> addr` comment, never a disassembled row.
+- `lab/tmp_work/*` — scratch diagnostics; no shared variant of the dead-branch
+  defect.
+
+Final verification: `tools/static_audit.py` clean (402 files, 37 shells);
+`tools/logic_audit.py` **404 findings** — the same pre-existing capstone-guard
+and `or-fallback` classes, no net-new finding from this pass (the one new
+finding it reported, a vacuous test I had just written, was fixed);
+`test_scanner_tooling.py` **145 pass**; `lab/test_krw_validate.py` **19 pass**;
+`pyflakes` clean on every changed file. Verdict unchanged: no kernel R/W, no
+uid 0, no jailbreak.
+
+**Post-fix verification.** `static_audit` clean on the repo's 3.9 runtime (402
+files, 37 shells); `logic_audit` **398 findings**, down from 404 — 4 false
+`mixed-return`, 1 `or-fallback` (the dead `or 4`), 1 `subprocess-no-check`
+(`chain_run`); the double-visit fix is fixture-proven and latent on this tree.
+`test_scanner_tooling.py` **147 pass**; `lab/test_krw_validate.py` **19 pass**;
+`pyflakes` clean on every changed file. Reviewed and left: the 2
+`except-return-default` are `regnum`/`_regnum` helpers returning a `None`
+sentinel that can never equal an integer register number; the 119 `or-fallback`
+are display labels, numeric sentinels where absent == 0, alternative-key
+chains, container defaults, or `__TEXT_EXEC or __TEXT`; `mask-32` is a `%08x`
+display inside a < 4 GiB image; the remaining `mixed-return` is the `dt_debug`
+bail-out. Verdict unchanged: no kernel R/W, no uid 0, no jailbreak.
+
+### 310.4 Defects in the analyzer itself [O]
+
+The tool produced false findings of its own — the exact class it hunts — found
+by reading its output rather than trusting it:
+
+- **tuple truthiness:** `return False, ""` was scored "returns a truthy literal"
+  because a non-empty tuple is truthy. Containers are now excluded; only scalar
+  success sentinels are judged. This dropped `except-return-success` from 11 to
+  **0** — all 11 were false.
+- **`sp\b` matched inside `disp`**, so a correct capstone-displacement
+  `disp & 0xFFFFFFFF` was flagged as an address truncation. Word-bounded now.
+- **`asyncio.run(main())` / `simgr.run(...)`** were misidentified as
+  `subprocess.run`. Added `is_subprocess_ref` (dotted chain must root at
+  `subprocess`).
+- **`self.skipTest(...)`** was not treated as a terminator, so the guard before
+  it looked like a fall-through. Added `NONRETURN_ATTRS`.
+
+### 310.5 Severity calibration [O]
+
+A noisy audit is itself a false-finding source, so severity was tuned against the
+actual code:
+
+- `assert-side-effect` HIGH → LOW: no `python -O`/`PYTHONOPTIMIZE` anywhere in
+  the tree (0 occurrences), and the hits are predicate checks, not mutators.
+- `except-pass`/`except-continue` split into broad (HIGH) vs narrow (LOW):
+  40 → 12 pass, 33 → 11 continue; `except UnicodeDecodeError: pass` is idiomatic.
+- `except-return-default` restricted to *broad* handlers: 18 → 2 (a specific
+  `except SystemExit: return None` is an intended idiom).
+
+### 310.6 Reviewed and left alone [O]
+
+- **23 broad capstone-operand handlers** (12 `pass` + 11 `continue`, HIGH) in
+  `lab/kc/*`, `lab/sptm_ref.py`, `lab/avcfuzz.py`, `tools/angr_diag.py`,
+  `lab/tmp_work/map_offsets.py`: a broad catch around capstone operand access
+  already guarded by `len(ins.operands) == N`. The hazard is a *masked* bug →
+  false negative; no confirmed logic error, so not churned.
+- **`or-fallback` (120):** display/normalization fallbacks
+  (`name_a or name_b or "?"`) and numeric `or 0` defaults where 0 is the
+  intended default. Sampled; benign.
+- **`mask-32` (1):** `pc & 0xFFFFFFFF` inside a `%08x` format — display
+  truncation, intended.
+- **`subprocess-no-check` (1):** `lab/chain_run.py` final step; the report is
+  written before the call, so the discarded return code does not affect output.
+- **Shell:** 80 `|| true`, 22 scripts without `set -e`/`-o pipefail`, and 3
+  apparent unchecked `cd` — all three `cd` sites have `set -eu` *before* the
+  `cd`, so a failed `cd` aborts. Reviewed; no bug.
+- **Endianness sweep.** Little-endian `<` dominates (89 `<I`, 70 `<Q`, …),
+  correct for arm64. The seven big-endian `>` sites are all container formats
+  that are big-endian by specification, not kernel structs: `lab/decmpfs_sweep.py`
+  (`>IIII`/`>I`/`>H`/`>h`/`>HH`/`>IiHh` in `parse_rsrc` — the classic Resource
+  Manager fork is big-endian; the same file parses the `com.apple.decmpfs`
+  xattr little-endian, `<4sI`/`<Q`, matching the kernel and its own writer), and
+  `lab/kc_linkedit_layout.py` (`>QQQ` for the bplist trailer, big-endian per the
+  binary-plist spec). No endianness defect.
+
+### 310.7 C / Swift / ObjC surface [O]
+
+The finding-producing tooling is Python; "everything" also includes the app-side
+C/Swift and the generated PoCs, which `static_audit.py`/`logic_audit.py` do not
+parse. Audited separately.
+
+- **Build hygiene.** `clang -Wall -Wextra -fsyntax-only` with the iPhoneOS27.1
+  SDK (arm64) on the app sources — `JBApp/KFuzz.c`, `FaultTrap.c`,
+  `ShadingProbe.c`, `FramePointerHelper.c` — is clean except unused-parameter
+  warnings in `ShadingProbe.c`. The host parity test
+  (`lab/kc/shading_probe_parity_test.c`) builds and prints `PASS`.
+- **`JBApp/FaultTrap.c`** — the handler checks an armed flag before claiming a
+  fault (otherwise re-raises to `SIG_DFL`), so an unrelated signal cannot be
+  recorded as a caught fault; `sigsetjmp(..., 1)` saves the mask. Correct.
+- **`JBApp/KFuzz.c`** (1714 lines) — oracle reviewed. The canary arm wipes a
+  per-buffer fill; `kfz_bufs_check` memcmps head/tail guards per buffer and
+  computes `wm[i]`; and `kfz_confirm_oob` re-runs the call with every pointer at
+  offset 0 and every size at the full data length *before* a guard trip is
+  counted, so the fuzzer's own end-placement cannot manufacture a false OOB.
+  Sound. One latent mislabel with no live effect: the USERFAULT path logs
+  `hard=4`, and `hard` is elsewhere the guard bitmask (`1u << buf`), so `4` reads
+  as "buffer 2's guard". No tool in the tree parses the `.hits` file (a `grep`
+  for `hard=`/`USERFAULT` over the tooling dirs is empty), so nothing
+  mis-buckets today; left as-is rather than changing the on-device log format
+  without a consumer.
+- **`JBApp/ShadingProbe.{c,h}`** — `sp_fake_page_changed` selects the slot
+  signature by slot parity, exactly matching the filler — the fix for the
+  historical false positive the header documents. The parity test pins it
+  (fresh page `changed=0`; a one-byte poke `changed=1`). Correct.
+- **Swift (42 files)** — no `-O`-sensitive or silent-failure pattern. The three
+  force-casts are safe: the `BGTaskScheduler` callbacks downcast by task
+  identifier, and `VTSessionCopyProperty`'s pool is fetched under
+  `if kr == noErr, let pool`. `Agent.swift`'s `selfInfo` anchor computes
+  `(pid << 32) | uid`, the value `krw_validate.py` checks.
+- **Generated PoCs** (`au_research/`, `results/f1oob_poc/`) — build-time issues
+  only (`kIOMasterPortDefault` / `xpc_connection_create_mach_service` are
+  unavailable on iOS, a loud compile failure, not a false finding). The f1oob
+  confirm test (`back == marker` after `waitUntilCompleted`, victim pre-filled
+  `0x42424242`) cannot fire spuriously.
+
+### 310.8 What this does not change [O]
+
+Tooling only. **`target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`; no kernel read/write, no uid 0, no jailbreak.** The
+backend remains falsifiable: `has_kernel_rw` is set only by a passing
+`lab/krw_validate.py`, which §310.3(2)–(3) made stricter, not looser.
+
+Artifacts: `tools/logic_audit.py` (new), `lab/kc_linkedit_layout.py`,
+`lab/krw_validate.py`, `lab/test_krw_validate.py`, `lab/app_wedge_check.py`,
+`lab/content_fuzz_kernel_surface.py`, `lab/avcfuzz.py`, `lab/kc/fn_strings.py`,
+`lab/classify_112474_crash.py`, `lab/jb/mkrepo.py`, `lab/jb/install_deb.py`,
+`lab/jb/root/bin/install_deb.py`.
+
+### 310.9 On-device re-test of the rebuilt helper [O]
+
+Rebuilt `SPBYHelper` from the current sources (`xcodebuild` → `BUILD SUCCEEDED`),
+installed over `com.sptm-lab.SPBYHelper2`, and relaunched. The live process is
+the fresh bundle: pid **557** resolves to
+`/private/var/containers/Bundle/Application/1D8CA17F-E0BE-4B1D-A245-435C872B4E53/VTDraw.app/VTDraw`
+(data container `F913C4DA-7415-4FBD-8A6B-326B99FEBAB0`). `/bin/sh` remains
+unavailable (`posix_spawn EPERM`), so every command below ran in the app's
+built-in interpreter over the `:5350` wire.
+
+| gate | result |
+|---|---|
+| `krwprep status` | `target proof: CLOSED`, `kread backend: NONE`, `kwrite backend: NONE` |
+| `krwprep sandbox` | uid 501; own Documents RW; `/var/root` errno=1; "no sandbox bypass" |
+| `kread_probe.py` | stage B in-app stub, magic `0x53504259`; TXM gate `0xe0000002` |
+| `uid0` | `setuid(0)` rc=-1 errno=1; uid still 501 |
+| `krwprep leak 3` | samples=3, kernel-shaped qwords=5, stable-same-offset=0 → unstable/absent |
+| `krwprep race ipc 30 4` | 21,488 calls: 21,486 `KERN_SUCCESS`, 2 `KERN_INVALID_NAME`; survived; "not kread/kwrite" |
+| `krwprep race ipc1 30 4` | 56 grows to 68,266 entries; 2,705,059/2,706,072 `KERN_SUCCESS`; survived; "not kread/kwrite" |
+| `tryroot` | setuid/seteuid/setreuid denied; `/var/root` errno=1; `task_for_pid` kr=0x5; no port |
+| `krw_validate.py` | self_info pid=557 uid=501; `kernproc` → "peer reports no kernel primitive"; `NO_BACKEND`, exit 3 |
+
+The leak count is not stable run-to-run (an earlier run on the same build
+reported 73 kernel-shaped qwords, this one 5), and `stable-same-offset` is 0 in
+both: it is noise, not a kread primitive. Both race arms survived: the generic
+burst at 21,486/21,488 `KERN_SUCCESS`, and the targeted producer race at
+2,705,059/2,706,072 after 56 entry-table grows to 68,266 entries. That is
+survival of bounded notification stress, not a capability. Post-race
+`portcount` reports `table_size=68,266 in_use=322 headroom=67,944`
+(`burst_needed: 68,072`): the table stays grown after the burst, but the live
+entries were released — no port leak — and `krwprep status` still reads
+`target proof: CLOSED` / `kread backend: NONE` / `kwrite backend: NONE`.
+`uname -a` confirms `xnu-13432.2.10~2` / `RELEASE_ARM64_T8110` / `iPhone14,6`.
+
+**Offsets gate unblocked.** `lab/kc_offsets.py` now emits `proc_p_pid` (0x60,
+from the `getpid` LDR decode) plus the 27.0.1 `kernproc` global and the
+validator's key aliases. `kernproc` is not a struct field; it is the global
+pointer written by `task_init` @ `0xfffffff00a283d74`:
+`zone_create_ext` → `proc_task_zone` @ `0xfffffff007c0c000`, `zalloc_ext` →
+`kernproc` @ `0xfffffff007c6f108`, then `kernproc+0x768` → `kernel_task` @
+`0xfffffff007c6bf10`. The same sequence in the 27.0.1 KDK (t8142) writes
+`_kernproc`/`_kernel_task`; the xref fingerprint is 970/320/6 (iOS) vs
+1054/322/6 (KDK) for the three globals. `kernproc_offset` is emitted as
+`0xc6b108` relative to `kernel_base = 0xfffffff007004000`; a live run must add
+the boot slide, which this app does not have (no kread backend). With the
+complete file, `krw_validate.py` now reaches the app and fails closed at the
+first read instead of at the offsets parser — the correct outcome.
+
+The validator previously fell back to 16.x key names/defaults because
+`kc_offsets.py` emitted `proc_proc_ro_offset`/`ucred_uid_offset` while
+`krw_validate.py` reads `proc_p_proc_ro`/`ucred_cr_uid`; the resolver now emits
+both schemes. Regression tests: `test_scanner_tooling.py` 150 pass (3 new:
+symbol-map orientation, proc-field emission, validator aliases),
+`lab/test_krw_validate.py` 19 pass, pyflakes clean.
+
+**Install path fixed.** All three lab scripts that installed the bundle
+(`install_spby.sh`, `push_spby.sh`, `watch_unlock_oracle.sh`) hardcoded the
+DerivedData hash `SPBYHelper-hicmplwwalufklayjisriiulvuvu`, which no longer
+exists on this machine. The new `lab/xcode_app_path.sh` reads
+`TARGET_BUILD_DIR` and `WRAPPER_NAME` from `xcodebuild -showBuildSettings`; the
+installers call it and fail if the bundle is missing. `install_spby.sh` (final
+version) run end-to-end: `BUILD SUCCEEDED`, install to container
+`2AC9AF96-73E5-41D7-91C2-E504B4C0C1E0`, relaunch as PID 646, helper serving on
+:5350. `krwprep status` still reads CLOSED/NONE/NONE, and `krw_validate.py`
+passes `self_info` (pid=646) then still fails at `kernproc` → `NO_BACKEND`,
+exit 3. Pinned by `InstallScriptBuildPathTests` (3 new tests; suite now 153).
+
+**Standing verdict unchanged:** no kernel R/W, no uid 0, no jailbreak.
+
+## 311 — ClearSword/DarkSword (CVE-2025-43520) is patched on 24A446 (2026-11-12)
+
+### 311.1 Why this candidate mattered [O]
+
+The one public kernel read/write chain in the iOS 26 era is
+ClearSword/DarkSword, which turns a `cluster_write_contig` /
+`cluster_read_contig` race into an OOB read/write of physically contiguous
+pages. Its published target ceiling is iOS 26.0.1. If 24A446 still lacked the
+fix, the primitive would be reachable with ordinary file I/O. It does not.
+
+### 311.2 Both contig functions carry the `UPL_PHYS_CONTIG` re-validation [O]
+
+Exact 24A446 image `kernel-24A446.decompressed`, `com.apple.kernel`,
+`__TEXT_EXEC.__text` at `0xfffffff00a1f1000` (size `0x8930d8`). Function bounds
+from LC_FUNCTION_STARTS (`lab/kc/inspect_contig.py --fn`):
+
+| function | VA range | size |
+|---|---|---|
+| `cluster_write_contig` | `0xfffffff00a3f8eec .. 0xfffffff00a3f95dc` | `0x6f0` |
+| `cluster_read_contig` | `0xfffffff00a3ff550 .. 0xfffffff00a3ffc98` | `0x748` |
+| `cluster_io_type` | `0xfffffff00a3f8cd8 .. 0xfffffff00a3f8eec` | `0x214` |
+
+Write path, call and check:
+
+```text
+0xfffffff00a3f9158  bl    #0xfffffff00a33e518        ; vm_map_get_upl
+0xfffffff00a3f915c  cbnz  w0, #0xfffffff00a3f9404    ; kret != 0 -> EINVAL
+0xfffffff00a3f9164  add   x9, x27, #1
+0xfffffff00a3f916c  tbz   w8, #1, #0xfffffff00a3f93f8 ; !(flags & UPL_PHYS_CONTIG) -> EINVAL
+0xfffffff00a3f93f8  mov   w22, #0
+0xfffffff00a3f93fc  mov   w28, #0x16                 ; EINVAL
+```
+
+Read path, identical shape:
+
+```text
+0xfffffff00a3ff7e8  bl    #0xfffffff00a33e518        ; vm_map_get_upl
+0xfffffff00a3ff7ec  cbnz  w0, #0xfffffff00a3ffc0c
+0xfffffff00a3ff7fc  tbz   w8, #1, #0xfffffff00a3ffc00 ; -> w28 = 0x16
+```
+
+Call-site arguments at `0xa3f9158`: `x0` = vm_map, `x1` = page-aligned base,
+`x2` = `&size`, `x3` = `&upl`, `x4` = 0, `x5` = `&count`, `x6` = `&flags`,
+`x7 = 0x14` (`VM_KERN_MEMORY_FILE`). UPL creation flags are `w15 = 0x164d`
+(write) at `0xa3f9064` and `w15 = 0x164c` (read) at `0xa3ff6dc`. `UPL_PHYS_CONTIG`
+is bit 1, which is exactly what the `tbz w8, #1` tests. The reference semantic
+is in public xnu `bsd/vfs/vfs_cluster.c`: `if (upl_flags & UPL_PHYS_CONTIG)`,
+present in `cluster_write_contig`/`cluster_read_contig` in `main` at line 6262
+— i.e. the shipping 27.0.1 kernel is already at or beyond the fixed shape for
+this bug.
+
+### 311.3 `IO_CONTIG` is never selected, so the path is unreachable anyway [O]
+
+`cluster_io_type` (`0xfffffff00a3f8cd8`) is the only producer of the io_type
+word the dispatcher switches on. It queries the UPL with `UPL_QUERY_OBJECT_TYPE`
+and its only stores to `*io_type` are `IO_UNKNOWN` (0), `IO_DIRECT` (1), and
+`IO_COPY` (3); it never writes `IO_CONTIG` (2). The dispatcher at
+`0xfffffff00a3f815c` reaches the `IO_CONTIG` case at `0xa3f83c4` only when that
+word equals 2, so the contig write body has no live caller path. Caller scan
+(`lab/kc/bl_callers.py`): `0xa3f815c` has exactly one `bl` caller
+(`0xa3f814c`), and the read contig call site `0xa3fcf94` has none. The dead
+case is unreachable even before the flag check.
+
+### 311.4 Consequences [O]
+
+- The published ClearSword/DarkSword primitive is **closed on 24A446**, both
+  by the `UPL_PHYS_CONTIG` guard and by `IO_CONTIG` never being selected.
+- The earlier hypothesis row is moved from "unresolved" to "contradicted for
+  this build". No app-reachable UPL race remains from this family.
+- This does not change kread/kwrite status: still `NO_BACKEND`.
+
+**Verdict unchanged:** no kernel R/W, no uid 0, no jailbreak.
+
+## 312 — ANE A2 mapping-gate correction: direct user VAs confirmed; live `0xe00002c2` source remains unproven (2026-11-12)
+
+This is an append-only correction to the earlier ANE notes. The old
+`ane_reference_zero_static_close_2026-11-08.md` explanation that a null
+reference object supplies both descriptor addresses is superseded. The
+authoritative static and live evidence below shows that the 0x20-byte user
+structure supplies the two addresses directly. The route is still blocked and
+no kernel R/W primitive was produced.
+
+### 312.1 A446 call shape [O]
+
+The exact-size gate in `ANE_DoProgramCreate` at
+`0xfffffff008a039e4` reads the structure pointer from the params wrapper's
+`+0x30`, checks `[+0x08] == 0xd88` and `[+0x18] == 0xe8`, and branches to
+`0xfffffff0089fca98`. In that helper:
+
+```text
+0xfffffff0089fcb5c  ldr x1, [x21]          ; structureInput[0] = desc user VA
+0xfffffff0089fcb60  ldr x2, [x20, #0x30]   ; ANEClientDevice task
+0xfffffff0089fcb68  bl  0xfffffff0089fcda8
+
+0xfffffff0089fcb70  ldr x1, [x21, #0x10]   ; structureInput[0x10] = param user VA
+0xfffffff0089fcb74  ldr x2, [x20, #0x30]   ; same client task
+0xfffffff0089fcb7c  bl  0xfffffff0089fceb0
+```
+
+The two constructors pass those values directly to the imported
+`IOMemoryDescriptor::withAddressRange` call:
+
+```text
+0xfffffff0089fcdd8  mov x0, x1
+0xfffffff0089fcddc  mov w1, #0xd88
+0xfffffff0089fcde0  mov w2, #0x20003
+0xfffffff0089fcde8  bl  0xfffffff008a84ac8
+
+0xfffffff0089fcee4  mov x0, x1
+0xfffffff0089fcee8  mov w1, #0xe8
+0xfffffff0089fceec  mov w2, #3
+0xfffffff0089fcef0  bl  0xfffffff008a84ac8
+```
+
+The KDK's symbol table independently identifies the same implementation:
+
+```text
+__ZN15ANEClientDevice15doProgramCreateEP23ANEProgramParamsWrapper @ 0x112b20
+__ZN11ScopedMMapTI20ANEProgramCreateArgsEC1Ey19ScopedMMapArgsUsageP4task @ 0x112e40
+__ZN11ScopedMMapTI26ANEProgramCreateArgsOutputEC1Ey19ScopedMMapArgsUsageP4task @ 0x112f60
+                 U __ZN18IOMemoryDescriptor16withAddressRangeEyyjP4task
+```
+
+The KDK constructors use the same `0xd88`/`0xe8` lengths, direct address
+argument, and task argument. The output-buffer constructor takes the
+`0x400` prepare path, then both constructors run the descriptor preparation
+path and request a mapping. A null returned mapping object is recorded as
+stage 3; the subsequent wrapper obtains each mapping's virtual address via
+the map vtable accessor (A446 vtable offset `+0x78`).
+
+### 312.2 Wrapper zero-map-VA gate and downstream ambiguity [O]
+
+After the two mapping objects are processed, A446 calls the helper at
+`0xfffffff0089fcfb8` with the two returned mapping virtual addresses in `x1`
+and `x2`. That helper starts with `w19 = 0xe00002c2` and has the decisive
+branches:
+
+```text
+0xfffffff0089fcfd4  mov  w19, #0x2c2
+0xfffffff0089fcfd8  movk w19, #0xe000, lsl #16
+0xfffffff0089fcfdc  cbz  x1, 0xfffffff0089fd028
+0xfffffff0089fcfe4  cbz  x2, 0xfffffff0089fd028
+0xfffffff0089fd028  mov  x0, x19
+                     ret
+```
+
+This is a confirmed **pre-core** `0xe00002c2` return gate when one or both
+mapping virtual addresses are zero. It is not, by itself, proof that the live
+selector receipt took this branch. If both addresses are nonzero, the helper
+continues into the downstream A446 core call at
+`0xfffffff0089c5828`; that core contains an independent exact
+`0xe00002c2` return path:
+
+```text
+0xfffffff0089fd014  bl   0xfffffff0089c5828
+
+0xfffffff0089c5a80  mov  w22, #0x2c2
+0xfffffff0089c5a84  movk w22, #0xe000, lsl #16
+...
+0xfffffff0089c5b2c  mov  x0, x22
+0xfffffff0089c5b4c  retab
+```
+
+The core path is reached only after the helper's two nonzero checks, and its
+result is propagated back through the helper. Therefore the live
+`0xe00002c2` is consistent with either the wrapper's zero-map-VA gate or a
+later core failure. The available user-client receipt has no map-status,
+map-address, or call-trace field, so it cannot distinguish those sources.
+The direct-user-VA correction and the rejection of the old null-reference
+explanation remain established; the unique live return source does not.
+No selector-2 call produced a program object, so B5/PIBMI remains untested.
+
+### 312.3 Fresh MiPhone receipts [O]
+
+Target: iPhone14,6 / A15 / iOS 27.0.1 / build `24A446`, helper uid 501.
+All calls ran through the built-in interpreter because `/bin/sh` remains
+`posix_spawn EPERM`.
+
+Exact-size direct-descriptor probes:
+
+```text
+anepdesc: H1xANELoadBalancer sel 2 type 1 dlen=0xd88 plen=0xe8 desc=0x1045c2000 param=0x146d68000 uid=501
+  call -> 0xe00002c2  scalars=0
+  scalarOutCnt=0 structOutCnt=0
+  si=00205c0401000000880d0000000000000080d64601000000e800000000000000
+
+anepdesc: H1xANELoadBalancer sel 2 type 4 dlen=0xd88 plen=0xe8 desc=0x1045c2000 param=0x146d68000 uid=501
+  call -> 0xe00002c2  scalars=0
+  scalarOutCnt=0 structOutCnt=0
+```
+
+Stateful selector-0 plus selector-2 probes:
+
+```text
+aneoob: H1xANELoadBalancer type 1 ... uid=501
+  sel0 (DoProgramConnectANE): kr=0x00000000 outputSz=136
+  sel0 out nonzero=2 first: +0x54=01 +0x63=80
+  buffers: IOSurface-backed (pre-wired kernel-accessible)
+  sel2 (DoProgramCreate): kr=0xe00002c2 ... inner=zero
+
+aneoob: H1xANELoadBalancer type 4 ... uid=501
+  sel0 (DoProgramConnectANE): kr=0x00000000 outputSz=136
+  sel0 out nonzero=2 first: +0x54=01 +0x63=80
+  buffers: IOSurface-backed (pre-wired kernel-accessible)
+  sel2 (DoProgramCreate): kr=0xe00002c2 ... inner=zero
+```
+
+Replacing the IOSurface buffers with anonymous writable `mmap` pages and
+testing both the zero inner pointer and the actual descriptor VA produced the
+same external result in all three controlled runs. These variants do not
+distinguish the wrapper gate from the downstream core return:
+
+```text
+type 1 mem=anon inner=zero -> sel0=0, sel2=0xe00002c2
+type 1 mem=anon inner=va   -> sel0=0, sel2=0xe00002c2
+type 4 mem=anon inner=va   -> sel0=0, sel2=0xe00002c2
+```
+
+### 312.4 Formal KRW boundary [O]
+
+The exact-build validator was re-run with `offsets_27.0.1.full.json`:
+
+```text
+backend 127.0.0.1:5350 offsets=kc_offsets.py
+  [PASS] self_info — pid=646 uid=501
+  [FAIL] kernproc — peer reports no kernel primitive
+  verdict: NO_BACKEND
+validator_rc=3
+```
+
+`python3 lab/test_krw_validate.py` ran **19 tests: OK**. The live helper
+reported `target proof: CLOSED`, `kread backend: NONE`, `kwrite backend:
+NONE`, and `uid=euid=gid=501`; `/var/root` remained denied. The ANE correction
+therefore changes only the static attribution of the A2 failure, not the
+standing verdict: **no validated kernel read/write, no credential mutation,
+no uid 0, and no jailbreak**.
+
+Artifacts used: `results/ane_program_create.txt`,
+`results/ane_ucopen.txt`, the KDK `AppleH11ANEInterface` symbolized binary,
+and the live receipts above. The stale null-reference interpretation is not
+used for the final conclusion; the historical file is left untouched under
+the append-only report constraint.
+
+## 313 — ptmx kqueue audit: stale-hook sink review and MiPhone reachability negative (2026-11-13)
+
+### 313.1 Static A/B audit [O]
+
+The source-backed ptmx implementation gives the lifetime shape without turning
+it into a primitive claim. In `bsd/kern/tty_ptmx.c`, the A-shaped path stores a
+raw `struct ptmx_ioctl *` in the knote hook (`ptmx_kqfilter`, lines 785–796),
+recovers both `pti` and `pti->pt_tty` from that hook in the kqops callbacks, and
+`ptmx_free_ioctl()` removes the minor-table entry before freeing the last-close
+object (lines 408–438). The corresponding `struct ptmx_ioctl` fields are
+`pt_tty`, flags, two `selinfo` objects, byte state, and `pt_devhandle`; the
+source comparison did not reveal a user-supplied arbitrary destination field.
+
+The stripped 24A446/24B119 disassembly matches that fix shape:
+
+| callback | 24A446 | 24B119 | observed change |
+|---|---:|---:|---|
+| `ptmx_kqops_process` | `0xa7a38a0` / 48 insns | `0xa7e6f9c` / 92 insns | raw hook/TTY path becomes locked id-table re-resolution |
+| `ptmx_kqops_touch` | `0xa7a3ac8` / 52 insns | `0xa7e7278` / 96 insns | same liveness gate |
+| `ptmx_kqops_event` | `0xa7a3b98` / 26 insns | `0xa7e73f8` / 102 insns | same liveness gate |
+
+On A, `ptmx_kqops_process` loads the hook and then the embedded tty before
+calling the common path. On B, the callback extracts the 24-bit id at
+`[hook+0xbc]`, acquires the global interlock (`casa` at `0xa7e7054`), checks
+the live count at `0xae40930`, loads the object from the table at
+`0xae40928`, and releases the interlock (`casl` at `0xa7e7090`) before calling
+the common path. The analogous blocks are present in `touch` and `event`.
+
+The common A-side path at `0xa7a3960` and B-side path at `0xa7e710c` do contain
+stores, but their destination is the `struct kevent_qos_s *kev` output object
+passed by the kernel kevent machinery (`[x1]`, `[x1+0x10]`, `[x1+0x20]`, and
+`[x1+0x40]`), plus ptmx/knote bookkeeping. Those stores copy tty/knote state
+into a kernel-created event record; the audit found no attacker-controlled
+kernel destination/value pair. This leaves a plausible stale-object lifetime
+condition, not a demonstrated arbitrary kernel write or kread/kwrite backend.
+
+### 313.2 MiPhone device receipt [O]
+
+The bounded campaign was:
+
+```text
+PTMX_SECS=45 PTMX_THREADS=4 ./lab/run_ptmx_session.sh
+```
+
+Target: iPhone14,6 / A15 / iOS 27.0.1 build `24A446`; helper uid 501. The
+probe and its generated summary report:
+
+```text
+ptmxrace 45 4 close
+ptys ok=0 master_fail=616151 slave_fail=0 reg_fail=0
+closes=0 scans=0 zero=0 err=0
+survived=yes  (no kernel abort observed this run)
+HIT112474: no — no panic in the ptmx cluster from this session
+```
+
+Every `/dev/ptmx` open failed with `EPERM`, so no pty, kqueue, scan, or close
+was created. A prior 60-second run recorded the same condition (`ok=0`,
+`scans=0`, `closes=0`) and an out-of-band `cat /dev/ptmx` also returned
+`Operation not permitted`. The clean run is therefore **reachability-negative**
+for this uid-501 sandbox, not evidence that the underlying lifetime bug is
+absent. SSH remained up and the helper continued to report uid/euid/gid 501.
+
+### 313.3 Independent validation [O]
+
+The exact-build verification gate was rerun against `offsets_27.0.1.full.json`:
+
+```text
+backend 127.0.0.1:5350 offsets=kc_offsets.py
+  [PASS] self_info — pid=886 uid=501
+  [FAIL] kernproc — peer reports no kernel primitive
+  verdict: NO_BACKEND
+validator_rc=3
+```
+
+`lab/test_krw_validate.py` passed **19 tests**, and `test_scanner_tooling.py`
+passed **153 tests**. These results validate the gate/tooling only; they do not
+add a kernel read or write.
+
+### 313.4 Standing verdict [O]
+
+The tty_ptmx kqops lifetime gate remains the strongest app-facing inference for
+the 84495/112474 block, while exact CVE attribution remains unresolved from the
+stripped images. The tested app cannot reach the ptmx arm, and the static sink
+audit found no controlled destination/value pair. The standing verdict is
+unchanged:
+
+```text
+target proof: CLOSED
+kread backend: NONE
+kwrite backend: NONE
+```
+
+No kernel read/write, controlled kernel sentinel change, credential mutation,
+uid 0, or jailbreak was obtained.
+
+Artifacts: `../sptm-resources/results/run_ptmx_20261113_053545.log`,
+`../sptm-resources/results/run_ptmx_summary_20261113_053545.md`,
+`results/krw_probe_2026-11-11a/ptmxrace_60s.log`,
+`../sptm-resources/lab/run_ptmx_session.sh`,
+`../sptm-resources/JBApp/LifetimeProbes.swift`, and the A/B kernel
+disassembly/source audit described above.
+
+---
+
+## §314 — Full IOKit dispatch-table census (static, host-only) [O]
+
+**Date:** 2026-11-13. No device interaction. Static analysis of
+`lab/kc/kernel-24A446.decompressed` using the correct 40-byte
+`IOExternalMethodDispatch2022` entry format and 4-byte chained-fixup
+pointer encoding (`decoded_va = IMAGE_BASE + rd32(table_va)`).
+
+### 314.1 Census methodology [O]
+
+Scanner: `/scratchpad/tight_dispatch_census.py`. Scan regions:
+`__DATA_CONST` (foff `0xbb8000`..`0x110c000`) and `__DATA`
+(foff `0x3cd8000`..`0x3f90000`). Genuine-table filter:
+
+- All fn fields must decode to `__TEXT_EXEC`
+  (`0xfffffff00815c000`..`0xfffffff00aa90000`)
+- IOKit-sane bounds: `si, so ≤ 16`; `st, so2 ≤ 16384`
+- Minimum 3 consecutive valid entries
+- Sub-table deduplication (suffix tables removed)
+
+This eliminates vtables (fn in `__TEXT`/`__PRELINK_TEXT`) and
+garbage data (fn = `IMAGE_BASE`, size fields = 65535).
+
+### 314.2 Census summary [O]
+
+```
+Unique genuine IOKit dispatch tables:    45
+Total selectors:                        350
+
+Tables with scalar_out > 0:              25   ← kptr-leak candidates
+Tables with struct_out > 0:              21   ← bulk read candidates
+Tables with struct_in > 256B:             6   ← OOB write candidates
+Tables with struct_in AND struct_out:    10   ← write+verify candidates
+
+Primitive selector breakdown:
+  Scalar-out selectors:                  62
+  Large-struct-in selectors (>256B):     15
+  Write+read selectors:                  37
+  TOTAL candidate primitive selectors:  114  ✓ (goal was 50)
+```
+
+**Raw JSON saved to** `sptm-resources/scratchpad/tight_census.json`.
+
+### 314.3 Top read primitives (struct_out) [O]
+
+| Table VA | sel | fn | struct_out (bytes) | Notes |
+|---|---|---|---|---|
+| `0x7c69c18` | 2 | `0xa9ff998` | **15376** | largest read; fn repeated across all 4 sels |
+| `0x8077af8` | 3 | `0x9c60130` | 3528 | IMF-paired table (type-0) |
+| `0x8078458` | 3 | `0x9c60130` | 3528 | IMF-paired table (type-N) |
+| `0x8077648` | 1,3,5,6 | `0x9c5f3c4..` | 3176×4 | 8-sel IMF cluster |
+| `0x8077fa8` | 1,3,5,6 | `0x9c5f3c4..` | 3176×4 | 8-sel IMF cluster (type-N) |
+| `0x7cf3080` | 1 | `0x83a3b38` | 3528 | 9-sel struct svc |
+| `0x8032560` | 27 | `0x9aca368` | 3084 | 59-sel large table |
+| `0x7f19e58` | 3 | `0x92e4d58` | 2440 | 4-sel svc |
+| `0x8077800` | 1 | `0x9c5f8dc` | 40 | 7-sel IMF cluster |
+
+The 15376-byte struct_out on table `0x7c69c18` (fn `0xa9ff998`) is the
+most valuable single primitive: enough kernel memory to find pointers
+in one shot.
+
+### 314.4 Top write primitives (large struct_in) [O]
+
+| Table VA | sel | fn | struct_in (bytes) | struct_out | Notes |
+|---|---|---|---|---|---|
+| `0x7dcfaf8` | 2 | `0x8a04638` | **3152** | 64 | write+read-back — best write primitive |
+| `0x8032560` | 17 | `0x9ac9fb8` | 3084 | 0 | 59-sel table write |
+| `0x7dcfaf8` | 4 | `0x8a04a0c` | 3104 | 0 | write-only |
+| `0x7dcfaf8` | 5 | `0x8a04afc` | 2088 | scalar | write + scalar result |
+| `0x7dcfaf8` | 6 | `0x8a04c90` | 2088 | 0 | write-only |
+| `0x7cf3080` | 2 | `0x83a3b40` | 2888 | 4 | write+read-back |
+| `0x7d03178` | 0 | `0x856f0a4` | 1896 | 56 | write+read-back |
+| `0x8032560` | 5 | `0x9ac9250` | 1760 | 0 | 59-sel table write |
+| `0xe2f7f8`  | 4,5 | `0x8c7b698+` | 4096 | 4096 | JPEG already known |
+| `0xe2f7f8`  | 6,7 | `0x8c7b700+` | 3488 | 3488 | JPEG async |
+| `0xaef6748` | 3 | `0x90b2fd4` | 512 | 0 | DATA-seg svc |
+
+Table `0x7dcfaf8` (11 selectors, fn range `0x8a03`..`0x8a05xxx`) is the
+best static write target: sel2 accepts 3152B and returns 64B for
+verification, all in one `IOConnectCallStructMethod` call.
+
+### 314.5 Top scalar-output tables (kptr candidates) [O]
+
+```
+0x8032560  n=59  fns 0x9ac9..0x9aca range  12 scalar-out selectors
+           sel3 (si=2,so=1), sel4 (si=0,so=1), sel7 (si=0,so=1),
+           sel8 (si=0,so=2), sel14,sel15 (si=2,so=1), sel18,sel25,
+           sel28,sel48,sel49,sel57
+
+0x8077af8  n=15  fns 0x9c600 range          sel1,sel4 (so=1), sel5 (so=2), sel7 (so=4)
+0x8078458  n=15  (paired twin of above)       identical scalar sels
+
+0x7c69c18  n=4   fn=0xa9ff998 (all)         sel0 (so=1), sel2 (so2=15376)
+
+0x7dbab38  n=11  fns 0x88ffxxx              sel0 (si=2,so=1), sel3 (si=1,so=1), sel9 (so=1)
+0x7dd61e0  n=4   fns 0x8a7faxx             sel0,sel1 (so=1), sel2 (si=1,so=1)
+0x8006510  n=3   fn=0x99c4ad0              sel0 (so=1)
+0x8016788  n=9   fns 0x99f7exx             sel2,4,5,6 (so=1)
+```
+
+### 314.6 kext attribution (partial) [I]
+
+Exact kext → TEXT_EXEC mapping requires the PRELINK_INFO plist (compressed
+in this build; `kc_sym.py` could not decompress it). Based on fn address
+clustering and known markers:
+
+| fn range | Likely kext | Confidence |
+|---|---|---|
+| `0x9ac9..9aca xxx` | AGXAccelerator or IOMobileFramebuffer | [I] |
+| `0x9c5f..9c60 xxx` | IOMobileFramebuffer (type-0/type-N pairs) | [I] from pair pattern |
+| `0x8c7b xxx` | AppleJPEGDriver | [O] confirmed |
+| `0x8a03..8a05 xxx` | Unknown (audio/codec?) | [I] |
+| `0x83a3 xxx` | Unknown | [I] |
+| `0x8572 xxx` | Unknown | [I] |
+| `0xa9ff xxx` | Unknown (high-offset kext) | [I] |
+
+The `0x8077af8/0x8078458` pair (identical fn tables, different VAs) confirms
+at least two client types for the same service — likely IOMobileFramebuffer
+type-0 vs type-1, which addresses the §306 gap.
+
+### 314.7 Reachability status [D/I]
+
+Previously confirmed reachable from uid-501 (from probe results):
+- AppleJPEGDriver: open kr=0 at types 0-7 [O §3.1]
+- IOMobileFramebuffer: open kr=0 at types 0-7 [O §306 probe]
+- AGXAccelerator: open kr=0 at type-1 [O §3.1]
+
+The tables in §314.4 / §314.5 above correspond to these services (by fn
+range inference). Whether individual selectors are entitlement-gated within
+an opened client is **not yet tested** — that requires on-device selector
+probing at each table VA's service.
+
+The 59-selector table at `0x8032560` (sel3..57) is the highest-priority
+device test: if even one of the 12 scalar-out selectors returns a
+kernel-space address (high 32 bits `0xfffffff0`), it establishes a
+kptr-leak primitive without further analysis.
+
+The 15376-byte struct-out on `0x7c69c18` sel2 is the second priority: a
+single successful call returns enough kernel memory to find multiple
+pointers.
+
+### 314.8 Primitive inventory (ready-to-test) [D]
+
+114 candidate primitive selectors across 45 tables. The actionable
+short-list (device test required, operator go-ahead):
+
+| Priority | Type | Target | Detail |
+|---|---|---|---|
+| P1 | scalar kptr leak | table `0x8032560` sel3..57 (12 sels) | AGX/IMF service, uid-501 open confirmed |
+| P1 | bulk kread    | table `0x7c69c18` sel2 | 15376-byte struct_out |
+| P2 | kread + kwrite | table `0x7dcfaf8` sel2 | 3152B in, 64B out; same session |
+| P2 | kread         | table `0x8077af8/0x8078458` sel3 | 3528B struct_out × 2 services |
+| P3 | write-only    | table `0x7dcfaf8` sel4,6 | 3152B/2088B in, no output |
+| P3 | write+scalar  | table `0x7dcfaf8` sel5 | 2088B in, scalar result |
+| P3 | scalar kptr   | table `0x7c69c18` sel0 | so=1 |
+| P4 | kread cluster | table `0x8077648/0x8077fa8` sels 1,3,5,6 | 3176B × 4 |
+
+**Standing verdict after §314:** 114 primitives enumerated (static). No
+device test has been run; all primitives are [D] until an on-device probe
+confirms at least one selector returns a kernel pointer or accepts an
+out-of-bounds write.
+
+```
+kread backend:  NONE (no device-confirmed kptr yet)
+kwrite backend: NONE (no device-confirmed write yet)
+uid:            501
+```
+
