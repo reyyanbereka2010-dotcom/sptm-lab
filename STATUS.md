@@ -15817,3 +15817,59 @@ uid:            501
 ```
 
 No KASLR leak.  No bypass.  No kernel primitives.
+
+---
+
+## §321 — clcd2 / anelb output probe — 2026-11-14 [O]
+
+**Correction to §320:** §320 described AppleCLCD2 selsweep entries as "null-handle calls" because
+`client=?-536870206` appeared in the output.  That is wrong.  The selsweep code (SSHServer.swift
+line 5389) only proceeds past `open` when `ioOpen(...) == 0 && conn != 0`; the `client=?` suffix is
+the result of `IOObjectGetClass` failing on a *valid* connection handle, not a failed open.
+AppleCLCD2 was accessible with a real connection throughout. §320's "null-handle" claim is retracted.
+
+**New commands added:** `clcd2` (AppleCLCD2 scalar/struct output probe, 10 selectors) and `anelb`
+(H1xANELoadBalancer 136-byte struct probe, 3 selectors) added to SSHServer.swift top-level dispatch.
+
+**AppleCLCD2 (IOMobileFramebuffer, type 0) [O — device, uid 501]:**
+conn=0x539f (valid handle, IOObjectGetClass fails on this connection class — `client=?` is NOT an
+open failure).  10 selectors probed, all kr=0:
+
+| sel | shape    | value(s)                    | interpretation                  |
+|-----|----------|-----------------------------|---------------------------------|
+|   4 | so1      | 0x1149b (=70811)            | pixel-clock / timing integer    |
+|   7 | so1      | 0x0                         | blank/VBLANK state              |
+|   8 | so2      | 0x2ee (750), 0x536 (1334)   | **framebuffer pixel dimensions** |
+|  14 | si2→so1  | 0x0                         | zero                            |
+|  18 | so1      | 0x1                         | boolean/status                  |
+|  25 | so1      | 0x1                         | boolean/status                  |
+|  28 | so1      | 0x146 (=326)                | **display PPI (326 ppi)**       |
+|  29 | sos8     | 0x40133d404082f1dd           | IEEE 754 double (~4.8×, scale?) |
+|  49 | si1→so1  | 0x1                         | boolean/status                  |
+|  57 | so1      | 0x1                         | boolean/status                  |
+
+KPTR scan (≥0xfffffff000000000): **0 hits**.  PA scan (0x200000000–0xFFFFFFFFF): **0 hits**.
+All outputs are display metadata (dimensions, PPI) or small booleans.  Surface **CLOSED** [O].
+
+**H1xANELoadBalancer (type 1) [O — device, uid 501]:**
+conn=0x1123.  3 selectors, all kr=0:
+
+- sel 0 (136-byte struct in+out): 134 of 136 bytes = 0x00; two non-zero fields:
+  `[+80]=0x0000000100000000` (hi32=1 / capability flag), `[+96]=0x0000000080000000` (bit 31 / status).
+  Neither is in the KPTR or PA range.
+- sel 1 (void): kr=0.
+- sel 10 (si=1): kr=0.
+
+KPTR scan: **0 hits**.  PA scan: **0 hits**.  Surface **CLOSED** [O].
+
+Evidence: `results/clcd2_anelb_probe_2026-11-14.txt`.
+
+**Standing verdict (unchanged):**
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak.  No bypass.  No kernel primitives.
