@@ -15745,3 +15745,75 @@ uid:            501
 ```
 
 No KASLR leak. No bypass. No kernel primitives.
+
+---
+
+## §320 (2026-11-14): IOKit selector sweep + API KPTR sweep + memory-map scan — all 0 hits; kernel-pointer leak surface EXHAUSTED [O]
+
+Three new device measurements finalize the scan of the in-process KPTR leak surface from uid 501.  Nothing is blocked on hardware access; the mapmem and kptrswipe results are from a previous device session; selsweep ran on-device 2026-11-14 (30s budget, 2 patterns, authorized).
+
+### kptrswipe — Mach/BSD API kernel-pointer sweep [O]
+
+5 API classes probed via dlopen/dlsym in-process:
+
+| API | Shape | Result |
+|---|---|---|
+| `mach_port_kobject` (task_self + host_priv) | type + addr | addr zeroed (iOS 11+ mitigation [O]); type=2/3 only |
+| `THREAD_IDENTIFIER_INFO` (flavor=4) | thread_id, thread_handle, dispatch_qaddr | dispatch_qaddr = user-space TSD `0x16f7f7180` — not a kernel VA [O] |
+| `task_info(TASK_BASIC_INFO_64)` (flavor=5) | all u64 chunks | 0 kernel-range values |
+| `mach_port_space_basic_info` | all u64 fields | 0 kernel-range values |
+| `sysctlbyname` (kern.msgbuf, kern.aiotid, debug.*, vm.*, machdep.*, kern.hibernate_enabled) | raw bytes | strings/small-ints only, 0 kernel-range values |
+
+**0 kernel-range values** (threshold `[0xfffffff000000000, 0xfffffff040000000)`) across all 5 API classes.  `mach_port_kobject` addr zeroed confirms the §319 hypothesis [O].
+
+### mapmem — IOConnectMapMemory64 scan [O]
+
+4 services × all map types 0–15 (and JPEG 0–9):
+
+| Service | Open type | IOConnectMapMemory64 result |
+|---|---|---|
+| IOSurfaceRoot | 0,1,2 | kr=0xe00002c2 (BadArgument) for ALL map types |
+| AGXAccelerator | 1,0,2 | kr=0xe00002c2 for ALL map types |
+| IOMobileFramebuffer | 0,1,2,3 | kr=0xe00002c2 for ALL map types |
+| AppleJPEGDriver | 0,1,4,6,7 | kr=0xe00002c2 for ALL map types 0–9 |
+
+**IOConnectMapMemory64 is universally blocked from uid 501** — the kernel returns kIOReturnBadArgument before mapping any memory regardless of map type.  0 bytes were ever mapped; 0 kernel-range values scanned [O].
+
+### selsweep secs=30 pats=2 — IOConnectCallMethod struct/scalar output scan [O]
+
+12,724 total calls across 21 services; 2 input patterns (canary fill + zero); output scan for `[0xfffffff000000000, 0xfffffff100000000)`:
+
+**0 kernel-range values** found in any scalar-out or struct-out buffer.
+
+Notable observations:
+- `AppleCLCD2 (IOMobileFramebuffer display controller)`: 55 selectors returned non-error codes **but** IOServiceOpen at type 0 failed (kr=0xe0000302 → `client=?-536870206`) — these are null-handle selector calls; the kernel returns success/error from selector handlers that skip connection validation; output data is zero/meaningless, not from a real kernel context. Not useful for a leak [O].
+- `AppleJPEGDriver sel 7`: returned success on si=1 st=8 so=1 sos=8 for one of the two patterns — also on a null/invalid connection handle (IOServiceOpen failed in selsweep context without entitlements); output bytes were zero [O].
+- HID-family drivers (AppleSPUHIDDriver, IOHIDEventDriver, AppleMesaShim, etc.): sel 1 (si=1, so=0) → 0x00000000 universally — again on failed-open null connections; sel 1 matches the documented `selector 1 = success` IOHIDUserClient behaviour, harmless [O].
+- `AppleM2ScalerCSCDriver` and AGXAcceleratorG14P: 0 reached (all selectors returned errors on the null/failed connection).
+
+The kernel-range output scan added this session (selsweep scalar-out + struct-out 8-byte stride sweep, `note()` journal) produced **zero journal NOTE entries** — confirming 0 kernel-range values across all outputs [O].
+
+### Updated KASLR leak surface table
+
+| Route | Status | Evidence §ref |
+|---|---|---|
+| groom-ports (ipc_kmsg) | CLOSED | 28 rounds, 0 kernel-text? hits [O §317] |
+| groom-ool (OOL descriptor) | CLOSED | sandbox blocks OOL [O §317] |
+| groom-pipe (pipe_buffer) | CLOSED | size-class mismatch kalloc.65536 vs .131072 [O §319] |
+| pressure reclaim | CLOSED | DART mapping outlives pressure [O §318] |
+| IOKit struct/scalar-out KPTR scan | **CLOSED** | selsweep 12,724 calls 0 hits; kptrswipe 0 hits [O §320] |
+| IOConnectMapMemory64 | **CLOSED** | universally blocked uid 501, kr=BadArgument [O §320] |
+| decmpfs produce=0 hole | CLOSED | no kernel heap content reachable from app container [O §319] |
+| Mach/BSD API leaks (kobject/task_info/sysctl) | **CLOSED** | 0 hits across 5 API classes [O §320] |
+
+**All identified KASLR leak routes from the app container at uid 501 are CLOSED [O].**  No remaining approach is identified without a new primitive (kernel read of a known VA, or a side-channel not yet explored).
+
+### Standing verdict (unchanged)
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak.  No bypass.  No kernel primitives.
