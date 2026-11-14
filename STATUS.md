@@ -15927,3 +15927,42 @@ uid:            501
 ```
 
 No KASLR leak.  No bypass.  No kernel primitives.
+
+## §323 — AppleCLCD2 strsweep + bringup: struct-input shapes and sel 15/20 — 2026-11-14 [D/pending device]
+
+**Context:** §322's sweep used only scalar-only shapes (sis=0).  Two attack angles remain unchecked:
+1. Selectors that require a **non-zero struct input** (sis>0) — AppleCLCD2 may have selectors
+   that never appeared in the basic sweep because they need e.g. 32 bytes of struct input alongside
+   zero or one scalar.
+2. **sel 15 and sel 20** — these appear in `cmdIMFBringup` with `si=2, so=1` and `si=2, so=0`
+   respectively.  The basic sweep fires them with zero-input (inScalars=[0,0]) without any prior
+   bring-up, so they may return an opaque value or error.  `cmdIMFBringup` establishes connection
+   state via sel 4→7→8→5(struct)→18→25→16→19→24→27→17 before probing sel 15.
+
+**New modes added to `SSHServer.swift` (compiled clean, not yet installed — device disconnected):**
+
+- **`clcd2 strsweep [maxSel]`** — tries 16 struct-input shape patterns `(si, sis, so, sos)` with
+  sis ∈ {8, 16, 32, 64, 128} per selector, in addition to zeroed struct buffers.  Finds the first
+  kr=0 shape per selector.  Completely independent of basic sweep's 14 scalar-only shapes.
+
+- **`clcd2 bringup`** — replicates the full bring-up sequence on the same connection:
+  sel 4 (token←out[0]) → 7 → 8 (dims←out[0..1]) → 5 (0x6e0-byte struct with token+dims) →
+  18 → 25 → 16(si=1,in=[1]) → 19(si=1,in=[1]) → 24(sos=0x10) → 27(sos=0xc0c) →
+  17(sis=sOut27).  Then probes **sel 15 (si=2,so=1,inScalars=[token,0])** and
+  **sel 20 (si=2,so=0,inScalars=[token,0])**, classifying sel 15's output for KPTR/PA range.
+
+**Status [D]:** Code compiled and verified in `VTDraw.debug.dylib` (new strings confirmed by
+`strings`).  Device USB-disconnected at session end — install blocked.
+
+**Pending:** plug in device → `./lab/install_spby.sh` from `sptm-resources/` → SSH `clcd2 strsweep`
+and `clcd2 bringup` → write §324 with results.
+
+**Standing verdict (unchanged):**
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak.  No bypass.  No kernel primitives.
