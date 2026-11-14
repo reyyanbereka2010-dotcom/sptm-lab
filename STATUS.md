@@ -15673,3 +15673,75 @@ uid:            501
 
 No KASLR leak. No bypass. No kernel primitives. All tested §4B/KASLR
 surface routes from the app container are CLOSED.
+
+
+---
+
+## §319: pipe_buffer groom — size-class mismatch confirmed, KASLR leak route CLOSED [O] — 2026-11-14
+
+### pipe_buffer groom attempt [O — 2026-11-14, device]
+
+New shell command `groom-pipe` added to `JBApp/DecmpfsSweep.swift`
+(`groomPipeSweep`): allocate 32 pipes, write 65536 bytes each
+(O_NONBLOCK on write-fd; iOS PIPE_SIZE=65536), close both ends to free
+the pipe data buffer, then trigger produce=0.
+Rationale: freed pipe data buffers land on the zone free list; a struct
+pipe (~200 bytes) contains a `pipe_peer` kptr that could land in the
+decmpfs 128KB hole.
+
+8-round result (`groom-pipe 8`, device iPhone14,6/24A446, uid 501):
+- **`kernel-text?` hits: 0 across all 8 rounds.**
+- r7: 1552 `kernel-data/other?` entries — all `0xffffffffffffffff`;
+  zone scribble / freed-object sentinel fill, not kernel VAs.
+- r8: `pattern_hits=2048` — the fill byte (0x58) cycling through the
+  hole as an 8-byte word (`0x5858585858585858`), confirming user-space
+  data recycles into the hole but no kernel data arrived.
+- Other rounds: `other` (non-classified non-zero), `small-int`, `zero`
+  — typical background heap noise, no kernel pointer forms.
+
+**Root cause [I]**: PIPE_SIZE=65536 → freed pipe data buffers land in
+`kalloc.65536`. The decmpfs produce=0 hole is 128KB → `kalloc.131072`.
+Different size classes — freed pipe buffers do not reach the decmpfs
+hole. The `struct pipe` itself is zone-allocated at ~200 bytes, a
+further size-class mismatch.
+
+**pipe_buffer groom route CLOSED [O].**
+
+### `0xffffffff000801e9` stable value — zone metadata, not KASLR signal [O]
+
+This value appeared 8× at stride 0x10d8 (4312 bytes) in groom-ool r4
+(`kernel-data/other?` class). Analysis:
+- Upper 32 bits `0xffffffff` = sentinel / zone-quarantine cookie pattern
+  (not a canonical arm64 kernel VA, which would start `0xfffffff0` on
+  t8110).
+- Lower 32 bits `0x000801e9` = zone metadata index / slot state word.
+- Stride 0x10d8 = 4312 bytes — consistent with struct-padding between
+  freed zone entries, not a natural pointer table layout.
+- **Not affected by KASLR slide** — the upper word is a sentinel, not a
+  code/data pointer.
+- Confirmed not usable for KASLR leak [O].
+
+### KASLR leak surface — all routes CLOSED
+
+| Route | Status | Evidence |
+|---|---|---|
+| groom-ports (ipc_kmsg) | CLOSED | 28 rounds, 0 kernel-text? hits [O] |
+| groom-ool (OOL descriptor) | CLOSED | sandbox blocks OOL, 0 hits [O] |
+| groom-pipe (pipe_buffer) | CLOSED | size-class mismatch, 0 hits [O] |
+| pressure reclaim | CLOSED | DART mapping outlives pressure [O] |
+| IOKit struct-out KPTR | CLOSED (partial) | scalar outputs zero [O §317] |
+| decmpfs produce=0 hole | exhausted as spray landing | no kernel heap content reachable from app container |
+
+No remaining KASLR leak approach is identified from the app container
+at uid 501 without an additional primitive (a kernel read of a known
+kernel VA, or a side-channel).
+
+### Standing verdict (unchanged)
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak. No bypass. No kernel primitives.
