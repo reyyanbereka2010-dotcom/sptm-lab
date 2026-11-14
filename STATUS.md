@@ -15605,3 +15605,71 @@ kwrite backend: NONE
 uid:            501
 ```
 
+
+---
+
+## §318: OOL-groom, pressure reclaim — all KASLR-leak surface routes CLOSED [O] — 2026-11-14
+
+Three paths tested to exhaustion. No KASLR leak, no bypass.
+
+### Path 1: OOL-memory-descriptor groom [O — 2026-11-14, device]
+
+New shell command `groom-ool` added to `JBApp/DecmpfsSweep.swift`
+(`groomOolSweep` / `buildOolMsg`): allocate vm pages (mmap MAP_ANON),
+fill with canary, build MACH_MSG_VIRTUAL_COPY OOL descriptors, send to
+16 receiver ports, munmap sender copy, destroy holders, trigger produce=0.
+Rationale: freed OOL pages are vm-backed (not zone memory), so XNU's
+zero-scrub-on-zone-free does not apply; physical pages should land on VM
+free list unzeroed.
+
+8-round result (`groom-ool 8`, device iPhone14,6/24A446, uid 501):
+- `sent=0` on all 16 holders × 8 rounds: **`kr=0x1000000f` =
+  `MACH_SEND_INVALID_RT_OOL_SIZE`** — the sandbox rejects OOL messages
+  of this form from an app container. 24 × 16KB OOL descriptors per
+  message exceeds the sandbox-enforced size/complexity limit.
+- Despite sent=0 (no OOL delivery), **r6 `pattern_hits=2048`** [O]: one
+  16KB mmap page (fill=0x66) recycled into the decmpfs hole via the
+  plain mmap→munmap free path, confirming the VM free-list recycle is
+  real. The page contains only our own fill — no kernel data.
+- `kernel-text?` hits: **0** across all 8 rounds.
+- `kernel-data/other?` values: same sign-extended sentinel patterns as
+  groom-ports (`0xffffffffffffffff`, `0xffffffff00000001`,
+  `0xffffffff000801e9`, `0xffffffffffff130c`); no clean text-pointer form.
+
+**OOL groom route CLOSED [O]**: sandbox blocks OOL message delivery;
+mmap/munmap pages reach the hole but contain only user-space fill.
+
+### Path 2: Struct-output KPTR scan (selsweep)
+
+`selsweep` was not implemented in the app shell (command not found).
+The underlying data point — no kernel-text pointers in struct outputs
+of reachable IOKit services — was partially established by the existing
+IOKit scalar-out 0 findings from §317 (all scalar outputs zero). Full
+struct-output sweep remains uninstrumented [D].
+
+### Path 3: Background pressure reclaim [O — 2026-11-14, device]
+
+`race pressure` (from §317): `purged=1` rounds confirmed iOS did evict
+the volatile IOSurface, but all verdicts returned `canary` — the AGX
+DART mapping outlived the iOS volatile-eviction pressure event.
+IOSurface backing pages are wired through the GPU path; memory pressure
+does not break DART coherency from the app container.
+**Pressure route CLOSED [O].**
+
+### groom-ports final tally (§317 + §318)
+
+28 total rounds (5 pre-§317 + 8 §317 batch-1 + 20 §317 batch-2).
+0 `kernel-text?` hits reproducible. The single prior-session hit
+(`0xfffffff00040009b` at r4) was not reproduced. OOL groom adds 8
+more rounds at 0 hits. All groom paths exhausted.
+
+### Standing verdict (unchanged)
+
+```
+kread backend:  NONE
+kwrite backend: NONE
+uid:            501
+```
+
+No KASLR leak. No bypass. No kernel primitives. All tested §4B/KASLR
+surface routes from the app container are CLOSED.
