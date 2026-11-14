@@ -15459,3 +15459,64 @@ uid:            501
 not exploitable reads/writes. The count is real (60 scalar-out + 15 large-struct-in + 37
 write+read = 112 overlapping primitive selector occurrences across 44 unique tables); none
 has been tested on-device or shown to yield kernel memory content.
+
+## §316 — Static tooling audit: 3 bugs found and fixed (2026-11-14)
+
+Scope: all Python tooling under `sptm-resources/` — `lab/*`, `lab/kc/*`,
+`sptm_core.py`, `sptm_jb.py`, `sptm_payload.py`, `sptm_tweak.py`, `test_*.py`.
+py_compile: all pass. No device interaction. Three correctness or output bugs
+found; all fixed.
+
+### Bugs fixed
+
+**1. `lab/dump_vtable.py:19` — non-auth chained-fixup pointer mask off by 4 bits [O-code, fixed]**
+
+```python
+# BEFORE (wrong): non-auth mask was 36-bit
+target = value & (0xFFFFFFFF if is_auth else 0xFFFFFFFFF)
+# AFTER (correct): same 32-bit low-offset mask for both auth and non-auth
+target = value & 0xFFFFFFFF
+```
+
+`dyld_chained_ptr_64_kernel_cache_rebase` stores the image-relative target in bits
+[31:0] for BOTH auth and non-auth rebases. Bits [35:32] are chain metadata, not
+target. The 36-bit mask (`0xFFFFFFFFF`) would have decoded those bits into the VA
+for any non-auth pointer where bits[35:32] were non-zero, producing an incorrect
+decoded address. Latent in practice since those bits are typically zero, but wrong
+by definition.
+
+**2. `lab/kc/jpeg_2022_table_scan.py:32-40` — padding area read as string pointer [O-code, fixed]**
+
+`IOExternalMethodDispatch2022` is 40 bytes: fn(0..7), hi32(4..7), si(8..11),
+st(12..15), so(16..19), so2(20..23), allowAsync(24), padding(25..39). The tool
+read `rd32(e + 32)` — offset +32 is in padding — and tried to decode it as a
+kernel string pointer (`estr`), printing garbage in the per-selector annotation.
+The main scan logic (fn validity, si/st/so/so2 extraction) was unaffected.
+Fixed: the padding-reading `estr` decoration block removed entirely.
+
+**3. `lab/dapf_dump.py:117` — misleading "overran" message on parse underrun [cosmetic, fixed]**
+
+The condition `end != len(buf)` correctly triggers on BOTH overrun (`end > len(buf)`)
+and underrun (`end < len(buf)`), but the message text said "parse overran blob
+(end > len(buf))" unconditionally. On an underrun the direction symbol and
+comparison were wrong. Fixed to a neutral "parse size mismatch (parsed N != blob M)".
+
+### Files audited and found clean
+
+- `lab/arm64_sweep.py` — skip-on-undecodable-word logic and self-test ✓
+- `lab/ax.py` — ptr() chained-fixup decode, find_refs() pattern matching ✓
+  (`st = i+1` in find_refs is a performance non-issue: alignment check is correct)
+- `lab/diff_ghidra_exports.py` — empty-body guard, normalization ✓
+- `lab/im4p_extract.py` — TLV bounds checks, SEQUENCE header parse ✓
+- `lab/kc/jpeg_selector_map.py` — window-bounded thunk disassembly ✓
+- `lab/kc/kext_func_diff.py` — BTI_C split, normalization ✓
+- `lab/kc_dart_diff.py` — normalize() page-aligns small constants, but
+  signature() blinds them anyway so comparison correctness is unaffected ✓
+- `lab/kc_sym.py` — LC_FILESET_ENTRY, LC_SYMTAB, nlist bounds checks ✓
+- `lab/lzfse_decompress.py` — magic at offset 0 check, adaptive buffer ✓
+- `lab/macho_metadata.py` — LC_SEGMENT_64 / section_64 field offsets ✓
+- `lab/parse_devicetree.py` — LE endianness, PROP_LENGTH_MASK, path fix ✓
+- `lab/sptm_toctou_sim.py` — schema v2, round-seed derivation ✓
+- `sptm_core.py` — hits reset per delta, PA_FIELD_MASK_16K, timing split ✓
+- `sptm_payload.py` — PinError, seek bounds, verify_24a_targets ✓
+- `sptm_tweak.py` — bootstrap pack/unpack bounds, schema validation ✓
