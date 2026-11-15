@@ -27,9 +27,9 @@ outcome of those tests forks everything downstream.
 | **OPEN** — a real kread/kwrite is established `[O]` | ucred patch becomes reachable | stage C / §4E elevator → `uid=0`; the decmpfs CVE-2026-113910 read sidecar (`results/kernel_read/README.md` §1) becomes the read half of a two-primitive chain |
 | **CLOSED** — no primitive, all app-reachable surfaces exhausted `[O]` | SPTM device path is permanently analysis-only | stop device spend on this fork; the package stands as a negative result (kread/kwrite `NONE`, uid 501); only new surface classes (e.g. a future G2 OPEN) can re-open it |
 
-**Decisive tests (already staged):** §323 `clcd2 strsweep` / `clcd2 bringup`
-(built, pending device reconnect) and the binary lock-discipline verification
-of `ipc_entry_grow_table` on 24A446 (named in README's kern-r/w track).
+**Decisive tests (now executed):** §323 `clcd2 strsweep` / `clcd2 bringup` and
+the binary lock-discipline verification of `ipc_entry_grow_table` on 24A446 —
+both have run (see §325/§326 and G2 below); neither flips G1.
 **Status today:** CLOSED-leaning `[O]` (0 structured PTE reads, kread backend
 `NONE`). Both §323 device tests have now run: `clcd2 bringup` closed negative
 (§325.1) and `clcd2 strsweep` resolves to a **DoS invariant, not a primitive**
@@ -43,7 +43,11 @@ ever constructs the class and slot 4 is never dispatched (§330 `[O]`). §331
 re-ran this with truncation-free scanners and the verdict held; it corrected
 only §330's *reasoning text* — the vtable block **is** referenced (21 `adrp`
 chains + 1 `ldp`, all by AGXG14P itself for vtable stamping and sibling
-data-slot reads). No app-reachable surface remains open on 24A446.
+data-slot reads). No app-reachable surface remains open on 24A446. The
+2026-11-15 §332 device session re-confirmed the grade: the ipc producer did not
+fire across **120 fresh grow windows** (`portcount` 68266/143, no panic),
+`krwprep leak 3` → `stable-same-offset=0` (kread gate still CLOSED), and the
+KASLR-leak surface is exhausted (§320). G1 stays **CLOSED-leaning [O]**.
 
 **Git branches:** `kern-read-open` and `kern-read-closed` carry the per-branch
 decision docs (`docs/paths/`).
@@ -58,21 +62,53 @@ decision docs (`docs/paths/`).
 | **OPEN** — a producer fires under the race | lead graded *primitive-real* | feeds G1-OPEN: OOB write → controlled target → arbitrary kernel r/w |
 | **CLOSED** — every producer provably converges under the space lock | lead regrades to *prophylactic hardening* | 27.2's bounds check is defence-in-depth only; §4B-style campaign time stops |
 
-**Decisive test:** binary lock-discipline verification of
-`ipc_entry_grow_table` (24A446) + on-device `necpfuzz` for the §142.6
-reachability half.
-**Status today (2026-11-15):** the lock-discipline half is **executed and
-verified [O]** (STATUS §324: one writer-marked lock scope contains every
-`ie_request` write; live entries re-derived via PAC-auth'd rebind helpers).
-§331 re-confirmed the layout independently (16-byte entry stride; `ie_bits`
-`+0x8`; `ie_request` `+0xc` aliasing the freelist link; `ipc_entry_dealloc`
-orders the gen/type store before the link store; every live/teardown branch of
-the entry iterator zeroes `+0xc`; the grow rescan copies over the old index
-range with one stride) and found **no new producer** — the OOB index still has
-to arrive from a prior corruption primitive. Remaining halves: `necpfuzz`
-reachability (§142.6) and the free→live interleave measurement (`ipc1race`),
-both **blocked: device offline** (`idevice_id -l` empty; `192.0.2.50`/`.206`
-down; `/24:2224` sweep empty). Still under test — no flip.
+**Decisive tests:** binary lock-discipline verification of
+`ipc_entry_grow_table` (24A446) + on-device `necpfuzz` (the §142.6 reachability
+half) + the free→live interleave measurement (`ipc1race`, both harness modes).
+
+**Resolved 2026-11-15 — CLOSED, app-reachable branch [O].** Every designed
+falsifier has now run, and each came back negative:
+
+* **Lock discipline [O]** — `results/g2_ipc_grow_table_lock_verdict_2026-11-15.md`
+  (host verdict: CLOSED; "DEVICE_HALF: not-required") plus STATUS §324/§331.
+  The unlocked rescan window is real (`is_low_mod = ocount` armed pre-unlock;
+  reloop unless a clean pass), but every `ie_request` writer participates in
+  the `is_low_mod`/`is_high_mod` protocol, so a torn snapshot is never the
+  published table. Layout re-confirmed independently in §331 (16-byte entry
+  stride; `ie_bits` `+0x8`; `ie_request` `+0xc` aliasing the freelist link;
+  `ipc_entry_dealloc` orders the gen/type store before the link store; every
+  live/teardown branch of the iterator zeroes `+0xc`; the grow rescan copies
+  the old index range at one stride). **No non-converging producer exists in
+  the 24A446 binary.**
+* **`necpfuzz` reachability [O]** — STATUS §145.1: `opt=0x1120` from
+  `SOL_SOCKET` is uid-501 reachable, but the write/allocation path needs
+  `necp_open()` (a NECP session), which `setsockopt` cannot reach; the §142.6
+  OOB-store claim is retracted/CLOSED (read-only, no write). §291.63: no
+  `necpfuzz` battery arm is needed.
+* **Free→live interleave [O]** — the device oracle ran across both modes and
+  the cold-grow configuration:
+  `ipc1race 40 6 site2` (157 560 carrier rounds, 2 679 844 slot cancels),
+  `ipc1race 60 8 site2` (1 006 752 carrier arms, 4 714 010 slot
+  cancellations), and the §332 cold session (**120 fresh grow windows**;
+  `ipc1race 20 4` + `ipc1race 180 8`, 6.0 M notify calls, 141 k sparm arms) —
+  all `survived=yes`, no panic PC in
+  `0xfffffff00a214000`–`0xfffffff00a216000`, no `brk` at
+  `0xc7bddc`/`0xc7bdc8`. Post-run `portcount`: `table_size=68266 in_use=143`.
+
+**Verdict:** the OOB index must arrive from a **prior** corruption primitive
+that 27.0.1/24A446 does not supply under any designed falsifier; 27.2's
+consumer `b.hi`→`brk` regrades to **prophylactic hardening / second stage**.
+Residual (scoped, *not* "under test"): A's consumers still dereference the raw
+index, so a *separate* `ie_request`-corrupting bug would turn this into an OOB
+r/w — it stays on the board only as a post-corruption amplifier, never as an
+entry point.
+
+**Device note:** the §332 session also fixed an oracle-validity trap — the IPC
+entry table **only grows** (`ipc_entry_grow_table` has no shrink path), so a
+long run on a warm process can report `grows completed = 0`, i.e. **no race
+window entered** and a valueless "clean" result. Any 27.0.1 run must show
+`grows completed > 0`; obtain a cold space with
+`devicectl device process launch --terminate-existing`.
 
 ## G3 — 27.3-beta TLBI-verify DT knobs (H4)
 
@@ -121,11 +157,23 @@ dispatch (the `pkd` acceptance map names the grammar).
 table instead of the offline symbol table.
 **Status today:** grey by construction (11/416 reach).
 
-## G6 — §144 NECP opt-0x1120 function reachability `[I-unverified]`
+## G6 — §144 NECP opt-0x1120 function reachability — RESOLVED [O]
 
 **Anchor:** STATUS §144 ("Grade … `[I-unverified]` … Next decisive test:
-on-device `necpfuzz`"). The decisive test is already named there — the item
-stays grey only until `necpfuzz` runs.
+on-device `necpfuzz`").
+
+**Resolved 2026-11-15 — reachability OPEN, write-sink CLOSED [O].** The
+decisive test ran: `necpfuzz` on MiPhone (24A446, uid 501, STATUS §145.1).
+`opt=0x1120` from `SOL_SOCKET` on a TCP fd **is** reachable from the app
+sandbox (Gate 3 at `0xa51f5e4` fires on an all-zero TLV → EINVAL;
+`new_nonzero_key` passes the gate and reaches
+`necp_set_socket_resolver_signature_from_parameters`, then ENOENT — expected
+with no registered resolver). But the flags=0 **write/allocation** path
+(`0xa6455fc`) requires `necp_open()` for a NECP session, which the
+`setsockopt` surface cannot reach; the `+0x200`/`+0x208` stores and `cmp #0xcb`
+are **absent** in 24A446 (27.2 additions, not fixed bugs). So the §142.6 OOB
+claim is **retracted/CLOSED** (read-only, no write). The item is no longer
+grey.
 
 ## G7 — §255 MiPhone PF reachability — inconclusive
 
