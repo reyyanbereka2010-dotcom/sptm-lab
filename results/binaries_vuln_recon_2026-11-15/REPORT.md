@@ -119,3 +119,54 @@ default.
 ./venv/bin/python lab/kc/func_dump.py ~/sptm-resources/lab/kc/kernel-24A446.decompressed \
   0xfffffff0082014fc --len 800
 ```
+
+## Follow-up (same day) — AGX off-by-one severity raised: read **and write** through the OOB pointer
+
+Reading the whole function (`0xfffffff0082014fc`..`0xfffffff008201790`) rather
+than the guard neighborhood shows the out-of-range entry is dereferenced twice,
+not once:
+
+```text
+0x8201530  ldr  x10, [x8, w11, uxtw #3]   ; x10 = table[idx]  (OOB when idx==count)
+0x8201534  ldr  w8,  [x10, #0x14]         ; READ  through x10
+0x820177c  str  w8,  [x10, #8]            ; WRITE through x10  (4 bytes)
+```
+
+`x10` is loaded once and never reloaded, so both accesses hit the same entry.
+The 27.3 fix (`b.lo`→`b.ls`) therefore closes a **write-through-OOB-pointer**,
+not a bare over-read. Graded in `STATUS.md` §328: write-primitive candidate
+**[D]** (needs reachability + control of the 8 bytes after the table); the OOB
+value is consumed only as a `tst` bit-mask, so it is not a read oracle, and an
+unmapped `x10` is a plain crash.
+
+Named next step unchanged and now decisive: map vtable slot 6 of class
+`vtable 0xfffffff007ca1fe0` (ctor `0xfffffff008201860`) onto an app-openable
+AGXAccelerator selector.
+
+## Follow-up 2 (same day) — AGX off-by-one **closed as latent**: class is statically orphaned
+
+Four whole-image scans over `kernel-24A446.decompressed` (top-level kernel +
+all fileset kexts) resolve the §329 reachability question (full record:
+`STATUS.md` §330):
+
+1. **Slot corrected.** The ctor `0x8201860` stamps vtable `0xfffffff007ca1fe0`
+   (`adrp x16,#0x7ca1000; add #0xfd0; add #0x10`). The buggy method
+   `0x82014fc` is at `+0x20` → **slot 4**, not slot 6.
+2. **Each method pointer is stored in exactly one place** — inside the vtable
+   block: ctor `0x011fd860` (fileoff `0xc9de00`=`0x7ca1e00`), slot 0
+   `0x011fd858` (vtable base), method `0x011fd4fc` (`0x7ca2000`). Nothing else
+   in the 67 MB image holds any of them.
+3. **Zero direct callers** — whole-image `bl` scan finds 0 calls to ctor
+   `0x8201860` and 0 to method `0x82014fc`.
+4. **The vtable block is referenced by nothing** — 0 stored rebases into
+   `[0x7ca1800,0x7ca2200)`; 0 `adrp`+`add` / `adrp`+`ldr [R,#imm]` code paths
+   computing `0x7ca1e00` (the entry that holds the ctor).
+
+⇒ No static path instantiates the class or dispatches slot 4. The bug is
+**latent code, not an app-reachable primitive**; regraded from *[D]
+write-primitive candidate* to **[O] no static reachability**. The panic-risky
+AGXAccelerator selector campaign is therefore **not justified**. Standing
+verdict unchanged (kread/kwrite `NONE`).
+
+New tooling: `lab/kc/agx_refs.py`, `lab/kc/agx_addr_refs.py`, `lab/kc/agx_bl.py`,
+`lab/kc/agx_dump.py`, `lab/kc/agx_adrp_range.py`.

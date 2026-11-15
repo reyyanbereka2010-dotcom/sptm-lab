@@ -16005,3 +16005,371 @@ binaries (no device needed); full evidence: `results/binaries_vuln_recon_2026-11
    The remaining 48 kexts are unverified leads (APPLES rule: candidate ≠ bug).
 
 Standing verdict unchanged: kread/kwrite `NONE`, uid 501, no kernel primitives.
+
+## 325 — device session 2026-11-15: §323 clcd2 bringup closed negative; AGXG14P off-by-one mapped to vtable-only (not app-reachable); `clcd2 strsweep` is a reproducible kernel-panic trigger [O]
+
+Device MiPhone (iPhone14,6 / A15 / 27.0.1 / 24A446) re-attached USB at ~08:20.
+Fresh VTDraw bundle (rebuilt 08:14, contains the §323 `clcd2 strsweep`/`bringup`
+modes) installed via `devicectl device install app` and launched after unlock;
+SSH bridge up at 08:24:52 (`results/krw_session_2026-11-15/readiness.log`).
+Standing verdict re-confirmed on the live device: `kread backend: NONE`,
+`kwrite backend: NONE`, `uid=501(mobile)`.
+
+### 1. §323 clcd2 bringup — CLOSED negative [O]
+
+`clcd2 bringup` (`results/krw_session_2026-11-15/clcd2_bringup_2026-11-15.log`)
+ran the full designed sequence: sel4 (token 0x46a) → sel7 → sel8 (dims
+0x2ee/0x536) → sel5 (0x6e0 struct) → sel18/25 (=1) → sel16 `0xe00002c7` →
+sel19 → sel24 `0xe00002c7` → sel27 `0xe00002c7` (3084 B) → sel17
+`0xe00002c7`. Post-bringup: **sel 15 → `0xe00002bc`, sel 20 → `0xe00002bc`**
+— the same debug-disabled permanent error as pre-bringup (§322) and as the
+IMF sel15 closure (2026-11-05 pin). Bring-up state does not unlock the
+sel15/20 path on this unit. No leak. No panic.
+
+### 2. §324 AGXG14P off-by-one — mapped; NOT app-reachable via any dispatch table [O]
+
+Full mapping: `results/krw_session_2026-11-15/agxg14p_offbyone_mapping.md`
+(new `lab/kc/agx_map.py`; fixup refs via verified `lab/kc_rebase.py` walker,
+518,100 chained entries).
+
+- Owner [O]: `com.apple.AGXG14P` `__TEXT_EXEC`; kext registers
+  `AGXAcceleratorG14P` (+_A0), `AGXArmFirmwareMapper`.
+- Reachability [O]: 0 BL callers in all 64,401 kext insns; 0 IOExternalMethodDispatch(2022)
+  table entries reference it (AGXG14P tables: 3 shape-only classic); the
+  verified fixup walker finds exactly **one** pointer to `0xfffffff0082014fc`
+  in the whole image — the vtable slot at `0xfffffff007ca2000` (fileoff
+  0xc9e000, auth entry) — and **zero** pointers to the vtable region
+  [0x7ca1fe0,0x7ca2038) from anywhere; the only text refs to page
+  `0x7ca2000` are constructor `isa` stores (`pacda x16,x17`, diversifier
+  `#0xcda1`) of *other* slots. The function is a **vtable slot reachable only
+  through virtual dispatch** — no app-drivable selector path exists statically.
+- Bug shape [O]: handler reads a 1-byte attacker index (`ldrb w11,[x1]`),
+  caps on `[x0+0x1518] ≤ 0xdf`, then `cmp w8,w11; b.lo` against the RUNTIME
+  table count `[x3+0x48]` (the runtime array at `x3+0x40` is NOT the static
+  vtable — no static reference to it) → `ldr x10,[x8,w11,uxtw #3]` accepts
+  idx==count; OOB value feeds only validation constants (`[x10+0x14]` mask,
+  `ldp w14,w12,[x10,#4]` bounds); all stores are in-object
+  (`x0+0x18+24*w9`, w9 ≤ 0xdf); nothing OOB-sourced is returned.
+- Grade [O]: **not a kern-rw lead as it stands.** With the zero-follower
+  slots observed, idx==count is a NULL deref (`ldr w8,[x10,#0x14]` at x10=0)
+  → deterministic panic (DoS invariant, 112477 grade). Residual [D]:
+  confirm the runtime table backing (`x3+0x40`) — if kalloc'd and growable,
+  slot[count] becomes groom-dependent and the grade could rise to a bounded
+  read oracle; and find whether any app-openable client virtual-dispatches
+  into this slot (no static path found).
+
+### 3. NEW [O]: `clcd2 strsweep` panics the 24A446 kernel — reproducible 3/3
+
+| Run | Command | Start | SSH outcome | ResetCounter |
+|-----|---------|-------|-------------|--------------|
+| 1 | `clcd2 strsweep` (spby_remote) | ~08:25:10 | closed, no output | `rst wdog,reset_in_1` @ 08:26:30 |
+| 2 | `clcd2 strsweep` (spby_remote) | ~08:29:45 | closed, no output | `rst wdog,reset_in_1` @ 08:36:23 (boot-time record of this reset; device back 08:36:35) |
+| 3 | `clcd2 strsweep` (raw ssh, streaming) | ~08:40:50 | closed, banner only | `rst wdog,reset_in_1` @ 08:41:44 |
+
+Evidence: `results/krw_session_2026-11-15/crashpull*/ResetCounter-2026-11-15-*.ips`
+(bug_type 115, socId 8110). No full paniclog (bug_type 341) synced after two
+`idevicecrashreport -e` pulls — watchdog resets, no backtrace available.
+
+Localization so far [O]: `clcd2 strsweep 1` (sel 0..1, started 08:43:40) did
+**not** panic and **hung** >7 min with no result after the banner (killed
+08:51:40; phone alive throughout) — so (a) the panic shape is NOT in sel 0..1's
+battery, and (b) the strsweep battery has a hanging/wedged call on a low
+selector that blocks progress (per-selector output never flushed; per-line
+streaming is confirmed working — the banner prints). The 3 panicking runs all
+swept sel 0..255 with the 16 struct-input shapes. Interpretation caution
+(APPLES rule): the panic is correlated 1:1 with strsweep runs, but the exact
+(selector, shape) and the panic class (kernel corruption vs watchdog timeout)
+are UNKNOWN — a wedged IOControl that holds a watchdog, not a memory bug, is
+a live alternative reading of "rst wdog".
+
+Next decisive step [D]: per-selector bisect with `clcd2 strsweep <maxSel>`
+after clearing the sel 0..1 hang (find which shape blocks — compare against
+`selsweep svc=AppleCLCD2 sel=0..N pats=1..4`, which survived sel 0). Each
+bisect step costs one watchdog reboot + manual unlock. No panic-chasing arm
+is justified beyond localization — a panic is not a kread/kwrite.
+
+### 4. Session verdict
+
+Standing verdict **unchanged**: kread/kwrite `NONE`, uid 501, no KASLR leak,
+no bypass, no kernel primitives. §323's pending device work is now complete
+(bringup closed negative); the §324 AGXG14P decisive step is resolved
+negative for app-reachability; one new reproducible panic trigger
+(`clcd2 strsweep`) is catalogued for disposition, panic class unknown.
+
+## §326 — `clcd2 strsweep` panic localized: AppleCLCD2/IOMobileFramebuffer UC **selector 27, structIn=16** → DCP DMA-map assert (DoS invariant, not a primitive) [O/C] — 2026-11-15
+
+Resolves §325.3's open question (exact selector, shape, panic class). Device
+session was live and unlocked; the §325 "journal lost" was **not** a bad
+container — it was a missing fsync.
+
+### 1. Device [O] — sel 0..26 are clean, no panic, no hang
+
+Fresh instrumented build (journaling + `min=`), three runs appended to
+`Documents/strsweep_journal.log`, full copy saved to
+`results/krw_session_2026-11-15/strsweep_journal_instrumented.log` (966 lines):
+
+| Run | Cmd | Result |
+|-----|-----|--------|
+| 15:04:18 | `clcd2 strsweep 0` | DONE, 16 shapes all `kr=0xe00002c2` |
+| 15:34:59 | `clcd2 strsweep 1` | DONE, 32 calls all `kr=0xe00002c2` (**no hang** this time; §325's 08:43 hang was transient state, not reproducible on a clean boot) |
+| 15:36:39 | `clcd2 strsweep 26` | DONE, sel 0..26 × 16 shapes, every call `kr=0xe00002c2` |
+
+The 15:04 `strsweep 255` run left **zero** lines in the journal (no `RUN`
+entry between the 15:04:18 and 15:34:59 sessions) — proof the panicking run's
+writes died in the buffer cache before reaching disk.
+
+### 2. Static [C] — the panicking selector is 27
+
+The panic's outermost frame (`lr 0xfffffff054559c58` → static
+`0xfffffff009ac9c58`, func `0xfffffff009ac9bf4`, IOMobileGraphicsFamily) is a
+dispatch handler referenced **exactly once** in the whole image — as the
+`IOExternalMethodDispatch2022` entry at table `0xfffffff0080330a0` **index 27**
+(`scalarIn=0`, `structIn=kIOUCVariableStructureSize`, `scalarOut=1`,
+`structOut=0`). The handler itself gates on `args->structInputSize == 0x10`
+(else `kIOReturnBadArgument`).
+
+So the sole triggering shape is **`(si=0, sis=16, so=1, sos=0)`** — strsweep's
+2nd shape — at **`sel=27`** (shape #1, `sis=8`, returns BadArgument).
+
+Call chain (`0x4aa90000` slide, uniform for kernel and kexts on this build):
+
+```
+sel 27 → 0x9ac9bf4 : guard structInputSize==0x10;
+  x0=[client+0xd8]  (DCP sub-object)
+  vtable[0x770]     (blraa)  →
+  IMF-DCP 0x9a9ad6c → 0x9a94d20
+  IMF-DCP 0x9aab028 : DCP command-ring slot alloc (counter @0xaf4d6e0,
+                      128 entries, stride 0x30), then maps this->[0x118]
+  thunk     0x9ab1130 : ldr x0,[x0,#0x190]; b map_memory_dart
+  map_memory_dart 0x9acdac8 → DCPUtils.cpp:57 panic
+```
+
+The descriptor mapped for DMA (`IODirection 3 = in|out`) is `object->[0x118]`,
+a **fixed DCP member** — the struct input only selects the code path (its 16
+bytes are zeroed by the sweep). DART `genIOVMSegments` then returns
+`0xe00002e8` (kIOReturnOverrun) and the code takes its own `panic()` assert.
+Input is not an address; nothing OOB-sourced is returned or stored.
+
+### 3. Grade and consequence
+
+- `[O]` selector/shape: `sel=27, si=0, sis=16, so=1, sos=0` — the only
+  strsweep call that panics; everything 0..26 measured clean.
+- Grade: **DoS invariant** (deliberate `panic()`), **not** a kread/kwrite and
+  not a corruption bug. An app that can open the IOMobileFramebuffer user
+  client (AppleCLCD2 type 0 does) can panic the kernel with one ioctl — a
+  denial-of-service, full stop.
+- G1 decisive test §323 `clcd2 strsweep` → resolves to DoS; it does **not**
+  flip G1 to OPEN.
+
+### 4. Instrumentation fix
+
+`strsweep`/`selsweep` journals used `FileHandle.write` with no flush. Both now
+`jh.synchronizeFile()` after every line (`JBApp/SSHServer.swift`, mirrored to
+`sptm-resources/JBApp/SSHServer.swift`), so any future panic/hang run keeps the
+decisive PRE line on disk. A confirming `clcd2 strsweep 27 min=27` run (expected
+panic) was **not** spent — §2's static pin plus §1's measured 0..26 boundary
+already fix the trigger; the run would only re-confirm a DoS and cost a
+reboot+unlock.
+
+## §327 — §326 correction: the sel-27 16-byte struct **is** a `{address,length}` memory-descriptor request, not a path selector [C] — 2026-11-15
+
+§326.2 stated "the descriptor mapped for DMA is `object->[0x118]`, a fixed DCP
+member — the struct input only selects the code path … Input is not an
+address." Re-reading the full `0x9aab028` body shows that is **wrong about the
+descriptor**. Corrected chain:
+
+```
+0x9aab028 (map routine):
+  x24 = self->[0x118]                  ; x24 = the IOMapper *holder*
+  x23 = 0x9aaad04(x1=struct[0..7], x2=struct[8..11], x3, x4, x5=ring)
+                                       ; x23 = MemDescRelay command object
+  x1  = x23->vtable[0x40]()            ; x1 = the IOMemoryDescriptor  <-- struct-derived
+  x0  = x24                            ; x0 = mapper holder ([0x190] = IOMapper)
+  w2  = 3
+  0x9ab1130 : ldr x0,[x0,#0x190]; b map_memory_dart   ; map(x0->IOMapper, x1=desc, 3, ...)
+```
+
+So `[0x118]` is the **mapper**, and the **descriptor** (`x1`) is built from the
+struct. `0x9aaad04` feeds `struct[0..7]` (address) and `struct[8..11]`
+(length) straight into the address+length constructor:
+
+```
+0x9aaad04 x0=struct[0..7], x1=struct[8..11], x2=options, x3=task
+  -> 0x9abfd00 -> got[0x978] -> 0x9ac33c4 -> got 0xa20 -> 0xfffffff00a99ad70
+string @0xfffffff00785ea19 : "IOMFB: %s MemoryDescriptor::withAddressRange failed with options %x\n"
+string @0xfffffff00785ea5e : "withAddressRangeAligned"
+string @0xfffffff00785eb3b : "IOMFB::MemDescRelay::withAddressRange(uint64_t, uint64_t, uint32_t, MemDescRelay::task_t, dva_t *, uint64_t *)"
+```
+
+**So `sel 27` is `IOMFB::MemDescRelay::withAddressRange(address, length,
+options, task, dva*, meta*)`: the 16-byte struct is `{u64 address, u32 length}`
+(+ 4 bytes padding/options).** The zeroed strsweep shape therefore asks to map
+`{0, 0}`; `IODMACommand::genIOVMSegments` fails on the degenerate descriptor
+(`0xe00002e8`) and `DCPUtils.cpp:57` takes its own `panic()` assert. The panic
+is caused *by* the struct content, not independent of it.
+
+### Residual fork (does **not** change the grade)
+
+`withAddressRange` carries an explicit `task_t` (4th arg). In this call the
+task is `[client+0xe8]`, a value the user client owns (kernel-set), **not**
+taken from the struct; where it is zero the code substitutes `kernel_task`
+(auth-stub `0x9ac0210` → got `0xc00` → a __DATA_CONST data symbol). Two branches:
+
+| Branch | Meaning | Consequence |
+|---|---|---|
+| task-bound | `[client+0xe8]` = the calling task (normal `IOServiceOpen`) | address must live in the caller's task → benign "map my buffer for DART" API; zero input merely trips an unvalidated-input `panic()` → **DoS** |
+| kernel-bound | `[client+0xe8] == 0` on the AppleCLCD2 path → `kernel_task` | a kernel `{addr,len}` would be describable and DART-mapped |
+
+Either way the reachable outcome is a **DART/DVA mapping or a panic — neither
+is a CPU kread/kwrite** and neither reaches uid 0 (`docs/OPERATIONAL_TRUTH.md`).
+A nonzero-struct device probe to pick the branch (rebuild + likely reboot) is
+**not** spent: the distinction is inert for the kern-r/w objective.
+
+### Grade
+
+Unchanged **DoS** for G1's purposes. §326.2's "input is not an address" clause
+is superseded: the input *is* an address+length, but the code path is
+task-bounded and yields no CPU memory access. G1 remains CLOSED-leaning; no
+flip to OPEN.
+
+## §328 — AGXG14P `0xfffffff0082014fc`: the off-by-one is a **write-through-OOB-pointer**, not a bare read [O shape / D reach] — 2026-11-15
+
+Follow-up to `results/binaries_vuln_recon_2026-11-15/REPORT.md` (which graded it
+"8-byte over-read [I]"). Reading the whole function
+(`0xfffffff0082014fc..0xfffffff008201790`, §327-style full dump) shows the
+out-of-range entry is **dereferenced twice**, once for a read and once for a
+write:
+
+```text
+0x8201508  ldr  x3,  [x0, #8]              ; x3 = sub-object (bail if 0)
+0x8201510  ldr  w9,  [x0, #0x1518]         ; counter, range-checked < 0xdf
+0x820151c  ldrb w11, [x1]                  ; w11 = idx  (caller struct byte 0)
+0x8201520  ldr  w8,  [x3, #0x48]           ; w8  = table count
+0x8201524  cmp  w8,  w11
+0x8201528  b.lo 0x8201698                  ; <-- BUG: only rejects count < idx
+0x820152c  ldr  x8,  [x3, #0x40]           ; x8  = table base
+0x8201530  ldr  x10, [x8, w11, uxtw #3]    ; x10 = table[idx]   (OOB when idx==count)
+0x8201534  ldr  w8,  [x10, #0x14]          ; READ  through x10 (bit-mask test)
+   ...  cmp/tst gates ...
+0x820177c  str  w8,  [x10, #8]             ; WRITE through x10 (4 bytes)
+```
+
+`x10` is loaded once (0x8201530) and never reloaded, so both the `ldr
+[x10,#0x14]` and the `str w8,[x10,#8]` act on the **same table entry** — when
+`idx == count` that entry is one qword past the array, i.e. adjacent heap
+contents reinterpreted as a pointer.
+
+- On the main path the stored `w8 = [x10+8] + (x1[1]>>4)` (a field increment);
+  on the bail-adjacent path `w8 = 0` (a field clear). Both are targeted 4-byte
+  RMW at `x10+8`.
+- 27.3-beta changes the guard to `b.ls` (rejects `idx == count`) — the fix
+  confirms the `==` case was the defect [O]. 24B119 keeps `b.lo` → still
+  present on the test train [O].
+
+### Class and reachability
+
+- The function is a **virtual method at vtable slot 6** of the class whose
+  vtable is `0xfffffff007ca1fe0` (AGXG14P `__DATA_CONST`); the ctor that stamps
+  that vtable is `0xfffffff008201860` (allocates from the auth-stub pool at
+  `0xfffffff00822563c`, `0xfffffff007ca6…`). The object carries a per-object
+  ring (`x0+0x18`), a `<0xdf` submit counter (`x0+0x1518`), and a bound
+  sub-object `[x0+8]` (channel/context: count `+0x48`, entries `+0x40`).
+- `[I]` **If** an app-openable selector reaches this method with an
+  attacker-settable index byte `x1[0] == count` **and** the 8 bytes after the
+  entry table are attacker-influenceable (heap adjacency / groom), then
+  `str w8,[x10,#8]` is an **arbitrary-address 4-byte RMW** (zero, or
+  `+= (x1[1]>>4)`). That is a write-primitive candidate of the exact class the
+  kern-r/w track needs.
+- It is **not** a read oracle: the OOB value is consumed only as a `tst`
+  bit-mask, never returned; an unmapped `x10` is a plain crash (DoS).
+- Reachability is **unmapped [D]**: the method is called indirectly (vtable
+  slot 6; the ctor itself is only reached through another fn-ptr table at
+  `0xfffffff007ca1e00`). Mapping selector → slot-6 dispatch is the named next
+  decisive step.
+
+### Grade
+
+Bug **confirmed at instruction level** (guard `b.lo`, read *and* write through
+the un-revalidated `table[idx]`); impact graded **write-primitive candidate
+[D]** — not yet app-reachable, not yet groomed. Does not change the standing
+verdict (kread/kwrite `NONE`) until reachability + adjacency control are shown.
+
+## §329 — AGX reachability recon attempt: dispatch idiom not offset-based; class unnamed in image [D] — 2026-11-15
+
+Working §328's named next step (map `0xfffffff0082014fc` → app selector):
+
+- The method is vtable slot 6 of the class with vtable `0xfffffff007ca1fe0`
+  (ctor `0xfffffff008201860`, which stamps it via `pacda`, `#0xcc17`). No
+  literal-offset vtable dispatch for slot 6 exists in AGX `__TEXT_EXEC`:
+  scanning for `add xN,xN,#imm; ldr xM,[xN]; blraa/braa` finds **no** `imm==0x30`
+  dispatch site (the ~400 `imm` hits are all the got-resolver auth-stub array at
+  `0xfffffff008225xxx`, not call sites). The class is therefore dispatched either
+  by an **index value** (`ldr xM,[vtable, xIdx, lsl #3]`) or through a
+  callback/fn-ptr table — not a constant slot offset.
+- The object's shape (ring at `+0x18`, submit counter `+0x1518` bounded `<0xdf`,
+  bound channel at `[+8]` with count `+0x48`/entries `+0x40`) reads as an AGX
+  **command-submit / stream** object.
+- The ctor `0xfffffff008201860` is itself only reached through a fn-ptr table at
+  `0xfffffff007ca1e00`; no class-name/OSMetaClass string is resolvable for
+  `0xfffffff007ca1fe0` in-image (stripped).
+
+A **whole-kernelcache BL scan** (all kexts + `com.apple.kernel` `__TEXT_EXEC`)
+finds **zero** direct `bl` to `0xfffffff0082014fc` *and* zero to its ctor
+`0xfffffff008201860`: both are referenced only as data (vtable slot 6 and the
+fn-ptr table `0xfffffff007ca1e00`), so the dispatch is C++-virtual through a
+computed base — not resolvable by BL or constant-slot scans.
+
+Conclusion for this session: the **bug is confirmed** (`STATUS.md` §328) but the
+**selector mapping is unresolved**. Remaining paths: (a) an RTTI/typeinfo or
+OSMetaClass object-graph walk to find who instantiates `vtable 0xca1fe0`, or a
+device AGXAccelerator selector campaign (panic-risky). Neither spent this
+session.
+
+## §330 — AGX reachability decided: the class is statically orphaned (no instantiation, no dispatch) [O] — 2026-11-15
+
+Working §329's named next step to a decision with four independent, whole-image
+scans over `kernel-24A446.decompressed` (top-level `com.apple.kernel` *and*
+every fileset kext). New tooling: `lab/kc/agx_refs.py`,
+`lab/kc/agx_addr_refs.py`, `lab/kc/agx_bl.py`, `lab/kc/agx_dump.py`,
+`lab/kc/agx_adrp_range.py`.
+
+1. **The method's slot, corrected.** The ctor `0xfffffff008201860` stamps the
+   object's vtable pointer with `adrp x16,#0x7ca1000; add x16,x16,#0xfd0;
+   add x16,x16,#0x10` → `0xfffffff007ca1fe0` (verified in the ctor body). The
+   buggy method `0xfffffff0082014fc` sits at `0x7ca2000` = vtable `+0x20` →
+   **slot 4**, not slot 6 as stated in §328/§329. (slot 0 = `0x8201858`,
+   slot 1 = `0x8201844`, slot 2 = `0x820182c`, slot 3 = `0x8201794`.)
+
+2. **Each method pointer is stored in exactly one place, inside the vtable
+   block.** A whole-file search for the u32 rebase word finds: ctor `0x011fd860`
+   once (fileoff `0xc9de00` = `0x7ca1e00`), slot 0 `0x011fd858` once
+   (fileoff `0xc9dfe0` = the vtable base `0x7ca1fe0`), buggy method `0x011fd4fc`
+   once (fileoff `0xc9e000` = `0x7ca2000`). No other location in the 67 MB image
+   holds any of them.
+
+3. **Zero direct callers.** A whole-image `bl` scan (kernel `__TEXT_EXEC` + every
+   kext `__TEXT_EXEC`) finds **0** calls to the ctor `0x8201860` and **0** to the
+   method `0x82014fc` — independent re-confirmation of §329.
+
+4. **The vtable block is referenced by nothing.** No stored rebase (u32 fixup,
+   any `__DATA*`/auth/got/const section, kernel or kext) decodes into
+   `[0x7ca1800, 0x7ca2200)` — 0 hits. No `adrp`+`add` (allowing up to two
+   chained `add`s) lands on `0x7ca1e00` (the entry holding the ctor), and no
+   `adrp`+`ldr/str [R,#imm]` reaches it either — 0 hits across the image. The
+   ctor itself is therefore reachable **only** by reading `0x7ca1e00[0]`, an
+   address no code computes.
+
+**Verdict.** There is **no static path** that (a) instantiates the class — the
+sole reference to its allocator, the data word at `0x7ca1e00`, is itself
+unreachable — or (b) dispatches vtable slot 4. On 24A446 in this configuration
+the AGX off-by-one is **latent code**, not an app-reachable primitive. The §328
+candidate is regraded from *"[D] write-primitive candidate (needs
+reachability)"* to **"[O] no static reachability — latent, not a primitive"**.
+Residual assumption `[I]`: a runtime-populated table outside the static image,
+or a register-indexed base form not modelled here, could exist — but with 0 data
+refs to the block and 0 BL callers, nothing in the image supports it.
+
+**Consequence.** The panic-risky device AGXAccelerator selector campaign named in
+§329 is **not justified**: it would spend reboots on a class the image shows is
+never constructed. This does not change the standing verdict (kread/kwrite
+`NONE`, uid 501); it closes the AGX lead as a negative result.

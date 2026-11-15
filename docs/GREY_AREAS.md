@@ -31,7 +31,15 @@ outcome of those tests forks everything downstream.
 (built, pending device reconnect) and the binary lock-discipline verification
 of `ipc_entry_grow_table` on 24A446 (named in README's kern-r/w track).
 **Status today:** CLOSED-leaning `[O]` (0 structured PTE reads, kread backend
-`NONE`) — pending device session may still flip it.
+`NONE`). Both §323 device tests have now run: `clcd2 bringup` closed negative
+(§325.1) and `clcd2 strsweep` resolves to a **DoS invariant, not a primitive**
+— the panic is the deliberate `panic()` in `map_memory_dart`, reached only by
+AppleCLCD2/IOMobileFramebuffer UC selector 27 with a 16-byte struct input
+(§326 `[O/C]`). Neither flips G1 to OPEN. The last live non-`ipc_port_request`
+lead — the AGXG14P off-by-one (§328) — is now **closed as latent**: its class is
+statically orphaned (0 BL callers, 0 stored refs to its vtable block, no code
+computes the only reference to its allocator), so it is not app-reachable
+(§330 `[O]`). No app-reachable surface remains open on 24A446.
 
 **Git branches:** `kern-read-open` and `kern-read-closed` carry the per-branch
 decision docs (`docs/paths/`).
