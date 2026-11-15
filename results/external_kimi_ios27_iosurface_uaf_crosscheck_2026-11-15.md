@@ -135,3 +135,26 @@ zero published CVEs) — the same window both teams mine, and both come back emp
   `results/iosurface_112477_allocator_resolution_2026-11-10.md`,
   `results/g2_ipc_grow_table_lock_verdict_2026-11-15.md`,
   `lab/kc/ipc_port_request_table_scan.py`, `lab/kc/dis_va.py`.
+
+## 7. Where this leaves the fork — concrete next-move options
+
+Because the in-window surface is exhausted (G1/G2 CLOSED) and this repo adds no
+target, the only direction with prospect is a **bug outside the 27.0.1→27.2 diff**
+(the class Calif.io used for their 27.0.1 device). Named, bounded first steps, in
+order of preferability:
+
+1. **Post-window audit of app-reachable entries** — the four no-entitlement
+   callable user clients on our A15 (`svcscan`: `AppleCLCD2`, `AppleJPEGDriver`,
+   `AppleKeyStore`, `AppleM2ScalerCSCDriver`) plus the Mach-trap/syscall surface.
+   M2Scaler has **no `IOExternalMethodDispatch` table** (verified here:
+   `method_table.py` → `tables found: 0`); it is `switch`-dispatched, and its
+   sel-11 (no-input success) entry is not yet decoded locally.
+2. **112507 producer, non-race hypothesis** — G2's residual: test whether a
+   single-shot Mach-trap (`mach_port_request_notification` /
+   `mach_port_set_protected_send_port`) can originate an out-of-range
+   `ie_request` index, rather than the closed `ipc_entry_grow_table` race.
+3. **112477 sink re-model** — challenge the PAC-hardened-sink conclusion against
+   the `lck_mtx_lock([client+0xd8])` slow path in the MTE-absent case. Low
+   prospect per `iosurface_notify_lifetime_verdict_2026-11-10.md` §3.
+
+No path here is guaranteed; each is a campaign, not a switch.
