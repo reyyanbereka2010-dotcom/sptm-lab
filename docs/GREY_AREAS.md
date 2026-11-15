@@ -264,53 +264,72 @@ Each is its own OPEN/CLOSED fork and neither is established `[O]`:
 invariant — **[I]**"). Inferences used as load-bearing facts are grey by
 definition until the named verification (GOT-helper symbolication) runs.
 
-## G10 — IOGPUDeviceUserClient selector surface (77 live selectors) — OPEN
+## G10 — AGXAcceleratorG14P type-1 selector surface (56 selectors) — CLOSED (measured)
 
 **Anchor:** STATUS §335, `results/iogpufamily_dispatch_0x18_2026-11-15.md`.
 
-**Why it is grey.** `IOExternalMethodDispatch` is 24 bytes (stride 0x18), not the
-0x20/0x28 this repo decoded. IOGPUFamily's table at `0xfffffff007ff8ca0` has
-**112 entries / 77 live**, every field plausible, and it is reachable from the
-app sandbox (`AGXAcceleratorG14P types=[1]` openable for uid 501 [O, device];
-type-1 client is `IOGPUDeviceUserClient`). The table has **no** on-disk
-reference, which is normal here (chained-import binds are zero in the file) and
-is why `dispatch_any_stride.py`'s reference gate produced a false negative.
+**Resolution.** `IOExternalMethodDispatch` is 24 bytes (stride 0x18), not the
+0x20/0x28 this repo decoded. At stride 0x18 the IOGPUFamily array at
+`0xfffffff007ff8ca0` is a **56-entry** table (indices 0..55); the bytes from
+index 56 onward are a second, **byte-identical** 56-entry array (verified period
+56), which an earlier pass mistook for one 112-entry table. The device settles
+the count: selectors **0..55 are all live** (sel `22`'s own handler returns
+`kIOReturnUnsupported`; every other selector 0..55 returns a real handler
+verdict), and selectors `≥ 56` return `kIOReturnUnsupported` from the framework,
+so the client's declared method count is `0x38` = 56, not 0x70 = 112.
+
+**How the count was measured [O, device].** `probe -methods AGXAcceleratorG14P
+1` sweeps `0..<40` and reports the first shape past `BadArgument`; every
+selector 0..39 responds (only sel 8 reacts to larger structs, `0xe00002be`).
+A full `ioscall` sweep 0..95 gives: `0..54` → `0xe00002c2`, `55` →
+`0xe00002c2` (at `sto=64`; the `sto=0` shape hangs), `56..95` → `0xe00002c7`
+(framework `Unsupported`). That is exactly 56 in-range selectors.
 
 **Direct consequence for prior negatives.** Any conclusion of the form "no
 dispatch table found ⇒ this kext's selector surface is closed" is unsupported
 until re-run at stride 0x18 with `--require-ref` off. This does not reopen the
 in-window CVE set; it corrects the surface inventory.
 
-**State today [O].** 112-entry table fully decoded. Unbounded-struct selectors —
-the only ones where the caller picks how many bytes cross the boundary — are
-`6/62` (`0x996d6d4`), `8/64` (`0x996da6c`), `22` (`0x996dd20`), `25`
-(`0x996ddfc`), `45` (`0x996eb0c`), `52` (`0x996f1b8`), `53` (`0x996f348`).
-**All are now read (results doc §5.1–§5.5).** `22` is an `kIOReturnUnsupported`
-stub. `52` is audited benign (§4). `8/64`'s `0x998c910` (596 insns) is read in
-full: all `structIn` reads lie within the `>= 0x58` base check, the length fields
-`+0x38`/`+0x3c` are validated, and violations `panic()`. `6/62` pins
-`structInSize == device[0xf8]+0x270` and `>= 0x408`; `25` pins
-`== scalarInput[2]*scalarInput[3]` with no overflow; `45` pins a `8+24k` entry
-count whose header word must equal `k`; `53` pins `structInSize >= count*8`. Every
-unbounded handler **fails closed**. No unchecked length, no primitive.
+**Unbounded-struct selectors read [O].** The only selectors where the caller
+picks how many bytes cross the boundary are those declaring
+`structureInputSize == -1` / `structureOutputSize == -1`: `6` (`0x996d6d4`),
+`8` (`0x996da6c`), `22` (`0x996dd20`), `25` (`0x996ddfc`), `45` (`0x996eb0c`),
+`52` (`0x996f1b8`), `53` (`0x996f348`). All are read (results doc §5.1–§5.5).
+`22` is a `kIOReturnUnsupported` stub; `52` is audited benign (§4); `8`'s
+`0x998c910` (596 insns) is read in full (every `structIn` read ≤ 0x50 within the
+`>= 0x58` base check; `+0x3c` compared to a computed size with `panic()` on
+violation); `6` pins `structInSize == device[0xf8]+0x270` and `>= 0x408`; `25`
+pins `== scalarInput[2]*scalarInput[3]` with no overflow; `45` pins a `8+24k`
+entry count whose header word must equal `k`; `53` pins `structInSize >=
+count*8`. Every unbounded handler **fails closed**. No unchecked length.
 
-**Static audit: complete and negative [O].** The post-window candidate set
-(24A446 → 27.3-beta, app-openable GPU/display kexts, added unsigned bound) was
-also read in full and closed: `0x82014fc`, `0x8cb9948`, `0x998ee20`,
-`0x8d5bc2c`, `0x8d304d0`, `0x8d35a68`, `0x9987c58`, `0x9a97e44` — none is a
-bound defect (STATUS §335.4, results doc §7.1/§8).
+**Scalar-index selectors read [O].** The remaining 49 selectors declare fixed
+struct sizes (0/4/12/24 bytes), so the caller cannot choose a boundary-crossing
+length; the only attacker input is a `u32` object index. Every such index is
+resolved through the bounds-checked lookup `0xfffffff00996b22c` /
+`0xfffffff00996b0a4` (and the wrappers `0x996b058`/`0x998dae4`/`0x998bce4`),
+which test `cbz w1` (index 0 invalid) then `cmp w1,[obj+0x28]; b.hs` (fail or
+`panic()`), and compute the element pointer with the compiler
+`-fbounds-safety` poison-pointer idiom (`ubfiz x9,x1,#3,#0x20; …
+movk x16,#0x2bad,lsl#48; csel …,eq`). No unchecked index reaches a load/store.
 
-**Decisive test (the only remaining discriminator) [D]:** on MiPhone,
-`IOServiceOpen("AGXAcceleratorG14P", 1)` then `IOConnectCallMethod` selector `8`
-with `scalarInput={0}`, `structIn` = 0x58 zero bytes, `structOut` ≥ 0x58+0x1000.
-A return other than `0xe00002e2` (`kIOReturnUnsupported`) proves the selector is
-real on the device and validates the 0x18 decode end-to-end; `0xe00002e2` would
-mean the table is not this client's. The host-side length audit it used to gate
-is now done.
+**Post-window candidate set: complete and negative [O].** `0x82014fc`,
+`0x8cb9948`, `0x998ee20`, `0x8d5bc2c`, `0x8d304d0`, `0x8d35a68`, `0x9987c58`,
+`0x9a97e44` — all read in full; none is a bound defect (STATUS §335.4, results
+doc §7.1/§8).
 
-**Status today:** grey — inventory measured and every unbounded handler read
-(hardened, negative); the sole open item is the [D] device validator for the
-0x18 decode. No primitive found statically.
+**Decisive test — RUN and PASSED [O, device] (2026-11-15).**
+`IOServiceOpen("AGXAcceleratorG14P", 1)` succeeds for uid 501 [O]; sel `0`
+returns `0x0`; sel `8` with `scalarInput={0}`, `structIn` = 88 bytes,
+`structOut` = 4184 bytes returns **`0xe00002c2`** (`kIOReturnBadArgument`), not
+`0xe00002e2`. Selector 8 is therefore a real handler on the device and the 0x18
+decode is validated end-to-end.
+
+**Status today:** **CLOSED** — inventory measured on-device (56 selectors), all
+7 unbounded-size handlers read (hardened), the scalar-index path shown to be
+bounds-checked, and the 0x18 decode validated on-device. An output-selector
+leak scan returned no kernel-shaped qword (no info leak). No primitive found;
+the kern-rw fork stays closed at this surface.
 
 ## Where this leaves the tree
 

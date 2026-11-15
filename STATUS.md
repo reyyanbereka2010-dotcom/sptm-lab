@@ -16736,7 +16736,7 @@ memory-corruption primitive on 27.0.1/24A446.** The only new datum is the
 hardware MTE difference, which is immaterial. Standing verdict unchanged:
 `target proof: CLOSED`, kread backend `NONE`, kwrite backend `NONE`, uid 501.
 
-## 335 — IOExternalMethodDispatch is 0x18, not 0x20: IOGPUDeviceUserClient has 77 live selectors that were never decoded; the post-window `addMemoryFromResources` lead closes as a capacity pre-reserve (2026-11-15)
+## 335 — IOExternalMethodDispatch is 0x18, not 0x20: AGXAcceleratorG14P/IOGPUDeviceUserClient has 56 live selectors (0..55) that were never decoded; the post-window `addMemoryFromResources` lead closes as a capacity pre-reserve (2026-11-15)
 
 Full write-up: `results/iogpufamily_dispatch_0x18_2026-11-15.md`.
 
@@ -16750,20 +16750,25 @@ but gated on `build_refset`, which its own docstring documents as unsound (live
 tables can have no on-disk reference — chained-import binds are zero in the
 file). Both are fixed: stride 24, and `--require-ref` is opt-in.
 
-Verified before/after: 0 tables → `table (classic) @ 0xfffffff007ff8ca0
-entries=112`. Three confirmations: 112 gap-free entries all landing in
-IOGPUFamily `__text`; every declared field small and plausible with
+Verified before/after: 0 tables → `table (classic) @ 0xfffffff007ff8ca0`.
+The decoder emitted `entries=112` because a **second, byte-identical 56-entry
+array** follows the first (verified period 56); the client's real count is
+**56** (`0x38`). Three confirmations that 0x18 is right: every entry's `fn` word
+lands in IOGPUFamily `__text`; every declared field is small and plausible with
 `0xffffffff` exactly where an unbounded struct size belongs; and sel 52's
-handler reading `IOExternalMethodArguments` at `+0x20/+0x30/+0x38/+0x40/+0x58/+0x60`.
+handler reads `IOExternalMethodArguments` at
+`+0x20/+0x30/+0x38/+0x40/+0x58/+0x60`. Device measurement (§335.5) fixes the
+count at 56.
 
 ### 335.2 New app-reachable surface [O]
 
-`0xfffffff007ff8ca0` = `IOGPUDeviceUserClient`, **77 live selectors** (77 and
-83..111 are a `0xe00002e2` unsupported stub). Additional 0x18 arrays:
-`0x7ff9728`(28), `0x7ff78d8`(13), `0x7ff7ab8`(8) plus four 4–7-entry arrays.
-Reachability is device-measured: `AGXAcceleratorG14P types=[1]` is OPENABLE for
-uid 501, and its type-1 client is `IOGPUDeviceUserClient`. `svcscan` enumerates
-classes, not selectors, so this inventory was never in the ledger.
+`0xfffffff007ff8ca0` = `IOGPUDeviceUserClient`, **56 live selectors `0..55`**
+(sel `22`'s own handler returns `kIOReturnUnsupported`; selectors `≥ 56` are
+out of range and return the framework `Unsupported`, `0xe00002c7`). Additional
+0x18 arrays: `0x7ff9728`(28), `0x7ff78d8`(13), `0x7ff7ab8`(8) plus four 4–7-entry
+arrays. Reachability is device-measured: `AGXAcceleratorG14P types=[1]` is
+OPENABLE for uid 501, and its type-1 client is `IOGPUDeviceUserClient` [I]. `svcscan`
+enumerates classes, not selectors, so this inventory was never in the ledger.
 
 ### 335.3 Post-window candidate `IOGPUFamily 0x998ee20` — CLOSED as a bound defect [O]
 
@@ -16781,17 +16786,27 @@ All set-B accesses are masked by set B's own capacity. No unchecked access. The
 
 ### 335.4 Static audit finished — every unbounded selector hardened, every post-window candidate closed [O]
 
-The nine unbounded-struct selectors (`6/62`, `8/64`, `22`, `25`, `45`, `52`,
+The **seven** unbounded-struct selectors (`6`, `8`, `22`, `25`, `45`, `52`,
 `53`) are all read at instruction level (results doc §5.1–§5.5). `22` is an
-`kIOReturnUnsupported` stub; the other eight each pin the struct length to a
-device constant (`6/62`: `== device[0xf8]+0x270` and `>= 0x408`), an exact
+`kIOReturnUnsupported` stub; the other six each pin the struct length to a
+device constant (`6`: `== device[0xf8]+0x270` and `>= 0x408`), an exact
 scalar product (`25`: `== scalar[2]*scalar[3]`, no overflow), an exact
 `8+24k` entry count (`45`), a `count*8` minimum (`53`), or the sub-callee's own
-check (`8/64`, via `0x998c910`; `52`, §4). `8/64`'s `0x998c910` (596 insns) was
+check (`8`, via `0x998c910`; `52`, §4). `8`'s `0x998c910` (596 insns) was
 read in full: every `structIn` read is at offset ≤ 0x50 within the `>= 0x58`
 base check, `+0x3c` is compared against a computed size with `panic()` on
 violation, and `structInSize` is forwarded to each sub-call. All fail closed.
 **No unchecked length, no primitive.**
+
+The remaining **49** selectors declare fixed struct sizes (0/4/12/24 bytes), so
+the caller cannot choose a boundary-crossing length; their only attacker input
+is a `u32` object index. Every such index is resolved through the bounds-checked
+lookup `0xfffffff00996b22c` / `0xfffffff00996b0a4` (wrappers `0x996b058`,
+`0x998dae4`, `0x998bce4`), which test `cbz w1` (index 0 invalid) then
+`cmp w1,[obj+0x28]; b.hs` (fail / `panic()`), and build the element pointer with
+the `-fbounds-safety` poison-pointer idiom
+(`ubfiz x9,x1,#3,#0x20; … movk x16,#0x2bad,lsl#48; csel …,eq`). No unchecked
+index reaches a load/store.
 
 The post-window set (24A446 → 27.3-beta, app-openable GPU/display kexts,
 `ratio ≥ 0.75`, added unsigned bound) is 8 entries and is now **fully read**:
@@ -16808,3 +16823,31 @@ and no direct caller, so static reachability from a selector is not established
 
 AGXG14P `0x82014fc` stays CLOSED latent. Standing verdict unchanged: `target
 proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
+
+### 335.5 Device measurement + count correction [O, device] (2026-11-15)
+
+The previous sections' "112 entries / 77 live" was a decode artifact: the
+0x18-stride decoder walked a **second, byte-identical 56-entry array** that
+immediately follows the first (period 56 confirmed), doubling the reported
+count. The device fixes the truth:
+
+* `probe -methods AGXAcceleratorG14P 1` sweeps `0..<40`; **every** selector
+  0..39 responds (only sel 8 reacts to larger structs: `0xe00002be`). No stub
+  boundary at 6, 62, or 8, 64 — those pairings were the phantom duplicates.
+* `ioscall` sweep `0..95` (`svc=AGXAcceleratorG14P type=1`): `0..54` →
+  `0xe00002c2`; `55` → `0xe00002c2` at `sto=64` (the `sto=0` shape hangs, not an
+  out-of-range return); `56..95` → `0xe00002c7` (framework `Unsupported`).
+  ⇒ **56 live selectors, `0..55`, count `0x38`.**
+* G10 decisive test **PASSED**: `sel 0 → 0x0`; `sel 8` with `scalarInput={0}`,
+  `structIn`=88, `structOut`=4184 → **`0xe00002c2`**, not `0xe00002e2`. Selector
+  8 is a real handler and the 0x18 decode is validated end-to-end.
+
+Scalar-index handlers were re-read to confirm the negative: the object-index
+lookups `0x996b22c` / `0x996b0a4` bound the index (`cbz w1`; `cmp w1,[obj+0x28];
+b.hs` → fail/`panic()`) and select the element with a `-fbounds-safety` poison
+pointer. No unchecked index or length on the 56-selector surface. An
+output-selector leak scan (results doc §7.3) returned **zero** kernel-shaped
+qwords (clocks, uptime counters, the name `"AGXG14P"`, zeros) — no KASLR/info
+leak. sel 54's `0xe00002e2` comes from `0x998e108`, not the static stub
+`0x996f538` (which is outside the 56-entry table). Standing verdict unchanged:
+`target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
