@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (b): IODARTClient ISA evidence.
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (b): IODARTClient ISA evidence.
 
 DartClientSurface (step 4a) proved the `IODARTClient` string exists; this
 script resolves what it IS, [O], from kernelcache bytes only:

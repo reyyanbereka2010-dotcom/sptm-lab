@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (d), phase 2: name IODARTMapperClient's handlers.
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (d), phase 2: name IODARTMapperClient's handlers.
 
 Resolves, from kernelcache bytes only:
   * the __TEXT.__cstring strings referenced by each selector handler of

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (d): IODARTMapperClient selector surface.
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (d): IODARTMapperClient selector surface.
 
 The actual jailbreak attack surface [O]: IODARTMapperClient is the
 IOUserClient2022 subclass fronting IODARTFamily. Its selector surface is the
@@ -25,10 +25,12 @@ from table shape alone.
 Usage: dart_mapper_client_surface.py [kernel.decompressed]
 """
 import json
+import os
 import struct
 import sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from arm64_sweep import disasm_all  # noqa: E402
 from kc_rebase import walk_fixups, decode, find_kc_base  # noqa: E402
 from dart_kext_analyze import find_fileset_entries  # noqa: E402
 import capstone  # noqa: E40
@@ -123,7 +125,7 @@ def main() -> int:
         """Disassemble at most n instructions, stopping at the next bti c."""
         raw = data[vm_to_off(vm): vm_to_off(vm) + 4 * n]
         out = []
-        for k, insn in enumerate(md.disasm(raw, vm)):
+        for k, insn in enumerate(disasm_all(md, raw, vm)):
             if k > 20 and insn.mnemonic == "bti":
                 break
             out.append(insn)

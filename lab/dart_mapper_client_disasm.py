@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (d), phase 3: disassemble each
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (d), phase 3: disassemble each
 IODARTMapperClient selector handler.
 
 For every direct-call target found in dart_mapper_client_names.py, dump its
@@ -9,7 +9,10 @@ its own direct calls), so selector behavior can be named from bytes only.
 Usage: dart_mapper_client_disasm.py [kernel.decompressed]
 """
 import json
+import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import capstone  # noqa: E402
@@ -65,7 +68,7 @@ for addr in sorted(HANDLERS):
     adrp = {}
     n = 0
     raw = data[vm2off(addr): vm2off(addr) + 4 * 400]
-    for insn in md.disasm(raw, addr):
+    for insn in disasm_all(md, raw, addr):
         if n > 30 and insn.mnemonic == "bti":
             break
         n += 1

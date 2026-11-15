@@ -1,6 +1,6 @@
 # DeviceTree knob state — 24A446 (iOS 27.0.1) vs 24B5099f (iOS 27.2)
 
-**Status:** hardware-input-derived results for BYPASS_DESIGN.md §10 steps 1–2,
+**Status:** hardware-input-derived results for docs/design/BYPASS_DESIGN.md §10 steps 1–2,
 which resolve design forks §2.1 and §2.2. All claims below are **[O]** unless
 marked otherwise; they derive from parsing the *boot* DeviceTrees contained in
 `vuln-27.0.1.ipsw` (24A446) and `iPhone14,6_27.2_24B5099f_Restore.ipsw`
@@ -35,7 +35,7 @@ In the 24B5099f boot DeviceTree, the properties
 - `gmmu-tlbi-verification-bit = 0x10 (16)`
 
 exist on exactly **one** node: the GPU node (`compatible = gpu,t8110`,
-node name `xgs`). No other node in the tree carries `verify-gmmu-tlbis-at-sync`.
+node name `sgx`, path `/device-tree/arm-io/sgx`). No other node in the tree carries `verify-gmmu-tlbis-at-sync`.
 These are also the **only** three property names that exist in 24B5099f and not
 in 24A446 (over 1567 vs 1569 distinct property names).
 

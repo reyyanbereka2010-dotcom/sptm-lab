@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4: the IODARTClient selector surface.
+"""docs/design/BYPASS_DESIGN.md §10 step 4: the IODARTClient selector surface.
 
 Locates com.apple.driver.IODARTFamily in the decompressed 24A446
 kernelcache and enumerates, [O], from its bytes only:

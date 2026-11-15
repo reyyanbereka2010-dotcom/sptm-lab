@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (d), phase 4: resolve IODARTFamily auth stubs.
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (d), phase 4: resolve IODARTFamily auth stubs.
 
 The __TEXT_EXEC code calls across kext boundaries through an arm64e
 authentication-stub table (adrp x17, <ptr>; ldr x16, [x17]; braa x16, x17).
@@ -9,7 +9,10 @@ the slot is a chained fixup naming the callee.
 Usage: dart_mapper_client_stubs.py <kernel.decompressed> <stubcode>...
 """
 import json
+import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all
 
 import capstone  # noqa: E402
 
@@ -37,7 +40,7 @@ def slot_of(stub):
     raw = data[off: off + 16]
     regs = {}
     slot = None
-    for insn in md.disasm(raw, stub):
+    for insn in disasm_all(md, raw, stub):
         if insn.mnemonic == "adrp" and len(insn.operands) == 2:
             imm = insn.operands[1].imm
             if imm < 0:  # capstone may sign-extend top-bit-set page addresses

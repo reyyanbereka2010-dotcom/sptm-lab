@@ -1,0 +1,476 @@
+TOOLING FIXES - full recheck, 2026-11-09 (final)
+==================================================
+
+Scope
+  Offline analysis tooling: lab/ (parsers, DeviceTree verifier, string reader,
+  kernelcache tools under lab/kc/, the test battery) plus root-level offline
+  tests. Device-side code was NOT behaviour-reviewed or fixed:
+  sptm_jb.py, sptm_payload.py, sptm_tweak.py, sptm_core.py, exploit_core.py,
+  JBApp/, the device drivers and campaign scripts (run_*root*, run_*hunt*,
+  run_kern_hunt_forever.sh, run_imf*, run_ipc*, chain_run.py, core_device_*.py,
+  dvt_launch.py, and other scripts that talk to a device). They were
+  compile-checked only.
+
+Method
+  1. Compile check: 231 Python files via compile() (no pycache written);
+     25 shell scripts in lab/, each checked with the interpreter its shebang names.
+  2. Static sweep for bug classes: absolute paths, bare except, shell=True,
+     missing or stale inputs, argv indexing without a usage check, and
+     third-party APIs that do not match the installed version.
+  3. Behaviour: offline tools that do not write output were run from an
+     unrelated directory under ~/pwnenv/bin/python; the kext-name tools were
+     run to completion and checked for tracebacks.
+  4. Full battery: lab/run_lab.sh, exit 0 after the final change.
+
+Evidence labels: [O] reproduced on a file on disk; [I] inferred from code or
+not reproduced.
+
+-------------------------------------------------------------------------------
+FIXED AND VERIFIED
+-------------------------------------------------------------------------------
+
+F1 [O] lab/sptm_strings.py - zerofill sections decoded as strings
+   Zerofill sections have file offset 0, so the Mach-O header was printed as a
+   string and the tool crashed (UnicodeDecodeError). Now reported as
+   "zerofill (no file bytes)". Regression test: lab/test_sptm_strings.py.
+
+F2 [O] lab/sptm_strings.py - unbounded NUL search and strict decode
+   buf.index() raised ValueError with no NUL; .decode() crashed on non-UTF-8.
+   Now find() with "unterminated" / "past EOF" messages; backslashreplace.
+
+F3 [O] lab/parse_devicetree.py - target filter missed the GPU node in some builds
+   decode_value turns the 4-byte node name "sgx" into an int, so
+   str(props["name"]) became "{'u32': ...}" and the name test failed. Measured
+   effect: /device-tree/arm-io/sgx was missed in 27.0.1 and 27.3 and caught in
+   27.2 only through its verify-gmmu-tlbis-at-sync property. No DART node
+   changed status (19 dart-* nodes under old and new logic). Each node now has
+   a raw "__name" used by is_target(); props["name"] keeps its decoded shape.
+
+F4 [O] lab/dt_verify.py - cwd dependence
+   Relative lab/dt/ paths only worked from the repo root. Now resolved from
+   __file__, and names come from __name. Also: an 8-byte reg decodes to a dict
+   and reg0() now handles it; [I] no DART node in these trees has one.
+
+F5 [O] lab/dt/{27.0.1,27.2,27.3}/dtree.dtree.json regenerated from dtree.raw
+   with the fixed parser (they now carry __name). Verified: 19 dart-* nodes per
+   build; verify-gmmu-tlbis-at-sync only on sgx in 27.2.
+   Note: lab/dt/27.2/dtree.dtree.json was already modified in git before this
+   session.
+
+F6 [O] Hardcoded absolute /Users/USER/... paths in offline tools
+   Replaced with paths derived from __file__. Files:
+     lab/vt_fuzz_gen.py, lab/kc/bl_callers.py, lab/kc/blrefs.py,
+     lab/kc/check_kfuzz_narg.py, lab/kc/compressor_enum.py (+ missing import os),
+     results/kernel_read/tools/analyze_reads.py
+   and 27 lab/kc/ tools:
+     lab/kc/copyin_dst.py
+     lab/kc/decode_kfuzz_journal.py
+     lab/kc/disasm.py
+     lab/kc/extract_table.py
+     lab/kc/fn_band_diff.py
+     lab/kc/fn_strings.py
+     lab/kc/fnmap.py
+     lab/kc/gen_machtrap_kfuzz.py
+     lab/kc/gen_syscall_kfuzz.py
+     lab/kc/idxstore_triage.py
+     lab/kc/ioctl_audit.py
+     lab/kc/labelmap.py
+     lab/kc/lzfse_callers.py
+     lab/kc/lzfse_diff.py
+     lab/kc/lzfse_dispatch2.py
+     lab/kc/lzfse_dispatch_check.py
+     lab/kc/lzfse_strings.py
+     lab/kc/probe_refs.py
+     lab/kc/probe_types.py
+     lab/kc/sect_id.py
+     lab/kc/syscall_surface.py
+     lab/kc/sysctl_audit.py
+     lab/kc/table_dump.py
+     lab/kc/uc_flow_audit.py
+     lab/kc/uc_size_audit.py
+     lab/kc/vamap.py
+     lab/kc/xrefs.py
+   Each of the 27 lab/kc/ tools gets one anchor line, _REPO = dirname x3 of
+   abspath(__file__), placed before the first real import. The anchor is a
+   top-level assignment in every file (checked with ast).
+   Total: 33 files.
+
+F6b [O] test_dapf_parity.py - cwd-relative fixture paths (not absolute)
+   Now anchored to the file's own directory. Passes from the repo root and from
+   an unrelated directory.
+
+F7 [O] lab/kc/kext_func_diff.py - short kext names failed, then a second bug
+   Short names (e.g. "AppleFSCompressionTypeZlib") never matched the kernel's
+   bundle id ("com.apple.AppleFSCompression.AppleFSCompressionTypeZlib"), so
+   kext_sections raised "kext not found".
+   Adding name resolution (_resolve_kext_name: exact match, else a unique last
+   component, else a unique substring; ambiguous names raise) revealed a second
+   bug that had been hiding behind the first:
+   - kext_sections returned 6-tuples (kext, seg, sect, f0, f1, va), built from
+     uc_paths, which cannot report segment names (segname was None).
+   - 17 files unpack sections as 5-tuples (seg, sect, va, size, file_off), and
+     probe_refs.text_sec filters on seg == "__TEXT_EXEC", which the None
+     segname silently defeated.
+   The module was internally consistent on 6-tuples, but no consumer used that
+   shape. Fix: kext_sections now returns kcfileset's segment-aware 5-tuples
+   (seg, sect, va, size, file_off). get_section prefers an exact segment match,
+   then falls back to name-only (the old behaviour). _fold updated to match.
+   Verified:
+   - all 3,008 sections in all 256 kexts match uc_paths on VA, size, file offset
+     and name;
+   - get_section returns the same VA and bytes as the old behaviour for __text,
+     __cstring and __const, and falls back when the segment is absent;
+   - the eight kext-name tools (extract_table, lzfse_callers, lzfse_dispatch2,
+     lzfse_dispatch_check, lzfse_strings, sect_id, table_dump, compressor_enum)
+     now exit 0 with no traceback; func_dump.py exits 2 with a usage error.
+
+F8 [O] capstone 5 API - mem.scale does not exist (AttributeError)
+   capstone 5 (pwnenv: pip reports 5.0.9; capstone.__version__ reports 5.0.7)
+   memory operands have base, index, disp only. The index shift
+   is on the operand (o.shift.value). lab/kc/kext_func_diff.py canon_insns and
+   lab/kc/kext_pair_view.py both read o.mem.scale, so any indexed addressing
+   mode crashed them. Fixed in both. Verified: canon_insns runs over all 59
+   functions of the __text section and the whole section; an indexed operand
+   now formats as "[x11+x16*8]".
+
+F9 [O] Five tools crashed with IndexError when run with no arguments
+   lab/kc/disasm.py, fnmap.py, labelmap.py, xrefs.py, blrefs.py. Each now
+   prints a usage line and exits. Verified.
+
+F10 [O] lab/run_lab.sh - the new regression test was not in the battery
+   lab/test_sptm_strings.py added to step 4; header comment updated.
+
+F11 [O] Regression I introduced, caught and fixed before finishing
+   The F6 anchor insertion matched a prose line inside lab/kc/uc_size_audit.py's
+   docstring, so _REPO was never defined and the tool raised NameError. Moved
+   the anchor to real code; the docstring is unchanged. An AST check confirmed
+   every edited file defines _REPO at module level.
+
+F12 [O] Wrong node name "xgs" corrected to "sgx"
+   The GPU node's raw name bytes are "sgx\0" (no "xgs" anywhere in the blob).
+   Corrected in: lab/parse_devicetree.py (the "xgs" entry added to is_target
+   removed), reports/DT_knob_state_24A446_vs_24B5099f.md (pre-existing report),
+   TOOLING_AUDIT_2026-11-09.md and this file.
+
+F13 [O] method_table.py and handler_scan.py - a short kext name gave a SILENT zero
+   method_table compared region names (full bundle ids) with the raw argument,
+   so "AppleJPEGDriver" matched nothing and printed "tables found: 0", although
+   the table at 0xfffffff007e2f7f8 is real. handler_scan had the same pattern
+   and printed "0 handlers" for an unknown --kext. Both now resolve the name
+   once. handler_scan exits with "kext not in triage file" for an unknown name.
+   Verified: method_table short name = full name = 1 table, 10 entries;
+   unknown name -> "no fileset entry matching"; handler_scan short = full output;
+   unknown -> exit with message.
+
+F14 [O] Module-name collision: which kext_func_diff a tool gets depended on import order
+   lab/kc tools import the kc copy; method_table imports kext_callers first, and
+   kext_callers loads the ROOT copy, so method_table was running the root copy's
+   kext_sections (first-substring match). My earlier F7 notes said method_table
+   used the kc copy; that was wrong.
+   Fix: the resolver and KextNotFound now live in lab/kext_names.py (no
+   dependencies, no copies). Both copies import from it. The root copy's
+   kext_sections now uses exact/unique matching instead of the first substring
+   hit. Verified: root copy short and full names return the same 14 sections.
+   method_table and handler_scan import the resolver from kext_names, so import
+   order no longer matters for it.
+
+F15 [O] CLAUDE.md line 65 - project rule updated to match the installed environment
+   Was: "Lab tools are Python 3 stdlib-only by design — no pip installs."
+   Now: stdlib-only, with one exception: tools that use capstone or numpy run
+   under ~/pwnenv/bin/python, installed with ~/pwnenv/bin/pip; never into the
+   system python3; lab/run_lab.sh needs only the stdlib.
+   This was the only occurrence of the rule in the repo (checked with grep).
+
+-------------------------------------------------------------------------------
+CORRECTED CLAIMS (earlier drafts of these reports said these things; they were wrong)
+-------------------------------------------------------------------------------
+  - "F7: the eight kext-name tools are fixed" - was wrong until the second bug
+    above was fixed.
+  - "method_table uses the kc copy of kext_func_diff" - it used the root copy
+    (import order, F14). Its zero result for a short name was a silent failure (F13).
+  - "numpy tools need numpy and it is missing" - resolved: installed into pwnenv (O2).
+  - "The GPU node xgs was not matched" - wrong name; the node is sgx, and the
+    impact is limited to 27.0.1 and 27.3 (F3).
+  - "dt_verify DART names / 8-byte reg produced false negatives" - not observed
+    on these trees (F4 is now [I] for those two points).
+  - "87 files import capstone" - 86 at module level.
+  - "26 shell scripts" - 25.
+  - "test_dapf_parity is an absolute path" - it was cwd-relative (F6b).
+  - "N5: open() without a with-block" - removed from the open list; it is a style
+    point, not a bug.
+
+-------------------------------------------------------------------------------
+VERIFICATION (final state)
+-------------------------------------------------------------------------------
+  - lab/run_lab.sh: exit 0; 7 steps; includes test_sptm_strings (2 OK),
+    test_parser_robustness (17 OK), test_dapf_parity (OK).
+  - Python: 231 files compile, 0 errors. Shell: 25 scripts, 0 syntax errors.
+  - results/sptm-toctou-results.json: unchanged against HEAD after the battery.
+  - Kext tools: see F7 and F8.
+  - No file deleted. The generated __pycache__ directories are gitignored and
+    were left in place.
+
+-------------------------------------------------------------------------------
+OPEN: NEEDS A DECISION
+-------------------------------------------------------------------------------
+  O1 [O] capstone - DECIDED and applied: capstone tools run under
+     ~/pwnenv/bin/python. 86 files import capstone at module level (85 offline by
+     the keyword split; the rest are device-side). The battery does not need it.
+
+  O2 [O] numpy - RESOLVED 2026-11-09 by user go-ahead: installed into pwnenv
+     with ~/pwnenv/bin/pip (numpy 2.5.4, Python 3.15.2). The five module-level
+     importers now import: entitlement_table, kctriage, reach, vtable_of,
+     wsA_indirect. Four function-level importers: method_table, uc_paths (search
+     helper), vamap, kext_callers.
+     Verified against real inputs (read-only tools, pwnenv):
+       method_table AppleJPEGDriver (full bundle id)   -> table @ 0xfffffff007e2f7f8,
+         10 entries; selector shapes match reports/jpeg_userclient_audit_24A446.md
+       vtable_of 0xfffffff008c72350 -> rc 0 (0 data pointer references)
+       reach 0xfffffff009c63c90     -> "NO branch callers", matching
+         reports/iosurface_27.2_state_flag_1day.md:155
+       kext_callers 0xfffffff009c5c1c0 -> rc 0, call site and function reported
+       vamap 0xfffffff007e2f7f8     -> segment and file offset reported
+       entitlement_table "com.apple.applejpegdriver.poweron" -> string found,
+         0 entries. [I] True negative: no pointer in the JPEG kext decodes to the
+         string, so it does not reference the table.
+     NOT run: kctriage.py and wsA_indirect.py (they write output files; they are
+     import-verified only by the package install).
+     Project rule: CLAUDE.md line 65 updated (see F15).
+
+  O3 [O] Two kext_func_diff modules with the same name - PARTLY FIXED (F14).
+     lab/kext_func_diff.py (root) and lab/kc/kext_func_diff.py still implement
+     the same API differently: get_section on the root copy requires an exact
+     segment match and returns (None, b""); on the kc copy it prefers the segment
+     and falls back, and returns (0, b""). Which copy a tool gets depends on
+     import order (see F14). Not merged: that would change the import graph.
+
+  O4 [O] Device-side scripts still hardcode absolute paths:
+     lab/core_device_files.py, lab/core_device_spawn.py, lab/dvt_launch.py
+     (a legacy Python 3.9 site-packages path). Device-side, left alone.
+
+  O5 [I] Tools with relative data paths (for example "lab/kc/kernel-24A446...")
+     run only from the repo root. That is the documented convention (commands
+     run from the root), so it was not churned.
+
+  O6 [O] Ten tools write output and were NOT executed, to protect results/ and
+     the app source tree. They were compile-checked only; their path fix (F6) is
+     verified by reading. Writers: gen_machtrap_kfuzz, gen_syscall_kfuzz,
+     ioctl_audit, lzfse_diff, probe_refs, probe_types, syscall_surface,
+     sysctl_audit, bl_callers, vt_fuzz_gen.
+
+  O7 [I] lab/dart_inventory.py:10 falls back to compatible when name is
+     non-string; lab/dt_debug.py:36 prints props["name"] for display. No effect
+     observed on these trees.
+
+  O8 [O] CLAUDE.md line 85 still says the GPU node is "xgs". That is the
+     project's own file. It was not edited here; it should read "sgx".
+
+  O9 [O] results/tooling_audit_2026-11-09.md is untracked and was not created by
+     this session (modified 16:48, during the session). It was not touched. It
+     may overlap with this audit; reconcile it or delete it if it is stale.
+
+-------------------------------------------------------------------------------
+CRITICAL: silent wrong results (review 2026-11-09) - C1-C3 FIXED
+-------------------------------------------------------------------------------
+  C1 [O] FIXED: capstone whole-section decoding stopped at the first undecodable word
+     Before: Cs.disasm over a section yielded instructions only up to the first word
+     it could not decode. Measured across the kernel (257 __text sections,
+     10,708,343 words): the old decoder saw 68.4% of words and 75.4% of adrp
+     instructions (147,601 adrp instructions never seen). 21 sections truncated.
+     Fix: lab/arm64_sweep.py disasm_all(md, code, addr, count) skips undecodable
+     words and resumes. Now: 100% of decodable words and 100% of raw adrp
+     encodings. Self-test: ~/pwnenv/bin/python lab/arm64_sweep.py (needs capstone,
+     so it is not in the stdlib-only battery).
+     Routed: 74 offline files, 83 call sites. Not changed:
+     lab/dsc_disasm.py (device-side by keyword classification; still uses
+     md.disasm and so still has C1).
+
+  C2 [O] FIXED: capstone 5 returns the adrp page as a signed 64-bit value
+     Fixed in 8 places. Four were already masked in the working copy when this step
+     started (lab/kc/adrp_refs.py, assert_sites.py, func_dump.py, method_table.py,
+     xref_scan.py; HEAD has them unmasked). I did not write those four edits and
+     cannot tell from here who did; I checked each one and they are correct.
+     Fixed here: lab/dart_mapper_client_disasm.py (page stored unmasked, so the
+     cstring lookup used a negative address) and lab/kc/jpeg_shim_disasm.py (page
+     masked to 36 bits then shifted, which corrupted every annotated target).
+     Already correct: lab/dart_class_hierarchy.py, probe_types.py, uc_paths.py,
+     sptm_ref.py (masked); lab/dart_mapper_client_stubs.py (sign corrected);
+     lab/kc/vamap.py (bit-level).
+
+  C3 [O] FIXED: method_table --require-ref accepts real tables
+     JPEG kext: before 0 tables (refset 4,650); after 1 table at 0xfffffff007e2f7f8,
+     10 entries, same as default mode (refset 5,709).
+     Sandbox kext (com.apple.security.sandbox): 0 tables under --require-ref (refset
+     41,750). The 3-entry table at 0xfffffff0080e70f8 has no adrp+add references
+     (raw scan). Correction: the citation in results/sandbox_registration_lead_
+     2026-11-08.md:40 ("reference-checked method_table.py reports tables found: 0")
+     now reproduces with the fixed tool. My earlier note that it was invalid was
+     wrong about the number; the old tool could not have shown anything else.
+
+  CORRECTION (my own raw scan, not a tool bug)
+     A raw encoding scan I wrote for validation reported 2 references to the
+     entitlement string com.apple.applejpegdriver.poweron. It was wrong: the first
+     adrp (0xfffffff008c7b08c) pairs with "add #0xc95", a different string. The scan
+     took a later "add #0xcae" that belonged to the adrp at 0xfffffff008c7b0ec,
+     because it did not stop at a call that overwrites x1. The correct count is 1
+     reference, at 0xfffffff008c7b0f0 (function 0xfffffff008c7b0b4). adrp_refs and
+     xref_scan both report exactly that.
+
+  RE-RUNS (in a scratch copy; stored results NOT overwritten)
+     lab/kc/jpeg_selector_map.py -> results/jpeg_selector_map_24A446.txt: identical (0 diff lines)
+     lab/kc/ane_selector_map.py  -> results/ane_selector_map_24A446.txt:  identical (0 diff lines)
+     lab/kc/export_iosurface_table_a.py -> results/iosurface_table_a_24A446.json: identical
+     Those scans use short windows the truncation did not reach, so their stored
+     evidence stands.
+     Battery (lab/run_lab.sh): exit 0, 7 steps. Sim results unchanged vs HEAD.
+
+  HIGH: H1 FIXED
+  H1 [O] lab/kc/funcstarts.py kext_entry: substring fallback picked silently
+     Before: "AVE" matched 3 kexts (com.apple.driver.AppleAVE2, ExclavesAudioKext,
+     IOSlaveProcessor) and the first hit was used with no warning.
+     Status on arrival: the working copy already called the shared resolver
+     (lab/kext_names.py). I did not make that change; the file was modified outside
+     this step while it ran. Its docstring still described the old fallback, so I
+     corrected it.
+     Verified on the kernelcache: exact names win over prefixes
+     (IOMobileGraphicsFamily vs -DCP); unique partial names resolve; 'AVE' raises
+     KextNotFound; an unknown name returns None.
+     Same first-hit pattern in 3 more places, now fixed and verified ('AVE' raises):
+       lab/dart_class_hierarchy.py, lab/dart_mapper_client_surface.py,
+       lab/dart_kext_analyze.py (CLI main).
+     Caller check: 46 files import funcstarts. Of 389 kext-like string
+     literals in them, 6 resolved differently under the new rule. Five are English
+     words that no caller passes as a kext name. "RTBuddy" used to resolve to
+     com.apple.AGXFirmwareKextG14PRTBuddy and now resolves to com.apple.driver.RTBuddy
+     (exact last component). Its only kext-name caller, lab/kc/uc_mem_surface.py:78,
+     already uses the full name.
+     Not enumerated: names held in variables (K.name, triage JSON). Triage files
+     store full bundle ids, so they resolve exactly.
+     Checked, no change needed: uc_paths.kext_regions kext_filter is a deliberate
+     multi-match include filter, and no caller in the repo passes it a partial name.
+
+  MEDIUM / LOW (status after the 2026-11-09 goal pass)
+  M1 FIXED [O]: results/macho-metadata.json had 14 section records inside "segments".
+     Regenerated from the real inputs (sptm_27.0.1.bin, sptm_27.2.bin, present in the
+     repo root). Real segments: identical values. Section records: identical values,
+     now under "sections". The only other change is the markdown timestamp. Originals
+     kept in results/_stale/.
+  M2 VERIFIED [O]: root lab/kext_func_diff.py get_section falls back to name-only.
+     Verified on the kernelcache: __KLD.__text (5,732 bytes) found; __TEXT_EXEC text
+     found; a missing segment falls back. This fix was already in the working copy
+     when checked; it was not written in this pass.
+  M3 VERIFIED [O]: kext_callers.build_scan now maps VAs per section. Its index agrees
+     with the CLI on the same callers (2 callers for 0xfffffff009c5c1c0). This was
+     already in the working copy when checked.
+
+  dsc_disasm.py: was keyword-classified as device-side, but it reads only local files
+     (IPSW-extracted CoreGraphics) and runs otool. It is offline, so it is routed
+     through disasm_all like the rest (C1).
+
+  method_table default mode: shape-only tables were reported with no flag. Now every
+     table carries [referenced] or [SHAPE-ONLY: ...], and the summary counts
+     shape-only tables. Sandbox kext: the 3-entry table at 0xfffffff0080e70f8 is
+     reported as SHAPE-ONLY in default mode and rejected by --require-ref. JPEG kext:
+     the real table is [referenced] in both modes.
+
+  DEVICE RECHECK (read-only, MiPhone, 24A446): see results/miphone_recheck_2026-11-09/SUMMARY.md
+     - lab/install_spby.sh: BUILD SUCCEEDED; launched with -startHelper only.
+     - IORegistry dart-*: 18, identical to stored; dart-rsm is in the DT only.
+     - probe and probe -types: all shared services identical to stored (8/8 types).
+     - Stored evidence had WRONG class names: AppleANE and AppleISP reported "no
+       instance" (false negatives about existence). Correct: H11ANEIn and AppleH13CamIn,
+       both Unsupported on all 8 types. AppleUSB20XHCILightningP is not a class;
+       AppleT8101USB20XHCILightningPort is Unsupported on all 8 types, as stored.
+       RESOLVED (see GOAL PASS 2): the stored line is the 24-character display
+       truncation of AppleUSB20XHCILightningPort, not a different class.
+     - NOT RUN, by decision: race, DMA, madvprobe and formation modes, pref, JPEG
+       selector calls (s1, s3, s8, s9), stage C/D/E, kernel writes, decmpfs, AVE.
+       Those change kernel or driver state. They need a separately named go-ahead.
+     - Limit: the campaign verdicts (race classification, madvprobe reclaim column,
+       pref tag counts) were not rerun. "No false negatives or positives" is verified
+       for the offline tooling and for the reachability, existence and inventory
+       checks, not for those verdicts.
+
+-------------------------------------------------------------------------------
+GOAL STATUS (2026-11-09): NOT MET
+-------------------------------------------------------------------------------
+  Blocker 1: campaign verdict reruns (race classification, madvprobe reclaim column,
+     pref tag counts) need a named campaign and stop condition. Not run. A blanket
+     "full auth" does not name one, and these runs change kernel state on the phone.
+  Blocker 2: "no false negatives or positives" cannot be proven by testing. Each defect
+     class found in this review is fixed and covered by a check. No absence claim is made.
+  Done: offline defects from the review are fixed (battery exit 0; sim evidence
+     unchanged). Read-only device checks were rerun and match the stored evidence. The
+     three stored discrepancies are explained: AppleANE and AppleISP (wrong class names),
+     AppleUSB20XHCILightningP (display truncation). The rebuilt SPBY Helper is on the
+     phone with campaign code present; it is not run unless invoked.
+
+-------------------------------------------------------------------------------
+GOAL PASS 2 (2026-11-09): false negatives and positives, offline and device
+-------------------------------------------------------------------------------
+  G1 RESOLVED [O] stored discrepancy AppleUSB20XHCILightningP
+     The 2026-10-26 line is AppleUSB20XHCILightningPort cut to 24 characters by the
+     probe's display padding (JBApp/SSHServer.swift). The matched instance is real.
+     My rerun used the truncated string and failed to match. Fixed the padding,
+     rebuilt and reinstalled (lab/install_spby.sh, BUILD SUCCEEDED), verified on the
+     device: full names print; both full names match the same port instance and
+     return Unsupported on all eight types. Note beside the stored file:
+     results/probe_typesweep_2026-10-26.NOTE.md.
+
+  G2 FIXED [O] O3 consolidated: one kext_func_diff implementation
+     lab/kext_func_diff.py (the CLI) now loads lab/kc/kext_func_diff.py by path and
+     delegates kext_sections, get_section, split_functions and canon_insns to it. The
+     two copies can no longer disagree. Before, the CLI and lab/decmpfs_kext/diff_kext.py
+     used an adrp-folding canon_insns; the lab/kc tools used another. Cross-tool
+     comparisons could differ. diff_kext's instruction strings now use the lab/kc form.
+     Verdicts are unchanged in the self-diff; any saved diff_kext output from before
+     this change uses the older form.
+
+  G3 FIXED [O] kext_sections returned a count where callers expect a name
+     lab/kc/kext_func_diff.py kext_sections returned (count, ...). Consumers that
+     print the first element showed a number: compressor_enum printed "== tag: 12";
+     diff_kext printed "old entry 12". It now returns the resolved bundle id.
+     Verified: compressor_enum prints com.apple.AppleFSCompression.AppleFSCompressionTypeZlib.
+     Also added cstrings to the lab/kc copy (the root CLI had it; the lab/kc copy lacked it).
+
+  G4 FIXED [O] False negatives: code references (adrp+add) were not counted
+     kext_callers --refs and reach --refs counted only data pointers. A function
+     whose address is loaded in code was reported as "0 pointer references".
+     Added code_refs_adrp_add to lab/kext_callers.py (raw encoding scan, then a
+     capstone check that rejects a candidate if a branch or a write to the register
+     comes first). Verified on the kernelcache:
+       entitlement string 0xfffffff007517cae -> 1 code ref (0xfffffff008c7b0ec / add 0xfffffff008c7b0f0)
+       JPEG table   0xfffffff007e2f7f8       -> 1 code ref (adrp 0xfffffff008c7b7c4 / add 0xfffffff008c7b7c8)
+       reach fn     0xfffffff009c63c90       -> 0 code refs (unchanged)
+     The register check removed a false candidate (adrp 0xfffffff008c7b08c) that a
+     plain window scan credits to a later add.
+
+  G5 FIXED [O] reach --refs printed nothing for an unreferenced function
+     With --refs, a function with no branch callers and no data refs hit a `continue`
+     before any output. It now prints an explicit "NO branch callers, NO data refs, NO
+     code refs" line, and reports code references too.
+
+  G6 DOCUMENTED [O] entitlement_table zero result
+     The tool finds tables whose entries carry an entitlement pointer. The JPEG table's
+     entries carry none (the pointer field is 0), so "entries found: 0" for the poweron
+     string is a limit of the method, not a missed table. The tool now says so when it
+     finds nothing.
+
+  G7 DEVICE RECHECK, complete for the read-only checks
+     IORegistry (18 dart-* nodes, identical), probe, probe -types on all types for the
+     stored services (8/8 identical for each shared service), and the full-name probes.
+     Not run: race, DMA, madvprobe and formation modes, pref, JPEG selector calls,
+     stage C/D/E, kernel writes, decmpfs, AVE. Campaign verdicts are not rechecked.
+
+-------------------------------------------------------------------------------
+FALSE POSITIVES CHECKED AND CLEARED
+-------------------------------------------------------------------------------
+  - "run_root_ladder.sh line 8 syntax error": sh -n rejects bash process
+    substitution. The script's shebang is #!/bin/bash, and bash -n passes.
+  - "19 dart-* nodes vs 18 documented": the device tree has 19 (dart-rsm is
+    included; the knobs files and deep-diff summaries record it). The 18 figure
+    is the live IORegistry dump, which omits dart-rsm.
+  - "kext not found" for short names: a name-resolution gap (F7), not a missing
+    kext.
+  - "Compression" resolves to com.apple.kec.Compression: a unique last-component
+    match, so the rule works as designed.

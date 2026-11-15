@@ -1,0 +1,50 @@
+SPBY Helper probe catalog
+
+The app generates the same report on-device as Documents/spby_probe_catalog.txt.
+Device identity is collected at runtime; no iPhone model is hardcoded for the UI.
+All probes are bounded diagnostics. A successful call is not proof of kernel read/write.
+
+[Identity]
+ID                 id
+UNAME              uname -a
+Entitlements       ent
+Self-test          selftest
+KRW gates          krwprep status
+UID 0              uid0
+
+[IOKit and drivers]
+IOKit              probe
+Service scan       svcscan
+Registry           reg
+IOSurface          iospin 0 15 5
+Surface hunt       surfhunt
+Scaler             scalerfuzz
+CLCD               clcdfuzz
+JPEG               jpeg
+DCP wire           probe -dcpwire
+Surface ext        probe -surfoext
+
+[ANE and media]
+ANE                anefuzz
+ANE map            anemap
+ANE types          anetype
+ANE async          aneasync
+ANE call           anecall
+IMF                imffuzz
+IMF setup          imfbringup
+AVE                ave
+QuickLook          qltest
+CoreMedia          cmsweep
+
+[Race and leak observations]
+IPC race           ipcfuzz 10000 4
+IPC long           ipclong 2 10000 4
+NECP               necpfuzz
+IMF race           imfrace 32
+IMF 112459         imfrace5 32
+IMF bridge         imfrace5b 32
+decmpfs            decmpfs
+FD leak            fdleak
+Chain              chain quick-noheic
+Five-track         fivetrack
+Shading            112611

@@ -15,7 +15,7 @@ DMA/IOMMU mechanism.** The closest component is the generic "Kernel"
 bucket. Finding: the 27.0.1→27.2 hardening this lab reverse-engineered
 (`iommu_read_refcnt` gate, `verify-gmmu-tlbis-at-sync` TLBI verification,
 `uat_dekker_gate_lock`, `VIOLATION_T8110_DART_UNGANG_GAPF_RACE` — see
-`FINDINGS_27.0.1_to_27.2.md`) is **most plausibly uncredited** in the
+`docs/analysis/FINDINGS_27.0.1_to_27.2.md`) is **most plausibly uncredited** in the
 advisory.
 
 Generic "Kernel" CVEs were screened for a plausible match; none is a

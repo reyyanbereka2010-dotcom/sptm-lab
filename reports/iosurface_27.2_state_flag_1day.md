@@ -157,7 +157,7 @@ Result:
 **`IOSurfaceRootUserClient` is the user client an app obtains from the IOSurface
 service**, so both changed methods sit on the app-reachable IOKit surface rather
 than on a device-only path [I]. That is a materially different reachability
-profile from the SPTM/DART route in `BYPASS_DESIGN.md`, which needs a DMA client
+profile from the SPTM/DART route in `docs/design/BYPASS_DESIGN.md`, which needs a DMA client
 and a physical-address leak before it can do anything.
 
 Translation-unit ordering corroborates the class attribution: the 27 constructor

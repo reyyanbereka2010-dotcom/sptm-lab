@@ -82,7 +82,7 @@ builds. Used against `lab/kc/kernel-24A446.decompressed` (27.0.1) vs
 Diff artifacts: `lab/tmp_work/*_insn_diff.txt` (instruction-granularity,
 context-annotated). Caveats: candidate regions are *candidates* — without
 symbolized disassembly (Ghidra headless, as used for SPTM in
-`FINDINGS_27.0.1_to_27.2.md`) the fixes cannot yet be attributed to named
+`docs/analysis/FINDINGS_27.0.1_to_27.2.md`) the fixes cannot yet be attributed to named
 functions, and none should be reported as such. Beta-vs-beta noise
 (data-section relayout, stub shifts) is visible in all four diffs and was
 the main cost of the instruction-level pass.

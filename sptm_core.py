@@ -2,7 +2,7 @@
 """
 sptm_core.py — the operational exploit core (SPTM/DART retype race).
 
-Implements BYPASS_DESIGN.md §3.2, §4A-§4D and §6 for iPhone SE 3 (A15,
+Implements docs/design/BYPASS_DESIGN.md §3.2, §4A-§4D and §6 for iPhone SE 3 (A15,
 t8110, iOS 27.0.1 / 24A446, SPTM-820.0.22):
 
   §4A  mapping acquisition  — allocate canary buffer B, bind it so a DART

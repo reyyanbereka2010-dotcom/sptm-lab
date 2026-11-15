@@ -25,9 +25,45 @@ DMA transaction.
 This repository includes static analysis, synthetic timing models, reviewer
 tools, and a separate iOS helper application with device-facing diagnostic and
 experimental code. The presence of that app is **not** evidence of a working
-SPTM bypass: the recorded on-device campaigns found no hit, and no end-to-end
+SPTM bypass (device): **not operational without kernel read/write** — see
+`docs/OPERATIONAL_TRUTH.md` and `results/SPTM_PATH_REQUIRES_KERN_RW.md`. Structured device sessions: `docs/NEXT_DEVICE_SESSION.md` / `lab/run_next_experiments.sh`. On-device campaigns found no hit, and no end-to-end
 kernel read/write primitive or root escalation is demonstrated. Consult
-`BYPASS_DESIGN.md` and the dated evidence in `results/` for scope and status.
+`docs/design/BYPASS_DESIGN.md` and the dated evidence in `results/` for scope and status.
+
+## Kernel read/write track — status
+
+A parallel track pursued kernel read/write on the iPhone14,6 test unit
+(iOS 27.0.1 / 24A446) with the aim of patching `ucred`. Status as of **2026-11-06**:
+
+* **No kernel read/write was obtained.** No device session produced a root
+  escalation or a credential patch, and none is demonstrated anywhere in this
+  package.
+* The active vector is **CVE-2026-112507** (`ipc_port_request` OOB write):
+  consumer-side OOB confirmed **[O]** (bounds checks added in 27.2 prove the
+  missing check on 24A446); two producer candidates are under test.
+* **`ipc1race` oracle harness built and running [O]** (`JBApp/IpcRace1.swift`):
+  concurrent grow-trigger / notify-cancel / SEND_NOTIFY / alloc-churn workers.
+  Three defects fixed this session: port-space leak (`prev2` SEND_ONCE never
+  deallocated — caused `EXC_RESOURCE PORT_SPACE` after ~60 s); Worker 1 burst
+  sizing (measured actual IPC entry table headroom via `mach_port_space_basic_info`
+  — table is 256 slots / ~179 in-use at app launch; prior static burst of 2048
+  never reached capacity because auto-grow is transparent); Worker 3 SEND_NOTIFY
+  path blocked by `MACH_SEND_INVALID_DEST` (fixed via `mach_port_insert_right`
+  before the fill+arm send sequence).
+* **Race result to date [O]**: 90 s × 6 threads → ~2.4 M cancel calls, ~69 K grow
+  bursts. `survived=yes` on every run — no kernel panic / `brk` abort observed.
+  The grow race window may be very tight, or the copy may in practice run with the
+  space lock held; binary verification of the lock discipline in
+  `ipc_entry_grow_table` on 24A446 is the next step before further campaign time
+  is invested.
+* **`portcount` diagnostic added [O]**: shell command reports live
+  `iis_table_size` / `iis_table_inuse` / headroom / burst_needed via
+  `mach_port_space_basic_info` — usable from uid=501.
+* `mach_port_allocate_name` **unavailable on iOS 27 from uid=501 [O]**: all
+  calls fail (KERN_FAILURE / KERN_NAME_EXISTS / KERN_UREFS_OVERFLOW); Worker 1
+  redesigned around anonymous alloc bursts.
+* **Escalation chain not started**: OOB write → controlled target → arbitrary
+  kernel r/w is a separate unsolved problem downstream of the race trigger.
 
 ## Attached inputs and provenance
 
@@ -48,8 +84,15 @@ The `.bin` files identify themselves as 64-bit Mach-O executables.  The
 
 ```text
 README.md                         this document
-METHODOLOGY.md                    threat model, provenance, and limitations
-ghidra/ExportSPTMFunctions.java  headless Ghidra function/call-graph exporter
+STATUS.md                         append-only session log (one-page truth)
+docs/design/METHODOLOGY.md        threat model, provenance, and limitations
+docs/design/BYPASS_DESIGN.md      staged campaign design (referenced by lab tools)
+docs/analysis/                    dated analyses: FINDINGS, ROOT_CAUSE, WRITEUP,
+                                  SUMMARY_for_a_5_year_old
+docs/audits/                      tooling audits and probe transcripts
+docs/GREY_AREAS.md                grey-area audit with explicit OPEN/CLOSED branches
+docs/paths/                       per-branch decision docs (kern read open/closed)
+ghidra/ExportSPTMFunctions.java   headless Ghidra function/call-graph exporter
 lab/verify_inputs.sh              hash and file-type verification
 lab/macho_metadata.py             standard-library Mach-O metadata/symbol inventory
 lab/diff_ghidra_exports.py        normalized, readable function diff
@@ -158,7 +201,10 @@ those links are labeled as candidates and require manual confirmation.
 ./lab/run_lab.sh
 ```
 
-This performs hash verification, runs the deterministic tests, and writes:
+This performs hash verification, runs the deterministic lab tests, compiles and
+exercises the host-only exploit modules (`test_sptm_core.py`, `test_sptm_payload.py`,
+`test_exploit_core.py`, and related suites), optionally runs Swift/Python parity
+(`lab/test_swift_core_parity.py`; skip with `SPTM_SKIP_SWIFT=1`), and writes:
 
 ```text
 results/sptm-toctou-results.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BYPASS_DESIGN.md §10 step 4 (c): IODARTFamily class hierarchy from
+"""docs/design/BYPASS_DESIGN.md §10 step 4 (c): IODARTFamily class hierarchy from
 __mod_init_func stubs.
 
 gMetaClass instances are zero at rest [O] — constructed at boot by
@@ -11,8 +11,11 @@ Disassembling the stubs yields the class -> superclass map statically.
 Usage: dart_class_hierarchy.py [kernel.decompressed] [kext-name]
 """
 import json
+import os
 import struct
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all
 
 import capstone
 
@@ -95,7 +98,7 @@ for i in range(0, mi_size, 8):
     target, _cl, *_ = decode(locations[fo])
     stub_vm = kc_base + target
     code_off = vm_to_off(stub_vm)
-    insns = list(md.disasm(data[code_off:code_off + 4 * 24], stub_vm))
+    insns = list(disasm_all(md, data[code_off:code_off + 4 * 24], stub_vm))
     regs = {}
     callreg = None
     for insn in insns:
