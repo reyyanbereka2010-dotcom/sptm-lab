@@ -16588,3 +16588,83 @@ CLOSED`. Same as §320; no new kread route.
 - Never port-scan the device hard: a 65 535-port scan and a 1 270-socket scan
   both reported "0 open" while a single connect to `62078` succeeds in 10 ms.
   iOS throttles SYN floods → sequential, targeted probes only.
+
+## §333 — coresymbolicationd delivered root-parser: protocol RE + uid-501 reachability + uniform-validation negative → G4 coresymbolicationd branch CLOSED (2026-11-15)
+
+After every app-reachable kern-rw surface closed (§332, §143, §330, §331, §326,
+§320), the only remaining route to a privilege transition is the delivered uid-0
+parser surface (grey-area G4: `amfid`/`pkd` and `coresymbolicationd`).
+§amfid-input-path left the `coresymbolicationd` framing "TBD". This section
+resolves that branch.
+
+### 333.1 Binary acquired [O]
+
+The daemon lives on the root filesystem DMG (`043-70487-663.dmg.aea`, 7.98 GB
+AEA) inside `vuln-27.0.1.ipsw`. `ipsw` v3.1.739 mounts/extracts it directly (no
+manual AEA key needed):
+
+    ipsw extract --files --pattern '.*coresymbolicationd.*' vuln-27.0.1.ipsw -o <out>
+
+27 s. Result: `CoreSymbolication.framework/coresymbolicationd` (150 480 B,
+arm64e, `__TEXT` @ `0x100000000`, `PROJECT:CoreSymbolication-64578.82.1`) plus
+`LaunchDaemons/com.apple.coresymbolicationd.plist` (MachService, on-demand).
+Full `llvm-objdump` disassembly saved.
+
+### 333.2 Exact protocol (peer handler @ 0x100000e54) [O/C]
+
+Dispatch on `xpc_dictionary_get_uint64(msg, "cmd")`:
+
+| cmd | key(s) | semantics | reply |
+|---:|---|---|---|
+| 0,1 | — | default | empty |
+| 2,3 | `filters` (array of 9-elem arrays) | `match_archives` (empty ⇒ match-all) | `results` = `[uuid,u64×8]` |
+| 4,10 | `entry` | `match_archive` → box | `shmem`,`major_version`,`minor_version` |
+| 5 | `archive_shmem`/`archive` (bytes) + `entry` | `add_archive` (upload TMMapArchive) | `write_errno`,`shmem`,`results`,versions |
+| 6 | — | status | `capacity,count,bytes_total,uptime,version,free_capacity` |
+| 7 | — | validate | `is_valid` |
+| 8 | — | **root-only** (no-op for uid≠0) | — |
+| 9 | `free_capacity` | purge/trim | `success` |
+
+`ArchiveEntry(XPCArray,uid)` @ `0x1000044e8` (0x38 B, 9 elements: uuid, size(u64,
+16 K-aligned), u64, uid(u32), u32, u32, u16, u16, bool) + `validate()` @
+`0x100003120`.
+
+### 333.3 uid-501 reachability CONFIRMED [O]
+
+`cmd=2` (first call) → 181-record `results` ledger; second call drains to 0.
+`cmd=6` → `capacity=256,count=21,bytes_total=12025856,uptime≈16248,version=1`.
+`cmd=5 archive=<valid 0x60 B TMMapArchive> entry=<9-field mix>` →
+`{write_errno=0, shmem=16384 B, results=[AABBCCDD-…, 295501824, 16384, 501, …]}`,
+daemon `count` 21→22; `cmd=4` boxes our archive back as `shmem`. So a uid-501
+process **injects into, and reads back from, the root daemon's mmap archive
+store** — a real, previously-unproven reachability fact.
+
+### 333.4 Validation audit = negative [O/C]
+
+Checks, in order: (1) handler 64-bit (`umaddl`) size-chain @ 0x10001824–0x100018d4
+bounds every count before `are_offsets_in_bounds` runs — the latter's 32-bit
+`w`-multiply arithmetic is therefore **unreachable** overflow; (2) `add_archive`
+field guards (non-null UUID, uid≠−1, len≥0x60); (3) `calculate_checksum`;
+(4) `are_offsets_in_bounds`; (5) `matches()`/dedup len-bounded `memcmp`;
+(6) `_xpc_dict_box_entry` maps the **stored** entry (`match_archive` copies
+stored→caller at 0x1000021f0 — no size/offset inflation) + `is_entry_in_bounds`
+(`fstat`). Typed XPC accessors (`get_object(key,type)`, `get_uuid/get_uint64`)
+reject the classic type-confusion class. Non-root entry uid is forced to euid;
+`matches()` is uid-scoped (no cross-uid match).
+
+Malformed sweep (7 blobs incl. valid-checksum table-walk cases F/G that reach
+`are_offsets_in_bounds`) → `write_errno=6`/empty; **uptime 16972 → 16972 (no
+crash, no respawn)**, `id` still uid 501.
+
+### 333.5 Verdict — G4 coresymbolicationd branch CLOSED [O]
+
+Reachable from uid 501 but **uniformly validated**. No memory-corruption,
+type-confusion, OOB, or uid/ownership-logic bug yielding a privilege transition.
+**No uid 0, no kread/kwrite.** Decisive test = binary RE (`0x1000044e8` /
+`0x100003120`) + on-device `cmd=5` reachability + malformed sweep. Residual
+(honest): hand audit, not an exhaustive symbolic fuzz; the root-only `cmd=8`
+compact path (`copy_locked`, `punch_cache_hole`) is unreachable from uid 501 and
+was not driven on-device.
+
+Files: `results/coresymbolicationd_re_2026-11-15/{REPORT.md,device_transcripts.md}`,
+`results/csym_fs_extract_2026-11-15/coresymbolicationd.dis`.

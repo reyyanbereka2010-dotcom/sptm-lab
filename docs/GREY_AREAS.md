@@ -129,7 +129,7 @@ side of the boot DT. H4 closes 27.2-equal for app attack surface. Residual
 [D]: one IODeviceTree read on a 27.3-beta device to exclude packaging drift.
 (STATUS §324.)
 
-## G4 — amfid / coresymbolicationd delivered-parse framing (TBD)
+## G4 — amfid / coresymbolicationd delivered-parse framing (pkd: grey; coresymbolicationd: CLOSED)
 
 **Anchor:** STATUS §amfid-input-path (2026-11-02): "a real, reachable root
 parser, with the framing TBD"; "also a genuine delivered surface, also TBD".
@@ -155,6 +155,26 @@ ops return public catalog metadata (`match`'s 7.9 MB object is the
 path took **6 000** mutations with 0 unusual outcomes (§199). Stays grey (the
 decisive test is named, not silently promoted) — but it is a low-prospect
 target, not a hidden win.
+
+**coresymbolicationd branch — CLOSED [O] (2026-11-15).** The second delivered
+surface under G4 is now resolved. The daemon binary was extracted from the
+24A446 IPSW (`ipsw extract --files --pattern '.*coresymbolicationd.*'`), its
+protocol fully recovered (peer handler `0x100000e54`; `cmd` 0/1 empty, 2/3
+`filters`, 4/10 `entry`, 5 `archive`|`archive_shmem`+`entry` ingest, 6 status,
+7 is_valid, 8 **root-only**, 9 `free_capacity`), and the `cmd=5` archive-ingest
+path was driven from **uid 501**: a uid-501 process can upload a `TMMapArchive`
+into the root daemon's store and read it back (`write_errno=0`, daemon `count`
+21→22; `results/coresymbolicationd_re_2026-11-15/`). The surface is **reachable
+but uniformly validated** — typed XPC accessors, a 64-bit handler size-chain
+(`umaddl`) that bounds every count before `are_offsets_in_bounds` (whose 32-bit
+arithmetic is therefore unreachable), checksum, `fstat` bounds, stored-entry
+overwrite on box (no size/offset inflation), and uid-scoped `matches()`. A
+7-blob malformed sweep including valid-checksum table-walk cases produced no
+fault and **no respawn** (uptime unchanged). No memory-safety or
+privilege-transition bug → **CLOSED**. Decisive test = binary RE
+(`ArchiveEntry` `0x1000044e8` / `validate` `0x100003120`) + on-device `cmd=5`
+reachability + malformed sweep. Residual: hand audit, not exhaustive symbolic
+fuzz; the root-only `cmd=8` compact path is unreachable from uid 501.
 
 ## G5 — kalloc reach in the undersized-allocation write hunt `[D]`
 
