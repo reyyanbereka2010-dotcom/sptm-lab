@@ -64,6 +64,9 @@ A parallel track pursued kernel read/write on the iPhone14,6 test unit
   redesigned around anonymous alloc bursts.
 * **Escalation chain not started**: OOB write → controlled target → arbitrary
   kernel r/w is a separate unsolved problem downstream of the race trigger.
+  This item is grey by definition — it forks, it does not hedge. See
+  `docs/GREY_AREAS.md` (G1/G2): **kern-read-OPEN** continues to the ucred
+  patch / §4E path; **kern-read-CLOSED** keeps the package analysis-only.
 
 ## Attached inputs and provenance
 

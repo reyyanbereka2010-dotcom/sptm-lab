@@ -43,6 +43,16 @@ find kernel write on 24A446  →  patch ucred (stage C / §4E)  →  uid 0
 - **CLOSED — latent, not pinnable from uid 501:** `ipc_port_request_*` family (CVE-2026-112507, Tim Michaud). Full instruction-level vuln↔fix and producer proof: `results/verdict_ipc_port_request_24A446_2026-11-05.md`. 24A446 has discarded-bound OOB **read** (`type` `0xfffffff00a214fe4`), **write** (`cancel` `0xfffffff00a215050`, `alloc` `0xfffffff00a21475c`), and **RMW** (`sparm` `0xfffffff00a214eac`); B119 adds `b.hi`→`brk #0xbffc`. Every `ie_request` producer is space+port locked and in-range; the only unlocked writer (`ipc_entry_grow_table` rescan, ipc_entry.c:743) **converges** because `ipc_entry_dealloc`/all modifiers call `ipc_entry_modified` (forces another pass). Not fired on device (`ipcfuzz` 11439/11439 kr=0; `ipclong` 40k×6). Even if fired: constrained primitives (PAC pointer / 8×zero / OR-1), needs leak+groom — not a uid-0 path.
 - **Blocker unchanged:** no demonstrated **kernel write** → Stage C / app return `errNoKernelPrimitive` [O].
 
+## Grey areas — explicit branch rule (2026-11-15)
+
+No claim in this file may sit between OPEN and CLOSED. Items that were
+ambiguous ("unclear", "inconclusive", "TBD", "under test") are catalogued in
+`docs/GREY_AREAS.md`, each with the OPEN branch, the CLOSED branch, and the
+one decisive test that picks between them. The kern read/write fork
+(G1/G2 there) is branch-pinned in git: **`kern-read-open`** and
+**`kern-read-closed`** carry per-branch decision docs under `docs/paths/`.
+`main` stays CLOSED-leaning until a decisive test flips a grade.
+
 ## IMF pin (2026-11-05) [O]
 
 - **sel 15 CLOSED** (`results/imf_sel15_closed_2026-11-05.md`): sel15 = masked-mod + readback of provider u32 `+0x378` via F(0x9aa424c). F's gate is u32 `0xfffffff007c6e448`, copied at boot from DTB `/chosen` `debug-enabled` into the AppleARMSMP SoCD config struct (`/chosen` parse at 0xfffffff00aa3644c, memcpy 0xaa84d30). Zero runtime writers in all text; stock iPhones = 0 → permanent `0xe00002bc` (matches 40k device calls). Not reachable pre-Pwn.
