@@ -13,7 +13,7 @@ oracles. Null result throughout; standing verdict unchanged.
 | Build / OS | `24A446` / `27.0.1` |
 | Kernel (app `uname`) | `Darwin 27.0.0 … xnu-13432.2.10~2/RELEASE_ARM64_T8110 iPhone14,6` |
 | App | `com.sptm-lab.SPBYHelper2`, uid `501(mobile)` |
-| Transport | `iproxy 2224 2224 -u <DEVICE_UDID_14_6>` → `127.0.0.1:2224`; `iproxy 5350 5350` → SPTM agent |
+| Transport | `iproxy 2224 2224 -u <UDID>` → `127.0.0.1:2224`; `iproxy 5350 5350` → SPTM agent |
 
 The `ProductType` string reads `iPhone16,1` while the app's `uname` reports
 `iPhone14,6`/`T8110`; `HardwarePlatform=t8110` and the running kernel string are

@@ -2805,7 +2805,7 @@ uninitialised-kernel-heap leak** (read layer).
 
      **Tool (reusable).** `vtjpeg` stays in the app; `VTProbe.runJPEG` uses the
      embedded 852-byte seed, and its `cutScan()` locates the SOS offset for the
-     malformed control. `iproxy 2224 2224 -u <DEVICE_UDID_14_6>` forwards
+     malformed control. `iproxy 2224 2224 -u <UDID>` forwards
      the app's SSH port over USB when Wi-Fi discovery fails.
 
 111. **Static write/OOB audit of the `startDecoder2024` chain: NEGATIVE within a
@@ -11048,7 +11048,7 @@ unchanged: kernel DoS, null result on a new read/write primitive.** New file
 Operator-directed device phase for the static 112477 verdict (§278/§279). Ran the selector-17
 notify lifecycle on the live unit. Device MiPhone, iPhone14,6 (T8110), iOS 27.0.1 (24A446),
 helper `com.sptm-lab.SPBYHelper2` (relaunched via `devicectl`) over USB
-(`iproxy 2224 2224 -u <DEVICE_UDID_14_6>` → `127.0.0.1:2224`), `uid=501(mobile)`,
+(`iproxy 2224 2224 -u <UDID>` → `127.0.0.1:2224`), `uid=501(mobile)`,
 kernel `27.0.0 … RELEASE_ARM64_T8110`. Full write-up:
 `results/device_test_112477_2026-11-10.md`; raw logs
 `results/device_test_112477_2026-11-10_ios{notify,call17,clirace_sel17}.log`.
@@ -12647,7 +12647,7 @@ Two checks while the device is absent.
   what `KernelElevator` and the device output string (`SSHServer.swift:1297`) both state, and `ucred_direct: 1` cites
   a 24A446 stage-B basis. No drift from the committed consumer.
 - **Open question — device identity.** `xcrun devicectl list devices` currently reports the MiPhone UDID
-  `<DEVICE_UDID_14_6>` as **iPhone 15 Pro (iPhone16,1)**, while the device's own `uname` on the last live
+  `<UDID>` as **iPhone 15 Pro (iPhone16,1)**, while the device's own `uname` on the last live
   session was `RELEASE_ARM64_T8110 iPhone14,6` and `HardwarePlatform=t8110`. T8110 is the iPhone14,6/A16-class part;
   iPhone16,1 is T8130/A17-class and would have a **different kernelcache**, which would invalidate the static
   addresses the arms key on (`_ipc_port_dnnotify` `0xfffffff00a215e24`, `IOSKMapper::free` `0xfffffff00aa064c4`, the
@@ -13337,7 +13337,7 @@ Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
 
 Device work returned, then the untriaged tail of the write-shape list was closed with read-only disassembly.
 
-- **Connectivity repair (new host/device state).** The phone enumerated (`idevice_id -l` → `<DEVICE_UDID_14_6>`, `ideviceinfo -s` live), but `devicectl` refused to launch with `The device must be paired before it can be connected` **even after a successful `idevicepair pair`** (lockdown pairing and CoreDevice pairing are separate records). The repair is `xcrun devicectl manage pair --device <udid>`, after which the device reads `available (paired)`; `idevicepair` alone is not enough. The `iproxy` listeners (36 min old) had survived the replug while holding a dead usbmux session — every SSH attempt reset KEX — so both forwarders were restarted and the helper relaunched. SSH then answered `uid=501`.
+- **Connectivity repair (new host/device state).** The phone enumerated (`idevice_id -l` → `<UDID>`, `ideviceinfo -s` live), but `devicectl` refused to launch with `The device must be paired before it can be connected` **even after a successful `idevicepair pair`** (lockdown pairing and CoreDevice pairing are separate records). The repair is `xcrun devicectl manage pair --device <udid>`, after which the device reads `available (paired)`; `idevicepair` alone is not enough. The `iproxy` listeners (36 min old) had survived the replug while holding a dead usbmux session — every SSH attempt reset KEX — so both forwarders were restarted and the helper relaunched. SSH then answered `uid=501`.
 - **Battery (`results/krw_probe_2026-11-10e/unlock_oracle.log`, 08:57:05–08:58:51, build 04:48 with no newer `JBApp` sources):** **15/15 arms**, `HIT=0 NOTABLE=3 NEGATIVE=6 INFO=4 NO-VERDICT=2 missing=0`, verdict `no primitive marker; standing verdict stands`. The three NOTABLEs are the same set as §291.86: `ipc1race` (entry-table grew; survives), `112611` (userspace CG write), `iosclirace double` (both closes took the same client).
 - **Write arms clean.** All three `race` arms: every trial `pte_structured=false`, `§4D wide readback: 0 structured page(s)`, `§4E: no hits yet`; post-arm `id` = `uid=501`. `ipc1race`: `survived=yes`, 60 grows across 301 rounds → `final_size=68266`, 1,745,581 notifies (`kr=0` 1,744,149 / `kr=0xf` 1,432), no kernel abort; no new `.ips` in `~/Library/Logs/CrashReporter`.
 - **AppleAVE2 `0x84f48cc→0x8520bbc` — mis-pair, not an added bound.** The store's index mask (`and x14,x10,#0xff`) and its loop gate (`cmp w8,#0x3f; b.hi`, A `0x84f49f4`) exist **identically in A**; the flagged `cbz w14`/`tbz w2`/`b.eq` guards are also present in A (`0x84f4a3c–0x84f4a54`, with A's register numbers). A 433 insns vs B 428 makes the ordered diff pair shifted regions. The real bound is the `0x3f` count: max index `0x3f` → `sp+0x20c0+0x1f8 = sp+0x22b8`, inside the `0x22d0` frame.
@@ -13351,7 +13351,7 @@ Standing verdict unchanged: no kernel read, no kernel write, no uid 0.
 
 **§291.89 — MiPhone reachable again; 15/15 battery clean; new send-right `dnnotify` arm raises H1 reachability but stays negative [O, NEGATIVE].**
 
-Device work resumed with the phone reattached (`devicectl` → `available (paired)`, `idevice_id -l` → `<DEVICE_UDID_14_6>`, `iproxy` `:2224`/`:5350` alive, helper answering SSH on `127.0.0.1:2224`). The helper's `/bin/sh` is still sandbox-refused, so every arm runs through the built-in interpreter.
+Device work resumed with the phone reattached (`devicectl` → `available (paired)`, `idevice_id -l` → `<UDID>`, `iproxy` `:2224`/`:5350` alive, helper answering SSH on `127.0.0.1:2224`). The helper's `/bin/sh` is still sandbox-refused, so every arm runs through the built-in interpreter.
 
 - **Battery (`results/krw_probe_2026-11-11a/live_battery.log`, 11:27–11:29, installed pre-change build):** **15/15** arms, `HIT=0 NOTABLE=3 NEGATIVE=6 INFO=4 ERROR=0 NO-VERDICT=2 missing=0`, `verdict: no primitive marker; standing verdict stands`. `id` = `uid=501` both before and after the write-shaped arms. `ipc1race 20 4`: 60 grows → `final_size=68266`, 2,200,904 notify calls (`kr=0` 2,200,291 / `kr=0xf` 613), `survived=yes`. `dnnotify 20 4` (ring mode): 1,112,501 destroy-with-requests cycles, 3,337,503 registrations, `survived=yes`. The `112611` NOTABLE is the known **userspace** signal (`bytes=3`, `exec=no`, callback not fired), not a kernel write.
 - **New H1 reachability arm (`mode=sendright`).** The ring mode destroys the only receive name, so a "concurrent" cancel almost always arrives after the name is dead (or lands on a different ring port). The new mode extracts a **send right** to the same port (`mach_port_extract_right`, `MACH_MSG_TYPE_MAKE_SEND`), registers dead-name/send-possible/no-senders on the receive name, publishes the send-right name as the workers' `hot` target, then destroys the receive name and releases the send right while cancel/register workers pound `hot`. The port is dead for senders but still resolvable, so the request-table code is entered on the very object whose table `ipc_port_dnnotify` walks.

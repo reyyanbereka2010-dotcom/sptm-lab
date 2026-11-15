@@ -18,11 +18,13 @@ A plain SSH timeout is therefore ambiguous. This verdicts it:
 
 Exit codes: 0 alive, 3 wedged, 4 down.
 """
+import os
 import re
 import subprocess
 import sys
 
-UDID = "<DEVICE_UDID_14_6>"
+UDID = os.environ.get("SPBY_UDID", "<UDID>")
+assert UDID != "<UDID>", "set SPBY_UDID=<device udid> (no UDID baked into this copy)"
 
 
 def ssh_id():

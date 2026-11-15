@@ -13,7 +13,7 @@ write, a credential change, or uid 0.
 | Kernel | `Darwin 27.0.0 … xnu-13432.2.10~2/RELEASE_ARM64_T8110` |
 | App | `com.sptm-lab.SPBYHelper2` (product `VTDraw`) |
 | App uid | `501(mobile)` throughout |
-| Transport | USB `usbmuxd`: host `iproxy 2224 2224 -u <DEVICE_UDID_14_6>` → device app SSH:2224; `iproxy 5350 5350` → SPTM agent |
+| Transport | USB `usbmuxd`: host `iproxy 2224 2224 -u <UDID>` → device app SSH:2224; `iproxy 5350 5350` → SPTM agent |
 
 The device's Wi-Fi IP was not used. `192.0.2.10` is this Mac's own LAN
 address; the `spby_remote.py` discovery cache had recorded it as the "device"

@@ -18,7 +18,7 @@
 #
 # Usage: lab/watch_unlock_oracle.sh [max_minutes]   (default 120)
 set -u
-UDID="${SPBY_UDID:-<DEVICE_UDID_14_6>}"
+UDID="${SPBY_UDID:?<usage> set SPBY_UDID=<device udid> (no UDID baked into this copy)}"
 APP="${SPBY_APP:-com.sptm-lab.SPBYHelper2}"
 MIN="${1:-120}"
 OUT_DIR="results/krw_probe_2026-11-10e"

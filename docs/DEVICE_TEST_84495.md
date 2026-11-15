@@ -145,7 +145,7 @@ xcodegen generate
 ./lab/install_spby.sh                 # builds, installs, launches, prints the iproxy hint
 ```
 
-`install_spby.sh` uses `SPBY_UDID` (`<DEVICE_UDID_14_6>`) and bundle
+`install_spby.sh` uses `SPBY_UDID` (`<UDID>`) and bundle
 `com.sptm-lab.SPBYHelper2` (product `VTDraw.app`).
 
 ### Reachability (host)
@@ -211,7 +211,7 @@ entitlements). The driver therefore pulls panics over **USB lockdown** with
 after the reboot a panic causes:
 
 ```sh
-idevicecrashreport -k -u <DEVICE_UDID_14_6> /tmp/pull
+idevicecrashreport -k -u <UDID> /tmp/pull
 ```
 
 ---
@@ -233,7 +233,7 @@ idevicecrashreport -k -u <DEVICE_UDID_14_6> /tmp/pull
   kill + relaunch:
 
   ```sh
-  UDID=<DEVICE_UDID_14_6>
+  UDID=<UDID>
   pid=$(xcrun devicectl device info processes --device $UDID | grep -i vtdraw | awk '{print $1}')
   xcrun devicectl device process terminate --device $UDID --pid "$pid" --kill
   xcrun devicectl device process launch --device $UDID com.sptm-lab.SPBYHelper2 -- -startHelper

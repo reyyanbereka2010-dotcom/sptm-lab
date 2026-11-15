@@ -29,6 +29,8 @@ import subprocess
 import sys
 import time
 
+UDID = os.environ.get("SPBY_UDID", "<UDID>")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RUNNER = os.path.join(HERE, "spby_remote.py")
@@ -85,7 +87,7 @@ def device_answers_lockdown(timeout=12.0):
     tell an app-side hang from a kernel panic/reboot."""
     try:
         p = subprocess.run(
-            ["idevicedate", "-u", "<DEVICE_UDID_14_6>"],
+            ["idevicedate", "-u", UDID],
             capture_output=True, text=True, timeout=timeout)
         return p.returncode == 0 and bool(p.stdout.strip())
     except Exception:
