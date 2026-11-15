@@ -16908,3 +16908,44 @@ KDK to symbolicate. Named decisive test `T-M2S-PLANES`: 4-plane
 `kIOSurfacePlaneInfo` surface as M2Scaler source → 27.0.1/27.2 should corrupt
 `array2[0]`/`obj+0x2b0`, 27.3 clamps. Static status: **CLOSED as a bound-defect
 fix; OPEN as to exploitability.** No primitive; no uid change; no krw.
+
+## 336 — App-openable IOKit census re-run at stride 0x18: the negative holds (2026-11-15)
+
+**§335's own consequence discharged [O].** §335.5 said any "no dispatch table
+found ⇒ surface closed" conclusion is invalid until re-run at stride 0x18.
+`lab/kc/kctriage.py` still carried `("classic", 32)` (both the scan and the emit
+loop); `method_table.py` had been fixed, the *census* tool had not, so every
+"app-openable IOKit surface is clean" audit was fed a mis-strided inventory.
+Fixed to 24; new validator `lab/kc/table_stride_validate.py` annotated every
+table with its real stride.
+
+*Validation [O].* 183/183 census tables are stride-consistent; 0 dense-8-byte
+pointer-array artifacts. The earlier guess that `IOSurface @0x80788e8` was an
+8-byte-array artifact is **wrong** — it is a real 0x18 table
+(`frac_in_text = 0.333`); retracted in `results/kern_rw_next_moves_2026-11-15.md`.
+
+*Controlled delta (only classic stride changed):* openable tables 30→36,
+selectors 368→436, selectors with findings 8→10, indexed stores 513 (4 kexts)→427
+(6 kexts). Net new findings: `AppleSPU` classic sel4 (`0x7efac78`→`0x9250228`)
+and `IONVMeFamily` classic sel9 (`0x8041108`→`0x9b31f8c`). Net new kexts in the
+indexed-store scan: `IONVMeFamily`, `AppleSPU`.
+
+*Both new findings are bounded [O].* AppleSPU sel4 store `0x928aee4
+str x8,[x23]` is gated by two capacity compares (`cmp x9,x8; b.lo bail` twice)
+after a `structureInputSize` gate. IONVMe sel9 store `0x9b32424 str w8,[x21]`
+writes to `this` (`x21 = x0`), not the output buffer — the audit's
+"variable-size SOUT" label is a mis-association — and `structureInputSize ==
+0x18` is enforced (`cmp w8,#0x18; b.ne`). The new kexts' indexed stores are
+count-bounded loops (IONVMe SG-list / `[x20+0x42e]` trace loop; AppleSPU
+12-byte-record fix-up bounded by `[x19]`).
+
+*Baseline correction.* The prior "298 selectors / 0 findings / 154 indexed
+stores, ANE-only" figures do **not** reproduce at either stride (0x20 alone gives
+8 findings / 513 stores across 4 kexts) — that is pipeline drift, not a stride
+artifact.
+
+**Verdict.** The corrected census expands the enumerated app-openable surface but
+yields no new primitive: the "clean app-openable IOKit surface for writes"
+negative now holds under the correct stride. G1 stays **CLOSED** `[O]`.
+Artifacts: `results/kctriage_0x18_reaudit_2026-11-15.md`,
+`results/kctriage_0x18_2026-11-15/`, `lab/kc/table_stride_validate.py`.

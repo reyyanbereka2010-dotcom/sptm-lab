@@ -41,35 +41,30 @@ by its JSON:
 | `openable_idxstore.py` ("154 indexed stores") | `kctriage.py` JSON | **stale stride** |
 | `kctriage_all_24A446.json` (input to both) | `kctriage.py` | **absent from tree** |
 
-Measured delta, `lab/kc/kernel-24A446.decompressed`, same filters, only the
-classic stride changed:
+**Done this session — see `results/kctriage_0x18_reaudit_2026-11-15.md`.** The
+census was re-run with the fixed stride, every new table validated for its real
+stride, and both audit tools re-run. Controlled comparison (same tools, same
+kext set, *only* `("classic", 32)` → `("classic", 24)`):
 
-```text
-app-openable kext set       0x20/0x28: 31 tables / 371 selectors
-                            0x18/0x28: 42 tables / 596 selectors
-whole image                 0x20/0x28: 84 tables / 850 selectors
-                            0x18/0x28: 183 tables / 1954 selectors
-```
+| metric | 0x20/0x28 | 0x18/0x28 |
+|---|---:|---:|
+| tables / selectors (openable) | 30 / 368 | 36 / 436 |
+| selectors with findings | 8 | 10 |
+| indexed stores (openable) | 513 (4 kexts) | 427 (6 kexts) |
 
-Tables present only at 0x18 in the openable set include IOGPUFamily
-`0x7ff9728` (27), IONVMeFamily `0x8041108` (18), AppleSMC `0x7ee3098` (7), seven
-AppleSPU tables, IOHIDFamily `0xaf4b6b8` (6), IOSurface `0x80788e8` (26), and
-the IOGPUFamily `0x7ff8ca0` array (reads 112 = two byte-identical 56-entry
-copies; real count 56, §G10). The IOGPUFamily 27-selector table and
-IONVMeFamily 18-selector table were **never in the write audit**.
+**Result: +2 findings** (`AppleSPU` classic sel4, `IONVMeFamily` classic sel9),
+**+2 kexts** newly appearing in the indexed-store scan (`IONVMeFamily`,
+`AppleSPU`), **0 stride artifacts** (all 183 tables validated stride-consistent —
+the earlier "`IOSurface @0x80788e8` is an 8-byte array" guess was wrong; it is a
+real 0x18 table with `frac_in_text = 0.333`). Both new findings read as
+**bounded** (AppleSPU: two capacity `b.lo` guards before the store; IONVMe: the
+destination is `this`, and `structureInputSize == 0x18` is enforced), and the new
+kexts' indexed stores are count-bounded loops. No new primitive — the negative
+holds under the corrected stride.
 
-**Caveat, stated rather than papered over.** The 0x18 scan is looser and admits
-false positives: `IOSurface @0x80788e8` is a stride artifact — its "entries"
-have 8-byte-spaced `fn` values with **period 13** (an array of 8-byte
-function pointers, real stride 8, decoded as a bogus 0x18 table). So the raw
-+11 tables / +225 selectors is an upper bound. The real count requires
-validating each new table's actual stride before auditing it.
-
-**Deliverable:** a refreshed selector ledger (post-validation) plus a re-run of
-`openable_audit.py` / `openable_idxstore.py` on the corrected JSON. This is the
-only in-scope way to find a **new** in-window app-reachable surface, which is the
-only thing that can flip G1. Done this session: `kctriage.py` fixed (stride 24 +
-docstring warning); the re-audit itself is the next runnable step.
+Also corrected there: the trailing "298 selectors / 0 findings / ANE-only"
+baseline does **not** reproduce at either stride (0x20 already gives 8 findings /
+513 stores across 4 kexts) — that is pipeline drift, not a stride delta.
 
 ## 2. `T-M2S-PLANES` — the one live post-window bound defect — [O static / D reach]
 

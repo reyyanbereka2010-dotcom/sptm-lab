@@ -290,6 +290,18 @@ dispatch table found ⇒ this kext's selector surface is closed" is unsupported
 until re-run at stride 0x18 with `--require-ref` off. This does not reopen the
 in-window CVE set; it corrects the surface inventory.
 
+**Census re-run at 0x18 — DONE [O] (2026-11-15).** The consequence above was
+discharged: `lab/kc/kctriage.py` (which still carried `("classic", 32)`) was
+fixed to 24, every new table validated for its real stride
+(`lab/kc/table_stride_validate.py` — 183/183 stride-consistent, 0 artifacts),
+and `openable_audit.py` / `openable_idxstore.py` re-run on the corrected JSON.
+Controlled delta: 30→36 openable tables, 368→436 selectors, 8→10 selectors with
+findings, and two kexts (`IONVMeFamily`, `AppleSPU`) newly appearing in the
+indexed-store scan. Both new findings read as bounded (AppleSPU capacity-guarded;
+IONVMe destination is `this` with `structureInputSize == 0x18`). No primitive —
+the "clean app-openable surface" negative now holds under the corrected stride.
+`results/kctriage_0x18_reaudit_2026-11-15.md`, STATUS §336.
+
 **Unbounded-struct selectors read [O].** The only selectors where the caller
 picks how many bytes cross the boundary are those declaring
 `structureInputSize == -1` / `structureOutputSize == -1`: `6` (`0x996d6d4`),
