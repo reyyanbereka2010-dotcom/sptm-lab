@@ -16494,3 +16494,28 @@ helper does bind all interfaces (`NWListener(using: .tcp, on: 2224)`, no
 loopback parameter), so port 2224 over Wi-Fi is valid **when the device
 answers at L2**. §331.1's conclusion (device-gated work blocked) stands; its
 stated evidence is superseded by the above.
+
+### 331.7 Device located: 192.0.2.40, lockdownd up, SSH 2224 refused (app not running) [O]
+
+Supersedes 331.6's "not answering at L2". An ICMP+ARP sweep of `192.0.2.0/24`
+finds exactly three live hosts — gateway `.1`, this Mac `.108`, and
+**`192.0.2.40`** (`00:00:5e:00:53:01`, a locally-administered MAC). On `.111`:
+
+| port | result |
+|---|---|
+| 62078 (lockdownd) | **OPEN**, empty banner, 0.01 s, repeatable |
+| 2224 (SPBY SSH) | `ECONNREFUSED` |
+| 32498 (Wi-Fi usbmux) | `ECONNREFUSED` |
+| 22 | `ECONNREFUSED` |
+
+So the phone is on the Wi-Fi and awake; the in-app SSH server
+(`SSHServer(port: 2224)`, bound by `Agent.sshPort`, all interfaces) is simply
+**not listening** — the app is not running in the foreground. `idevice_id -n`
+cannot reach it either, because network pairing needs the `_apple-mobdev2`
+service (port 32498), which is also down.
+
+**Two false negatives to remember.** (a) `dscacheutil`/`dns-sd` returned a
+cached `device.local → 192.0.2.30`; the live lease is `.111`. (b) A 65 535-port
+and a 1 270-socket scan both reported "0 open", yet a single targeted connect
+succeeds instantly — iOS throttles SYN floods, so **aggressive port scans of
+the device produce false negatives**. Probe specific ports, sequentially.
