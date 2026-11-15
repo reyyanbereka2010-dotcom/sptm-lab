@@ -15,6 +15,9 @@ LC_SEGMENT_64 = 0x19
 LC_FILESET_ENTRY = 0x35 | 0x80000000
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
+# Without skipdata capstone stops at the first undecodable word, so a whole
+# __TEXT_EXEC scan silently ends early (AGXG14P decoded 64k of 182k insns).
+MD.skipdata = True
 
 
 def sx(v, bits):

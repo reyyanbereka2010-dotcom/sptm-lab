@@ -36,10 +36,14 @@ of `ipc_entry_grow_table` on 24A446 (named in README's kern-r/w track).
 — the panic is the deliberate `panic()` in `map_memory_dart`, reached only by
 AppleCLCD2/IOMobileFramebuffer UC selector 27 with a 16-byte struct input
 (§326 `[O/C]`). Neither flips G1 to OPEN. The last live non-`ipc_port_request`
-lead — the AGXG14P off-by-one (§328) — is now **closed as latent**: its class is
-statically orphaned (0 BL callers, 0 stored refs to its vtable block, no code
-computes the only reference to its allocator), so it is not app-reachable
-(§330 `[O]`). No app-reachable surface remains open on 24A446.
+lead — the AGXG14P off-by-one (§328) — is now **closed as latent**: no code
+branches to its ctor or its buggy method (0 `bl`/`b`, image-wide) and no code
+computes `0x7ca1e00`, the sole data word that references the ctor, so nothing
+ever constructs the class and slot 4 is never dispatched (§330 `[O]`). §331
+re-ran this with truncation-free scanners and the verdict held; it corrected
+only §330's *reasoning text* — the vtable block **is** referenced (21 `adrp`
+chains + 1 `ldp`, all by AGXG14P itself for vtable stamping and sibling
+data-slot reads). No app-reachable surface remains open on 24A446.
 
 **Git branches:** `kern-read-open` and `kern-read-closed` carry the per-branch
 decision docs (`docs/paths/`).
@@ -60,8 +64,15 @@ reachability half.
 **Status today (2026-11-15):** the lock-discipline half is **executed and
 verified [O]** (STATUS §324: one writer-marked lock scope contains every
 `ie_request` write; live entries re-derived via PAC-auth'd rebind helpers).
-Remaining halves: `necpfuzz` reachability (§142.6) and the free→live
-interleave measurement (`ipc1race`). Still under test — no flip.
+§331 re-confirmed the layout independently (16-byte entry stride; `ie_bits`
+`+0x8`; `ie_request` `+0xc` aliasing the freelist link; `ipc_entry_dealloc`
+orders the gen/type store before the link store; every live/teardown branch of
+the entry iterator zeroes `+0xc`; the grow rescan copies over the old index
+range with one stride) and found **no new producer** — the OOB index still has
+to arrive from a prior corruption primitive. Remaining halves: `necpfuzz`
+reachability (§142.6) and the free→live interleave measurement (`ipc1race`),
+both **blocked: device offline** (`idevice_id -l` empty; `192.0.2.50`/`.206`
+down; `/24:2224` sweep empty). Still under test — no flip.
 
 ## G3 — 27.3-beta TLBI-verify DT knobs (H4)
 

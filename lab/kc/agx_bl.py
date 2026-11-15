@@ -13,6 +13,9 @@ LC_SEGMENT_64 = 0x19
 LC_FILESET_ENTRY = 0x35 | 0x80000000
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
+# skipdata: otherwise the whole-segment scan halts at the first undecodable
+# word and reports a false "0 callers".
+MD.skipdata = True
 
 
 def all_text_segs(data):

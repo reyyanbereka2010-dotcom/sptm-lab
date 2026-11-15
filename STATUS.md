@@ -16373,3 +16373,99 @@ refs to the block and 0 BL callers, nothing in the image supports it.
 §329 is **not justified**: it would spend reboots on a class the image shows is
 never constructed. This does not change the standing verdict (kread/kwrite
 `NONE`, uid 501); it closes the AGX lead as a negative result.
+
+## §331 — §330 re-run with a sound scanner: verdict holds, but "referenced by nothing" was a tooling artifact; ipc entry layout re-confirmed (2026-11-15)
+
+Host-only session (device offline). Two results: one **correction to §330's
+evidence text** (verdict unchanged) and one **tooling defect** that produced it,
+now fixed. The ipc producer remains unpinned.
+
+### 331.1 Device: unreachable, three independent checks [O]
+
+- `idevice_id -l` → empty; `ideviceinfo -u <UDID>` → `Device ... not found!`;
+  `SPUSBDataType` shows no iPhone / Apple Mobile Device.
+- WiFi path from `docs/OPERATIONAL_TRUTH.md` (`192.0.2.50:2224`,
+  `192.0.2.20:2224`): both 100 % ping loss, `:2224` and `:22` closed.
+- Full `nc -z` sweep of `192.0.2.0/24:2224` → no responder.
+
+All device-gated work (G2 `ipc1race`, G6 `necpfuzz`, decmpfs `krwprep leak`)
+stays blocked.
+
+### 331.2 The tooling defect (root cause of §330's over-broad claim) [O]
+
+`lab/kc/agx_addr_refs.py`, `agx_bl.py`, `agx_map.py` used raw `Cs.disasm` with
+**no `skipdata`**, so each whole-`__TEXT_EXEC` scan **stops at the first
+undecodable word**. Measured on AGXG14P:
+
+| | decoded |
+|---|---|
+| `Cs.disasm` as written | **64 401** insns, ends at `0xfffffff0081b4140` |
+| `skipdata=True` | **182 047** insns (6 `.byte`) |
+
+The scanner therefore never saw **65 %** of AGXG14P's text — including every
+`adrp` site at `≥ 0xfffffff0081f…`, which is where the block references are.
+This is the same failure class already recorded for `agx_bl.py`'s AGX
+"0 callers" false negative; a raw-word scan is the sound reference.
+
+Fixed: all three now set `MD.skipdata = True` (and `agx_map` drops `.byte`).
+Positive control: the fixed `agx_bl.py` finds **8** callers of
+`ipc_entry_grow_table` (`0xa203eb4`), i.e. it is not silently dead.
+
+### 331.3 §330 point 4: verdict holds, wording is wrong [O]
+
+Re-ran with raw-word `adrp` decoding (no disassembler, so no truncation) over
+`com.apple.kernel.__TEXT_EXEC` and every fileset kext `__TEXT_EXEC`:
+
+- **21** `adrp (+add…)` chains have a **final value inside**
+  `[0xfffffff007ca1800, 0xfffffff007ca2200)` — all 21 in `com.apple.AGXG14P`.
+  Sites include the ctor stamping the vtable base
+  (`0xfffffff008201884 → 0xfffffff007ca1fe0`), a second stamping at
+  `0xfffffff00820594c → 0xfffffff007ca2050`, and reads of sibling data slots
+  (`0x7ca1b20`, `0x7ca1ce0`, `0x7ca1ea8`, …).
+- **1** memory access lands in the block: `ldp` at `0xfffffff0081feb6c`
+  (`adrp x8,#0x7ca1000; add #0xc28`) → `0xfffffff007ca1c28`.
+- **0** chains compute `0xfffffff007ca1e00` — the data word holding the ctor.
+- **0** direct `bl`/`b` to the ctor `0xfffffff008201860` or to the buggy
+  method `0xfffffff0082014fc`, image-wide (raw imm26 decode, not capstone).
+
+So §330's **decisive** claims reproduce: the ctor's only reference is the data
+word at `0x7ca1e00`, no code computes that address, and nothing branches to the
+ctor or the method. **The "AGX off-by-one is latent / not a primitive" verdict
+stands.**
+
+What does **not** stand is the sentence *"the vtable block is referenced by
+nothing."* It is referenced — 21 times, and read by a real `ldp` — just
+**entirely by AGXG14P's own code** (vtable stamping and sibling data-slot
+reads), never by an external instantiator. The verdict was right; the stated
+reason was an artifact of the truncating scanner. Corrected here.
+
+### 331.4 ipc `ipc_entry`: layout re-confirmed independently [O]
+
+Read via the entry-table iterator at `0xfffffff00a20dba4` (`add x19, x19, #0x10`
+between entries), which is a cleaner witness than the grow-table pair stores:
+
+- stride **0x10** (16 B) — `ie_object` `+0x0`, `ie_bits` `+0x8`,
+  `ie_request` `+0xc`;
+- `ie_bits` type = `w_bits >> 24` (`lsr w8, w21, #0x18`, then switch on 1/2/3/4);
+- the `+0xc` field is written as the **freelist link** in
+  `ipc_entry_dealloc` (`0xfffffff00a2048c8`), whose ordering remains correct:
+  `str w10,[x3,#8]` (gen + type=free) at `0xa204918` **precedes** the link
+  store `str w10,[x3,#0xc]` at `0xa204920`, with `ie_request == 0` asserted on
+  entry (`cbnz w8 → panic`, desc `0xfffffff00a204980`);
+- every live/teardown branch of the iterator **zeroes `+0xc`**
+  (`str wzr,[x19,#0xc]` / `w26 = 0`), so the alias does not by itself leave a
+  live entry carrying a link;
+- `ipc_entry_grow_table` copies old→new over the **old** index range with one
+  `x9 = idx * 0x18` applied to both bases, i.e. no old/new stride or bound skew
+  in the rescan.
+
+No new producer path. The §143 conclusion is unchanged: the OOB index must
+arrive from a **prior** corruption primitive, so CVE-2026-112507 stays a
+second-stage lead and `ipc1race` stays the device oracle for it.
+
+### 331.5 Files
+
+- `lab/kc/agx_addr_refs.py`, `lab/kc/agx_bl.py`, `lab/kc/agx_map.py` —
+  `skipdata` fix (this entry).
+- No claim is promoted: `target proof: CLOSED`, `kread: NONE`,
+  `kwrite: NONE`, uid 501.
