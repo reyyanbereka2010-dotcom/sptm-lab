@@ -16678,3 +16678,60 @@ residual is the G4 `pkd`/`amfid` branch, which stays grey there (read-only /
 entitlement-gated; named fuzz unrun, low-prospect); it is the only item that
 could re-open the fork. Standing verdict unchanged: `target proof: CLOSED`,
 kread backend `NONE`, kwrite backend `NONE`, uid 501.
+
+## §334 — External cross-check: `Kimi-2011/ios27-iosurface-uaf` (A19) — no new primitive; MTE/MIE settled for A15 (2026-11-15)
+
+Full write-up: `results/external_kimi_ios27_iosurface_uaf_crosscheck_2026-11-15.md`.
+
+### 334.1 What it is [O]
+
+An iOS 27.0.1 **iPhone18,2 (A19)** study with a large `out/` corpus and ~40
+harness PoCs. Reviewed after the user flagged the repo. Host-only; no device run.
+
+### 334.2 Headline overlaps ours, and we are deeper [O]
+
+Their main report is **CVE-2026-112477** (IOSurface notify UAF, `node+0x58` →
+freed `IOSurfaceRootUserClient`, walk derefs `[owner+0xd8]`, 27.2 `[client+0xf1]`
+flag) — the bug we already resolved (allocator/zone, teardown-no-purge invariant,
+sink analysis). Their root cause/offsets/fix boundary match ours; they did not
+resolve the allocator, the purge path, or the PAC sinks.
+
+### 334.3 MTE / MIE settled: A19 only, A15 has none [O]
+
+Apple Platform Security (2026-01-28): **MIE/EMTE is A19 and M5 or later**. A15-A18
+are not in the set. Locally: no "tag check fault" report string in the 24A446
+kernelcache (which does carry the `FEAT_MTE*` feature-name strings) and no
+tag-check-fault panic in any crash archive — only `Kernel data abort`. So Kimi's
+`tag check fault` panic is A19-specific; on A15 the 112477 stale deref is an
+ordinary data abort (`far=0x8`, observed 2026-11-07 18:57:35). **Immaterial to
+exploitability**: the 112477 delivery sinks are PAC-hardened, so a silent UAF
+still yields no read/leak/write (per `results/iosurface_notify_lifetime_verdict_2026-11-10.md` §3).
+
+### 334.4 Their "new" OOB write IS our `0xa21475c` [O]
+
+`out/KERNEL-OOB-WRITE.md` presents CVE-2026-112507 at 27.0.1 `0xab6b660` (208 B).
+Arithmetic-independent fingerprint match shows it is our `ipc_port_request_alloc`
+site `0xfffffff00a21475c` (52 insns ≈ 208 B): identical `ldrb w8,[x0,#1]; tst
+w8,#7` gate, `ldr x16,[x17,#0x68]!`, `movk x17,#0xb9dc,lsl#48`, `lsl x11,x8,#4`,
+`csel x10,xzr,x12,hi` (discarded bound), and the same unchecked `str x9,[x12]`.
+They found 1 site; our `ipc_port_request_table_scan.py` fingerprints **10**
+(score 5-8). G2 is already CLOSED (host): every `ie_request` producer converges
+under the space lock; device oracle survived 120 fresh grow windows (§324/§332).
+No new site, no new producer.
+
+### 334.5 Their flagged surfaces are already closed here [O]
+
+M2Scaler reclaim/refcount (`scalertear_recheck_2026-11-09.md`,
+`scaler_teardown_delta_*`) and AppleCLCD2/DCP/IMF (`clcd_imf_setup_2026-11-08.md`,
+`clcd_sel6_and_imf_sel5_provider_bound_2026-11-10.md`,
+`dcp_guard_uaf_exploitability_recheck_2026-11-09.md`, `imf_sel15_closed_2026-11-05.md`).
+Their ANE/AGX findings are A19-specific (H16/G18P) and do not map to our A15.
+
+### 334.6 Verdict [O]
+
+The repo adds **nothing** to the kern-rw fork; it independently corroborates our
+two existing results (112477 = DoS; 112507 = G2 CLOSED) and our overall negative.
+Both repos independently conclude: **no usable app-reachable kernel
+memory-corruption primitive on 27.0.1/24A446.** The only new datum is the
+hardware MTE difference, which is immaterial. Standing verdict unchanged:
+`target proof: CLOSED`, kread backend `NONE`, kwrite backend `NONE`, uid 501.

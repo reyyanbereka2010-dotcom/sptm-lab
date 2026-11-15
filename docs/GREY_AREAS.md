@@ -125,6 +125,15 @@ window entered** and a valueless "clean" result. Any 27.0.1 run must show
 `grows completed > 0`; obtain a cold space with
 `devicectl device process launch --terminate-existing`.
 
+**External cross-check (2026-11-15) [O] — no change.** The external repo
+`Kimi-2011/ios27-iosurface-uaf` (A19) presents the same family as its "only
+surviving lead": its 27.0.1 `0xab6b660` (208 B, CVE-2026-112507) is
+byte-for-byte our `ipc_port_request_alloc` `0xa21475c` (identical prologue
+`ldrb w8,[x0,#1]; tst w8,#7` / `ldr x16,[x17,#0x68]!` / `movk #0xb9dc` /
+`lsl #4` / `csel …hi` / `str x9,[x12]`). It also fails reachability, as we do.
+No new site, no new producer → G2 stays CLOSED. Full note:
+`results/external_kimi_ios27_iosurface_uaf_crosscheck_2026-11-15.md`, STATUS §334.
+
 ## G3 — 27.3-beta TLBI-verify DT knobs (H4)
 
 **Anchor:** `reports/SPTM_vuln_hunt_27.0.1_to_27.3_beta_2026-11-04.md`
