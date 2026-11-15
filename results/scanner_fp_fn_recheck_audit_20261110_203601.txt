@@ -1,4 +1,4 @@
-image: /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
+image: ~/sptm-lab/lab/kc/kernel-24A446.decompressed
 text regions: 257   instructions decoded: 10704760
 
 == classify_tables.py:63 (args-load)

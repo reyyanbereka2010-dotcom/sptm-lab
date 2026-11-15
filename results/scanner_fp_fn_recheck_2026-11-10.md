@@ -191,7 +191,7 @@ touches the standing result: **no kernel read/write, no `uid=0`.**
 ./venv/bin/python lab/kc/isa_mnem.py
 
 # both directions, with the independent VEX check (angr venv)
-/Users/USER/angr-lab/.venv/bin/python lab/kc/mnem_census.py \
+~/angr-lab/.venv/bin/python lab/kc/mnem_census.py \
     lab/kc/kernel-24A446.decompressed
 
 # legacy-set surface (deduplicated corpus)

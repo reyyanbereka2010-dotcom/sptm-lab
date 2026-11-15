@@ -1211,4 +1211,4 @@ insert       -> B 0xfffffff00aaba724   0->35 insns   bound_gain 2
    added: adrp+8 mov+5 add+4 ldr+3 b+3 str+3 cbnz+2 pacibsp+1
    | vm_compressor_segment_buffer_size
 
-[written /path/to/sptm-lab/results/core_kernel_align_2026-11-07.json]
+[written ~/sptm-lab/results/core_kernel_align_2026-11-07.json]

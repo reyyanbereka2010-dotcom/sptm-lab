@@ -1,12 +1,12 @@
 # angr_diag.py validation transcript
 # when: 2026-11-10T20:16:33-06:00
-# interpreter (angr): /Users/USER/angr-lab/.venv/bin/python
+# interpreter (angr): ~/angr-lab/.venv/bin/python
 # interpreter (project): ./venv/bin/python
 
 == 1. verify (angr venv) ==
 {
  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
- "executable": "/Users/USER/angr-lab/.venv/bin/python",
+ "executable": "~/angr-lab/.venv/bin/python",
  "import_errors": {},
  "versions": {
   "angr": "10.0.6",
@@ -54,8 +54,8 @@
  "macho": "AARCH64",
  "unsupported": "CLECompatibilityError",
  "truncated": "struct.error",
- "json": "/path/to/sptm-lab/results/angr_diag_selftest_20261110_201635.json",
- "md": "/path/to/sptm-lab/results/angr_diag_selftest_20261110_201635.md"
+ "json": "~/sptm-lab/results/angr_diag_selftest_20261110_201635.json",
+ "md": "~/sptm-lab/results/angr_diag_selftest_20261110_201635.md"
 }
 
 == 3. real arm64e executable: sptm_27.0.1.bin ==
@@ -84,7 +84,7 @@ DID NOT LOAD: CLECompatibilityError at angr.Project: Unable to find a loader bac
 Python 3.9.6
 {
  "python": "3.9.6 (default, Aug 17 2026, 12:07:42)  [Clang 21.0.0 (clang-2100.3.34.1)]",
- "executable": "/path/to/sptm-lab/venv/bin/python",
+ "executable": "~/sptm-lab/venv/bin/python",
  "import_errors": {
   "angr": "ModuleNotFoundError: No module named 'angr'",
   "archinfo": "ModuleNotFoundError: No module named 'archinfo'",

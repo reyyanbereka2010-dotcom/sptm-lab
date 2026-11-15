@@ -19,7 +19,7 @@ if angr is absent the rest of the tooling is unaffected.
 ## Interpreter
 
 ```
-/Users/USER/angr-lab/.venv/bin/python tools/angr_diag.py <cmd>
+~/angr-lab/.venv/bin/python tools/angr_diag.py <cmd>
 ```
 
 The project venv (`./venv/bin/python`, 3.9) is deliberately untouched and has no

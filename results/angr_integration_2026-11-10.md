@@ -14,7 +14,7 @@ that nothing in the repo requires it and the project venv was not modified.
 
 | | angr venv | project venv |
 |---|---|---|
-| interpreter | `/Users/USER/angr-lab/.venv/bin/python` | `./venv/bin/python` |
+| interpreter | `~/angr-lab/.venv/bin/python` | `./venv/bin/python` |
 | python | 3.15.2 | 3.9.6 |
 | angr / archinfo / pyvex / cle | 10.0.6 | **absent** |
 | capstone | 5.0.9 | 5.0.9 |
@@ -147,7 +147,7 @@ rather than silently reporting agreement.
 ## 9. Reproduce
 
 ```bash
-PY=/Users/USER/angr-lab/.venv/bin/python
+PY=~/angr-lab/.venv/bin/python
 
 $PY tools/angr_diag.py verify
 $PY tools/angr_diag.py selftest

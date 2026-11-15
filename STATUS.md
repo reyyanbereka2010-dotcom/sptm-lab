@@ -1817,7 +1817,7 @@ uninitialised-kernel-heap leak** (read layer).
 97. **Developer/DVT DDI services give root *visibility*, not root *execution* [O].**
     Tested the non-vulnerability "Apple's own dev tooling" route on the attached
     device (Developer Mode = true, DDI mounted, `pymobiledevice3` over its
-    no-root userspace tunnel, UDID `<DEVICE_UDID_14_6>`). Every claim is
+    no-root userspace tunnel, UDID `<UDID>`). Every claim is
     measured; deductions are marked `[D]`. The net result: the documented
     developer services expose **root process/file information** but change
     nothing about the app's uid-501 privilege level — no path-based spawn, no
@@ -14080,7 +14080,7 @@ KDK at `lab/tmp_work/kdk_270/full/KDK.pkg/Payload/System/Library/Kernels/kernel.
 ### 309.1 Scope and method [O]
 
 Audited the whole tooling tree, not just the files touched by §304–§308. Body is
-`/path/to/sptm-resources` (726 `.py`, 86 `.sh`); the worktree holds only
+`~/sptm-resources` (726 `.py`, 86 `.sh`); the worktree holds only
 `lab/tmp_work/{fpair,krwscan,screen}.py`. After excluding the extracted vendor
 trees (`lab/tmp_work/kdk_2672|kdk_270|kdk_272`, `xnu-main`, `xnu-12377.121.6`,
 `im_extracted`, `kernels`) the audit set is **391 tool files** (164 `lab/kc`,
@@ -14146,7 +14146,7 @@ Ten files were genuinely broken; each is fixed and re-run:
   single-KDK tools, `272`+`2672` for `quick_intersect`).
 - **Nine scratch scripts in `lab/tmp_work`** (`find_sptm_refs{,2,3,4}`,
   `insp_sptm_seg`, `kc2_summary`, `kc2_sptm_raw`, `kc2_sptm_adrp`, `fix_dup_case`)
-  pointed at the retired `/path/to/sptm-lab` tree for modules that now
+  pointed at the retired `~/sptm-lab` tree for modules that now
   live in `sptm-resources`; two also opened a `.dgc` kernel that never existed
   (immediately overwritten by the `.dkc` line). Retargeted only where the target
   exists, and the dead assignment removed.

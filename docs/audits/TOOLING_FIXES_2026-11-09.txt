@@ -57,7 +57,7 @@ F5 [O] lab/dt/{27.0.1,27.2,27.3}/dtree.dtree.json regenerated from dtree.raw
    Note: lab/dt/27.2/dtree.dtree.json was already modified in git before this
    session.
 
-F6 [O] Hardcoded absolute /Users/USER/... paths in offline tools
+F6 [O] Hardcoded absolute ~/... paths in offline tools
    Replaced with paths derived from __file__. Files:
      lab/vt_fuzz_gen.py, lab/kc/bl_callers.py, lab/kc/blrefs.py,
      lab/kc/check_kfuzz_narg.py, lab/kc/compressor_enum.py (+ missing import os),

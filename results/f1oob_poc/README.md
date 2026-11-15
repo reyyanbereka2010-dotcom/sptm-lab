@@ -3,7 +3,7 @@
 IOSurface compressed-plane 32-bit wrap (F1OOB) — source, live device evidence,
 and the consumer audit for iOS 27.0.1 / 24A446.
 
-Collected 2026-11-07 from the workspace `/path/to/sptm-lab`.
+Collected 2026-11-07 from the workspace `~/sptm-lab`.
 Device: iPhone14,6 (iPhone SE 3), iOS 27.0.1 / 24A446, uid 501 (mobile),
 app `com.sptm-lab.SPBYHelper2` (product `VTDraw.app`).
 

@@ -5,7 +5,7 @@ What kernel memory can actually be read from a uid-501 app on iOS 27.0.1 /
 
 Device: iPhone14,6 (iPhone SE 3), 27.0.1 / 24A446, uid 501 (mobile), app
 `com.sptm-lab.SPBYHelper2` (product `VTDraw.app`). Collected 2026-11-07 from
-`/path/to/sptm-lab`.
+`~/sptm-lab`.
 
 ## Verdict
 
@@ -120,7 +120,7 @@ content class every trial (classifier noise, not a PT leak).
 ## Reproduce
 
 The files under `tools/` are review copies of repo scripts. They resolve paths
-relative to the repo, so run them from `/path/to/sptm-lab` as shown;
+relative to the repo, so run them from `~/sptm-lab` as shown;
 do not run them from inside this bundle.
 
 Vectors (host; safe configs only):
