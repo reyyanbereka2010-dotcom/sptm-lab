@@ -13,7 +13,7 @@ Resolution policy: no claim may remain between OPEN and CLOSED. A grey item
 that cannot be decided this session stays here with its decisive test named —
 it is never silently promoted to a fact.
 
-## G1 — Kernel read/write primitive (master fork)
+## G1 — Kernel read/write primitive (master fork) — CLOSED (documented negative) [O]
 
 **Anchor:** `docs/OPERATIONAL_TRUTH.md` ("Path to uid 0"),
 `results/SPTM_PATH_REQUIRES_KERN_RW.md`, `results/kernel_read/README.md`.
@@ -30,8 +30,9 @@ outcome of those tests forks everything downstream.
 **Decisive tests (now executed):** §323 `clcd2 strsweep` / `clcd2 bringup` and
 the binary lock-discipline verification of `ipc_entry_grow_table` on 24A446 —
 both have run (see §325/§326 and G2 below); neither flips G1.
-**Status today:** CLOSED-leaning `[O]` (0 structured PTE reads, kread backend
-`NONE`). Both §323 device tests have now run: `clcd2 bringup` closed negative
+**Status today:** resolved **CLOSED** `[O]` (see the resolution paragraph below);
+the body here is the evidence trail. No structured PTE reads, kread backend
+`NONE`. Both §323 device tests have now run: `clcd2 bringup` closed negative
 (§325.1) and `clcd2 strsweep` resolves to a **DoS invariant, not a primitive**
 — the panic is the deliberate `panic()` in `map_memory_dart`, reached only by
 AppleCLCD2/IOMobileFramebuffer UC selector 27 with a 16-byte struct input
@@ -47,7 +48,21 @@ data-slot reads). No app-reachable surface remains open on 24A446. The
 2026-11-15 §332 device session re-confirmed the grade: the ipc producer did not
 fire across **120 fresh grow windows** (`portcount` 68266/143, no panic),
 `krwprep leak 3` → `stable-same-offset=0` (kread gate still CLOSED), and the
-KASLR-leak surface is exhausted (§320). G1 stays **CLOSED-leaning [O]**.
+KASLR-leak surface is exhausted (§320).
+
+**Resolved 2026-11-15 — CLOSED (documented negative) [O].** G1 is pinned
+**CLOSED**, not CLOSED-leaning: every decisive test has now run and every one is
+negative, and the app-reachable surfaces that could carry a primitive are
+exhausted — §324 (ipc lock discipline), §325/§326 (`clcd2` strsweep → a DoS
+invariant, not a primitive), §328/§330/§331 (AGXG14P off-by-one latent, nothing
+constructs the class), §332 (ipc producer 0/120 fresh grow windows), §320
+(KASLR leak dead), and §333 (coresymbolicationd reachable but uniformly
+validated). The **only** remaining delivered surface is the G4 `pkd`/`amfid`
+branch, which stays **grey in G4** (read-only / entitlement-gated; its named
+structure-aware fuzz is low-prospect and unrun) — it is the single item that
+could re-open this fork, and nothing else remains. The package therefore stands
+as a negative result: `target proof: CLOSED`, kread backend `NONE`, kwrite
+backend `NONE`, uid 501.
 
 **Git branches:** `kern-read-open` and `kern-read-closed` carry the per-branch
 decision docs (`docs/paths/`).
@@ -242,6 +257,6 @@ definition until the named verification (GOT-helper symbolication) runs.
 
 ## Where this leaves the tree
 
-* `main` — the analysis + negative-result record (CLOSED-leaning G1).
+* `main` — the analysis + negative-result record (G1 CLOSED, documented negative).
 * `kern-read-open` — continuation plan if G1/G2 flip OPEN.
 * `kern-read-closed` — continuation plan if G1/G2 stay CLOSED.

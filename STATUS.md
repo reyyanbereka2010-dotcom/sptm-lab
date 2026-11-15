@@ -16668,3 +16668,13 @@ was not driven on-device.
 
 Files: `results/coresymbolicationd_re_2026-11-15/{REPORT.md,device_transcripts.md}`,
 `results/csym_fs_extract_2026-11-15/coresymbolicationd.dis`.
+
+### 333.6 Master fork (G1) pinned CLOSED [O]
+
+With §333 closing the coresymbolicationd branch, every decisive test under G1
+has run and every one is negative. G1 is therefore pinned **CLOSED (documented
+negative)** in `docs/GREY_AREAS.md` — no claim is left "CLOSED-leaning". The sole
+residual is the G4 `pkd`/`amfid` branch, which stays grey there (read-only /
+entitlement-gated; named fuzz unrun, low-prospect); it is the only item that
+could re-open the fork. Standing verdict unchanged: `target proof: CLOSED`,
+kread backend `NONE`, kwrite backend `NONE`, uid 501.
