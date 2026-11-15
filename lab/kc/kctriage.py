@@ -5,8 +5,20 @@ From-scratch pass (no 24B119 delta). For every one of the 256 fileset entries
 we resolve its sections, decode LC_FUNCTION_STARTS for exact function
 boundaries, and scan every data section for the two dispatch-table layouts:
 
-  IOExternalMethodDispatch     stride 32 : { fn*, scalarIn, structIn, scalarOut, structOut }
+  IOExternalMethodDispatch     stride 24 : { fn*, scalarIn, structIn, scalarOut, structOut }
   IOExternalMethodDispatch2022 stride 40 : the above + allowAsync, pad, checkEntitlement*
+
+The classic stride was 32 here for a long time. `IOExternalMethodDispatch` is
+8 + 4*4 = 24 bytes (8-byte alignment, no tail padding), so an array of them has
+stride 0x18; decoding at 0x20 desyncs on the second entry and both under-counts
+tables and mis-maps selectors -> handlers. `method_table.py` was corrected to 24
+(see `results/iogpufamily_dispatch_0x18_2026-11-15.md` §1); this census tool was
+not, so every "app-openable surface is clean" audit fed by its JSON
+(`openable_audit.py` / `openable_idxstore.py`) ran on the wrong table inventory.
+Fixed here. NB the looser 0x18 scan also admits false positives -- e.g. a
+8-byte-spaced function-pointer array (real stride 8) reads as a bogus 0x18
+table with a small period (IOSurface `__const` @0x80788e8: period 13). Validate
+any *new* table's real stride before auditing it.
 
 An entry is accepted when its first word decodes through the kernel chained-fixup
 scheme (target = 0xfffffff007004000 + (word & 0xffffffff)) to a VA inside that
@@ -62,7 +74,7 @@ def scan_section(data, f0, f1, lo, hi, min_entries):
     runs = {"2022": [], "classic": []}
     for i in idxs:
         i = int(i)
-        for style, stride in (("2022", 40), ("classic", 32)):
+        for style, stride in (("2022", 40), ("classic", 24)):
             step = stride // 8
             k = 0
             while i + step * k < nw:
@@ -96,7 +108,7 @@ def scan_section(data, f0, f1, lo, hi, min_entries):
                 runs[style].append((i, k))
 
     out = []
-    for style, stride in (("2022", 40), ("classic", 32)):
+    for style, stride in (("2022", 40), ("classic", 24)):
         step = stride // 8
         rs = runs[style]
         # drop any run fully contained (in index space) in another run
