@@ -16519,3 +16519,72 @@ cached `device.local → 192.0.2.30`; the live lease is `.111`. (b) A 65 535-por
 and a 1 270-socket scan both reported "0 open", yet a single targeted connect
 succeeds instantly — iOS throttles SYN floods, so **aggressive port scans of
 the device produce false negatives**. Probe specific ports, sequentially.
+
+## §332 — Device session: ipc1race properly dosed on a cold IPC space (120 grow windows, 8×180 s) — producer still not observed; leak gate still CLOSED (2026-11-15)
+
+Device back on USB (`<DEVICE_UDID_14_6>`, MiPhone, iOS 27.0.1). It is
+also on the Wi-Fi at **`192.0.2.40`** (lockdownd `62078` open); the
+`device.local → 192.0.2.30` record in the resolver is stale cache. All work
+below ran over USB via `iproxy -u <UDID> 2224:2224`.
+
+### 332.1 Baseline unchanged [O]
+
+`id` → `uid=501(mobile) euid=501`, not root. `krwprep status` → `target proof:
+CLOSED`, `kread backend: NONE`, `kwrite backend: NONE`.
+
+### 332.2 The dose-count trap: the entry table only grows [O]
+
+`ipc_entry_grow_table` has no shrink path, so the app's `ipc_space` reaches
+`table_size=68266` after one full run and **never grows again in that
+process**. Concretely:
+
+| run | config | `grows completed` | valid? |
+|---|---|---|---|
+| A | 20 s / 4 thr, cold | **60** | yes |
+| B | 180 s / 8 thr, same process | **0** | **no** — no race window entered |
+| C | 180 s / 8 thr, **cold after relaunch** | **60** | yes |
+
+Run B is the trap: it looks like a heavy run (71 M allocs, 6.4 M notifies) but
+`grows=0` means the `mach_port_allocate_name` climb never triggered
+`ipc_entry_grow_table`, i.e. the only code path that can produce a stale
+`ie_request` was never executed. Any 27.0.1 "clean 8-thread run" recorded
+without checking `grows completed > 0` is worthless.
+
+Cold space obtained with
+`xcrun devicectl device process launch --device <UDID> --terminate-existing
+com.sptm-lab.SPBYHelper2` (works without a developer disk image; `idevicedebug`
+does not, it needs the DDI).
+
+### 332.3 Results [O]
+
+Run A (20 s, 4 thr, cold): 60 grows / 308 rounds, alloc `ok=5 154 504`,
+notify `reg=2 121 693 cancel=2 112 492`, sparm `17 823`, histogram
+`{kr=0: 2 139 516, kr=0xf: 1 369}` → **survived**.
+
+Run C (180 s, 8 thr, cold): 60 grows / 665 rounds, final `68266`, alloc
+`ok=66 494 664`, notify `reg=5 915 492 cancel=5 789 539`, sparm `141 092`,
+histogram `{kr=0: 6 056 584, kr=0xf: 2 808}` → **survived**.
+
+No panic PC in `0xfffffff00a214000`–`0xfffffff00a216000`, no `brk` at
+`0xc7bddc`/`0xc7bdc8`. `portcount` after: `table_size=68266 in_use=143`.
+
+**120 fresh grow windows** this session (plus the 44–60 already recorded in
+§288–§292), no producer. G2 stays **second-stage**: the OOB index has to be
+supplied by a prior corruption primitive; 27.0.1 does not produce it under
+this harness.
+
+### 332.4 Leak gate re-measured [O]
+
+`krwprep leak 3` → `leak samples=3 kernel-shaped-qwords=8
+stable-same-offset=0`, `leak verdict: unstable/absent; kread gate remains
+CLOSED`. Same as §320; no new kread route.
+
+### 332.5 Operational notes for the next session [O]
+
+- `iproxy -u <UDID> 2224:2224` is the whole USB path; no password, no auth
+  (`spby@127.0.0.1`).
+- `idevicedebug run` fails without a mounted DDI; `devicectl ... process
+  launch --terminate-existing` does not need one.
+- Never port-scan the device hard: a 65 535-port scan and a 1 270-socket scan
+  both reported "0 open" while a single connect to `62078` succeeds in 10 ms.
+  iOS throttles SYN floods → sequential, targeted probes only.
