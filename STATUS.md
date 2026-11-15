@@ -16735,3 +16735,53 @@ Both repos independently conclude: **no usable app-reachable kernel
 memory-corruption primitive on 27.0.1/24A446.** The only new datum is the
 hardware MTE difference, which is immaterial. Standing verdict unchanged:
 `target proof: CLOSED`, kread backend `NONE`, kwrite backend `NONE`, uid 501.
+
+## 335 — IOExternalMethodDispatch is 0x18, not 0x20: IOGPUDeviceUserClient has 77 live selectors that were never decoded; the post-window `addMemoryFromResources` lead closes as a capacity pre-reserve (2026-11-15)
+
+Full write-up: `results/iogpufamily_dispatch_0x18_2026-11-15.md`.
+
+### 335.1 The tooling defect [O]
+
+`IOExternalMethodDispatch` is `{fn*, u32 x4}` = **24 bytes**, so an array of them
+has stride **0x18**, not 0x20. `lab/kc/method_table.py` carried
+`("classic", 32)` and therefore reported `tables found: 0` for IOGPUFamily; the
+`dispatch_any_stride.py` written earlier this session inherited a 0x18 candidate
+but gated on `build_refset`, which its own docstring documents as unsound (live
+tables can have no on-disk reference — chained-import binds are zero in the
+file). Both are fixed: stride 24, and `--require-ref` is opt-in.
+
+Verified before/after: 0 tables → `table (classic) @ 0xfffffff007ff8ca0
+entries=112`. Three confirmations: 112 gap-free entries all landing in
+IOGPUFamily `__text`; every declared field small and plausible with
+`0xffffffff` exactly where an unbounded struct size belongs; and sel 52's
+handler reading `IOExternalMethodArguments` at `+0x20/+0x30/+0x38/+0x40/+0x58/+0x60`.
+
+### 335.2 New app-reachable surface [O]
+
+`0xfffffff007ff8ca0` = `IOGPUDeviceUserClient`, **77 live selectors** (77 and
+83..111 are a `0xe00002e2` unsupported stub). Additional 0x18 arrays:
+`0x7ff9728`(28), `0x7ff78d8`(13), `0x7ff7ab8`(8) plus four 4–7-entry arrays.
+Reachability is device-measured: `AGXAcceleratorG14P types=[1]` is OPENABLE for
+uid 501, and its type-1 client is `IOGPUDeviceUserClient`. `svcscan` enumerates
+classes, not selectors, so this inventory was never in the ledger.
+
+### 335.3 Post-window candidate `IOGPUFamily 0x998ee20` — CLOSED as a bound defect [O]
+
+Symbol from the assert string: `IOGPUGroupMemory::addMemoryFromResources(IOGPUResource **const, const unsigned int)`.
+27.3 (`0x9a92c70`, ratio 0.897) adds a second **capacity pre-reserve**
+(`[x19+0x100]`/`[x19+0xd8]`) mirroring the existing first-set reserve, and panics
+if it fails. The added `b.hs` compares capacity against count — a reserve-skip
+test, not an index bound; the delta scanner matched its instruction shape only.
+The attacker index is bounded at `0xfffffff00996b22c`
+(`idx < device[+0x28]`), and set B has an on-demand doubling rebuild at
+`0x998ee20+0x8b4` (`cmp w13,#0x7f; b.ls ok; bl rebuild(setB, 0)`), with
+`0x9990348` growing only when `capacity < target` (`target = n` or `2*capacity`).
+All set-B accesses are masked by set B's own capacity. No unchecked access. The
+27.3 change is robustness, not a fix. **No primitive; no uid change; no krw.**
+
+### 335.4 Not touched / still open
+
+`0x8d5bc2c` (M2Scaler, ratio 0.915, 4662 insns) is the only unread
+high-confidence post-window candidate in an app-reachable kext. AGXG14P
+`0x82014fc` stays CLOSED latent. Standing verdict unchanged: `target proof:
+CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.

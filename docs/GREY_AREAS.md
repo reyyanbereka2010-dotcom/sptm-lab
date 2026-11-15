@@ -264,6 +264,41 @@ Each is its own OPEN/CLOSED fork and neither is established `[O]`:
 invariant — **[I]**"). Inferences used as load-bearing facts are grey by
 definition until the named verification (GOT-helper symbolication) runs.
 
+## G10 — IOGPUDeviceUserClient selector surface (77 live selectors) — OPEN
+
+**Anchor:** STATUS §335, `results/iogpufamily_dispatch_0x18_2026-11-15.md`.
+
+**Why it is grey.** `IOExternalMethodDispatch` is 24 bytes (stride 0x18), not the
+0x20/0x28 this repo decoded. IOGPUFamily's table at `0xfffffff007ff8ca0` has
+**112 entries / 77 live**, every field plausible, and it is reachable from the
+app sandbox (`AGXAcceleratorG14P types=[1]` openable for uid 501 [O, device];
+type-1 client is `IOGPUDeviceUserClient`). The table has **no** on-disk
+reference, which is normal here (chained-import binds are zero in the file) and
+is why `dispatch_any_stride.py`'s reference gate produced a false negative.
+
+**Direct consequence for prior negatives.** Any conclusion of the form "no
+dispatch table found ⇒ this kext's selector surface is closed" is unsupported
+until re-run at stride 0x18 with `--require-ref` off. This does not reopen the
+in-window CVE set; it corrects the surface inventory.
+
+**State today [O].** 112-entry table fully decoded. Unbounded-struct selectors —
+the only ones where the caller picks how many bytes cross the boundary — are
+`6/62` (`0x996d6d4`), `8/64` (`0x996da6c`), `25` (`0x996ddfc`), `45`
+(`0x996eb0c`), `52` (`0x996f1b8`), `53` (`0x996f348`); `22` is an
+`kIOReturnUnsupported` stub. `52` is audited and benign (§4 of the results doc).
+`8/64`'s first read (`0x998c910`) shows minimum-size checks plus `panic()` on
+inner-length violations. `6/62`, `25`, `45`, `53` unread.
+
+**Decisive test:** on MiPhone, `IOServiceOpen("AGXAcceleratorG14P", 1)` then
+`IOConnectCallMethod` selector `8` with `scalarInput={0}`, `structIn` = 0x58 zero
+bytes, `structOut` ≥ 0x58+0x1000. A return other than `0xe00002e2`
+(`kIOReturnUnsupported`) proves the selector is real on device and validates the
+0x18 decode end-to-end. Then read each remaining unbounded handler for a length
+taken from `structIn` without a `structInSize` comparison.
+
+**Status today:** grey — inventory measured, nine candidates enumerated, one
+closed benign, one partially read, seven unread.
+
 ## Where this leaves the tree
 
 * `main` — the analysis + negative-result record (G1 CLOSED, documented negative).

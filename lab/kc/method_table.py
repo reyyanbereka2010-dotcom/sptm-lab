@@ -7,8 +7,12 @@ the array that maps `IOConnectCallMethod(selector)` onto a handler. If a patched
 function is reachable from a handler in that table, an app can drive it; if it
 is only reachable from kernel-internal callers, it cannot.
 
-Two entry layouts exist. `IOExternalMethodDispatch` is 32 bytes:
+Two entry layouts exist. `IOExternalMethodDispatch` is 24 bytes:
     { fn*(8), scalarIn(4), structIn(4), scalarOut(4), structOut(4) }
+(The old 32-byte figure here was wrong. 8 + 4*4 = 24 with 8-byte alignment and
+no tail padding, so an array of them has stride 0x18. Decoding at 0x20 desyncs
+on the second entry and reports zero tables; IOGPUDeviceUserClient's 112-entry
+table at 0xfffffff007ff8ca0 is only visible at 0x18.)
 `IOExternalMethodDispatch2022` is 40 bytes, adding the async flag and an
 entitlement string pointer:
     { fn*(8), scalarIn(4), structIn(4), scalarOut(4), structOut(4),
@@ -27,8 +31,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from arm64_sweep import disasm_all                        # noqa: E402
 from kext_callers import kext_regions                     # noqa: E402
 from kext_func_diff import get_section, kext_sections     # noqa: E402
+from kext_names import KextNameError, resolve_kext_name   # noqa: E402
 
 DEFAULT_BASE = 0xFFFF_FFF0_0700_4000
 
@@ -65,7 +71,7 @@ def build_refset(data, regions, sections, tlo, thi, kext):
     md = _cs.Cs(_cs.CS_ARCH_ARM64, _cs.CS_MODE_LITTLE_ENDIAN)
     md.detail = True
     refs = set()
-    insns = list(md.disasm(get_section(data, sections, "__TEXT_EXEC", "__text")[1]
+    insns = list(disasm_all(md, get_section(data, sections, "__TEXT_EXEC", "__text")[1]
                            or get_section(data, sections, "__TEXT", "__text")[1],
                            get_section(data, sections, "__TEXT_EXEC", "__text")[0]
                            or get_section(data, sections, "__TEXT", "__text")[0]))
@@ -126,7 +132,15 @@ def main(argv=None):
 
     data = open(args.kernel, "rb").read()
     regions = kext_regions(data)
-    _n, sections, _r = kext_sections(data, args.kext)
+    known = {kn for _f0, _f1, _va, kn, _sn in regions}
+    try:
+        kext = resolve_kext_name(args.kext, known)
+    except KextNameError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    # Always resolve through kext_sections too (same rules); ignore count/name
+    # shape differences between the lab/ and lab/kc/ copies.
+    _resolved, sections, _r = kext_sections(data, kext)
     taddr, text = get_section(data, sections, "__TEXT_EXEC", "__text")
     if not text:
         taddr, text = get_section(data, sections, "__TEXT", "__text")
@@ -142,21 +156,24 @@ def main(argv=None):
         return args.base + (u64(data, fo) & 0xFFFFFFFF)
 
     print(f"kernel : {args.kernel}")
-    print(f"kext   : {args.kext}   __text {tlo:#x}..{thi:#x}")
+    print(f"kext   : {kext}   __text {tlo:#x}..{thi:#x}")
+    if args.kext != kext:
+        print(f"resolved from short name: {args.kext!r}")
 
-    refset = build_refset(data, regions, sections, tlo, thi, args.kext) \
-        if args.require_ref else None
-    if refset is not None:
-        print(f"refset : {len(refset)} referenced VAs (adrp+add and data pointers)")
+    # Always build the refset for labeling. Filtering on it remains opt-in:
+    # --require-ref is unsound when cross-kext binds are zero on disk.
+    refset = build_refset(data, regions, sections, tlo, thi, kext)
+    print(f"refset : {len(refset)} referenced VAs (adrp+add and data pointers)")
 
     styles = [("2022", 40)] if args.style == "2022" else \
-             [("classic", 32)] if args.style == "classic" else \
-             [("2022", 40), ("classic", 32)]
+             [("classic", 24)] if args.style == "classic" else \
+             [("2022", 40), ("classic", 24)]
 
     found = 0
+    shape_only = 0
     for style, ent in styles:
         for f0, f1, va, kn, sn in regions:
-            if kn != args.kext or sn.endswith("__text") or f1 - f0 < ent * 2:
+            if kn != kext or sn.endswith("__text") or f1 - f0 < ent * 2:
                 continue
             off = f0
             while off + ent * args.min_entries <= f1:
@@ -173,10 +190,16 @@ def main(argv=None):
                         break
                     ok += 1
                 tva = va + (off - f0)
-                if ok >= args.min_entries and (refset is None or tva in refset):
+                referenced = tva in refset
+                if ok >= args.min_entries and (not args.require_ref or referenced):
                     found += 1
+                    if referenced:
+                        tag = "[referenced]"
+                    else:
+                        tag = "[SHAPE-ONLY: no in-image pointer/adrp+add to this VA]"
+                        shape_only += 1
                     print(f"\ntable ({style}) @ {tva:#x}  in {sn}"
-                          f"  entries={ok}")
+                          f"  entries={ok}  {tag}")
                     for k in range(ok):
                         e = off + ent * k
                         fn = dec(e)
@@ -195,7 +218,7 @@ def main(argv=None):
                     off += ent * ok
                 else:
                     off += 8
-    print(f"\ntables found: {found}")
+    print(f"\ntables found: {found}  (shape-only: {shape_only})")
     return 0
 
 
