@@ -474,32 +474,46 @@ framework/rejection codes. sel 34 → `kIOReturnNotPrivileged`; sel 12 →
 ## 8. Post-window candidate close-outs (this session)
 
 Each candidate below was flagged because the 27.3-beta build has ≥1 more
-unsigned-bound branch than 24A446 in the aligned function. None survives reading.
+unsigned-bound branch than 24A446 in the aligned function. Seven of the eight
+close negative. **`0x8d5bc2c` does not** — see §8.1 (corrected 2026-11-15).
 
-### 8.1 M2Scaler `0x8d5bc2c` — CLOSED [O]
+### 8.1 M2Scaler `0x8d5bc2c` — CORRECTED: it *is* a capacity clamp [O, static]
 
-* **Reachability of the address itself:** referenced by **25 `__DATA_CONST`
-  slots** inside `AppleM2ScalerCSCDriver` (as chained-fixup rebases,
-  `target = base + (word & 0xFFFFFFFF)`), so it is a live virtual method, not
-  orphaned code. `AppleM2ScalerCSCDriver` is device-openable (`types=[0..7]`).
-  It has **no** direct BL/B caller and **no** `IOExternalMethodDispatch` entry —
-  M2Scaler's user-client table does not decode as classic 0x18
-  (`tables found: 0`), and its selectors are `0x8d03xxx`, far from this VA. So it
-  is a vtable/worker method, and static reachability from a selector is **not
-  established** (no KDK to symbolicate the vtable).
-* **What the "function" is:** `nA = 4662` instructions (~18.6 KB) is a merged
-  **blob** — the very next `bti c; pacibsp` prologue sits at `0x8d5bc2c+0x48b4`.
-  The delta scanner's function-start list did not split it, so its sequence diff
-  is unreliable.
-* **The two "added" `b.hi`/`b.lo` sites exist in both builds.** The A-side has a
-  `b.hi` at `+0x4920` (`cmp w8,#0xc` on a device type byte) and a `b.lo` at
-  `+0x4330`. The mid-blob accesses use the compiler `-fbounds-safety`
-  poison-pointer idiom (`add x16,x9,x22; movk x16,#0x2bad,lsl#48; csel x11,x11,x16,eq`),
-  i.e. a trap-on-OOB select, not an unchecked index.
-* **The genuinely B-only guards** (`B+0x43c0` `cmp w0,#2; b.hi`, `B+0x46cc`
-  `sub w9,w9,#3; cmp w9,#2; b.lo`) gate values returned by device/register reads
-  (`0x8ee8f80`, a firmware state byte `[obj+0x27c]`), used only as version/enum
-  switches. Not attacker-controlled indices. **No primitive.**
+*Erratum (2026-11-15).* The first version of this section called the function a
+"merged multi-function blob", said A already contained the added `b.hi`, and
+concluded the B-only guards were enum switches with "no primitive". All three
+were wrong. Full re-read:
+`results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md`; STATUS §335.6. Summary:
+
+* **One function, not a blob.** 4662 insns = `0x48d8` bytes; the next
+  `bti c; pacibsp` sits at `0x8d60508`, exactly one insn past `nA`. B is one
+  4774-insn function (next prologue `0x8e5a5d4`). The cited "A `b.hi` at
+  `+0x4920`" is index 4680 > `nA` — past the function end. **A has zero `b.hi`**
+  in the function (`b.lo:2, b.hs:1`, all matched by B); B has `b.hi:1, b.lo:3,
+  b.hs:1`, so both added UBOUNDs are genuinely B-only.
+* **The `cmp w0,#2; b.hi` guard is a trip-count clamp.** `x20` is an IOSurface
+  (`[ctx+0x490|0x750][0x90]`); `0x8d5fee4 bl 0x8dee608` → slot `0x7e687a8` →
+  `0x9c48d2c` = `ldr w0,[x0,#0x98]; ret`, so `n = surface[+0x98]`. A does
+  `mov w26,w0` and loops on `cmp x26,x21` with no clamp. The body writes
+  `str w23,[x9,x21,lsl #2]` at `obj+0x298` and `str w22,…` at `obj+0x2a4`;
+  `0x2a4-0x298 = 0xC` = 3 words, then separate scalar fields at `0x2b0/0x2b4`.
+  B clamps to `min(n,3)` for `n>0` (`0x8e59ef4 cmp w0,#2`; `0x8e59f60 mov
+  w0,#3`), identical behaviour for `n ∈ {0,1,2,3}`, different only at `n>3`.
+* **27.2 holds the A shape.** M's `0x8d928f0` has the same
+  `add #0x298/#0x2a4` + `cmp x26,x21` (`0x8d96fb0`) and no `cmp w0,#2`. The
+  clamp is new in 27.3 — post-window.
+* **Guard #2 is a widening, not a bound.** `0x8e5a1f8 sub w9,w9,#3; cmp #2;
+  b.lo 0x8e5a22c` accepts the state byte `{3,4}`; A's `cmp w9,#4; b.ne` accepted
+  only `4`, and the `b.lo` target is the per-index `0x24c`/`0x258` reads.
+* **No other added comparison is a length check:** 12 immediate `cmp`s are
+  enum/flags; 9 of 10 register `cmp`s are the `-fbounds-safety`
+  `cmp xN,wN,sxtw` poison-select idiom; the tenth is the loop bound.
+
+**Status:** CLOSED [O, static] as a bound-defect fix; **OPEN [D] as to
+exploitability** — whether IOSurface allows `[+0x98] > 3` to reach this virtual
+(25 `__DATA_CONST` slots, no direct caller, no dispatch entry, no KDK).
+Decisive test `T-M2S-PLANES` (4-plane surface as M2Scaler source). No primitive
+on the lab device; standing verdict unchanged.
 
 ### 8.2 M2Scaler `0x8d304d0` — CLOSED [O]
 

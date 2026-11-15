@@ -16811,15 +16811,15 @@ index reaches a load/store.
 The post-window set (24A446 → 27.3-beta, app-openable GPU/display kexts,
 `ratio ≥ 0.75`, added unsigned bound) is 8 entries and is now **fully read**:
 `0x82014fc` (prior, CLOSED latent), `0x8cb9948` (prior, CLOSED), `0x998ee20`
-(§335.3), and this session `0x8d5bc2c` (merged multi-function blob; B-only
-guards gate device enums; accesses use the `-fbounds-safety` poison-pointer
-idiom), `0x8d304d0` (new cleanup path, device-derived guards), `0x8d35a68`
+(§335.3), `0x8d304d0` (new cleanup path, device-derived guards), `0x8d35a68`
 (pure register-allocation diff — `autda` key register renamed), `0x9987c58` (new
 retry path, internal counter guards), `0x9a97e44` (new bounded alloc, device
-property clamped to 1000). **None is a bound defect.** `0x8d5bc2c` is a live
-M2Scaler virtual method (25 `__DATA_CONST` slots) but has no dispatch-table entry
-and no direct caller, so static reachability from a selector is not established
-(no KDK to symbolicate the vtable) — noted [D], not a lead.
+property clamped to 1000) — **none of these seven is a bound defect** — and
+`0x8d5bc2c`, which is **not** in that class: it is a single function, and one of
+its two B-only guards is a capacity clamp on a loop-indexed write. §335.4's
+"merged multi-function blob / guards gate device enums / not a bound defect"
+reading of `0x8d5bc2c` is **refuted**; see §335.6 and
+`results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md`.
 
 AGXG14P `0x82014fc` stays CLOSED latent. Standing verdict unchanged: `target
 proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
@@ -16851,3 +16851,60 @@ qwords (clocks, uptime counters, the name `"AGXG14P"`, zeros) — no KASLR/info
 leak. sel 54's `0xe00002e2` comes from `0x998e108`, not the static stub
 `0x996f538` (which is outside the 56-entry table). Standing verdict unchanged:
 `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
+
+### 335.6 M2Scaler `0x8d5bc2c` — the 27.3 guard *is* a capacity clamp (correction to §335.4) [O, static] (2026-11-15)
+
+Re-read at instruction level. Three §335.4/§8.1 claims fall:
+
+* **Not a merged blob.** One function, 4662 insns = `0x48d8` bytes; the next
+  `bti c; pacibsp` sits at `0x8d60508`, exactly one insn past `nA`
+  (`0x8d5bc2c+0x48dc`). B is one 4774-insn function (next prologue
+  `0x8e5a5d4`).
+* **A has zero `b.hi` in the function.** The cited "A `b.hi` at `+0x4920`" is
+  index 4680 > `nA`, i.e. past the end. A has `b.hi:0, b.lo:2, b.hs:1`; B has
+  `1/3/1`. Both added UBOUNDs are genuinely B-only.
+* **Guard #1 is not an enum gate.** Its value is the loop trip count, read at
+  `cmp x26,x21` (A) / `cmp x27,x21` (B). The earlier "dead store" came from
+  grepping `w26` only.
+
+**Mechanism.** Signature `(self=x0, mode=w1, ctx=x2)`; sub-object
+`ctx + (mode==1 ? 0x750 : 0x490)`; `x20 = [sub+0x90]` is an **IOSurface**
+(every thunk on it resolves into `com.apple.iokit.IOSurface`: `+0x80`, `+0x98`,
+`+0x234`, bitfield `+0x3d1`, and the plane accessor `0x9c48d90`). The count call
+`0x8d5fee4 bl 0x8dee608` → slot `0x7e687a8` → `0x9c48d2c` =
+`ldr w0,[x0,#0x98]; ret`. So `n = surface[+0x98]`.
+
+A (`0x8d5fee8 cbz w0`; `0x8d5fef0 mov w26,w0`) runs the loop with the raw `n`.
+The body writes `str w23,[x9,x21,lsl #2]` at `obj+0x298` (`0x8d602dc`) and
+`str w22,…` at `obj+0x2a4` (`0x8d602e4`); `0x2a4-0x298 = 0xC` = **3 words**, and
+`0x2b0`/`0x2b4`/`0x2bc` are separate scalar fields — both arrays are 3-entry. A
+third array at `obj+0x200` uses the same counter.
+
+B clamps: `0x8e59ef4 cmp w0,#2; 0x8e59ef8 b.hi 0x8e59f60` → `0x8e59f60
+mov w0,#3`, while `1..2` keep `n` and `0` takes the no-plane path. The second
+getter call is the same thunk/arg on a pure `ldr;ret`, so the bound is
+**`min(n,3)` for `n>0`**. Behaviour is identical for `n ∈ {0,1,2,3}` and differs
+only at `n>3` — a minimal bound patch.
+
+**Window.** 27.2 (24B119) holds the byte-identical A shape at `0x8d928f0`
+(same `add #0x298/#0x2a4`, `cmp x26,x21` at `0x8d96fb0`) and **no** `cmp w0,#2`.
+The clamp is new in 27.3, i.e. post-window.
+
+**Guard #2 is not a bound.** `0x8e5a1f8 ldrb w9,[x10]; sub #3; cmp #2;
+b.lo 0x8e5a22c` accepts the state byte `{3,4}`, and the target is the per-index
+`0x24c`/`0x258` reads, not an error path. A's counterpart `0x8d60260 cmp w9,#4;
+b.ne` accepted only `4`: the change *widens* the enum set.
+
+**Everything else added is not a length check.** The 12 added immediate `cmp`s
+are enum/flags (`#2,#1,#9,#7,#5,#4,#0x10,#0x20`); 9 of the 10 register `cmp`s
+are `cmp xN,wN,sxtw` (the `-fbounds-safety` truncation check feeding the
+`0x2bad` poison-select, present in A); the tenth is the loop bound. No added
+comparison bounds an index against a length in memory.
+
+**Open.** (i) whether IOSurface caps `[+0x98]` at 3 for this path, (ii) whether
+a caller-supplied surface reaches this virtual — 25 chained-fixup slots in
+`AppleM2ScalerCSCDriver/__DATA_CONST`, no direct caller, no dispatch entry, no
+KDK to symbolicate. Named decisive test `T-M2S-PLANES`: 4-plane
+`kIOSurfacePlaneInfo` surface as M2Scaler source → 27.0.1/27.2 should corrupt
+`array2[0]`/`obj+0x2b0`, 27.3 clamps. Static status: **CLOSED as a bound-defect
+fix; OPEN as to exploitability.** No primitive; no uid change; no krw.

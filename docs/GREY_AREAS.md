@@ -313,10 +313,22 @@ which test `cbz w1` (index 0 invalid) then `cmp w1,[obj+0x28]; b.hs` (fail or
 `-fbounds-safety` poison-pointer idiom (`ubfiz x9,x1,#3,#0x20; …
 movk x16,#0x2bad,lsl#48; csel …,eq`). No unchecked index reaches a load/store.
 
-**Post-window candidate set: complete and negative [O].** `0x82014fc`,
-`0x8cb9948`, `0x998ee20`, `0x8d5bc2c`, `0x8d304d0`, `0x8d35a68`, `0x9987c58`,
-`0x9a97e44` — all read in full; none is a bound defect (STATUS §335.4, results
-doc §7.1/§8).
+**Post-window candidate set: read in full — one is a real bound fix [O, static].**
+`0x82014fc`, `0x8cb9948`, `0x998ee20`, `0x8d304d0`, `0x8d35a68`, `0x9987c58`,
+`0x9a97e44` are not bound defects. `0x8d5bc2c` is not in that class: the 27.3
+build clamps the trip count of a loop whose body writes through the counter into
+`obj+0x200`, `obj+0x298` and `obj+0x2a4`, and the last two are provably 3-entry
+(`0xC` apart, then scalar fields). The count is an IOSurface field (`+0x98`)
+read via `0x9c48d2c`; 27.0.1 and 27.2 use it raw. 27.3 does `cmp w0,#2; b.hi`
+→ `n = 3` (`min(n,3)` for `n>0`). That is a capacity clamp on an indexed kernel
+write, not an enum gate; the earlier "merged blob / not a bound defect" reading
+is refuted. **CLOSED [O, static] as a bound-defect fix; OPEN [D] as to
+exploitability** — whether IOSurface allows `[+0x98] > 3` to reach this virtual
+(25 un-symbolicated `__DATA_CONST` slots, no caller, no dispatch entry, no KDK).
+Decisive test `T-M2S-PLANES`: a 4-plane `kIOSurfacePlaneInfo` surface installed
+as the M2Scaler source → pass if 27.0.1/27.2 corrupt `array2[0]`/`obj+0x2b0`
+while 27.3 clamps; fail if the surface is rejected before the method. STATUS
+§335.6, `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md`.
 
 **Decisive test — RUN and PASSED [O, device] (2026-11-15).**
 `IOServiceOpen("AGXAcceleratorG14P", 1)` succeeds for uid 501 [O]; sel `0`
