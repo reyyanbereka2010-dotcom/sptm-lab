@@ -141,7 +141,20 @@ parser, with the framing TBD"; "also a genuine delivered surface, also TBD".
 
 **Decisive test:** a structure-aware fuzz driver against the request-type
 dispatch (the `pkd` acceptance map names the grammar).
-**Status today:** undecided — both sub-cases measured, framing not chosen.
+**Status today (2026-11-15):** the *framing* is no longer the blocker — it is
+recovered (`results/pkd_protocol_recheck_2026-11-08.md`: keys
+`request`/`version`/`uuids`/`rules`/`flags`, request values `add|remove|bulk|
+match|ready|access|annotate|bulk-annotate|find`), and live probes already
+reached request-specific validation (`annotate` → "bad annotations dictionary",
+`match` → a `matches` object). So the decisive *fuzz* is buildable but
+**unrun**, and the reachable surface is unpromising: the only mutating op
+(`add`) is **entitlement-gated before request data is consumed**; the read-only
+ops return public catalog metadata (`match`'s 7.9 MB object is the
+`AlchemistInferenceProvider` Info.plist, directly readable —
+`results/pkd_match_recheck_2026-11-09.md`); and the sibling amfid SuperBlob
+path took **6 000** mutations with 0 unusual outcomes (§199). Stays grey (the
+decisive test is named, not silently promoted) — but it is a low-prospect
+target, not a hidden win.
 
 ## G5 — kalloc reach in the undersized-allocation write hunt `[D]`
 
