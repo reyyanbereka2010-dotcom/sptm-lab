@@ -16469,3 +16469,28 @@ second-stage lead and `ipc1race` stays the device oracle for it.
   `skipdata` fix (this entry).
 - No claim is promoted: `target proof: CLOSED`, `kread: NONE`,
   `kwrite: NONE`, uid 501.
+
+### 331.6 Correction to 331.1: the device's IP moved, so "offline" was a bad test [O]
+
+331.1's "three independent checks" were weaker than graded: the two cached
+addresses (`.142`/`.206`) are stale, and the 254-process `nc -z -G` sweep was
+unreliable. Redone properly:
+
+- `device.local` resolves to **192.0.2.30** (`dns-sd -Q`, cached A record).
+- `_apple-mobdev2._tcp` advertises
+  `00:00:5e:00:53:02@fe80::200:5eff:fe00:5302-supportsRP-26`, SRV
+  `device.local.:32498` — an iOS **private Wi-Fi** MAC, i.e. the phone has
+  been on this network recently and took a new DHCP lease (`.222`).
+- But nothing is live now: ARP for `.222` is `(incomplete)`; unicast ICMPv6 to
+  the link-local is `No route to host` (no NDP entry); multicast `ping6
+  ff02::1%en0` returns replies from the Mac, the gateway and one other host
+  but **not** from the phone; a direct mDNS query gets no answer; TCP
+  2224/32498/22 all time out; and a proper async sweep of `192.0.2.0/24` on
+  ports 2224/22/62078/44/8080 returns **0 open endpoints**.
+
+So the mDNS/uDNS records are cache. The phone is either locked/asleep (iOS
+drops off L2 in Wi-Fi power-save) or associated to a different SSID. The
+helper does bind all interfaces (`NWListener(using: .tcp, on: 2224)`, no
+loopback parameter), so port 2224 over Wi-Fi is valid **when the device
+answers at L2**. §331.1's conclusion (device-gated work blocked) stands; its
+stated evidence is superseded by the above.
