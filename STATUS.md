@@ -16779,9 +16779,32 @@ The attacker index is bounded at `0xfffffff00996b22c`
 All set-B accesses are masked by set B's own capacity. No unchecked access. The
 27.3 change is robustness, not a fix. **No primitive; no uid change; no krw.**
 
-### 335.4 Not touched / still open
+### 335.4 Static audit finished — every unbounded selector hardened, every post-window candidate closed [O]
 
-`0x8d5bc2c` (M2Scaler, ratio 0.915, 4662 insns) is the only unread
-high-confidence post-window candidate in an app-reachable kext. AGXG14P
-`0x82014fc` stays CLOSED latent. Standing verdict unchanged: `target proof:
-CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
+The nine unbounded-struct selectors (`6/62`, `8/64`, `22`, `25`, `45`, `52`,
+`53`) are all read at instruction level (results doc §5.1–§5.5). `22` is an
+`kIOReturnUnsupported` stub; the other eight each pin the struct length to a
+device constant (`6/62`: `== device[0xf8]+0x270` and `>= 0x408`), an exact
+scalar product (`25`: `== scalar[2]*scalar[3]`, no overflow), an exact
+`8+24k` entry count (`45`), a `count*8` minimum (`53`), or the sub-callee's own
+check (`8/64`, via `0x998c910`; `52`, §4). `8/64`'s `0x998c910` (596 insns) was
+read in full: every `structIn` read is at offset ≤ 0x50 within the `>= 0x58`
+base check, `+0x3c` is compared against a computed size with `panic()` on
+violation, and `structInSize` is forwarded to each sub-call. All fail closed.
+**No unchecked length, no primitive.**
+
+The post-window set (24A446 → 27.3-beta, app-openable GPU/display kexts,
+`ratio ≥ 0.75`, added unsigned bound) is 8 entries and is now **fully read**:
+`0x82014fc` (prior, CLOSED latent), `0x8cb9948` (prior, CLOSED), `0x998ee20`
+(§335.3), and this session `0x8d5bc2c` (merged multi-function blob; B-only
+guards gate device enums; accesses use the `-fbounds-safety` poison-pointer
+idiom), `0x8d304d0` (new cleanup path, device-derived guards), `0x8d35a68`
+(pure register-allocation diff — `autda` key register renamed), `0x9987c58` (new
+retry path, internal counter guards), `0x9a97e44` (new bounded alloc, device
+property clamped to 1000). **None is a bound defect.** `0x8d5bc2c` is a live
+M2Scaler virtual method (25 `__DATA_CONST` slots) but has no dispatch-table entry
+and no direct caller, so static reachability from a selector is not established
+(no KDK to symbolicate the vtable) — noted [D], not a lead.
+
+AGXG14P `0x82014fc` stays CLOSED latent. Standing verdict unchanged: `target
+proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.

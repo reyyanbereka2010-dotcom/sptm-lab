@@ -283,21 +283,34 @@ in-window CVE set; it corrects the surface inventory.
 
 **State today [O].** 112-entry table fully decoded. Unbounded-struct selectors —
 the only ones where the caller picks how many bytes cross the boundary — are
-`6/62` (`0x996d6d4`), `8/64` (`0x996da6c`), `25` (`0x996ddfc`), `45`
-(`0x996eb0c`), `52` (`0x996f1b8`), `53` (`0x996f348`); `22` is an
-`kIOReturnUnsupported` stub. `52` is audited and benign (§4 of the results doc).
-`8/64`'s first read (`0x998c910`) shows minimum-size checks plus `panic()` on
-inner-length violations. `6/62`, `25`, `45`, `53` unread.
+`6/62` (`0x996d6d4`), `8/64` (`0x996da6c`), `22` (`0x996dd20`), `25`
+(`0x996ddfc`), `45` (`0x996eb0c`), `52` (`0x996f1b8`), `53` (`0x996f348`).
+**All are now read (results doc §5.1–§5.5).** `22` is an `kIOReturnUnsupported`
+stub. `52` is audited benign (§4). `8/64`'s `0x998c910` (596 insns) is read in
+full: all `structIn` reads lie within the `>= 0x58` base check, the length fields
+`+0x38`/`+0x3c` are validated, and violations `panic()`. `6/62` pins
+`structInSize == device[0xf8]+0x270` and `>= 0x408`; `25` pins
+`== scalarInput[2]*scalarInput[3]` with no overflow; `45` pins a `8+24k` entry
+count whose header word must equal `k`; `53` pins `structInSize >= count*8`. Every
+unbounded handler **fails closed**. No unchecked length, no primitive.
 
-**Decisive test:** on MiPhone, `IOServiceOpen("AGXAcceleratorG14P", 1)` then
-`IOConnectCallMethod` selector `8` with `scalarInput={0}`, `structIn` = 0x58 zero
-bytes, `structOut` ≥ 0x58+0x1000. A return other than `0xe00002e2`
-(`kIOReturnUnsupported`) proves the selector is real on device and validates the
-0x18 decode end-to-end. Then read each remaining unbounded handler for a length
-taken from `structIn` without a `structInSize` comparison.
+**Static audit: complete and negative [O].** The post-window candidate set
+(24A446 → 27.3-beta, app-openable GPU/display kexts, added unsigned bound) was
+also read in full and closed: `0x82014fc`, `0x8cb9948`, `0x998ee20`,
+`0x8d5bc2c`, `0x8d304d0`, `0x8d35a68`, `0x9987c58`, `0x9a97e44` — none is a
+bound defect (STATUS §335.4, results doc §7.1/§8).
 
-**Status today:** grey — inventory measured, nine candidates enumerated, one
-closed benign, one partially read, seven unread.
+**Decisive test (the only remaining discriminator) [D]:** on MiPhone,
+`IOServiceOpen("AGXAcceleratorG14P", 1)` then `IOConnectCallMethod` selector `8`
+with `scalarInput={0}`, `structIn` = 0x58 zero bytes, `structOut` ≥ 0x58+0x1000.
+A return other than `0xe00002e2` (`kIOReturnUnsupported`) proves the selector is
+real on the device and validates the 0x18 decode end-to-end; `0xe00002e2` would
+mean the table is not this client's. The host-side length audit it used to gate
+is now done.
+
+**Status today:** grey — inventory measured and every unbounded handler read
+(hardened, negative); the sole open item is the [D] device validator for the
+0x18 decode. No primitive found statically.
 
 ## Where this leaves the tree
 
