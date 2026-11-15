@@ -49,7 +49,11 @@ decision docs (`docs/paths/`).
 **Decisive test:** binary lock-discipline verification of
 `ipc_entry_grow_table` (24A446) + on-device `necpfuzz` for the §142.6
 reachability half.
-**Status today:** under test — no verdict written.
+**Status today (2026-11-15):** the lock-discipline half is **executed and
+verified [O]** (STATUS §324: one writer-marked lock scope contains every
+`ie_request` write; live entries re-derived via PAC-auth'd rebind helpers).
+Remaining halves: `necpfuzz` reachability (§142.6) and the free→live
+interleave measurement (`ipc1race`). Still under test — no flip.
 
 ## G3 — 27.3-beta TLBI-verify DT knobs (H4)
 
@@ -61,10 +65,14 @@ reachability half.
 | **OPEN** — knobs genuinely removed in 27.3 beta | drain-verify moved/renamed in firmware | re-diff DT + firmware strings; new SPTM lever to hunt |
 | **CLOSED** — knobs merely renamed/relocated | verification leg unchanged from 27.2 | no new lever; H4 closes as 27.2-equal |
 
-**Decisive test:** DeviceTree 27.3-beta (24C5037i) sgx/dart property diff vs
-24B119 — both trees already extracted under `lab/dt/`.
-**Fix applied 2026-11-15:** the H4 row no longer says "unclear"; it states
-this fork and the decisive test.
+**Resolved 2026-11-15 — CLOSED, branch "knobs removed" [O].** Decisive test
+run on both artifacts (`lab/dt/27.3/dtree.dtree.json` + `sptm_24C5037i.bin`):
+the 27.3 DT has **0** verify/tlbi properties anywhere (27.2: 3 on sgx), and
+the 27.3 SPTM still parses the identical property names (error string intact)
+— so the opt-in machinery is alive but cannot be enabled from the attacker's
+side of the boot DT. H4 closes 27.2-equal for app attack surface. Residual
+[D]: one IODeviceTree read on a 27.3-beta device to exclude packaging drift.
+(STATUS §324.)
 
 ## G4 — amfid / coresymbolicationd delivered-parse framing (TBD)
 

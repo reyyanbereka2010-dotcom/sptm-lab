@@ -15966,3 +15966,42 @@ uid:            501
 ```
 
 No KASLR leak.  No bypass.  No kernel primitives.
+
+## 324 — static binary recon across 24A446 / 24B119 / 24C5037i: G2 lock-discipline verified, G3 DT closed, AGXG14P off-by-one found fixed only in 27.3 (2026-11-15) [O]
+
+Three decisive tests from `docs/GREY_AREAS.md` were executed against the on-disk
+binaries (no device needed); full evidence: `results/binaries_vuln_recon_2026-11-15/REPORT.md`.
+
+1. **G2 (`ipc_entry_grow_table` lock discipline) — verified in the binary [O].**
+   A-side `0xfffffff00a203eb4` (B `0xfffffff00a243e44`, similarity 1.0): entry marks
+   the writer (`tpidr_el1` → `is+0x60`), takes the space lock
+   (`bl 0xfffffff00a24f5a8`), and every `ie_request` (+0xc) write — bulk fill and
+   the tail `ldr w8,[x28,#0xc]; str w8,[x25,#0xc]` — runs inside that one hold.
+   Live entries' request slots are re-derived via the PAC-auth'd rebind helpers
+   (`bl 0xfffffff00a206018` / `0xfffffff00a205ea8`, old object `autda`-checked,
+   NEW index), not raw-copied. Residual [D]: the free→live interleave still rests
+   on the §143.4 write-ordering argument; `ipc1race` measures it on device. No
+   grade change — producer remains un-pinned.
+
+2. **G3 (27.3-beta TLBI knobs) — CLOSED [O].** `lab/dt/27.3/dtree.dtree.json`
+   has **0** verify/tlbi properties anywhere (27.2: 3 on `/arm-io/sgx`), while
+   `sptm_24C5037i.bin` still ships the identical DT-parse machinery (error string
+   "verify-gmmu-tlbis-at-sync is enabled but gmmu-tlbi-verification-reg is not
+   set" present). Branch taken: knobs **removed from the 27.3-beta DT**, not
+   renamed; the verify leg is DT-opt-in and cannot be enabled by the attacker.
+   Residual [D]: one IODeviceTree read on a 27.3-beta device to exclude
+   packaging drift.
+
+3. **Fresh GPU finding — AGXG14P off-by-one fixed only in 27.3 [O].** Dual
+   scanner runs (`lab/kc/kext_delta_scan.py` with B=24B119 and B=24C5037i,
+   255/255 kexts each) give 49 kexts whose fix-shaped guard candidates appear
+   ONLY vs 27.3. At A `0xfffffff0082014fc` (166-insn pair, ratio 0.994):
+   24A446 guards the table index with `cmp w8,w11; b.lo` — **idx == count is
+   accepted** — before `ldr x10,[x8,w11,uxtw #3]`; 27.3-beta `0xfffffff0082316b4`
+   tightens to `b.ls` (rejects ==), i.e. a one-entry (8-byte) over-read at
+   idx==count on 24A446, unchanged on 24B119 [O]. AGXAccelerator is one of the
+   four app-openable services [O], so mapping this function into the AGX
+   selector surface (via the §314 dispatch census) is the next decisive step [D].
+   The remaining 48 kexts are unverified leads (APPLES rule: candidate ≠ bug).
+
+Standing verdict unchanged: kread/kwrite `NONE`, uid 501, no kernel primitives.
