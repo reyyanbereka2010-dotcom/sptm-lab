@@ -18821,3 +18821,42 @@ property path (G17), and this MIG scalar entry (G18). All bounded negatives. No
 static primitive; kread `NONE`, kwrite `NONE`, uid 501. Device blockers unchanged
 (all three units `unavailable`); first device action when a unit is online:
 `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 374 — device prep: surface matrix now covers the non-census entry classes; G17/G18 device gaps named (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `38101291`;
+dirty held at 681.
+
+**The objective's part 2** is "prep all surfaces/primitives for device side
+testing." The static half is exhausted (STATUS §373): every app-reachable input
+class has a bounded-negative resolution. This step closes the *prep* gap in the
+coverage artifact.
+
+**What changed.**
+- `lab/kc/device_surface_matrix.py` — the canonical surface→device-command
+  coverage tool — previously covered only the 14 census selector maps. It now also
+  states coverage for the non-census **entry-class** surfaces the host passes
+  named (T-INPUT-BASE method side, the copy-from-user family, **G17** the property
+  path, **G18** the MIG scalar entry) via a new `ENTRY_CLASS_SURFACES` table, and
+  prints the no-command ones as explicit gaps. Every curated token is still
+  validated against the live HEAD dispatch set, so a stale name fails loudly
+  (exit 2); the tool runs clean (exit 0).
+- `results/device_test_plan_2026-11-15.md` — §4.1 gains **G17** and **G18** gap
+  rows, and a new **§12** gives the exact device procedure + oracle for each once
+  a harness token exists.
+
+**The named gaps [O].** At HEAD (`git show HEAD:JBApp/SSHServer.swift`) the harness
+calls `IOServiceOpen`, `IOConnectCallMethod` and `IOConnectCallAsyncMethod` only.
+It never calls `IOConnectSetCFProperties` (G17) or
+`IOConnectSetNotificationPort` / `IOConnectAddClient` / `IOConnectGetService`
+(G18), so both device tests are gated on a one-line addition to the forbidden
+dirty `JBApp/SSHServer.swift`. Device procedures and oracles are now pre-written
+(plan §12): G17 = fuzz `io_connect_set_properties` with adversarial/nested CF and
+a >4 MiB payload; G18 = sweep `type` across the `[0,count]`/`[-1,count+1]`
+boundary on the three `+0x548`-indexing openable clients.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable` (`lab/spby_remote.py discover` → no endpoint);
+campaign runner green (`lab/test_device_campaign.py` 14/14). First device action
+when a unit is online: `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
