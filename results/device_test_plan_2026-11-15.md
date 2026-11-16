@@ -523,7 +523,11 @@ T=/tmp/decmpfs-tools; mkdir -p $T
 git show HEAD:results/kernel_read/tools/decmpfs_gen.py   > $T/decmpfs_gen.py
 git show HEAD:results/kernel_read/tools/decmpfs_sweep.py > $T/decmpfs_sweep.py
 ( cd $T && python3 decmpfs_gen.py gen --out /tmp/decmpfs_vectors )   # manifest.json + per-config blobs
+# the manifest is read FIRST — push it, then the config's blobs
+python3 lab/spby_remote.py push /tmp/decmpfs_vectors/manifest.json \
+    decmpfs_vectors/manifest.json
 for f in decmpfs.hex rfork.bin original.bin original.sha256; do
+  [ -s /tmp/decmpfs_vectors/chunked-produce0-one/$f ] || continue   # skip absent/0-byte (inline rfork)
   python3 lab/spby_remote.py push /tmp/decmpfs_vectors/chunked-produce0-one/$f \
       decmpfs_vectors/chunked-produce0-one/$f
 done
@@ -531,8 +535,11 @@ done
 
 (Verified: the HEAD generator emits `manifest.json` + 8 configs, each with
 `decmpfs.hex`/`original.bin`/`original.sha256` and — for chunked configs —
-`rfork.bin`; `chunked-produce0-one` is the primary hostile trigger. Push **all**
-hostile configs the oracle should score, not just one.)
+`rfork.bin`; `chunked-produce0-one` is the primary hostile trigger. `manifest.json`
+must be pushed **and** each config's blobs; the bridge cannot push a zero-byte
+file, so skip `rfork.bin` for inline configs — absent means empty, and
+`loadVectors` treats a missing `rfork.bin` as empty. Push **all** hostile configs
+the oracle should score, not just one.)
 
 Procedure (uses the decmpfs read-back surface, which the G1 read-half already
 exercises):
