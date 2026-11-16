@@ -279,11 +279,13 @@ with `python3 lab/spby_remote.py log N`.
 
 ### 4.1 Other device-resolvable grey items (route or name the gap) — [O]
 
-The runbook above covers the G12 coverage gap. Three further grey items in
+The runbook above covers the G12 coverage gap. Five further grey items in
 `docs/GREY_AREAS.md` are also resolvable on a device; each is routed to its
-command below, or — where HEAD's dispatch has **none** (166 `case` tokens
-enumerated) — named as a gap that needs harness work, so the session does not
-silently skip it.
+command below, or — where HEAD's dispatch has **none** — named as a gap that
+needs harness work, so the session does not silently skip it. (The generated
+coverage matrix `lab/kc/device_surface_matrix.py` prints the same split: the 14
+census kexts *and* the non-census entry-class surfaces, marking the no-command
+ones as explicit gaps.)
 
 | grey item | command (HEAD) | oracle / decisive read |
 |---|---|---|
@@ -291,6 +293,8 @@ silently skip it.
 | **G4** amfid branch (already CLOSED) | `amfid control`, then `amfid fuzz N [seed]`, `amfid load <name>`, `amfid raw <hex>` | a root-parser anomaly (non-`E*` verdict / crash) — re-confirmation only |
 | **G4** pkd branch (OPEN, unterminated) | **none** — no `pkd` dispatch in HEAD | the named decisive test (structure-aware fuzz of the `request`-type dispatch: `add`/`remove`/`bulk`/`match`/`ready`/`access`/`annotate`/`find`) is **unbuilt**; needs harness work |
 | **G7** MiPhone PF observer (inconclusive) | **none** — no observer/post-close dispatch in HEAD | instrumented post-`close` messages on the observer port during a fg/bg toggle; needs harness work |
+| **G17** property deserialization (CLOSED negative-with-caveat) | **none** — no `IOConnectSetCFProperties`/`setProperties` dispatch in HEAD | fuzz `io_connect_set_properties` on an openable client with adversarial / deeply-nested CF payloads; a non-`kIOReturn` crash/panic or a leak-shaped output count flips OPEN — needs harness work (plan §12) |
+| **G18** MIG `io_connect_*` scalar entry (CLOSED negative-with-caveat) | **none** — no `IOConnectSetNotificationPort`/`AddClient`/`GetService` dispatch in HEAD | drive `IOConnectSetNotificationPort(conn,type,port,ref)` at/just past the count boundary (`type` index vs `this+0x78`) on an openable client, plus `IOConnectAddClient`/`GetService`; a non-`kIOReturn` crash is the hit — needs harness work (plan §12) |
 
 **Out of scope for a device run:** G8/G9 (DART retype inference) are host
 questions that need the two helper offsets re-derived on the **27.2** build
@@ -636,3 +640,29 @@ variable-SOUT row is index **10**, so the row now reads "row 10 of 60 / `iospin 
 10`". No §4/§4.1 command or argument is now semantically stale or misleading at
 HEAD. Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite
 `NONE`, uid 501.
+
+---
+
+## 12. G17/G18 device path — gated on one harness dispatch case (2026-11-16) — [O]
+
+The two newest input classes each have a bounded-negative **static** resolution
+and an oracle, but **no HEAD command reaches them**. At HEAD
+(`git show HEAD:JBApp/SSHServer.swift`) the harness calls `IOServiceOpen`,
+`IOConnectCallMethod` and `IOConnectCallAsyncMethod` only — it never calls
+`IOConnectSetCFProperties` (G17, `results/iokit_property_path_2026-11-16.md`) or
+`IOConnectSetNotificationPort` / `IOConnectAddClient` / `IOConnectGetService`
+(G18, `results/mig_scalar_dispatch_2026-11-16.md`). Both are therefore named gaps
+(`lab/kc/device_surface_matrix.py`, entry-class section), not silently dropped.
+
+The moment one `case` exists in the harness dispatch, the device procedure is:
+
+| class | API the token adds | argument vector | oracle (what a hit is) |
+|---|---|---|---|
+| **G17** | `IOConnectSetCFProperties(conn, cf)` | adversarial / deeply-nested CF containers, plus a payload just over the static **4 MiB** cap (`cmp w20,#0x400,lsl#12`) | a non-`kIOReturn` crash/panic, or a leak-shaped output byte count |
+| **G18** | `IOConnectSetNotificationPort(conn, type, port, ref)` | `type` swept across `[0, count]` **and** `[-1, count+1]` on an openable client that indexes at `+0x548` (AHSPowerInterfaceUserClient `0xa9349a8`, AppleSMCSensorDispatcherUserClient `0xa934d5c`, IOHIDEventServiceUserClient `0xa935054`); plus `IOConnectAddClient`, `IOConnectGetService` | a non-`kIOReturn` crash is the hit; a clean `kIOReturn` across the boundary is the negative |
+
+Both are one-line additions to the forbidden dirty `JBApp/SSHServer.swift` (the
+objective's "prep" half); until that file is resolved they stay catalogued as
+gaps and the runbook above executes without them. **Not claimed:** either test
+having been run, or any primitive. Standing gate unchanged: `target proof:
+CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.

@@ -24,6 +24,12 @@ Inputs (all read-only):
   * lab/kc/gen_svc_sweep.py  (CLASS2KEXTS: service class -> backing kexts)
   * results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json
 
+Besides the 14 census selector maps, the tool also states coverage for the
+non-census *entry-class* surfaces the host passes named (T-INPUT-BASE method side,
+the copy-from-user family, G17 the property path, G18 the MIG scalar entry) --
+see ENTRY_CLASS_SURFACES.  A surface with an empty command list is printed as an
+explicit gap.
+
 Usage:
   device_surface_matrix.py [--repo ROOT] [--json OUT]
 """
@@ -111,6 +117,31 @@ OTHER_SURFACES = [
      "definitive app-openable service census"),
 ]
 
+# ---------------------------------------------------------------------------
+# Non-census *entry-class* surfaces: the app-reachable input classes the static
+# passes named (T-INPUT-BASE method/trap ABI, the copy-from-user family, G17 the
+# property path, G18 the MIG scalar entry).  These are NOT the 14 census selector
+# maps, so they need their own coverage statement -- the objective asks to prep
+# *all* surfaces, and the point is to name the ones with no device command so a
+# session does not assume they are covered.  An empty command list is a gap: the
+# class has a bounded-negative static resolution but no HEAD command reaches it.
+# ---------------------------------------------------------------------------
+ENTRY_CLASS_SURFACES = [
+    ("method ABI (IOExternalMethodDispatch, T-INPUT-BASE method side)",
+     ["ioscall", "iospin", "selsweep", "anecall", "scalerfuzz", "jpeg"],
+     "reached by the per-service selector commands above"),
+    ("copy-from-user family (copyin/copyout, G5/G13/G14/G15/G16)",
+     ["decmpfs", "ksysfuzz"],
+     "dynamic complement of the static read/write sweeps"),
+    ("G17 property deserialization (io_connect_set_properties)", [],
+     "GAP: no HEAD command calls IOConnectSetCFProperties -> "
+     "needs a JBApp dispatch case"),
+    ("G18 MIG io_connect_* scalar entry "
+     "(set_notification_port/add_client/get_service)", [],
+     "GAP: no HEAD command calls IOConnectSetNotificationPort/AddClient/"
+     "GetService -> needs a JBApp dispatch case"),
+]
+
 
 def git_show(repo, path):
     return subprocess.run(["git", "show", f"HEAD:{path}"], cwd=repo,
@@ -174,6 +205,10 @@ def main():
         for c in cl:
             if c not in cmd_set:
                 bad.append((name, c))
+    for name, cl, _ in ENTRY_CLASS_SURFACES:
+        for c in cl:
+            if c not in cmd_set:
+                bad.append((name, c))
     if bad:
         for kext, c in bad:
             sys.stderr.write(f"UNKNOWN COMMAND {c!r} for {kext!r}\n")
@@ -212,6 +247,8 @@ def main():
         "rows": rows,
         "other_surfaces": [{"surface": n, "cmds": c, "note": t}
                            for n, c, t in OTHER_SURFACES],
+        "entry_class_surfaces": [{"surface": n, "cmds": c, "note": t}
+                                 for n, c, t in ENTRY_CLASS_SURFACES],
         "gaps": [r["kext"] for r in rows if not r["covered"]],
     }
 
@@ -230,6 +267,14 @@ def main():
     print("=== gaps (selector map, no on-device command) ===")
     for g in report["gaps"]:
         print(f"  {g}")
+
+    print()
+    print("=== entry-class surfaces (static input classes, not census maps) ===")
+    for n, cl, note in ENTRY_CLASS_SURFACES:
+        cov = ",".join(cl) if cl else "-- GAP (no HEAD command) --"
+        print(f"  {n}")
+        print(f"      cmds : {cov}")
+        print(f"      note : {note}")
 
     if a.json:
         json.dump(report, open(a.json, "w"), indent=1)
