@@ -376,14 +376,29 @@ Dry-run of the §3 close-out (output to a temp path; harness untouched),
 `gen_svc_sweep.py <kctriage.json> /tmp/out.swift --generic` for all six gap
 classes, confirms two things a device session needs before it regenerates in anger:
 
+**End-to-end verified (2026-11-16) [O].** The *whole* recipe below was executed
+against the real whole-plane capture (`results/svcscan_openable_24A446.txt` copied
+in as `svcscan.txt`), not just the generator: the scratch tree was regenerated,
+`xcodegen generate` run, and `xcodebuild … -sdk iphoneos -configuration Release
+CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build` **SUCCEEDED with 0 errors**,
+producing `VTDraw.app` (Mach-O 64-bit executable arm64). The generated table =
+**6 exact-shape services / 302 shapes / +20 generic services**, with `--add
+AppleSMC=com.apple.driver.AppleSMC` contributing `AppleSMC shapes=7 maxsel=6` (the
+`--generic`-only run would have shown 5 / 295 / 20). So the close-out recipe is
+verified from `svcscan.txt` through a linkable device binary — nothing about it is
+untested but the device run itself.
+
 * **The regeneration preserves the wired table.** `gen_svc_sweep.py` rebuilds the
   whole file from the module constants `CLASS2KEXTS` + `NO_TABLE`, so passing only
   `--generic` cannot drop an existing service. Verified: the 5 non-empty
   exact-shape services survive (`AppleCLCD2`, `AppleJPEGDriver`,
   `H1xANELoadBalancer`, `IOMobileFramebuffer`, `IOSurfaceRoot`; `AGXAcceleratorG14P`
   and `AppleM2ScalerCSCDriver` are in `CLASS2KEXTS` but emit **0** shapes — they
-  carry no `kctriage` tables, see §3), and the generic list is the 14 base
-  `NO_TABLE` services **+** the 6 gap classes = **20**.
+  carry no `kctriage` tables, see §3), and the generic list is the **15** base
+  `NO_TABLE` services (14 original **+** the two 2026-11-16 coverage fixes, which
+  swapped the phantom `AppleARMPMTempSensor` for the real `AppleARMPMUTempSensor`
+  and added `AppleUserHIDEventService`) **+** the **5** `--generic` gap classes
+  (`AppleSMC` is `--add`, not `--generic`) = **20**.
 * **Apply from a HEAD-based scratch tree, not the canonical working tree.** The
   wiring target `JBApp/SvcSweepTable.swift` is **deleted** in the canonical
   working tree (it is one of the frozen dirty paths). Regenerate + build in the
