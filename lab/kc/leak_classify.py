@@ -55,7 +55,10 @@ def classify(v):
     if 0x1_0000_0000 <= v < 0x8_0000_0000:
         return "user-range"
     if v >= KR_MIN:
-        return "kernel-range"
+        # same finer split the in-app decmpfs leak-summary uses (DecmpfsSweep.classify),
+        # so a host report cross-references the device journal bucket-for-bucket.
+        # kernelcache text is observed at 0xfffffff007004000 on this image.
+        return "kernel-text?" if v < 0xFFFF_FFF0_4000_0000 else "kernel-data?"
     return "other"
 
 
