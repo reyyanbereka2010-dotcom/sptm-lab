@@ -582,6 +582,39 @@ recall is 6.7%, so the negative is *sampled*, not a proof over all 550 sites.
 write-tracking analysis, not an allocation-size one). Detail:
 `results/copyout_undersize_2026-11-15/README.md`, STATUS §349.
 
+## G14 — `copyout` uninitialised-stack leak (read class) — OPEN; decisive test named
+
+**Anchor:** the class G13 explicitly does *not* cover
+(`results/copyout_undersize_2026-11-15/README.md` §4). `docs/GREY_AREAS.md` G1
+(master fork), G13.
+
+**Why grey:** a `copyout(stack_buf, user, len)` that copies more bytes than were
+written into `stack_buf` leaks kernel stack (adjacent locals, saved regs) to user
+space — a genuine kread primitive. This is a *write-coverage* question, not an
+allocation-size one, so neither G5 nor G13 decides it.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — a probeable `copyout` leaks bytes never written to its stack source | real kernel-memory disclosure to a sandboxed app | first kread primitive; re-opens the G1 elevator |
+| **CLOSED** — sources are fully written (or bounded) before every copy | no stack-leak primitive; read class exhausted under this analysis | G1 stays CLOSED |
+
+**Cheap static handle — checked, absent [O] (2026-11-15).** Of the 550 `copyout`
+sites, **307** pass a stack buffer as the kernel source (`mov x0,sp` ×39,
+`add x0,sp,#k` ×265, plus stack-derived via `mov`). But **0** sites have a
+compile-time-**constant** length at the call (`mov w2,#imm`): the length is
+always computed (`mov x2,xN` ×243, `csel` ×49, `add` ×57, `ldr`/`ldrsw` ×27,
+`lsl`/`ubfiz`/`mul`…). So a per-site byte-coverage check over a known stack
+interval is not available statically — a correct test must be symbolic
+(whole-buffer init tracking) or dynamic.
+
+**Decisive test (named, not run):** *dynamic* — drive the same syscall/IOKit
+surfaces the harness already exercises and inspect returned buffers for
+kernel-classified bytes outside the written region, reusing the read-leak oracle
+of `results/kernel_read/README.md` §1 (`decmpfs leak-summary` / `groom`, stable
+qword across runs on a cold boot); a leaked region shows *stable* stack-shaped
+bytes unrelated to the request. Requires a device (blocked) or the unbuilt
+symbolic stack-init analyser. Owner: either. **No claim is made.**
+
 ## Where this leaves the tree
 
 * `main` — the analysis + negative-result record (G1 CLOSED, documented negative).

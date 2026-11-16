@@ -17770,3 +17770,30 @@ the added `"prim": "copyin"`).
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501. Device run still blocked (both A15 units `unavailable`).
+
+## 350 — `T-COPYOUT-STACK`: the next read class (uninit-stack `copyout` leak) has no cheap static handle — G14 opened with its decisive test named (2026-11-15)
+
+Host-only probe, follow-on to §349. G13 asked whether a kernel *allocation* is
+smaller than a `copyout` length (an over-read of an allocation). A distinct read
+shape is `copyout(stack_buf, user, len)` copying more bytes than were *written*
+into `stack_buf` — a kernel-stack info-leak. That is a write-coverage question,
+so neither G5 nor G13 decides it.
+
+**Probe [O].** Of the 550 `copyout` sites, **307** pass a stack buffer as the
+kernel source (`mov x0, sp` ×39, `add x0, sp, #k` ×265, rest stack-derived via
+`mov`). But **0** sites have a compile-time-**constant** length
+(`mov w2, #imm`) at the call: the length is always computed (`mov x2, xN` ×243,
+`csel` ×49, `add` ×57, `ldr`/`ldrsw` ×27, `lsl`/`ubfiz`/`mul`/`and`…). Therefore
+a per-site byte-coverage check over a known stack interval is **not** available
+statically — a sound test must be symbolic (whole-buffer init tracking) or
+dynamic.
+
+**G14 opened, decisive test named, not run.** Dynamic: drive the harness's
+syscall/IOKit surfaces and look for kernel-classified bytes outside the written
+region in the returned buffer, reusing the `results/kernel_read/README.md` §1
+read-leak oracle (stable qword across runs on a cold boot). Needs a device
+(blocked) or an unbuilt symbolic stack-init analyser. No claim is made; the
+class sits between OPEN and CLOSED only as *named*, never as a fact.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
