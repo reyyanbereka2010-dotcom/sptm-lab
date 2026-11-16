@@ -254,3 +254,21 @@ closes negative. Cheaper prerequisite: a 24A446 KDK, to symbolicate the 25
 
 Unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501. This is
 a static finding about a 27.3 patch, not a primitive on the lab device.
+
+---
+
+## 7. Update (2026-11-15, later) — §5's symbolication gap is closed [O]
+
+The "un-symbolicated virtual" of §5 is now named. `0xfffffff008d5bc2c` is
+**`AppleM2ScalerCSCHalMSR::setTransformFormat(DestinationOrSource,
+M2ScalerCSCRequest*) const`** — slot `+0x140` of every `vtable for
+AppleM2ScalerCSCHalMSR<N>` (25 classes), resolved by aligning the iOS and macOS
+C++ vtables (+0xD0 shift) against the macOS KDK's `AppleM2ScalerCSC.kext`. The
+clamp stores of §2 (`0x8d602dc` / `0x8d602e4`) are confirmed inside this
+function. Method and evidence: `results/kdk_kext_symbols_2026-11-15.md` §4,
+STATUS §337.
+
+What this does **not** change: §5's **OPEN** branch — whether an IOSurface with
+`field_0x98 > 3` is deliverable to this method — remains open, and
+`T-M2S-PLANES` keeps its pass/fail definition. The naming removes §5's
+"cheaper prerequisite" blocker; it is not a reachability result.

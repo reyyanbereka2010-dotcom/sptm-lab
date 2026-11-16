@@ -16949,3 +16949,67 @@ yields no new primitive: the "clean app-openable IOKit surface for writes"
 negative now holds under the correct stride. G1 stays **CLOSED** `[O]`.
 Artifacts: `results/kctriage_0x18_reaudit_2026-11-15.md`,
 `results/kctriage_0x18_2026-11-15/`, `lab/kc/table_stride_validate.py`.
+
+## 337 — 24A446 symbol table from the macOS KDK: kext functions + virtual methods (2026-11-15)
+
+**Move #3 of `results/kern_rw_next_moves_2026-11-15.md` discharged [O].** The
+24A446 name map grew **12,771 → 42,123** (+29,352, +230%) by transferring names
+from the macOS KDK Extension kexts to the iOS fileset kexts. Full write-up:
+`results/kdk_kext_symbols_2026-11-15.md`.
+
+*Pairing is exact [O].* A macOS KDK `.kext`'s `CFBundleIdentifier` is the iOS
+fileset entry name verbatim (e.g. `AppleM2ScalerCSC.kext` →
+`com.apple.driver.AppleM2ScalerCSCDriver`). 256 iOS fileset kexts; 708 KDK
+bundles; **179 exact identifier matches**.
+
+*Method A — per-function mnemonic transfer (`lab/kc/kdk_kext_names.py`) [O].*
+Same-source/same-toolchain functions share their instruction-mnemonic multiset
+(`kernel_func_match.mnem_key`); a name is taken only on a unique macOS key.
+125,864 iOS kext functions scanned, **25,065 named** (19.9%) → map 37,836. Zero
+regressions vs the original entries (keys are never overwritten; `--merge`).
+
+*Method B — per-method vtable alignment (`lab/kc/kdk_kext_vtables.py`) [O].*
+Mnemonic transfer misses large functions the macOS build compiled differently;
+their C++ vtable **slot index** is stable, so the iOS and macOS vtables are
+aligned by the shift that maximises agreement among Method-A anchor names
+(accept iff ≥5). iOS slots resolve via chained-fixup rebase
+(`base + (word & 0xFFFFFFFF)`); macOS slots via `dyld_info -fixups` + `nm`. A
+slot is used only if its decoded target lands in the kext's own `__text` (this
+guard removed 71 bogus pure-virtual/bind decodes for M2Scaler alone).
+**+4,287** methods over 50/179 kexts → map **42,123**.
+
+*M2Scaler target named [O].* The 25 `__const` refs to `0xfffffff008d5bc2c` are
+each at **slot `+0x140`** of a distinct `vtable for AppleM2ScalerCSCHalMSR<N>`;
+the iOS↔macOS MSR layout shift is a constant **+0xD0** (five classes agree
+24/25/26/37/40 slots). iOS `+0x140` → macOS `+0x210` =
+`__ZNK22AppleM2ScalerCSCHalMSR18setTransformFormatE19DestinationOrSourceP18M2ScalerCSCRequest`,
+i.e. **`AppleM2ScalerCSCHalMSR::setTransformFormat(DestinationOrSource,
+M2ScalerCSCRequest*) const`**, shared by all 25 MSR vtables. This closes the
+"un-symbolicated virtual" gap flagged in
+`results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md` §5 (the clamp stores
+`0x8d602dc`/`0x8d602e4` are inside it; owning `LC_FUNCTION_STARTS` entry is
+`0x8d5bc2c`). That doc's **OPEN exploitability branch is untouched**;
+`T-M2S-PLANES` keeps its verdict and its symbolication prerequisite is met.
+
+*Core-kernel negative [O].* `core_symbol_names.py` (macOS core → iOS
+`com.apple.kernel`) matched **0** functions against both symbol-rich macOS cores.
+Cause is the input, not the method: the KDK's core kernels with `t`/`T` symbols
+are **x86_64** (`kernel` 19,187; `kernel.development` 29,197; the x86_64 dSYM
+27,208), while the arm64e SoC cores (`kernel.release.t8142`,
+`kernel.development.t8142`, `…t8112`) carry **0** function symbols (data only;
+`kernel.development.t8142` has 73,992 symbols, all `s/S/b/d/D`). `kernel` is
+`cputype 0x1000007`; disassembled as arm64 its "functions" are garbage. So
+`kalloc_type`/`kheap_alloc` still cannot be named on the arm64e iOS core, and
+**G5's named decisive test is unbuildable as written** (re-scope to structural
+identification). Related: the `__auth_got` slots `0x…7f40580`/`0x…7f40588`
+cited for `AppleT8110DART` in `results/g9_dart_retype_inference_recheck_2026-11-15.md`
+are **not** in that kext's `__auth_got` on 24A446 (`0x7f2ef20..0x7f2f0b0`); the
+cited offsets sit in `com.apple.driver.AppleTriStar.__const`, i.e. those are
+27.2-KC addresses — **no G9 promotion claimed**.
+
+**Verdict.** `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501
+unchanged. The deliverable is a host-side symbol resource (42,123 names) plus
+one static-finding name; not a device primitive. Artifacts: the `*.symbols.ext.
+json` / `*.symbols.plus.json` maps, `*.vtable_methods.json`, two stats files
+(all under `sptm-resources/lab/kc/`), and `lab/kc/kdk_kext_names.py` /
+`lab/kc/kdk_kext_vtables.py`.

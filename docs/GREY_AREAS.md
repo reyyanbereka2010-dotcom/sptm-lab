@@ -212,7 +212,17 @@ fuzz; the root-only `cmd=8` compact path is unreachable from uid 501.
 
 **Decisive test:** rerun `/tmp/kovf.py` trace with a KDK-supplied symbol
 table instead of the offline symbol table.
-**Status today:** grey by construction (11/416 reach).
+**Status today (2026-11-15) — decisive test unbuildable as written [O].** The
+KDK 27.0.1 (`26A434`) was obtained and mined: its core kernels that carry `t`/`T`
+symbols are **x86_64** (`kernel` 19,187; `kernel.development` 29,197), and its
+arm64e SoC cores (`kernel.release.t8142`, `kernel.development.t8142`, `…t8112`)
+carry **0** function symbols (data only). A macOS-core → iOS-`com.apple.kernel`
+mnemonic transfer matched **0** functions against both symbol-rich cores, so
+`kalloc_type`/`kheap_alloc` cannot be resolved on the arm64e iOS kernel this way.
+The OPEN branch ("a KDK symbol table resolves `kalloc_type`") is **refuted**; the
+hunt stays grey with a **re-scoped** decisive test: identify the allocator
+structurally (its `kalloc_type_view` / `zarray` metadata) rather than by symbol
+name. Detail: `results/kdk_kext_symbols_2026-11-15.md` §6, STATUS §337.
 
 ## G6 — §144 NECP opt-0x1120 function reachability — RESOLVED [O]
 
@@ -257,12 +267,31 @@ Each is its own OPEN/CLOSED fork and neither is established `[O]`:
 * (2) OPEN requires an app-reachable DMA-capable client; the 27.2-vs-27.3
   DART diff found the hardening SPTM-side (`[I]`) — treat as unresolved
   inference until the two GOT helpers are symbolicated (remaining §10 step 4).
+  *Update 2026-11-15 [O]:* kext GOT/vtable targets **are** now nameable from the
+  KDK (`results/kdk_kext_symbols_2026-11-15.md`; 42,123 names), so the check is
+  cheap — but the two `__auth_got` offsets named in
+  `results/g9_dart_retype_inference_recheck_2026-11-15.md` (`0x…7f40580` /
+  `0x…7f40588`) are **not** in `AppleT8110DART.__auth_got` on 24A446
+  (that range is `0x7f2ef20..0x7f2f0b0`; the cited offsets fall in
+  `com.apple.driver.AppleTriStar.__const`). Those are 27.2-KC addresses and must
+  be re-derived per build before the promotion step can run.
 
 ## G9 — standing inference re-check
 
 **Anchor:** `CLAUDE.md` DART-diff net reading ("no new DART-side retype
 invariant — **[I]**"). Inferences used as load-bearing facts are grey by
 definition until the named verification (GOT-helper symbolication) runs.
+
+**Status today (2026-11-15) [O].** The symbolication *resource* now exists
+(KDK kext transfer, 42,123 names; see §G5 update and
+`results/kdk_kext_symbols_2026-11-15.md`), which removes "no symbol table" as
+the blocker. Two concrete obstacles remain before the check runs: (a) the two
+`AppleT8110DART` `__auth_got` offsets cited in
+`results/g9_dart_retype_inference_recheck_2026-11-15.md` do not resolve to that
+kext on 24A446 (they fall in `AppleTriStar.__const`) and must be re-derived on
+the 27.2 build; (b) `IODARTFamily 0x…993f830` and the T8110DART stub targets
+are still unnamed by the current pass. The G9 reading therefore stays **[I]**.
+No promotion.
 
 ## G10 — AGXAcceleratorG14P type-1 selector surface (56 selectors) — CLOSED (measured)
 
