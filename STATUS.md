@@ -19172,3 +19172,58 @@ Residual uncommitted default inputs remain named (`trigger_112621.heic`,
 `lab/glyph_grift/fonts/trigger.pdf`). Device-gated gaps: G17/G18 dispatch case,
 G12 census-map coverage. First device action:
 `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 383 — §2.3 device push runbook + committed media push inputs
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `fdb65fd9`
+(runbook + inputs) in two steps after §382's `f20036a7`; dirty held at 681
+through both.
+
+**§2.3 "Device input prep — push runbook"** added to
+`results/device_test_plan_2026-11-15.md` (line ~201): the copy-paste input-prep
+sequence for every pushed-input §2.2 prerequisite, run after
+`spby_remote.py wait`. Blocks, each pinned against HEAD's actual consumer:
+
+- **VideoToolbox** — two committed ffprobe-verified inputs in
+  `results/push_inputs/`: `sample_h264_320x240.mp4` (25.5 KB) and
+  `sample_h264_64x64.mp4` (6.7 KB), both H.264 **Constrained Baseline,
+  10 frames** (`ffprobe -show_entries` checked). Regeneration one-liner:
+  `ffmpeg -f lavfi -i testsrc2=duration=1:size=WxH:rate=10 -c:v libx264
+  -profile:v baseline -pix_fmt yuv420p -movflags +faststart -y out.mp4`
+  (ffmpeg `/opt/homebrew/bin/ffmpeg`).
+- **avcfuzz** — `avc_corpus_gen.py gen` → push `Documents/corpus.bin`
+  (AVCF container; §382).
+- **astcfuzz** — `astc_corpus_gen.py gen` → **flat** push into
+  `Documents/astc_vectors`, manifest stays host-side. Mechanical check that
+  closes the runbook before any device time: HEAD's `writefile`/`appendfile`
+  **auto-create directories** (`JBApp/SSHServer.swift:577`), so the
+  `astc_vectors/<name>` destinations work without a separate mkdir step.
+- **112611 PDFs** — the real trigger + control exist on disk
+  (`results/shading_pdfs/crash_shading_type5.pdf` 7856 B,
+  `control_shading_type5.pdf` 970 B, both `%PDF-1.7`) but the directory is
+  **untracked dirty entry #630 of the 681 — push FROM it, never commit it**.
+  Committed structural fallback: `lab/glyph_grift/fonts/trigger.pdf`.
+- **112621 HEIC** — committed `results/push_inputs/sample_static_1x1.heic`
+  (5 KB, `sips`-verified format heic, 1×1) exercises the
+  fetch/transcode path **only**; the CVE trigger is an *animated*-HEIC
+  mismatch with **no generator in the repo** — the historical trigger file
+  must come from the operator's PoC copy (stated in the runbook, not hidden).
+- **fontprobe** — relative args resolve against the app CWD, **not**
+  Documents: read `docDir` from `run env` first, push `trigger.ttf`, pass the
+  absolute path.
+- **decmpfs vectors** — canonical generate+push block stays in §9.1, not
+  duplicated. Plus the explicit no-push-needed command list; `chain` needs
+  only the PDF + HEIC pushes.
+
+**§9.1's decmpfs prerequisite** remains the one §2.2 push prerequisite still
+sourcing a tool from `git show HEAD:` (`kernel_read/tools/decmpfs_gen`) — all
+other §2.2 prerequisites now build from committed files or from the protected
+untracked set.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`; no LAN endpoint (`discover` re-checked this
+turn). Surfaces: campaign rows 1–14 + §2.2 + §2.3 complete — input prep is now
+a runbook step, not an investigation. Device-gated gaps: G17/G18 dispatch
+case, G12 census-map coverage. First device action: `spby_remote.py wait`, §2.3
+input prep, then `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
