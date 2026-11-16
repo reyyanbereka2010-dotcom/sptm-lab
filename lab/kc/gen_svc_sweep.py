@@ -48,7 +48,16 @@ NO_TABLE = [
     "AppleSPUHIDDriver", "AppleSPUButtonDriver", "AppleProxHIDEventDriver",
     "AppleM68Buttons", "IOHIDEventDriver", "AppleSPUCT709", "AppleSPUMesaDriver",
     "AppleICA60", "AppleEmbeddedNVMeTemperatureSensor",
-    "AHSTemperatureReporter", "AppleARMPMTempSensor", "AppleARMPMUPowerSensor",
+    "AHSTemperatureReporter", "AppleARMPMUTempSensor", "AppleARMPMUPowerSensor",
+    # Added 2026-11-16: the two classes `svcscan all` reports OPENABLE that were
+    # absent from every wired list.  Device evidence: both real captures
+    # (results/svcscan_openable_24A446.txt 392 classes, 2026-11-07;
+    # results/toolfix_live_svcscan_2026-11-10.txt 312 classes) list
+    # `AppleARMPMUTempSensor` (with the PMU "U") and `AppleUserHIDEventService`,
+    # and neither ever lists `AppleARMPMTempSensor` — the previous NO_TABLE
+    # literal was a phantom spelling, so it is replaced (the tool's --svcscan
+    # path flagged exactly these two as un-wired).
+    "AppleUserHIDEventService",
 ]
 # Selector-ceiling overrides where a kext holds two contiguous tables for two
 # user-client variants.  IOSurface: 60-entry table A (live, device-verified
