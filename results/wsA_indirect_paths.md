@@ -479,3 +479,20 @@ computed (non-constant) index"). Detail: `results/wsA_idxstore_triage_2026-11-16
 **Verdict: over-broad; no app-reachable unchecked attacker-indexed OOB write
 surfaced.** Host-static triage (≈75 % resolved), not a proof; the device
 write-direction oracle remains decisive.
+
+## 13. Remaining sink classes (`copy_loop`, `ptr_store`) triaged — inventory exhausted (2026-11-16)
+
+Detail: `results/wsA_sink_classes_remaining_2026-11-16.md`.
+
+* **`copy_loop` (100)** → `bl` to 20 generic callees: the mach-message memcpy
+  cluster, `IOWorkGroup`, the **copy-engine cluster** (`0xa1f5550`/`0xa1f55d0`,
+  the closed copy family), `OSMetaClass`, and `IOConditionLock`/
+  `IOLittleMemoryCursor`/`IOSharedDataQueue` constructors. No attacker-facing
+  length-copy.
+* **`ptr_store` (2,004)** → generic member writes `t = obj->field; *t = v`; no
+  index, provenance-dependent, a ranking sink not a shape.
+
+**Verdict: all three sink classes characterised; the Workstream-A indirect-path
+inventory is exhausted for the unchecked-write hunt** — survivors are only the
+AGXG14P rows (app trigger unproven) and the kernel core-vtable rows (ordinary
+virtual dispatch, `instance_vtable`).

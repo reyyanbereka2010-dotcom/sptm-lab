@@ -18197,3 +18197,35 @@ masked/bitfield derives are mis-classified as "computed index". Detail:
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 360 — Workstream A `copy_loop` + `ptr_store` sink classes triaged; the indirect-path inventory is exhausted (2026-11-16)
+
+Objective part 1. Completes the sink-class triage begun in §359. The wsA
+inventory has three sink kinds in the 4,996 indirect-target functions —
+`ptr_store` (2,004), `idx_store` (255), `copy_loop` (100).
+
+**`copy_loop` [O].** The 100 rows are `bl` to **20 distinct callees**, all
+generic helpers: the mach-message memcpy cluster (`0xa24ca88`/`0xa24bed8`,
+46 rows), `IOWorkGroup` (`0xa9228ac`, 22), the **copy-engine cluster**
+(`0xa1f5550`/`0xa1f55d0`, 12 — the already-closed copy family G5/G13–G16), the
+`OSMetaClass` cluster, and `IOConditionLock`/`IOLittleMemoryCursor`/
+`IOSharedDataQueue` constructors. No attacker-facing length-copy. **No new
+class.**
+
+**`ptr_store` [O].** Generic C++ member writes `t = obj->field; *t = v`
+(`str` 1,671 / `stur` 111 / `stp` 84 / `strb` 113 / `strh` 22 / `sturh` 3);
+AGXG14P 1,151 (caveated), kernel 411, rest DCP/IOGPU/AccessoryManager/HID. A
+fixed-offset store through a loaded pointer carries no OOB signal by itself
+(provenance-dependent); it is a ranking sink, not a discriminating shape.
+
+**Verdict.** All three Workstream-A sink classes are characterised and none
+yields an app-reachable unchecked write. With §357 (lead 2, bounded) and §358
+(lead 3, artifact), the **Workstream-A indirect-path inventory is exhausted**
+for the unchecked-write hunt: the only survivors are the AGXG14P rows (app
+trigger unproven, §160 = 0/23) and the kernel core-vtable rows, which are
+ordinary `[obj]→vptr→[vptr+const]` virtual dispatch (`instance_vtable`), not an
+index class. Host-static characterisation, not a proof of absence; the decisive
+tests remain device-side. Detail: `results/wsA_sink_classes_remaining_2026-11-16.md`.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
