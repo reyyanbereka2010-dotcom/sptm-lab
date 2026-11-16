@@ -18,9 +18,17 @@ sys.path.insert(0, os.path.join(HERE, "kc"))
 import device_campaign as DC                                # noqa: E402
 
 
-def test_plan_is_13_rows_in_priority_order():
+def test_plan_is_14_rows_in_priority_order():
     rows = DC.plan_rows()
-    assert [r["n"] for r in rows] == list(range(1, 14)), [r["n"] for r in rows]
+    assert [r["n"] for r in rows] == list(range(1, 15)), [r["n"] for r in rows]
+
+
+def test_row14_probes_ppm_provider():
+    # G19 (F2/F3): the decisive device test is opening the ApplePPMCPMS provider;
+    # drivable in HEAD via the generic `probe <name> -types` sweep (no new case).
+    r14 = DC.plan_rows([14])[0]
+    assert r14["cmds"] == ["probe ApplePPMCPMS -types"], r14["cmds"]
+    assert r14["oracle"] == "status", r14["oracle"]
 
 
 def test_row1_is_bare_svcscan_all():

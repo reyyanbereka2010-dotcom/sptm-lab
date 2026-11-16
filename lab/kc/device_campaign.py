@@ -89,6 +89,13 @@ PLAN = [
          post=["ksysfuzz status", "ksysfuzz hits"], settle=20,
          oracle="fuzz", detached=True, timeout=900,
          note="detached thread; start, settle, then poll status + hits (runbook §4 row 13)."),
+    dict(n=14, surface="ApplePPMCPMS (F2/F3 external-method, G19)",
+         cmds=["probe ApplePPMCPMS -types"], oracle="status", detached=False,
+         timeout=180,
+         note="expect NoDevice/NotPrivileged on every open type (the client "
+              "requires com.apple.private.ppm.client). A success-open is the "
+              "OPEN branch: follow up with IOConnectCallMethod sel[30] and "
+              "byte-count the output."),
 ]
 
 # markers that mean the row's oracle fired

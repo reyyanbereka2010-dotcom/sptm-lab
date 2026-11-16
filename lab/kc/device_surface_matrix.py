@@ -129,7 +129,9 @@ OTHER_SURFACES = [
 ENTRY_CLASS_SURFACES = [
     ("method ABI (IOExternalMethodDispatch, T-INPUT-BASE method side)",
      ["ioscall", "iospin", "selsweep", "anecall", "scalerfuzz", "jpeg"],
-     "reached by the per-service selector commands above"),
+     "reached by the per-service selector commands above; the typed "
+     "`io_connect_method*` wrappers also bound scalar count (<=16) and struct "
+     "size (<=0x1000) before dispatch (STATUS 375)"),
     ("copy-from-user family (copyin/copyout, G5/G13/G14/G15/G16)",
      ["decmpfs", "ksysfuzz"],
      "dynamic complement of the static read/write sweeps"),
@@ -140,6 +142,13 @@ ENTRY_CLASS_SURFACES = [
      "(set_notification_port/add_client/get_service)", [],
      "GAP: no HEAD command calls IOConnectSetNotificationPort/AddClient/"
      "GetService -> needs a JBApp dispatch case"),
+    ("G19 external-method delegation (ApplePPMUserClient, F2 sel[30] / F3 sel[24])",
+     ["probe"],
+     "COVERED: `probe ApplePPMCPMS -types` runs IOServiceGetMatchingService + "
+     "IOServiceOpen(type 0..7) on the provider -> expect NoDevice/NotPrivileged "
+     "on every type (the class requires com.apple.private.ppm.client). A "
+     "success-open is the OPEN branch; follow up with IOConnectCallMethod "
+     "sel[30] and byte-count the output"),
 ]
 
 

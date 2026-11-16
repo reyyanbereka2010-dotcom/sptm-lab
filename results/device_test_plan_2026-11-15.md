@@ -259,6 +259,7 @@ python3 lab/spby_remote.py run "<command>"
 | 11 | `portcount` then `ipc1race 30 4` | IPC | kernel panic at `0xa214000-0xa216000` is the oracle |
 | 12 | `necpfuzz` | NECP | bounded setsockopt reach |
 | 13 | `ksysfuzz fdprobe`, then `ksysfuzz all 400 0 <seed>` | BSD syscall / 30 mach traps / per-fd ioctl (whole syscall surface) | `ksysfuzz hits` OOB/overrun log non-empty, or a crash (bisect via `ksysfuzz bisect LO HI` / `jbisect`) |
+| 14 | `probe ApplePPMCPMS -types` | ApplePPMCPMS (F2/F3 external-method delegation, G19) | expect `NoDevice`/`NotPrivileged` on every open type — the client requires `com.apple.private.ppm.client` and the kext is not app-openable. A **success-open** is the OPEN branch: follow up with `IOConnectCallMethod` sel[30] and byte-count the output |
 
 `ksysfuzz` is the broad syscall-surface campaign (detached thread; `mode=
 sweep\|rand\|all\|sysctl\|attr\|proc\|mach\|ioctl`; default `maxn=557`). It is
@@ -295,6 +296,7 @@ ones as explicit gaps.)
 | **G7** MiPhone PF observer (inconclusive) | **none** — no observer/post-close dispatch in HEAD | instrumented post-`close` messages on the observer port during a fg/bg toggle; needs harness work |
 | **G17** property deserialization (CLOSED negative-with-caveat) | **none** — no `IOConnectSetCFProperties`/`setProperties` dispatch in HEAD | fuzz `io_connect_set_properties` on an openable client with adversarial / deeply-nested CF payloads; a non-`kIOReturn` crash/panic or a leak-shaped output count flips OPEN — needs harness work (plan §12) |
 | **G18** MIG `io_connect_*` scalar entry (CLOSED negative-with-caveat) | **none** — no `IOConnectSetNotificationPort`/`AddClient`/`GetService` dispatch in HEAD | drive `IOConnectSetNotificationPort(conn,type,port,ref)` at/just past the count boundary (`type` index vs `this+0x78`) on an openable client, plus `IOConnectAddClient`/`GetService`; a non-`kIOReturn` crash is the hit — needs harness work (plan §12) |
+| **G19** `ApplePPMUserClient` external-method (F2/F3) (CLOSED unreachable-with-caveat) | `probe ApplePPMCPMS -types` | open the provider from the app; expect `NoDevice`/`NotPrivileged` on **every** type (the client requires `com.apple.private.ppm.client`). A success-open is the OPEN branch → then `IOConnectCallMethod` sel[30] and byte-count the 9984-byte output (needs a fixed-size follow-up case) |
 
 **Out of scope for a device run:** G8/G9 (DART retype inference) are host
 questions that need the two helper offsets re-derived on the **27.2** build
@@ -660,6 +662,17 @@ The moment one `case` exists in the harness dispatch, the device procedure is:
 |---|---|---|---|
 | **G17** | `IOConnectSetCFProperties(conn, cf)` | adversarial / deeply-nested CF containers, plus a payload just over the static **4 MiB** cap (`cmp w20,#0x400,lsl#12`) | a non-`kIOReturn` crash/panic, or a leak-shaped output byte count |
 | **G18** | `IOConnectSetNotificationPort(conn, type, port, ref)` | `type` swept across `[0, count]` **and** `[-1, count+1]` on an openable client that indexes at `+0x548` (AHSPowerInterfaceUserClient `0xa9349a8`, AppleSMCSensorDispatcherUserClient `0xa934d5c`, IOHIDEventServiceUserClient `0xa935054`); plus `IOConnectAddClient`, `IOConnectGetService` | a non-`kIOReturn` crash is the hit; a clean `kIOReturn` across the boundary is the negative |
+
+**G19 differs: it is reachable in HEAD — no harness change needed.**
+`ApplePPMUserClient` (F2/F3) has the same static verdict (CLOSED,
+unreachable-with-caveat — `docs/GREY_AREAS.md` G19), but its decisive test is
+*opening the provider*, and HEAD's `probe <name> -types` already runs
+`IOServiceGetMatchingService` + `IOServiceOpen(type 0..7)` on an arbitrary name.
+So `probe ApplePPMCPMS -types` (runbook §4, **row 14**; campaign row in
+`lab/kc/device_campaign.py`) is drivable today: expect `NoDevice`/`NotPrivileged`
+on every type (the class requires `com.apple.private.ppm.client`). A success-open
+is the OPEN branch; it then needs the sel[30] fixed-size follow-up (byte-count
+the 9984-byte output), which *would* be a new case.
 
 Both are one-line additions to the forbidden dirty `JBApp/SSHServer.swift` (the
 objective's "prep" half); until that file is resolved they stay catalogued as
