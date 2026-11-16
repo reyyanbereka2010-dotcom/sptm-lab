@@ -73,7 +73,10 @@ PLAN = [
     dict(n=8, surface="DiskImages",
          cmds=["probe -didevice", "dirace"], oracle="status", detached=False,
          timeout=300,
-         note="sel6 0xc58 output non-zero byte count = F1 leak."),
+         note="sel6 0xc58 output non-zero byte count = F1 leak. PREREQUISITE: "
+              "needs an AppleDiskImageDevice instance (mount a disk image first); "
+              "with none, both commands report the absent-service case — a CLEAN "
+              "verdict here is a false negative, not a negative result."),
     dict(n=9, surface="H1xANELoadBalancer",
          cmds=["anefuzz", "anecall"], oracle="pattern", detached=False, timeout=300),
     dict(n=10, surface="IOMobileFramebuffer",
