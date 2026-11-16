@@ -19083,3 +19083,49 @@ vector prerequisite) and write oracle §9.2 (text, no pull) both runnable. Rows 
 and 8 are honest **conditional** rows, not silent holes. Device units all
 `unavailable`; first device action: `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 381 — device prep: §2.2 non-census oracle + prerequisite table (the four uncovered groups)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `c04c7bc7`;
+dirty held at 681.
+
+**Gap closed.** Four `OTHER_SURFACES` groups had on-device commands but no
+campaign row and no stated oracle — `AppleCLCD2` (`clcdfuzz`,`imfbringup`),
+`AppleSMC-fm` (`dupertest`), `VideoToolbox/AVC` (`avcfuzz`,`avread`,`avplay`,
+`avthumb`,`vtprobe`,`vtjpeg`), `ImageIO/CG` (`astcfuzz`,`cfuzz`,`lpheic`,
+`qltest`,`pdfdraw`,`pdfpreview`,`fontprobe`,`cgbias`,`shading`) — while the
+runbook §2.1 called them "already covered" with command lists only. New runbook
+**§2.2** states, per command, the oracle (what a hit is) and the prerequisite,
+every fact read from HEAD (`SSHServer`/`ExploitCore`/`LPHeicProbe`/`AstcProbe`/
+`DuperLeadsProbe`). MISS rule: a run without a pushed input is **"not
+exercised"**, never a negative.
+
+**Grounded findings recorded.** `clcdfuzz` is literally `imffuzz AppleCLCD2`
+(exact-size IMF sels 0..35). `dupertest` is a leads crosswalk smoke (112688
+trap oracle). `vtprobe`/`vtjpeg` are placement readouts on built-in seeds.
+`avread`/`avplay`/`avthumb` need a pushed video. `avcfuzz`'s oracle is **a NEW
+`.ips` with the loaded-image list unchanged** (`ORACLE VOID` when the baseline
+is empty) and needs a pushed corpus — and its generator `lab/avcfuzz.py` named
+in HEAD's help is **not committed** (absent from HEAD and disk): corpus build
+is host-side blocked until recovered. `astcfuzz` needs a pushed ASTC/DDS corpus
+(`lab/astc_vectors/{astc,dds,iakc,ktx}` are empty placeholders; the on-device
+hint's generator path is stale). `lpheic`/`qltest`/`pdfdraw`/`pdfpreview` need
+pushed inputs (committed alternative: `lab/glyph_grift/fonts/trigger.pdf`);
+`qltest`'s oracle = new-`.ips` delta + each report's own `userID`/`procName`.
+`shading` = the 112611 fault-address channel; `cgbias` = diagnostic only.
+Composite `chain [quick|quick-noheic|full]` and the `surfhunt` pinned battery
+are noted.
+
+**Scope decision.** Campaign rows stay at **14** (the four groups are secondary
+surfaces, several with pushed-input prerequisites); `lab/test_device_campaign.py`
+16/16 unchanged. The coverage matrix (`device_surface_matrix.py`) already lists
+these commands; §2.2 is the missing oracle/prerequisite half, not new plumbing.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`. Surfaces: campaign rows 1–14 + §2.2 oracle table
+complete (no surface has commands without an oracle or a named prerequisite
+anymore). Residual device-gated gaps: G17/G18 dispatch case, G12 census-map
+coverage, the two absent corpus generators (`lab/avcfuzz.py`,
+`gen_astc_corpus.py`) and uncommitted default inputs
+(`trigger_112621.heic`, `crash_shading_type5.pdf`). First device action:
+`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
