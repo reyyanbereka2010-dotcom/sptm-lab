@@ -18316,3 +18316,44 @@ not exhaustively traced. Detail: `results/g9_dart_got_promotion_2026-11-16.md`,
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 363 — G12 gap maps fully decoded & named; on-device close-out mechanism dry-run-verified (2026-11-16)
+
+Objective part 2 (static surface prep). Host-only; no device. Advances the
+coverage half of §G12 (6/14 covered, 8/14 gaps).
+
+**The 8 uncovered census maps are decoded end-to-end [O].** Entry format is the
+chained fixup at `entry+8` (`handler_VA = base + qword_lo32`) — correcting the
+earlier `entry+0` assumption. All **74 gap selectors** now have a named sweep
+target and every adapter's receiver class is pinned by the *only* dispatcher that
+references the map base:
+
+| map | receiver class | evidence |
+|---|---|---|
+| IOStreamFamily (0x8074630 + trap 0x80747b0) | `IOStreamUserClient` | `getTargetAndMethodForIndexGated` @`0x9c3a730`: `str x8,[x1]`, `x8=this` |
+| IOAudio2Family (0x7fd72b0 + trap 0x7fd7580) | `IOAudio2Device` (provider) | `IOAudio2DeviceUserClient::getTargetAndMethodForIndex` @`0x98d0d48`: `str x10,[x19]`, `x10=[this+0xd8]` |
+| FairPlayIOKit (0x7f79a50) | `FairPlayIOKitUserClient` | vtable fit 9/14 clean starts vs 3/14 driver |
+| AppleSMC (0x7ee64a8) | `AppleSMCClient` | only candidate vtable |
+
+Two handler shapes: 32 direct `*UserClient` method bodies (AppleActuatorDriver
+10, AppleMultitouchDriver 12, + others) and 39 authenticated vtable-dispatch
+adapters (`bti; ldr x16,[x0]; movk #0xcda1; autda; add x16,#slot; ldr x8,[x16];
+braa`) whose real target is `[receiver_vptr + slot]`. All 39 slots resolved to
+named methods (SMC→`AppleSMCClient::open`; FairPlay→`uc*`/`GetReEncryptionVault`;
+IOAudio→`stop`/`clientMemoryForType`/`handleConfigChange`; IOStream→`openMethod`/
+`closeMethod`/`setModeMethod`). Class attribution [O]; exact method name [O] when
+the slot lands on a `+0x0` symbol start, else [I].
+
+**On-device close-out mechanism dry-run-verified [O].** `gen_svc_sweep.py … --generic`
+for the six gap classes (FairPlayIOKit, IOAudio2Family, IOStreamFamily,
+AppleMultitouchDriver, AppleActuatorDriver, AppleSMC) emits all six as generic
+services with a probe grid (sels 0..9 × scalar/struct patterns); output to a temp
+path, harness not modified. Confirms the plan's §3 correction — the selector-map
+family closes via `--generic`, not the flat `CLASS2KEXTS` route.
+
+**Not claimed:** openability of any gap surface (device-gated; `svcscan all 30`).
+Coverage stays 6/14 until the device run. Detail:
+`results/g12_gap_map_inventory_2026-11-16.md`, `results/device_test_plan_2026-11-15.md` §6.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
