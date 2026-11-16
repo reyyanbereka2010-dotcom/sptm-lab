@@ -28,19 +28,25 @@ path resolves in the caller's own task and is already closed (STATUS 4,
 T-ACCEL-VCALL).
 
 Method (static, read-only):
-  roots    = every handler of the openable IOExternalMethodDispatch tables
-             (results/kctriage_0x18_2026-11-15/openable_audit_0x18.json)
+  roots    = every selector `fn` of the tables whose kext is in
+             openable_audit.OPENABLE_KEXTS (436 selectors), sourced from
+             results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json
              UNION every handler of the 14 selector maps
              (results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json)
   taint    = forward register taint over the handler body, following direct
-             bl/b one level deep when a tainted register is passed:
-               L1 args ptr (x2 at entry; mov-propagated)
-               L2 pointer loaded from the args struct
-               L3 value loaded from an L2 pointer  == user data
-  flag     = a load/store/indirect-call whose base/address register is L3
-  weak     = a load/store whose base is L2 (normal structureInput buffer use;
-             reported separately for completeness)
-  escape   = an L3 register passed to an unresolved indirect call
+             bl/b to `--depth` levels when a tainted register is passed:
+               L_ARGS args ptr (x2 at entry; mov-propagated)
+               L_PTR  64-bit pointer field loaded from the args struct
+               L_VAL  value read from an L_PTR buffer, or a 32-bit scalar field
+                      (both user-controlled)
+               L_OFF  untainted object base + user index (bounded-array class)
+  flag     = a load/store/indirect-call whose base/target register is L_VAL
+             (an arbitrary kernel address / control-flow target)
+  weak     = a load/store whose base is L_PTR (normal structureInput buffer)
+  idxbase  = a load/store whose base is L_OFF (bounded indexed access)
+  argpass  = an L_VAL register passed as a virtual-call argument
+  importarg= an L_VAL register passed to a direct bl into a non-text
+             (__auth_stubs) target, i.e. the import boundary
 
 Usage:
   input_base_deref.py [kernel.decompressed] [--json OUT] [--depth N]
@@ -294,6 +300,17 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                                         "kext": kext, "root": root})
         elif m in CALLS:
             tv = target_of(ins)
+            if m == "bl" and tv is not None and im.kext_of(tv) is None:
+                # out-of-kext import: record user *values* handed to it (a
+                # buffer pointer/length is normal; a bare value used as an
+                # address inside the import is outside this sweep)
+                imp = {f"x{i}": taint_of(t, f"x{i}") for i in range(8)}
+                imp = {k: v for k, v in imp.items() if v == L_VAL}
+                if imp:
+                    out["importarg"].append({"va": ins.address,
+                                             "kind": "direct-call-import-input",
+                                             "insn": f"{m} {ins.op_str}", "taint": imp,
+                                             "target": tv, "kext": kext, "root": root})
             # pass tainted argument registers into a direct callee
             if tv is not None and im.kext_of(tv) is not None and depth > 0:
                 argt = {f"x{i}": taint_of(t, f"x{i}") for i in range(8)}
@@ -403,7 +420,7 @@ def main():
     roots = load_roots()
     print(f"handler roots: {len(roots)} (openable tables + selector maps)")
 
-    out = {"flags": [], "weak": [], "idxbase": [], "argpass": [], "handlers": 0}
+    out = {"flags": [], "weak": [], "idxbase": [], "argpass": [], "importarg": [], "handlers": 0}
     seen = set()
     budget = [200000]
     for va in sorted(roots):
@@ -414,7 +431,7 @@ def main():
         scan_function(im, md, kext, va, {"x2": L_ARGS}, args.depth, budget, out, seen)
 
     # dedupe by (va, kind)
-    for k in ("flags", "weak", "idxbase", "argpass"):
+    for k in ("flags", "weak", "idxbase", "argpass", "importarg"):
         seenk = set()
         uniq = []
         for r in out[k]:
@@ -431,6 +448,7 @@ def main():
     print(f"weak (argptr)    : {len(out['weak'])}")
     print(f"obj+index bases  : {len(out['idxbase'])}")
     print(f"user-data argpass: {len(out['argpass'])}")
+    print(f"import-arg sites : {len(out['importarg'])}")
 
     def show(rows, title, n):
         print(f"\n=== {title} ===")
@@ -441,6 +459,7 @@ def main():
     show(out["flags"], "STRONG: user data used as an address / call target", args.show)
     show(out["idxbase"], "informational: object base + user index (bounded-array class)", min(args.show, 5))
     show(out["argpass"], "informational: user data passed as a virtual-call argument", min(args.show, 5))
+    show(out["importarg"], "informational: user value passed to an out-of-kext import", min(args.show, 10))
 
     if args.json:
         json.dump(out, open(args.json, "w"), indent=1)
