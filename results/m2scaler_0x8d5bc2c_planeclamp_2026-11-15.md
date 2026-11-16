@@ -534,3 +534,48 @@ outside AM2S — so its new `+0x140` sites dispatch their own class, not
   appearing at 27.3; the remaining gap is the same bounded question (§8.4).
 * Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite
   `NONE`, uid 501.
+
+## 10. Update (2026-11-16) — the caller question is resolved: no dispatcher exists [O, static]
+
+§8.3/§8.4 and §9 left one *static* question open: who dispatches vtable slot
+`+0x140` (i.e. `setTransformFormat`, `0x8d5bc2c`) with a Hal receiver. Answered
+here. Detail: `results/m2s_caller_resolved_2026-11-16.md`.
+
+**Measurement (1) — the function pointer occurs exactly 25 times, all in Hal
+vtables.** A whole-image scan for the chained-fixup rebase encoding of
+`0x8d5bc2c` (`low32 = 0x1d57c2c`, `high32 = 0x8011785e`) finds **25** qwords,
+every one at `vtable for AppleM2ScalerCSCHalMSR<N> + 0x140`. A register-tracked
+`adrp+add` sweep over every kext `__text` finds **0 code references** to the
+function. So the only reaching path is `[hal_vptr + 0x140]`.
+
+**Measurement (2) — only AM2S materialises a Hal vtable.** Summing chained
+`adrp+add` (the constructor idiom is `adrp; add; add #0x10; pacda; str x16,[obj]`)
+for a computed pointer into any of the 27 Hal-family vtable address points gives
+**132 sites, all in `com.apple.driver.AppleM2ScalerCSCDriver`**; **0 in any
+other kext**. No other kext can install a Hal vptr from a constant.
+
+**Measurement (3) — the whole-image `[+0x140]` census: 76 sites / 34 kexts.**
+AM2S contributes the same 6 sites as §8.3, and none has a Hal receiver:
+`ApiodmaRegStream::initWithOptions` (`this`), the two
+`configureStart_gatedContext` (`safeMetaCast` → `IosaFirmwareControlMSR23`),
+`getClockIndexByWorkload_gatedContext` (static table `0x7e48b18+0x140` →
+`IosaPolyphaseScalingPipeUnit::prepare`, **not** `setTransformFormat`), and the
+two `BlockDescriptorRegStreamMSR23` calls (`this`). The non-immediate form
+(`add xR,xvptr,#0x140; ldr xT,[xR]; indirect`) swept over all of AM2S `__text`
+returns exactly that one static-table site — no hidden Hal dispatch.
+
+**Receiver provenance.** Backward register tracking on all 76 load bases: every
+AM2S receiver is the authenticated `this` vptr (`ldr x16,[x0]; … autda x16,x17;
+add x8,x16,#0x140; ldr x9,[x16,#0x140]; blraa`); the 70 non-AM2S sites are
+`this`/member dispatches in unrelated drivers, and the only two whose base is
+not a local `this`/member (`com.apple.kernel 0xa3b6668`, `pthread 0x8161208`)
+are in kexts that reference no Hal type.
+
+**Conclusion.** No dispatcher of `setTransformFormat` exists in the fileset. The
+OPEN-branch *delivery* premise fails statically. **CLOSED (negative) [O,
+static]**, residual = empirical only (runtime-loaded non-fileset kext, cross-kext
+Hal-typed argument passing, exotic computed-offset dispatch — none observed).
+The `T-M2S-PLANES` decisive test is no longer blocked on a static unknown.
+
+Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+uid 501.

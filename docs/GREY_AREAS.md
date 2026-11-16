@@ -428,6 +428,22 @@ six methods; a whole-image scan finds 76→78 sites with the only delta being tw
 new sites in the unrelated `ApplePPMCPMS`. §9 of the result doc, STATUS §339.
 `T-M2S-PLANES` OPEN branch is unchanged.
 
+**Update 2026-11-16 — caller resolved; no dispatcher exists [O, static].** The
+last static clause of `T-M2S-PLANES` (who dispatches slot `+0x140`) is answered.
+The function pointer `0x8d5bc2c` occurs in the whole image as exactly **25**
+qwords, all at `vtable for AppleM2ScalerCSCHalMSR<N> + 0x140`, with **0** code
+references; a Hal vtable address point is computed in exactly **one** kext
+(`AppleM2ScalerCSCDriver`, 132 constructor sites), **0** elsewhere; and the
+whole-image `ldr [, #0x140] → indirect` census (76 sites / 34 kexts) leaves the 6
+AM2S sites — all with non-Hal receivers (`ApiodmaRegStream` `this`,
+`IosaFirmwareControlMSR23` via `safeMetaCast`, a static non-Hal table whose slot
+target is `IosaPolyphaseScalingPipeUnit::prepare`, `BlockDescriptorRegStreamMSR23`
+`this`). So **no static dispatcher of `setTransformFormat` exists**; the OPEN
+(delivery) premise fails. **CLOSED (negative) [O, static]**; residual is
+empirical only (runtime-loaded non-fileset kext, cross-kext Hal-typed argument
+passing, exotic computed-offset dispatch — none observed). §10 of the result
+doc, STATUS §361, `results/m2s_caller_resolved_2026-11-16.md`.
+
 **Decisive test — RUN and PASSED [O, device] (2026-11-15).**
 `IOServiceOpen("AGXAcceleratorG14P", 1)` succeeds for uid 501 [O]; sel `0`
 returns `0x0`; sel `8` with `scalarInput={0}`, `structIn` = 88 bytes,
