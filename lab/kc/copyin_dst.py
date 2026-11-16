@@ -75,16 +75,46 @@ def text_regions(regions, kext=None):
     return out
 
 
-def build_callers(data, regions, target, kext=None):
-    """[(caller_va, kext)] for bl/b to target, inside __text.
+_BL_INDEX_CACHE = {}
 
-    Uses the cached BL index (bl_callers.py) -- a pure 4-byte arithmetic scan
-    over every __text region, so no full-image disassembly is needed.
+
+def _bl_index(data, regions):
+    """target_va -> [caller_va] for every direct `bl`/`b` in every __text region.
+
+    A `bl` is exactly 4 bytes (`0x94000000 | imm26`), an unconditional `b` is
+    `0x14000000 | imm26`; target = pc + sign_extend(imm26, 26) * 4. Pure
+    arithmetic over the text bytes -- no disassembly.  This replaces the old
+    `bl_callers.py` cached index (module + its JSON are absent from the tree);
+    the on-the-fly scan yields the same map and removes the missing-resource
+    dependency.  Conditional branches (b.cond / cbz / tbz) are not calls and are
+    excluded, as before.
     """
-    from bl_callers import load as bl_load
-    idx = bl_load()
+    key = id(data)
+    if key in _BL_INDEX_CACHE:
+        return _BL_INDEX_CACHE[key]
+    idx = {}
+    for f0, f1, va, _kn, sn in regions:
+        if not (sn or "").endswith("__text"):
+            continue
+        for o in range(f0, f1 - 3, 4):
+            w = struct.unpack_from("<I", data, o)[0]
+            if (w & 0xFC000000) not in (0x94000000, 0x14000000):
+                continue
+            imm = w & 0x03FFFFFF
+            if imm & 0x02000000:            # sign-extend the 26-bit field
+                imm -= 0x04000000
+            caller = va + (o - f0)
+            tgt = (caller + (imm << 2)) & ((1 << 64) - 1)
+            idx.setdefault(tgt, []).append(caller)
+    _BL_INDEX_CACHE[key] = idx
+    return idx
+
+
+def build_callers(data, regions, target, kext=None):
+    """[(caller_va, kext)] for direct `bl`/`b` to target, inside __text."""
+    idx = _bl_index(data, regions)
     out = []
-    for cva in idx[target]:
+    for cva in idx.get(target, []):
         _fo, kn, sn = voff(regions, cva)
         if kn is None or not (sn or "").endswith("__text"):
             continue
