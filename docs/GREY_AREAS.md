@@ -852,8 +852,13 @@ bound the index**: negative via `tbnz wN,#0x1f`, upper via
 null-checked before the PAC call (base `[this+0x80]`, stride 16).
 `add_client` (`0x…a375c50`) and `get_service` (`0x…a3760a4`) move ports only
 (both descriptors port→object via `0x…a36f044`; `get_service` returns a port
-through helper `0x…a9cd3ac` → vtable `+0x570`). **0 unbounded indexes; 0
-user values used as addresses.** Verdict: **CLOSED — negative-with-caveat.**
+through helper `0x…a9cd3ac` → vtable `+0x570`). The typed **method wrappers**
+(`_Xio_connect_method{,_scalarI_scalarO,_scalarI_structureI,
+_scalarI_structureO,_structureI_structureO,_var_output}`, `0x…a3721c8` …
+`0x…a371470`) each cap the user count at **16** (`cmp wN,#0x10; b.hi`) and every
+structure size at **0x1000** (`cmp wN,#1,lsl#12`) and cross-check `msgh_size ==
+fixed + stride·count` before dispatch. **0 unbounded indexes; 0 unbounded counts;
+0 user values used as addresses.** Verdict: **CLOSED — negative-with-caveat.**
 Caveat: the vtable/C++ symbol table is stale here, so the C++ identity of the
 `+0x548` slot per class is **not pinned** — §4-equivalent is a census of the
 offset, not a proof about a named method. Detail:

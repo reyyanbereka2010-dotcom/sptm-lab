@@ -127,7 +127,29 @@ G17 — an object base plus a checked index.
 
 Neither adds a register-indexed access.
 
-## 6. Limitation (explicit)
+## 6. The `io_connect_method*` wrappers bound counts and sizes
+
+The typed method wrappers are also part of this entry class, and each validates
+its user-supplied count/size **before** the handler dispatch — so a huge
+`scalarInputCnt` / `structureInputSize` never reaches a handler:
+
+| wrapper | VA | bound |
+|---|---|---|
+| `_Xio_connect_method` (scalarI+scalarO) | `0xa3721c8` | `ldr w9,[x1,#0xc]; cmp w9,#0x10; b.hi` → **scalar count ≤ 16**; `msgh_size == 0x5c + 8·count`; struct sizes `cmp #1,lsl#12` → ≤ 0x1000 |
+| `_Xio_connect_method_scalarI_scalarO` | `0xa3759e0` | `cmp w9,#0x10; b.hi` → count ≤ 16; `msgh_size == 0x34 + 4·count` |
+| `_Xio_connect_method_scalarI_structureI` | `0xa37578c` | `cmp w10,#0x10; b.hi` → count ≤ 16; struct size `cmp #1,lsl#12` |
+| `_Xio_connect_method_scalarI_structureO` | `0xa3758a8` | `cmp w9,#0x10; b.hi` → count ≤ 16 |
+| `_Xio_connect_method_structureI_structureO` | `0xa375618` | `cmp w9,#1,lsl#12; b.hi` → struct size ≤ 0x1000 |
+| `_Xio_connect_method_var_output` | `0xa371470` | `cmp w9,#0x10; b.hi` → count ≤ 16 |
+| `_Xio_connect_async_method` | `0xa371ed0` | complex-bit + `msgh_size` / descriptor-count checks |
+
+Every scalar count is capped at **16** and every structure size at **0x1000**
+(4 KiB), with `msgh_size` cross-checked against `fixed + stride·count`. So the
+wrapper layer adds **no unbounded index or length**; combined with §4 (the three
+`+0x548` overrides bounded) this is the same bounded-negative conclusion for the
+whole `io_connect_*` entry family.
+
+## 7. Limitation (explicit)
 
 The C++ identity of the `+0x548` slot per class is **not pinned**: the
 vtable/C++ symbol table is stale in the `0xa8b7…`/`0xa9c40xx` range (the base
@@ -139,13 +161,13 @@ decided is that *whatever* method those classes place at `+0x548`, the three
 that index a kernel array all bound the index. This is the same
 negative-with-caveat discipline as G13–G17.
 
-## 7. Reproduce
+## 8. Reproduce
 
 Disassemble at exact file offsets (`fileoff = VA − 0xfffffff007004000` for core):
 `0xa371dc8` / `0xa375f9c` (`set_notification_port`), `0xa9cd574` / `0xa9cd498`
 (helpers), `0xa9349a8` / `0xa934d5c` / `0xa935054` (the three indexed `+0x548`
 overrides), `0xa375c50` (`add_client`), `0xa3760a4` + `0xa9cd3ac`
-(`get_service`). Kext/class membership is by VA via
+(`get_service`), and the wrappers §6. Kext/class membership is by VA via
 `lab/kc/openable_audit.py::OPENABLE_KEXTS` + `kext_callers.kext_regions`.
 
 > Tooling note: a linear `md.disasm` over the whole core `__text` desyncs on
