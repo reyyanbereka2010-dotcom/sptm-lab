@@ -280,7 +280,10 @@ Each is its own OPEN/CLOSED fork and neither is established `[O]`:
 
 * (1) OPEN would require a stable-offset oracle; the measured decmpfs
   sidecar produced **0 stable offsets in 50 runs** (`results/kernel_read/`
-  §1) — CLOSED as measured, re-openable only by a new stable-offset run.
+  §1) — CLOSED as measured, re-openable only by a new stable-offset run. That
+  run's tool now exists: **`lab/kc/leak_classify.py`** computes the stable-offset
+  set (`STABLE-DISCLOSURE` verdict) over repeated read-backs; procedure in
+  `results/device_test_plan_2026-11-15.md` §9.1.
 * (2) OPEN requires an app-reachable DMA-capable client; the 27.2-vs-27.3
   DART diff found the hardening SPTM-side (`[I]`) — treat as unresolved
   inference until the two GOT helpers are symbolicated (remaining §10 step 4).
