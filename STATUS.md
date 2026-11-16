@@ -18959,7 +18959,10 @@ Wired into argparse `choices` and the module Usage docstring.
 monkeypatched): **8/8** — size parse, base64 roundtrip, error-line rejection,
 non-base64 rejection, multi-window chunking (36123 B → 3 chunks, each window
 ≤ `WINDOW`), empty file. `results/device_test_plan_2026-11-15.md` §9.1 now names
-the concrete `pull Documents/decmpfs_reads reads_rN.bin` commands. Regression:
+the concrete `pull Documents/decmpfs_reads/<vector>_r<k>.bin reads_rN.bin`
+commands — `decmpfs_reads/` is a **directory** (`DecmpfsSweep.repeatSweep` writes
+`Documents/decmpfs_reads/<v.name>_r<run>.bin`), and `pull` takes the per-run file,
+so the earlier draft's directory path was corrected. Regression:
 `lab/test_leak_classify.py` all pass, `lab/test_device_campaign.py` 15/15.
 
 **Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.

@@ -503,13 +503,13 @@ Procedure (uses the decmpfs read-back surface, which the G1 read-half already
 exercises):
 
 ```sh
-python3 lab/spby_remote.py run "decmpfs"            # sweep; writes Documents/decmpfs_reads
 python3 lab/spby_remote.py run "decmpfs leak-summary"   # in-app kernel-qword tail
 python3 lab/spby_remote.py log 40                   # tail decmpfs_results.log
-# pull the raw read-backs off-device (statfile for size, then chunked readfile),
-# repeat the sweep >=2x first for the run-to-run fingerprint:
-python3 lab/spby_remote.py pull Documents/decmpfs_reads reads_r1.bin
-python3 lab/spby_remote.py pull Documents/decmpfs_reads reads_r2.bin
+# repeat captures the raw read-backs to Documents/decmpfs_reads/<vector>_r<k>.bin
+# (a DIRECTORY — the per-run files are inside it; the sweep above only logs):
+python3 lab/spby_remote.py run "decmpfs repeat 2"
+python3 lab/spby_remote.py pull Documents/decmpfs_reads/chunked-produce0-one_r1.bin reads_r1.bin
+python3 lab/spby_remote.py pull Documents/decmpfs_reads/chunked-produce0-one_r2.bin reads_r2.bin
 python3 lab/kc/leak_classify.py reads_r1.bin reads_r2.bin --json verdict.json
 ```
 
@@ -518,7 +518,9 @@ python3 lab/kc/leak_classify.py reads_r1.bin reads_r2.bin --json verdict.json
 ~18 KB windows (so each base64 reply is one `CHUNK`-sized line), decodes them back
 to exact bytes, and writes the local file. Pure-layer unit-tested without a device
 by `lab/test_spby_pull.py` (8/8: size parse, base64 decode, error-line rejection,
-multi-window chunking, empty file).
+multi-window chunking, empty file). It pulls one **file**, so the path is the
+per-run `<vector>_r<k>.bin` inside the `decmpfs_reads/` directory, not the
+directory itself (`decmpfs repeat N` produces `r1..rN` per hostile vector).
 
 The same tool scores any `ioscall`/`iospin`/`selsweep` blob captured to a file. A
 **STABLE-DISCLOSURE** is the only outcome that is a read primitive; the others are
