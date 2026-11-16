@@ -18068,5 +18068,48 @@ Enumeration completeness is now **[O]** (call-graph-verified), not an inference.
 Evidence: `results/copy_family_completeness_2026-11-16/`. The static copy surface
 (G5, G13-G16) is closed and complete.
 
+## 357 — Workstream A lead (2) resolved: the `this+0xb8` dispatch is the tty line-discipline table, **bounded** (2026-11-16)
+
+Objective part 1. §163 flagged the shallowest core-kernel unfollowed dispatch —
+`kernel 0xfffffff00a79db24` (`blraa x8,x17`), caller `0xfffffff00a79d3d8`, reached
+at depth 1 from SYS root `0xfffffff00a7ce558`, index `ldrsw x8,[x19,#0xb8]`,
+table `0xfffffff00ad43f48`, stride `0x40`, ptr at `entry+0x28` — with the named
+follow-up "writer of `this+0xb8` and whether a bounds check precedes the walk".
+
+**Resolved [O].** `0xfffffff00a79d3d8` is the BSD **tty ioctl handler**;
+`x19 = struct tty *`, `[tp+0xb8] = tp->t_line`, and `0xfffffff00ad43f48` is
+**`linesw[]`** — stride `0x40` (8 method pointers: `l_open`/`l_close`/`l_read`/
+`l_write`/`l_ioctl`/`l_rint`/`l_start`/`l_modem`), **8 entries** `[0..7]`,
+PAC-signed per slot (`+0x00 l_open` and `+0x28 l_ioctl` mod `0x90e1`, `+0x08
+l_close` mod `0x50c7`, …). The ioctl space is the `'t'` group (`FIONBIO`,
+`TIOCGETA`, `TIOCSTI`, `TIOCGETD 0x4004741a`, `TIOCSETD 0x8004741b`).
+
+**The bound is at the writer:**
+
+```
+0xa79d708: b.eq  #0xfffffff00a79df18       ; cmd == TIOCSETD (0x8004741b)
+0xa79df18: ldr   w21, [x20]                ; w21 = *(int *)data  (attacker int)
+0xa79df1c: cmp   w21, #7
+0xa79df20: b.ls  #0xfffffff00a79e094       ; ONLY w21 <= 7 (unsigned) proceeds
+0xa79df24: mov   w0, #6                    ; else ENXIO
+```
+
+`w21` is a 32-bit load, so the accepted set is exactly `{0..7}` = the 8 table
+entries. **Single-predecessor proof:** the `linesw[w21]` block `0xa79e094` has
+exactly one predecessor — that `b.ls` (its numeric predecessor `0xa79e090` is an
+unconditional `b`) — so no path skips the check; `0xa79df18` likewise has exactly
+one predecessor (`0xa79d708: b.eq`). **Writer uniqueness:** a whole-image scan of
+every `+0xb8` store form finds exactly two writers in the tty cluster —
+`0xa79cee0: str wzr,[x19,#0xb8]` (reset to TTYDISC) and `0xa79e594: str
+w21,[x19,#0xb8]` (the validated value, reachable only via the bounded block). A
+fresh `tty` is `zalloc`-zeroed. **Defense in depth:** an OOB slot would still fail
+`blraa` PAC auth → fault, not control transfer.
+
+**Verdict.** **Bounded negative** — the "no bounds check observed" at the dispatch
+site was a *local-invariant* artifact: the invariant is enforced at the writer, in
+the same function. The top-ranked *core-kernel* Workstream A path is closed. No
+unchecked attacker-controlled dispatch index, no OOB function-pointer load.
+Detail: `results/wsA_lead2_linedisc_2026-11-16.md`; `results/wsA_indirect_paths.md` §10.
+
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.

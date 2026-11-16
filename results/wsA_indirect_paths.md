@@ -400,3 +400,24 @@ scratch output and can be ignored.
   caller's own kext vtables).
 - `callmap_24A446.json` was not used (§1); `bl_callers_24A446.json` was used only as a
   cross-check on the image-rebuilt edges.
+
+## 10. Lead (2) resolved — `kernel 0xa79db24` is the tty line-discipline dispatch, bounded (2026-11-16)
+
+Follow-up on §163's highest-value core-kernel entry (the `this+0xb8` dispatch).
+Detail: `results/wsA_lead2_linedisc_2026-11-16.md`.
+
+* `0xfffffff00a79d3d8` is the BSD **tty ioctl handler**; `x19 = struct tty *tp`,
+  `[tp+0xb8] = tp->t_line`. `0xfffffff00ad43f48` is **`linesw[]`** — stride
+  `0x40` (8 method pointers/entry), **8 entries** `[0..7]`, PAC-signed per slot
+  (`+0x28 l_ioctl` and `+0x00 l_open` mod `0x90e1`).
+* The index is **bounded at its writer**: TIOCSETD (`0x8004741b`) →
+  `0xa79df18: ldr w21,[x20]; cmp w21,#7; b.ls 0xa79e094`; else `ENXIO(6)`.
+  The `linesw[w21]` block has exactly one predecessor (that `b.ls`), so no path
+  skips the check.
+* `tp->t_line` has exactly **two** core-kernel writers: `str wzr` (reset to
+  TTYDISC) and that validated `str w21`. No out-of-band writer.
+* Defense in depth: an OOB slot would still fail `blraa` PAC auth → fault, not
+  control transfer.
+
+**Verdict: bounded negative** — the missing local check was a local-invariant
+artifact. The top-ranked core-kernel Workstream A path is closed; no primitive.
