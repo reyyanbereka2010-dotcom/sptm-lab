@@ -180,7 +180,47 @@ family, not the app-openable set):
 The decisive perkext check is one command, already in the harness:
 `svcscan all 30` — it walks the whole IOService plane and opens every node at
 types 0-7, i.e. the definitive app-openable census. The plan is: run `svcscan`
-first, then fill `CLASS2KEXTS` only for the kexts it reports as openable.
+first, then wire only the kexts it reports as openable.
+
+**Correction (2026-11-15) — the close-out mechanism is not uniform [O].** The
+literal plan ("add the kext to `CLASS2KEXTS`") only works for a gap kext that
+has a **classic `IOExternalMethodDispatch` table** (stride `0x18`/`0x28`,
+handler at `+0x00`) in the `kctriage` inventory, because that is the only source
+`gen_svc_sweep.py` reads. Checked against
+`results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json`
+(183 tables, 68 kexts):
+
+| gap kext | census map kind (stride) | classic tables in `kctriage` | close-out |
+|---|---|---:|---|
+| `AppleSMC` | `getTargetAndMethodForIndex` (`0x30`) | 1 | `--add` may emit; else `--generic` |
+| `IOGPUFamily` ×2 | `getTargetAndTrapForIndex` (`0x18`) | 3 | `--add` (its method tables) |
+| `FairPlayIOKit` | `getTargetAndMethodForIndex` (`0x30`) | **0** | `--generic` only |
+| `IOAudio2Family` ×2 | trap `0x18` + method `0x30` | **0** | `--generic` only |
+| `IOStreamFamily` ×2 | trap `0x18` + method `0x30` | **0** | `--generic` only |
+| `AppleMultitouchDriver` | `getTargetAndMethodForIndex` (`0x30`) | **0** | `--generic` only |
+| `AppleActuatorDriver` | `getTargetAndMethodForIndex` (`0x30`) | **0** | `--generic` only |
+
+So six of the eight gap kexts have **no** `kctriage` tables at all, and their
+census maps are the C++ **selector-map** family (`getTargetAndTrapForIndex`
+stride `0x18`, handler at `+0x08`; `getTargetAndMethodForIndex` stride `0x30`,
+handler at `+0x08`) — **not** `IOExternalMethodDispatch` records, so there is no
+declared `(scalarIn, structureIn, scalarOut, structureOut)` tuple to emit.
+(Confirmed: `AppleM2ScalerCSCDriver` is already in `CLASS2KEXTS` yet the
+generator emits **0** shapes for it — it has 0 `kctriage` tables — so the matrix's
+`selsweep svc=AppleM2ScalerCSCDriver` column is backed by `scalerfuzz`, not by the
+table.) The trap/method-index path validates sizes inside the handler, so the
+exact-shape treatment does not apply; such a service must be **probed** with a
+size ladder instead. `gen_svc_sweep.py` now supports this directly:
+
+```bash
+# run svcscan on device first, then:
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+    --svcscan svcscan.txt                       # show openable vs wired
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+    --generic <ServiceClass>                     # probe grid (selector-map family)
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+    --add <ServiceClass>=<kext.name>             # exact shapes (classic tables only)
+```
 
 ---
 
@@ -225,11 +265,16 @@ with `python3 lab/spby_remote.py log N`.
 * **Part 2 (prep), job 2 — done with named gaps.** Every surface the static
   passes named is now mapped to its on-device command; **6/14 census maps
   covered, 8/14 are explicit gaps** with a one-command decisive check
-  (`svcscan all`) and a named close-out (`gen_svc_sweep.py CLASS2KEXTS`).
+  (`svcscan all`) and a **mechanism-correct** close-out
+  (`gen_svc_sweep.py --generic` for the selector-map family, `--add` for kexts
+  that carry classic tables — see the §3 correction; the flat "fill
+  `CLASS2KEXTS`" was a no-op for six of the eight gap kexts).
 * **No primitive; standing gate unchanged.** `target proof: CLOSED`, kread
-  `NONE`, kwrite `NONE`, uid 501. The single remaining host item with a real
-  memory-corruption shape is **G5** (identify the allocator structurally → the
-  full-recall undersized-alloc `copyin` trace).
+  `NONE`, kwrite `NONE`, uid 501. The last remaining host item with a real
+  memory-corruption shape, **G5** (identify the allocator structurally → the
+  undersized-alloc `copyin` trace), has now **run and closed
+  negative-with-caveat** (STATUS §345, `results/g5_alloc_undersize_2026-11-15/`).
+  No static host lead with a real corruption shape remains.
 
 **Blocked on the operator (device access):** the two A15 units are `unavailable`
 to `devicectl`; §4 cannot execute until one is plugged in / paired. **Blocked on

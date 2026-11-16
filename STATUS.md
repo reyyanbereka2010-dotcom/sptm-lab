@@ -17571,3 +17571,60 @@ shape).
   `NONE`, uid 501. With G5 resolved, no **static** host lead with a real
   corruption shape remains; the open work is device-side (G12 close-out
   `svcscan all 30`, then the §4 runbook) and blocked on device access.
+
+## 346 — `T-SVC-CLOSE`: the G12 census-map close-out is mechanism-dependent; six of eight gap kexts carry no `kctriage` tables (2026-11-15)
+
+Objective part 2 ("prep all surfaces/primitives for device side testing"),
+host-only, no device claim. Corrects the close-out named in §344 / G12 / the
+device plan §3, which said to "add the gap kext to `gen_svc_sweep.py`
+`CLASS2KEXTS`".
+
+### 346.1 The flat close-out is a no-op for most gaps [O]
+
+`gen_svc_sweep.py` sources selector shapes **only** from the classic census
+(`results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json`,
+183 tables / 68 kexts). Cross-checking the 8 gap kexts against it:
+
+* **0 classic tables** — `FairPlayIOKit`, `IOAudio2Family` ×2, `IOStreamFamily`
+  ×2, `AppleMultitouchDriver`, `AppleActuatorDriver`;  `AppleM2ScalerCSCDriver`
+  too (already in `CLASS2KEXTS`, yet the generator emits **0** shapes for it —
+  its matrix column is backed by `scalerfuzz`, not the table).
+* **1 / 3 tables** — `AppleSMC` (1), `IOGPUFamily` (3).
+
+So `--add <class>=<kext>` emits nothing for six of the eight gap kexts.
+
+### 346.2 Why: they are the selector-map family, not method tables [O]
+
+Their census maps (`results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json`)
+are `getTargetAndTrapForIndex` (stride `0x18`, `handler_off=0x08`) and
+`getTargetAndMethodForIndex` (stride `0x30`, `handler_off=0x08`) — **not**
+`IOExternalMethodDispatch` records (handler at `+0x00`, declared counts at
+`+0x08…+0x14`). No declared `(scalarIn, structureIn, scalarOut, structureOut)`
+exists to emit; the handler validates sizes itself. Such a service must be
+**probed** with a size ladder, not swept with exact shapes. (Raw dump of a
+`0x18` base is unreadable directly — kernelcache data pointers are
+`LC_DYLD_CHAINED_FIXUPS`-encoded; the census resolves them, my raw reader does
+not, which is how the `getTargetAnd*` handler addresses above were obtained.)
+
+### 346.3 Fix — a mechanism-correct, one-shot close-out [O]
+
+`gen_svc_sweep.py` now takes:
+
+* `--svcscan <capture>` — parse a `svcscan all` capture's `OPENABLE` block and
+  report each openable class as already-wired or un-wired;
+* `--generic CLASS` — route an openable service to the size-ladder probe grid
+  (the selector-map family);
+* `--add CLASS=KEXT[,KEXT]` — exact shapes (only for kexts with classic tables).
+
+Default output is byte-identical to before (5 exact services, 295 shapes, 14
+generic). So the device close-out is: run `svcscan all 30`, then `--generic` the
+openable selector-map services and `--add` any that carry classic tables.
+
+### 346.4 Verdict
+
+* **Prep corrected, not weakened:** every gap now has a *correct* one-command
+  close-out on the correct mechanism; the earlier "fill `CLASS2KEXTS`" would
+  have produced an empty sweep and a false "covered".
+* **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread
+  `NONE`, kwrite `NONE`, uid 501. Still device-blocked (both A15 units
+  `unavailable`).

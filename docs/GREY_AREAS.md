@@ -523,8 +523,17 @@ to the on-device dispatch (106 commands): **6/14 covered, 8/14 gaps** —
 reached only indirectly (Metal/AGX).
 
 * **OPEN branch:** ≥1 of the 8 uncovered maps backs an app-openable IOUserClient
-  → add its kext to `gen_svc_sweep.py` `CLASS2KEXTS` and sweep it on device (a
-  genuinely new, un-swept device surface).
+  → sweep it on device (a genuinely new, un-swept device surface). *Mechanism
+  correction [O] (2026-11-15):* the close-out is **not** the flat "add the kext
+  to `CLASS2KEXTS`" — `gen_svc_sweep.py` sources shapes only from the classic
+  `kctriage` inventory, and **6 of the 8 gap kexts have 0 tables there**, while
+  their census maps are the C++ selector-map family (`getTargetAndTrapForIndex`
+  stride `0x18` / `getTargetAndMethodForIndex` stride `0x30`), **not**
+  `IOExternalMethodDispatch` records — so no declared `(si,st,so,sos)` exists to
+  emit. Correct close-out: `--add CLASS=KEXT` for kexts with classic tables,
+  `--generic CLASS` (size-ladder probe) for the selector-map family; the
+  generator now takes `--svcscan <capture>` to report openable-vs-wired and both
+  routing flags. Detail: `results/device_test_plan_2026-11-15.md` §3, STATUS §346.
 * **CLOSED branch:** `svcscan all` reports none of those 8 kexts openable → the
   maps are host-only and the app-reachable surface is fully covered by the
   existing commands.

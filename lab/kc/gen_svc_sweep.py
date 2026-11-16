@@ -18,6 +18,7 @@ zeroed input.  This table reaches every selector with nonzero input.
 Usage:
   gen_svc_sweep.py /tmp/kctriage_full.json JBApp/SvcSweepTable.swift
 """
+import argparse
 import collections
 import json
 import sys
@@ -60,9 +61,93 @@ def var(v):
     return VAR if v >= 0xffffffff else v
 
 
+def parse_svcscan_openable(path):
+    """Extract the OPENABLE class names from a `svcscan all` capture.
+
+    The harness prints a block:
+        svcscan: scanned N nodes, M unique classes (attempts K)
+        OPENABLE (P):
+          ClassName  types=[0,1]
+          ...
+        all classes (M):            # only with `svcscan all`
+          ...
+    We take the first whitespace token of each line in the OPENABLE block.
+    """
+    names = []
+    in_open = False
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if line.startswith("OPENABLE"):
+                in_open = True
+                continue
+            if not in_open:
+                continue
+            if line.startswith("all classes") or line.startswith("svcscan:"):
+                break
+            s = line.strip()
+            if not s:
+                continue
+            name = s.split()[0]
+            if name[:1].isalpha():
+                names.append(name)
+    return names
+
+
 def main():
-    tri = json.load(open(sys.argv[1]))
-    out = sys.argv[2]
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("tri", help="kctriage inventory JSON (e.g. validated 0x18)")
+    ap.add_argument("out", help="output Swift path (JBApp/SvcSweepTable.swift)")
+    ap.add_argument("--svcscan", metavar="CAPTURE",
+                    help="a `svcscan all` device capture; report how its OPENABLE "
+                         "classes line up with CLASS2KEXTS/NO_TABLE")
+    ap.add_argument("--add", action="append", default=[], metavar="CLASS=KEXT[,KEXT]",
+                    help="inject a confirmed app-openable service class and its "
+                         "backing kext(s) before generating (repeatable).  This is "
+                         "the G12 close-out step: run `svcscan all`, then --add the "
+                         "classes it reports openable.")
+    ap.add_argument("--generic", action="append", default=[], metavar="CLASS",
+                    help="route a confirmed app-openable service class to the "
+                         "generic probe grid (repeatable).  Needed for the "
+                         "selector-map family (`getTargetAndTrapForIndex` stride "
+                         "0x18 / `getTargetAndMethodForIndex` stride 0x30), whose "
+                         "entries are NOT IOExternalMethodDispatch records, so no "
+                         "exact (si,st,so,sos) can be emitted and CLASS2KEXTS is a "
+                         "no-op for them.")
+    a = ap.parse_args()
+
+    for cls in a.generic:
+        cls = cls.strip()
+        if cls and cls not in NO_TABLE:
+            NO_TABLE.append(cls)
+
+    for spec in a.add:
+        cls, sep, kexts = spec.partition("=")
+        cls = cls.strip()
+        if not sep or not cls or not kexts.strip():
+            ap.error(f"--add expects CLASS=KEXT[,KEXT], got {spec!r}")
+        dst = CLASS2KEXTS.setdefault(cls, [])
+        for k in kexts.split(","):
+            k = k.strip()
+            if k and k not in dst:
+                dst.append(k)
+
+    if a.svcscan:
+        openable = parse_svcscan_openable(a.svcscan)
+        known = set(CLASS2KEXTS) | set(NO_TABLE)
+        cov = [n for n in openable if n in known]
+        cand = [n for n in openable if n not in known]
+        print(f"svcscan openable classes: {len(openable)} "
+              f"({len(cov)} already wired, {len(cand)} un-wired)")
+        if cand:
+            print("un-wired app-openable classes — decide and re-run with "
+                  "--add CLASS=KEXT:")
+            for n in cand:
+                print("   ", n)
+
+    tri = json.load(open(a.tri))
+    out = a.out
 
     svc_shapes = collections.defaultdict(set)          # class -> {(sel,si,st,so,sos)}
     for cls, kexts in CLASS2KEXTS.items():
