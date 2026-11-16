@@ -427,3 +427,68 @@ tokens) plus the probe enums it calls.
 
 No §4/§4.1 command or argument token is stale at HEAD. (The `JBApp/SvcSweepTable.swift`
 gap-close-out path is separate and covered by §7.)
+
+---
+
+## 9. Primitive oracles (read/write) — procedure, runnable on existing commands [O]
+
+The "primitives" half of the objective: what a device pass runs to *confirm or
+falsify* a kread/kwrite primitive, given the static passes closed negative. Both
+oracles use **existing** §4 commands — no harness edit — so they add no
+build dependency beyond §7.
+
+### 9.1 Read-leak oracle (G14) — `leak_classify.py`
+
+`results/kernel_read/tools/analyze_reads.py` proved the method (Cinder27
+fingerprint) but was decmpfs-only with hard-coded paths. Generalised this session
+into **`lab/kc/leak_classify.py`** (unit-tested: `lab/test_leak_classify.py`, 13/13
+pass). Given one or more device-returned buffers it reports:
+
+| signal | meaning |
+|---|---|
+| kernel-range qword (offset + value) | a user buffer holding a raw kernel pointer is, by itself, a disclosure |
+| run-to-run fingerprint | output differing across repeat runs = uninitialised memory |
+
+and a named verdict: **STABLE-DISCLOSURE** (kernel qword at a fixed offset across
+runs → re-readable kernel value), **UNSTABLE-DISCLOSURE** (kernel qwords move →
+heap/stack leak), **UNINITIALISED-NO-POINTER**, or **CLEAN**.
+
+Procedure (uses the decmpfs read-back surface, which the G1 read-half already
+exercises):
+
+```sh
+python3 lab/spby_remote.py run "decmpfs"            # sweep; writes Documents/decmpfs_reads
+python3 lab/spby_remote.py run "decmpfs leak-summary"   # in-app kernel-qword tail
+python3 lab/spby_remote.py log 40                   # tail decmpfs_results.log
+# pull the raw read-backs, then classify (repeat the sweep >=2x for the fingerprint):
+python3 lab/kc/leak_classify.py reads_r1.bin reads_r2.bin --json verdict.json
+```
+
+The same tool scores any `ioscall`/`iospin`/`selsweep` blob captured to a file. A
+**STABLE-DISCLOSURE** is the only outcome that is a read primitive; the others are
+leak candidates or noise. The static complement (`results/g14_stack_leak_2026-11-15/`)
+found **0** candidates in the 251 decidable constant-length sites; this oracle is
+the dynamic complement for the **41** non-constant-length sites it left undecided.
+
+### 9.2 Write-direction oracle (G15/G16) — pattern + guard boundary + panic
+
+`results/g15_stack_copyin_2026-11-16/` left the write class negative-with-caveat:
+the **26** computed-length `copyin` sites were each matched to a guard/bound by
+hand, and the intra-frame caveat was closed statically by `local_extent.py`. The
+dynamic test drives those surfaces past the guard:
+
+```sh
+python3 lab/spby_remote.py run "ksysfuzz fdprobe"
+python3 lab/spby_remote.py run "ksysfuzz all 400 0 <seed>"   # detached
+python3 lab/spby_remote.py run "ksysfuzz status"             # then: hits / journal
+```
+
+Oracle: pattern-fill the user source and drive lengths **at** the guard boundary
+(the 26 hand-matched sites) and just past it; a kernel panic / corrupted return is
+the hit, bisected with `ksysfuzz bisect LO HI`. Attribution to a specific copy-in
+site requires the panic frame from `panic_pulls_*`. No new command is needed; a
+clean run is a negative, not a proof (the guard-boundary set is hand-matched).
+
+**Not claimed:** either oracle having been run, or any primitive. Both require the
+device; the static passes stand at `target proof: CLOSED`, kread `NONE`, kwrite
+`NONE`, uid 501.
