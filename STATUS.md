@@ -18573,3 +18573,38 @@ imports are not entered, so a user value handed to an import that dereferences i
 is outside this sweep; resolving `__auth_stubs` names via the 42,123-name map and
 auditing those call sites is the remaining static extension. Device blockers
 unchanged (all three units `unavailable`).
+
+## 368 — T-INPUT-BASE import boundary closed (0 derefs); next static surface is virtual dispatch (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commits `3b643078`
+(doc addendum), `f9e076ec` (tool instrumentation + docstring); dirty held at 681.
+
+**What was closed.** The named residual of §367 — "a user value handed to an
+import that dereferences it is outside the sweep". The sweep logs `importarg`: a
+direct `bl` whose target lands in `__auth_stubs` (non-text) while a user value
+(`L_VAL`) sits in x0–x7. There are **101 such sites / 24 stub targets** across 7
+kexts (AppleJPEGDriver, IOSurface, IOHIDFamily, IONVMeFamily, AppleH11ANEInterface,
+IOMobileGraphicsFamily, AppleHapticsSupportLEAP).
+
+**Resolution.** Each stub (`adrp x17; add x17; ldr x16,[x17]; braa x16,x17`)
+decodes through the chained-fixup GOT as a **rebase**
+(`target = BASE + (word & 0xFFFFFFFF)`) to **17 distinct `com.apple.kernel/__text`
+functions** (no exact symbol-map names; identified by body). The sweep's own taint
+engine was used to enter each target with the exact argument taint its call sites
+pass, at depth 2.
+
+**Result: 0 derefs** [O, static]. No core import uses the user-passed register as
+a memory address. Guarded by a positive control: entering `0xa9c6230` with
+`x0=L_VAL` flags its three `[x0]` accesses, while `x1=L_VAL` flags nothing. The
+only two address-shaped callees receive the user value safely: `0xaa84d30`
+(`memmove` shape) as x2=**length** (dest/src are the object's own buffers), and
+`0xa9c6230` as x1/x2/x3 with x0 (the dereferenced base) the untainted object.
+
+**Remaining unentered surface.** Virtual-dispatch callees (`argpass`: an `L_VAL`
+register passed to a `blraa`/`braa` vtable slot). Those targets are runtime vtable
+slots and cannot be resolved statically, so the T-INPUT-BASE negative is exact
+for direct calls + direct imports and *only* silent on the virtual-dispatch
+boundary. This is the honest limit of a static taint sweep over this ABI.
+
+**Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
+blockers unchanged (all three units `unavailable`).
