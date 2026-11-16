@@ -1,0 +1,12 @@
+kernel         : /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
+copyout        : 0xfffffff00a3ada3c
+copyout sites  : 550
+
+stack-source sites                      : 292
+  of those, constant length (decidable) : 251
+  of those, length not constant         : 41
+  skipped (sp moved mid-function)       : 75
+  fully written by direct stores        : 159
+  clean only via call-coverage          : 17
+  (sites where a call received a stack pointer: 147)
+  CANDIDATE leaks (unwritten bytes)     : 0

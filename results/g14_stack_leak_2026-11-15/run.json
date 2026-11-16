@@ -1,0 +1,13 @@
+{
+ "copyout": "0xfffffff00a3ada3c",
+ "sites": 550,
+ "stack_sites": 292,
+ "const_len_sites": 251,
+ "undecided_len": 41,
+ "skipped_sp": 75,
+ "clean": 176,
+ "clean_direct": 159,
+ "clean_via_call": 17,
+ "sites_with_calls_on_stack": 147,
+ "candidates": []
+}

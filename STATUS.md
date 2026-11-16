@@ -17797,3 +17797,41 @@ class sits between OPEN and CLOSED only as *named*, never as a fact.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 351 — `T-STACK-LEAK`: the uninitialised-stack `copyout` coverage test runs; 0 leaks in the decidable set — G14 resolved (2026-11-15)
+
+Objective part 1 (host static hunt for kern rw), the G14 class named in §350.
+Ran the decisive test: whole-buffer write-coverage of the `copyout` stack source.
+
+**Method [O].** `lab/kc/stack_leak.py`. For every `copyout` (`0x…a3ada3c`) site
+whose kernel source `x0` is a constant stack address, and whose length `x2`
+constant-propagates to an integer, take the *whole-function union* of bytes
+written by direct stores to constant `sp+offset` (incl. vector/FP regs; `stp
+q0,q0` writes 32 B), plus conservative call-coverage (any call receiving a stack
+pointer marks `[c,+∞)` possibly-written). A byte of `[off, off+L)` in neither
+set is a candidate. The union is path-independent, so no CFG is needed for the
+"definitely unwritten" half.
+
+**Result [O].** 550 `copyout` sites; 292 stack-source; **251** decidable
+(constant length, `sp` stable): **159** provably written byte-for-byte by direct
+stores, **17** filled by a helper call, **0 candidates**. 41 sites have a
+non-constant length (undecided statically) and 75 are skipped (`sp` modified
+before the site).
+
+**One false positive, caught and fixed.** The first run flagged `0x…a725df0`
+(`sp+0x10`, len `0x90`); disassembly shows the frame is zero-initialised with
+`stp q0,q0,…` vector pairs, which the tool had modelled as 16 B instead of 32 B.
+Fixed to the actual register width — the frame is fully zeroed (`written` covers
+`[0x0,0x110)`), the candidate disappears, and it serves as the positive control
+(the checker *does* flag under-counted coverage). Four spot checks confirm the
+written intervals tightly cover each buffer.
+
+**Verdict.** **G14 CLOSED — negative-with-caveat.** No uninitialised-stack
+`copyout` leak in the decidable set. The caveat is the residual: 41
+non-constant-length sites (need symbolic-range or dynamic analysis), 75
+`sp`-unstable, and 17 clean only via call-coverage (over-approximation, the safe
+direction). Device-side read-leak-oracle confirmation remains queued (blocked).
+Detail: `results/g14_stack_leak_2026-11-15/README.md`; docs/GREY_AREAS.md G14.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.

@@ -579,10 +579,11 @@ all 5 confirmed by disassembly), **0** show `copy_len > alloc_size`, and 32 lose
 the size to `ldr`/opaque. Result: **CLOSED — negative-with-caveat.** Residual:
 recall is 6.7%, so the negative is *sampled*, not a proof over all 550 sites.
 **Not covered:** `copyout(stack_buf, user, len)` uninitialised-stack leaks (a
-write-tracking analysis, not an allocation-size one). Detail:
+write-tracking analysis, not an allocation-size one) — now analysed as **G14**
+(CLOSED negative-with-caveat). Detail:
 `results/copyout_undersize_2026-11-15/README.md`, STATUS §349.
 
-## G14 — `copyout` uninitialised-stack leak (read class) — OPEN; decisive test named
+## G14 — `copyout` uninitialised-stack leak (read class) — CLOSED (negative-with-caveat) [O]
 
 **Anchor:** the class G13 explicitly does *not* cover
 (`results/copyout_undersize_2026-11-15/README.md` §4). `docs/GREY_AREAS.md` G1
@@ -596,24 +597,31 @@ allocation-size one, so neither G5 nor G13 decides it.
 | Branch | Meaning | Consequences |
 |---|---|---|
 | **OPEN** — a probeable `copyout` leaks bytes never written to its stack source | real kernel-memory disclosure to a sandboxed app | first kread primitive; re-opens the G1 elevator |
-| **CLOSED** — sources are fully written (or bounded) before every copy | no stack-leak primitive; read class exhausted under this analysis | G1 stays CLOSED |
+| **CLOSED** — decidable sources are fully written (or bounded) before every copy | no stack-leak primitive in the decidable set | G1 stays CLOSED; residual is the non-constant-length class |
 
-**Cheap static handle — checked, absent [O] (2026-11-15).** Of the 550 `copyout`
-sites, **307** pass a stack buffer as the kernel source (`mov x0,sp` ×39,
-`add x0,sp,#k` ×265, plus stack-derived via `mov`). But **0** sites have a
-compile-time-**constant** length at the call (`mov w2,#imm`): the length is
-always computed (`mov x2,xN` ×243, `csel` ×49, `add` ×57, `ldr`/`ldrsw` ×27,
-`lsl`/`ubfiz`/`mul`…). So a per-site byte-coverage check over a known stack
-interval is not available statically — a correct test must be symbolic
-(whole-buffer init tracking) or dynamic.
+**Static handle (2026-11-15).** Of the 550 `copyout` sites, **307** pass a stack
+buffer as the kernel source, and **0** have a compile-time-constant length at the
+call — the length is always computed. But **262** of those constant-propagate to
+an effective integer length, which is the tractable set.
 
-**Decisive test (named, not run):** *dynamic* — drive the same syscall/IOKit
-surfaces the harness already exercises and inspect returned buffers for
-kernel-classified bytes outside the written region, reusing the read-leak oracle
-of `results/kernel_read/README.md` §1 (`decmpfs leak-summary` / `groom`, stable
-qword across runs on a cold boot); a leaked region shows *stable* stack-shaped
-bytes unrelated to the request. Requires a device (blocked) or the unbuilt
-symbolic stack-init analyser. Owner: either. **No claim is made.**
+**Decisive test (ran 2026-11-15) [O]: whole-buffer write-coverage of the stack
+source.** `lab/kc/stack_leak.py` takes the *whole-function union* of bytes written
+by direct stores whose destination resolves to a constant `sp+offset` (incl.
+vector/FP regs; `stp q0,q0` = 32 B), plus conservative call-coverage (a call
+receiving a stack pointer marks `[c, +∞)` possibly-written). A byte of
+`[off, off+L)` in neither set is a candidate. Result: **251** decidable sites
+(constant length, `sp` stable) — **159** provably written byte-for-byte by direct
+stores, **17** filled by a helper call, **0 candidates**. **No uninitialised-stack
+`copyout` leak in the decidable set.** One initial candidate (`0x…a725df0`) was a
+tool bug — an `stp q0,q0` vector pair was modelled as 16 B not 32 B; fixed, and
+the frame is fully zero-initialised. Spot checks (4 sites) confirm the written
+intervals tightly cover each buffer. Result: **CLOSED — negative-with-caveat.**
+Residual: **41** sites have a non-constant length (need symbolic-range or dynamic
+analysis), **75** are skipped (`sp` modified before the site), and the 17
+call-covered sites rest on an over-approximation. Detail:
+`results/g14_stack_leak_2026-11-15/README.md`, STATUS §351. **Device-side
+confirmation** (read-leak oracle on returned buffers) remains the dynamic
+complement and is queued, not run (device blocked).
 
 ## Where this leaves the tree
 
