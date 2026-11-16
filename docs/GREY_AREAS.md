@@ -623,6 +623,20 @@ call-covered sites rest on an over-approximation. Detail:
 confirmation** (read-leak oracle on returned buffers) remains the dynamic
 complement and is queued, not run (device blocked).
 
+## Copy-primitive family — fully enumerated [O] (2026-11-15)
+
+Resolved fact (not a grey item): the kernel↔user copy family has exactly
+**three variable-length members** — `copyin` (`0x…a1f49e0`), `copyout`
+(`0x…a1f4bb4`), `copyinstr` (`0x…a1f4ca8`, NUL-bounded) — all traced by
+G5/G13. The other five engines are **fixed 4/8-byte** single accesses
+(`0x…a1f4ae8`/`0x…a1f4b48`/`0x…a1f4b10` = fuword read; `0x…a1f4b70`/`0x…a1f4b94`
+= suword write) at a user-validated address, with no length parameter. So no
+copy primitive was missed. The non-alloc kernel buffers (371 `copyin` / 513
+`copyout` sites) are interior / per-CPU / global object pointers, not fresh
+allocations (no size to check); the `xN=imm const=0xc8a2`-style labels are
+top-byte tag constants (`movk xN,#…,lsl #48` pointer fixups), not literal
+addresses. Detail: `results/copy_family_enumeration_2026-11-15.md`, STATUS §352.
+
 ## Where this leaves the tree
 
 * `main` — the analysis + negative-result record (G1 CLOSED, documented negative).

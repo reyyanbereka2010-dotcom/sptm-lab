@@ -17835,3 +17835,45 @@ Detail: `results/g14_stack_leak_2026-11-15/README.md`; docs/GREY_AREAS.md G14.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 352 — `T-COPY-FAMILY`: the kernel↔user copy family is enumerated — only three variable-length primitives, all already traced (2026-11-15)
+
+Objective part 1, closing the scoping question raised by G5/G13/G14: *is there a
+copy primitive none of the hunts touched?* No.
+
+**Engines [O].** The leaf `copyio` helpers are `0x…a1f49e0` and `0x…a1f4bb4`
+(bulk, `ldp [x0]/stp [x1]` over a `cmp x2,#0x100` loop), `0x…a1f4ca8`
+(NUL-bounded byte scan = `copyinstr`), and five fixed-width accessors:
+`0x…a1f4ae8` (4 B `ldr w8,[x0];str w8,[x1]`), `0x…a1f4b48` (8 B), `0x…a1f4b10`
+(4 B atomic `ldxr`), `0x…a1f4b70` (4 B `str w0,[x1]`), `0x…a1f4b94` (8 B
+`str x0,[x1]`).
+
+**Wrappers [O].** `copyin 0x…a3acec0`→`0x…a1f49e0` (420 callers);
+`copyout 0x…a3ada3c`→`0x…a1f4bb4` (550); `copyinstr 0x…a3ad8b0`→`0x…a1f4ca8`
+(44); and the fuword/suword accessors `0x…a3ad14c`(3)/`0x…a3ad298`(1)/
+`0x…a3ad3cc`(12)/`0x…a3ad518`(4)/`0x…a3ad6e4`(4). Direction confirmed from the
+wrappers: `copyin` validates **x0** as user ⇒ `x1` kernel dest; `copyout`
+validates **x1** as user ⇒ `x0` kernel src; both run the kernel-address validator
+`0x…a3ad080` on the other side. Standard `copyin(uaddr,kaddr,len)` /
+`copyout(kaddr,uaddr,len)`.
+
+**Verdict.** Exactly **three** variable-length primitives, all traced by
+G5/G13 (and `copyinstr` is NUL-bounded). The other five are fixed 4/8-byte single
+accesses. **No copy primitive was missed.**
+
+**Non-alloc destinations [O].** 371/420 `copyin` and 513/550 `copyout` sites have
+no allocator identity — their kernel buffer is an interior / per-CPU / global
+object pointer (`x=mem`), a call return, or a computed value, so there is no
+allocation size to compare. Spot-checked the `xN=imm const=0xc8a2`-style entries:
+they are **top-byte tag constants** (`movk xN,#0xc8a2,lsl #48` interior-pointer
+fixups, e.g. `0x…a790a14`→`0x…a790a1c bl copyin`), not literal addresses — and the
+length there (`w23 = w25<<2`) is a per-CPU count **clamped** by `[x0,#0xe4]`. Not
+fixed-buffer overflows. Limit: classification + ~10 disassembled spot-checks, not
+exhaustive; a no-alloc-identity site has no size to check.
+
+Detail: `results/copy_family_enumeration_2026-11-15.md`; docs/GREY_AREAS.md
+family note. **The static copy-primitive surface is now exhausted (write/read/
+stack/family).** No further cheap static lead in this image.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
