@@ -107,9 +107,10 @@ a vtable slot, never a user value.
 
 * Depth 2 and 3 only; deeper direct chains are not entered. The depth-3 result
   is identical (0), so this is not hiding a hit in the first three levels.
-* Direct calls only. Out-of-kext imports and unresolved indirect callees are
-  not entered (import arguments are not analysed). A user value handed to an
-  import that dereferences it would be outside this sweep.
+* Direct calls only. Indirect (vtable) callees are not entered: where a user
+  value is passed as a *virtual-call argument* (the 87–91 argpass rows) the
+  callee is a runtime vtable slot that cannot be resolved statically. The
+  direct-import case **is** covered (§6); the virtual-dispatch case is not.
 * No return-value modelling: a pointer returned by a helper is treated as
   untainted (conservative for this class, but it can hide a helper that returns
   user data to be dereferenced later).
@@ -128,7 +129,54 @@ The tool sources `OPENABLE_KEXTS` from `lab/kc/openable_audit.py` by AST parse
 (no import side effects), so the root set cannot drift from the audit's
 definition of "app-openable".
 
-**Residual / next.** The one un-entered surface is import callees: a systematic
-audit of user values passed to out-of-kext imports (resolving `__auth_stubs`
-names via the 42,123-name map) would extend this result to the import boundary.
+## 6. Import boundary — residual closed
+
+A `bl` whose direct target lands in a `__auth_stubs` section (not `__text`) is not
+entered by the sweep; it is logged as `importarg` when a user value (`L_VAL`)
+sits in x0–x7. There are **101 such sites across 24 stub targets**, in 7 kexts.
+Each stub is `adrp x17; add x17; ldr x16,[x17]; braa x16,x17`; the GOT word is a
+chained **rebase** (`imports_count==0`), so the stub resolves to a real VA with
+`target = BASE + (word & 0xFFFFFFFF)`.
+
+Resolving the stubs yields **17 distinct `com.apple.kernel/__text` functions**
+(symbol-map names absent; identified by body):
+
+| target | sites | entry arg(s) carrying the user value | shape of callee |
+|---|---:|---|---|
+| `0xa6fee5c` | 24 | x1,x2,x3,x4 | per-thread setup (`mrs tpidr_el1`), then a large body |
+| `0xa24a000` | 21 | x1,x2,x3,x4 | refcount helper: `add x10,x0,#8; casa x8,x9,[x10]` (x0 = object) |
+| `0xa99ad70` | 13 | x0,x1 | `IOMemoryDescriptor` factory (virtual ctor via `blraa`) |
+| `0xa94d848` | 10 | x1..x5 | `IOServiceCompatibility` virtual thunk (`ldr x16,[x0]` then `blraa`) |
+| `0xa8f8968` | 8 | x1,x3 | name/string helper (`ldrb w8,[x0]`, ctor) |
+| `0xa9c7aac` | 8 | x1,x3,x4,x5 | `IOUserClient2022` helper; derefs `[x0+0x310]`, `[x19]` |
+| `0xa8eb038` | 4 | x0 | `OSNumber` ctor (`ldr x8,[x16,#0x68]!; blraa`) |
+| `0xaa84d30` | 2 | x2 | `memmove` shape (`sub x3,x0,x1; cmp x3,x2; ldp/stp` loop) — x2 is the **length** |
+| `0xa9228ac` | 2 | x1..x4 | `IOWorkGroup` method (stock frame, `memset` of a local) |
+| `0xa8c12ec` | 2 | x1 | `OSDictionary` ctor (`blraa` to `OSDictionary::initWithCapacity`) |
+| `0xa8b85e0` | 1 | x2 | `OSObject` ctor |
+| `0xa74623c` | 1 | x1 | `mremap`-adjacent wrapper (`bl 0xa2bee44`) |
+| `0xa9c6230` | 1 | x1,x2,x3 | `IOUserClient2022` field setter; **derefs `[x0]`** — x0 is the object, not tainted |
+| `0xa2c22cc` | 1 | x0 | trap trampoline (`mov w2,#3; b …`) |
+| `0xa99ba18` | 1 | x2,x3 | `IOMemoryDescriptor` path; derefs `[x0+0x20]` (x0 = object) |
+| `0xa22cd30` | 1 | x0 | timebase/`mrs s3_4_c15_c10_6` arithmetic |
+| `0xa92248c` | 1 | x0 | `IOWorkGroup` ctor (`bl 0xa244988`) |
+
+**Method and control.** The sweep's own taint engine was used to enter each
+resolved target with the exact argument taint the call site passes
+(`L_VAL` on the observed arg regs), depth 2. A positive control guards the
+result: entering `0xa9c6230` with `x0=L_VAL` flags its three `[x0]` accesses,
+while `x1=L_VAL` flags nothing — so the engine fires on a real deref of a passed
+argument.
+
+**Result: 0 derefs at depth 2** — no core import uses the user-passed register as
+a memory address. The two user-derived values that reach an address-shaped callee
+are benign: `0xaa84d30` (`memmove`) receives the user value as **x2 = length**
+(dest/src are the object's own buffers), and `0xa9c6230` receives it as x1/x2/x3
+while x0 (the base it dereferences) is the untainted client object.
+
+This closes the named residual: user values handed to the direct-call import
+boundary do not become addresses. The remaining unentered surface is
+virtual-dispatch (`argpass`) callees, which are vtable slots and cannot be
+resolved statically.
+
 No device test is implied; this class is fully static.
