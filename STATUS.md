@@ -18526,3 +18526,50 @@ commands). A rebuild is only required to add new commands.
 device-gated: the decisive `svcscan all` + gap sweep, the §4/§4.1 sweeps, both
 primitive oracles, and the two harness-edit items (G4-pkd, G7) — all three A15
 units `unavailable`.
+
+## 367 — T-INPUT-BASE: user-data-as-address sweep is negative across the app-reachable handler set (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged: `target proof: CLOSED`,
+kread `NONE`, kwrite `NONE`, uid 501. New file family committed at `5eebd3f7`
+(`lab/kc/input_base_deref.py`, `lab/test_input_base_deref.py`,
+`results/input_base_deref_2026-11-16.md`); dirty held at 681.
+
+**The question asked.** Prior work tested *whether an indexed/copied access stays
+in bounds* (G11/T-ACCEL, G13–G16) and traced one handler's input-to-store
+provenance (IOSurface sel17). It did **not** test the class "a handler uses a
+value read out of `IOExternalMethodArguments` (a scalar field or `structureInput`
+bytes) as a kernel address / indirect-call target". That shape is an arbitrary
+kernel read/write/control-flow primitive, so it was worth a dedicated sweep [O].
+
+**Method.** `input_base_deref.py` roots at **446** handlers = every selector `fn`
+of the 36 openable classic/2022 tables (436 selectors, sourced from
+`kctriage_all_24A446_0x18_validated.json` filtered by `OPENABLE_KEXTS`) plus the
+14 selector-map handlers. Forward register taint with levels `L_ARGS` (x2),
+`L_PTR` (64-bit pointer field), `L_VAL` (user value / 32-bit scalar field),
+`L_OFF` (object base + user index); follows direct `bl`/`b` to depth 2–3; `wN`/`xN`
+alias-normalized; x0–x18 clobbered across calls (AAPCS64).
+
+**Result: 0 strong sites** at both depth 2 and depth 3 [O, static]. The
+user-dependent address formations that do exist are **object base + user index**,
+not user-value-as-address — 9 sites at depth 2 / 13 at depth 3, every one with a
+dominating capacity check (`cmp w11,w9; b.hi`), i.e. the already-closed
+indexed-store class (all IOSurface/IOHID loops). 159 weak rows are normal
+`structureInput`/`structureOutput` buffer stores; 91 argpass rows hand a user
+buffer pointer/length to a virtual method (target is always a vtable slot).
+
+**Correctness work.** Three defects were found and fixed before trusting the
+negative: (i) `adrp`/`adr` destinations were not cleared (stale taint); (ii)
+caller-saved registers were not clobbered across `bl` (return values inherited
+taint); (iii) `w8`/`x8` were tracked as different registers and 32-bit scalars
+looked 64-bit. The tool also initially rooted at
+`openable_audit_0x18.json`, which stores only the 10 rows *with findings* (9
+classic handlers) — corrected to source every selector. Six synthetic
+AArch64 controls pin each rule (`lab/test_input_base_deref.py`, 6/6), plus a
+real-image control (AppleSPU `0x9279284` structure store correctly reported
+weak).
+
+**Not claimed.** No primitive, no device result. **Residual:** out-of-kext
+imports are not entered, so a user value handed to an import that dereferences it
+is outside this sweep; resolving `__auth_stubs` names via the 42,123-name map and
+auditing those call sites is the remaining static extension. Device blockers
+unchanged (all three units `unavailable`).
