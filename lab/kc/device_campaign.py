@@ -69,7 +69,12 @@ PLAN = [
     dict(n=6, surface="AGXAcceleratorG14P",
          cmds=["agxfuzz", "metalfuzz"], oracle="status", detached=False, timeout=300),
     dict(n=7, surface="AppleJPEGDriver",
-         cmds=["jpeg", "jrace"], oracle="status", detached=False, timeout=300),
+         cmds=["jpeg", "jrace"], oracle="status", detached=False, timeout=300,
+         note="PREREQUISITE: both commands need stage C's JPEG entitlement bypass "
+              "patch. Without it `jpeg` reports s8→0xe00002bc (ent gate not "
+              "applied) and `jrace` preflight fails 'JPEG session blocked (ent "
+              "gate) ... No campaign run' — a CLEAN row-7 verdict is a false "
+              "negative, not a negative result."),
     dict(n=8, surface="DiskImages",
          cmds=["probe -didevice", "dirace"], oracle="status", detached=False,
          timeout=300,
