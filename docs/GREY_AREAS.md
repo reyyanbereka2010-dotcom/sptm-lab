@@ -657,7 +657,12 @@ handled), and sets `safe_top` to the lowest callee-saved store in the prologue
 pre-index store marks the displacement unknown. Result: **199** constant-length
 sites all satisfy `dst+len <= safe_top` (**0 violations**); **26** computed-length
 sites are each bounded by a guard/clamp whose bound equals the buffer (one exact
-fit, `0xa9f16c4`: len ≤ 0x800 into 0x848). **0 candidates.** Six tool defects
+fit, `0xa9f16c4`: len ≤ 0x800 into 0x848). **0 candidates.** The third
+variable-length primitive, `copyinstr` (`0xa3ad8b0`, 44 callers, identical
+kernel-dest shape), was run through the same check: **19** constant stack
+destinations all satisfy `dst + cap <= safe_top` (**0 violations**), four of them
+with an 8-byte margin matched to their `memset`/zero-init by hand. Six tool
+defects
 found and fixed during the run (linear-mov-across-calls, `cmp`-as-definition,
 landing-pad truncation, nearest-store-as-extent, `x29` against the wrong `sp`,
 silently-ignored dynamic aligned frame). Detail:

@@ -61,6 +61,12 @@ copyin sites                                          : 420
     (heap allocation / call return / dynamic frame /
      caller-supplied pointer; see §3.2)
   undecidable (hand-resolved, §3.3)                    :   8
+
+copyinstr sites (third variable-length primitive)      :  44
+  constant stack destination, constant cap             :  19
+    dst + cap <= safe_top                              :  19   (0 violations)
+  destination is not a constant frame slot             :  23
+  undecidable (hand-resolved)                          :   2
 ```
 
 **0 candidates.** No `copyin` site in this kernel writes past the space it owns:
@@ -108,6 +114,32 @@ length `x28` has exactly **one** reaching definition — `csel x28, #0x20, #0x18
 — so len ∈ {0x18, 0x20} into a scratch region with 0x1e0 bytes below saved
 state. (It reports symbolically only because some other path in that 4,571-
 instruction function has a dynamic `sp`.)
+
+### 3.1b The third variable-length primitive: `copyinstr`
+
+The copy-family note counts **three** variable-length kernel↔user primitives;
+only `copyin`/`copyout` had ever been tested for a stack-destination overflow.
+`copyinstr` (`0xa3ad8b0` → `0xa1f4ca8`, NUL-terminated byte scan, **44 callers**)
+has the identical kernel-side shape — the wrapper moves `x1`→`x22` (dest),
+`x2`→`x20` (cap / `maxlen`), `x3`→`x19` (bytes-copied out-pointer) — so the same
+frame bound applies, with `x2` as the length.
+
+Running the tool over all 44 sites: **19** constant stack destinations, **23**
+non-frame, **2** undecidable. All 19 have a compile-time-constant cap and all 19
+satisfy `dst + cap <= safe_top` — **0 violations**. Four were spot-checked
+against their allocation/zero-init, because the cap sits within 8 bytes of the
+frame boundary:
+
+| site | function | dst | cap | extent | buffer evidence |
+|---|---|---|---|---|---|
+| `0xa2acf3c` | `0xa2acee8` | `sp+8` | 0x400 | 0x408 | `memset(sp+8, 0, 0x400)` immediately before ⇒ buffer is exactly 0x400 |
+| `0xa806fb4` | `0xa806e88` | `sp+0x158` | 0x3ff | 0x418 | zero-init `stp q0,q0` covers `[0x20,0x178)` |
+| `0xa9e3f2c` | `0xa9e3ec8` | `sp+0x30` | 0x41 | 0x50 | `stp q0,q0` zeroes 0x40 B at `+0x30`, plus `strb wzr,[sp,#0x70]` = the NUL slot — exact fit |
+| `0xa701124` | `0xa701034` | `sp+0x10` | 0x411 | 0x420 | `memset(sp+0x10, 0, 0x418)` ⇒ 0x418 buffer |
+
+The remaining 15 include the common `0x80`-cap-into-0x88 family
+(`0xa430c5c`, `0xa430eb0`, `0xa431334`, `0xa4315a0`, `0xa43175c`) and small
+NUL-safe `0xf`/`0x20`/`0x40`/`0x60` caps. **No stack destination overflows.**
 
 ### 3.2 The 187 non-constant destinations
 
@@ -173,6 +205,9 @@ verdicts on other sites:
 - 26/26 computed-length stack sites are bounded by a guard or clamp whose bound
   equals the destination buffer (one exact fit, `0xa9f16c4`, len ≤ 0x800 into
   0x848).
+- 19/19 constant-cap `copyinstr` sites (the third variable-length primitive,
+  44 callers) satisfy `dst + cap <= safe_top`, including four 8-byte-margin
+  cases matched to their buffer by hand (§3.1b).
 - 187 sites do not target a fixed frame slot; where a heap allocation is used the
   length *is* the allocation size.
 

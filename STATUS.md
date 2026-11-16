@@ -17910,8 +17910,16 @@ each bounded by a guard/clamp whose bound equals the destination buffer; notable
 #0x18` into a 0x1e0-byte scratch region, `0xa52f3fc` range-check 0x10..0x80 into a
 0x80 buffer, `0xa7d1cb0` len ∈ {0x20,0x38} matching its `x29-0x80`/`x29-0xc0`
 slots, `0xa846a9c` 0x100 into a 0x100 dynamic aligned frame. **0 candidates.**
+The third variable-length primitive, `copyinstr` (`0xa3ad8b0`, 44 callers,
+identical kernel-dest shape: wrapper moves `x1`→dest, `x2`→cap), was run through
+the same check: **19** constant stack destinations all satisfy
+`dst + cap <= safe_top` — **0 violations**; four sit within 8 bytes of the frame
+boundary and were matched to their `memset`/zero-init by hand (`0xa2acf3c` 0x400
+into a `memset`-cleared 0x400 buffer; `0xa701124` 0x411 into a 0x418 buffer;
+`0xa9e3f2c` 0x41 into a 0x41-byte `q`-zeroed slot; `0xa806fb4` 0x3ff). The
+remaining 23 are non-frame destinations and 2 are undecidable.
 
-**Six tool defects, found and fixed.** (1) linear `mov` chain across calls
+**Six tool defects, found and fixed.** (1) linear `mov` chain
 resolved a call-return destination into the allocator's type descriptor;
 (2) capstone marks `cmp wN, #imm`'s read operand WRITE, so `cmp` was taken as a
 definition of `xN` — comparison mnemonics are now excluded; (3) indirect-entry
