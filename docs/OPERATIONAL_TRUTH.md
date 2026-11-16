@@ -161,6 +161,29 @@ Full ranking and side leads: `results/paths_to_root_24A446_2026-11-04.md`.
   BUILD SUCCEEDED); not yet deployed — a rebuilt/reinstalled app is required
   before any long dynamic campaign can run.
 
+## Static IOKit entry-class closure — all negative (STATUS §376, 2026-11-16) [O]
+
+- **`ApplePPMUserClient` (prior F2/F3) CLOSED — unreachable.** sel[30]
+  (9984-byte `structureOutput`, no pre-zeroing observed) and sel[24] (39912-byte
+  `structureInput`, passed to an unknown delegate) both require
+  `com.apple.private.ppm.client` (+ `com.apple.private.ppm.superclient`), declared
+  on the client metaclass; the provider `com.apple.driver.ApplePPMCPMS` is **not**
+  in the uid-501 `ioscensus` openable set (`OPENABLE_KEXTS`), and
+  `initWithTask` (`0x9000f5c`) gates on the same entitlement. No app path
+  instantiates the client → both leads unreachable. Detail:
+  `docs/GREY_AREAS.md` G19, `docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` F2/F3.
+- **Every app-reachable IOKit entry class is now a bounded negative.** The
+  selector-map method surface (§168/§169), variable-size handlers (§169), the
+  copy family (G13–G16), the property path (G17), the MIG `io_connect_*` scalar
+  entry (G18 + addendum §375), and the external-method delegation surface (G19)
+  are all CLOSED. No static kernel read/write primitive.
+- **Residual is device-side only, and one completeness question is OPEN:** G12
+  (does the `ioscensus` census map cover all app-openable clients?) has its
+  coverage branch unresolved — it needs a device, not more static work. The
+  G13–G16 dynamic write/read oracles and the G17/G18/G19 dynamic gaps (adversarial
+  CF payloads, `type` boundary sweep, large-output byte-count) are likewise
+  device-gated. All device units currently `unavailable`.
+
 ## Historical logs
 
 Files under `results/*.log` may contain outdated wording (“kernel execution validated”, “start the staging stub”). Treat them as timestamps, not policy — see `results/README.md`.
