@@ -402,3 +402,135 @@ method compiled into a different translation unit.
   holds statically**, so the device test can be built: a 4-plane surface is
   creatable from userland and only the plumbing into the transform path is
   unproven.
+
+---
+
+## 9. Update (2026-11-15, latest) — the clamp is isolated; 24A446 vs 27.3 call relationships are unchanged [O]
+
+Option-2 A/B pass: did the 27.3 plane-count clamp come with any change to the
+*surrounding call relationships*? Answer: **no**. A =
+`lab/kc/kernel-24A446.decompressed` (27.0.1, `setTransformFormat` =
+`0xfffffff008d5bc2c`). B = `kernel-24C5037i.decompressed` (27.3,
+`0xfffffff008e55b38`; prologue verified: `bti c; pacibsp; sub sp,sp,#0x140; …;
+stur w1,[x29,#-0x64]`). Tools: `lab/kc/m2s_ab_compare.py` (targeted A/B) and
+`lab/kc/m2s_global_slot.py` (whole-image `vptr+0x140` dispatch scan).
+
+### 9.1 The function itself
+
+| | A 27.0.1 | B 27.3 |
+|---|---|---|
+| entry | `0x8d5bc2c` | `0x8e55b38` |
+| size (`LC_FUNCTION_STARTS`) | `0x48d8` = 4662 insns | `0x4a98` = 4774 insns |
+
++112 instructions, consistent with §2's clamp and its cold paths. Everything
+below tests whether that change *spilled out* of the function.
+
+### 9.2 The vtable family is structurally identical — 25/25
+
+Both images carry exactly **25** chained-fixup rebases to the function, all in
+`com.apple.driver.AppleM2ScalerCSCDriver/__const`. In A, each ref sits exactly
+`+0x140` above the address that carries a `vtable for AppleM2ScalerCSCHalMSR<N>`
+symbol in the pre-existing iOS symbol map (nearest-vtable test, **25/25**), and
+the two qwords at that address are `_RESERVEDOSObject1` /
+`_RESERVEDOSObject2` — the recognisable `__ZTV` preamble, an independent
+structural confirmation that the base is a vtable address point and not an
+arbitrary offset.
+
+Slot-structure equality was then re-tested *without* the symbol map, by
+comparing the 40 qwords at `ref-0x140 … ref-0x8` in both images. A chained fixup
+puts the **slot identity** in the high 32 bits (auth key/diversity) and the
+**target** in the low 32; a build that did not add, remove or reorder a slot
+leaves the high-32 sequence unchanged even though every low-32 target moves
+between builds. Result: **24/25 vtables have a byte-identical high-32
+sequence**, all 40 slots. The 25th (`vtable for AppleM2ScalerCSCHalMSR15`)
+differs in exactly **one bit of one slot** (`ref-0xf8`, high-32
+`0x80015635`→`0x80115635`); the slot's key (`…15635`) and position are unchanged
+and its target is a core-kernel function that moved — a chained-fixup attribute
+artifact, not a slot change.
+
+**Conclusion.** The 27.3 clamp did not add, remove, reorder or re-target any
+virtual slot; the class hierarchy and all 25 vtables keep the same size and
+shape.
+
+### 9.3 No caller appeared or vanished
+
+Direct `bl`/`b` to the function: **0** in both images (whole-image scan).
+
+`vptr+0x140` dispatch sites in `AppleM2ScalerCSCDriver/__text`
+(`ldr xN,[xM,#0x140]` register-tracked to the next indirect branch where `xN` is
+used and never rewritten): **6 in both**, and they are the same six methods:
+
+| owning method (A-side names) | A site | B site | offset in fn (A / B) |
+|---|---|---|---|
+| `ApiodmaRegStream::initWithOptions(AppleM2ScalerCSCHal*, unsigned int)` | `0x8cc6be0` | `0x8dbf5a8` | +0x1b0 / +0x1b4 |
+| `AppleM2ScalerCSCHalMSR23::configureStart_gatedContext(M2ScalerCSCRequest*)` | `0x8d169e8` | `0x8e0ffcc` | +0x4a8 / +0x4a8 |
+| ↳ same function, 2nd site | `0x8d16b98` | `0x8e1017c` | +0x658 / +0x658 |
+| `AppleM2ScalerCSCHalMSR23::getClockIndexByWorkload_gatedContext(…)` | `0x8d1e6a8` | `0x8e17d20` | +0x64 / +0x64 |
+| `BlockDescriptorRegStreamMSR23::resizeNeighborChannel(M2ScalerCSCRequest*, unsigned long, unsigned long)` | `0x8d223e0` | `0x8e1bab8` | +0x2cc / +0x2fc |
+| `BlockDescriptorRegStreamMSR23::configureNeighborChannel(M2ScalerCSCRequest*)` | `0x8d22830` | `0x8e1bf20` | +0x300 / +0x318 |
+
+The B-side function starts are `0x8dbf3f4`, `0x8e0fb24`, `0x8e17cbc`,
+`0x8e1b7bc`, `0x8e1bc08`; their prologues are instruction-identical to the A
+functions (so the A names transfer). The two `configureStart_gatedContext` sites
+are byte-identical in both images (same `autda`/`xpacd` guard, same
+`add x8,x16,#0x140`, same `movk x17,#0xcbf7,lsl#48`, same `blraa x9,x17`). The
+three whose in-function offset shifted differ only by *body* edits before the
+site — a `strb wzr,[x20,#0x534]` insert in `initWithOptions`, a 6-instruction
+`csel` guard in `resizeNeighborChannel` — not by any change to the dispatch
+itself.
+
+### 9.4 Whole-image check: no new caller anywhere
+
+§8.3 left the hypothesis that the caller lives in another kext.
+`m2s_global_slot.py` scans `vptr+0x140` over **every** fileset kext in both
+images:
+
+| | A 27.0.1 | B 27.3 |
+|---|---|---|
+| total sites | 76 | 78 |
+| kexts with a site | 34 | 35 |
+| `com.apple.driver.AppleM2ScalerCSCDriver` | 6 | 6 |
+
+The **only** difference is `com.apple.driver.ApplePPMCPMS`, which gains 2 sites
+in B and has none in A. That is a power-management driver with no reference to
+any MSR vtable — neither image's `__const` holds a `setTransformFormat` pointer
+outside AM2S — so its new `+0x140` sites dispatch their own class, not
+`AppleM2ScalerCSCHalMSR`. Every other kext's count is unchanged, including
+`corecapture` (8), `com.apple.kernel` (7) and `IOHDCPFamily` (7).
+
+### 9.5 Confirmed vs inferred
+
+**Confirmed (direct measurement, this session):**
+* 25 chained-fixup refs to the function in each image, all in AM2S `__const`.
+* 0 direct `bl`/`b` callers in each image.
+* 6 `vptr+0x140` dispatch sites in AM2S `__text` in each image, in the same six
+  methods, with the `configureStart_gatedContext` site byte-identical.
+* The 40-slot high-32 window equality (24/25 exact, 1 single-bit artifact), and
+  the `_RESERVEDOSObject1/2` preamble at the vtable base.
+* `ref = vtable_symbol + 0x140` for all 25 A-side vtables.
+
+**Inferred (not structural, carried from §7/§8, not re-derived here):**
+* The macOS↔iOS `+0xD0` slot shift and hence the *name*
+  `AppleM2ScalerCSCHalMSR::setTransformFormat` (empirical, 5 classes at 24–40
+  agreements). The absolute slot *index* (40 from the symbol, 38 from the
+  address point) depends on how the symbol relates to the offset-to-top pair,
+  which this pass did not re-derive; only the relative `+0x140` is measured.
+* `IosaFirmwareControlMSR23` as the `configureStart_gatedContext` receiver
+  (macOS `[0x26d6d8]`→`gMetaClass` rebase, §8.3).
+* B's class↔vtable-name pairing: B has no symbol map, so each B vtable is tied
+  to its A class by position and by the auth-key fingerprint, not by a name.
+* Dismissal of `ApplePPMCPMS`'s two new sites as unrelated — argued from the
+  absence of any MSR-vtable reference in that kext, not by following its
+  receiver.
+
+### 9.6 Status after §9
+
+* **CLOSED [O, static]:** the 27.3 clamp is a *contained* change. The vtable
+  family (25 classes, same slots), the in-kext dispatch sites (6, same methods),
+  the direct-caller count (0) and the whole-image `vptr+0x140` census are all
+  unchanged between 27.0.1 and 27.3.
+* **OPEN [D]:** unchanged — delivery of a `[+0x98] > 3` surface to
+  `setTransformFormat`. §9 removes the last *static* hope of a new caller
+  appearing at 27.3; the remaining gap is the same bounded question (§8.4).
+* Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite
+  `NONE`, uid 501.

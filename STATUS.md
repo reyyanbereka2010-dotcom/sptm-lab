@@ -17064,3 +17064,67 @@ vtable slots remain its only references.
 invariant. `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501
 unchanged. Doc: `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md` §8;
 `docs/GREY_AREAS.md` post-window candidate paragraph.
+
+## 339 — `T-M2S-PLANES` option-2 A/B: the 27.3 clamp is contained; call relationships unchanged (2026-11-15)
+
+Follow-up to §338, second half of Move #2. The 27.3 clamp lives inside
+`AppleM2ScalerCSCHalMSR::setTransformFormat` (`0x8d5bc2c` on 27.0.1,
+`0x8e55b38` on 27.3 / `kernel-24C5037i`; prologue verified). This entry asks
+whether the surrounding **call relationships** changed too. Answer: **no**.
+
+*Method.* `lab/kc/m2s_ab_compare.py` (targeted: fixup refs, direct branches,
+`vptr+0x140` sites) and `lab/kc/m2s_global_slot.py` (whole-image register-tracked
+`vptr+0x140` dispatch scan over every fileset kext). Both run on A
+`kernel-24A446.decompressed` and B `kernel-24C5037i.decompressed`.
+
+*Function.* A 4662 insns (`0x48d8`) → B 4774 insns (`0x4a98`), +112, consistent
+with the §2 clamp and cold paths.
+
+*Vtable family unchanged [O].* Both images: exactly **25** chained-fixup refs,
+all in `com.apple.driver.AppleM2ScalerCSCDriver/__const`; on A each sits exactly
+`+0x140` above a `vtable for AppleM2ScalerCSCHalMSR<N>` address point, whose
+first two qwords are `_RESERVEDOSObject1` / `_RESERVEDOSObject2` (the `__ZTV`
+preamble). Structurally, comparing the 40 qwords at `ref-0x140 … ref-0x8` in
+both images by **high-32 (slot/key identity; the low 32 is the target and always
+moves)**: **24/25 vtables have a byte-identical high-32 sequence**, all 40 slots.
+The 25th (`…HalMSR15`) differs in exactly one bit of one slot (`ref-0xf8`, high-32
+`0x80015635`→`0x80115635`; key and position unchanged, target is a relocated
+core-kernel function) — a fixup-attribute artifact. So no slot was added,
+removed, reordered or re-targeted. No `bl`/`b` caller exists in either image
+(**0** in both).
+
+*Dispatch sites unchanged [O].* Register-tracked `ldr xN,[xM,#0x140]` +
+indirect branch in AM2S `__text`: **6 in both**, the same six methods —
+`ApiodmaRegStream::initWithOptions` (`0x8cc6be0`→`0x8dbf5a8`, fn offset
++0x1b0→+0x1b4), `AppleM2ScalerCSCHalMSR23::configureStart_gatedContext`
+(`0x8d169e8`→`0x8e0ffcc`, and `0x8d16b98`→`0x8e1017c`; offsets **identical**
++0x4a8/+0x658, site **byte-identical** in both), `…MSR23::getClockIndexByWorkload_gatedContext`
+(`0x8d1e6a8`→`0x8e17d20`, offset identical), `BlockDescriptorRegStreamMSR23::resizeNeighborChannel`
+(`0x8d223e0`→`0x8e1bab8`) and `…::configureNeighborChannel`
+(`0x8d22830`→`0x8e1bf20`). The non-identical offsets come only from **body**
+edits before the site (a `strb wzr,[x20,#0x534]` insert; a 6-insn `csel` guard),
+not from the dispatch.
+
+*Whole image [O].* Same scan over all kexts: A 76 sites / 34 kexts, B 78 / 35.
+The only delta is `com.apple.driver.ApplePPMCPMS` gaining 2 sites (none in A) —
+a power-management driver with no MSR-vtable reference (no `setTransformFormat`
+pointer outside AM2S in either image's `__const`), so those dispatch their own
+class. `corecapture` 8, `com.apple.kernel` 7, `IOHDCPFamily` 7, AM2S 6 all
+unchanged.
+
+*Confirmed vs inferred.* Confirmed by direct measurement: the 25 refs, 0 direct
+callers, the 6 sites and their owners, the 40-slot window equality (24/25 exact,
+1 one-bit artifact), the preamble, and `ref = vtable_symbol + 0x140` on A. Still
+**inferred**: the macOS↔iOS `+0xD0` slot shift and hence the method *name* (5
+classes, empirical — only the relative `+0x140` is measured, not the absolute
+slot index); `IosaFirmwareControlMSR23` as the `configureStart` receiver
+(§8.3); B's class↔name pairing (B has no symbol map — tied by position and
+auth-key fingerprint); and the dismissal of ApplePPMCPMS's sites (argued from
+absent MSR-vtable references, not from following the receiver).
+
+**Verdict.** The 27.3 clamp is a *contained* change. §9 removes the last static
+hope that a new caller appears at 27.3; the OPEN branch (`T-M2S-PLANES`:
+delivery of an `IOSurface+0x98 > 3` surface to `setTransformFormat`) is
+unchanged and still bounded. `target proof: CLOSED`, kread `NONE`, kwrite
+`NONE`, uid 501. Doc: `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md` §9;
+tools `lab/kc/m2s_ab_compare.py`, `lab/kc/m2s_global_slot.py`.

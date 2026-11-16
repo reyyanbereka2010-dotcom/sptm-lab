@@ -385,6 +385,15 @@ macOS `safeMetaCast` + `IosaFirmwareControlMSR23::metaClass`),
 So `T-M2S-PLANES` is now gated on one bounded question — who dispatches slot
 `+0x140` — and no longer on the surface-side invariant.
 
+**Update 2026-11-15, later — the 27.3 clamp is contained [O].** A 24A446↔27.3
+(`kernel-24C5037i`) A/B pass shows the clamp did not change any surrounding call
+relationship: both images carry the same **25** vtable refs (24/25 vtable
+high-32 slot windows byte-identical over 40 slots, 1 one-bit fixup artifact),
+**0** direct callers, and the same **6** `vptr+0x140` in-kext sites in the same
+six methods; a whole-image scan finds 76→78 sites with the only delta being two
+new sites in the unrelated `ApplePPMCPMS`. §9 of the result doc, STATUS §339.
+`T-M2S-PLANES` OPEN branch is unchanged.
+
 **Decisive test — RUN and PASSED [O, device] (2026-11-15).**
 `IOServiceOpen("AGXAcceleratorG14P", 1)` succeeds for uid 501 [O]; sel `0`
 returns `0x0`; sel `8` with `scalarInput={0}`, `structIn` = 88 bytes,
