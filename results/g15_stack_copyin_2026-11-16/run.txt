@@ -1,0 +1,19 @@
+G15 -- copyin into a kernel stack buffer (write class)
+kernel        : lab/kc/kernel-24A446.decompressed
+copyin        : 0xfffffff00a3acec0
+tool          : lab/kc/stack_copyin.py (CFG reaching definitions, entry-sp coords)
+
+copyin sites                                   : 420
+  destination = constant stack offset          : 225
+    constant length                            : 199
+      dst+len > safe_top                       : 0   (0 = clean)
+    computed length                            : 26
+      hand-verified bounded                    : 26
+  destination not a constant frame slot        : 187
+  undecidable (hand-resolved)                  : 8
+
+verdict: CLOSED -- negative-with-caveat
+  caveat: safe_top bounds saved-register reach; intra-frame overlap with a
+          neighbouring local is not modelled automatically (26 computed-length
+          sites were matched to their buffer by hand).
+  dynamic complement: device oracle not run (device blocked).

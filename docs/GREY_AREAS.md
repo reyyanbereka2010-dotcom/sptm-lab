@@ -623,6 +623,52 @@ call-covered sites rest on an over-approximation. Detail:
 confirmation** (read-leak oracle on returned buffers) remains the dynamic
 complement and is queued, not run (device blocked).
 
+## G15 — `copyin` into a kernel stack buffer (write class) — CLOSED (negative-with-caveat) [O]
+
+**Anchor:** the mirror of G14. G14 asked whether `copyout` *reads* uninitialised
+stack (a read leak); G15 asks whether `copyin` *writes* attacker-controlled
+bytes past a fixed stack buffer (a stack overflow). G5/G13 cover heap
+allocations only; every earlier pass on the copy family looked at `copyout`, so
+the `copyin`-into-stack destination class had never been traced.
+
+**Why grey:** at a `copyin(user_src, kernel_dst, len)` site whose `x1` is a stack
+address, a `len` larger than the destination slot overwrites adjacent locals,
+saved registers, or the return area — a kernel stack buffer overflow reachable
+from the syscall layer.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — a probeable `copyin` can write past its stack destination | kernel stack corruption from a sandboxed app | write primitive; re-opens the G1 elevator |
+| **CLOSED** — every stack destination is bounded by its frame, computed lengths included | no stack-overflow primitive in the decidable set | G1 stays CLOSED; residual is the intra-frame overlap caveat |
+
+**Static handle (2026-11-16).** Of the 420 `copyin` sites, **225** pass a
+constant stack offset as the kernel destination; **187** target a non-frame slot
+(heap allocation, call return, dynamic frame, caller pointer); **8** are
+undecidable by the tool and were hand-resolved.
+
+**Decisive test (ran 2026-11-16) [O]: frame-bound check with CFG reaching
+definitions.** `lab/kc/stack_copyin.py` resolves the destination with a CFG
+(not a linear scan — `bl` defines `x0`–`x18`, so `mov xD, x0` after a call must
+resolve to the return, never an earlier definition), folds every `sp` adjustment
+into an **entry-sp coordinate** (so `add x29, sp, #k` before a later `sub sp` is
+handled), and sets `safe_top` to the lowest callee-saved store in the prologue
+(body `stp q0, q0` zero-init is a local, not a save). A copy must satisfy
+`dst + len <= safe_top`. Any `sp` write other than `sub/add sp, sp, #imm` or a
+pre-index store marks the displacement unknown. Result: **199** constant-length
+sites all satisfy `dst+len <= safe_top` (**0 violations**); **26** computed-length
+sites are each bounded by a guard/clamp whose bound equals the buffer (one exact
+fit, `0xa9f16c4`: len ≤ 0x800 into 0x848). **0 candidates.** Six tool defects
+found and fixed during the run (linear-mov-across-calls, `cmp`-as-definition,
+landing-pad truncation, nearest-store-as-extent, `x29` against the wrong `sp`,
+silently-ignored dynamic aligned frame). Detail:
+`results/g15_stack_copyin_2026-11-16/README.md`, STATUS §353. Verdict: **CLOSED —
+negative-with-caveat** (caveat: `safe_top` stops at the callee-saved boundary, so
+intra-frame overlap with a neighbouring local is not auto-modelled; the 26
+computed-length sites were matched to their buffer by hand). **Device-side
+confirmation** (a write-direction oracle: pattern-fill user memory, lengths at
+the guard boundary, watch for panic/corruption) remains queued, not run (device
+blocked).
+
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
 Resolved fact (not a grey item): the kernel↔user copy family has exactly

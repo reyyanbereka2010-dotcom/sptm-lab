@@ -17877,3 +17877,64 @@ stack/family).** No further cheap static lead in this image.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 353 — `T-STACK-COPYIN`: the `copyin`-into-stack write class is bounded — G15 resolved (2026-11-16)
+
+Objective part 1, the mirror of §351. G14 asked whether `copyout` *reads*
+uninitialised stack; G15 asks whether `copyin` *writes* past a fixed stack buffer.
+G5/G13 cover heap allocations only, and every earlier copy-family pass looked at
+`copyout`, so the `copyin`-into-stack destination class had never been traced.
+
+**Class [O].** Of the 420 `copyin` (`0x…a3acec0`) sites: **225** have a constant
+stack offset as the kernel destination `x1`; **187** target a non-frame slot
+(heap allocation, call return, dynamic frame, caller pointer); **8** undecidable
+by the tool, hand-resolved.
+
+**Decisive test (ran 2026-11-16) [O]: frame-bound check.** `lab/kc/stack_copyin.py`
+resolves `x1` with CFG-based may-reaching definitions (a linear scan is wrong —
+`bl` defines `x0`–`x18`, so `mov xD, x0` after a call must resolve to the call
+return, not an unrelated earlier definition). All stack offsets are reported in
+**entry-sp coordinates**: `stp .., [sp, #-N]!` and `sub/add sp, sp, #imm` are
+folded into a per-program-point displacement, which is required because frames are
+frequently `add x29, sp, #k` *before* a later `sub sp`. `safe_top` is the entry-sp
+coordinate of the lowest callee-saved store (`x19`–`x28`/`x29`/`x30`/`d8`–`d15`)
+in the prologue; body zero-init (`stp q0, q0, [sp, #k]`) is a local, not a save.
+A copy must satisfy `dst + len <= safe_top`. Any other write to `sp` (an aligned
+or dynamic frame, `mov sp, xN`) marks the displacement unknown — never silently
+stale.
+
+**Result [O].** **199** constant-length stack sites all satisfy
+`dst + len <= safe_top` — **0 violations**. **26** computed-length stack sites are
+each bounded by a guard/clamp whose bound equals the destination buffer; notable:
+`0xa9f16c4` len ≤ 0x800 into 0x848 (**exact fit**), `0xa716744` `csel x28,#0x20,
+#0x18` into a 0x1e0-byte scratch region, `0xa52f3fc` range-check 0x10..0x80 into a
+0x80 buffer, `0xa7d1cb0` len ∈ {0x20,0x38} matching its `x29-0x80`/`x29-0xc0`
+slots, `0xa846a9c` 0x100 into a 0x100 dynamic aligned frame. **0 candidates.**
+
+**Six tool defects, found and fixed.** (1) linear `mov` chain across calls
+resolved a call-return destination into the allocator's type descriptor;
+(2) capstone marks `cmp wN, #imm`'s read operand WRITE, so `cmp` was taken as a
+definition of `xN` — comparison mnemonics are now excluded; (3) indirect-entry
+`bti j` landing pads were mistaken for function starts and truncated the CFG
+before the site; (4) "nearest store above dst" as the buffer extent produced
+**134** false overflow flags (frames reuse scratch slots) — replaced by the
+callee-saved boundary model; (5) `x29` evaluated against the post-`sub sp` value
+put `x29`-relative destinations below the frame (negative offsets) — fixed by the
+entry-sp system; (6) a dynamic aligned frame (`sub x9, sp, #0x1e0; and sp, x9,
+#~0x3f`) was silently ignored, producing the last false positive (`0xa846a9c`) —
+any other `sp` write now marks the displacement unknown.
+
+**Verdict.** **G15 CLOSED — negative-with-caveat.** No `copyin` stack-overflow
+primitive in the decidable set. Caveat: `safe_top` stops the analysis at the
+callee-saved boundary, so a copy that stays inside the local frame but overlaps a
+*neighbouring local* is not caught automatically; the 26 computed-length sites
+were matched to their buffer by hand, and the 199 constant-length sites are
+checked against the frame, not each individual local's size. A future pass could
+model per-local extents from the zero-init and first-store intervals. Dynamic
+complement (write-direction oracle: pattern-fill user memory, lengths at the guard
+boundary, watch for panic/corruption across a grow window) remains queued (device
+blocked). Detail: `results/g15_stack_copyin_2026-11-16/README.md`;
+docs/GREY_AREAS.md G15.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
