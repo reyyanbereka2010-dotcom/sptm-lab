@@ -179,4 +179,14 @@ boundary do not become addresses. The remaining unentered surface is
 virtual-dispatch (`argpass`) callees, which are vtable slots and cannot be
 resolved statically.
 
+**Bound on the virtual-dispatch residual.** The one virtual-dispatch sub-case
+that *would* be a primitive is a user-controlled object pointer at a vtable call
+(a user-controlled `this` ⇒ `ldr x16,[x0]; ldr x8,[x16,#off]; blraa x8,x16` ⇒
+arbitrary function pointer). Of the 87 `argpass` rows, **0 have `x0` (the
+`this` slot) user-tainted** — the tainted registers are x1–x6 only (48×x1, 37×x2,
+18×x3, 8×x4, 1×x5, 1×x6), i.e. buffer pointers/lengths passed to a virtual
+method. So the arbitrary-control-flow sub-case is empty; what remains unproven at
+that boundary is only whether a virtual method dereferences its buffer argument,
+which is the same shape the direct-call case (§3) already found clean.
+
 No device test is implied; this class is fully static.
