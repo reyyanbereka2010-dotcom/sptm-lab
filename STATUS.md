@@ -18770,3 +18770,54 @@ resolution: method ABI, trap ABI, import boundary, virtual dispatch, `idxbase`,
 `newUserClient(type)`, write-direction, the wsA item-B dispatch, and the property
 path — all bounded negatives. No static primitive; kread `NONE`, kwrite `NONE`,
 uid 501.
+
+## 373 — G18: MIG `io_connect_*` scalar entry (direct-to-virtual dispatch) — bounded negative (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `96eaeef8`;
+dirty held at 681.
+
+**The class.** The `io_connect_*` routines (`_Xio_connect_method` `0xa3721c8`,
+`_set_notification_port{,_64}` `0xa375f9c`/`0xa371dc8`, `_add_client` `0xa375c50`,
+`_get_service` `0xa3760a4`, …) are the mach-message entry into `IOUserClient`.
+They arrive on the `IOConnect` port and dispatch **straight to overridable
+virtual methods**, bypassing the `IOExternalMethodDispatch` selector maps that
+T-INPUT-BASE enumerates — so its 446-root set does not cover them. Each validates
+the message header (complex bit, `msgh_size`, descriptor count) like a MIG stub,
+then converts the connection port to its kernel object via `bl 0xa36f044`
+before dispatch.
+
+**Method.** Traced `set_notification_port` (both widths) through metaclass-
+validated helpers `0xa9cd574`/`0xa9cd498` to client vtable slot **`+0x548`**;
+census of that slot across the app-openable `*UserClient*` vtables; bounded every
+register-indexed access. Also disassembled `add_client` and `get_service`.
+
+**Result [O, static].**
+- The most common `+0x548` target is the shared impl `0xa9c1774` (29 vtables) —
+  **no register-indexed access**.
+- **Exactly three** openable `+0x548` targets index a kernel array:
+  AHSPowerInterfaceUserClient `0xa9349a8`, AppleSMCSensorDispatcherUserClient
+  `0xa934d5c`, IOHIDEventServiceUserClient `0xa935054`. **All three bound the
+  index**: negative via `tbnz wN,#0x1f`, upper via `cmp wN,[this+0x78]; b.ge`
+  against the array's own element count, array base `[this+0x80]`, stride 16
+  (`ubfiz xN,#4,#0x20`), loaded element null-checked before the PAC virtual call
+  (`+0x568`/`+0x560`/`+0x540` respectively).
+- `add_client` converts **both** port descriptors to kernel objects
+  (`bl 0xa36f044` ×2) and calls `bl 0xa9ce1e8(client,obj)`; no scalar index.
+- `get_service` returns a **port** (helper `0xa9cd3ac` validates the metaclass,
+  calls client vtable `+0x570`, result `pacda`'d into `msg+0x24`); no index.
+- **0 unbounded indexes; 0 user values used as kernel addresses.**
+
+**Caveat (why negative-with-caveat).** The vtable/C++ symbol table is stale in
+this range, so the C++ identity of the `+0x548` slot per class is **not pinned**
+(vtables are per-class and the same offset need not name the same method). The
+result is a census of the offset across openable `*UserClient*` vtables: whatever
+method those classes place at `+0x548`, the three that index a kernel array all
+bound the index. Same discipline as G13–G17.
+
+**Standing state.** Every named/structural app-reachable input class now has a
+recorded resolution — method ABI, trap ABI, import boundary, virtual dispatch,
+`idxbase`, `newUserClient(type)`, write-direction, wsA item-B dispatch, the
+property path (G17), and this MIG scalar entry (G18). All bounded negatives. No
+static primitive; kread `NONE`, kwrite `NONE`, uid 501. Device blockers unchanged
+(all three units `unavailable`); first device action when a unit is online:
+`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
