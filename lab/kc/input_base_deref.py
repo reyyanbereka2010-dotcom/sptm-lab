@@ -405,6 +405,29 @@ def load_roots():
     return roots
 
 
+def load_trap_roots():
+    """Roots for the *trap* ABI: every handler of the 6 getTargetAndTrapForIndex
+    maps.  These are entered with `{x1..x6: L_VAL}` (user raw uintptr_t scalars),
+    x0 = the kernel target object (untainted) -- see result doc §7."""
+    roots = {}
+    p = "results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json"
+    if os.path.exists(p):
+        d = json.load(open(p))
+        for m in d.get("maps", []):
+            if m.get("kind") != "getTargetAndTrapForIndex":
+                continue
+            for h in m.get("handlers", []):
+                roots.setdefault(int(h, 16), set()).add(m.get("kext", "?"))
+    return roots
+
+
+# entry taint per ABI: method = args struct in x2; trap = raw scalars in x1..x6
+def entry_taint(abi):
+    if abi == "trap":
+        return {f"x{i}": L_VAL for i in range(1, 7)}
+    return {"x2": L_ARGS}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", nargs="?", default=os.path.join(
@@ -412,13 +435,20 @@ def main():
     ap.add_argument("--json")
     ap.add_argument("--depth", type=int, default=2)
     ap.add_argument("--show", type=int, default=40)
+    ap.add_argument("--abi", choices=["method", "trap"], default="method",
+                    help="method=IOExternalMethodDispatch (args in x2); "
+                         "trap=IOConnectTrapN (user scalars in x1..x6)")
     args = ap.parse_args()
 
     im = Image(args.image)
     md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     md.detail = True
-    roots = load_roots()
-    print(f"handler roots: {len(roots)} (openable tables + selector maps)")
+    if args.abi == "trap":
+        roots = load_trap_roots()
+        print(f"trap handler roots: {len(roots)} (getTargetAndTrapForIndex maps)")
+    else:
+        roots = load_roots()
+        print(f"handler roots: {len(roots)} (openable tables + selector maps)")
 
     out = {"flags": [], "weak": [], "idxbase": [], "argpass": [], "importarg": [], "handlers": 0}
     seen = set()
@@ -428,7 +458,7 @@ def main():
         if kext is None:
             continue
         out["handlers"] += 1
-        scan_function(im, md, kext, va, {"x2": L_ARGS}, args.depth, budget, out, seen)
+        scan_function(im, md, kext, va, entry_taint(args.abi), args.depth, budget, out, seen)
 
     # dedupe by (va, kind)
     for k in ("flags", "weak", "idxbase", "argpass", "importarg"):
