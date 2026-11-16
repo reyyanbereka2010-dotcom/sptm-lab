@@ -26,7 +26,7 @@ This repository includes static analysis, synthetic timing models, reviewer
 tools, and a separate iOS helper application with device-facing diagnostic and
 experimental code. The presence of that app is **not** evidence of a working
 SPTM bypass (device): **not operational without kernel read/write** — see
-`docs/OPERATIONAL_TRUTH.md` and `results/SPTM_PATH_REQUIRES_KERN_RW.md`. Structured device sessions: `docs/NEXT_DEVICE_SESSION.md` / `lab/run_next_experiments.sh`. On-device campaigns found no hit, and no end-to-end
+`docs/OPERATIONAL_TRUTH.md` and `results/SPTM_PATH_REQUIRES_KERN_RW.md`. Structured device sessions: `docs/NEXT_DEVICE_SESSION.md` / `results/device_test_plan_2026-11-15.md`. On-device campaigns found no hit, and no end-to-end
 kernel read/write primitive or root escalation is demonstrated. Consult
 `docs/design/BYPASS_DESIGN.md` and the dated evidence in `results/` for scope and status.
 
