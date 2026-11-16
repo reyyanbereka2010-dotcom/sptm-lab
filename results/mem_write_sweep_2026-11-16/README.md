@@ -82,6 +82,13 @@ G15 `copyin` result (re-run is **byte-identical** to the committed `run.json`):
 A `memset` vs `bzero` mislabelling was also corrected: the helper zeroes `x1`
 internally, so the call-site length is `x1`, not `x2`.
 
+**Length-folding extension (no change to the residual).** The evaluator was also
+extended with `lsl`/`lsr`/`asr`, `and`-mask, `uxtb`/`uxth`, `ubfx`/`sbfx`,
+`ubfiz`/`sbfiz` (verified to fire on synthetic encodings). It does **not** reduce
+the 83-site residual: where those ops appear the base is itself a load or an
+argument, so the length is genuinely data-dependent, not a resolvable constant.
+`copyin` re-runs byte-identically after the extension.
+
 ## 5. Verdict
 
 **CLOSED — negative-with-caveat.**

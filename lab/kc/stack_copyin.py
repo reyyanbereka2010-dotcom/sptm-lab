@@ -390,6 +390,51 @@ class Func:
                 else:
                     return None, "csel-op"
             return out, "csel"
+        # bit-manipulation chains that produce a bounded length: folding these
+        # turns `lsl`/`ubfiz`/`and`-masked counts from "symbolic" into decidable
+        # constant sets.
+        if m in ("lsl", "lsr", "asr") and len(ops) == 3 and ops[1].type == REG \
+                and ops[2].type == IMM:
+            bv, _ = self.eval_reg(addr, canon(self.reg_name(ops[1].reg)),
+                                  depth + 1, seen)
+            if bv is None:
+                return None, m
+            k = ops[2].imm
+            if m == "lsl":
+                return {(v << k) & M64 for v in bv}, "lsl"
+            return {v >> k for v in bv}, m
+        if m == "and" and len(ops) == 3 and ops[1].type == REG and ops[2].type == IMM:
+            bv, _ = self.eval_reg(addr, canon(self.reg_name(ops[1].reg)),
+                                  depth + 1, seen)
+            if bv is None:
+                return None, "and"
+            mask = ops[2].imm & M64
+            return {v & mask for v in bv}, "and"
+        if m in ("uxtb", "uxth") and len(ops) == 2 and ops[1].type == REG:
+            bv, _ = self.eval_reg(addr, canon(self.reg_name(ops[1].reg)),
+                                  depth + 1, seen)
+            if bv is None:
+                return None, m
+            mask = 0xff if m == "uxtb" else 0xffff
+            return {v & mask for v in bv}, m
+        if m in ("ubfx", "sbfx") and len(ops) == 4 and ops[1].type == REG \
+                and ops[2].type == IMM and ops[3].type == IMM:
+            bv, _ = self.eval_reg(addr, canon(self.reg_name(ops[1].reg)),
+                                  depth + 1, seen)
+            if bv is None:
+                return None, m
+            lsb, width = ops[2].imm, ops[3].imm
+            mask = (1 << width) - 1
+            return {(v >> lsb) & mask for v in bv}, m
+        if m in ("ubfiz", "sbfiz") and len(ops) == 4 and ops[1].type == REG \
+                and ops[2].type == IMM and ops[3].type == IMM:
+            bv, _ = self.eval_reg(addr, canon(self.reg_name(ops[1].reg)),
+                                  depth + 1, seen)
+            if bv is None:
+                return None, m
+            lsb, width = ops[2].imm, ops[3].imm
+            mask = (1 << width) - 1
+            return {((v & mask) << lsb) & M64 for v in bv}, m
         return None, m
 
     def reg_name(self, reg):
