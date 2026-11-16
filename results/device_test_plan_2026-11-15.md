@@ -490,6 +490,15 @@ leak candidates or noise. The static complement (`results/g14_stack_leak_2026-11
 found **0** candidates in the 251 decidable constant-length sites; this oracle is
 the dynamic complement for the **41** non-constant-length sites it left undecided.
 
+**Real-data validation [O] (2026-11-16).** Run against the four recorded device
+read-backs (`HEAD:results/kernel_read/leak_samples/chunked-produce0-one_{r1,r36,r40,r42}.bin`),
+the tool reproduces the independent `README.txt` table exactly — per-run
+kernel-range qword counts **1 / 43 / 105 / 73** — finds the r40 monotonic pointer
+array at `+0xd220` (`0xffffffff5e03fea0…`), and returns **UNSTABLE-DISCLOSURE** with
+`stable=[]`, i.e. "kernel pointers appear but move across runs", matching the
+documented "**0** offsets held the same nonzero qword in ≥6/50 runs". So the oracle
+is validated on real buffers, not just the synthetic unit cases.
+
 ### 9.2 Write-direction oracle (G15/G16) — pattern + guard boundary + panic
 
 `results/g15_stack_copyin_2026-11-16/` left the write class negative-with-caveat:
