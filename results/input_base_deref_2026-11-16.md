@@ -241,6 +241,15 @@ harness.
 (5×x1, 3×x2, 3×x4, 3×x5, 3×x6, 2×x3). The arbitrary-control-flow sub-case is
 therefore empty here too.
 
+**Bounded-array class (trap side).** The trap sweep's 2 `idxbase` rows are the
+same IOSurface indexed-object accessor (base `[obj+0x108]`, count `[obj+0x110]`):
+`ldr x16,[x17]` at `0x9c65a24` (callee `0x9c6599c`) and `str xzr,[x8]` at
+`0x9c61ca8`. Both are **bound-checked and PAC-authenticated** — `cmp wIndex,
+wCount; b.ls/b.hi` rejects out-of-range indices, `subs … ; b.lo` plus the
+`movk #0xc8a2` pointer-range guard reject overflowed addresses, and the loaded
+pointer is `autda`-authenticated. Same conclusion as the method-side `idxbase`
+rows (§3): the object+index class is bounded on both ABIs.
+
 **Verdict.** The T-INPUT-BASE negative now covers **both** entry ABIs: the
 method maps (446 roots, §1–3+§6) and the trap maps (32 roots). Across both, no
 user-supplied value is used as a kernel address, an import argument that is
