@@ -19574,3 +19574,43 @@ surface.
 Open: row-2's two AppleCLCD2 sections (screen-on capture); §9.2 write oracle
 untouched. Device: 192.0.2.30, A15/T8110, iOS 27.0.1, 17.6 GB free, rebooted
 once. Count → 681 after this entry.
+
+## 390 — §9.2 write oracle CLOSED (dynamic battery ran as §4 row 13: clean negative-in-window); corrects §389's "untouched" note
+
+**Correction to §389:** the §9.2 write oracle was not untouched — the §4
+campaign's **row 13** *is* the §9.2 dynamic battery (`ksysfuzz fdprobe`,
+`ksysfuzz all 400 0 0x53504259`, `ksysfuzz status`, `ksysfuzz hits` — receipts
+`row13_ksysfuzz_*.txt`, committed with the campaign). This entry records its
+disposition.
+
+**§9.2 write oracle: CLOSED — clean negative-in-window.**
+- **Static half** (closed 2026-11-16, runbook §9.2): 26 computed-length
+  `copyin` sites each hand-matched to a guard/bound; the intra-frame caveat
+  closed by `local_extent.py` (`results/g15_stack_copyin_2026-11-16/`).
+- **Dynamic half** (row 13, this device): `ksysfuzz all` whole-mode **completed
+  26,844 calls** (`seq=26844`), with the oracle counters **all zero**:
+  `oob=0 weak_overrun=0 userfault=0` (`row13_ksysfuzz_status.txt`). The
+  watch/guard machinery engaged (`pokes=48 armed_seen=1`) and no overrun
+  escaped it. Error mix `EFAULT=2036 EINVAL=2508 ENOSYS=223 EPERM=5274
+  EBADF=1131 EACCES=2 other=13415` — the guard/bound rejections dominating,
+  as designed.
+- **Hits clarification.** The row-13 `ksysfuzz hits` receipt printed
+  "1 records" with no content; the on-device hits file is **0 bytes**, and the
+  readout implementation (`HEAD:JBApp/SSHServer.swift`, `case "hits"`) splits
+  the file text on newlines *without* omitting empty subsequences — an empty
+  file yields exactly one empty row. **"1 records" is the empty-file artifact;
+  the actual hit count is zero.**
+- **Journal read-back** (`ksysfuzz journal`, this entry): boundary-length
+  probes visible at the tail — phase 8, number 54 (ioctl), declared lengths
+  256/8192, **`wrote=0` on every record** — the copy-in boundary rejections the
+  oracle expects on a clean run.
+
+Per the runbook's own oracle definition ("a clean run is a negative, not a
+proof — the guard-boundary set is hand-matched"): §9.2 stands as **negative in
+window**, with the hand-matching caveat. No panic occurred; no attribution
+frame exists or is needed. kwrite remains `NONE`.
+
+**Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+In flight: the AppleCLCD2 per-selector capture chain (59 selectors, receipts
+on completion — the dark-screen-safe fallback; blocking selectors pin by
+timeout). Row 2 closes when the chain lands. Count → 681 after this entry.
