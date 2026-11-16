@@ -19011,3 +19011,39 @@ on existing HEAD commands. Residual gaps are device-gated only (G17/G18 need a
 `JBApp/SSHServer.swift` dispatch case; G12 coverage needs `svcscan`). First device
 action when a unit is online: `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 379 — prep hardening: plan-json footgun, §9.1 vector prerequisite, §9.2 text
+
+Host-only; **no device, no primitive**. Gate unchanged. Commits `2ba44f6c`,
+`e9463137`, `4ea92a9c`; dirty held at 681.
+
+**`--plan-json` no longer launches the campaign.** A plan dump wrote the JSON and
+then fell through into the device run loop, so "dump the plan" started rows 1–14
+(and, phone offline, hung for minutes in per-command discovery). It now writes and
+returns. Regression added to `lab/test_device_campaign.py` (`--plan-json` must not
+call `run_via_spby`; **16/16**).
+
+**§9.1 read oracle was missing a hard prerequisite.** `decmpfs repeat` reads
+`Documents/decmpfs_vectors/manifest.json`; with none present HEAD's `loadVectors`
+logs `no vectors in Documents/decmpfs_vectors — push blobs from host first`
+(`DecmpfsSweep.swift` line 561) and writes **nothing**, so the oracle silently
+no-ops. The on-disk `results/decmpfs_vectors/` is a partial review copy
+(`decmpfs.hex` + `original.sha256` only). §9.1 now states the prerequisite: extract
+the generator and its `decmpfs_sweep.py` sibling from
+`HEAD:results/kernel_read/tools/` (both **deleted in the dirty tree** — a stale
+`lab/decmpfs_gen.py` path is corrected) to scratch, `gen --out`, push
+`manifest.json` **and** each config's blobs (skipping 0-byte `rfork.bin` for inline
+configs), then `decmpfs repeat 2`, `pull`, `leak_classify.py`. **Verified** the
+HEAD generator runs and emits `manifest.json` + 8 configs (6 hostile, incl.
+`chunked-produce0-one`).
+
+**§9.2 write oracle needs no host pull.** `ksysfuzz hits` reads `ksysfuzz_journal.bin.hits`
+and `ksysfuzz journal` dumps via `spby_kfuzz_journal_dump` — both return UTF-8
+**text** to the SSH reply, so the write oracle is runnable with the existing
+commands (only the read oracle needed the new `pull`).
+
+**Prep-state verification.** campaign tokens all valid against HEAD dispatch
+(none missing); `device_surface_matrix.py` rc 0; suite green
+(`test_spby_pull` 8/8, `test_device_campaign` 16/16, `test_leak_classify` all,
+`test_gen_svc_sweep` all). Device units still all `unavailable` — first device
+action: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
