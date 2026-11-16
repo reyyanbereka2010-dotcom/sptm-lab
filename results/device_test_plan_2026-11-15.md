@@ -258,6 +258,13 @@ python3 lab/spby_remote.py run "<command>"
 | 10 | `imfrace5 200` | IOMobileFramebuffer | 112459 sel15/20 race → crash is the oracle |
 | 11 | `portcount` then `ipc1race 30 4` | IPC | kernel panic at `0xa214000-0xa216000` is the oracle |
 | 12 | `necpfuzz` | NECP | bounded setsockopt reach |
+| 13 | `ksysfuzz fdprobe`, then `ksysfuzz all 400 0 <seed>` | BSD syscall / 30 mach traps / per-fd ioctl (whole syscall surface) | `ksysfuzz hits` OOB/overrun log non-empty, or a crash (bisect via `ksysfuzz bisect LO HI` / `jbisect`) |
+
+`ksysfuzz` is the broad syscall-surface campaign (detached thread; `mode=
+sweep\|rand\|all\|sysctl\|attr\|proc\|mach\|ioctl`; default `maxn=557`). It is
+the one device surface the runbook otherwise omits, so run it after the IOKit
+sweeps: start it detached, poll `ksysfuzz status`, then tail `ksysfuzz hits` and
+`ksysfuzz journal`.
 
 Everything runs out-of-process on the phone and survives a lock/SSH drop
 (`ipclong`); results land in `~/Documents/*.log` on the device and are pulled

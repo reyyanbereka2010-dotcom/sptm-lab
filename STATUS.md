@@ -17696,6 +17696,10 @@ on a device. §4.1 now routes each to its command, or names it as a harness gap:
   HEAD** → harness gap.
 * G8/G9 (DART) are host questions needing the 27.2 build — not a device test.
 
+It also adds the one device surface the runbook otherwise omitted: **`ksysfuzz`**
+(BSD syscall / 30 mach traps / per-fd ioctl campaign; oracle = the `ksysfuzz
+hits` OOB log or a crash with `bisect`/`jbisect`), as runbook item 13.
+
 HEAD's dispatch has 166 `case` tokens; the two "none" rows are the enumeration
 result, not an assumption. Committing the doc only (no `JBApp/SSHServer.swift`
 edit — that file is dirty mid-refactor and must stay untouched).
