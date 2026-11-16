@@ -469,13 +469,24 @@ collapsing to **15 unique sites**; every one is bounded by a constant trip count
 `structureInput`. The selector-map layout therefore inherits the same
 "openable surface is clean" result as the `0x18`/`0x28` census.
 
-**Named residual — `T-ACCEL-VCALL`.** The closure follows direct `bl`/`b` only.
-Inside its 464 functions there are **392 indirect dispatch sites**
-(`blraa`/`blr`/`braa`/`br`) across **109 functions**, plus every imported-stub
-callee (e.g. the resolved `com.apple.iokit.IOSurface` methods), none of whose
-bodies were entered. This is a *completeness* gap, not a candidate: no evidence in
-`T-ACCEL-TABLE` points at any of them. Run `T-ACCEL-VCALL` only if a future pass
-needs the closure to be complete rather than decisive.
+**Named residual — `T-ACCEL-VCALL` — RUN, CLOSED (negative) [O] (2026-11-15).**
+The closure follows direct `bl`/`b` only. Inside its 464 functions there are
+**392 indirect dispatch sites** (`blraa`/`blr`/`braa`/`br`) across **109
+functions**, plus every imported-stub callee (e.g. the resolved
+`com.apple.iokit.IOSurface` methods), none of whose bodies were entered. This
+was a *completeness* gap, not a candidate. The residual has now been discharged:
+`lab/kc/selmap_vcall_audit.py` roots at **all 114 handlers of all 14 maps** and
+follows direct **and** indirect edges (backward register trace → GOT/vtable slot
+→ chained-fixup decode → enter if kext `__text`), yielding a **571-function
+closure** (**512 indirect sites, 72 resolved**). Its **38 register-indexed
+stores** are **all bounded** (constant trip count, `subs` counter, object-owned
+count, `& 7` mask, or fixed offset); **none is indexed by `structureInput`**.
+This includes the two stride-`0x18` members the census also missed
+(`IOGPUDeviceUserClient` `group_add_resources_internal`/`set_resource_groups`,
+both count-opened by `cmp #0x101`/`cmp #0x29`; `IOSurfaceRootUserClient`
+fixed-offset / validated-slot). The residual therefore **closes negative** —
+the whole selector-map family inherits the "app-openable surface is clean"
+result. STATUS §343, `results/selmap_vcall_24A446_2026-11-15.md`.
 
 ## Where this leaves the tree
 

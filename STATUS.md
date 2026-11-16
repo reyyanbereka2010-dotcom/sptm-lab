@@ -17403,3 +17403,55 @@ reachable dispatch surface; the missing half is now named.
   candidate.
 * Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
   uid 501.
+
+## 343 — `T-ACCEL-VCALL`: the selector-map surface is clean through its indirect edges too; G11 residual closes negative (2026-11-15)
+
+Response to the §341/§342 named residual. Host-only (`MiPhone`
+`<DEVICE_UDID_14_6>` and `Ab. B` `<DEVICE_UDID_ALT>` both
+`unavailable` in `xcrun devicectl list devices`); no device claim. Doc:
+`results/selmap_vcall_24A446_2026-11-15.md`; tool `lab/kc/selmap_vcall_audit.py`;
+output `results/selmap_vcall_24A446_2026-11-15/vcall_audit.json`.
+
+### 343.1 What was added over `T-ACCEL-TABLE` [O]
+
+`T-ACCEL-TABLE` followed **direct `bl`/`b` only**, in one kext, from 12 roots.
+This pass roots at **all 114 distinct handlers of all 14 maps** and follows the
+**indirect** edges as well: for every `blraa`/`blr`/`braa`/`br`, a backward
+register trace resolves the target register to a GOT/vtable slot, decodes the
+chained-fixup word (`target = BASE + (word & 0xFFFFFFFF)`), and enters the target
+when it is a kext `__text` function entry. Result: a **571-function closure**,
+**512 indirect sites of which 72 resolve** (392/109 before, over a narrower root
+set); each register-indexed store is tagged with its path back to a root handler.
+
+### 343.2 The decisive answer [O]
+
+**38 register-indexed stores** in the closure; **every one is bounded** — constant
+trip count, decrementing loop counter (`subs xN,xN,#1`), object-owned count,
+`& 7` mask, or a fixed offset. **None is indexed/lengthed by `structureInput`.**
+
+New (vs `T-ACCEL-TABLE`) coverage is the IOGPU/IOSurface stores reached only
+through indirect edges — notably both stride-`0x18` members the census missed:
+
+* `IOGPUDeviceUserClient` `0x7ff9720 sel 4` → `group_add_resources_internal`: the
+  count is opened upstream by `group_add_resources_trap` **`cmp x3,#0x101; b.hs`**
+  (count ≤ 0x100) and the destination array lives in a `sub sp,#0x810` frame (258
+  entries ≥ 256); the id→resource lookup is the bounds-checked `0x9996b22c`
+  (`cbz w1` then `cmp w1,[obj+0x28]; b.hs`).
+* `IOGPUDeviceUserClient` `0x7ff9720 sel 7` → `set_resource_groups`: count opened
+  by **`cmp w2,#0x29; b.lo`** (< 41).
+* `IOSurfaceRootUserClient` `0x8078a18 sel 2/7` → fixed offsets `{0x330,0x338}` /
+  a validated slot-walk.
+* The remaining IOGPU stores are memset/ring/masked idioms (`& 7`) or stack
+  scratch with constant trip counts.
+
+### 343.3 Verdict
+
+* **CLOSED (negative) [O, static]:** the selector-map surface — all 14 maps,
+  including indirect edges and both stride-`0x18` members — carries no
+  `structureInput`-indexed unbounded store. Extends the §336/§341 negative to the
+  whole family. The G11 residual is discharged.
+* **Remaining static frontier for `kern rw`:** only **G5** (identify the allocator
+  structurally → full-recall undersized-alloc `copyin` trace) retains a real
+  memory-corruption shape; the read half (copyout leak) is not implicated here.
+* Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+  uid 501.
