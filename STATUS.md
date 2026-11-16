@@ -19614,3 +19614,59 @@ frame exists or is needed. kwrite remains `NONE`.
 In flight: the AppleCLCD2 per-selector capture chain (59 selectors, receipts
 on completion — the dark-screen-safe fallback; blocking selectors pin by
 timeout). Row 2 closes when the chain lands. Count → 681 after this entry.
+
+## 391 — Row 2 CLOSED: both AppleCLCD2 sections captured per-selector (58/59 each, sel=6 the sole pinned blocker); final campaign verdict
+
+**Row 2's last two sections are captured.** With the screen dark throughout,
+per-selector isolation (`selsweep svc=NAME sel=N secs=20`, 42 s transport
+window each) captured the AppleCLCD2 exact-shape section and the
+IOMobileFramebuffer-labeled section — **58 of 59 selectors receipted in EACH
+chain** (116 receipts, committed); the single remaining selector, **sel=6**,
+timed out in **both** chains and is thereby pinned as the sole screen-gated
+surface of the whole row: the display-sync selector whose kernel-pointer
+pattern (`si=3 pat=3` per the 21:20:41 journal tail) waits on an idle panel.
+With the screen on it completes (17:42 evidence); a one-command capture
+(`selsweep svc=AppleCLCD2 sel=6 secs=20`) closes it whenever the operator
+unlocks the device.
+
+**Readouts (both chains, identical distributions — both tables resolve to the
+same AppleCLCD2 user client, corroborating §389's identity finding):**
+`0xe00002c7` Unsupported ×27 (the error-stub selectors), **success
+`0x00000000` ×20 — every one a zero-output shape** (`so=1 sos=0` or `so=0
+sos=0`: accepted calls, no leak-shaped output counts), `0xe00002bc` ×5,
+`0xe00002c1` ×2, `0xe00002c8` ×1, `0xe00002bd` ×1. The `st=1760` display-shape
+returns the mixed gate `0xe00002bc,0xe00002c1`. **No crash-shaped, no
+leak-shaped result anywhere in 116 receipts.** Row-2 verdict:
+**clean negative-in-window** across all 21 sections, with the standing
+exercised-surface caveats (12 type-2 generics at 3/270 shapes; AGX 0/92;
+preflight rejects never scored).
+
+**Final campaign verdict (2026-11-16 device campaign).**
+- §4 rows 1–14: all verdicted — row 2 closes this entry; 20 other receipts
+  CLEAN (negative-in-window), row-2 2026-11-16 records complete.
+- §2.2: astcfuzz **CLEAN**; avcfuzz sw **CLEAN** (corpus validated 34/34);
+  avcfuzz hw **surface-unreachable, process-gated** (−12911 in dark/awake/
+  foreground; `AppleAVE2Driver`/`AppleAVD` user clients not openable —
+  registry-corroborated in `g12_closeout_20261116.md`).
+- §9.1 read oracle: **device-gated, final** (§389 — no overnight OTA; all
+  discriminators exhausted; oracle validated on Nov-15 buffers; never scored).
+- §9.2 write oracle: **clean negative-in-window** (§390 — row-13 battery,
+  26,844 calls, zero counters, hits file 0-byte artifact explained).
+- G12 census-map: **coverage CLOSED** (§389 — 0/8 gap kexts openable; 20
+  openable services fully covered by existing commands).
+- Rows 7/8: structurally blocked (entitlement patch rebuild-class; no
+  disk-image attach from this app) — corroborated at the registry level
+  (`AppleJPEGDriver` gate pattern; `KDI*`/`IOHDIX*` present-not-openable).
+
+**Campaign exit state:** no static primitive; kread `NONE`, kwrite `NONE`,
+uid 501. The negative evidence is now comprehensive: every app-reachable
+IOKit user client identified (svcscan census) and swept (selsweep per-service,
+per-selector where screen-gated), the syscall/codec/parser surfaces fuzzed
+clean in-window, and both kernel-read/write oracle chains closed without a
+primitive. Remaining open work is **rebuild-class only** (G17/G18 fuzz needs
+the stage-C entitlement patch inside the binary — operator-side rebuild; the
+dirty `JBApp/SSHServer.swift` stays untouched). Optional残余: the screen-on
+sel=6 capture noted above.
+
+**Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Count → 681 after this entry.
