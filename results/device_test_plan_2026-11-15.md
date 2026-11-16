@@ -203,6 +203,15 @@ the CLCD/scaler/ANE/IOSurface shapes: `surfhunt` (runs `clcdfuzz` + `scalerfuzz`
 Every pushed-input command in §2.2 MISSes without its file in the app's
 Documents. This is the copy-paste prep sequence (after `spby_remote.py wait`).
 
+**Build generated corpora in scratch, not `results/`.** A new directory under
+`results/` adds an untracked entry to the protected dirty set (the count must
+return to 681 after every commit); the committed generators are the record,
+their output is disposable:
+
+```sh
+SC="$TMPDIR/spby_inputs"; mkdir -p "$SC"
+```
+
 **VideoToolbox decode inputs** (`avread` / `avplay` / `avthumb`; committed,
 ffprobe-verified H.264 Constrained Baseline, 10 frames):
 
@@ -220,8 +229,8 @@ baseline -pix_fmt yuv420p -movflags +faststart -y out.mp4`
 **`avcfuzz` corpus** (one AVCF file; `Documents/corpus.bin`):
 
 ```sh
-python3 lab/avc_corpus_gen.py gen --out /tmp/corpus.bin
-python3 lab/spby_remote.py push /tmp/corpus.bin corpus.bin
+python3 lab/avc_corpus_gen.py gen --out "$SC/corpus.bin"
+python3 lab/spby_remote.py push "$SC/corpus.bin" corpus.bin
 # then: avcfuzz corpus.bin 0 0 120 0.35 hw
 ```
 
@@ -229,9 +238,9 @@ python3 lab/spby_remote.py push /tmp/corpus.bin corpus.bin
 parses every non-hidden file it finds):
 
 ```sh
-python3 lab/astc_corpus_gen.py gen --out results/astc_corpus
-for f in results/astc_corpus/ktx/* results/astc_corpus/astc/* \
-         results/astc_corpus/dds/* results/astc_corpus/control-*; do
+python3 lab/astc_corpus_gen.py gen --out "$SC/astc_corpus"
+for f in "$SC"/astc_corpus/ktx/* "$SC"/astc_corpus/astc/* \
+         "$SC"/astc_corpus/dds/* "$SC"/astc_corpus/control-*; do
   python3 lab/spby_remote.py push "$f" astc_vectors/"$(basename "$f")"
 done
 # then: astcfuzz astc_vectors 40

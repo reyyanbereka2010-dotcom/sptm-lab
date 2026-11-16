@@ -124,6 +124,135 @@ def test_pull_empty_file():
     assert not any(c.startswith("readfile") for c in calls), calls
 
 
+def test_push_roundtrips_and_verifies():
+    payload = os.urandom(SR.CHUNK + 999)          # 2 chunks (> 1 CHUNK of b64)
+    device = bytearray()
+    calls = []
+
+    def run(ip, cmd, timeout=120.0):
+        calls.append(cmd)
+        parts = cmd.split()
+        if parts[0] == "writefile":
+            device.clear()
+            device.extend(base64.b64decode(parts[2]))
+            return 0, f"writefile: {len(device)} bytes -> /Documents/x\n"
+        if parts[0] == "appendfile":
+            device.extend(base64.b64decode(parts[2]))
+            return 0, "appendfile: ok\n"
+        if parts[0] == "statfile":
+            return 0, f"size={len(device)}\n"
+        return 1, f"unexpected: {cmd}\n"
+
+    orig = SR.ssh_run
+    SR.ssh_run = run
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "in.bin")
+            open(src, "wb").write(payload)
+            SR.push("0.0.0.0", src, "x.bin")      # must not raise
+    finally:
+        SR.ssh_run = orig
+    assert bytes(device) == payload
+    # last call is the verification, and it came after every chunk
+    assert calls[-1].startswith("statfile"), calls
+    assert sum(c.startswith("writefile") for c in calls) == 1
+    assert sum(c.startswith("appendfile") for c in calls) >= 1
+
+
+def test_push_detects_silent_truncation():
+    """A device that silently drops the last append's bytes must FAIL the push,
+    not print `pushed N bytes` over a truncated file."""
+    payload = os.urandom(SR.CHUNK + 999)
+    device = bytearray()
+
+    def run(ip, cmd, timeout=120.0):
+        parts = cmd.split()
+        if parts[0] == "writefile":
+            device.clear()
+            device.extend(base64.b64decode(parts[2]))
+            return 0, "writefile: ok\n"
+        if parts[0] == "appendfile":
+            device.extend(base64.b64decode(parts[2])[:-10])   # silent short
+            return 0, "appendfile: ok\n"
+        if parts[0] == "statfile":
+            return 0, f"size={len(device)}\n"
+        return 1, f"unexpected: {cmd}\n"
+
+    orig = SR.ssh_run
+    SR.ssh_run = run
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "in.bin")
+            open(src, "wb").write(payload)
+            try:
+                SR.push("0.0.0.0", src, "x.bin")
+            except SystemExit as e:
+                assert "VERIFY FAILED" in str(e), e
+            else:
+                raise AssertionError("silent truncation accepted")
+    finally:
+        SR.ssh_run = orig
+
+
+def test_push_refuses_empty_file_and_bad_remote_rel():
+    calls = []
+
+    def run(ip, cmd, timeout=120.0):
+        calls.append(cmd)
+        return 0, ""
+
+    orig = SR.ssh_run
+    SR.ssh_run = run
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            empty = os.path.join(td, "empty.bin")
+            open(empty, "wb").close()
+            try:
+                SR.push("0.0.0.0", empty, "empty.bin")
+            except SystemExit as e:
+                assert "0-byte" in str(e), e
+            else:
+                raise AssertionError("0-byte push accepted")
+            try:
+                SR.push("0.0.0.0", empty, "a b.bin")
+            except SystemExit:
+                pass                              # 0-byte check fires first; ok
+            src = os.path.join(td, "in.bin")
+            open(src, "wb").write(b"x")
+            try:
+                SR.push("0.0.0.0", src, "has space.bin")
+            except SystemExit as e:
+                assert "one token" in str(e), e
+            else:
+                raise AssertionError("space-bearing remote path accepted")
+    finally:
+        SR.ssh_run = orig
+    # neither refusal may have reached the transport
+    assert calls == [], calls
+
+
+def test_push_detects_usage_reply():
+    """`writefile <name>` with no data yields `usage:` — which contains neither
+    'failed' nor 'bad base64'; the failure check must catch it anyway."""
+    def run(ip, cmd, timeout=120.0):
+        return 0, "usage: writefile <name> <base64>\n"
+
+    orig = SR.ssh_run
+    SR.ssh_run = run
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "in.bin")
+            open(src, "wb").write(b"x")
+            try:
+                SR.push("0.0.0.0", src, "x.bin")
+            except SystemExit as e:
+                assert "chunk 0 failed" in str(e), e
+            else:
+                raise AssertionError("usage reply accepted as success")
+    finally:
+        SR.ssh_run = orig
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

@@ -185,17 +185,56 @@ def discover(timeout=8.0):
 # ---------------------------------------------------------------- push
 
 def push(ip, local, remote_rel):
+    """Chunked push into Documents, with an end-to-end size verification.
+
+    The `writefile`/`appendfile` replies do not prove what the device file
+    finally contains: a dropped or silently-short `appendfile` leaves a
+    truncated file that consumers then parse as a plausible-but-wrong negative
+    (a corpus that fails to load looks exactly like "no hits").  So after the
+    chunk loop the file is verified with `statfile` against the LOCAL byte
+    count, and a mismatch is a hard error, not a warning.
+
+    Failure semantics: chunk 0 (`writefile`) truncates/creates, so a failed
+    push is always safe to retry in full — but the device may hold a PARTIAL
+    file in the meantime, which is why the failure message says so.
+    """
     data = open(local, "rb").read()
+    if not data:
+        # Device `writefile` requires a base64 argument (JBApp/SSHServer.swift
+        # `guard args.count >= 2`), so an empty file cannot be expressed —
+        # sending `writefile <name>` alone yields a `usage:` reply that is not
+        # a "failed"/"bad base64" match.  Refuse here, with the real reason.
+        raise SystemExit(f"push: refusing 0-byte file {local} "
+                         f"(device writefile cannot express an empty file)")
+    if any(c in remote_rel for c in ' \t"\''):
+        # The device-side dispatcher splits the request on whitespace, so the
+        # remote path must be exactly one token.
+        raise SystemExit(f"push: remote path must be one token "
+                         f"(no spaces/quotes): {remote_rel!r}")
     b64 = base64.b64encode(data).decode()
-    chunks = [b64[i:i + CHUNK] for i in range(0, len(b64), CHUNK)] or [""]
+    chunks = [b64[i:i + CHUNK] for i in range(0, len(b64), CHUNK)]
     for i, ch in enumerate(chunks):
         cmd = (f"writefile {remote_rel} {ch}" if i == 0
                else f"appendfile {remote_rel} {ch}")
         rc, out = ssh_run(ip, cmd, timeout=30)
-        if rc != 0 or "failed" in out or "bad base64" in out:
-            raise SystemExit(f"push chunk {i} failed: {out}")
+        if rc != 0 or "failed" in out or "bad base64" in out \
+                or "usage:" in out:
+            raise SystemExit(f"push chunk {i} failed (device may hold a PARTIAL "
+                             f"{remote_rel}; a retry overwrites from chunk 0): "
+                             f"{out}")
+    # verify: what the device holds must equal what was read locally
+    rc, out = ssh_run(ip, f"statfile {remote_rel}", timeout=30)
+    try:
+        dev_size = parse_stat_size(out) if rc == 0 else None
+    except ValueError:
+        dev_size = None
+    if dev_size != len(data):
+        raise SystemExit(f"push VERIFY FAILED: statfile {remote_rel} = "
+                         f"{dev_size if dev_size is not None else 'unreadable'}"
+                         f" B, local {len(data)} B (device may hold a PARTIAL "
+                         f"file; re-run push)")
     print(f"pushed {len(data)} bytes -> {remote_rel} "
-          f"({len(chunks)} chunk(s))")
+          f"({len(chunks)} chunk(s), statfile-verified)")
     parent = os.path.dirname(remote_rel)
     if parent and parent != ".":
         rc, out = ssh_run(ip, f"ls -l {parent}")
@@ -330,6 +369,8 @@ def main():
         save_state(ip)
 
     if a.action == "run":
+        if not a.extra:
+            raise SystemExit('usage: spby_remote.py run "<remote command>"')
         run_to = max(a.timeout, 120.0)
         rc, out = ssh_run(ip, " ".join(a.extra), timeout=run_to)
         print(out, end="")
