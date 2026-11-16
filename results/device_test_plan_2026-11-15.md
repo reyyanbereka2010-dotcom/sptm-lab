@@ -410,3 +410,20 @@ handler (§3), so a hit is a non-`kIOReturn`/crash, not a shape-match.
 Still device-gated: openability (`svcscan all 30`), and the actual gap sweep.
 Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
+
+---
+
+## 8. Runbook tokens re-validated against HEAD (2026-11-16) — [O]
+
+Independent check that §4/§4.1 are runnable **as written** at HEAD (`a stale name
+aborts the run`, §2). Source of truth: `HEAD:JBApp/SSHServer.swift` (166 `case "`
+tokens) plus the probe enums it calls.
+
+| check | result |
+|---|---|
+| §4/§4.1 first-tokens (`svcscan`, `selsweep`, `ioscall`/`iospin`, `f1test`, `scalerfuzz`, `agxfuzz`/`metalfuzz`, `jpeg`/`jrace`, `probe`/`dirace`, `anefuzz`/`anecall`, `imfrace5`, `portcount`/`ipc1race`, `necpfuzz`, `ksysfuzz`, `decmpfs`, `amfid`) | **21/21 present** |
+| §4/§4.1 argument sub-tokens (`all`, `fdprobe`, `secs=`, `status`, `hits`, `journal`, `bisect`, `leak-summary`, `repeat`, `groom`, `groom-ports`, `control`, `fuzz`, `-didevice`, `svc=`) | **all present** |
+| `amfid load <name>` / `amfid raw <hex>` | present as **modes inside `AmfidProbe.run(mode:arg:)`** (`HEAD:JBApp/ExploitCore.swift`), not dispatch `case` tokens |
+
+No §4/§4.1 command or argument token is stale at HEAD. (The `JBApp/SvcSweepTable.swift`
+gap-close-out path is separate and covered by §7.)
