@@ -18515,10 +18515,12 @@ the two in item 2, which were genuinely dirty.)
 
 **5. Device-prep fact confirmed [O].** HEAD already contains the §170 SSH
 pipe-leak fix (`ShellProcess.deinit` closes both pipe FDs; the spawn-failure path
-closes them too), so a fresh HEAD-based build is safe for a long dynamic campaign.
-The known-good signed IPA (`build/SPBYHelper-probes-20261109.ipa`) **predates** the
-fix, so a rebuilt/reinstalled app is required before any long campaign — the build
-path is already verified end-to-end (plan §1/§7).
+closes them too). Timeline check: the fix landed 2026-11-07 (`538291fc`) and the
+known-good signed IPA (`build/SPBYHelper-probes-20261109.ipa`, built 2026-11-09) is
+**newer** than the fix and **older** than the 2026-11-11 `WqPtrRace` regression —
+so the IPA already postdates the fix and needs no rebuild for FD-leak safety
+(consistent with plan §1.4, which calls it sufficient for the §4 runbook
+commands). A rebuild is only required to add new commands.
 
 **Not claimed:** any primitive, any openability, any device result. Still
 device-gated: the decisive `svcscan all` + gap sweep, the §4/§4.1 sweeps, both

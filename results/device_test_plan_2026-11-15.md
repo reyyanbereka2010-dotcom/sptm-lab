@@ -250,7 +250,7 @@ python3 lab/spby_remote.py run "<command>"
 | 2 | `selsweep secs=90` | 7 exact-shape services | per-shape status codes; a non-`kIOReturn` crash/panic |
 | 3 | `ioscall` / `iospin` | IOSurfaceRoot table A (60 rows, 0..59) | table-A **row 10** (`si:0, st:-1, so:0, sto:-1` = variable-size struct in **and** out, the info-leak shape); `iospin 10 10` reaches it |
 | 4 | `f1test` | IOSurface | compressed-plane 32-bit wrap; F1OOB (documented live: no cross-object OOB on 24A446) |
-| 5 | `scalerfuzz` | M2ScalerCSCDriver | 12-selector pins; `T-M2S-PLANES` expects *fail* (defensive clamp) |
+| 5 | `scalerfuzz` | M2ScalerCSCDriver | 12-selector pins. `T-M2S-PLANES` is **CLOSED (negative) [O, static]** *before* the run: no static dispatcher of `setTransformFormat` (`0x8d5bc2c`) delivers a caller-supplied surface (G10, STATUS §361) — so the oracle's expected outcome (surface never reaches the method) is already known. **Note 24A446 uses the plane count raw** (the 27.3 `min(n,3)` clamp is *absent*); the expectation is therefore **not** a "defensive clamp". A *hit* here would be `array1[3]`→`array2[0]` / `array2[3]`→`obj+0x2b0` corruption — which would reopen the branch — but no such path is reachable. |
 | 6 | `agxfuzz` + `metalfuzz` | AGXAcceleratorG14P | off-by-one bound probe |
 | 7 | `jpeg` / `jrace` | AppleJPEGDriver | s1 DMA with our frames; §4B reclaim |
 | 8 | `probe -didevice` / `dirace` | DiskImages | sel6 `0xc58` output non-zero byte count (F1 leak) |
