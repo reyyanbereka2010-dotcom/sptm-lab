@@ -245,5 +245,103 @@ is a further static step, or a device-time read).
 Artifacts: `results/device_surface_matrix_2026-11-15/matrix.json` (bases/strides),
 `/tmp/g12_gap_maps.json` (raw decode dump), `lab/kc/device_surface_matrix.py`.
 
+## 6. Addendum — the 39 adapter slots resolved to named methods [O]
+
+Follow-on to §3–4. Each adapter's `slot` reads `[receiver_vptr + slot]`; the
+receiver class is pinned by the dispatcher (the *only* code that references the
+map base), so the slot resolves against that class's `vtable for …` symbol. All
+39 resolve to named methods.
+
+**Receiver class — pinned by the dispatcher, not assumed [O].** A whole-image
+`adrp+add` scan for each map base finds exactly one referencing function:
+
+| map | map base | referencing dispatcher | `*target = ` | ⇒ receiver class |
+|---|---|---|---|---|
+| IOStreamFamily | `0x8074630` | `IOStreamUserClient::getTargetAndMethodForIndexGated` `0x9c3a730` | `str x8,[x1]`, `x8 = x0 = this` | **`IOStreamUserClient`** (this) |
+| IOAudio2Family | `0x7fd72b0` | `IOAudio2DeviceUserClient::getTargetAndMethodForIndex` `0x98d0d48` | `str x10,[x19]`, `x10 = [this+0xd8]` | **`IOAudio2Device`** (provider) |
+| FairPlayIOKit | `0x7f79a50` | (dispatcher `getTargetAndMethodForIndex`; ref form not matched by the scan) | — | **`FairPlayIOKitUserClient`** (by vtable fit, below) |
+| AppleSMC | `0x7ee64a8` | `AppleSMCClient::getTargetAndMethodForIndex` `0x91f88f4` | — | **`AppleSMCClient`** (only candidate vtable) |
+
+For IOStream/IOAudio the assignment is read directly: IOStream hands the adapter
+`this` (the UserClient), IOAudio hands it `this->provider()` (the driver). For
+FairPlay the discriminator is the vtable fit — resolving the 14 slots against
+`vtable for com_apple_driver_FairPlayIOKitUserClient` gives **9/14 clean method
+starts** (all `*UserClient::` names) vs **3/14** against the driver's vtable.
+
+### Resolved handlers
+
+**AppleSMC** (vtable `0x7ee5e38`): sel0 `+0x5d0` → `AppleSMCClient::open`.
+
+**FairPlayIOKit** (vtable `0x7f79378`) — all `FairPlayIOKitUserClient`:
+
+| sel | slot | resolved method |
+|---:|---|---|
+| 0 | `0x5d0` | `clientDied` (+0x28) |
+| 1 | `0x5d8` | `initKextSession(…)` |
+| 2 | `0x5e0` | `DSSessionDongleProcessKey(…)` |
+| 3 | `0x5e8` | `ProcessEncryptedData(…)` |
+| 8 | `0x618` | `ucGenerateSeed(…)` |
+| 9 | `0x620` | `ucGenerateInFieldSeed(…)` |
+| 10 | `0x628` | `ucExchangeWithHoover(…)` |
+| 11 | `0x630` | `ucGetEncryptedSeedSegment(…)` |
+| 12 | `0x638` | `ucEncryptSUInfo(…)` |
+| 13 | `0x640` | `ucEncryptWithWrappedKey(…)` |
+| 14 | `0x5f0` | `GetReEncryptionVault` (+0x98) |
+| 15 | `0x600` | `GetReEncryptionVault` (+0xc0) |
+| 16 | `0x608` | `GetReEncryptionVault` (+0xd4) |
+| 17 | `0x5f8` | `GetReEncryptionVault` (+0xac) |
+
+**IOAudio2Family** (vtable `0x7fd6bf8`) — all `IOAudio2Device` (driver):
+
+| sel | slot | resolved method |
+|---:|---|---|
+| 0 | `0x548` | `stop` (+0x178) |
+| 1 | `0x550` | `stop` (+0x2a8) |
+| 10 | `0x558` | `stop` (+0x3d4) |
+| 11 | `0x560` | `stop` (+0x438) |
+| 13 | `0x578` | `stop` (+0x4a8) |
+| 2 | `0x5b8` | `clientMemoryForType` (+0x184) |
+| 8 | `0x5c0` | `clientMemoryForType` (+0x19c) |
+| 9 | `0x5c8` | `clientMemoryForType` (+0x1ac) |
+| 3 | `0x5d8` | `handleConfigChange` (+0x0) |
+| 4 | `0x5e0` | `handleConfigChange` (+0xec) |
+| 5 | `0x5e8` | `handleConfigChange` (+0xfc) |
+| 6 | `0x5f0` | `handleConfigChange` (+0x10c) |
+| 7 | `0x5f8` | `handleConfigChange` (+0x118) |
+| 12 | `0x600` | `handleConfigChange` (+0x128) |
+
+**IOStreamFamily** (vtable `0x8073f80`) — all `IOStreamUserClient`:
+
+| sel | slot | resolved method |
+|---:|---|---|
+| 0 | `0x5d0` | `openMethod(…)` |
+| 1 | `0x5d8` | `closeMethod()` |
+| 2 | `0x5e0` | `closeMethod` (+0x4c) |
+| 3 | `0x5e8` | `closeMethod` (+0x84) |
+| 4 | `0x5f0` | `closeMethod` (+0xbc) |
+| 5 | `0x5f8` | `closeMethod` (+0xf4) |
+| 6 | `0x600` | `setModeMethod(…)` |
+| 7 | `0x608` | `setModeMethod` (+0x50) |
+| trap 0 | `0x610` | `setModeMethod` (+0xd0) |
+| trap 1 | `0x618` | `setModeMethod` (+0x114) |
+
+**Caveat on the `+0xNN` offsets.** A vtable slot should hold a function *start*;
+the `+0xNN` entries are the **symbol map's nearest-preceding attribution**, i.e.
+the slot holds an unnamed virtual that follows the named method in the same
+class. The **class is [O]** (pinned above); each exact method name is **[O] only
+when `+0x0`**, otherwise **[I]** (class-known, method-name approximate).
+
+### Grade
+
+| Claim | Label |
+|---|---|
+| Receiver class per adapter map (IOStream=UserClient, IOAudio=driver, FairPlay=UserClient, SMC=Client) | [O] |
+| Adapter slot → vtable entry resolves to a code pointer in the right class | [O] |
+| Exact resolved method name | [O] for `+0x0` entries; [I] otherwise |
+
+This is the last static refinement available: every gap selector now has a
+**named** sweep target (method body, or `[class_vptr+slot]` = named virtual).
+Coverage itself and all openability remain **device-gated** (`svcscan all 30`).
+
 Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
