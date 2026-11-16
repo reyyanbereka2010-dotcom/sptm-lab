@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Unit test for lab/kc/device_campaign.py — the §4 campaign runner's pure layer.
+
+No device, no SSH: every check here runs the plan table, the command renderer, the
+output classifier, and the summary aggregator on synthetic inputs.  The point is
+that the *decision* logic (what counts as a hit / panic / clean) is pinned before
+any device time is spent.
+
+  python3 lab/test_device_campaign.py
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "kc"))
+
+import device_campaign as DC                                # noqa: E402
+
+
+def test_plan_is_13_rows_in_priority_order():
+    rows = DC.plan_rows()
+    assert [r["n"] for r in rows] == list(range(1, 14)), [r["n"] for r in rows]
+
+
+def test_row1_is_bare_svcscan_all():
+    r1 = DC.plan_rows([1])[0]
+    assert r1["cmds"] == ["svcscan all"], r1["cmds"]
+    # the cap footgun: no numeric argument in the row-1 command
+    assert not any(c.split()[0] == "svcscan" and len(c.split()) > 2
+                   for c in r1["cmds"]), "row 1 must not carry a node cap"
+
+
+def test_row13_is_detached():
+    r13 = DC.plan_rows([13])[0]
+    assert r13["detached"] is True
+    assert any(c.startswith("ksysfuzz all") for c in r13["cmds"]), r13["cmds"]
+
+
+def test_seed_substitution():
+    r13 = DC.plan_rows([13])[0]
+    rendered = [DC.render_command(c, seed="0xdead") for c in r13["cmds"]]
+    assert "ksysfuzz all 400 0 0xdead" in rendered, rendered
+    # default seed when none given
+    rendered0 = [DC.render_command(c) for c in r13["cmds"]]
+    assert any("400 0 0x" in c for c in rendered0), rendered0
+
+
+def test_classify_clean():
+    v = DC.classify("selsweep: sel0 ok kIOReturnSuccess\nsel1 ok\n", 0, "status")
+    assert v["verdict"] == "CLEAN", v
+
+
+def test_classify_hit():
+    v = DC.classify("ksysfuzz: OOB at fd 7 len 4096\n", 0, "fuzz")
+    assert v["verdict"] == "HIT", v
+
+
+def test_classify_panic():
+    v = DC.classify("panic(cpu 2 caller 0x...): Kernel trap ...\n", 0, "race")
+    assert v["verdict"] == "PANIC", v
+
+
+def test_classify_error_on_nonzero_rc():
+    v = DC.classify("could not open service\n", 3, "status")
+    assert v["verdict"] == "ERROR", v
+
+
+def test_classify_drop_candidate():
+    v = DC.classify("Connection to 192.0.2.60 closed by remote host.\n", 255, "race")
+    assert v["verdict"] == "DROP-CANDIDATE", v
+
+
+def test_classify_hit_beats_panic():
+    v = DC.classify("OOB then panic(cpu 0)\n", 0, "fuzz")
+    assert v["verdict"] == "HIT", v
+
+
+def test_classify_empty_is_dt_candidate():
+    v = DC.classify("", 0, "status")
+    assert v["verdict"] == "DT-CANDIDATE", v
+
+
+def test_summary_aggregates():
+    vs = [DC.classify("ok run\n", 0, "status"),
+          DC.classify("OOB found\n", 0, "fuzz"),
+          DC.classify("panic(cpu 1)\n", 0, "race")]
+    s = DC.verdict_summary(vs)
+    assert s["headline"] == "HIT", s
+    assert s["hit_any"] and s["panic_any"], s
+    assert s["counts"]["CLEAN"] == 1 and s["counts"]["HIT"] == 1, s
+
+
+def test_summary_all_clean():
+    vs = [DC.classify("ok\n", 0, "status") for _ in range(3)]
+    s = DC.verdict_summary(vs)
+    assert s["headline"] == "CLEAN" and not s["hit_any"], s
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    bad = 0
+    for t in tests:
+        try:
+            t()
+            print(f"PASS {t.__name__}")
+        except AssertionError as exc:
+            bad += 1
+            print(f"FAIL {t.__name__}: {exc}")
+    print(f"\n{len(tests) - bad}/{len(tests)} passed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
