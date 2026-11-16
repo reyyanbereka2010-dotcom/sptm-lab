@@ -17239,3 +17239,76 @@ Yes → a new app-reachable write-shaped candidate that feeds G1 with a *reachab
 surface (unlike `T-M2S-PLANES`). No → the surface closes negative with names.
 Follow with `T-CENSUS-SELMAP` (generalize the census to
 `getTargetAndMethodForIndex`-style selector maps of any stride).
+
+## 341 — `T-ACCEL-TABLE`: the accelerator selector closure is clean — G11 closes negative (2026-11-15)
+
+Response to the §340.6 decisive test. Host-only (`MiPhone`
+`<DEVICE_UDID_14_6>` and `Ab. B` `<DEVICE_UDID_ALT>` both
+`unavailable` in `xcrun devicectl list devices`); no device claim. Doc:
+`results/m2scaler_accel_table_2026-11-15.md`; tool
+`lab/kc/accel_table_audit.py`; output
+`results/kctriage_0x18_2026-11-15/accel_table_audit.json`.
+
+### 341.1 The decisive question, answered [O]
+
+The 12 `IOSurfaceAcceleratorClient` handler bodies + their **direct**-call
+closure (`bl`/`b` into AM2S `__TEXT_EXEC.__text`) = **464 functions**, holding
+**2,183 stores**, of which **27 are register-indexed**. The 27 collapse to **15
+unique sites** (duplicates are the closure's pseudo-function-span artifact). All
+15 are bounded by a constant trip count (2–8) or a device-derived index; **none
+is indexed or lengthed by `structureInput`**. Decisive test = **fail**.
+
+| site | function | index/bound |
+|---|---|---|
+| `0x8d451f4` | `gatherOptions` | const counter `#8` |
+| `0x8d47d3c`/`0x8d47d80`/`0x8d47dbc` | `checkCustomFilterBin` | `x24∈{0,1}`, `x20∈{0,1}` |
+| `0x8d72d1c`…`0x8d72d9c` (6) | `IosaPipe::initializeExchange` | const `#3` loops; toggled outer |
+| `0x8da91a4`/`0x8da91e4` | `M2ScalerCSCRequest::setDimensionsProper` | dest index `∈{0,1}`; loads poison-guarded (`movk #0x2bad`) |
+| `0x8da95f0` | `…::initializeScalingRatioLimits` | `x21∈{0,1,2}` |
+| `0x8da9cbc` | `initPipeForTransform` | Hal field (`hal->0x68`), not `structureInput` |
+| `0x8daa2e4` | `…::isWideRangeYCbCr` | `x28∈[0,4)` |
+
+### 341.2 Flag (1) — `user_get_*` import is a per-task descriptor [O]
+
+Stub `0x8dee258` (7 call sites, signature `(x0=userQword, x1=len, x2∈{1,2,3}=dir,
+x3=self+0x130)`) resolves `slot 0xfffffff007e685d0`, word
+`0x8011000003996d70` → **`0xfffffff00a99ad70`**, which is **structurally
+identical** to macOS `kernel.release.t8122`
+`IOMemoryDescriptor::withAddressRange(y,y,j,task*)` @ `0xfffffe0007ba2380`
+(same prologue, same `0xcda1`/`0x1601` auth constants, same metaclass-alloc →
+`orr w5,w8,w20` tail). `self+0x130` = the **owning task**
+(`IOSurfaceAcceleratorUserClient(driver, task*, …)` @ `0x8d023b4` stores `x1` at
+`[x19,#0x130]` @ `0x8d02424`). So the user qword is wrapped **in the caller's own
+task**; a kernel address fails validation and returns NULL (handlers `cbz x0`).
+**Safe; not a primitive.**
+
+### 341.3 Flag (2) — `initPipeForTransform` index is a device field [O]
+
+`initPipeForTransform` `0x8da9c1c` derives its bitset word/bit from
+`ldr w23,[x1,#0x68]` (`x1` = the Hal object): `x25=(hal->0x68)>>6`, bit
+`1<<(hal->0x68)`, unchecked read `0x8da9c6c` / write `0x8da9cbc`. The index source
+is a **device/Hal field**, not `structureInput`; the sibling pointer-array store
+*is* poison-guarded. Out of scope of the decisive test — a latent robustness gap
+only under prior Hal corruption.
+
+### 341.4 Tool fixes and the decode [O]
+
+`LC_DYLD_CHAINED_FIXUPS` on this image has `imports_count=0`, so **every GOT word
+is a rebase** and `target = BASE + (word & 0xFFFFFFFF)` is correct (validated
+again against the resolved stub targets). `accel_table_audit.py` fixed: (1) mask
+capstone immediates with `& 0xFFFFFFFFFFFFFFFF`, (2) auto-discover the symbol file
+via `realpath(kernel) + ".symbols.plus.json"` (+ `--symbols`), which the earlier
+run silently missed — all `name` fields in the previous JSON were empty. JSON
+regenerated with names.
+
+### 341.5 Verdict
+
+* **CLOSED (negative) [O, static]:** **G11** — the M2Scaler accelerator selector
+  surface's direct-call closure is clean; both open flags resolved negative.
+* **Named residual — `T-ACCEL-VCALL`:** the closure is direct-`bl`/`b` only. Its
+  464 functions contain **392 indirect (`blraa`/`blr`/`braa`/`br`) dispatch sites
+  across 109 functions**, and imported-stub callees were not entered. A
+  completeness gap, not a candidate.
+* **Named next move (unchanged):** `T-CENSUS-SELMAP` (host).
+* Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+  uid 501.

@@ -409,7 +409,8 @@ the kern-rw fork stays closed at this surface.
 
 ## G11 — M2Scaler accelerator selector surface (`IOSurfaceAcceleratorClient`, 12 selectors, stride `0x30`)
 
-**Anchor:** STATUS §340, `results/m2scaler_accelclient_surface_2026-11-15.md`.
+**Anchor:** STATUS §340/§341, `results/m2scaler_accelclient_surface_2026-11-15.md`,
+`results/m2scaler_accel_table_2026-11-15.md`.
 
 **Why it exists.** Every app-openable census in this tree decodes only two
 dispatch layouts — classic `IOExternalMethodDispatch` (24 B) and the 2022
@@ -439,8 +440,25 @@ is bounded (constant-`#5` loop).
 `+0x140` receiver as `IosaFirmwareControlMSR23::enqueueFrame` and leaves
 `setTransformFormat` with no static caller, so the 27.3 clamp reads as defensive.
 
-**Status today:** **OPEN** — surface enumerated [O] and unaudited; `T-ACCEL-TABLE`
-is the decisive host step. No device half required for the first pass.
+**Status today:** **CLOSED (negative)** — `T-ACCEL-TABLE` run (§341,
+`results/m2scaler_accel_table_2026-11-15.md`). The 12 handlers' **direct** callee
+closure is **464 functions** with **2,183 stores**, **27 register-indexed**
+collapsing to **15 unique sites**; every one is bounded by a constant trip count
+(2–8) or a device-derived index, and **none is indexed/lengthed by
+`structureInput`**. Both open flags resolved negative: the `user_get_*` import is
+`IOMemoryDescriptor::withAddressRange(addr,len,dir,self->task)` (validated in the
+**caller's own task**, so a kernel address returns NULL — not a primitive), and
+`initPipeForTransform`'s bitset index is the Hal field `hal->0x68`, not
+`structureInput`. The selector-map layout therefore inherits the same
+"openable surface is clean" result as the `0x18`/`0x28` census.
+
+**Named residual — `T-ACCEL-VCALL`.** The closure follows direct `bl`/`b` only.
+Inside its 464 functions there are **392 indirect dispatch sites**
+(`blraa`/`blr`/`braa`/`br`) across **109 functions**, plus every imported-stub
+callee (e.g. the resolved `com.apple.iokit.IOSurface` methods), none of whose
+bodies were entered. This is a *completeness* gap, not a candidate: no evidence in
+`T-ACCEL-TABLE` points at any of them. Run `T-ACCEL-VCALL` only if a future pass
+needs the closure to be complete rather than decisive.
 
 ## Where this leaves the tree
 
