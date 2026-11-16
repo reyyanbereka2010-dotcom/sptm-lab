@@ -18419,3 +18419,55 @@ index is now computed on the fly. Tool runs end-to-end: **420** call sites
 **Not claimed:** any primitive, any openability, any device result. The decisive
 G12 run (`svcscan all` + the `--generic`/`--add` gap sweep), the §4/§4.1 sweeps,
 and both primitive oracles remain device-gated (all three A15 units `unavailable`).
+
+## 365 — Prep round 2: shared BL/b caller index restored, gap close-out build verified end-to-end, stale ANE candidate closed (2026-11-16)
+
+Host-only prep; **no device, no primitive**. Standing gate unchanged
+(`target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501). Five isolated
+commits; dirty held at 681.
+
+**1. `bl_callers` family restored [O].** The cached `lab/kc/bl_callers.py` and its
+`bl_callers_24A446.json` were absent from the tree (only a stale `.pyc` remained),
+breaking four importers. A `bl` (`0x94000000|imm26`) / unconditional `b`
+(`0x14000000|imm26`) is a fixed 4-byte opcode, so the map `target_va -> [caller_va]`
+is a pure arithmetic scan over every `__text` region. New shared module
+`lab/kc/bl_callers.py` (`index(data, regions)` + cached `load(path)`); all four
+consumers verified end-to-end — `copyin_dst.py` (420 sites, BL-only subset exactly
+**416**, the historical figure, +4 real tail-`b` callers), `ipc_port_callers.py`
+(SITE2 = 13 callers), `ipc_port_plus0xc_trace.py` (Site2 unique_fns=8),
+`verify_ghidra_leads.py` (bug_shape=True). `copyin_dst._bl_index` now delegates, so
+the map cannot drift. Commit `be32257a`.
+
+**2. `refs.py` silently returned 0 callers [O].** It read the same absent JSON, so
+`load_bl_callers()` returned `{}` and the tool printed "direct bl callers: 0" for
+every target. Delegated to `bl_callers.load()`; SITE2 now reports **13** direct
+callers (was 0), matching the other tools. Commit `597dcd7d`.
+
+**3. Gap close-out verified past the dry-run, to a linkable binary [O].** The §7
+recipe (scratch HEAD tree + 1-line visibility fix + `gen_svc_sweep.py` with the
+real whole-plane capture `svcscan_openable_24A446.txt` as `svcscan.txt` +
+`xcodegen` + `xcodebuild -sdk iphoneos -configuration Release
+CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO`) produced **BUILD SUCCEEDED, 0
+errors**, `VTDraw.app` (Mach-O 64-bit executable arm64). Table = **6 exact-shape /
+302 shapes / +20 generic** (`--add AppleSMC` contributes `AppleSMC shapes=7
+maxsel=6`). Plan §7 updated; the stale "14 base + 6 gap" arithmetic fixed to "15
+base + 5 `--generic` gap" (AppleSMC routes to `--add`). Commit `4e32be2e`.
+
+**4. Stale HIGH candidate closed in the wsB inventory [O].** The 2026-11-06 static
+snapshot still ranked ANE `clientMemoryForType` candidate #1 **HIGH/reachable** with
+"needs a dynamic check", though STATUS §212 (2026-11-08) + the `anemapio` receipts
+had already closed it (descriptor table `UC+0x188` never populated from any
+app-reachable selector; map types 0–20 all `0xe00002c2`; stateful B5/B6 `0xe00002f0`
+with no mapping). Added a dated closure note (Section 0), marked row 1.3
+POSITIVE→CLOSED-for-app-path, annotated 4.2/6.3 and the human/on-device item. Commit
+`eaff70ce`.
+
+**5. Harness consumes the whole generated table [O] (verified, no change).** At HEAD
+`cmdSelSweep` reads both `SvcSweepTable.services` and `SvcSweepTable.genericServices`
+(`HEAD:JBApp/SSHServer.swift` ~4353–4366), so both close-out routes (`--add` exact
+shapes and `--generic` grid) are actually swept — no generator↔consumer gap.
+
+**Not claimed:** any primitive, any openability, any device result. Still
+device-gated: the decisive `svcscan all` + gap sweep, the §4/§4.1 sweeps, both
+primitive oracles, and the two harness-edit items (G4-pkd, G7) all three A15 units
+`unavailable`.
