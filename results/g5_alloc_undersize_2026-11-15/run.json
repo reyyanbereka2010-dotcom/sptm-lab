@@ -1,11 +1,11 @@
 {
  "copyin": "0xfffffff00a3acec0",
  "sites": 420,
- "resolved": 41,
+ "resolved": 49,
  "verdicts": {
-  "converge": 19,
-  "unknown": 20,
-  "no-size": 2
+  "converge": 23,
+  "unknown": 23,
+  "no-size": 3
  },
  "resolvable": [
   {
@@ -29,6 +29,39 @@
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a35d114",
+   "func": "0xfffffff00a35d020",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a35d0f4",
+   "alloc_size_sym": "(('mem', 18446744005161373912)<<5)",
+   "copy_len_sym": "(('mem', 18446744005161373912)<<5)",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a38af8c",
+   "func": "0xfffffff00a38ae70",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a38af74",
+   "alloc_size_sym": "(('expr', '((\\'expr\\', \"csel((\\'mem\\', 18446744005161561912),(\\'undef\\', 18446744005161561928))@0xfffffff00a38af50\")+(\\'aff\\', \\'a2\\', 1, 0))@0xfffffff00a38af58')*('undef', 18446744005161561920))@0xfffffff00a38af5c",
+   "copy_len_sym": "(('expr', \"csel(('mem', 18446744005161561912),('undef', 18446744005161561928))@0xfffffff00a38af50\")*('undef', 18446744005161561920))@0xfffffff00a38af80",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "unknown"
+  },
+  {
+   "copyin": "0xfffffff00a3e7908",
+   "func": "0xfffffff00a3e7698",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a3e78f0",
+   "alloc_size_sym": "mem@0xfffffff00a3e78d4",
+   "copy_len_sym": "?@0xfffffff00a3e78e8",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "unknown"
   },
   {
    "copyin": "0xfffffff00a411924",
@@ -124,7 +157,7 @@
    "alloc": "0xfffffff00a244988",
    "alloc_site": "0xfffffff00a4b76e0",
    "alloc_size_sym": "mem@0xfffffff00a4b7668",
-   "copy_len_sym": "mem@0xfffffff00a4b76f8",
+   "copy_len_sym": "?",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "unknown"
@@ -133,12 +166,12 @@
    "copyin": "0xfffffff00a4b794c",
    "func": "0xfffffff00a4b748c",
    "alloc": "0xfffffff00a244988",
-   "alloc_site": "0xfffffff00a4b76e0",
-   "alloc_size_sym": "mem@0xfffffff00a4b7668",
-   "copy_len_sym": "mem@0xfffffff00a4b76f8",
+   "alloc_site": "0xfffffff00a4b78dc",
+   "alloc_size_sym": "?@0xfffffff00a4b78c4",
+   "copy_len_sym": "?@0xfffffff00a4b78c4",
    "alloc_size_const": null,
    "copy_len_const": null,
-   "verdict": "unknown"
+   "verdict": "converge"
   },
   {
    "copyin": "0xfffffff00a501968",
@@ -169,6 +202,28 @@
    "alloc_site": "0xfffffff00a5040a0",
    "alloc_size_sym": "mem@0xfffffff00a50404c",
    "copy_len_sym": "mem@0xfffffff00a50404c",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a52c6c0",
+   "func": "0xfffffff00a52c43c",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a52c690",
+   "alloc_size_sym": "mem@0xfffffff00a52c4c0",
+   "copy_len_sym": "mem@0xfffffff00a52c4c0",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a52e274",
+   "func": "0xfffffff00a52e0b4",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a52e230",
+   "alloc_size_sym": "mem@0xfffffff00a52e1c4",
+   "copy_len_sym": "mem@0xfffffff00a52e1c4",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "converge"
@@ -221,9 +276,9 @@
    "copyin": "0xfffffff00a569704",
    "func": "0xfffffff00a568100",
    "alloc": "0xfffffff00a24541c",
-   "alloc_site": "0xfffffff00a5694d4",
-   "alloc_size_sym": "?@0xfffffff00a5694d0",
-   "copy_len_sym": "?@0xfffffff00a569534",
+   "alloc_site": "0xfffffff00a569678",
+   "alloc_size_sym": "?@0xfffffff00a569674",
+   "copy_len_sym": "?@0xfffffff00a569700",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "unknown"
@@ -232,20 +287,9 @@
    "copyin": "0xfffffff00a56984c",
    "func": "0xfffffff00a568100",
    "alloc": "0xfffffff00a24541c",
-   "alloc_site": "0xfffffff00a5694d4",
-   "alloc_size_sym": "?@0xfffffff00a5694d0",
-   "copy_len_sym": "?@0xfffffff00a569534",
-   "alloc_size_const": null,
-   "copy_len_const": null,
-   "verdict": "unknown"
-  },
-  {
-   "copyin": "0xfffffff00a56ae84",
-   "func": "0xfffffff00a568100",
-   "alloc": "0xfffffff00a24541c",
-   "alloc_site": "0xfffffff00a5694d4",
-   "alloc_size_sym": "?@0xfffffff00a5694d0",
-   "copy_len_sym": "?@0xfffffff00a569534",
+   "alloc_site": "0xfffffff00a569814",
+   "alloc_size_sym": "?@0xfffffff00a569810",
+   "copy_len_sym": "?@0xfffffff00a569848",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "unknown"
@@ -273,18 +317,73 @@
    "verdict": "unknown"
   },
   {
-   "copyin": "0xfffffff00a73214c",
-   "func": "0xfffffff00a7320c8",
+   "copyin": "0xfffffff00a708c1c",
+   "func": "0xfffffff00a708b10",
    "alloc": "0xfffffff00a244988",
-   "alloc_site": "0xfffffff00a732138",
-   "alloc_size_sym": "mem@0xfffffff00a7320f8",
-   "copy_len_sym": "mem@0xfffffff00a732144",
+   "alloc_site": "0xfffffff00a708bc0",
+   "alloc_size_sym": "(('undef', 18446744005165222808)*('undef', 18446744005165222820))@0xfffffff00a708bac",
+   "copy_len_sym": "(('expr', \"(('undef', 18446744005165222808)+('undef', 18446744005165222808))@0xfffffff00a708c0c\")<<3)",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "unknown"
   },
   {
-   "copyin": "0xfffffff00a7322a4",
+   "copyin": "0xfffffff00a714ccc",
+   "func": "0xfffffff00a712b84",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a714cb4",
+   "alloc_size_sym": "(('mem', 18446744005165272188)<<4)",
+   "copy_len_sym": "(('mem', 18446744005165272188)<<4)",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a730120",
+   "func": "0xfffffff00a72fd08",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a730104",
+   "alloc_size_sym": "mem@0xfffffff00a7300d8",
+   "copy_len_sym": "mem@0xfffffff00a730114",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "unknown"
+  },
+  {
+   "copyin": "0xfffffff00a7303b8",
+   "func": "0xfffffff00a72fd08",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a73039c",
+   "alloc_size_sym": "?",
+   "copy_len_sym": "mem@0xfffffff00a7303ac",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "no-size"
+  },
+  {
+   "copyin": "0xfffffff00a730458",
+   "func": "0xfffffff00a72fd08",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a730434",
+   "alloc_size_sym": "?@0xfffffff00a730428",
+   "copy_len_sym": "mem@0xfffffff00a730448",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "unknown"
+  },
+  {
+   "copyin": "0xfffffff00a730f44",
+   "func": "0xfffffff00a72fd08",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a730f28",
+   "alloc_size_sym": "?@0xfffffff00a730f1c",
+   "copy_len_sym": "mem@0xfffffff00a730f38",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "unknown"
+  },
+  {
+   "copyin": "0xfffffff00a73214c",
    "func": "0xfffffff00a7320c8",
    "alloc": "0xfffffff00a244988",
    "alloc_site": "0xfffffff00a732138",
@@ -342,12 +441,12 @@
    "copyin": "0xfffffff00a77312c",
    "func": "0xfffffff00a772fa4",
    "alloc": "0xfffffff00a244988",
-   "alloc_site": "0xfffffff00a7730a4",
-   "alloc_size_sym": "(('undef', 18446744005165658172)+816)",
-   "copy_len_sym": "(('undef', 18446744005165658172)+816)",
+   "alloc_site": "0xfffffff00a773114",
+   "alloc_size_sym": "?",
+   "copy_len_sym": "?",
    "alloc_size_const": null,
    "copy_len_const": null,
-   "verdict": "converge"
+   "verdict": "no-size"
   },
   {
    "copyin": "0xfffffff00a778c1c",
@@ -356,6 +455,17 @@
    "alloc_site": "0xfffffff00a778c04",
    "alloc_size_sym": "a1*1+0",
    "copy_len_sym": "a1*1+0",
+   "alloc_size_const": null,
+   "copy_len_const": null,
+   "verdict": "converge"
+  },
+  {
+   "copyin": "0xfffffff00a787d6c",
+   "func": "0xfffffff00a787b90",
+   "alloc": "0xfffffff00a244988",
+   "alloc_site": "0xfffffff00a787d2c",
+   "alloc_size_sym": "csel(('mem', 18446744005165743368),('undef', 18446744005165743372))@0xfffffff00a787d14",
+   "copy_len_sym": "csel(('mem', 18446744005165743368),('undef', 18446744005165743372))@0xfffffff00a787d14",
    "alloc_size_const": null,
    "copy_len_const": null,
    "verdict": "converge"
@@ -394,29 +504,7 @@
    "verdict": "no-size"
   },
   {
-   "copyin": "0xfffffff00a7929cc",
-   "func": "0xfffffff00a792884",
-   "alloc": "0xfffffff00a244988",
-   "alloc_site": "0xfffffff00a79299c",
-   "alloc_size_sym": "?",
-   "copy_len_sym": "?",
-   "alloc_size_const": null,
-   "copy_len_const": null,
-   "verdict": "no-size"
-  },
-  {
    "copyin": "0xfffffff00a792b44",
-   "func": "0xfffffff00a792a2c",
-   "alloc": "0xfffffff00a244988",
-   "alloc_site": "0xfffffff00a792b28",
-   "alloc_size_sym": "mem@0xfffffff00a792a5c",
-   "copy_len_sym": "mem@0xfffffff00a792a5c",
-   "alloc_size_const": null,
-   "copy_len_const": null,
-   "verdict": "converge"
-  },
-  {
-   "copyin": "0xfffffff00a792b58",
    "func": "0xfffffff00a792a2c",
    "alloc": "0xfffffff00a244988",
    "alloc_site": "0xfffffff00a792b28",
@@ -462,9 +550,11 @@
  ],
  "suspects": [],
  "kinds": {
-  "x1=def": 11,
-  "x1=mem": 11,
-  "x1=clobber/undef": 357,
-  "alloc-resolved": 41
+  "x1=def": 12,
+  "x1=mem": 13,
+  "x1=imm": 5,
+  "x1=clobber/undef": 340,
+  "alloc-resolved": 49,
+  "x1=callret": 1
  }
 }

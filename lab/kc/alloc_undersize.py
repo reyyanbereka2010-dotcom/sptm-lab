@@ -164,12 +164,18 @@ def canon(reg):
     return reg
 
 
-def taint_function(data, regions, fstart, fend, copyin_va):
-    """Forward taint from fstart; return the taint of x1 and x2 at copyin_va."""
+def taint_function(data, regions, fstart, site, copyin_va):
+    """Forward taint from fstart; return the taint of x1/x2 at the copyin *site*.
+
+    `site` is the address of the specific `bl`/`b` to report at.  A function may
+    contain several `copyin` calls; returning at the first one seen (the earlier
+    behaviour) reports one site's state for all of them and fabricates converges
+    (e.g. `0x…a792b58`, where the second call writes a `sp+8` stack buffer).
+    """
     fo = v2f(regions, fstart)
     if fo is None:
         return None
-    buf = data[fo:fo + (min(fend, fstart + 0x8000) - fstart) + 4]
+    buf = data[fo:fo + (min(site, fstart + 0x8000) - fstart) + 4]
     # T[reg]  : x1-linkage provenance  ('alloc',tgt,size_sym,size_const,site) ...
     # S[reg]  : symbolic value         ('imm',v) | ('aff',var,mult,add) | ('expr',s)
     # C[reg]  : integer constant when known
@@ -186,14 +192,14 @@ def taint_function(data, regions, fstart, fend, copyin_va):
             C.pop(rd, None)
 
     for ins in MD.disasm(buf, fstart):
-        if ins.address > fend:
+        if ins.address > site:
             break
         m = ins.mnemonic
         ops = ins.operands
         # ---- calls ----------------------------------------------------------
         if m in ("bl", "b") and ops and ops[0].type == capstone.arm64.ARM64_OP_IMM:
             tgt = ops[0].imm & 0xFFFFFFFFFFFFFFFF
-            if tgt == copyin_va:
+            if tgt == copyin_va and ins.address == site:
                 tx1 = T.get("x1")
                 szsym = tx1[2] if (isinstance(tx1, tuple) and tx1 and tx1[0] == "alloc") else None
                 return (tx1, T.get("x2"), C.get("x1"), C.get("x2"), szsym, S.get("x2"))

@@ -17551,28 +17551,34 @@ them for the whole body.
 ### 345.2 The undersized-alloc `copyin` trace, rerun with real identities [O]
 
 `copyin = 0x…a3acec0`, 420 call sites (416 `bl` + 4 `b`). Forward-tainting x1
-(the destination) with symbolic sizes gives **41/420** recall (item 104:
-11/416). Size verdicts over the 41: **19 converge, 0 SUSPECT/OVERFLOW**, 20
-unknown, 2 no-size. Every decidable site converges exactly: alloc size == copy
-length == the *same* register. Six were re-checked in disassembly and all hold
-(`x19`, `x19`, `x27`, `x24`, `x20`, `x2`); one earlier pair also carries a
-`brk #0x5519` bounds guard.
+(the destination) with symbolic sizes gives **49/420** recall (item 104:
+11/416). Size verdicts over the 49: **23 converge, 0 SUSPECT/OVERFLOW**, 23
+unknown, 3 no-size. Every decidable site converges exactly: alloc size == copy
+length == the *same* register. **All 23 were re-checked in disassembly** and all
+hold (`x19`×4, `x20`×6, `x21`×4, `x22`, `x23`, `x24`×2, `x27`, `x2`, `x3`);
+several also carry a `brk #0x5519` / `cmp…b.hi` bounds guard.
 
-The jump from 2 to 19 decidable sites came from two tracker fixes, and the
-second is what keeps it **sound**: registers are canonicalised (`w21`≡`x21`)
-and `csel`/`neg`/`mvn` modelled; and every value the model cannot track is now
-tagged with the instruction address that produced it, so two symbols compare
-equal only when they are the *same* tracked value — not merely two loads from
-the same address. (Without the second fix the equality test scored 34 converge,
-12 of them spurious.) The 357 unresolved sites are a real property, not a
+Decidability rose from two tracker fixes, and **soundness needs three**: registers
+are canonicalised (`w21`≡`x21`) and `csel`/`neg`/`mvn` modelled; every value the
+model cannot track is tagged with the instruction address that produced it, so
+two symbols compare equal only when they are the *same* tracked value — not
+merely two loads from the same address (without this, the equality test scored
+34 converge, 12 spurious); and the tracker now reports at the **requested**
+`copyin` call site, not the first one in the function. The last fix matters
+because **85 functions contain several `copyin` calls** (245 of the 420 sites);
+the earlier first-return behaviour reported the first site's state for every
+later site — fabricating converges such as `0x…a792b58`, whose real call is
+`copyin(x0, x1=sp+8, x2=0x10)` on a 16-byte stack buffer. (It also now
+*under*-decides `0x…a77312c`, a real converge the linear scan can no longer reach
+— the safe direction.) The 340 unresolved sites are a real property, not a
 tracker failure (sampled: x1 from `ldr`/computed pointer, x2 a computed length —
 the common `copyin(<user src>, <buf>, len)` shape).
 
 ### 345.3 Verdict
 
 * **No undersized-alloc → `copyin` write primitive. G5 CLOSED
-  negative-with-caveat.** The caveat is the **9.8% recall**: the negative is
-  *sampled* (all 19 decidable sites converge), not a proof over all 420 sites.
+  negative-with-caveat.** The caveat is the **11.7% recall**: the negative is
+  *sampled* (all 23 decidable sites converge), not a proof over all 420 sites.
   This is the pre-written CLOSED branch of G5 ("resolvable sites confirm
   convergence; record the low-recall limit").
 * **Standing gate unchanged:** `target proof: CLOSED`, kread `NONE`, kwrite

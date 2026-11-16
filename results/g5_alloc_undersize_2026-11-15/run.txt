@@ -3,21 +3,26 @@ copyin           : 0xfffffff00a3acec0
 allocators (structurally identified): 0xfffffff00a244988(x1), 0xfffffff00a24541c(x1)
 copyin call sites: 420
 
-recall (x1 traced to a structural allocator): 41/420
+recall (x1 traced to a structural allocator): 49/420
 classification breakdown:
-     357  x1=clobber/undef
-      41  alloc-resolved
-      11  x1=def
-      11  x1=mem
+     340  x1=clobber/undef
+      49  alloc-resolved
+      13  x1=mem
+      12  x1=def
+       5  x1=imm
+       1  x1=callret
 
 size verdicts over resolved sites:
-      20  unknown
-      19  converge
-       2  no-size
+      23  converge
+      23  unknown
+       3  no-size
 
 resolvable sites (alloc identity, alloc size expr, copy len expr):
    copyin 0xfffffff00a2ffe5c  func 0xfffffff00a2ffdc4  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a2ffe24 / None]  copy_len=[?@0xfffffff00a2ffe24 / None]  -> converge
    copyin 0xfffffff00a35cab4  func 0xfffffff00a35c7f4  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a35ca08 / None]  copy_len=[mem@0xfffffff00a35ca08 / None]  -> converge
+   copyin 0xfffffff00a35d114  func 0xfffffff00a35d020  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005161373912)<<5) / None]  copy_len=[(('mem', 18446744005161373912)<<5) / None]  -> converge
+   copyin 0xfffffff00a38af8c  func 0xfffffff00a38ae70  alloc 0xfffffff00a244988  alloc_size=[(('expr', '((\'expr\', "csel((\'mem\', 18446744005161561912),(\'undef\', 18446744005161561928))@0xfffffff00a38af50")+(\'aff\', \'a2\', 1, 0))@0xfffffff00a38af58')*('undef', 18446744005161561920))@0xfffffff00a38af5c / None]  copy_len=[(('expr', "csel(('mem', 18446744005161561912),('undef', 18446744005161561928))@0xfffffff00a38af50")*('undef', 18446744005161561920))@0xfffffff00a38af80 / None]  -> unknown
+   copyin 0xfffffff00a3e7908  func 0xfffffff00a3e7698  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a3e78d4 / None]  copy_len=[?@0xfffffff00a3e78e8 / None]  -> unknown
    copyin 0xfffffff00a411924  func 0xfffffff00a4118b0  alloc 0xfffffff00a244988  alloc_size=[(('undef', 18446744005162113264)+1) / None]  copy_len=[?@0xfffffff00a4118f0 / None]  -> unknown
    copyin 0xfffffff00a421130  func 0xfffffff00a421024  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a421054 / None]  copy_len=[mem@0xfffffff00a421054 / None]  -> converge
    copyin 0xfffffff00a426824  func 0xfffffff00a42672c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a426768 / None]  copy_len=[mem@0xfffffff00a426818 / None]  -> unknown
@@ -26,34 +31,39 @@ resolvable sites (alloc identity, alloc size expr, copy len expr):
    copyin 0xfffffff00a4606d4  func 0xfffffff00a4605a4  alloc 0xfffffff00a244988  alloc_size=[a1*8+0 / None]  copy_len=[a1*8+0 / None]  -> converge
    copyin 0xfffffff00a485518  func 0xfffffff00a4852bc  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005162587228)<<2) / None]  copy_len=[? / None]  -> unknown
    copyin 0xfffffff00a4b7710  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a4b7668 / None]  copy_len=[mem@0xfffffff00a4b76f8 / None]  -> unknown
-   copyin 0xfffffff00a4b7804  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a4b7668 / None]  copy_len=[mem@0xfffffff00a4b76f8 / None]  -> unknown
-   copyin 0xfffffff00a4b794c  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a4b7668 / None]  copy_len=[mem@0xfffffff00a4b76f8 / None]  -> unknown
+   copyin 0xfffffff00a4b7804  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a4b7668 / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a4b794c  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a4b78c4 / None]  copy_len=[?@0xfffffff00a4b78c4 / None]  -> converge
    copyin 0xfffffff00a501968  func 0xfffffff00a5018c4  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a5018e4 / None]  copy_len=[mem@0xfffffff00a501950 / None]  -> unknown
    copyin 0xfffffff00a503b58  func 0xfffffff00a503ab8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a503adc / None]  copy_len=[mem@0xfffffff00a503adc / None]  -> converge
    copyin 0xfffffff00a5040cc  func 0xfffffff00a504024  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a50404c / None]  copy_len=[mem@0xfffffff00a50404c / None]  -> converge
+   copyin 0xfffffff00a52c6c0  func 0xfffffff00a52c43c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a52c4c0 / None]  copy_len=[mem@0xfffffff00a52c4c0 / None]  -> converge
+   copyin 0xfffffff00a52e274  func 0xfffffff00a52e0b4  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a52e1c4 / None]  copy_len=[mem@0xfffffff00a52e1c4 / None]  -> converge
    copyin 0xfffffff00a530788  func 0xfffffff00a5305d8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a5306bc / None]  copy_len=[mem@0xfffffff00a5306bc / None]  -> converge
    copyin 0xfffffff00a530b70  func 0xfffffff00a5309ec  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a530ac0 / None]  copy_len=[mem@0xfffffff00a530ac0 / None]  -> converge
    copyin 0xfffffff00a53b664  func 0xfffffff00a53b5d8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a53b600 / None]  copy_len=[mem@0xfffffff00a53b638 / None]  -> unknown
    copyin 0xfffffff00a569538  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a5694d0 / None]  copy_len=[?@0xfffffff00a569534 / None]  -> unknown
-   copyin 0xfffffff00a569704  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a5694d0 / None]  copy_len=[?@0xfffffff00a569534 / None]  -> unknown
-   copyin 0xfffffff00a56984c  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a5694d0 / None]  copy_len=[?@0xfffffff00a569534 / None]  -> unknown
-   copyin 0xfffffff00a56ae84  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a5694d0 / None]  copy_len=[?@0xfffffff00a569534 / None]  -> unknown
+   copyin 0xfffffff00a569704  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a569674 / None]  copy_len=[?@0xfffffff00a569700 / None]  -> unknown
+   copyin 0xfffffff00a56984c  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[?@0xfffffff00a569810 / None]  copy_len=[?@0xfffffff00a569848 / None]  -> unknown
    copyin 0xfffffff00a5c9c0c  func 0xfffffff00a5c9914  alloc 0xfffffff00a244988  alloc_size=[(('expr', "csel(('mem', 18446744005163915748),('undef', 18446744005163915752))@0xfffffff00a5c99f0")<<7) / None]  copy_len=[(('expr', "csel(('mem', 18446744005163915748),('undef', 18446744005163915752))@0xfffffff00a5c99f0")<<7) / None]  -> converge
    copyin 0xfffffff00a6a3724  func 0xfffffff00a6a3368  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005164807800)<<7) / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a708c1c  func 0xfffffff00a708b10  alloc 0xfffffff00a244988  alloc_size=[(('undef', 18446744005165222808)*('undef', 18446744005165222820))@0xfffffff00a708bac / None]  copy_len=[(('expr', "(('undef', 18446744005165222808)+('undef', 18446744005165222808))@0xfffffff00a708c0c")<<3) / None]  -> unknown
+   copyin 0xfffffff00a714ccc  func 0xfffffff00a712b84  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005165272188)<<4) / None]  copy_len=[(('mem', 18446744005165272188)<<4) / None]  -> converge
+   copyin 0xfffffff00a730120  func 0xfffffff00a72fd08  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a7300d8 / None]  copy_len=[mem@0xfffffff00a730114 / None]  -> unknown
+   copyin 0xfffffff00a7303b8  func 0xfffffff00a72fd08  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[mem@0xfffffff00a7303ac / None]  -> no-size
+   copyin 0xfffffff00a730458  func 0xfffffff00a72fd08  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a730428 / None]  copy_len=[mem@0xfffffff00a730448 / None]  -> unknown
+   copyin 0xfffffff00a730f44  func 0xfffffff00a72fd08  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a730f1c / None]  copy_len=[mem@0xfffffff00a730f38 / None]  -> unknown
    copyin 0xfffffff00a73214c  func 0xfffffff00a7320c8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a7320f8 / None]  copy_len=[mem@0xfffffff00a732144 / None]  -> unknown
-   copyin 0xfffffff00a7322a4  func 0xfffffff00a7320c8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a7320f8 / None]  copy_len=[mem@0xfffffff00a732144 / None]  -> unknown
    copyin 0xfffffff00a76024c  func 0xfffffff00a760190  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005165580720)+1) / None]  copy_len=[mem@0xfffffff00a7601b0 / None]  -> unknown
    copyin 0xfffffff00a764308  func 0xfffffff00a7641c4  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a7642c0 / None]  copy_len=[mem@0xfffffff00a7642c0 / None]  -> converge
    copyin 0xfffffff00a766b38  func 0xfffffff00a766aac  alloc 0xfffffff00a244988  alloc_size=[(('mem', 18446744005165607652)+1) / None]  copy_len=[mem@0xfffffff00a766ae4 / None]  -> unknown
    copyin 0xfffffff00a7730bc  func 0xfffffff00a772fa4  alloc 0xfffffff00a244988  alloc_size=[(('undef', 18446744005165658172)+816) / None]  copy_len=[(('undef', 18446744005165658172)+816) / None]  -> converge
-   copyin 0xfffffff00a77312c  func 0xfffffff00a772fa4  alloc 0xfffffff00a244988  alloc_size=[(('undef', 18446744005165658172)+816) / None]  copy_len=[(('undef', 18446744005165658172)+816) / None]  -> converge
+   copyin 0xfffffff00a77312c  func 0xfffffff00a772fa4  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
    copyin 0xfffffff00a778c1c  func 0xfffffff00a778ba0  alloc 0xfffffff00a244988  alloc_size=[a1*1+0 / None]  copy_len=[a1*1+0 / None]  -> converge
+   copyin 0xfffffff00a787d6c  func 0xfffffff00a787b90  alloc 0xfffffff00a244988  alloc_size=[csel(('mem', 18446744005165743368),('undef', 18446744005165743372))@0xfffffff00a787d14 / None]  copy_len=[csel(('mem', 18446744005165743368),('undef', 18446744005165743372))@0xfffffff00a787d14 / None]  -> converge
    copyin 0xfffffff00a791c58  func 0xfffffff00a791ba0  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a791c24 / None]  copy_len=[?@0xfffffff00a791c24 / None]  -> converge
    copyin 0xfffffff00a792808  func 0xfffffff00a792758  alloc 0xfffffff00a244988  alloc_size=[csel(('mem', 18446744005165787004),('undef', 18446744005165787088))@0xfffffff00a7927d8 / None]  copy_len=[csel(('mem', 18446744005165787004),('undef', 18446744005165787088))@0xfffffff00a7927d8 / None]  -> converge
    copyin 0xfffffff00a7929b8  func 0xfffffff00a792884  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
-   copyin 0xfffffff00a7929cc  func 0xfffffff00a792884  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
    copyin 0xfffffff00a792b44  func 0xfffffff00a792a2c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a792a5c / None]  copy_len=[mem@0xfffffff00a792a5c / None]  -> converge
-   copyin 0xfffffff00a792b58  func 0xfffffff00a792a2c  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a792a5c / None]  copy_len=[mem@0xfffffff00a792a5c / None]  -> converge
    copyin 0xfffffff00a7ce44c  func 0xfffffff00a7ce39c  alloc 0xfffffff00a244988  alloc_size=[a3*1+0 / None]  copy_len=[a3*1+0 / None]  -> converge
    copyin 0xfffffff00a7d21f4  func 0xfffffff00a7d2070  alloc 0xfffffff00a244988  alloc_size=[?@0xfffffff00a7d2198 / None]  copy_len=[?@0xfffffff00a7d21e4 / None]  -> unknown
    copyin 0xfffffff00a833b4c  func 0xfffffff00a8338d8  alloc 0xfffffff00a244988  alloc_size=[mem@0xfffffff00a833acc / None]  copy_len=[mem@0xfffffff00a833b2c / None]  -> unknown
