@@ -51,6 +51,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "lab"))   # arm64_sweep lives in lab/, not lab/kc
 
 import capstone  # noqa: E402
 from arm64_sweep import disasm_all  # noqa: E402

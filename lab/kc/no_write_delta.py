@@ -29,8 +29,16 @@ sys.path.insert(0, os.path.join(ROOT, "lab/kc"))
 import capstone  # noqa: E402
 import numpy as np  # noqa: E402
 from arm64_sweep import disasm_all  # noqa: E402
-from kext_callers import kext_regions, BRANCHES  # noqa: E402
+from kext_callers import kext_regions  # noqa: E402
 from isa_mnem import is_store  # noqa: E402
+
+# Branch-terminating mnemonics for this tool's scan window (kept local: the old
+# `kext_callers.BRANCHES` symbol no longer exists there).  Same set as
+# lab/kc/semdiff.py, which uses it identically (`m in BRANCHES or m.startswith("b.")`).
+BRANCHES = {
+    "b", "bl", "br", "blr", "braa", "blraa", "cbz", "cbnz", "tbz", "tbnz",
+    "braaz", "blraaz", "brab", "blrab", "brabz", "blrabz", "ret",
+}
 
 KERNEL = os.path.join(ROOT, "lab/kc/kernel-24A446.decompressed")
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)

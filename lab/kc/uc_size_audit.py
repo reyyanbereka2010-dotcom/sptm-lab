@@ -15,6 +15,9 @@ itself).  So the only way a handler can write out of bounds is:
 
 This tool decodes every entry of the table, takes the handler's exact extent
 from LC_FUNCTION_STARTS, disassembles it, and reports exactly those two shapes.
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
 Everything else (stores to `self+off`, to the stack, to a freshly allocated
 buffer) is out of scope by construction and not flagged.
 
@@ -24,19 +27,24 @@ Usage:
 """
 import argparse
 import bisect
+import os
 import struct
 import sys
 
 import capstone
 
-sys.path.insert(0, "/path/to/sptm-lab/lab")
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, os.path.join(_REPO, 'lab'))
+sys.path.insert(0, _HERE)
 
 import uc_paths                                     # noqa: E402
 import funcstarts                                   # noqa: E402
+import isa_mnem                                     # noqa: E402
 from dart_kext_analyze import find_fileset_entries  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
-DATA = "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed"
+DATA = os.path.join(_HERE, 'kernel-24A446.decompressed')
 CHAIN_BASE = 0xfffffff007004000
 VARIABLE = 0xffffffff
 DBG = False
@@ -148,7 +156,7 @@ def audit(fnva, extent, fo, data, stS, stO, siC, soC):
     lo, hi = ex
     n = min(hi - lo, 0x800)
     o = fo(lo)
-    insns = list(MD.disasm(data[o:o + n], lo))
+    insns = list(disasm_all(MD, data[o:o + n], lo))
 
     # reg -> (tag, const_offset or None)
     st = {}
@@ -220,7 +228,7 @@ def audit(fnva, extent, fo, data, stS, stO, siC, soC):
                 continue
 
         # ---- stores ----
-        if m in STORE and ops:
+        if isa_mnem.is_store(m) and ops:
             mem = next((op for op in ops
                         if op.type == capstone.arm64.ARM64_OP_MEM), None)
             if mem is None:
@@ -245,11 +253,11 @@ def audit(fnva, extent, fo, data, stS, stO, siC, soC):
                 if nm.startswith("d"):
                     return 8
                 return 8
-            if m in ("strb", "sturb"):
+            if m.endswith("b") or m in ("sturb",):
                 asz = 1
-            elif m in ("strh", "sturh"):
+            elif m.endswith("h") or m in ("sturh",):
                 asz = 2
-            elif m in ("stp", "stnp"):
+            elif m in ("stp", "stnp", "stxp", "stlxp"):
                 regs = [op for op in ops
                         if op.type == capstone.arm64.ARM64_OP_REG]
                 asz = sum(_rsz(r) for r in regs[:2]) or 16
