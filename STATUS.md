@@ -18721,3 +18721,52 @@ checked — and adds no strong taint flag.
 **Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
 blockers unchanged (all three units `unavailable`). Next device action when a
 unit is online: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 372 — G17: IOKit property-deserialization path — bounded negative-with-caveat (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `be9a9215`;
+dirty held at 681.
+
+**The class.** `io_connect_set_properties` (`_Xio_connect_set_properties`,
+`0x…a375b14`) is the last app-reachable input class distinct from the
+copy-from-user family: it deserializes a user CF container **in-kernel** and
+hands typed objects to an overridable per-client handler. T-INPUT-BASE models
+the method/trap ABIs (raw arg struct/scalars); this path's taint source is the
+deserialized OSObject graph. Prior coverage was incidental only.
+
+**Method.** Swept the openable kexts' `setPropert*` overrides (13 sites, mapped
+by VA — the mangled names carry no bundle id since the kexts are linked into the
+kernel image) for register-indexed memory accesses, then bounded each. Entry
+confirmed: MIG routines → `bl 0xa36f044` (port→client) → `bl 0xa9cb8e4`
+(property-buffer wrapper, length capped at **4 MiB** via `cmp w20,#0x400,lsl#12`
+at `0x…a9cb964`) → PAC virtual call on the client.
+
+**Result [O, static].** Of 13 sites, **3** contain a register-indexed memory
+access and **all 3 are bounded**: `AppleSPUInterface::_setPropertiesGated`
+(`0x…92684bc`, `cmp w8,#0x13; csel` → clamped `≤0x13`),
+`AppleUserHIDDevice::setProperties` (`0x…99f4498`, `x9`/`x22` are `csel`
+between constants 0x30/0x48, 0x40/0x58), and
+`AppleEmbeddedNVMeController::setProperties` (`0x…ae7454`, fixed 32-iteration
+loop). **0 use a deserialized value as a kernel address.** Same bounded-array
+conclusion as the T-INPUT-BASE `idxbase` rows.
+
+**Caveats (why negative-with-caveat).** (1) The vtable/C++ symbol table is stale
+in this range — the `+0x28` base slot is a forward-thunk/`ret` and the `+0x38`
+base returns a global accessor, so the **exact receiving virtual slot is not
+pinned** to `setProperties`. (2) Taint through the in-kernel deserializer is
+opaque (no `OSUnserialize`/`OSSerialize` symbol, no object-graph data-flow
+model), so a value-as-address bug *inside* one specific handler is not excluded —
+only the statically visible indexed/address shapes.
+
+**Decisive test (device-gated — gap).** Fuzz `io_connect_set_properties` with
+adversarial/nested CF payloads; a non-`kIOReturn` crash or leak-shaped output
+flips OPEN. **No command path exists in HEAD** — the harness token dispatch is in
+the forbidden dirty `JBApp/SSHServer.swift`; row 13 `ksysfuzz` covers
+syscalls/mach-traps/ioctls, not MIG routines. Recorded as a device-phase gap.
+Detail: `results/iokit_property_path_2026-11-16.md`, GREY_AREAS G17.
+
+**Static standing.** Every app-reachable input class now has a recorded
+resolution: method ABI, trap ABI, import boundary, virtual dispatch, `idxbase`,
+`newUserClient(type)`, write-direction, the wsA item-B dispatch, and the property
+path — all bounded negatives. No static primitive; kread `NONE`, kwrite `NONE`,
+uid 501.
