@@ -19047,3 +19047,39 @@ commands (only the read oracle needed the new `pull`).
 (`test_spby_pull` 8/8, `test_device_campaign` 16/16, `test_leak_classify` all,
 `test_gen_svc_sweep` all). Device units still all `unavailable` — first device
 action: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 380 — prep hardening: per-row device prerequisites (rows 7, 8) recorded
+
+Host-only; **no device, no primitive**. Gate unchanged. Commits `4ba55571`,
+`18b2278f`; dirty held at 681.
+
+**Two campaign rows produce false negatives without a prerequisite** — a CLEAN
+verdict on them means the surface was never exercised, not that it is negative.
+Both now carry the prerequisite in the campaign row note **and** the runbook §4
+cell:
+
+- **Row 7 (`jpeg` / `jrace`, AppleJPEGDriver)** — both need **stage C's JPEG
+  entitlement bypass patch**. Without it `jpeg` reports `s8→0xe00002bc` (ent gate
+  not applied; `JBApp/SSHServer.swift` 2582/2620/2649) and `jrace`'s
+  `preflight()` fails with `JPEG session blocked (ent gate). Needs kernel write +
+  stage C patch … No campaign run` (7712–7728).
+- **Row 8 (`probe -didevice` / `dirace`, DiskImages)** — both need an
+  `AppleDiskImageDevice` instance (a **mounted disk image**); with none, HEAD
+  returns the absent-service case (`0=no AppleDiskImageDevice instance … mount a
+  disk image first`, 2116–2119 / 7611–7612). The harness has no mount command.
+
+**Sweep of the other 12 rows found no such gate.** `jpeg`/`jrace`/`-didevice`/
+`dirace` were the only campaign commands with a false-negative prerequisite; the
+remaining "stage C" mentions in HEAD (`ps` 1545, `daemons` 1617, the `agx` spray
+lever 2434, the `lpheic` chain 3483, `anecseq` 5622) are not campaign rows, and
+the ANE row 9 (`anefuzz`/`anecall`) has no entitlement/stage gate. All campaign
+row **arguments** were also validated against HEAD's help synopsis
+(`selsweep secs=…`, `iospin 10 10`, `imfrace5 200`, `ipc1race 30 4`, `ksysfuzz
+all 400 0 …`, …) — none malformed.
+
+**Net device-readiness.** Surfaces: campaign rows 1–14 (row 14 = G19), matrix
+complete, per-row prerequisites named. Primitives: read oracle §9.1 (new `pull` +
+vector prerequisite) and write oracle §9.2 (text, no pull) both runnable. Rows 7
+and 8 are honest **conditional** rows, not silent holes. Device units all
+`unavailable`; first device action: `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
