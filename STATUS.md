@@ -18471,3 +18471,56 @@ shapes and `--generic` grid) are actually swept — no generator↔consumer gap.
 device-gated: the decisive `svcscan all` + gap sweep, the §4/§4.1 sweeps, both
 primitive oracles, and the two harness-edit items (G4-pkd, G7) all three A15 units
 `unavailable`.
+
+## 366 — Tool-hygiene round: hardcoded-path / wrong-image-name tool breaks repaired (2026-11-16)
+
+Host-only; **no device, no primitive**. Standing gate unchanged (`target proof:
+CLOSED`, kread `NONE`, kwrite `NONE`, uid 501). Two isolated commits; dirty held at
+681 throughout.
+
+**1. `/Users/USER/…` hardcoded kernel/symbol paths [O].** A `--help` sweep across
+the lab toolchain found ten tracked tools that hardcoded
+`/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed`, so they could not open
+the kernelcache. Eight were clean and are now `__file__`-derived, with the symbol
+map resolved via `os.path.realpath(KC) + '.symbols.json'` (the `.symbols*.json`
+siblings live in the symlink-target dir, not beside the image):
+
+* `lab/dart_class_hierarchy.py` — dropped the redundant `/Users/USER` `sys.path`
+  line (its own dir already supplies `kc_rebase`/`dart_kext_analyze`), fixed the
+  cwd-relative default image path, and the `KPATH + '.symbols.json'` open.
+* `lab/kc/{debug_scan,debug_scan2,dump_range,jpeg_funcs,jpeg_override_diff,jpeg_vtable_dump}.py`
+  (KC + SYM) and `lab/pmp_probe.py` (`sys.path` root from `__file__`).
+
+All eight verified to parse and run against the real image. Commit `243ec8a5`.
+
+**2. Two of the ten were already dirty — left untouched [O].**
+`lab/kc/jpeg_override_disasm.py` and `lab/kc/jpeg_methodtable_scan.py` carry
+pre-existing working-tree edits (an `os/sys` + `disasm_all` block; a `36 bits`→
+`32 bits` docstring fix). Both are part of the 681 pre-existing paths, so my path
+edit on each was reverted to avoid sweeping unrelated WIP into a commit — they are
+byte-for-byte back to their pre-edit state.
+
+**3. Wrong image NAME (`lab/kc/kernel.decompressed`, a file that does not exist)
+[O].** Three clean tools opened the wrong filename and died on open:
+`lab/debug_symtab.py`, `lab/find_unsupported.py`, `lab/kc_fixups_scan.py`. Pointed
+at `kernel-24A446.decompressed` via `__file__`; all three now run. Commit `345bea94`.
+
+**4. Two more wrong-name tools are foreign-artifact validators — reverted, not
+claimed.** `lab/kc_linkedit_layout.py` is explicitly a validator for the **iOS
+27.2** `__LINKEDIT` layout (hardcoded end `0x40B0000`) and `lab/kc_sym_decompress.py`
+targets the same 27.2 encoded-symbol region; the current 24A446 image ends at
+`0x4048000`, so pointing them at it makes them fail their own assertions. A path
+fix alone would be a *false* fix, so both were reverted to clean. (Distinct from
+the two in item 2, which were genuinely dirty.)
+
+**5. Device-prep fact confirmed [O].** HEAD already contains the §170 SSH
+pipe-leak fix (`ShellProcess.deinit` closes both pipe FDs; the spawn-failure path
+closes them too), so a fresh HEAD-based build is safe for a long dynamic campaign.
+The known-good signed IPA (`build/SPBYHelper-probes-20261109.ipa`) **predates** the
+fix, so a rebuilt/reinstalled app is required before any long campaign — the build
+path is already verified end-to-end (plan §1/§7).
+
+**Not claimed:** any primitive, any openability, any device result. Still
+device-gated: the decisive `svcscan all` + gap sweep, the §4/§4.1 sweeps, both
+primitive oracles, and the two harness-edit items (G4-pkd, G7) — all three A15
+units `unavailable`.
