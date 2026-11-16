@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "headline": "ERROR",
+  "counts": {
+   "ERROR": 1
+  },
+  "hit_any": false,
+  "panic_any": false
+ },
+ "rows": [
+  {
+   "row": 2,
+   "surface": "7 exact-shape services",
+   "oracle": "status",
+   "receipts": [
+    {
+     "cmd": "selsweep secs=90",
+     "rc": 124,
+     "bytes": 30,
+     "verdict": {
+      "verdict": "ERROR",
+      "reasons": [
+       "exit code 124"
+      ],
+      "oracle": "status",
+      "rc": 124
+     }
+    }
+   ]
+  }
+ ]
+}
