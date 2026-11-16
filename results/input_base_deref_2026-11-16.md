@@ -122,6 +122,7 @@ a vtable slot, never a user value.
 ```sh
 python3 lab/kc/input_base_deref.py --depth 2 --json /tmp/ibd2.json
 python3 lab/kc/input_base_deref.py --depth 3 --json /tmp/ibd3.json
+python3 lab/kc/input_base_deref.py --abi trap --depth 2 --json /tmp/ibtrap.json  # §7
 python3 lab/test_input_base_deref.py        # 6/6
 ```
 
@@ -190,3 +191,57 @@ that boundary is only whether a virtual method dereferences its buffer argument,
 which is the same shape the direct-call case (§3) already found clean.
 
 No device test is implied; this class is fully static.
+
+## 7. Trap-map ABI — a second taint source, swept separately
+
+Sections 1–6 modelled every root with the **method ABI**: the
+`IOExternalMethodDispatch` handler receives `(target, reference,
+IOExternalMethodArguments *args)` in x0/x1/x2, so user data enters through
+`args` and the taint sources are x2→struct loads.
+
+The 6 `getTargetAndTrapForIndex` maps are a *different* entry point.
+`IOConnectTrapN(connect, index, p1..pN)` calls `func(target, p1..pN)`:
+**x0 = the kernel target object (untainted)** and **x1..x6 = the user's raw
+`uintptr_t` scalars** — passed by value, not as a struct. Rooting those handlers
+with the method ABI would taint the wrong registers (nothing: no `args` struct
+exists), so they were re-swept with **`{x1..x6: L_VAL}`, x0 untainted**.
+
+Disassembly confirms the ABI: `IOAudio2DeviceUserClient` handlers
+(`0x98d0028`/`0x98d0104`) are `mov x24,x1 … mov x19,x6`; `IOGPUDeviceUserClient`
+traps consume x1..x6; `IOStreamUserClient` (`0x9c3a92c`/`0x9c3a960`) and
+`IOSurfaceRootUserClient` (`0x9c60b44`…) are `braa`/`b` trampolines into the real
+bodies.
+
+| metric (trap ABI, depth 2; `--abi trap`) | count |
+|---|---:|
+| trap maps | 6 |
+| handler slots / distinct handler roots | 58 / 32 |
+| **user scalar (x1..x6) used as an address / call target** | **0** |
+| user scalar passed to a direct import (`importarg`) | 28 sites / 13 stub targets |
+| user scalar passed as a virtual-call argument (`argpass`) | 7 |
+
+**Result: 0 flags.** No trap handler dereferences a user scalar as an address
+[O, static].
+
+**Import boundary (trap side).** The 28 `importarg` sites resolve through the
+chained-fixup GOT to **13 distinct stubs → 11 distinct core
+`com.apple.kernel/__text` functions**, including the copy primitives themselves:
+`copyin` (`0xa3acec0`), `copyout` (`0xa3ada3c`), plus `0xa24a000` (refcount
+helper), `0xa923120`, `0xa9c7aac`, `0xa9c7a4c`, `0xaa6b974`, `0xa94d848`,
+`0xa6fee5c`, `0xa74623c`, `0xa22cd30`. Entering each with the union of the call
+sites' argument taint (depth 2) yields **0 derefs**. Two rows pass a user scalar
+in x0 (the first argument): one lands on `copyin` (`0xa3acec0`, where x0 is the
+user source address — its contract, not a deref) and one on the `0xa22cd30`
+timebase routine (arithmetic, no memory access). The positive control
+(`0xa9c6230` with `x0=L_VAL` flags its three `[x0]` accesses) fires in the same
+harness.
+
+**Virtual-dispatch bound (trap side).** Of the 7 `argpass` rows, **0 have `x0`
+(the `this` slot) user-tainted** — tainted registers are x1–x6 only
+(5×x1, 3×x2, 3×x4, 3×x5, 3×x6, 2×x3). The arbitrary-control-flow sub-case is
+therefore empty here too.
+
+**Verdict.** The T-INPUT-BASE negative now covers **both** entry ABIs: the
+method maps (446 roots, §1–3+§6) and the trap maps (32 roots). Across both, no
+user-supplied value is used as a kernel address, an import argument that is
+dereferenced, or a virtual-call target. No device test is implied.
