@@ -506,9 +506,19 @@ exercises):
 python3 lab/spby_remote.py run "decmpfs"            # sweep; writes Documents/decmpfs_reads
 python3 lab/spby_remote.py run "decmpfs leak-summary"   # in-app kernel-qword tail
 python3 lab/spby_remote.py log 40                   # tail decmpfs_results.log
-# pull the raw read-backs, then classify (repeat the sweep >=2x for the fingerprint):
+# pull the raw read-backs off-device (statfile for size, then chunked readfile),
+# repeat the sweep >=2x first for the run-to-run fingerprint:
+python3 lab/spby_remote.py pull Documents/decmpfs_reads reads_r1.bin
+python3 lab/spby_remote.py pull Documents/decmpfs_reads reads_r2.bin
 python3 lab/kc/leak_classify.py reads_r1.bin reads_r2.bin --json verdict.json
 ```
+
+`pull` (host-side, `lab/spby_remote.py`) is the read half of this oracle: it runs
+`statfile <name>` for the byte count, then `readfile <name> <off> <len>` in
+~18 KB windows (so each base64 reply is one `CHUNK`-sized line), decodes them back
+to exact bytes, and writes the local file. Pure-layer unit-tested without a device
+by `lab/test_spby_pull.py` (8/8: size parse, base64 decode, error-line rejection,
+multi-window chunking, empty file).
 
 The same tool scores any `ioscall`/`iospin`/`selsweep` blob captured to a file. A
 **STABLE-DISCLOSURE** is the only outcome that is a read primitive; the others are

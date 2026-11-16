@@ -15,6 +15,8 @@ Usage:
   spby_remote.py log [N]                     tail decmpfs_results.log
   spby_remote.py vectors                     what loadVectors() sees
   spby_remote.py push <local> <remote-rel>   chunked push into Documents
+  spby_remote.py pull <remote-rel> [local]   chunked pull from Documents
+                                             (readfile/statfile -> bytes)
 
 The last-seen IP is cached in lab/.spby_remote.json; discovery only runs
 when the cache misses.
@@ -200,13 +202,88 @@ def push(ip, local, remote_rel):
         print(out, end="")
 
 
+# ---------------------------------------------------------------- pull
+
+# Raw bytes per `readfile`.  The on-device command returns one base64 line, so
+# the line length is ~4/3 the window; 18000 raw -> 24000 base64 chars = CHUNK,
+# keeping each readfile reply the same size as a push chunk.
+WINDOW = 18000
+
+
+def parse_stat_size(out):
+    """Extract the byte count from `statfile` output (`size=N`).  Raise on the
+    `statfile: no such file` line or any output without a size field."""
+    for line in (out or "").splitlines():
+        line = line.strip()
+        if line.startswith("size="):
+            try:
+                return int(line[5:])
+            except ValueError:
+                raise ValueError(f"statfile: bad size field: {line!r}")
+        if line.startswith("statfile:"):
+            raise ValueError(line)
+    raise ValueError(f"statfile: no size in output: {out!r}")
+
+
+def decode_readfile(out_text):
+    """Decode one `readfile` reply to bytes.  The device writes a bare base64
+    line (no prefix); an error reply starts with `readfile:` or `usage:`.  Pure
+    so it is regression-tested without a device."""
+    line = ""
+    for cand in (out_text or "").splitlines():
+        if cand.strip():
+            line = cand.strip()
+            break
+    if line.startswith("readfile:") or line.startswith("usage:"):
+        raise ValueError(line)
+    try:
+        return base64.b64decode(line, validate=True)
+    except Exception:
+        raise ValueError(f"readfile: not base64: {line[:64]!r}")
+
+
+def pull(ip, remote_rel, local=None, timeout=60.0):
+    """Pull a Documents file to the host: `statfile` for the size, then chunked
+    `readfile <name> <off> <len>` (each window ~18 KB raw so its base64 line is
+    one CHUNK).  The counterpart of `push`; the read half of the §9.1 oracle."""
+    rc, out = ssh_run(ip, f"statfile {remote_rel}", timeout=timeout)
+    if rc != 0:
+        raise SystemExit(f"statfile {remote_rel} failed: {out}")
+    size = parse_stat_size(out)
+
+    data = b""
+    if size:
+        for off in range(0, size, WINDOW):
+            n = min(WINDOW, size - off)
+            rc, out = ssh_run(ip, f"readfile {remote_rel} {off} {n}",
+                              timeout=timeout)
+            if rc != 0:
+                raise SystemExit(f"readfile {remote_rel} @{off} failed: {out}")
+            data += decode_readfile(out)
+
+    dest = local or os.path.basename(remote_rel)
+    parent = os.path.dirname(os.path.abspath(dest))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(dest, "wb") as f:
+        f.write(data)
+
+    nchunks = max(1, (size + WINDOW - 1) // WINDOW)
+    print(f"pulled {len(data)} bytes <- {remote_rel} -> {dest} "
+          f"({nchunks} chunk(s))")
+    if len(data) != size:
+        print(f"  WARNING: read-back {len(data)}B != statfile {size}B",
+              file=sys.stderr)
+    return dest
+
+
 # ---------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["discover", "wait", "run", "decmpfs",
-                                       "log", "vectors", "push"])
+                                       "log", "vectors", "push", "pull"])
     ap.add_argument("extra", nargs="*", default=[])
     ap.add_argument("--host", help="device IP (skips discovery/cache)")
     ap.add_argument("--timeout", type=float, default=8.0)
@@ -274,6 +351,10 @@ def main():
         if len(a.extra) != 2:
             raise SystemExit("usage: spby_remote.py push <local> <remote-rel>")
         push(ip, a.extra[0], a.extra[1])
+    if a.action == "pull":
+        if not a.extra:
+            raise SystemExit("usage: spby_remote.py pull <remote-rel> [local]")
+        pull(ip, a.extra[0], a.extra[1] if len(a.extra) > 1 else None)
 
 
 if __name__ == "__main__":
