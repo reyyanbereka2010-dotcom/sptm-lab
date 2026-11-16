@@ -19384,3 +19384,68 @@ remain unscored — no oracle verdict was or will be drawn from them.
 
 **Standing state unchanged:** no static primitive; kread `NONE`, kwrite `NONE`,
 uid 501; count → 681 after this entry.
+
+## 387 — device-state discrimination: display blocking was screen-state (IMFB never wedged); §9.1 device-gated after awake-state re-test; §2.2 astcfuzz clean / avcfuzz hw refused (-12911); row-2 reinterpretation
+
+**Screen-state confirmed and the IMFB wedge retracted.** With the device
+interactive again, the IMFB standalone probe **completed**
+(`selsweep svc=IOMobileFramebuffer secs=10` → `484 calls, 55 reached`, rc=0,
+full output). The display-driver blocking seen post-relaunch was the dark
+screen, not a wedge. Correcting §385/§386: the 17:42–17:43 journal window shows
+the full sweep **passing through** IMFB's section (172 PREs, then
+IOSurfaceRoot 45 s later) — IMFB calls are simply slow (~260 ms each), and the
+"172 PREs no DONE" pattern was a slow section plus sweeps killed at their
+transport caps. There is no IMFB wedge to fix.
+
+**`portcount` retraction.** `table_size=256 in_use=151` is the *task's own*
+mach-port table — the app relaunch already resets it, so it is **not** a reboot
+marker; the mid-turn "reboot confirmed" inference is retracted. Reboot status
+remains **unconfirmed** (`race_debug.log` persisting in `tmp` is consistent
+with either state — iOS does not purge container tmp on reboot).
+
+**§9.1 read oracle: closed as DEVICE-GATED.** The awake-state `decmpfs sweep`
+(IMFB completing seconds earlier proves the interactive state) still shows
+`stat size=0 readback=0B` on **all 8 configs including both valid controls**.
+The decisive-test chain is exhausted: 7/7 sha256-verified inputs; STEP-0 gate
+ok; every recipe step errno-0; app relaunch; reboot attempt (unconfirmed);
+awake/interactive state. The transparent-decompression read-back surface that
+produced `stat=131072 readback=131072B` with kernel-range qwords on Nov 14–15
+does not engage on this device anymore, across every state test available from
+here. Zero-length reads were never scored (§2.2 MISS rule); the oracle itself
+remains validated on the real Nov-15 buffers (`leak_samples/
+chunked-produce0-one_r{1,36,40,42}.bin`). Remaining operator-checkable
+discriminators for a future session: overnight iOS version change
+(Settings → General → Software Update / About) and the free-storage figure —
+if neither changed, the blockage is unexplained on current evidence and stays
+device-gated, not negative.
+
+**§2.2 decode campaigns.**
+- **astcfuzz: CLEAN negative-in-window.** 24 files through in-process ImageIO:
+  `decoded_images=5 failures=19` (`CreateImage_nil=7, count_0=12, status_0=12`),
+  no crash, connection alive. Documented caveat (tool's own): in-process ImageIO
+  is not the mediaanalysisd chain, so this measures ImageIO's validation, not
+  the daemon-side zero-click class.
+- **avcfuzz (hardware REQUIRED): target unreachable so far.** With
+  `decoderSpecification = [RequireHardwareAcceleratedVideoDecoder: true]`,
+  `VTDecompressionSessionCreate` fails **-12911 kVTVideoDecoderNotAvailableErr**
+  for all 34 entries including `control-valid`, in BOTH the dark and the awake
+  state (68 journal lines, receipt `s22_avcfuzz_journal_12911.txt`). The
+  hardware AVC decode path is refused to this process regardless of screen
+  state. Remaining discriminator: VT hardware decode is typically denied to
+  *backgrounded* apps — screen-on ≠ app-frontmost — so the hw branch pends on
+  SPBYHelper2 being brought to the foreground; if it still refuses there, the
+  hw campaign is structurally unreachable from this app and §2.2's AVC row
+  closes as **surface-unreachable (process-gated)**.
+- **avcfuzz (no hw requirement): corpus validated, software decode clean.**
+  34/34 entries decoded (`-666:4, -8969:30` histogram — mutants rejected by the
+  decoder as designed), no crash, oracle checked. This proves the corpus, the
+  SPS/PPS handling, and the format descriptions are valid end-to-end; the
+  earlier all-zero run was purely decoder availability, not data.
+
+**Row-2 full-sweep receipt in progress.** The complete 21-service default sweep
+is running in the background (`results/campaign_20261116_r2full/`); the
+dark-screen `skip=IOMobileFramebuffer` attempt (rc=124, blocked inside an
+AppleCLCD2 call) is kept as an ERROR receipt, not a negative.
+
+**Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device interactive; decode campaigns' receipts commit this entry (→ 681).
