@@ -19670,3 +19670,26 @@ sel=6 capture noted above.
 
 **Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
 Count → 681 after this entry.
+
+## 392 — Row 2 coverage complete modulo ONE call: sel=6 captured at pats=3 (mixed 0x00000000/0xe00002d5, dark screen); the kernel-pointer pattern of the display-sync selector is the sole uncaptured call — pipeline-gated, not a negative
+
+**sel=6 is now receipted at 3 of 4 patterns** (`pats=3`, dark screen, rc=0):
+`si=3 st=0 so=0 sos=0 → 0x00000000,0xe00002d5` — the display-sync selector
+**accepts** one of the zero/increment/ff patterns with success and rejects
+another with `0xe00002d5`; no leak-shaped output. Combined with the two chains'
+58/59 captures, row 2's coverage is complete except **exactly one call**:
+`sel=6 si=3 pattern 3` — the kernel-pointer-scalar variant (`KERNEL_PTR`
+fill), which **hangs the call** when the display pipeline is idle (both chain
+timeouts + two immediate post-unlock retries) and **completed during active
+display use** at 17:42. It is a hang, not a crash or a leak; the sweep budget
+cannot break a hung call, which is precisely why per-selector isolation was
+needed. The empty committed `clcd2_sel06.txt` is the timeout artifact kept as
+evidence; `clcd2_sel06_pats3.txt` is the capture.
+
+**Nothing else in row 2 — or the campaign — remains runnable from this app.**
+The final verdict of §391 stands unchanged and is now complete down to the
+call level: every §4 row verdicted, §2.2 closed, §9.1 device-gated (final),
+§9.2 clean negative-in-window, G12 closed. No static primitive; kread `NONE`,
+kwrite `NONE`, uid 501. Remaining work is rebuild-class only (G17/G18
+entitlement patch inside the binary — operator-side). Count → 681 after this
+entry.
