@@ -22,23 +22,26 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wsA_indirect as W  # noqa: E402
+import bl_callers  # noqa: E402
 
 IMAGE = os.path.join(HERE, "kernel-24A446.decompressed")
-BLCALLERS = os.path.join(HERE, "bl_callers_24A446.json")
 
 
 def parse_va(s):
     return int(s, 16) & ((1 << 64) - 1)
 
 
-def load_bl_callers(path):
-    if not os.path.exists(path):
-        return {}
-    raw = json.load(open(path))
-    out = {}
-    for k, v in raw.items():
-        out[int(k)] = [int(x) for x in v]
-    return out
+def load_bl_callers(path=None):
+    """`target_va -> [caller_va]` from the shared BL/b index.
+
+    Historically this read the cached `bl_callers_24A446.json`; that JSON is
+    absent from the tree, so the old code silently returned `{}` (0 callers for
+    every target).  Delegate to `lab/kc/bl_callers.py` (the same index
+    `copyin_dst.py` / `ipc_port_callers.py` / `ipc_port_plus0xc_trace.py` /
+    `verify_ghidra_leads.py` use), which recomputes the map from the 4-byte
+    `bl`/`b` opcodes.  `path` is accepted and ignored for call-site compatibility.
+    """
+    return bl_callers.load()
 
 
 def data_refs(img, target):
@@ -69,7 +72,7 @@ def main(argv=None):
         print(f"  containing function start {fn:#x} (offset +{target - fn:#x})")
 
     # direct bl callers
-    blc = load_bl_callers(BLCALLERS)
+    blc = load_bl_callers()
     callers = blc.get(target, [])
     print(f"\n== direct bl callers: {len(callers)} ==")
     for c in sorted(callers):
