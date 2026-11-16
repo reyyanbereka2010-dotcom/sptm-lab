@@ -263,6 +263,25 @@ Everything runs out-of-process on the phone and survives a lock/SSH drop
 (`ipclong`); results land in `~/Documents/*.log` on the device and are pulled
 with `python3 lab/spby_remote.py log N`.
 
+### 4.1 Other device-resolvable grey items (route or name the gap) — [O]
+
+The runbook above covers the G12 coverage gap. Three further grey items in
+`docs/GREY_AREAS.md` are also resolvable on a device; each is routed to its
+command below, or — where HEAD's dispatch has **none** (166 `case` tokens
+enumerated) — named as a gap that needs harness work, so the session does not
+silently skip it.
+
+| grey item | command (HEAD) | oracle / decisive read |
+|---|---|---|
+| **G1** read half — CVE-2026-113910 decmpfs chunked-zlib | `decmpfs` (then `decmpfs leak-summary`; `decmpfs repeat N`, `decmpfs groom N`, `decmpfs groom-ports N`) | a *stable* kernel-classified qword across runs (the 2026-11-07 run: **0** offsets held in ≥6/50) — re-check on a cold boot for a stable offset |
+| **G4** amfid branch (already CLOSED) | `amfid control`, then `amfid fuzz N [seed]`, `amfid load <name>`, `amfid raw <hex>` | a root-parser anomaly (non-`E*` verdict / crash) — re-confirmation only |
+| **G4** pkd branch (OPEN, unterminated) | **none** — no `pkd` dispatch in HEAD | the named decisive test (structure-aware fuzz of the `request`-type dispatch: `add`/`remove`/`bulk`/`match`/`ready`/`access`/`annotate`/`find`) is **unbuilt**; needs harness work |
+| **G7** MiPhone PF observer (inconclusive) | **none** — no observer/post-close dispatch in HEAD | instrumented post-`close` messages on the observer port during a fg/bg toggle; needs harness work |
+
+**Out of scope for a device run:** G8/G9 (DART retype inference) are host
+questions that need the two helper offsets re-derived on the **27.2** build
+(they do not resolve on 24A446, §G8/G9) — not a device test.
+
 ---
 
 ## 5. Verdict

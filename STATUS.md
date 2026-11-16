@@ -17678,3 +17678,27 @@ reproduces `matrix.json` byte-identically. Coverage **48/142**:
   `NONE`, kwrite `NONE`, uid 501. Device run still blocked. Detail:
   `results/selmap_census_24A446_2026-11-15/handlers_named_2026-11-15.md`,
   device plan §2.
+
+## 348 — `T-DEV-RUNBOOK`: the device runbook now routes (or names) every device-resolvable grey item (2026-11-15)
+
+Objective part 2 (prep), host-only, no device claim. The device plan §4 runbook
+covered the G12 coverage gap but skipped the other grey items that *also* resolve
+on a device. §4.1 now routes each to its command, or names it as a harness gap:
+
+* **G1 read half** (decmpfs CVE-2026-113910) → `decmpfs` + `decmpfs
+  leak-summary` / `groom` / `groom-ports`; oracle = a *stable* kernel-classified
+  qword (the 2026-11-07 run: 0 offsets stable across 50 runs) — re-check on a
+  cold boot.
+* **G4 amfid branch** (CLOSED) → `amfid control` / `amfid fuzz N`.
+* **G4 pkd branch** (OPEN) → **no `pkd` dispatch in HEAD**; the named
+  request-type fuzz is unbuilt → harness gap.
+* **G7 PF observer** (inconclusive) → **no observer/post-close dispatch in
+  HEAD** → harness gap.
+* G8/G9 (DART) are host questions needing the 27.2 build — not a device test.
+
+HEAD's dispatch has 166 `case` tokens; the two "none" rows are the enumeration
+result, not an assumption. Committing the doc only (no `JBApp/SSHServer.swift`
+edit — that file is dirty mid-refactor and must stay untouched).
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501. Device run still blocked (both A15 units `unavailable`).
