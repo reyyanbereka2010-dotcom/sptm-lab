@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Locate the "unsupported" @%s:%d string + dump IODARTFamily cstring context."""
+import os
+
 KC_BASE = 0xFFFFFFF007004000
 
-data = open("lab/kc/kernel.decompressed", "rb").read()
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                  "kc", "kernel-24A446.decompressed")
+data = open(KC, "rb").read()
 
 s = b'"unsupported" @%s:%d\x00'
 off = data.find(s)

@@ -6,9 +6,11 @@ entries whose targets we know (0x2935d9c, 0x2936670, ...). Entries may be
 bit-packed, so scan the whole fixups region for the known target words at
 every bit offset.
 """
+import os
 import struct
 
-KC_PATH = "lab/kc/kernel.decompressed"
+KC_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "kc", "kernel-24A446.decompressed")
 data = open(KC_PATH, "rb").read()
 print(f"kc size: {len(data):#x}")
 

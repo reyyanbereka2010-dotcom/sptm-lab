@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Dump IODARTFamily + com.apple.kernel symtab structure for debugging kc_sym."""
+import os
 import struct
 
-data = open("lab/kc/kernel.decompressed", "rb").read()
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                  "kc", "kernel-24A446.decompressed")
+data = open(KC, "rb").read()
 
 
 def u32(o):
