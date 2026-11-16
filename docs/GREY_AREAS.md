@@ -674,6 +674,27 @@ confirmation** (a write-direction oracle: pattern-fill user memory, lengths at
 the guard boundary, watch for panic/corruption) remains queued, not run (device
 blocked).
 
+**Refinement (ran 2026-11-16) [O]: per-local extent — the intra-frame-overlap
+caveat, closed as a negative.** `lab/kc/local_extent.py` supplies the size of the
+destination's **own** buffer from the zero-initialisation region that contains it
+(`bzero`/`memset` call, or the `movi v0.2d,#0`+`q0` idiom and scalar
+`xzr`/`wzr`/`strh`/`strb` zero stores, with every base resolved through
+`eval_reg`; contiguous spans merged). The zero-init region is a **lower bound**, so
+the model never misses an overrun. Result: of the **199** constant-length
+`copyin` sites, **189** have a resolvable local extent, **108** are narrower than
+the frame, and **1** exceeds its zero-init lower bound — `0xa7983f0` in
+`0xa7982ac`, a hand-verified **false positive**: the object continues past the
+zero-init with a contiguous non-zero store `str w8,[sp,#0x168]`, making the local
+`0x15c`; the two copy lengths are exactly the sub-extents `0x158` (string
+sub-buffer, NUL-terminated) and `0x15c` (whole struct), both exact fits ending at
+`sp+0x16c < safe_top sp+0x180`. **0 real intra-frame overlaps.** Iteration fixed
+four model defects (per-store vs merged spans, missing scalar/`strb`/`strh` zero
+stores, capstone `wzr`->`xzr` width, non-`sp` base registers); the candidate count
+went 38 -> 16 -> 9 -> 2 -> 1 -> 0-real. Detail:
+`results/g15_local_extent_2026-11-16/README.md`, STATUS §355. Static copy-family
+surface (G13-G16) is therefore exhausted; the dynamic write-direction oracle
+remains the queued device-side complement.
+
 ## G16 — in-kernel `memcpy`/`bzero` into a fixed stack buffer (write class) — CLOSED (negative-with-caveat) [O]
 
 **Anchor:** G15 covers *user→kernel* writes (`copyin`). G16 covers the kernel

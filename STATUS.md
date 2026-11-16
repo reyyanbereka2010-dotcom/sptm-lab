@@ -17998,5 +17998,45 @@ resolved by hand, not automatically (the `bzero` side is 99/100 constant).
 Dynamic complement (device `ksysfuzz`-style grow window) queued (device blocked).
 Detail: `results/mem_write_sweep_2026-11-16/README.md`; docs/GREY_AREAS.md G16.
 
+## 355 — `T-LOCAL-EXTENT`: the G15 intra-frame-overlap caveat closed as a negative (2026-11-16)
+
+Objective part 1, the refinement named in §353's caveat. `stack_copyin.py` bounds a
+constant-destination `copyin` against the **frame** (`safe_top`), which does not
+catch a copy that stays inside the frame but overruns a neighbouring local. This
+pass supplies the destination's **own** local size from the zero-initialisation
+region that contains it.
+
+**Tool.** `lab/kc/local_extent.py` — for each `copyin` site whose `x1` resolves to a
+single constant stack offset, the local extent is the size of the containing
+zero-init region: a `bzero`/`memset` call with a constant size, or the
+`movi v0.2d,#0` + `str/stp q0` idiom plus scalar (`str/stur xzr`/`wzr`,
+`strh`/`strb wzr`) zero stores, with every base resolved through `eval_reg` and
+contiguous spans **merged**. The zero-init region is a **lower bound** on the
+object, so the model never misses an overrun — it can only over-report.
+
+**Result.** Of the **199** constant-length constant-destination sites, **189** have
+a resolvable local extent, **108** are narrower than the frame, and **1** exceeds
+its zero-init lower bound. The single candidate — `0xa7983f0` in `0xa7982ac` — is a
+hand-verified **false positive**: the object continues past the zero-init with a
+contiguous non-zero store `str w8,[sp,#0x168]` (read back by `ldr w4,[sp,#0x168]`),
+so the local is `0x15c`; the two copy lengths are exactly the sub-extents `0x158`
+(NUL-terminated string sub-buffer, command `w8==1`) and `0x15c` (whole struct,
+command `w8==2`), both exact fits ending at `sp+0x16c < safe_top sp+0x180`.
+**0 real intra-frame overlaps.**
+
+Four model defects were found and fixed while iterating (each against a real site):
+per-store extent instead of merged spans (`0xa213d08`, `0xa3d37b0`); missing scalar
+zero stores; missing `strb`/`strh` zero stores (also excluded by the outer
+mnemonic guard, and capstone normalises `wzr`->`xzr`, so the width must come from
+the assembly text); non-`sp` base registers missed (`0xa4b5604`). Candidate count
+38 -> 16 -> 9 -> 2 -> 1 -> 0-real.
+
+**Verdict.** **G15 intra-frame-overlap caveat CLOSED as a negative.** Every
+constant-destination `copyin` with a resolvable destination extent fits its own
+local buffer. Static copy-family surface (G13-G16) is exhausted; the only
+remaining complement is the device-side write-direction oracle (queued, device
+blocked). Detail: `results/g15_local_extent_2026-11-16/README.md` (candidates in
+`candidates.json`); docs/GREY_AREAS.md G15.
+
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.

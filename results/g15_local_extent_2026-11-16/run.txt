@@ -1,0 +1,6 @@
+copyin constant-dst sites            : 225
+  with a concrete length             : 199
+  destination local size resolvable  : 189
+  local extent narrower than frame   : 108
+  len > own-local-extent (candidates): 1
+    VIOL 0xfffffff00a7983f0 func 0xfffffff00a7982ac dst_off -0x1d0 len ['0x158', '0x15c'] local 0x158 frame 0x170 style sub
