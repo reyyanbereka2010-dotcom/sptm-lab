@@ -200,7 +200,7 @@ privilege-transition bug → **CLOSED**. Decisive test = binary RE
 reachability + malformed sweep. Residual: hand audit, not exhaustive symbolic
 fuzz; the root-only `cmd=8` compact path is unreachable from uid 501.
 
-## G5 — kalloc reach in the undersized-allocation write hunt `[D]`
+## G5 — kalloc reach in the undersized-allocation write hunt — CLOSED (negative-with-caveat) [O]
 
 **Anchor:** STATUS (2026-11-02) item 104: trace reaches allocator+size for
 11/416 `copyin` sites — "inconclusive rather than negative".
