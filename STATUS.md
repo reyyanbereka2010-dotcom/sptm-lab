@@ -17946,3 +17946,49 @@ docs/GREY_AREAS.md G15.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 354 — `T-MEMWRITE`: the in-kernel `memcpy`/`bzero` stack write class is bounded — G16 resolved (2026-11-16)
+
+Objective part 1, the last untraced *write* surface. G15 covered *user→kernel*
+writes (`copyin`); G16 covers the kernel writing to its own buffers with the leaf
+helpers, where the length comes from a structure field or computed count.
+
+**Helpers [O].** `memcpy` `0xaa84d30` (**1507 callers**, `x0=dst x1=src x2=n`) and
+`memset` `0xaa84ee0` (**777**) — which is really **`bzero`**: the leaf runs
+`mov x2, x1; eor x1, x1, x1` before its zero-fill loop, so the caller passes the
+length in **x1**, not x2 (a mislabelling corrected here).
+
+**Decisive test (ran 2026-11-16) [O]: the G15 frame-bound check on both
+helpers.** `lab/kc/mem_write_sweep.py`. **108** machine-checked constant-length
+stack destinations — `memcpy` 9, `bzero` 99 — all satisfy `dst + len <= safe_top`,
+**0 violations**. Most sites do not target a fixed frame slot (1401/1507
+`memcpy`, 672/777 `bzero`: heap objects, structure fields, caller pointers). **0
+candidates.**
+
+**Five initial candidates were false positives (tool defect).** The first run
+flagged `bzero` sites like `bzero(sp+0x68, 0x1440)` into what the tool thought was
+a 0x459-byte frame. All five are the same error: the ~0x1000-byte frame is opened
+with the shifted-immediate form `sub sp, sp, #1, lsl #12` (capstone exposes
+`imm=1` + shift 12), which the sp tracker read as `-1`. Corrected, the frames are
+~0x1000-0x1500 and every copy fits (`0xa235b98` 0x1440≤0x1458, `0xa2db244`
+0x1000≤0x1008, `0xa8f6174` 0x640≤0x1010, `0xa235cc0`/`0xa235cf4` 0x1440≤0x1458).
+
+**Two shared-tool defects fixed.** In `lab/kc/stack_copyin.py`: (1) `eval_reg`
+called `sorted()` on a reaching-def set that mixed instruction addresses with the
+`("entry", reg)` tag, raising `TypeError` and silently masking **164**
+`memcpy`/`bzero` sites as "error" — now the entry tag is checked before any sort;
+(2) the shifted-immediate `sp` adjustment was folded as `.#1`, understating large
+frames by ~0xfff — now LSL is folded (`frame_map` and `_sp_step`), any other shift
+⇒ displacement unknown. After both fixes the G15 `copyin` sweep re-runs
+**byte-identically** to the committed `run.json` (the committed numbers stand).
+
+**Verdict.** **G16 CLOSED — negative-with-caveat.** No in-kernel `memcpy`/`bzero`
+stack overflow in the constant-length set. Caveat: 83 `memcpy` stack sites have a
+symbolic length not auto-bounded (the `bzero` side is nearly fully decidable,
+99/100 constant) — a follow-up would chase the length register to a guard/clamp as
+G15 did by hand. Dynamic complement (device `ksysfuzz`-style grow window) queued
+(device blocked). Detail: `results/mem_write_sweep_2026-11-16/README.md`;
+docs/GREY_AREAS.md G16.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.

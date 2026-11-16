@@ -195,6 +195,21 @@ verdicts on other sites:
    (`0xa846a9c`: len 0x100 into a 0x100 buffer). Any other `sp` write now marks
    the displacement unknown.
 
+Two further defects in the same shared tool were found later while sweeping the
+in-kernel `memcpy`/`bzero` class (G16) and are fixed here as well:
+
+7. **Mixed reaching-def sets crashed `sorted()`.** `eval_reg` sorted a set that
+   could mix instruction addresses with the `("entry", reg)` tag, raising
+   `TypeError` (masking sites as "error"); the entry tag is now checked before
+   sorting.
+8. **Shifted-immediate `sp` adjustment read as `.#1`.** `sub sp, sp, #1, lsl #12`
+   (a ~0x1000-byte frame) was folded as `-1`, understating large frames. LSL is
+   now folded in `_sp_step` and `frame_map`; any other shift ⇒ displacement
+   unknown.
+
+After fixes 7-8 the whole 420-site `copyin` sweep re-runs **byte-identically** to
+the committed `run.json` (verified with `cmp`), so the numbers in §3 stand.
+
 ## 5. Verdict
 
 **CLOSED — negative-with-caveat.**

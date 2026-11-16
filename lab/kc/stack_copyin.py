@@ -244,6 +244,14 @@ class Func:
                 and canon(ins.reg_name(ops[0].reg)) == "sp" \
                 and canon(ins.reg_name(ops[1].reg)) == "sp":
             k = ops[2].imm
+            # the compiler emits large frames as `sub sp, sp, #1, lsl #12`
+            # (capstone: imm=1 + a shift operand); fold the shift in, and refuse
+            # (unknown) rather than guess for any non-LSL shift
+            sh = getattr(ops[2], "shift", None)
+            if sh and sh.type != 0:
+                if sh.type != capstone.arm64.ARM64_SFT_LSL:
+                    return None
+                k = k << sh.value
             return d - k if m == "sub" else d + k
         mo = mem_op(ins)
         if mo is not None and mo.base and canon(ins.reg_name(mo.base)) == "sp" \
@@ -323,11 +331,14 @@ class Func:
         defs = self.rd_at(addr, reg)
         if not defs:
             return None, "undef"
+        # `defs` may mix real instruction addresses with the ("entry", reg)
+        # tag; sorting them together raises, and the entry tag means the value
+        # is unknown on that path -- so bail out before any sort.
+        if any(isinstance(d, tuple) for d in defs):
+            return None, "entry"
         vals = set()
         descs = set()
         for d in sorted(defs):
-            if isinstance(d, tuple):
-                return None, "entry"
             if d in seen:
                 return None, "cycle"
             v, why = self.eval_def(d, reg, depth, seen | {d})
@@ -427,7 +438,14 @@ def frame_map(fn):
                 and ins.operands[1].type == REG and ins.operands[2].type == IMM \
                 and canon(fn._name(ins.operands[0].reg)) == "sp" \
                 and canon(fn._name(ins.operands[1].reg)) == "sp":
-            sub = max(sub or 0, ins.operands[2].imm)
+            k = ins.operands[2].imm
+            sh = getattr(ins.operands[2], "shift", None)
+            if sh and sh.type == capstone.arm64.ARM64_SFT_LSL:
+                k = (k << sh.value) & M64
+            elif sh and sh.type != 0:
+                k = None
+            if k is not None:
+                sub = max(sub or 0, k)
     if push is not None:
         top = -push
         return top, top - (sub or 0), "push"

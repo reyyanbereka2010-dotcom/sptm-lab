@@ -674,6 +674,31 @@ confirmation** (a write-direction oracle: pattern-fill user memory, lengths at
 the guard boundary, watch for panic/corruption) remains queued, not run (device
 blocked).
 
+## G16 — in-kernel `memcpy`/`bzero` into a fixed stack buffer (write class) — CLOSED (negative-with-caveat) [O]
+
+**Anchor:** G15 covers *user→kernel* writes (`copyin`). G16 covers the kernel
+writing to its own buffers with the leaf helpers `memcpy` (`0x…aa84d30`, 1507
+callers, `x0=dst x1=src x2=n`) and `bzero` (`0x…aa84ee0`, 777 callers — the leaf
+does `mov x2,x1; eor x1,x1,x1`, so the call-site length is **x1**), where the
+length comes from a structure field or computed count rather than a user copy.
+
+**Why grey:** a constant stack destination whose length exceeds the frame is a
+kernel stack overflow reachable from a parsable input — the same class as G15 but
+without a user-copy site.
+
+**Decisive test (ran 2026-11-16) [O]: the G15 frame-bound check applied to the
+two helpers.** `lab/kc/mem_write_sweep.py`. Result: **108** machine-checked
+constant-length stack destinations (`memcpy` 9, `bzero` 99) all satisfy
+`dst + len <= safe_top` — **0 violations**. The bulk do not target fixed frame
+slots (1401/1507 `memcpy`, 672/777 `bzero`). **0 candidates.** Five initial
+`bzero` flags were **false positives** from reading the shifted-immediate frame
+`sub sp, sp, #1, lsl #12` (~0x1000) as `-1` — a tool defect now fixed (also in
+`stack_copyin.py`, which re-ran G15 **byte-identically**). Verdict: **CLOSED —
+negative-with-caveat** (caveat: 83 `memcpy` stack sites have a symbolic length not
+auto-bounded; the `bzero` side is 99/100 constant). Detail:
+`results/mem_write_sweep_2026-11-16/README.md`, STATUS §354. Device-side dynamic
+complement queued (device blocked).
+
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
 Resolved fact (not a grey item): the kernel↔user copy family has exactly

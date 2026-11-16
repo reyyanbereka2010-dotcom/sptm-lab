@@ -1,0 +1,101 @@
+# G16 — in-kernel `memcpy`/`bzero` into a fixed stack buffer (write class): static sweep (2026-11-16)
+
+Host-only. No device claim. Companion to `run.txt`, `run.json` in this directory.
+Tool: `lab/kc/mem_write_sweep.py` (frame model shared with `lab/kc/stack_copyin.py`).
+
+## 1. Question
+
+The `copyin` family (G15) covers *user→kernel* writes. Separately, the kernel
+writes to its own buffers with the leaf helpers:
+
+* `memcpy` `0x&#8203;aa84d30` — **1507 callers** — `x0=dst, x1=src, x2=n`
+* `memset` `0x&#8203;aa84ee0` — **777 callers** — actually `bzero`: the leaf does
+  `mov x2, x1; eor x1, x1, x1` before its zero-fill loop, so the caller passes the
+  length in **x1**.
+
+At such a site whose destination is a constant stack offset, can the length
+exceed the space the function owns there? This is the same stack-overflow class as
+G15, reached without a user copy — a length derived from a structure field or a
+computed count.
+
+## 2. Method
+
+Identical frame model to G15: CFG-based reaching definitions, entry-sp
+coordinates, `safe_top` = entry-sp address of the lowest callee-saved store in the
+prologue, `dst + len <= safe_top`. Destination register / length register are the
+per-helper pairs above.
+
+Deliberate bias: unknown lengths are UNDECIDED, never SAFE; a candidate is
+verified in disassembly before any claim (docs/GREY_AREAS.md).
+
+## 3. Result
+
+```
+memcpy 0xaa84d30   sites 1507
+  destination = constant stack offset                  :  92
+    constant length                                    :   9   (0 violations)
+    symbolic length                                    :  83
+  destination not a constant frame slot                : 1401
+  undecidable (function not cleanly delimited)         :  14
+
+bzero  0xaa84ee0   sites  777
+  destination = constant stack offset                  : 100
+    constant length                                    :  99   (0 violations)
+    symbolic length                                    :   1
+  destination not a constant frame slot                : 672
+  undecidable                                          :   5
+```
+
+**0 candidate overflows.** All 9 constant-length `memcpy` and all 99
+constant-length `bzero` stack destinations satisfy `dst + len <= safe_top`.
+
+### 3.1 The five initial candidates were false positives (tool defect)
+
+The first run (before the fix in §4.2) flagged five `bzero` sites where a
+constant length appeared to dwarf the frame, e.g. `bzero(sp+0x68, 0x1440)` into a
+frame the tool believed was only 0x459 bytes. All five are the same error: the
+large frame is opened with the **shifted-immediate** form `sub sp, sp, #1, lsl
+#12` (capstone exposes `imm=1` + a shift of 12), which the sp tracker read as
+`.#1`. Corrected, the frames are ~0x1000-0x1500 bytes and every copy fits:
+
+| site | length | safe_top - dst | verdict |
+|---|---|---|---|
+| `0xa235b98` | 0x1440 | 0x1458 | safe |
+| `0xa2db244` | 0x1000 | 0x1008 | safe |
+| `0xa8f6174` | 0x640  | 0x1010 | safe |
+| `0xa235cc0`, `0xa235cf4` | 0x1440 | 0x1458 | safe |
+
+## 4. Tool defects found and fixed
+
+Both live in the shared `lab/kc/stack_copyin.py`, so this fix also re-verified the
+G15 `copyin` result (re-run is **byte-identical** to the committed `run.json`):
+
+1. **Mixed reaching-def sets crashed `sorted()`.** `eval_reg` sorted a set that
+   could mix real instruction addresses with the `("entry", reg)` tag, raising
+   `TypeError` and silently masking 164 `memcpy`/`bzero` sites as "error". Fixed
+   by checking for the entry tag before sorting.
+2. **Shifted-immediate `sp` adjustment read as `.#1`.** `sub sp, sp, #1, lsl #12`
+   (a ~0x1000-byte frame) was folded as `-1`, understating the frame by ~0xfff and
+   producing the five false positives in §3.1. Fixed in both `_sp_step` and
+   `frame_map` (LSL folded; any other shift ⇒ displacement unknown).
+
+A `memset` vs `bzero` mislabelling was also corrected: the helper zeroes `x1`
+internally, so the call-site length is `x1`, not `x2`.
+
+## 5. Verdict
+
+**CLOSED — negative-with-caveat.**
+
+* 108/108 machine-checked constant-length in-kernel stack destinations (`memcpy`
+  9, `bzero` 99) satisfy `dst + len <= safe_top`.
+* The overwhelming majority of sites do not target a fixed frame slot
+  (1401/1507 `memcpy`, 672/777 `bzero`): heap objects, structure fields, or
+  caller pointers.
+
+**Caveat.** 83 `memcpy` stack sites have a symbolic length that this pass does
+not bound automatically (the `bzero` side is nearly fully decidable, 99/100
+constant). A length there that is *not* guarded by its caller would be missed; a
+follow-up would chase the length register to a guard or clamp, as G15 did by hand
+for its 26 computed-length sites. **Dynamic complement** (device-side: a
+`ksysfuzz`-style grow window watching for a panic) remains queued (device
+blocked).
