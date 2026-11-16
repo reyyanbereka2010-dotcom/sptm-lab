@@ -248,7 +248,7 @@ python3 lab/spby_remote.py run "<command>"
 |---|---|---|---|
 | 1 | `svcscan all` | whole plane | baseline: the app-openable service list; validates §3 |
 | 2 | `selsweep secs=90` | 7 exact-shape services | per-shape status codes; a non-`kIOReturn` crash/panic |
-| 3 | `ioscall` / `iospin` | IOSurfaceRoot table A | sel10/70 variable-size SOUT store (info-leak shape) |
+| 3 | `ioscall` / `iospin` | IOSurfaceRoot table A (60 rows, 0..59) | table-A **row 10** (`si:0, st:-1, so:0, sto:-1` = variable-size struct in **and** out, the info-leak shape); `iospin 10 10` reaches it |
 | 4 | `f1test` | IOSurface | compressed-plane 32-bit wrap; F1OOB (documented live: no cross-object OOB on 24A446) |
 | 5 | `scalerfuzz` | M2ScalerCSCDriver | 12-selector pins; `T-M2S-PLANES` expects *fail* (defensive clamp) |
 | 6 | `agxfuzz` + `metalfuzz` | AGXAcceleratorG14P | off-by-one bound probe |
@@ -576,3 +576,34 @@ This is evidence **toward** the G12 CLOSED branch, not the close-out:
 **Coverage: OPEN.** The decisive test is a fresh bare `svcscan all` (default cap)
 on an online device plus the `--generic` sweep (§4, §7). Standing gate unchanged:
 `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.
+
+---
+
+## 11. Runbook argument *semantics* re-validated (not just token presence) (2026-11-16) — [O]
+
+§8 checked that every token **exists**; this checks that each numeric/positional
+argument **means** what the table says — the failure class §10.1 exposed
+(`svcscan all 30` parsed `30` as the node cap). Each parser read at HEAD
+(`HEAD:JBApp/SSHServer.swift`):
+
+| runbook form | parser | meaning | verdict |
+|---|---|---|---|
+| `svcscan all` | `cap = args.compactMap{Int}.first ?? 20000` | `all` = show-all; no bare int → default cap 20000 | ✅ (the old `all 30` capped at 30, §10.1) |
+| `selsweep secs=90` | `secs=` → `Double` | 90 s budget | ✅ |
+| `iospin 10 10` | first two ints = minSel,maxSel; guard `maxSel < rows.count(60)` | table-A row 10 | ✅ (row 10 is `st/sto=-1`, the variable-SOUT shape) |
+| `ioscall` | first int = sel (default 5); `svc=`/`type=` key=val; only bare `async` is positional | sel 5 | ✅ |
+| `imfrace5 200` | `[iters] [name] [bursts] [secs]` | iters=200, name=AppleCLCD2, bursts=4, 90 s | ✅ |
+| `ipc1race 30 4` | `[secs] [threads]` | 30 s, 4 threads | ✅ |
+| `ksysfuzz all 400 0 <seed>` | `mode=maxn iters seed` | mode=all, maxn=400, iters=0 (whole-mode), seed 4th | ✅ |
+| `anefuzz` / `anecall` | no args (fixed 11-probe list) | exact-size sels 0..10 | ✅ |
+| `scalerfuzz` | no args (fixed 12-probe list) | 12 selector pins | ✅ |
+| `dirace [IT] [RD] [COUNT]` | positional | iters / rounds / count | ✅ |
+| `probe -didevice [TYPE]` | `-didevice` consumed; optional trailing type | disk-image probe | ✅ |
+
+**Result:** the `svcscan all 30` cap was the **only** numeric-argument footgun in
+§4/§4.1; every other argument parses as the table intends. One descriptive
+imprecision is fixed: row 3 said "sel10/70"; table A has **60** rows and its
+variable-SOUT row is index **10**, so the row now reads "row 10 of 60 / `iospin 10
+10`". No §4/§4.1 command or argument is now semantically stale or misleading at
+HEAD. Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite
+`NONE`, uid 501.
