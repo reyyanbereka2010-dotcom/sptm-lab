@@ -19500,3 +19500,77 @@ from this app.
 
 **Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
 In flight: the two row-2 sweeps (receipts commit on completion, → 681).
+
+## 389 — G12 coverage CLOSED (0/8 gap kexts openable on live A15); §9.1 final disposition (no overnight OTA); row-2: 19/21 sections receipted, IOMobileFramebuffer ≡ AppleCLCD2 node identity resolved
+
+**G12 coverage CLOSED (CLOSED branch).** The decisive test ran as §4 row 1:
+`svcscan all` on the live device — `1072 nodes, 306 unique classes, 20
+openable` (receipt `row01_svcscan_all.txt`, committed with the campaign).
+Close-out analysis: `results/g12_closeout_20261116.md`. Against the 8 gap kexts
+of §G12: `FairPlayIOKit`, `AppleMultitouchDevice(UserClient)`, and the
+`AppleSMC*` family are present-and-refused; `IOAudio2*`, `IOStream*`, and
+`*Actuator*` are absent from the IOService plane entirely — **0/8 openable**,
+upgrading §10's bounded MiPhone evidence to the close-out. The 20 openable
+services are each covered by existing commands (per-service table in the
+close-out). Recorded caveats, non-reversing: first-node-per-class opening
+(undercounts multi-instance classes — `H11ANEIn` is the live example: present,
+not in the 20, yet ANE campaigns run), and single-context/single-time snapshot
+(uid 501, attempts=1, one device state).
+
+**Same capture pins device identity and corroborates two other closures.**
+`AppleT8110*` class strings → the live device is the **T8110 / A15 unit**, iOS
+27.0.1. `AppleAVE2Driver` + `AppleAVD` present but not openable → the avcfuzz-hw
+−12911 closure is the user-client boundary of that wall (the hw codec drivers
+exist; their user clients are not openable to this process, in any state).
+`KDI*` / `IOHDIX*` / `IODiskImageBlockStorageDeviceInKernel` present but not
+openable → row 8's `AppleDiskImageDevice` structural block confirmed at the
+registry level.
+
+**`IOMobileFramebuffer` identity resolved — the "display pair" is one surface.**
+`reg IOMobileFramebuffer` → `class=AppleCLCD2` (with AppleCLCD2's
+DisplayPipePlane properties): AppleCLCD2 **subclasses IOMobileFramebuffer**, so
+`IOServiceMatching("IOMobileFramebuffer")` resolves to the CLCD2 node and every
+"IMFB" sweep section on this device is a second shape-table pass over the same
+user client. No separate framebuffer service exists. The §385/§387 "IMFB wedge"
+and "display services block" records compress to: **the AppleCLCD2 user client
+blocks on a dark screen** (its exact-shape table *and* the IMFB-labeled generic
+table both stall — re-confirmed this entry: standalone IMFB rc=124 with the
+screen dark), and complete when the screen is on (17:42 journal; the 15:0x-local
+standalone IMFB capture, `484 calls, 55 reached`).
+
+**Row 2: 19/21 sections receipted and complete.** The
+`skip=AppleCLCD2,IOMobileFramebuffer secs=900` run completed its full course —
+`DONE calls=24480`, rc=0, no crash, connection alive (receipt
+`row02_selsweep_skipdisplay_secs900.txt`, committed). Coverage: 5 exact-shape
+services + **all 14 generic services swept for the first time on this device**
+(resolves §388's "generics never swept"). Exercised-surface caveats carried in
+the receipt: the 12 type-2 generics reached only 3/270 shapes each
+(preflight-limited — not-exercised, never scored); `AGXAcceleratorG14P` 0/92
+reached; `AppleARMPMTempSensor` not present. Notable readouts: JPEGDriver shows
+exactly the unpatched `0xe00002bc`/`0xe00002cc` gate pattern the runbook
+predicted (corroborates row 7's structural block); KeyStore's wide sel0/sel1
+success block; H1xANE's Mach error `0xfffffecd` — no crash- or leak-shaped
+result anywhere. Remaining for row 2: the **AppleCLCD2 exact-shape section**
+(sel-blocking calls need the screen on) and the **IMFB-labeled section** (same
+node, same screen gate) — queued for a screen-on window; the dark-screen
+re-attempts left no receipts (output-at-end semantics), attempt evidence lives
+in the journal timeline.
+
+**§9.1 read oracle — FINAL disposition: DEVICE-GATED, unexplained on current
+evidence.** Operator fact recorded: iOS **27.0.1 was already installed on
+Nov 15** — no overnight OTA (Settings check). With that, every discriminator is
+exhausted: byte-identical sha256-verified inputs, STEP-0 gate passing, clean
+errnos through the recipe, app relaunch, confirmed reboot (restart), 17.6 GB
+free storage, awake/interactive and foregrounded app states, and unchanged OS
+version between the working Nov-15 runs and today's zero-engagement runs. The
+transparent-decompression read-back surface stopped engaging between Nov 14–15
+and now, with no identifiable environmental change; the blockage is not
+attributable to screen state (§387), storage pressure (§388), or an OS update
+(this entry). The oracle itself remains validated on the real Nov-15 buffers;
+zero-length reads were never scored. Not a negative result — an unreachable
+surface.
+
+**Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Open: row-2's two AppleCLCD2 sections (screen-on capture); §9.2 write oracle
+untouched. Device: 192.0.2.30, A15/T8110, iOS 27.0.1, 17.6 GB free, rebooted
+once. Count → 681 after this entry.
