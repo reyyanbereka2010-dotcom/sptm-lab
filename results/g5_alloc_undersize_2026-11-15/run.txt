@@ -1,0 +1,61 @@
+kernel           : /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
+copyin           : 0xfffffff00a3acec0
+allocators (structurally identified): 0xfffffff00a244988(x1), 0xfffffff00a24541c(x1)
+copyin call sites: 420
+
+recall (x1 traced to a structural allocator): 41/420
+classification breakdown:
+     356  x1=clobber/undef
+      41  alloc-resolved
+      12  x1=def
+      11  x1=mem
+
+size verdicts over resolved sites:
+      26  unknown
+      13  no-size
+       2  converge
+
+resolvable sites (alloc identity, alloc size expr, copy len expr):
+   copyin 0xfffffff00a2ffe5c  func 0xfffffff00a2ffdc4  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a35cab4  func 0xfffffff00a35c7f4  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a411924  func 0xfffffff00a4118b0  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a421130  func 0xfffffff00a421024  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a426824  func 0xfffffff00a42672c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a44828c  func 0xfffffff00a448164  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a4495a0  func 0xfffffff00a4492e4  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a4606d4  func 0xfffffff00a4605a4  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a485518  func 0xfffffff00a4852bc  alloc 0xfffffff00a244988  alloc_size=[(('expr', 'mem')<<2) / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a4b7710  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a4b7804  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a4b794c  func 0xfffffff00a4b748c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a501968  func 0xfffffff00a5018c4  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a503b58  func 0xfffffff00a503ab8  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a5040cc  func 0xfffffff00a504024  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a530788  func 0xfffffff00a5305d8  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a530b70  func 0xfffffff00a5309ec  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a53b664  func 0xfffffff00a53b5d8  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a569538  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a569704  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a56984c  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a56ae84  func 0xfffffff00a568100  alloc 0xfffffff00a24541c  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a5c9c0c  func 0xfffffff00a5c9914  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a6a3724  func 0xfffffff00a6a3368  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a73214c  func 0xfffffff00a7320c8  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a7322a4  func 0xfffffff00a7320c8  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a76024c  func 0xfffffff00a760190  alloc 0xfffffff00a244988  alloc_size=[(('expr', 'mem')+1) / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a764308  func 0xfffffff00a7641c4  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a766b38  func 0xfffffff00a766aac  alloc 0xfffffff00a244988  alloc_size=[(('expr', 'mem')+1) / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a7730bc  func 0xfffffff00a772fa4  alloc 0xfffffff00a244988  alloc_size=[(('expr', '?')+816) / None]  copy_len=[(('expr', '?')+816) / None]  -> unknown
+   copyin 0xfffffff00a77312c  func 0xfffffff00a772fa4  alloc 0xfffffff00a244988  alloc_size=[(('expr', '?')+816) / None]  copy_len=[(('expr', '?')+816) / None]  -> unknown
+   copyin 0xfffffff00a778c1c  func 0xfffffff00a778ba0  alloc 0xfffffff00a244988  alloc_size=[a1*1+0 / None]  copy_len=[a1*1+0 / None]  -> converge
+   copyin 0xfffffff00a791c58  func 0xfffffff00a791ba0  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a792808  func 0xfffffff00a792758  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a7929b8  func 0xfffffff00a792884  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a7929cc  func 0xfffffff00a792884  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> no-size
+   copyin 0xfffffff00a792b44  func 0xfffffff00a792a2c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a792b58  func 0xfffffff00a792a2c  alloc 0xfffffff00a244988  alloc_size=[mem / None]  copy_len=[mem / None]  -> unknown
+   copyin 0xfffffff00a7ce44c  func 0xfffffff00a7ce39c  alloc 0xfffffff00a244988  alloc_size=[a3*1+0 / None]  copy_len=[a3*1+0 / None]  -> converge
+   copyin 0xfffffff00a7d21f4  func 0xfffffff00a7d2070  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> unknown
+   copyin 0xfffffff00a833b4c  func 0xfffffff00a8338d8  alloc 0xfffffff00a244988  alloc_size=[? / None]  copy_len=[? / None]  -> unknown
+
+SUSPECT sites (copy length not provably <= alloc size): 0

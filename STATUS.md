@@ -17516,3 +17516,58 @@ openable. The HID/haptics/SMC maps are expected non-app-openable.
 * **Blocked on operator:** device access (both units `unavailable`) to execute
   the §4 runbook; the missing WIP sources (`DnnotifyRace` et al.) to complete
   the working-tree harness.
+
+## 345 — `T-KALLOC-STRUCT`: the allocator is identified without symbols, and the undersized-alloc `copyin` hunt closes negative-with-caveat — G5 resolved (2026-11-15)
+
+Objective part 1 ("kern rw statically"). Host-only; no device claim. This is
+the last host-side lead with a real corruption shape (item 104). Tool:
+`lab/kc/alloc_undersize.py`; detail: `results/g5_alloc_undersize_2026-11-15/`;
+`docs/GREY_AREAS.md` G5.
+
+### 345.1 The allocator is identified structurally [O]
+
+The 24A446 core kernel is stripped (`LC_SYMTAB nsyms = 0`), so the allocator
+was located by its **own anchor strings** rather than by name (the KDK route is
+refuted — arm64e iOS core has 0 function symbols, §337). The key was the
+`ADRP` decode: the 21-bit immediate must be `<< 12` **and** sign-extended
+(signed page offset, ±4 GiB). Getting either wrong yields **0** references, as
+the first pass did. With both fixed, 42 anchors resolve to 105 real code refs:
+`"kalloc.c"` → `0x…a24490c` etc., `"zalloc"` → `0x…a2b3e50`,
+`"kalloc_type_view(%s)…"` → `0x…aa6e200`.
+
+The function owning the `kalloc.c` refs computes the **zone** from a size
+(`sub w11,w10,#1; clz; lsr; …; umaddl x19,w9,#0xc0,zone_array`) and calls the
+zone core `0x…a2b6a18` (pops `freelist[count-1]`; elem size at `zone+0x34`; 312
+callers). So:
+
+* **`0x…a244988` = `kalloc_type_impl`** — `(x0=kalloc_type_view*/zone, x1=size,
+  x2=flags) -> x0`; **1059** callers. Sibling **`0x…a24541c`** (same shape, 678
+  callers).
+
+Item 104's verdict that these were "pointer-returning helpers"
+(`add x0,x0,#0xe68`) was **wrong**: it mistook the zone-selection `csel` inside
+them for the whole body.
+
+### 345.2 The undersized-alloc `copyin` trace, rerun with real identities [O]
+
+`copyin = 0x…a3acec0`, 420 call sites (416 `bl` + 4 `b`). Forward-tainting x1
+(the destination) with symbolic sizes gives **41/420** recall (item 104:
+11/416). Size verdicts over the 41: **2 converge, 0 SUSPECT/OVERFLOW**, 26
+unknown, 13 no-size. Both decidable sites are confirmed by disassembly and are
+exact: alloc size == copy length == the *same* register (`x19`; `x3`), and the
+second also carries a `brk #0x5519` bounds guard. The 356 unresolved sites are
+a real property, not a tracker failure (sampled: x1 from `ldr`/computed
+pointer, x2 a computed length — the common `copyin(<user src>, <buf>, len)`
+shape).
+
+### 345.3 Verdict
+
+* **No undersized-alloc → `copyin` write primitive. G5 CLOSED
+  negative-with-caveat.** The caveat is the **9.8% recall**: the negative is
+  *sampled* (everything this pass could decide converges), not a proof over all
+  420 sites. This is the pre-written CLOSED branch of G5 ("resolvable sites
+  confirm convergence; record the low-recall limit").
+* **Standing gate unchanged:** `target proof: CLOSED`, kread `NONE`, kwrite
+  `NONE`, uid 501. With G5 resolved, no **static** host lead with a real
+  corruption shape remains; the open work is device-side (G12 close-out
+  `svcscan all 30`, then the §4 runbook) and blocked on device access.

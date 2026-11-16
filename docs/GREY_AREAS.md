@@ -210,19 +210,29 @@ fuzz; the root-only `cmd=8` compact path is unreachable from uid 501.
 | **OPEN** — KDK symbol table resolves `kalloc_type`/`kheap_alloc` | full-census rerun possible | either the first true alloc/copy mismatch or a genuine CLOSED |
 | **CLOSED** — resolvable sites confirm convergence | hunt closes as negative-with-caveat | record the low-recall limit in the audit trail |
 
-**Decisive test:** rerun `/tmp/kovf.py` trace with a KDK-supplied symbol
-table instead of the offline symbol table.
-**Status today (2026-11-15) — decisive test unbuildable as written [O].** The
-KDK 27.0.1 (`26A434`) was obtained and mined: its core kernels that carry `t`/`T`
-symbols are **x86_64** (`kernel` 19,187; `kernel.development` 29,197), and its
-arm64e SoC cores (`kernel.release.t8142`, `kernel.development.t8142`, `…t8112`)
-carry **0** function symbols (data only). A macOS-core → iOS-`com.apple.kernel`
-mnemonic transfer matched **0** functions against both symbol-rich cores, so
-`kalloc_type`/`kheap_alloc` cannot be resolved on the arm64e iOS kernel this way.
-The OPEN branch ("a KDK symbol table resolves `kalloc_type`") is **refuted**; the
-hunt stays grey with a **re-scoped** decisive test: identify the allocator
-structurally (its `kalloc_type_view` / `zarray` metadata) rather than by symbol
-name. Detail: `results/kdk_kext_symbols_2026-11-15.md` §6, STATUS §337.
+**Decisive test (original, refuted 2026-11-15):** rerun the trace with a
+KDK-supplied symbol table instead of the offline table. The KDK 27.0.1
+(`26A434`) core kernels that carry `t`/`T` symbols are **x86_64**; its arm64e
+SoC cores carry **0** function symbols, and a macOS↔iOS mnemonic transfer
+matched **0** functions. OPEN is **refuted**; detail:
+`results/kdk_kext_symbols_2026-11-15.md` §6, STATUS §337.
+
+**Re-scoped decisive test (ran 2026-11-15) [O]: identify the allocator
+*structurally*, then rerun the undersized-alloc `copyin` trace.**
+`lab/kc/alloc_undersize.py` locates the allocator by its own anchor strings
+(the `ADRP` decode must `<<12` **and** sign-extend the immediate — either miss
+yields 0 refs), yielding `0x…a244988` (`kalloc_type_impl`; `x1` = size) and its
+sibling `0x…a24541c`, both calling the zone core `0x…a2b6a18`. The trace now
+reaches allocator+size for **41/420** sites (item 104: 11/416); of those, the
+**2** that are decidable purely symbolically **converge exactly** (alloc size ==
+copy length, same register; one site also carries a `brk` bounds guard), **0**
+show `copy_len > alloc_size`, and the other 39 lose the size to `ldr`/opaque.
+The unresolved 356 are a real property, not a tracker failure (sampled: x1 from
+`ldr`/computed pointer, x2 a computed length — the common
+`copyin(<user src>, <pre-existing buf>, len)` shape). Result:
+**CLOSED — negative-with-caveat.** Residual: recall is 9.8%, so the negative is
+*sampled*, not a proof over all 420 sites. Detail:
+`results/g5_alloc_undersize_2026-11-15/README.md`, STATUS §345.
 
 ## G6 — §144 NECP opt-0x1120 function reachability — RESOLVED [O]
 
