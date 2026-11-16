@@ -864,6 +864,51 @@ Caveat: the vtable/C++ symbol table is stale here, so the C++ identity of the
 offset, not a proof about a named method. Detail:
 `results/mig_scalar_dispatch_2026-11-16.md`, STATUS §373.
 
+## G19 — `ApplePPMUserClient` external-method surface (F2 sel[30] 9984-byte out / F3 sel[24] 39912-byte in) — CLOSED (unreachable-with-caveat) [O]
+
+**Anchor:** the two residual leads in
+`docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` (F2, F3) — an
+`IOExternalMethodDispatch2022` surface whose handler delegates a large
+kernel-written output buffer / parses a large user input, with no pre-zeroing /
+no static size validation observed in the wrapper. Distinct entry class from G17
+(property path) and G18 (MIG scalar): it goes through the `externalMethod`
+selector-map dispatch, not `io_connect_set_properties` or the MIG routines.
+
+**Why grey:** F2 was an `[I]` info-leak candidate (9984-byte `structureOutput`
+filled by an unknown delegate, no zeroing observed); F3 an `[I]`
+overflow/over-read candidate (39912-byte `structureInput` passed to an unknown
+delegate). Both sat between OPEN and CLOSED — neither proven reachable nor
+proven absent.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — an app (uid 501) can open `ApplePPMCPMS` (or obtain the entitlement) | the large delegate-handled buffers are reachable | first real static lead; re-opens the G1 elevator |
+| **CLOSED** — no uid-501 path instantiates `ApplePPMUserClient` | both leads are unreachable | G1 stays CLOSED; lead retracted |
+
+**Decisive test (ran 2026-11-16) [O]: does any app-reachable path instantiate
+`ApplePPMUserClient`?** Two `[O]` gates: (1) the class declares a **required
+entitlement** — the pair `{"com.apple.private.ppm.superclient" @0x…767c075,
+"com.apple.private.ppm.client" @0x…767c097}` stored at `[metaclass+0x100]`
+(flag `0xa` at `[mc+0xe8]`) by the `ApplePPMUserClient` metaclass thunks
+(`MetaClass::alloc` `0x…8fff440`; ctor thunks `0x…8fff2d0`/`0x…8fff320`/`0x…8fff444`;
+class ctor `0x…8fff280` calls the `OSMetaClass` ctor `0x…9035458` with name
+`"ApplePPMUserClient"`, instance size `0x110`), and `ApplePPMUserClient::initWithTask`
+(`0x…9000f5c`) returns false unless the gate `[0x…7eafee8]+0x560` (→ `0x…a9c16f4`,
+an `IOUserClient` vtable thunk forwarding to `this->vtable[+0x558]`) holds; and
+(2) the provider `com.apple.driver.ApplePPMCPMS` is **not** in `OPENABLE_KEXTS`
+(`lab/kc/openable_audit.py`), the on-device `ioscensus` uid-501 openable classes.
+**No app-reachable instantiation → both leads unreachable.** Verdict: **CLOSED —
+unreachable-with-caveat.** Caveats: (1) the entitlement→gate linkage is `[I]`
+(the string declaration and the gate are each `[O]`, but the `+0x560` kernel
+virtual is unnamed and generic); (2) the delegate object `UC+0xe0` is set in
+`start` (`0x…9001044`) from a stub-veneered **imported** call (`0x…90355f8`), not a
+statically-named kernel class. **Decisive device test (gap):** from the app,
+`IOServiceGetMatchingService("ApplePPMCPMS")` → `IOServiceOpen`; expect *no match* /
+`kIOReturnNotPermitted`; if a handle is obtained, call sel[30] and byte-count the
+output. No command path exists in HEAD for the entitlement variant (the harness
+dispatch is in the forbidden dirty `JBApp/SSHServer.swift`). Detail:
+`docs/VULN_SCAN_24A446_IOUSERCLIENTS.md` F2/F3, STATUS §376.
+
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
 Resolved fact (not a grey item): the kernel↔user copy family has exactly

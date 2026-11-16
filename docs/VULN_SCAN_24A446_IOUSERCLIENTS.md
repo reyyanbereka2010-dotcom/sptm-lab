@@ -78,6 +78,29 @@ Confirmed via method string at `0xfffffff0073dd78b` [O]:
 
 ## Finding F2 — ApplePPMUserClient: 9984-byte output delegation without pre-zeroing
 
+> **CLOSED 2026-11-16 — unreachable-with-caveat `[O]`.** Owner is
+> `com.apple.driver.ApplePPMCPMS`; that kext is **not** in the on-device
+> app-openable set (`lab/kc/openable_audit.py::OPENABLE_KEXTS`, the uid-501
+> `ioscensus` openable classes), and the client class declares a **required
+> entitlement**, so no app (uid 501) path instantiates `ApplePPMUserClient` and
+> sel[30] / sel[24] are unreachable. Evidence: the entitlement pair
+> `{"com.apple.private.ppm.superclient" @0x…767c075, "com.apple.private.ppm.client"
+> @0x…767c097}` is stored at `[metaclass+0x100]` with flag `0xa` at `[mc+0xe8]` by
+> the `ApplePPMUserClient` metaclass thunks (`MetaClass::alloc` `0x…8fff440`; ctor
+> thunks `0x…8fff2d0`/`0x…8fff320`/`0x…8fff444`; class ctor `0x…8fff280` calls the
+> `OSMetaClass` ctor `0x…9035458` with name `"ApplePPMUserClient"`, instance size
+> `0x110`); `ApplePPMUserClient::initWithTask` (`0x…9000f5c`) then refuses to
+> initialize unless the gate `[0x…7eafee8]+0x560` (→ `0x…a9c16f4`, an `IOUserClient`
+> vtable thunk forwarding to `this->vtable[+0x558]`) returns true, else it logs and
+> returns false. **Decisive device test:** `IOServiceGetMatchingService("ApplePPMCPMS")`
+> → `IOServiceOpen` from the app; expect *no match* / `kIOReturnNotPermitted`; if a
+> handle is somehow obtained, call sel[30] and byte-count the output. Caveat: the
+> entitlement→gate linkage is `[I]` (the string declaration and the gate are each
+> `[O]`, but the `+0x560` kernel virtual is unnamed/generic), and the delegate
+> (`UC+0xe0`, set in `start` `0x…9001044` from a stub-veneered imported call
+> `0x…90355f8`) is not a statically-named kernel class. Registry:
+> `docs/GREY_AREAS.md` G19, STATUS §376.
+
 **Class [O]:** `ApplePPMUserClient`  
 Confirmed via strings `"ApplePPMUserClient"` and `"com.apple.private.ppm.client"` at `0xfffffff00767c0b4` [O].
 
@@ -113,13 +136,24 @@ Key entries:
 (a) whether IOKit's `dispatchExternalMethod` layer zeroes the output struct allocation before dispatch — not confirmed [I], and  
 (b) whether the delegate's vtable+0x650 fn fully initializes all 9984 bytes — requires delegate class identity, which is runtime-set at `UC+0xe0` and not statically traceable.
 
-**Delegate class:** unknown [I]; set via `UC+0xe0` at runtime. The vtable+0x608 fn used by sel[24] implements the same delegation pattern to vtable+0x608 of the same delegate.
+**Delegate class [O]:** set via `UC+0xe0` in `ApplePPMUserClient::start`
+(`0x…9001044`) from a stub-veneered **imported** call (`0x…90355f8`) — an object
+handed in from outside the kernelcache `__text`, not a statically-named kernel
+class. The vtable+0x608 fn used by sel[24] implements the same delegation
+pattern to vtable+0x608 of the same delegate.
 
-**Gate:** entitlement `com.apple.private.ppm.client` required [O].
+**Gate:** a **required entitlement** on the class — `com.apple.private.ppm.client`
+(+ `com.apple.private.ppm.superclient`), declared on the metaclass (see closure
+above). Not app-reachable: `com.apple.driver.ApplePPMCPMS` ∉ `OPENABLE_KEXTS`.
 
 ---
 
 ## Finding F3 — ApplePPMUserClient sel[24]: 39912-byte input, delegation to unknown handler
+
+> **CLOSED 2026-11-16 — unreachable-with-caveat `[O]`.** Same gate as F2: the
+> class is gated by `com.apple.private.ppm.client` on `com.apple.driver.ApplePPMCPMS`,
+> which is **not** app-openable (see the F2 closure / `docs/GREY_AREAS.md` G19), so
+> sel[24] is unreachable from uid 501. No separate branch.
 
 **Sel[24] [O]:** fn at vtable+0x608 → `0xfffffff00900214c`.  
 Passes the **39912-byte user-supplied input struct** as-is to `delegate_obj->vtable+0x608(delegate, input_ptr)` via PAC-authenticated indirect call. No static struct-size or field-count validation observed in the wrapper fn [O].
@@ -161,15 +195,15 @@ Confirmed via string `'IOWatchdogUserClient'` at `0xfffffff00716e86f` in PRELINK
 | Finding | Evidence strength | Entitlement | Priority |
 |---------|------------------|-------------|----------|
 | F1: DIDevice sel[6] 3160-byte copy | **CLOSED 2026-11-07** — entitlement `com.apple.diskimages.io-uc` + service absent on device; index internal (`record_count<9`) | `com.apple.diskimages.io-uc` | **Closed** |
-| F2: PPM sel[30] 9984-byte output delegation | Moderate [I] — no pre-zeroing observed | `com.apple.private.ppm.client` | Medium |
-| F3: PPM sel[24] 39912-byte input | Weak [I] — delegate unknown | `com.apple.private.ppm.client` | Low — needs delegate class |
+| F2: PPM sel[30] 9984-byte output delegation | **CLOSED 2026-11-16** — required entitlement + `ApplePPMCPMS` not app-openable | `com.apple.private.ppm.client` (+ `.superclient`) | **Closed** |
+| F3: PPM sel[24] 39912-byte input | **CLOSED 2026-11-16** — same gate as F2 | `com.apple.private.ppm.client` | **Closed** |
 | F4: IOWatchdog sel[2] | Closed — defensive null-term | — | Closed |
 
 **Device-side follow-ups (require device online):**
 1. Add `probe -didevice` mode to test DIDeviceIOUserClient reachability from app container (uid 501)
 2. If reachable: call sel[6] with `args->structureOutputSize = 0xc58`, read back 3160 bytes, grep for non-zero values in expected-padding regions
-3. For PPM: determine if `com.apple.private.ppm.client` can be provisioned via SPBY Helper entitlement injection (stage C dependency)
+3. For PPM (the **OPEN** branch of G19): determine whether `com.apple.private.ppm.client` can be provisioned via SPBY Helper entitlement injection (stage C dependency); if so, sel[30]/sel[24] become reachable and re-open the leads
 
 **Static follow-up:**
-- Identify delegate class for ApplePPMUserClient `UC+0xe0`: search for `initWithTask` / `start` fns in the 0x8fff000–0x9000000 range that set `+0xe0`
+- ~~Identify delegate class for ApplePPMUserClient `UC+0xe0`~~ — **resolved 2026-11-16**: set in `start` (`0x…9001044`) from stub-veneered **imported** call (`0x…90355f8`); not a statically-named kernel class (F2 closure)
 - Determine if `0x8787a48` (DIDevice copy fn) is `memmove` / `copyout_user` to verify the dst is userspace
