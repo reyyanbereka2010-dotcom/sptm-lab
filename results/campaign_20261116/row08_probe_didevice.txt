@@ -1,0 +1,4 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+probe -didevice: svc=0x0 (0=no AppleDiskImageDevice instance present on this device)
+  → DIDeviceIOUserClient unreachable (no disk image mounted)
+  → to test: mount a disk image first, then re-run probe -didevice

@@ -138,6 +138,60 @@ def test_plan_json_dumps_and_returns_without_device():
         DC.run_via_spby = orig_run
 
 
+def test_classify_banner_marker_is_not_a_hit():
+    # 2026-11-16 campaign row 4: "PoC F1OOB" in the tool banner read as OOB.
+    v = DC.classify("f1test — IOSurface compressed-plane 32-bit wrap (PoC F1OOB)\n"
+                    "verdict: wrap ACCEPTED, ctrlw rejected (yes)\n", 0, "status")
+    assert v["verdict"] == "CLEAN", v
+
+
+def test_classify_survived_line_is_not_a_panic():
+    # row 10: "survived (no panic this window)" read as PANIC.
+    v = DC.classify("imfrace5: 200 round(s)\n"
+                    "  sel15 kr histogram: 0xe00002bc=1600\n"
+                    "  uid=501 — survived (no panic this window)\n", 0, "race")
+    assert v["verdict"] == "CLEAN", v
+
+
+def test_classify_note_and_help_lines_are_not_markers():
+    # row 11/13: "note: a hit is a panic/brk" and the ksysfuzz help line.
+    v1 = DC.classify("ipc1race — entry-table grow race → request-table OOB index\n"
+                     "  target A/24A446 oracle: panic PC in 0xfffffff00a214000\n"
+                     "  survived=yes  (no kernel abort observed this run)\n"
+                     "  note: a hit is a panic/brk, not a userspace kr. After reboot run\n"
+                     "        `portcount` for the IPC table state and capture the panic log\n"
+                     "        from the device console (the in-process state is gone).\n", 0, "race")
+    v2 = DC.classify("ksysfuzz started mode=all\n"
+                     "  after a panic reboot the culprit batch is in "
+                     ".../ksysfuzz_journal.bin.prev\n", 0, "fuzz")
+    assert v1["verdict"] == "CLEAN", v1
+    assert v2["verdict"] == "CLEAN", v2
+
+
+def test_classify_zero_counters_are_not_hits_nonzero_are():
+    # row 13 status: "oob=0 weak_overrun=0 userfault=0" read as overrun HIT.
+    assert DC.classify("  oob=0 weak_overrun=0 userfault=0 slow_calls=0\n",
+                       0, "fuzz")["verdict"] == "CLEAN"
+    v = DC.classify("  oob=3 weak_overrun=0 userfault=0\n", 0, "fuzz")
+    assert v["verdict"] == "HIT", v
+    # weak_overrun>N is also a hit even though \boverrun\b cannot match it
+    v = DC.classify("  oob=0 weak_overrun=2 userfault=0\n", 0, "fuzz")
+    assert v["verdict"] == "HIT", v
+
+
+def test_classify_word_boundary_real_hits_still_fire():
+    assert DC.classify("ksysfuzz: OOB at fd 7 len 4096\n", 0,
+                       "fuzz")["verdict"] == "HIT"
+    assert DC.classify("panic(cpu 2 caller 0x...): Kernel trap\n", 0,
+                       "race")["verdict"] == "PANIC"
+
+
+def test_spby_run_argv_forwards_timeout():
+    argv = DC.spby_run_argv("selsweep secs=90", 300, host="192.0.2.30")
+    assert "--timeout" in argv and argv[argv.index("--timeout") + 1] == "300", argv
+    assert "--host" in argv and argv[argv.index("--host") + 1] == "192.0.2.30", argv
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0

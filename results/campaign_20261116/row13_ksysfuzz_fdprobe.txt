@@ -1,0 +1,16 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ksysfuzz fdprobe: 13 descriptors
+ioctl descriptors: 13
+  fd=19  sock:inet:stream
+  fd=22  sock:inet:dgram
+  fd=23  sock:inet6:stream
+  fd=24  sock:inet6:dgram
+  fd=25  sock:unix:stream
+  fd=26  sock:unix:dgram
+  fd=27  sock:route:raw
+  fd=28  sock:system:ctl
+  fd=29  /dev/null
+  fd=30  /dev/zero
+  fd=31  /dev/random
+  fd=32  /dev/urandom
+  fd=33  /dev/aes_0

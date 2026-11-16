@@ -106,16 +106,40 @@ PLAN = [
               "byte-count the output."),
 ]
 
-# markers that mean the row's oracle fired
+# markers that mean the row's oracle fired.  Matching is PER LINE with word
+# boundaries, and lines that assert ABSENCE are never marker lines -- the
+# 2026-11-16 campaign (results/campaign_20261116) produced four false
+# HIT/PANIC verdicts from banner/help text: "PoC F1OOB" (tool banner),
+# "survived (no panic this window)", "note: a hit is a panic/brk", "after a
+# panic reboot ...", and "weak_overrun=0".  Receipts stay the source of truth;
+# classify() is triage.
 HIT_MARKERS = (
-    "OOB", "overrun", "OUT-OF-BOUNDS", "out-of-bounds", "HIT", "hit:",
-    "LEAK", "leak:", "corrupt", "CORRUPT", "non-zero byte count",
+    "OOB", "OUT-OF-BOUNDS", "out-of-bounds", "HIT", "LEAK",
+    "corrupt", "CORRUPT", "non-zero byte count",
     "overflow", "OVERFLOW", "underflow",
 )
+# word-boundary regexes for the bare-word markers ("F1OOB" must NOT match
+# \bOOB\b; "weak_overrun" must NOT match \boverrun\b)
+HIT_PATTERNS = tuple(re.compile(r"\b" + re.escape(m) + r"\b")
+                     for m in HIT_MARKERS)
+# substring markers that word boundaries would break ("hit:" etc.)
+HIT_SUBSTR = ("hit:", "leak:")
+# ksysfuzz counters: a hit is a NONZERO count; "=0" states absence
+COUNTER_RE = re.compile(r"\b(oob|weak_overrun|userfault)=(\d+)\b")
+
 PANIC_MARKERS = (
-    "panic", "Panic", "PANIC", "kernel trap", "Debugger", "double fault",
+    "panic", "kernel trap", "Debugger", "double fault",
     "Attempting to fault",
 )
+PANIC_PATTERNS = (re.compile(r"\bpanic\b", re.IGNORECASE),) + tuple(
+    re.compile(re.escape(m)) for m in PANIC_MARKERS[1:])
+# a line that asserts the absence of a panic/abort — or is a tool banner /
+# help note that merely DESCRIBES the oracle — is not a marker line.  The
+# 2026-11-16 receipts hit both shapes: "ipc1race — … request-table OOB index"
+# (banner describing the technique) and "  note: a hit is a panic/brk".
+NEGATIVE_LINE = re.compile(
+    r"no panic|no kernel abort|survived|after a panic reboot"
+    r"|^\s*note:|^\s*[A-Za-z0-9_]+\s*—|oracle:")
 # A short/blank reply while the device was up is a strong panic/reboot signal,
 # but it is also what a dropped Wi-Fi link looks like, so it is reported as a
 # candidate that needs a reconnect, never as a confirmed hit.
@@ -144,32 +168,59 @@ def classify(output, rc=0, oracle="status"):
     HIT beats PANIC beats DROP beats ERROR beats CLEAN (a panic caused by the
     oracle's input is a hit -- but a *pure* panic with no hit marker still means
     the row did something the kernel could not survive).
+
+    Matching is per line: word-boundary patterns for bare-word markers,
+    substring for "hit:"/"leak:", nonzero counters for ksysfuzz's
+    oob=/weak_overrun=/userfault= readouts, and lines asserting absence
+    (NEGATIVE_LINE) are never marker lines.
     """
-    text = output or ""
     reasons = []
+    hit_lines, panic_lines = [], []
+    note_indent = None          # a `note:` line's block continues while deeper-indented
 
-    hits = [m for m in HIT_MARKERS if m in text]
-    if hits:
-        reasons.append("hit markers: " + ", ".join(sorted(set(hits))))
+    for line in (output or "").splitlines():
+        if note_indent is not None:
+            if not line.strip():
+                note_indent = None
+                continue
+            if len(line) - len(line.lstrip()) > note_indent:
+                continue                       # still inside the note block
+            note_indent = None                 # dedented: ordinary line again
+        if NEGATIVE_LINE.search(line):
+            m = re.match(r"(\s*)note:", line)
+            if m:
+                note_indent = len(m.group(1))
+            continue
+        if any(p.search(line) for p in HIT_PATTERNS) \
+                or any(s in line for s in HIT_SUBSTR):
+            hit_lines.append(line.strip())
+        else:
+            for m in COUNTER_RE.finditer(line):
+                if int(m.group(2)) != 0:
+                    hit_lines.append(line.strip())
+                    break
+        if any(p.search(line) for p in PANIC_PATTERNS):
+            panic_lines.append(line.strip())
 
-    panics = [m for m in PANIC_MARKERS if m in text]
-    if panics:
-        reasons.append("panic markers: " + ", ".join(sorted(set(panics))))
-
-    drops = [m for m in DROP_MARKERS if m in text]
+    drops = [m for m in DROP_MARKERS if any(m in l for l
+                                            in (output or "").splitlines())]
+    if hit_lines:
+        reasons.append("hit lines: " + " | ".join(hit_lines[:3]))
+    if panic_lines:
+        reasons.append("panic lines: " + " | ".join(panic_lines[:3]))
     if drops:
         reasons.append("transport drop: " + ", ".join(sorted(set(drops))))
 
-    if hits:
+    if hit_lines:
         v = "HIT"
-    elif panics:
+    elif panic_lines:
         v = "PANIC"
     elif drops:
         v = "DROP-CANDIDATE"
     elif rc != 0:
         v = "ERROR"
         reasons.append(f"exit code {rc}")
-    elif not text.strip():
+    elif not (output or "").strip():
         # rc==0 but empty: for a short probe this is suspicious, not a hit.
         v = "DT-CANDIDATE"
         reasons.append("empty output (device up?)")
@@ -196,12 +247,22 @@ def verdict_summary(verdicts):
 
 # ------------------------------------------------------------------ I/O
 
-def run_via_spby(command, timeout, host=None, extra=()):
-    """Run one device command through lab/spby_remote.py run. Returns (rc, out)."""
-    argv = [sys.executable, SPBY, "run", command]
+def spby_run_argv(command, timeout, host=None, extra=()):
+    """The argv run_via_spby executes.  `timeout` MUST be forwarded: without it
+    spby_remote's own ssh cap is max(--timeout,120) and every row whose device
+    command runs longer than 120 s loses its output to a transport timeout
+    (row 2 of campaign_20261116: selsweep secs=90 died at 120 s while the row
+    budget was 300 s)."""
+    argv = [sys.executable, SPBY, "run", command, "--timeout", str(timeout)]
     if host:
         argv += ["--host", host]
     argv += list(extra)
+    return argv
+
+
+def run_via_spby(command, timeout, host=None, extra=()):
+    """Run one device command through lab/spby_remote.py run. Returns (rc, out)."""
+    argv = spby_run_argv(command, timeout, host=host, extra=extra)
     try:
         p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
         return p.returncode, (p.stdout or "") + (p.stderr or "")

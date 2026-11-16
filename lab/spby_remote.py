@@ -266,13 +266,17 @@ def parse_stat_size(out):
 
 def decode_readfile(out_text):
     """Decode one `readfile` reply to bytes.  The device writes a bare base64
-    line (no prefix); an error reply starts with `readfile:` or `usage:`.  Pure
-    so it is regression-tested without a device."""
+    line (no prefix); an error reply starts with `readfile:` or `usage:`.  The
+    built-in interpreter prefixes the reply with its banner
+    ("[spby] /bin/sh unavailable ...") — skipped, it is not data.  Pure so it
+    is regression-tested without a device."""
     line = ""
     for cand in (out_text or "").splitlines():
-        if cand.strip():
-            line = cand.strip()
-            break
+        cand = cand.strip()
+        if not cand or cand.startswith("[spby]"):
+            continue
+        line = cand
+        break
     if line.startswith("readfile:") or line.startswith("usage:"):
         raise ValueError(line)
     try:

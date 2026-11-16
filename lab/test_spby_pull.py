@@ -51,6 +51,11 @@ def test_decode_readfile_roundtrip():
     assert SR.decode_readfile(b64 + "\n") == payload
     # leading blank lines are skipped, first non-empty line is the data
     assert SR.decode_readfile("\n\n" + b64 + "\n") == payload
+    # P7: the built-in interpreter banner (Unicode em-dash included) prefixes
+    # every real reply on-device; it is not data
+    banner = "[spby] /bin/sh unavailable (posix_spawn EPERM) \u2014 built-in interpreter active"
+    assert SR.decode_readfile(banner + "\n" + b64 + "\n") == payload
+    assert SR.decode_readfile(banner + "\n\n" + b64 + "\n") == payload
 
 
 def test_decode_readfile_raises_on_error_lines():

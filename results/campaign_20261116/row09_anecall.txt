@@ -1,0 +1,3 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+anecall: H1xANELoadBalancer type 4 sel 5 shape si=1 st=0x828 so=1 sos=0 scalar0=0 uid=501
+  baseline(fill=0x00) -> 0xe00002f0

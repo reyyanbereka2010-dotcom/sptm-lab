@@ -1,0 +1,10 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ksysfuzz status
+  running=0 mode=all seq=26844
+  current: phase=8 number=54(ioctl) pattern=13727
+  calls=26844 ok=2255 err=24589 budget_left=-1/0
+  errno: EFAULT=2036 EINVAL=2508 ENOSYS=223 EPERM=5274 EBADF=1131 EACCES=2 other=13415
+  oob=0 weak_overrun=0 userfault=0 slow_calls=0
+  watch: pokes=48 armed_seen=1
+  journal=/var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/ksysfuzz_journal.bin
+  hits=/var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/ksysfuzz_journal.bin.hits
