@@ -57,34 +57,64 @@ Result:
 ```
 copyin call sites                          : 420
 recall (x1 -> structural allocator)        : 41/420   (item 104: 11/416)
-classification:  356 x1=clobber/undef | 41 alloc-resolved | 12 x1=def | 11 x1=mem
-size verdicts over the 41 resolved sites   : 26 unknown | 13 no-size | 2 converge
+classification:  357 x1=clobber/undef | 41 alloc-resolved | 11 x1=def | 11 x1=mem
+size verdicts over the 41 resolved sites   : 19 converge | 20 unknown | 2 no-size
 SUSPECT (copy_len not provably <= alloc)   : 0
 ```
 
-**The 2 fully-decidable sites converge exactly**, and both are confirmed by
-disassembly:
+**19 of the 41 resolved sites are decidable and every one converges** — in each,
+the allocator's size argument and the `copyin` length are the *same* register
+(alloc size == copy len), so the copy can never exceed the allocation. Six were
+re-checked in disassembly and all hold:
 
-* `copyin 0x…a778c1c` (func `0x…a778ba0`): `x19 = x1`; `mov x1,x19` (alloc
-  size) then `mov x2,x19` (copy len) — **alloc size == copy len == x19**.
-* `copyin 0x…a7ce44c` (func `0x…a7ce39c`): `mov x1,x3` (alloc size); `mov
-  x24,x3`; `mov x2,x24` (copy len) — **alloc size == copy len == x3**, and the
-  site additionally carries a hard bounds guard (`subs x8,x21,x19; ccmp x2,x8,
-  #2,hs; b.ls …; brk #0x5519`) that traps if `x2 > buffer_remaining`.
+| `copyin` site | alloc size | copy len | identical register |
+|---|---|---|---|
+| `0x…a421130` | `mov x1,x19` | `mov x2,x19` | `x19` |
+| `0x…a778c1c` | `mov x1,x19` | `mov x2,x19` | `x19` |
+| `0x…a791c58` | `mov x1,x27` | `mov x2,x27` | `x27` |
+| `0x…a4606d4` | `lsl w24,w22,#3; mov x1,x24` | `mov x2,x24` | `x24` |
+| `0x…a4495a0` | `lsl w20,w22,#2; mov x1,x20` | `mov x2,x20` | `x20` |
+| `0x…a7730bc` | `mov x1,x2` | `mov x20,x2; mov x2,x20` | `x2` |
 
-The 39 remaining resolved sites resolve the allocator but lose the size
-expression to memory (`ldr`) or an opaque op; the 356 `clobber/undef` sites are
+Two sites are notable: `0x…a778c1c` and `0x…a7ce44c` (the earlier session's
+pair) both carry a hard bounds guard as well (`subs x8,x21,x19; ccmp x2,x8,#2,hs;
+b.ls …; brk #0x5519`) that traps if `x2 > buffer_remaining`.
+
+The remaining 22 resolved sites lose the size either to memory (`ldr`) on one
+side only, or to an op the model treats as opaque (`unknown`), or give the
+allocator no symbolic size at all (`no-size`); the 357 `clobber/undef` sites are
 **not** a tracker failure — sampling them shows x1 set from `ldr [sp]` /
 `ldr [x27]` / a computed pointer and x2 a computed length (`sub w2,w22,w26`),
 i.e. the common shape `copyin(<user src>, <pre-existing buf>, len)`, not a
 fresh allocation.
 
+### 2.1 Why the equality test is sound [O]
+
+The verdict hinges on `alloc_size_sym == copy_len_sym`. That is only trusted
+after two fixes (2026-11-15) that first made the earlier pass *under*-decide and
+would otherwise make this pass *over*-decide:
+
+* **w/x aliasing.** `w21` and `x21` are the same register; the tracker treated
+  them as distinct, hiding `csel w24,…; mov w21,w24; mov x1,x21; mov x2,x21`.
+  Registers are now canonicalised (`canon()`), and `csel`/`neg`/`mvn` are
+  modelled. This is what lifts decidable sites from 2 to 19.
+* **site-unique opaque values.** Any value the model cannot track is now tagged
+  with the *instruction address that produced it* (`('mem',addr)`,
+  `('undef',addr)`, and `@addr` in composite `expr` strings). Two symbols are
+  equal only when they are the same tracked value, never merely two loads from
+  the same address — so a reload or a rewrite breaks the identity instead of
+  faking a converge. (Before this fix the equality check scored 34 converge, 12
+  of them spurious: two unrelated `('expr','mem')` loads looked identical.)
+
 ## 3. Honest limit
 
-The decisive test ran to completion, but recall is **41/420 (9.8%)** and only
-**2/420** are decidable purely symbolically. The negative is therefore a
-*sampled* one: among everything this pass could decide, no `copy_len > alloc_size`
-appeared. It is not a proof that the full 420 are safe. Per `docs/GREY_AREAS.md`
-G5 this is the pre-written **CLOSED-with-caveat** outcome ("resolvable sites
-confirm convergence; record the low-recall limit"). No uid-0, no kernel
-read/write primitive. Standing verdict unchanged.
+The decisive test ran to completion. Recall is **41/420 (9.8%)** — a property of
+the kernel, not the tracker (most `copyin` callers write into a pre-existing
+buffer, so x1 has no allocator provenance at all). Of those 41, **19 are now
+decidable and every one converges** (alloc size == copy length, same register);
+**0** show `copy_len > alloc_size`. The negative is still a *sampled* one — it is
+not a proof over all 420 sites — but the sample that this pass can decide is
+larger and the deciding rule is now sound. Per `docs/GREY_AREAS.md` G5 this is
+the pre-written **CLOSED-with-caveat** outcome ("resolvable sites confirm
+convergence; record the low-recall limit"). No uid-0, no kernel read/write
+primitive. Standing verdict unchanged.

@@ -146,6 +146,24 @@ def va_of_region(regions, va):
     return None, None, None
 
 
+def canon(reg):
+    """Canonicalise an AArch64 register name to its 64-bit form.
+
+    `w21` and `x21` are the same physical register; treating them as distinct
+    (as an earlier pass did) silently loses `csel w24, …; mov w21, w24;
+    mov x1, x21` — a tripwire for the very size-vs-length identity we compare.
+    """
+    if reg in ("wsp",):
+        return "sp"
+    if reg in ("wzr",):
+        return "xzr"
+    if reg == "fp":
+        return "x29"
+    if len(reg) >= 2 and reg[0] == "w" and reg[1:].isdigit():
+        return "x" + reg[1:]
+    return reg
+
+
 def taint_function(data, regions, fstart, fend, copyin_va):
     """Forward taint from fstart; return the taint of x1 and x2 at copyin_va."""
     fo = v2f(regions, fstart)
@@ -158,7 +176,6 @@ def taint_function(data, regions, fstart, fend, copyin_va):
     T, S, C = {}, {}, {}
     for i in range(8):
         S[f"x{i}"] = ("aff", f"a{i}", 1, 0)
-        S[f"w{i}"] = ("aff", f"a{i}", 1, 0)
 
     def wr(rd, rs):
         T[rd] = T.get(rs)
@@ -185,13 +202,13 @@ def taint_function(data, regions, fstart, fend, copyin_va):
             if tgt in ALLOCATORS:
                 sr = ALLOCATORS[tgt]
                 T["x0"] = ("alloc", tgt, S.get(sr), C.get(sr), ins.address)
-                S["x0"] = ("expr", f"alloc{tgt:#x}")
+                S["x0"] = ("expr", f"alloc{tgt:#x}@{ins.address:#x}")
                 C.pop("x0", None)
             else:
                 for i in range(19):
                     T.pop(f"x{i}", None); S.pop(f"x{i}", None); C.pop(f"x{i}", None)
                 T["x0"] = ("callret", tgt, ins.address)
-                S["x0"] = ("expr", f"ret{tgt:#x}")
+                S["x0"] = ("expr", f"ret{tgt:#x}@{ins.address:#x}")
             continue
         # ---- writes to first operand ----------------------------------------
         if not ops:
@@ -199,7 +216,8 @@ def taint_function(data, regions, fstart, fend, copyin_va):
         o0 = ops[0]
         if o0.type != capstone.arm64.ARM64_OP_REG:
             continue
-        rd = ins.reg_name(o0.reg)
+        raw_rd = ins.reg_name(o0.reg)
+        rd = canon(raw_rd)
         if m in _READONLY_FIRST:
             continue
         if m in ("movz", "movn"):
@@ -207,7 +225,7 @@ def taint_function(data, regions, fstart, fend, copyin_va):
                 v = ops[1].imm
                 sh = ops[3].imm if (len(ops) >= 4 and ops[3].type == capstone.arm64.ARM64_OP_IMM) else 0
                 if m == "movn":
-                    v = (~v) & (0xFFFFFFFF if rd.startswith("w") else 0xFFFFFFFFFFFFFFFF)
+                    v = (~v) & (0xFFFFFFFF if raw_rd.startswith("w") else 0xFFFFFFFFFFFFFFFF)
                 C[rd] = (v << sh) & 0xFFFFFFFFFFFFFFFF
                 T[rd] = ("imm", C[rd]); S[rd] = ("imm", C[rd])
                 continue
@@ -219,7 +237,7 @@ def taint_function(data, regions, fstart, fend, copyin_va):
                 continue
         if m in ("mov", "orr", "and", "lsl", "lsr", "asr", "uxth", "uxtw", "sxtw"):
             if len(ops) >= 2 and ops[1].type == capstone.arm64.ARM64_OP_REG:
-                rs = ins.reg_name(ops[1].reg)
+                rs = canon(ins.reg_name(ops[1].reg))
                 if m in ("lsl", "lsr", "asr") and len(ops) >= 3 and ops[2].type == capstone.arm64.ARM64_OP_IMM:
                     sv = S.get(rs)
                     if sv and sv[0] == "aff" and m == "lsl":
@@ -227,9 +245,9 @@ def taint_function(data, regions, fstart, fend, copyin_va):
                     elif sv and sv[0] == "aff" and m in ("lsr", "asr"):
                         S[rd] = ("aff", sv[1], max(1, sv[2] >> ops[2].imm), sv[3] >> ops[2].imm)
                     else:
-                        S[rd] = ("expr", f"({sv}<<{ops[2].imm})" if sv else "?")
+                        S[rd] = ("expr", f"({sv}<<{ops[2].imm})") if sv else ("undef", ins.address)
                 elif m == "and" and len(ops) >= 3 and ops[2].type == capstone.arm64.ARM64_OP_IMM:
-                    S[rd] = ("expr", f"({S.get(rs)}&{ops[2].imm:#x})")
+                    S[rd] = ("expr", f"({S.get(rs)}&{ops[2].imm:#x})@{ins.address:#x}")
                 else:
                     S[rd] = S.get(rs)
                 T[rd] = T.get(rs)
@@ -240,7 +258,7 @@ def taint_function(data, regions, fstart, fend, copyin_va):
                 continue
         if m in ("add", "sub") and len(ops) >= 3:
             if ops[1].type == capstone.arm64.ARM64_OP_REG and ops[2].type == capstone.arm64.ARM64_OP_IMM:
-                rs = ins.reg_name(ops[1].reg); imm = ops[2].imm if m == "add" else -ops[2].imm
+                rs = canon(ins.reg_name(ops[1].reg)); imm = ops[2].imm if m == "add" else -ops[2].imm
                 sv = S.get(rs)
                 if rs in C:
                     C[rd] = (C[rs] + imm) & 0xFFFFFFFFFFFFFFFF
@@ -249,16 +267,54 @@ def taint_function(data, regions, fstart, fend, copyin_va):
                     S[rd] = ("aff", sv[1], sv[2], sv[3] + imm)
                     T[rd] = T.get(rs); C.pop(rd, None)
                 else:
-                    S[rd] = ("expr", f"({sv}{imm:+d})" if sv else "?")
+                    S[rd] = ("expr", f"({sv}{imm:+d})") if sv else ("undef", ins.address)
                     T[rd] = T.get(rs); C.pop(rd, None)
                 continue
             if ops[1].type == capstone.arm64.ARM64_OP_REG and ops[2].type == capstone.arm64.ARM64_OP_REG:
-                r1, r2 = ins.reg_name(ops[1].reg), ins.reg_name(ops[2].reg)
-                S[rd] = ("expr", f"({S.get(r1)}+{S.get(r2)})")
+                r1, r2 = canon(ins.reg_name(ops[1].reg)), canon(ins.reg_name(ops[2].reg))
+                S[rd] = ("expr", f"({S.get(r1)}+{S.get(r2)})@{ins.address:#x}")
                 T[rd] = T.get(r1); C.pop(rd, None)
                 continue
+        if m in ("csel", "csinc", "csinv", "csneg") and len(ops) >= 3:
+            # Conditional select.  If both sources agree, the result is that
+            # value; otherwise it is one of two — keep the arm most likely to
+            # carry the size (prefer a symbolic 'aff' over a bare constant).
+            s1 = S.get(canon(ins.reg_name(ops[1].reg))) if ops[1].type == capstone.arm64.ARM64_OP_REG else None
+            s2 = S.get(canon(ins.reg_name(ops[2].reg))) if ops[2].type == capstone.arm64.ARM64_OP_REG else None
+            if s1 is not None and s1 == s2:
+                S[rd] = s1
+            elif s1 and s1[0] == "aff" and (s2 is None or s2[0] != "aff"):
+                S[rd] = s1
+            elif s2 and s2[0] == "aff" and (s1 is None or s1[0] != "aff"):
+                S[rd] = s2
+            elif s1 is not None and s2 is not None and s1[0] == "imm" and s2[0] == "imm":
+                S[rd] = ("imm", max(s1[1], s2[1]))
+                C[rd] = S[rd][1]
+            else:
+                S[rd] = ("expr", f"csel({s1},{s2})@{ins.address:#x}")
+            T[rd] = None; C.pop(rd, None)
+            continue
+        if m == "neg" and len(ops) >= 2 and ops[1].type == capstone.arm64.ARM64_OP_REG:
+            rs = canon(ins.reg_name(ops[1].reg))
+            sv = S.get(rs)
+            if rs in C:
+                C[rd] = (-C[rs]) & 0xFFFFFFFFFFFFFFFF
+                T[rd] = ("imm", C[rd]); S[rd] = ("imm", C[rd])
+            elif sv and sv[0] == "aff":
+                S[rd] = ("aff", sv[1], -sv[2], -sv[3]); T[rd] = None; C.pop(rd, None)
+            else:
+                S[rd] = ("expr", f"neg({sv})"); T[rd] = None; C.pop(rd, None)
+            continue
+        if m == "mvn" and len(ops) >= 2 and ops[1].type == capstone.arm64.ARM64_OP_REG:
+            rs = canon(ins.reg_name(ops[1].reg))
+            if rs in C:
+                C[rd] = (~C[rs]) & 0xFFFFFFFFFFFFFFFF
+                T[rd] = ("imm", C[rd]); S[rd] = ("imm", C[rd])
+            else:
+                S[rd] = ("expr", f"mvn({S.get(rs)})"); T[rd] = None; C.pop(rd, None)
+            continue
         if m in ("mul", "madd", "umaddl") and len(ops) >= 3:
-            r1, r2 = ins.reg_name(ops[1].reg), ins.reg_name(ops[2].reg)
+            r1, r2 = canon(ins.reg_name(ops[1].reg)), canon(ins.reg_name(ops[2].reg))
             v1, v2 = C.get(r1), C.get(r2)
             s1, s2 = S.get(r1), S.get(r2)
             if v1 is not None and s2 and s2[0] == "aff":
@@ -266,13 +322,13 @@ def taint_function(data, regions, fstart, fend, copyin_va):
             elif v2 is not None and s1 and s1[0] == "aff":
                 S[rd] = ("aff", s1[1], s1[2] * v2, s1[3] * v2)
             else:
-                S[rd] = ("expr", f"({s1}*{s2})")
+                S[rd] = ("expr", f"({s1}*{s2})@{ins.address:#x}")
             T[rd] = None; C.pop(rd, None)
             continue
         if m.startswith("ldr") or m.startswith("ldp") or m.startswith("ldur"):
-            T[rd] = ("mem", ins.address); S[rd] = ("expr", "mem"); C.pop(rd, None)
+            T[rd] = ("mem", ins.address); S[rd] = ("mem", ins.address); C.pop(rd, None)
             continue
-        T[rd] = ("def", ins.address); S[rd] = ("expr", "?"); C.pop(rd, None)
+        T[rd] = ("def", ins.address); S[rd] = ("undef", ins.address); C.pop(rd, None)
     return None
 
 
@@ -285,6 +341,10 @@ def _srep(s):
             return hex(s[1])
         if s[0] == "aff":
             return f"{s[1]}*{s[2]}{s[3]:+d}"
+        if s[0] == "mem":
+            return f"mem@{s[1]:#x}"
+        if s[0] == "undef":
+            return f"?@{s[1]:#x}"
         return str(s[1])
     return str(s)
 
@@ -293,6 +353,10 @@ def size_compare(asz, lsz, ac, lc):
     """Classify (alloc size, copy len). Returns a short verdict string."""
     if asz is None:
         return "no-size"
+    # Identical expressions are always equal — the strongest possible
+    # convergence (alloc size == copy length, literally the same register/value).
+    if lsz is not None and asz == lsz:
+        return "converge"
     if ac is not None and lc is not None:
         return "converge" if lc <= ac else "OVERFLOW"
     if isinstance(asz, tuple) and isinstance(lsz, tuple):

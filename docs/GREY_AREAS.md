@@ -224,12 +224,15 @@ matched **0** functions. OPEN is **refuted**; detail:
 yields 0 refs), yielding `0x…a244988` (`kalloc_type_impl`; `x1` = size) and its
 sibling `0x…a24541c`, both calling the zone core `0x…a2b6a18`. The trace now
 reaches allocator+size for **41/420** sites (item 104: 11/416); of those, the
-**2** that are decidable purely symbolically **converge exactly** (alloc size ==
-copy length, same register; one site also carries a `brk` bounds guard), **0**
-show `copy_len > alloc_size`, and the other 39 lose the size to `ldr`/opaque.
-The unresolved 356 are a real property, not a tracker failure (sampled: x1 from
-`ldr`/computed pointer, x2 a computed length — the common
-`copyin(<user src>, <pre-existing buf>, len)` shape). Result:
+**19** that are decidable converge exactly (alloc size == copy length, same
+register; one earlier pair also carries a `brk` bounds guard), **0** show
+`copy_len > alloc_size`, and the other 22 lose the size to `ldr`/opaque.
+Decidability (2 → 19) rose from canonicalising `wN`≡`xN` and modelling
+`csel`/`neg`/`mvn`; soundness is kept by tagging every untracked value with its
+producing instruction address, so two symbols are equal only when they are the
+same tracked value. The unresolved 357 are a real property, not a tracker
+failure (sampled: x1 from `ldr`/computed pointer, x2 a computed length — the
+common `copyin(<user src>, <pre-existing buf>, len)` shape). Result:
 **CLOSED — negative-with-caveat.** Residual: recall is 9.8%, so the negative is
 *sampled*, not a proof over all 420 sites. Detail:
 `results/g5_alloc_undersize_2026-11-15/README.md`, STATUS §345.

@@ -17552,21 +17552,29 @@ them for the whole body.
 
 `copyin = 0x…a3acec0`, 420 call sites (416 `bl` + 4 `b`). Forward-tainting x1
 (the destination) with symbolic sizes gives **41/420** recall (item 104:
-11/416). Size verdicts over the 41: **2 converge, 0 SUSPECT/OVERFLOW**, 26
-unknown, 13 no-size. Both decidable sites are confirmed by disassembly and are
-exact: alloc size == copy length == the *same* register (`x19`; `x3`), and the
-second also carries a `brk #0x5519` bounds guard. The 356 unresolved sites are
-a real property, not a tracker failure (sampled: x1 from `ldr`/computed
-pointer, x2 a computed length — the common `copyin(<user src>, <buf>, len)`
-shape).
+11/416). Size verdicts over the 41: **19 converge, 0 SUSPECT/OVERFLOW**, 20
+unknown, 2 no-size. Every decidable site converges exactly: alloc size == copy
+length == the *same* register. Six were re-checked in disassembly and all hold
+(`x19`, `x19`, `x27`, `x24`, `x20`, `x2`); one earlier pair also carries a
+`brk #0x5519` bounds guard.
+
+The jump from 2 to 19 decidable sites came from two tracker fixes, and the
+second is what keeps it **sound**: registers are canonicalised (`w21`≡`x21`)
+and `csel`/`neg`/`mvn` modelled; and every value the model cannot track is now
+tagged with the instruction address that produced it, so two symbols compare
+equal only when they are the *same* tracked value — not merely two loads from
+the same address. (Without the second fix the equality test scored 34 converge,
+12 of them spurious.) The 357 unresolved sites are a real property, not a
+tracker failure (sampled: x1 from `ldr`/computed pointer, x2 a computed length —
+the common `copyin(<user src>, <buf>, len)` shape).
 
 ### 345.3 Verdict
 
 * **No undersized-alloc → `copyin` write primitive. G5 CLOSED
   negative-with-caveat.** The caveat is the **9.8% recall**: the negative is
-  *sampled* (everything this pass could decide converges), not a proof over all
-  420 sites. This is the pre-written CLOSED branch of G5 ("resolvable sites
-  confirm convergence; record the low-recall limit").
+  *sampled* (all 19 decidable sites converge), not a proof over all 420 sites.
+  This is the pre-written CLOSED branch of G5 ("resolvable sites confirm
+  convergence; record the low-recall limit").
 * **Standing gate unchanged:** `target proof: CLOSED`, kread `NONE`, kwrite
   `NONE`, uid 501. With G5 resolved, no **static** host lead with a real
   corruption shape remains; the open work is device-side (G12 close-out
