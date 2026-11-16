@@ -360,3 +360,53 @@ start, else [I] — see the inventory's §6 caveat.)
 coverage count stays **6/14 covered, 8/14 gaps** until the device run executes §4.
 Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
+
+---
+
+## 7. Gap close-out is one verified-safe step (2026-11-16) — [O]
+
+Dry-run of the §3 close-out (output to a temp path; harness untouched),
+`gen_svc_sweep.py <kctriage.json> /tmp/out.swift --generic` for all six gap
+classes, confirms two things a device session needs before it regenerates in anger:
+
+* **The regeneration preserves the wired table.** `gen_svc_sweep.py` rebuilds the
+  whole file from the module constants `CLASS2KEXTS` + `NO_TABLE`, so passing only
+  `--generic` cannot drop an existing service. Verified: the 5 non-empty
+  exact-shape services survive (`AppleCLCD2`, `AppleJPEGDriver`,
+  `H1xANELoadBalancer`, `IOMobileFramebuffer`, `IOSurfaceRoot`; `AGXAcceleratorG14P`
+  and `AppleM2ScalerCSCDriver` are in `CLASS2KEXTS` but emit **0** shapes — they
+  carry no `kctriage` tables, see §3), and the generic list is the 14 base
+  `NO_TABLE` services **+** the 6 gap classes = **20**.
+* **Apply from a HEAD-based scratch tree, not the canonical working tree.** The
+  wiring target `JBApp/SvcSweepTable.swift` is **deleted** in the canonical
+  working tree (it is one of the frozen dirty paths). Regenerate + build in the
+  same isolated fashion `lab/kc/verify_app_build.sh` uses:
+
+  ```sh
+  # (device already ran `svcscan all 30` -> svcscan.txt)
+  mkdir -p /tmp/gapapply/src && cd /tmp/gapapply/src
+  git -C /path/to/sptm-lab archive HEAD JBApp project.yml SPBYHelper.xcodeproj | tar -x
+  sed -i '' 's/^private func c_proc_pidinfo/func c_proc_pidinfo/' JBApp/SSHServer.swift
+  python3 /path/to/sptm-lab/lab/kc/gen_svc_sweep.py \
+      /path/to/sptm-lab/results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json \
+      JBApp/SvcSweepTable.swift --svcscan svcscan.txt \
+      --generic FairPlayIOKit --generic IOAudio2Family --generic IOStreamFamily \
+      --generic AppleMultitouchDriver --generic AppleActuatorDriver --generic AppleSMC
+  xcodegen generate --spec project.yml
+  xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper -sdk iphoneos \
+      -configuration Release CODE_SIGNING_ALLOWED=NO build
+  # then install VTDraw.app and run `selsweep` per §4
+  ```
+
+  Wire only the classes `--svcscan` reports **openable** that are still un-wired
+  (§3: `AppleMultitouchDriver`/`AppleActuatorDriver`/`AppleSMC` are expected to be
+  *non*-app-openable; if `svcscan` confirms, those maps correctly stay host-only
+  and their `--generic` flags are simply not passed).
+
+The `--generic` grid (sels 0..9 × scalar/struct size ladder) is a *probe*, not an
+exact-shape reproduction — the selector-map family validates sizes inside the
+handler (§3), so a hit is a non-`kIOReturn`/crash, not a shape-match.
+
+Still device-gated: openability (`svcscan all 30`), and the actual gap sweep.
+Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+uid 501.
