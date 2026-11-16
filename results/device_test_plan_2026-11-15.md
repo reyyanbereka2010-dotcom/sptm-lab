@@ -224,14 +224,23 @@ exact-shape treatment does not apply; such a service must be **probed** with a
 size ladder instead. `gen_svc_sweep.py` now supports this directly:
 
 ```bash
-# run svcscan on device first, then:
-python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+# run svcscan on device first, then (write to a SCRATCH path, not the working
+# tree — JBApp/SvcSweepTable.swift is deleted in the dirty set and must stay
+# untouched; diff the generated file against HEAD before committing it):
+OUT=/tmp/SvcSweepTable.swift
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> $OUT \
     --svcscan svcscan.txt                       # show openable vs wired
-python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> $OUT \
     --generic <ServiceClass>                     # probe grid (selector-map family)
-python3 lab/kc/gen_svc_sweep.py <kctriage.json> JBApp/SvcSweepTable.swift \
+python3 lab/kc/gen_svc_sweep.py <kctriage.json> $OUT \
     --add <ServiceClass>=<kext.name>             # exact shapes (classic tables only)
+git show HEAD:JBApp/SvcSweepTable.swift | diff - $OUT   # what changed
 ```
+
+The generator regenerates the whole table from `CLASS2KEXTS` + the `kctriage`
+inventory, so a scratch `$OUT` is self-contained; copying it back to
+`JBApp/SvcSweepTable.swift` is a separate, deliberate step (and would touch a
+currently-deleted path, so it is left out of the device-time close-out).
 
 ---
 
