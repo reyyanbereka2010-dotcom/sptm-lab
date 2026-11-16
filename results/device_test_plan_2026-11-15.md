@@ -508,6 +508,32 @@ and a named verdict: **STABLE-DISCLOSURE** (kernel qword at a fixed offset acros
 runs → re-readable kernel value), **UNSTABLE-DISCLOSURE** (kernel qwords move →
 heap/stack leak), **UNINITIALISED-NO-POINTER**, or **CLEAN**.
 
+**Prerequisite — the vectors must be generated and pushed first.** `decmpfs
+repeat` reads `Documents/decmpfs_vectors/manifest.json`; with none present it
+logs `no vectors in Documents/decmpfs_vectors — push blobs from host first`
+(`JBApp/DecmpfsSweep.swift` `loadVectors`, HEAD line 561) and writes **nothing**.
+The on-disk `results/decmpfs_vectors/` is a partial review copy (`decmpfs.hex` +
+`original.sha256` only), so the host must regenerate and push. The generator's
+source is committed at `HEAD:results/kernel_read/tools/decmpfs_gen.py` (the
+`lab/decmpfs_gen.py` path in older notes is stale) and is **deleted in the dirty
+working tree** — extract it, with its `decmpfs_sweep.py` sibling, to scratch:
+
+```sh
+T=/tmp/decmpfs-tools; mkdir -p $T
+git show HEAD:results/kernel_read/tools/decmpfs_gen.py   > $T/decmpfs_gen.py
+git show HEAD:results/kernel_read/tools/decmpfs_sweep.py > $T/decmpfs_sweep.py
+( cd $T && python3 decmpfs_gen.py gen --out /tmp/decmpfs_vectors )   # manifest.json + per-config blobs
+for f in decmpfs.hex rfork.bin original.bin original.sha256; do
+  python3 lab/spby_remote.py push /tmp/decmpfs_vectors/chunked-produce0-one/$f \
+      decmpfs_vectors/chunked-produce0-one/$f
+done
+```
+
+(Verified: the HEAD generator emits `manifest.json` + 8 configs, each with
+`decmpfs.hex`/`original.bin`/`original.sha256` and — for chunked configs —
+`rfork.bin`; `chunked-produce0-one` is the primary hostile trigger. Push **all**
+hostile configs the oracle should score, not just one.)
+
 Procedure (uses the decmpfs read-back surface, which the G1 read-half already
 exercises):
 
