@@ -44,6 +44,7 @@ Usage:
 import argparse
 import bisect
 import capstone
+import ctypes
 import json
 import os
 import struct
@@ -58,6 +59,39 @@ BASE = 0xFFFF_FFF0_0700_4000
 M = 0xFFFFFFFFFFFFFFFF
 # candidate field offsets inside an entry (handler can be anywhere in the entry)
 FIELD_OFFS = (0x00, 0x08, 0x10, 0x18, 0x20, 0x28, 0x30, 0x38)
+
+
+def _demangler():
+    """Best-effort Itanium demangler via libc++abi; None if unavailable."""
+    for path in ("/usr/lib/libc++abi.dylib", "libc++abi.dylib"):
+        try:
+            lib = ctypes.CDLL(path)
+            if hasattr(lib, "__cxa_demangle"):
+                return lib
+        except OSError:
+            continue
+    return None
+
+
+_LIBABI = _demangler()
+
+
+def demangle(mangled):
+    """Return a human C++ name for an Itanium-mangled symbol, else the input."""
+    if not _LIBABI or not mangled:
+        return mangled
+    fn = _LIBABI.__cxa_demangle
+    fn.restype = ctypes.c_void_p
+    fn.argtypes = [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_void_p,
+                   ctypes.POINTER(ctypes.c_int)]
+    st = ctypes.c_int(0)
+    p = fn(mangled.encode(), None, None, ctypes.byref(st))
+    if st.value != 0 or not p:
+        return mangled
+    try:
+        return ctypes.string_at(p).decode("utf-8", "replace")
+    finally:
+        ctypes.CDLL(None).free(ctypes.c_void_p(p))
 
 
 def imm_of(ins, n=1):
@@ -457,15 +491,21 @@ def main():
                     help="dispatcher-driven mode: decode the table of every "
                          "function named getTargetAndMethodForIndex/"
                          "getTargetAndTrapForIndex (no idiom recall limit)")
+    ap.add_argument("--symbols", default=None,
+                    help="a {va:name} JSON to name handlers with (overrides the "
+                         "auto-loaded <kernel>.symbols.plus.json)")
     a = ap.parse_args()
 
     d = open(a.kernel, "rb").read()
     syms = {}
-    for p in (a.kernel + ".symbols.plus.json",
-              os.path.realpath(a.kernel) + ".symbols.plus.json"):
-        if os.path.exists(p):
-            syms = {int(k): v for k, v in json.load(open(p)).items()}
-            break
+    if a.symbols and os.path.exists(a.symbols):
+        syms = {int(k): v for k, v in json.load(open(a.symbols)).items()}
+    else:
+        for p in (a.kernel + ".symbols.plus.json",
+                  os.path.realpath(a.kernel) + ".symbols.plus.json"):
+            if os.path.exists(p):
+                syms = {int(k): v for k, v in json.load(open(p)).items()}
+                break
     sym_addrs = sorted(syms)
 
     def near_name(va):
@@ -604,7 +644,9 @@ def main():
                              "ptr_slots": c.get("ptr_slots"),
                              "kext": c["kext"], "kind": c["kind"],
                              "dispatcher": c["dispatcher"],
-                             "handlers": [f"{h:#x}" for h in c["handlers"]]}
+                             "handlers": [f"{h:#x}" for h in c["handlers"]],
+                             "handler_names": [demangle(syms[h]) if h in syms
+                                               else None for h in c["handlers"]]}
                             for c in cands],
                    "per_kext": {k: len(v) for k, v in per.items()},
                    "novel": [f"{c['base']:#x}" for c in novel]},

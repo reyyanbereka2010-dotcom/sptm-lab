@@ -17636,3 +17636,45 @@ openable selector-map services and `--add` any that carry classic tables.
 * **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread
   `NONE`, kwrite `NONE`, uid 501. Still device-blocked (both A15 units
   `unavailable`).
+
+## 347 — `T-SVC-NAME`: the census selector maps are now handler-named; the three full gap services can be probed with intent (2026-11-15)
+
+Objective part 2 (prep), host-only, no device claim. The 8 gap services of §346
+are selector-map services that no exact-shape sweep reaches; they must be
+probed. This names what their selectors actually do.
+
+### 347.1 The 24A446 symbol resource is exact for kexts, not for core [O]
+
+`kernel-24A446.decompressed.symbols.plus.json` holds 42,123 names. It is
+**exact for kext addresses** (30,251 names in the kext range, e.g. all 57
+`AppleT8110DART` functions resolve exactly), but its *core-kernel* names are
+from a different build: nearest-match offsets there are enormous
+(`copyin 0x…a3acec0` → `is_iokit_server_routine +0x359a8`). So it names device
+surfaces but **cannot** name the core allocator — consistent with the KDK
+negative behind G5 (§337), not a contradiction of it.
+
+### 347.2 48/142 census handlers named [O]
+
+`lab/kc/selmap_census.py` now takes `--symbols <json>` and emits an additive
+`handler_names` field (demangled via libc++abi); the census JSON otherwise
+reproduces byte-for-byte (verified) and `device_surface_matrix.py` still
+reproduces `matrix.json` byte-identically. Coverage **48/142**:
+
+* **Full:** `AppleM2ScalerCSCDriver` 12/12 (`user_transform_surface`,
+  `user_kernel_tests`, …), `AppleMultitouchDriver` 12/12 (`injectFrame`,
+  `postKeyboardEvent`, …), `AppleActuatorDriver` 10/10 (`setWaveform`,
+  `issueDriverRequest`, …).
+* **Partial:** `IOGPUFamily` traps 7/14 + 3/14 (`t_group_add_resources`, …);
+  `FairPlayIOKit` 2/21; `IOSurface` traps 1/13 (indices 0–7 are 8-byte stubs).
+* **Opaque (stripped):** `AppleSMC`, `IOAudio2Family`, `IOStreamFamily`,
+  `DiskImages` — 0 named.
+
+### 347.3 Verdict
+
+* **Probe is now targeted where it can be:** for the three fully-named gap
+  services, writer-shaped selectors can be ladddered deliberately; the opaque
+  four remain blind probes — an explicit, named limit.
+* **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread
+  `NONE`, kwrite `NONE`, uid 501. Device run still blocked. Detail:
+  `results/selmap_census_24A446_2026-11-15/handlers_named_2026-11-15.md`,
+  device plan §2.

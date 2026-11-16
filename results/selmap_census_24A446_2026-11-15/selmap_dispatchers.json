@@ -26,6 +26,18 @@
     "0xfffffff008592b08",
     "0xfffffff008592b08",
     "0xfffffff008592b84"
+   ],
+   "handler_names": [
+    "AppleActuatorDeviceUserClient::setHostClickControlRequested(void*)",
+    "AppleActuatorDeviceUserClient::getReport(MTDeviceReportStruct*, MTDeviceReportStruct*, unsigned long long, unsigned long long*)",
+    "AppleActuatorDeviceUserClient::setReport(MTDeviceReportStruct*, MTDeviceReportStruct*, unsigned long long, unsigned long long*)",
+    "AppleActuatorDeviceUserClient::setSendsLogs(void*)",
+    "AppleActuatorDeviceUserClient::issueDriverRequest(MTDriverRequestStruct*, MTDriverRequestResultStruct*, unsigned long long, unsigned long long*)",
+    "AppleActuatorDeviceUserClient::changeHostClickControl(void*)",
+    "AppleActuatorDeviceUserClient::setWaveform(MTActuatorSetWaveformStruct*, MTActuatorSetWaveformStruct*, unsigned long long, unsigned long long*)",
+    "AppleActuatorDeviceUserClient::reservedMethod()",
+    "AppleActuatorDeviceUserClient::reservedMethod()",
+    "AppleActuatorDeviceUserClient::recacheProperties()"
    ]
   },
   {
@@ -54,6 +66,20 @@
     "0xfffffff008d03420",
     "0xfffffff008d035ec",
     "0xfffffff008d03690"
+   ],
+   "handler_names": [
+    "IOSurfaceAcceleratorClient::user_capture_surface(CaptureSurfaceArgs*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_transform_surface(TransformSurfaceData*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_abort_copies()",
+    "IOSurfaceAcceleratorClient::user_abort_captures()",
+    "IOSurfaceAcceleratorClient::user_set_filter(SetFilterArgs*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_get_iosurfaceaccelerator_id(unsigned int*)",
+    "IOSurfaceAcceleratorClient::user_kernel_tests(IOSAKernelTestsArguments*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_get_histogram(void*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_get_iosaDiag(void*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_get_estimation(TransformEstimationData*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_set_client_property(IOSurfaceAcceleratorClientProperty*, unsigned long long)",
+    "IOSurfaceAcceleratorClient::user_get_capabilities(void*, unsigned long long*)"
    ]
   },
   {
@@ -82,6 +108,20 @@
     "0xfffffff008f15ec4",
     "0xfffffff008f15f1c",
     "0xfffffff008f15f2c"
+   ],
+   "handler_names": [
+    "AppleMultitouchDeviceUserClient::setSendsFrames(void*)",
+    "AppleMultitouchDeviceUserClient::getReport(MTDeviceReportStruct*, MTDeviceReportStruct*, unsigned long long, unsigned long long*)",
+    "AppleMultitouchDeviceUserClient::setReport(MTDeviceReportStruct*, MTDeviceReportStruct*, unsigned long long, unsigned long long*)",
+    "AppleMultitouchDeviceUserClient::setSendsLogs(void*)",
+    "AppleMultitouchDeviceUserClient::issueDriverRequest(MTDriverRequestStruct*, MTDriverRequestResultStruct*, unsigned long long, unsigned long long*)",
+    "AppleMultitouchDeviceUserClient::postRelativeMouseEvent(int, int, unsigned int)",
+    "AppleMultitouchDeviceUserClient::postScrollWheelEvent(int, int, int)",
+    "AppleMultitouchDeviceUserClient::postKeyboardEvent(unsigned int, unsigned int)",
+    "AppleMultitouchDeviceUserClient::setMapClicks(void*)",
+    "AppleMultitouchDeviceUserClient::recacheProperties()",
+    "AppleMultitouchDeviceUserClient::postMomentumScrollWheelEvent(int, int, int)",
+    "AppleMultitouchDeviceUserClient::injectFrame(int)"
    ]
   },
   {
@@ -101,6 +141,11 @@
     "0xfffffff0091f8a18",
     "0xfffffff0091f8a4c",
     "0xfffffff0091f8a80"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null
    ]
   },
   {
@@ -138,6 +183,29 @@
     "0xfffffff009528258",
     "0xfffffff00952828c",
     "0xfffffff00952ec14"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "com_apple_driver_FairPlayIOKitUserClient::ucRunVersioned(kJAimpk const*, kJAimpk*)",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "com_apple_driver_FairPlayIOKitUserClient::ucSendFPMessage(FPUserFPMessageParams_ const*, FPUserFPMessageParams_*)",
+    null
    ]
   },
   {
@@ -170,6 +238,24 @@
     "0xfffffff0098cffc0",
     "0xfffffff0098cfff4",
     "0xfffffff0098d0028"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -188,6 +274,10 @@
    "handlers": [
     "0xfffffff0098d0028",
     "0xfffffff0098d0104"
+   ],
+   "handler_names": [
+    null,
+    null
    ]
   },
   {
@@ -218,6 +308,22 @@
     "0xfffffff00996fb8c",
     "0xfffffff00996fc4c",
     "0xfffffff00996fd18"
+   ],
+   "handler_names": [
+    "IOGPUDeviceUserClient::t_submit_command_buffer(unsigned long, unsigned long, unsigned long, unsigned long)",
+    null,
+    null,
+    "IOGPUDeviceUserClient::t_set_resource_purgeable(unsigned long, unsigned long, unsigned long)",
+    "IOGPUDeviceUserClient::t_group_add_resources(unsigned long, unsigned long, unsigned long)",
+    "IOGPUDeviceUserClient::t_group_remove_resources(unsigned long, unsigned long, unsigned long, unsigned long)",
+    "IOGPUDeviceUserClient::t_group_update_resources(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+    "IOGPUDeviceUserClient::t_queue_set_resource_groups(unsigned long, unsigned long, unsigned long)",
+    null,
+    null,
+    null,
+    null,
+    null,
+    "IOGPUDeviceUserClient::t_check_background_app_role(unsigned long)"
    ]
   },
   {
@@ -248,6 +354,22 @@
     "0xfffffff00996fb8c",
     "0xfffffff00996fc4c",
     "0xfffffff00996fd18"
+   ],
+   "handler_names": [
+    "IOGPUDeviceUserClient::t_submit_command_buffer(unsigned long, unsigned long, unsigned long, unsigned long)",
+    null,
+    null,
+    "IOGPUDeviceUserClient::t_set_resource_purgeable(unsigned long, unsigned long, unsigned long)",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "IOGPUDeviceUserClient::t_check_background_app_role(unsigned long)"
    ]
   },
   {
@@ -266,6 +388,10 @@
    "handlers": [
     "0xfffffff0099d8ff8",
     "0xfffffff0099d902c"
+   ],
+   "handler_names": [
+    null,
+    null
    ]
   },
   {
@@ -290,6 +416,16 @@
     "0xfffffff009c3a850",
     "0xfffffff009c3a884",
     "0xfffffff009c3a8b8"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -308,6 +444,10 @@
    "handlers": [
     "0xfffffff009c3a92c",
     "0xfffffff009c3a960"
+   ],
+   "handler_names": [
+    null,
+    null
    ]
   },
   {
@@ -337,6 +477,21 @@
     "0xfffffff009c60c0c",
     "0xfffffff009c60c14",
     "0xfffffff009c60c24"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "IOSurfaceRootUserClient::t_remove_corevideo_bridged_values(unsigned long, unsigned long)",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -366,6 +521,21 @@
     "0xfffffff009c60c0c",
     "0xfffffff009c60c14",
     "0xfffffff009c60c24"
+   ],
+   "handler_names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "IOSurfaceRootUserClient::t_remove_corevideo_bridged_values(unsigned long, unsigned long)",
+    null,
+    null,
+    null,
+    null
    ]
   }
  ],

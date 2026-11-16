@@ -137,6 +137,17 @@ the live dispatch set (a stale name aborts the run).
 (The IOGPU maps are reached only *indirectly* — through the Metal/AGX path, not
 by a direct `IOGPUDeviceUserClient` selector sweep.)
 
+**Handler legibility (2026-11-15).** The 24A446 symbol resource names **48/142**
+of these census handlers, demangled, via
+`lab/kc/selmap_census.py --symbols …` (new additive `handler_names` field). Three
+of the gap services are now fully named — `AppleM2ScalerCSCDriver` (12/12),
+`AppleMultitouchDriver` (12/12), `AppleActuatorDriver` (10/10) — so their device
+probes can be aimed (e.g. a `user_kernel_tests` / `injectFrame` / `setWaveform`
+selector is a writer; `reservedMethod` is not). `IOGPUFamily` is partly named
+(`t_group_add_resources`, …), while `AppleSMC`, `IOAudio2Family`,
+`IOStreamFamily` and `DiskImages` stay opaque (stripped). Per-service table:
+`results/selmap_census_24A446_2026-11-15/handlers_named_2026-11-15.md`.
+
 ### 2.1 Non-census app-openable surfaces already covered
 
 | surface | commands | note |
