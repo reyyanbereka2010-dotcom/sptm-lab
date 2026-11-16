@@ -95,6 +95,22 @@ So:
 The 39 deleted `JBApp/` paths and the modified `SSHServer.swift` are part of the
 pre-existing dirty set and were left untouched.
 
+### 1.4 There is also an already-built, installable harness (predates the regression)
+
+`build/SPBYHelper-probes-20261109.ipa` (2026-11-09) is a complete signed build:
+`Identifier=com.sptm-lab.SPBYHelper2`, `TeamIdentifier=D74384M94C`, signed with
+an **XC Wildcard** profile expiring **2027-09-19** (not a 7-day free profile).
+It predates the `WqPtrRace.swift` regression (2026-11-11), so it is a working
+binary that installs today. Fallback for a device pass that needs no rebuild:
+
+```bash
+xcrun devicectl device install app --device <DEVICE_UDID_14_6> \
+    build/SPBYHelper-probes-20261109.ipa
+```
+
+Rebuilding from source (the §1.2 recipe) is preferred only when new commands
+are added; for the §4 runbook's existing commands the Nov-9 IPA suffices.
+
 ---
 
 ## 2. Surface → command coverage: the 14 census selector maps — [O]
