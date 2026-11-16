@@ -18038,5 +18038,35 @@ remaining complement is the device-side write-direction oracle (queued, device
 blocked). Detail: `results/g15_local_extent_2026-11-16/README.md` (candidates in
 `candidates.json`); docs/GREY_AREAS.md G15.
 
+## 356 — `T-COPYFAM-COMPLETE`: the copy-primitive family is call-graph-complete (2026-11-16)
+
+Objective part 1. The copy-primitive enumeration
+(`results/copy_family_enumeration_2026-11-15.md`) claimed the family has exactly
+three variable-length members (`copyin`/`copyout`/`copyinstr`) and that no copy
+primitive was missed. That claim rested on inspecting the **wrappers**, not the
+call graph of the leaf **engines** — so a caller reaching an engine *directly*,
+bypassing the traced wrapper, would have escaped the count.
+
+**Decisive test [O].** Query `bl_callers_24A446.json` (232 503 `bl`-target ->
+call-site entries) for every copyio engine. Each of the three variable-length
+engines has **exactly one** caller, inside its wrapper:
+
+* `copyin`-engine `0xa1f49e0` <- `0xa3ad014` (wrapper `0xa3acec0`, PAN-off path)
+* `copyout`-engine `0xa1f4bb4` <- `0xa3adbe8` (wrapper `0xa3ada3c`)
+* `copyinstr`-engine `0xa1f4ca8` <- `0xa3ad9dc` (wrapper `0xa3ad8b0`)
+
+The fixed-width engines have one caller each (their wrapper), with a single
+exception: `fuword64` also has a second caller at `0xa3bd538` — a **page-metadata
+walk** (`lsr x9,x1,#0xa; and #0xffffffff0; ldrh w8,[pmap-table+x9]; and #0x3ff;
+cmp w8,#0x1b` then `fuword64(x1+0x1b8, sp+8)`), a **fixed 8-byte** read with no
+length parameter, already covered by enumeration §3. Wrapper caller counts
+(app-reachable surface): `copyin` 420, `copyout` 550, `copyinstr` 44.
+
+**Verdict.** No bulk copy primitive bypasses the three traced wrappers; the
+variable-length surface is exactly `copyin`(420)+`copyout`(550)+`copyinstr`(44).
+Enumeration completeness is now **[O]** (call-graph-verified), not an inference.
+Evidence: `results/copy_family_completeness_2026-11-16/`. The static copy surface
+(G5, G13-G16) is closed and complete.
+
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.

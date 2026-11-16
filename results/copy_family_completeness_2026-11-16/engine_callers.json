@@ -1,0 +1,95 @@
+{
+ "engines": {
+  "copyin-engine": {
+   "addr": "0xfffffff00a1f49e0",
+   "callers": [
+    "0xfffffff00a3ad014"
+   ],
+   "n": 1
+  },
+  "copyout-engine": {
+   "addr": "0xfffffff00a1f4bb4",
+   "callers": [
+    "0xfffffff00a3adbe8"
+   ],
+   "n": 1
+  },
+  "copyinstr-engine": {
+   "addr": "0xfffffff00a1f4ca8",
+   "callers": [
+    "0xfffffff00a3ad9dc"
+   ],
+   "n": 1
+  },
+  "fuword": {
+   "addr": "0xfffffff00a1f4ae8",
+   "callers": [
+    "0xfffffff00a3ad25c"
+   ],
+   "n": 1
+  },
+  "fuword64": {
+   "addr": "0xfffffff00a1f4b48",
+   "callers": [
+    "0xfffffff00a3ad4dc",
+    "0xfffffff00a3bd538"
+   ],
+   "n": 2
+  },
+  "fuword-atomic": {
+   "addr": "0xfffffff00a1f4b10",
+   "callers": [
+    "0xfffffff00a3ad398"
+   ],
+   "n": 1
+  },
+  "suword": {
+   "addr": "0xfffffff00a1f4b70",
+   "callers": [
+    "0xfffffff00a3ad668"
+   ],
+   "n": 1
+  },
+  "suword64": {
+   "addr": "0xfffffff00a1f4b94",
+   "callers": [
+    "0xfffffff00a3ad834"
+   ],
+   "n": 1
+  }
+ },
+ "wrapper_caller_counts": {
+  "copyin": {
+   "addr": "0xfffffff00a3acec0",
+   "n": 420
+  },
+  "copyout": {
+   "addr": "0xfffffff00a3ada3c",
+   "n": 550
+  },
+  "copyinstr": {
+   "addr": "0xfffffff00a3ad8b0",
+   "n": 44
+  },
+  "fuword": {
+   "addr": "0xfffffff00a3ad14c",
+   "n": 3
+  },
+  "fuword-atomic": {
+   "addr": "0xfffffff00a3ad298",
+   "n": 1
+  },
+  "fuword64": {
+   "addr": "0xfffffff00a3ad3cc",
+   "n": 12
+  },
+  "suword": {
+   "addr": "0xfffffff00a3ad518",
+   "n": 4
+  },
+  "suword64": {
+   "addr": "0xfffffff00a3ad6e4",
+   "n": 4
+  }
+ }
+}

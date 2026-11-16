@@ -75,3 +75,20 @@ per-site proof.
 
 No uid-0, no kernel read/write primitive; standing gate unchanged (`target proof:
 CLOSED`, kread `NONE`, kwrite `NONE`, uid 501).
+
+## 5. Completeness, call-graph-verified (2026-11-16) — [O]
+
+The claim above ("no copy primitive was missed") rested on inspecting the
+*wrappers*. It is now verified at the **engine** level, so a caller that reaches
+an engine *directly* — bypassing the traced wrapper — cannot hide. Querying
+`bl_callers_24A446.json` for every copyio engine: each of the three
+**variable-length** engines has **exactly one** caller, and it is inside its
+wrapper (`copyin`-engine `0xa1f49e0` <- `0xa3ad014`; `copyout`-engine `0xa1f4bb4`
+<- `0xa3adbe8`; `copyinstr`-engine `0xa1f4ca8` <- `0xa3ad9dc`). The fixed-width
+engines likewise have one caller (their wrapper) apiece, with a single exception:
+`fuword64` also has a second caller at `0xa3bd538`, a **page-metadata walk**
+(`ldrh [pmap-table]; cmp #0x1b` then a fixed 8-byte `fuword64`) — a fixed 8-byte
+read with no length parameter, already covered by "the other 5 are fixed 4/8-byte
+single accesses" (§3). So the variable-length surface is exactly `copyin` (420) +
+`copyout` (550) + `copyinstr` (44); no bulk copy bypasses the traced wrappers.
+Evidence: `results/copy_family_completeness_2026-11-16/`.
