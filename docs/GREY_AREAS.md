@@ -661,7 +661,10 @@ analysis), **75** are skipped (`sp` modified before the site), and the 17
 call-covered sites rest on an over-approximation. Detail:
 `results/g14_stack_leak_2026-11-15/README.md`, STATUS §351. **Device-side
 confirmation** (read-leak oracle on returned buffers) remains the dynamic
-complement and is queued, not run (device blocked).
+complement and is queued, not run (device blocked). Oracle tool:
+**`lab/kc/leak_classify.py`** (host classification of device read-backs; unit test
+`lab/test_leak_classify.py`); procedure in
+`results/device_test_plan_2026-11-15.md` §9.1.
 
 ## G15 — `copyin` into a kernel stack buffer (write class) — CLOSED (negative-with-caveat) [O]
 
@@ -712,7 +715,7 @@ intra-frame overlap with a neighbouring local is not auto-modelled; the 26
 computed-length sites were matched to their buffer by hand). **Device-side
 confirmation** (a write-direction oracle: pattern-fill user memory, lengths at
 the guard boundary, watch for panic/corruption) remains queued, not run (device
-blocked).
+blocked); procedure in `results/device_test_plan_2026-11-15.md` §9.2.
 
 **Refinement (ran 2026-11-16) [O]: per-local extent — the intra-frame-overlap
 caveat, closed as a negative.** `lab/kc/local_extent.py` supplies the size of the
