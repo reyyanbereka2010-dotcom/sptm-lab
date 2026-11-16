@@ -19227,3 +19227,58 @@ a runbook step, not an investigation. Device-gated gaps: G17/G18 dispatch
 case, G12 census-map coverage. First device action: `spby_remote.py wait`, §2.3
 input prep, then `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 384 — device-day tooling: static audit + fixes; readiness gate GO; `kern rw/` opened
+
+Host-only fixes; **no device-side execution of the new paths yet, no
+primitive**. Gate unchanged. Commit `170d42f0` (fixes + gate + audit report);
+dirty held at 681 through it.
+
+**Static audit** (`results/audit_device_tooling_2026-11-16.md`): every
+host-side tool device day will execute, checked line-level against the
+device-side semantics pinned read-only from HEAD. Six findings fixed
+(P1–P6), five documented (D1–D5):
+
+- **P1 (high): `push` had no end-to-end verification** — it printed the local
+  byte count and trusted it; a silently-short `appendfile` would leave a
+  truncated device file that consumers parse as a plausible-but-wrong negative
+  (an unloadable corpus reads as "no hits"). Now post-push `statfile` verify,
+  hard error on mismatch. **P2**: `usage:` replies were accepted as success
+  (a 0-byte push is unexpressible — `writefile` needs ≥2 args); refused
+  locally now. **P3**: whitespace remote paths misparse (device splits on
+  whitespace) → one-token guard. **P4**: bare `run` → usage line.
+  **P5 (runbook §2.3)**: generated corpora build in `$TMPDIR/spby_inputs`, not
+  `results/` (the 681 invariant). **P6**: readiness gate state strings, caught
+  by its own tests pre-commit.
+- D1 (partial-file residue on failed push; retry safe — `writefile` chunk 0
+  truncates) and D2 (`discover` ONLINE is TCP-open, not identity — verified
+  this turn via exec round-trip) are the device-gated ones. D3–D5 documented
+  with rationale (pull short-read warning; generator-controlled names;
+  classify substring markers bounded by per-row raw-output receipts).
+
+**Readiness gate** `lab/device_readiness.py` (+ `test_device_readiness.py`
+6/6): one command answering "are the device-side tests ready?" — artifacts
+(magic + `%%EOF`), corpus rebuilds (AVCF 34 entries NAL[7,8,5]; 24 flat
+files), the six offline suites (`avc 9/9, astc 8/8, spby_pull 12/12,
+campaign 16/16, leak_classify all, gen_svc_sweep all`), device/git as
+info-only. **Full run this turn: `READY: GO`** — a readiness statement, not a
+device claim.
+
+**Device state change observed during the gate:** `discover` now answers —
+TCP :2224 open at **192.0.2.30**, and identity was verified with
+`spby_remote.py --host 192.0.2.30 run env`: SPBYHelper2 container env
+(`CFFIXED_USER_HOME=…712CCE55…`, `UIKitApplication:com.sptm-lab.SPBYHelper2`,
+built-in interpreter active). The helper is alive on the LAN for the first
+time this session. No commands beyond `env` were run.
+
+**`kern rw/`** created at the repo root per operator instruction — empty
+(0 entries), git-invisible (empty dirs don't appear in porcelain), so the
+681 count is unaffected. Untracked by design; nothing was added to it.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Tooling: audited, fixed, tested, gate GO. Device: online (192.0.2.30,
+SPBYHelper2, `env`-verified) — the §2.3 input-prep sequence and the §4
+campaign (`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`,
+rows 1–14) are now executable on a real device; G17/G18 still need the dirty
+dispatch file, G12 closes with on-device `svcscan`. Next device action per
+runbook: §2.3 input prep, then the campaign, then §9.1/§9.2 oracles.
