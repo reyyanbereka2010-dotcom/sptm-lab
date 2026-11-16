@@ -163,6 +163,41 @@ selector is a writer; `reservedMethod` is not). `IOGPUFamily` is partly named
 | ImageIO/CG | `astcfuzz`,`cfuzz`,`lpheic`,`qltest`,`pdfdraw`,`pdfpreview`,`fontprobe`,`cgbias`,`shading` | content decoders |
 | IOKit plane | `svcscan`,`selsweep`,`fuzzsvc`,`selftest` | app-openable census |
 
+Oracles and per-command prerequisites for these surfaces: **§2.2** — commands
+alone are not coverage.
+
+### 2.2 Non-census surfaces: oracle + prerequisite per command — [O]
+
+Every fact below is read from HEAD (`JBApp/SSHServer.swift`,
+`JBApp/ExploitCore.swift`, `JBApp/LPHeicProbe.swift`, `JBApp/AstcProbe.swift`,
+`JBApp/DuperLeadsProbe.swift`). Rule: for a command with a pushed-input
+prerequisite, a run **without the input is a MISS** ("not exercised"), never a
+negative result.
+
+| group | command | oracle (what a hit is) | prerequisite |
+|---|---|---|---|
+| AppleCLCD2 | `clcdfuzz` (HEAD: exactly `imffuzz AppleCLCD2` — IMF exact-size sels 0..35) | non-`kIOReturn` outcome / crash on a pinned shape; a full run of `kIOReturn*` statuses = bounded negative | none |
+| AppleCLCD2 | `imfbringup` (IMF setup sels 4/7/8/18/25/17, then probe 15/20) | bring-up readout: which setup sels succeed — gates the IMF race family (row 10) | none |
+| AppleSMC-fm | `dupertest` (DuperLeadsProbe: leads crosswalk smoke — minimal RBSP stub, avasset parse-reach, NECP setsockopt smoke) | a fault in one of the stubs (112688 trap oracle; the SSH shell must survive the trap) — otherwise a bounded leads readout, not a negative proof | none |
+| VideoToolbox | `vtprobe [SLICES]`, `vtjpeg` (built-in seeds; loaded-image snapshot diff before/after the decode) | placement readout: decode in-process vs out-of-process helper (`vtjpeg` → JPEGH1.videodecoder, sel7 3488 B); a crash or an unexpected image diff is the hit | none |
+| VideoToolbox | `avread R [native]` / `avplay R` / `avthumb R` (AVURLAsset decode of a Documents video) | decode crash = hit; `no such file` / `no video track` = **MISS** | **push a small H.264/HEVC video** (Documents-relative `R`) |
+| VideoToolbox | `avcfuzz [CORPUS] [START] [COUNT] [BUDGET_S] [SETTLE_S] [hw]` | **a NEW `.ips` CrashReporter report while the loaded-image list is unchanged** — a bad decode status is NOT a hit; baseline 0 reports ⇒ the run prints `ORACLE VOID` and "clean" is meaningless. Writes `avcfuzz.log` | **push `Documents/corpus.bin`** (one-field H.264 mutants). ⚠ the generator `lab/avcfuzz.py` named in HEAD's help is **not committed** — absent from HEAD and disk; corpus build is host-side blocked until it is recovered |
+| ImageIO/CG | `astcfuzz [DIR] [N]` (CGImageSource status histogram, in-process) | parse/decode crash = hit; a status histogram alone is a readout, **not** a negative proof | **push an ASTC/DDS/KTX corpus to `Documents/astc_vectors`** — `lab/astc_vectors/{astc,dds,iakc,ktx}` are empty placeholders, and the on-device hint's generator path is stale (absent) |
+| ImageIO/CG | `cfuzz svc=NAME sel=N st=… [iters=…] [seed=…]` (randomized content, declared shape kept) | return-code drift vs the zeroed-content baseline; journal `cfuzz_journal.log` for bisection; crash = hit | none (shape from args; `selsweep` covers shape coverage, `cfuzz` adds content depth per selector) |
+| ImageIO/CG | `lpheic [NAME.heic]` (default `trigger_112621.heic`; LPMetadataProvider via a local `og:image` HTTP page) | in-process transcode fault = in-app crash (112621; honest boundary — not QuickLook); explicit miss line = **MISS** | **push `Documents/trigger_112621.heic`** (not committed) |
+| ImageIO/CG | `qltest FILE [CTRL]` (default `crash_shading_type5.pdf`) | **new `.ips` count delta per file + each new report's own `userID`/`procName`**: uid 0 = escalation evidence, uid 501 = refuted; `MISSING` = **MISS** | **push the previewable file** — committed alternative: `lab/glyph_grift/fonts/trigger.pdf` |
+| ImageIO/CG | `pdfdraw [NAME]` (in-process `CGPDFDocument` draw; PRE/POST lines to `cg_journal.txt`) | draw crash = hit (112611 in-process arm); `SURVIVED` = control negative | **push the PDF** |
+| ImageIO/CG | `pdfpreview [NAME]` (system QuickLook render of the same file) | in-process draw kills us while the system render survives and a **new `.ips` appears from another process** = out-of-process render confirmed (attribution readout) | **push the PDF** (same file as `pdfdraw`) |
+| ImageIO/CG | `fontprobe [SRC]` (fontservicesd port reach + font parse smoke) | parser crash on the fed font = hit; control = system font (`TimesNewRoman.ttf`) by default | optional: push a mutated font |
+| ImageIO/CG | `cgbias` | none — CoreGraphics slide readout (diagnostic only) | none |
+| ImageIO/CG | `shading [BASEHEX] [COUNT] [BASESLOT] …` (CVE-2026-112611 ShadingSelftest; subs `sent`, `rd <abs|rel>`, `fm`, `fm3`–`fm5`) | the 112611 **fault-address channel**: a trap whose fault address encodes the probed value (`rd rel` self-calibrates the draw fp in-band, no stale absolute) | none |
+
+Composite: `chain [quick|quick-noheic|full]` runs the linked CVE chain — decmpfs
+leak + qltest shading + fdleak sanity + lpheic (112621) — where `quick-noheic`
+skips `lpheic` so the SSH session survives automation. Fast pinned battery for
+the CLCD/scaler/ANE/IOSurface shapes: `surfhunt` (runs `clcdfuzz` + `scalerfuzz`
++ `anefuzz` + `ioscall` pins).
+
 ---
 
 ## 3. Gaps and how to close them — [O]/[TBD]
