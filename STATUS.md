@@ -18892,3 +18892,45 @@ verdict in `docs/GREY_AREAS.md`.
 Device units all `unavailable`; campaign runner green (14/14). First device action
 when a unit is online: `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 376 — F2/F3 (`ApplePPMUserClient` external-method surface) — CLOSED, unreachable-with-caveat (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `c2279d69`;
+dirty held at 681.
+
+**What.** The two residual leads in `docs/VULN_SCAN_24A446_IOUSERCLIENTS.md`
+(F2 = sel[30] 9984-byte `structureOutput` delegated with no pre-zeroing; F3 =
+sel[24] 39912-byte `structureInput` passed to an unknown delegate) are resolved
+**CLOSED (unreachable-with-caveat)**. Two `[O]` gates:
+
+1. **Required entitlement.** `ApplePPMUserClient`'s metaclass thunks store the
+   entitlement pair `{"com.apple.private.ppm.superclient" @0x…767c075,
+   "com.apple.private.ppm.client" @0x…767c097}` at `[mc+0x100]` (flag `0xa` at
+   `[mc+0xe8]`): `MetaClass::alloc` `0x…8fff440`, ctor thunks
+   `0x…8fff2d0`/`0x…8fff320`/`0x…8fff444`, class ctor `0x…8fff280` →
+   `OSMetaClass` ctor `0x…9035458("ApplePPMUserClient", …, 0x110)`. The client's
+   `initWithTask` (`0x…9000f5c`) refuses unless the gate `[0x…7eafee8]+0x560`
+   (→ `0x…a9c16f4`) holds — else os_log + `return false`.
+2. **Provider not app-openable.** `com.apple.driver.ApplePPMCPMS` ∉
+   `OPENABLE_KEXTS` (`lab/kc/openable_audit.py`), the on-device `ioscensus`
+   uid-501 openable set.
+
+⇒ no uid-501 path instantiates `ApplePPMUserClient`; both leads unreachable.
+
+**Caveats.** (1) the entitlement→gate linkage is `[I]` (the string declaration
+and the gate are each `[O]`, but the `+0x560` kernel virtual is unnamed/generic);
+(2) the delegate `UC+0xe0` is set in `start` (`0x…9001044`) from a stub-veneered
+imported call (`0x…90355f8`), not a statically-named kernel class.
+
+**Decisive device test (gap).** From the app: `IOServiceGetMatchingService
+("ApplePPMCPMS")` → `IOServiceOpen`; expect no match / `kIOReturnNotPermitted`;
+if a handle is obtained, `IOConnectCallMethod` sel[30] and byte-count the output.
+No command path exists in HEAD for the entitlement variant (harness dispatch is
+in the forbidden dirty `JBApp/SSHServer.swift`). Registry: `docs/GREY_AREAS.md`
+G19.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`; campaign runner green (14/14). The static
+IOUserClient half is now exhausted (G17, G18, G19 all CLOSED); first device
+action when a unit is online: `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
