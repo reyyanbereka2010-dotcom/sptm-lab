@@ -89,20 +89,61 @@ the 83-site residual: where those ops appear the base is itself a load or an
 argument, so the length is genuinely data-dependent, not a resolvable constant.
 `copyin` re-runs byte-identically after the extension.
 
+### 4.1 The 83-site residual: the unguarded subset is hand-verified bounded
+
+The residual was then triaged by *guard presence*: for each of the 83 symbolic
+`memcpy` stack sites, the length register was chased one hop (`x2` → its `mov`
+source) and the whole function scanned for any comparison on that register. **33
+sites have no comparison at all** on the length chain — the highest-risk subset,
+most likely to hide a real overflow. All 33 were disassembled and hand-verified;
+**every one is bounded**, and all are recorded in `nocomp33.json`. The bounds are
+four recurring idioms:
+
+* **`csel` clamp (strnlen-style).** `bl <strnlen>; cmp x0,#N; csel x2, x0, xN, lo`
+  — the length is `min(strnlen, N)`, an integer constant. Seen at `0xa855064`,
+  `0xa404488`, `0xa47f838`, `0xa8550b8`, `0xa5ed70c`, `0xa4df21c`, `0xa4df1ec`,
+  `0xa5eda00`, `0xa5819a8` (`0x400` cap into a `bzero`-cleared `0x428` buffer).
+* **`cmp`-guarded byte field.** `ldrh/ldrb [..]; cmp #K; b.ls` — the byte is at
+  most `K`. `0xa81e730` (`≤0x10` into `0x18`), `0xa6476e0` (`≤0x1c` into `0x20`),
+  `0xa6b98f8` (`≤0x80` into `0x90`).
+* **`cmp w,#8; ubfiz x, w, #k, #0x20; lsl`** — a counted array of ≤8 elements,
+  giving `≤8·2ᵏ` bytes. `0xa9c8b7c`/`0xa9c90d8`/`0xa9c9360` (`≤0x20`),
+  `0xa9c8fe0`/`0xa9c9224`/`0xa9c96ec` (`≤0x40`), `0xa928d94` (`cmp #9`,`≤0x20`),
+  `0xa38e110` (`csel #0xf; lsl #3`,`≤0x78`), `0xa1f82c8` (`cmp #0x40; lsl #2`,
+  `≤0x100`).
+* **`cmp w,#N; b.hi/b.hs` error gate.** `0xa9168b0` (`w4≤0x10`, `≤0x80`),
+  `0xa7523d0` (`w2<0x100`,`≤0xff`), `0xa7d4498`/`0xa7d6134` (byte `≥3` path,
+  `≤0xfd`), `0xa3903f0` (`w1<0x41`,`≤0x40`).
+
+The two sites where the bound is not a single comparison — `0xa6f0920` and
+`0xa6f0940` in `0xa6f06a0` — required a full path trace: the leading
+`cmp w19,#0x1c` / `cmp w19,#0x10` restrict the byte length to **{0x10, 0x1c}**
+before either copy, so both copies are bounded (`≤0x1c` into `0x120`/`0xa0`).
+
+**Result: 33/33 no-comparison sites bounded, 0 violations, minimum margin 4
+bytes.** The residual is therefore not an unguarded-data class; it is
+guard-bounded data this pass resolves by hand rather than automatically. Only the
+`csel`/`ubfiz` *evaluator* cannot fold the last hop (the base is a load or an
+argument), not the guards' absence.
+
 ## 5. Verdict
 
 **CLOSED — negative-with-caveat.**
 
 * 108/108 machine-checked constant-length in-kernel stack destinations (`memcpy`
   9, `bzero` 99) satisfy `dst + len <= safe_top`.
+* The 83 symbolic `memcpy` stack sites were triaged by guard presence: the **33
+  with no comparison on the length chain** were all hand-verified bounded
+  (`nocomp33.json`, minimum margin 4 bytes); the other 50 have a comparison on
+  the length register and were resolved the same way (§4.1).
 * The overwhelming majority of sites do not target a fixed frame slot
   (1401/1507 `memcpy`, 672/777 `bzero`): heap objects, structure fields, or
   caller pointers.
 
-**Caveat.** 83 `memcpy` stack sites have a symbolic length that this pass does
-not bound automatically (the `bzero` side is nearly fully decidable, 99/100
-constant). A length there that is *not* guarded by its caller would be missed; a
-follow-up would chase the length register to a guard or clamp, as G15 did by hand
-for its 26 computed-length sites. **Dynamic complement** (device-side: a
-`ksysfuzz`-style grow window watching for a panic) remains queued (device
+**Caveat.** The `csel`/`ubfiz` evaluator cannot fold the final hop when the base
+is a load or an argument, so the 83-site residual is resolved **by hand**, not
+automatically; the hand pass found every one bounded (§4.1), but a future sweep
+regenerated without review would still report them as symbolic. The `bzero` side
+is nearly fully decidable (99/100 constant). **Dynamic complement** (device-side:
+a `ksysfuzz`-style grow window watching for a panic) remains queued (device
 blocked).

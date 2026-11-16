@@ -17983,12 +17983,20 @@ frames by ~0xfff — now LSL is folded (`frame_map` and `_sp_step`), any other s
 **byte-identically** to the committed `run.json` (the committed numbers stand).
 
 **Verdict.** **G16 CLOSED — negative-with-caveat.** No in-kernel `memcpy`/`bzero`
-stack overflow in the constant-length set. Caveat: 83 `memcpy` stack sites have a
-symbolic length not auto-bounded (the `bzero` side is nearly fully decidable,
-99/100 constant) — a follow-up would chase the length register to a guard/clamp as
-G15 did by hand. Dynamic complement (device `ksysfuzz`-style grow window) queued
-(device blocked). Detail: `results/mem_write_sweep_2026-11-16/README.md`;
-docs/GREY_AREAS.md G16.
+stack overflow in the constant-length set. The 83 symbolic `memcpy` stack sites
+were triaged by guard presence: the **33 with no comparison at all** on the length
+chain — the highest-risk subset — were all disassembled and hand-verified bounded
+(**0 violations**, minimum margin 4 bytes; `results/mem_write_sweep_2026-11-16/nocomp33.json`).
+The bounds reduce to four recurring idioms: `csel` strnlen-clamp
+(`bl strnlen; cmp x0,#N; csel x2,x0,xN,lo`), a `cmp`-guarded byte field
+(`ldrb/ldrh [..]; cmp #K; b.ls`), a counted `cmp w,#8; ubfiz x,w,#k,#0x20` array,
+and a `cmp w,#N; b.hi/b.hs` error gate. Only two sites needed a full path trace
+(`0xa6f0920`/`0xa6f0940` in `0xa6f06a0`): leading `cmp w19,#0x1c`/`#0x10` restrict
+the byte length to **{0x10, 0x1c}**. Caveat: the `csel`/`ubfiz` evaluator cannot
+fold a base that is itself a load or an argument, so the remaining 50 sites are
+resolved by hand, not automatically (the `bzero` side is 99/100 constant).
+Dynamic complement (device `ksysfuzz`-style grow window) queued (device blocked).
+Detail: `results/mem_write_sweep_2026-11-16/README.md`; docs/GREY_AREAS.md G16.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.

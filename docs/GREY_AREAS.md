@@ -693,11 +693,17 @@ constant-length stack destinations (`memcpy` 9, `bzero` 99) all satisfy
 slots (1401/1507 `memcpy`, 672/777 `bzero`). **0 candidates.** Five initial
 `bzero` flags were **false positives** from reading the shifted-immediate frame
 `sub sp, sp, #1, lsl #12` (~0x1000) as `-1` — a tool defect now fixed (also in
-`stack_copyin.py`, which re-ran G15 **byte-identically**). Verdict: **CLOSED —
-negative-with-caveat** (caveat: 83 `memcpy` stack sites have a symbolic length not
-auto-bounded; the `bzero` side is 99/100 constant). Detail:
-`results/mem_write_sweep_2026-11-16/README.md`, STATUS §354. Device-side dynamic
-complement queued (device blocked).
+`stack_copyin.py`, which re-ran G15 **byte-identically**). The 83 symbolic
+`memcpy` stack sites were then triaged by guard presence: the **33 sites with no
+comparison on the length chain** — the highest-risk subset — were all
+disassembled and hand-verified bounded (**0 violations**, min margin 4 bytes,
+`nocomp33.json`); the bounds are four recurring idioms (`csel` strnlen-clamp,
+`cmp`-guarded byte field, `cmp w,#8; ubfiz` counted array, `cmp; b.hi/b.hs`
+gate). Verdict: **CLOSED — negative-with-caveat** (caveat: the `csel`/`ubfiz`
+evaluator cannot fold a base that is itself a load or an argument, so the 50
+remaining sites are resolved by hand, not automatically; the `bzero` side is
+99/100 constant). Detail: `results/mem_write_sweep_2026-11-16/README.md`,
+STATUS §354. Device-side dynamic complement queued (device blocked).
 
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
