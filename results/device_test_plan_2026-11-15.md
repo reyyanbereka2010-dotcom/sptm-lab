@@ -189,7 +189,7 @@ family, not the app-openable set):
    us anything.
 
 The decisive perkext check is one command, already in the harness:
-`svcscan all 30` — it walks the whole IOService plane and opens every node at
+`svcscan all` — it walks the whole IOService plane and opens every node at
 types 0-7, i.e. the definitive app-openable census. The plan is: run `svcscan`
 first, then wire only the kexts it reports as openable.
 
@@ -246,7 +246,7 @@ python3 lab/spby_remote.py run "<command>"
 
 | # | command | surface | oracle (what a "hit" is) |
 |---|---|---|---|
-| 1 | `svcscan all 30` | whole plane | baseline: the app-openable service list; validates §3 |
+| 1 | `svcscan all` | whole plane | baseline: the app-openable service list; validates §3 |
 | 2 | `selsweep secs=90` | 7 exact-shape services | per-shape status codes; a non-`kIOReturn` crash/panic |
 | 3 | `ioscall` / `iospin` | IOSurfaceRoot table A | sel10/70 variable-size SOUT store (info-leak shape) |
 | 4 | `f1test` | IOSurface | compressed-plane 32-bit wrap; F1OOB (documented live: no cross-object OOB on 24A446) |
@@ -269,6 +269,13 @@ sweeps: start it detached, poll `ksysfuzz status`, then tail `ksysfuzz hits` and
 Everything runs out-of-process on the phone and survives a lock/SSH drop
 (`ipclong`); results land in `~/Documents/*.log` on the device and are pulled
 with `python3 lab/spby_remote.py log N`.
+
+> **Run `svcscan all` with no numeric argument.** `cmdSvcScan` parses the first
+> bare integer as the **node cap** (`cap = args.compactMap { Int($0) }.first ??
+> 20000`; help: `svcscan [all] [CAP]`), so `svcscan all 30` walks only 30 nodes —
+> the §1.2 footgun in `results/tooling_bugs_and_live_targeting_2026-11-10.md`, not
+> a whole-plane census. The bare form (default cap 20000) is what produced the
+> 1649-node capture used as bounded evidence in §10.
 
 ### 4.1 Other device-resolvable grey items (route or name the gap) — [O]
 
@@ -356,7 +363,7 @@ and the FairPlay `ucEncrypt*` / `ProcessEncryptedData` family;
 [O]; the exact method name is [O] where the vtable slot lands on a `+0x0` symbol
 start, else [I] — see the inventory's §6 caveat.)
 
-**Unchanged:** openability is still device-gated (`svcscan all 30`), and the G12
+**Unchanged:** openability is still device-gated (`svcscan all`), and the G12
 coverage count stays **6/14 covered, 8/14 gaps** until the device run executes §4.
 Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
@@ -383,7 +390,7 @@ classes, confirms two things a device session needs before it regenerates in ang
   same isolated fashion `lab/kc/verify_app_build.sh` uses:
 
   ```sh
-  # (device already ran `svcscan all 30` -> svcscan.txt)
+  # (device already ran `svcscan all` -> svcscan.txt)
   mkdir -p /tmp/gapapply/src && cd /tmp/gapapply/src
   git -C /path/to/sptm-lab archive HEAD JBApp project.yml SPBYHelper.xcodeproj | tar -x
   sed -i '' 's/^private func c_proc_pidinfo/func c_proc_pidinfo/' JBApp/SSHServer.swift
@@ -407,7 +414,7 @@ The `--generic` grid (sels 0..9 × scalar/struct size ladder) is a *probe*, not 
 exact-shape reproduction — the selector-map family validates sizes inside the
 handler (§3), so a hit is a non-`kIOReturn`/crash, not a shape-match.
 
-Still device-gated: openability (`svcscan all 30`), and the actual gap sweep.
+Still device-gated: openability (`svcscan all`), and the actual gap sweep.
 Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
 
@@ -492,3 +499,67 @@ clean run is a negative, not a proof (the guard-boundary set is hand-matched).
 **Not claimed:** either oracle having been run, or any primitive. Both require the
 device; the static passes stand at `target proof: CLOSED`, kread `NONE`, kwrite
 `NONE`, uid 501.
+
+---
+
+## 10. `svcscan all` cap footgun + the existing whole-plane capture as bounded evidence (2026-11-16) — [O]
+
+### 10.1 The decisive command carried a silent cap (corrected)
+
+Every citation of the G12 decisive command in this tree said **`svcscan all 30`**,
+which is wrong: `cmdSvcScan` (`HEAD:JBApp/SSHServer.swift`) reads the first bare
+integer as the node cap —
+
+```swift
+let cap = args.compactMap { Int($0) }.first ?? 20000   // help: svcscan [all] [CAP]
+```
+
+so `svcscan all 30` walks **30 nodes**, not the whole plane. This is exactly the
+footgun already logged in `results/tooling_bugs_and_live_targeting_2026-11-10.md`
+§1.2 ("*any* bare number on the command line becomes the node cap" — the "180
+node" figure there was the same self-inflicted truncation). Corrected this session
+across `docs/GREY_AREAS.md`, `docs/NEXT_DEVICE_SESSION.md`,
+`results/g12_gap_map_inventory_2026-11-16.md` and here: the decisive command is the
+**bare `svcscan all`** (default cap 20000), which is what produced the existing
+captures below. A census run as `svcscan all 30` would have silently missed
+~98.7% of the plane and reported the gap as "closed" on near-empty data.
+
+### 10.2 The existing capture is a real whole-plane census — bounded evidence
+
+`results/svcscan_openable_24A446.txt` (MiPhone, 2026-11-07) is a genuine
+`svcscan all` capture: **1649 nodes, 392 unique classes, attempts=1, 21
+openable**. The independent 2026-11-10 capture
+(`results/toolfix_live_svcscan_2026-11-10.txt`, **1081 nodes, 312 classes,
+attempts=1, 20 openable**) agrees on the shape.
+
+Against the six G12 gap kexts (`FairPlayIOKit`, `IOAudio2Family`,
+`IOStreamFamily`, `AppleMultitouchDriver`, `AppleActuatorDriver`, `AppleSMC`):
+
+| observation | count | detail |
+|---|---|---|
+| gap kexts openable | **0/6** | none of the six ever appears in the OPENABLE block |
+| gap kexts whose `*UserClient` class is present in the plane | 4/6 | `AppleMultitouchDeviceUserClient`, `AppleSMCClient`, `IOAudio2DeviceUserClient`, `com_apple_driver_FairPlayIOKitUserClient` |
+| those clients openable | **0/4** | present as nodes, but `IOServiceOpen` fails for all types 0-7 |
+| gap kexts entirely absent (no service, no client) | 2/6 | `IOStreamFamily`, `AppleActuatorDriver` |
+| un-wired openable classes flagged by `gen_svc_sweep.py --svcscan` | **0** (after the §tool fix) | was 2 (`AppleARMPMUTempSensor`, `AppleUserHIDEventService`); see the tool commit |
+
+`svcscan` decides openability the way G12 asks — from the app's own task (uid 501,
+sandboxed), trying `IOServiceOpen(node, mach_task_self, type)` for `type` 0-7 — so
+this is the *app-openable* surface, not a name-match.
+
+### 10.3 Why coverage stays OPEN
+
+This is evidence **toward** the G12 CLOSED branch, not the close-out:
+
+* **attempts=1** — the harness's own robustness loop retries the walk; the census
+  is a single pass and the runbook's decisive run should be fresh.
+* **single app context** — a uid-501 sandboxed client; a differently-entitled or
+  root client could see a larger set (out of scope for the app-openable question,
+  but it bounds the claim's scope).
+* **the close-out is the sweep, not the census** — even if all six are confirmed
+  non-openable, coverage closes by *not* wiring them (§7: the `--generic` flags
+  are simply not passed), which is a device run.
+
+**Coverage: OPEN.** The decisive test is a fresh bare `svcscan all` (default cap)
+on an online device plus the `--generic` sweep (§4, §7). Standing gate unchanged:
+`target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501.

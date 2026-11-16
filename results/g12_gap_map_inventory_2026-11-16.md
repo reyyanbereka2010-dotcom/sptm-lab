@@ -4,7 +4,7 @@ Objective part 2 (static surface prep). Host-only; no device. Advances the
 coverage half of `docs/GREY_AREAS.md` §G12 (6/14 covered, 8/14 gaps) by fully
 decoding the 8 gap maps — entry format, per-selector handler inventory, and
 handler class — so the on-device sweep has a target list. **Openability stays
-device-gated** (`svcscan all 30`); nothing here claims a surface is reachable.
+device-gated** (`svcscan all`); nothing here claims a surface is reachable.
 
 Image: `kernel-24A446.decompressed` (iOS 27.0.1, flat, base
 `0xfffffff007004000`); names from the 24A446 `.plus.json` map. Map bases/strides
@@ -229,7 +229,7 @@ The G12 coverage gap is now fully **characterized statically**: for every gap
 selector, the sweep target is known — either a named `*UserClient` method (call
 it directly / by name in the device log) or an adapter whose effect must be read
 back as `[driver_vptr + slot]`. Coverage itself (6/14 → 14/14) still needs the
-device: `svcscan all 30` plus the generic sweep, per
+device: `svcscan all` plus the generic sweep, per
 `results/device_test_plan_2026-11-15.md` §4. No surface is asserted reachable.
 
 **Residual caveats.** (a) The census map bases/strides are taken as given from
@@ -341,7 +341,7 @@ when `+0x0`**, otherwise **[I]** (class-known, method-name approximate).
 
 This is the last static refinement available: every gap selector now has a
 **named** sweep target (method body, or `[class_vptr+slot]` = named virtual).
-Coverage itself and all openability remain **device-gated** (`svcscan all 30`).
+Coverage itself and all openability remain **device-gated** (`svcscan all`).
 
 Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.

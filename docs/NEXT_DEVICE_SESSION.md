@@ -51,7 +51,7 @@ App: `VTDraw.app` / `com.sptm-lab.SPBYHelper2`, team `D74384M94C`.
 Drive it with:
 
 ```sh
-python3 lab/spby_remote.py run "<command>"   # e.g. "svcscan all 30"
+python3 lab/spby_remote.py run "<command>"   # e.g. "svcscan all" (no numeric arg)
 python3 lab/spby_remote.py log N             # pull the last N device result logs
 ```
 

@@ -587,8 +587,17 @@ reached only indirectly (Metal/AGX).
 * **CLOSED branch:** `svcscan all` reports none of those 8 kexts openable → the
   maps are host-only and the app-reachable surface is fully covered by the
   existing commands.
-* **Decisive test:** run **`svcscan all 30`** on the phone (the definitive
-  app-openable census) — one command, already in the harness.
+* **Bounded evidence toward CLOSED [O] (2026-11-16):** the existing whole-plane
+  `svcscan all` capture (`results/svcscan_openable_24A446.txt`; MiPhone
+  2026-11-07; 1649 nodes / 392 classes, attempts=1) has **0/6** gap kexts
+  openable — 4/6 have their `*UserClient` class present as a node but not
+  openable, and `IOStreamFamily` / `AppleActuatorDriver` are absent entirely
+  (neither service nor client). attempts=1 and a single uid-501 sandboxed
+  context, so this is evidence **toward** CLOSED, not the close-out. Detail:
+  `results/device_test_plan_2026-11-15.md` §10.
+* **Decisive test:** run **`svcscan all`** on the phone (the definitive
+  app-openable census) — one command, already in the harness. (No numeric
+  argument: a bare integer is parsed as the node cap, §10.1.)
 
 **Device blocker:** both A15 units are `unavailable` in
 `xcrun devicectl list devices`, so the decisive test is queued, not run. No
