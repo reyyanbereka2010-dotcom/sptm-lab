@@ -19117,15 +19117,58 @@ Composite `chain [quick|quick-noheic|full]` and the `surfhunt` pinned battery
 are noted.
 
 **Scope decision.** Campaign rows stay at **14** (the four groups are secondary
-surfaces, several with pushed-input prerequisites); `lab/test_device_campaign.py`
-16/16 unchanged. The coverage matrix (`device_surface_matrix.py`) already lists
-these commands; §2.2 is the missing oracle/prerequisite half, not new plumbing.
+`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 382 — corpus generators rebuilt: `avc_corpus_gen.py` (AVCF) + `astc_corpus_gen.py`
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `a758fa6e`;
+dirty held at 681.
+
+**The last two host-side-blocked §2.2 prerequisites are now buildable.** §381
+left `avcfuzz` (no committed corpus generator) and `astcfuzz` (empty
+placeholder dirs, stale on-device hint) as blocked-by-absent-artifact. Both
+rebuilt as self-contained tools:
+
+- **`lab/avc_corpus_gen.py`** emits the exact **AVCF** container HEAD's
+  `avcLoadCorpus()` reads (`"AVCF"` + u32 BE version/count; per entry u16 BE
+  name + u32 BE data; mirrored by `parse_avcf()` and pinned by test). Base
+  stream is **synthesized I_PCM H.264** (SPS 66 + PPS + IDR slice over a 2×2
+  MB picture) — spec-valid without an encoder. Discipline from STATUS ~1288:
+  `selftest` mode proves parse→re-emit **byte-identical**, and every mutant
+  differs from the base in **exactly one named field** (34 entries: control,
+  11 SPS, 8 PPS, 8 slice-header, 2 slice-data, 4 truncation; 51 KB total —
+  pushable in one `push`). Note: the historical two-round corpus (1012 +
+  1626 entries) already recorded a **weak negative** on 24A446; this is the
+  reproducible rebuild, not a new claim.
+- **`lab/astc_corpus_gen.py`** emits 24 **flat** files for
+  `Documents/astc_vectors` (the probe parses every non-hidden file it finds):
+  a 1×1 PNG control **verified decodable with macOS ImageIO (`sips`)**, KTX v1
+  + DDS RGB8 structural controls, and 21 one-field mutants (magic flips,
+  dimension overflow/zero, kvdata/image-size lies, illegal block sizes, level
+  counts, truncations). The **manifest stays host-side**; the push step
+  flattens `ktx/ astc/ dds/` + controls. IAKC is deliberately not generated
+  (daemon-side zero-click class, no container spec).
+
+**Bugs caught by the tests before any device time:** `bytes(0x7F)` vs
+`bytes([0x7F])*384` (74 KB entry → 1571 B), PCM payload scaling with mutated
+SPS geometry (3.2 MB entry → capped), PNG chunk lengths/CRCs written
+little-endian (invalid → fixed big-endian), KTX `bytesOfKeyValueData` at
+offset 60 not 56.
+
+**Verification.** `lab/test_avc_corpus_gen.py` 9/9 (container roundtrip
+mirroring the loader; every entry splits to NAL types [7,8,5]; EPB invariants;
+field-targeted re-parse anchors for 18 mutants; truncation reality; pushable
+size), `lab/test_astc_corpus_gen.py` 8/8 (PNG CRC/chunk/zlib walk; KTX/ASTC/DDS
+header field roundtrips; mutation-landed checks; gen tree + manifest layout).
+Regression: `test_spby_pull` 8/8, `test_device_campaign` 16/16,
+`test_leak_classify` all, `test_gen_svc_sweep` all. Runbook §2.2's two
+prerequisite cells now name the working build+push steps.
 
 **Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
-Device units all `unavailable`. Surfaces: campaign rows 1–14 + §2.2 oracle table
-complete (no surface has commands without an oracle or a named prerequisite
-anymore). Residual device-gated gaps: G17/G18 dispatch case, G12 census-map
-coverage, the two absent corpus generators (`lab/avcfuzz.py`,
-`gen_astc_corpus.py`) and uncommitted default inputs
-(`trigger_112621.heic`, `crash_shading_type5.pdf`). First device action:
+Device units all `unavailable`. Surfaces: campaign rows 1–14 + §2.2 complete;
+every pushed-input prerequisite is now buildable or names its committed source.
+Residual uncommitted default inputs remain named (`trigger_112621.heic`,
+`crash_shading_type5.pdf` — substitutes exist: any pushed video/PDF,
+`lab/glyph_grift/fonts/trigger.pdf`). Device-gated gaps: G17/G18 dispatch case,
+G12 census-map coverage. First device action:
 `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
