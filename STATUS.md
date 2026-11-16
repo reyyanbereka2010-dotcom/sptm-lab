@@ -18970,3 +18970,44 @@ Device units all `unavailable`; campaign runner green (14/14). §9.1 and §9.2
 primitive oracles are now both runnable with existing HEAD commands plus this
 host-side `pull`; first device action when a unit is online:
 `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 378 — device prep: §9.1 paths corrected, census close-out hardened (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commits `241200d2`,
+`f4e65ce2`; dirty held at 681.
+
+**§9.1 read-oracle paths were wrong and are fixed.** `Documents/decmpfs_reads` is
+a **directory**, not a file: `DecmpfsSweep.repeatSweep` writes
+`Documents/decmpfs_reads/<v.name>_r<run>.bin` (`JBApp/DecmpfsSweep.swift` HEAD
+line 152). The `pull` target is therefore the per-run file, and the run that
+*produces* the read-backs is `decmpfs repeat N` (the bare `decmpfs` sweep only
+logs). §9.1 now reads `pull Documents/decmpfs_reads/chunked-produce0-one_r1.bin
+reads_r1.bin` — the vector name confirmed against the recorded samples
+`HEAD:results/kernel_read/leak_samples/chunked-produce0-one_{r1,r36,r40,r42}.bin`.
+
+**§3 census close-out no longer touches a forbidden path.** The gap close-out
+(`gen_svc_sweep.py … JBApp/SvcSweepTable.swift --generic|--add`) wrote straight
+to `JBApp/SvcSweepTable.swift`, which is **deleted in the working tree** (` D`,
+one of the 681). Routed through a scratch `$OUT` plus `git show HEAD:… | diff -`
+so device-time close-out cannot touch a dirty path.
+
+**Close-out mechanism verified working.** `lab/test_gen_svc_sweep.py` all pass;
+`gen_svc_sweep.py --generic FairPlayIOKit --generic IOStreamFamily` regenerates
+the whole table to a scratch path (5 exact-shape services, 295 shapes, +17 generic
+services), so the selector-map-family gap kexts have a real, tested close-out.
+
+**Prep-state verification (all green).** `lab/test_spby_pull.py` 8/8,
+`test_leak_classify.py` all pass, `test_device_campaign.py` 15/15,
+`test_gen_svc_sweep.py` all pass, `device_surface_matrix.py` rc 0
+(G19 **COVERED**, G17/G18 explicit gaps). Census GAP kexts (AppleSMC,
+FairPlayIOKit, IOAudio2Family, IOStreamFamily, AppleMultitouchDriver,
+AppleActuatorDriver) are each documented in §3 as correct-or-closeable after the
+one decisive `svcscan all` read.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`. Surfaces: campaign rows 1–14, matrix complete.
+Primitives: read oracle §9.1 (via new `pull`) and write oracle §9.2 both runnable
+on existing HEAD commands. Residual gaps are device-gated only (G17/G18 need a
+`JBApp/SSHServer.swift` dispatch case; G12 coverage needs `svcscan`). First device
+action when a unit is online: `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
