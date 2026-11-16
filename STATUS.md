@@ -19275,10 +19275,75 @@ time this session. No commands beyond `env` were run.
 (0 entries), git-invisible (empty dirs don't appear in porcelain), so the
 681 count is unaffected. Untracked by design; nothing was added to it.
 
+## 385 — device campaign §4 run: corrected 22 CLEAN / 1 ERROR (false-HIT incident); row-2 = IMFB wedge; §9.1 read oracle blocked by kernel engagement failure (inputs byte-verified)
+
+**Campaign executed (§4 rows 1–14, 23 receipts → `results/campaign_20261116/`,
+`d6c1e7ce`).** `lab/kc/device_campaign.py --wait --host 192.0.2.30` ran all rows
+to completion on the live device; the app survived the whole campaign (`run env`
+answers before and after). The raw headline **"HIT" was false**: all 4 HIT/PANIC
+verdicts were marker coincidences in banner/help/note text — `PoC F1OOB` (row 4
+tool banner), `survived (no panic this window)` (row 10), `…request-table OOB
+index` banner + `note: a hit is a panic/brk` + its indented continuation lines
+(row 11), `after a panic reboot …` help line + `weak_overrun=0` counter (row 13).
+The D5 substring-marker risk from the audit was realized, diagnosed from the raw
+receipts, and fixed.
+
+**classify() rewritten** (receipts stay the source of truth; classify is triage):
+per-line word-boundary patterns, NEGATIVE_LINE suppression (`no panic`,
+`survived`, `^\s*note:`, `oracle:` exit-criterion descriptions, `tool —` banner
+shape), note-block continuation tracking, and ksysfuzz counters counted only when
+**nonzero** (`oob=0 weak_overrun=0 userfault=0` is CLEAN; `oob=3` is HIT).
+`lab/test_device_campaign.py` **22/22** — the four receipt-coincidence shapes are
+pinned as regression cases. Corrected rescan over the stored receipts:
+**22 CLEAN (negative-in-window) + 1 ERROR**, no crash, panic, or leak-shaped
+output anywhere.
+
+**Row-2 root cause chain** (the one ERROR): (a) transport — the runner never
+forwarded `--timeout`, so `spby_remote`'s own ssh cap (120 s) fired under the
+row's 300 s budget; fixed with a pure `spby_run_argv()` that forwards it (test
+pinned). (b) At `--timeout 300` it still timed out (rc=124, rerun receipt kept).
+(c) Journal diagnosis: `selsweep`'s default set is 7 exact-shape + 14 generic
+services, output returns only at the end, budget is checked per call. Standalone
+per-service probes (`selsweep svc=… secs=10`): **7/8 complete** — only
+**IOMobileFramebuffer wedges**, and it wedges *mid-calls* (172 journal `PRE`
+lines, no `DONE`, in all three attempts today); every other exact-shape service
+and the AppleICA60 control (1800 calls) finished `DONE`. Not re-attempted;
+retry requires an app relaunch/reboot (device state, not tooling). Honest row-2
+verdict: 20/21 services swept clean, the IMFB section is blocked post-campaign.
+
+**Corrected row notes:** row 4 — F1 wrap accepted by the driver with `ctrlw`
+rejected (documented shape; no OOB readout, so CLEAN). Row 10 — sel15 all
+`0xe00002bc` (entitlement-gated), 800 calls, survived. Row 11 — 2,119,059 notify
+calls `kr=0` (894 `kr=0xf`), survived; the only "panic" line is the tool's own
+oracle *description*. Row 13 — 26,844 calls, all OOB counters 0, hits file empty
+→ **§9.2 write oracle negative-in-window**. Row 14 — CLEAN/expected. Rows 7/8 —
+prerequisite-gated, **not exercised** (never a negative).
+
+**Push path byte-verified for the first time.** 7/7 pushed decmpfs files pulled
+back off the device sha256-match the host generator originals byte-for-byte
+(manifest, both `decmpfs.hex`, `chunked-valid/rfork.bin` 131,402 B multi-chunk,
+`original.bin` 131,072 B multi-chunk) — the P1 statfile size-verify now has a
+full byte-level round-trip behind it.
+
+**§9.1 read oracle BLOCKED — kernel engagement failure; inputs exonerated; not
+scored as a negative.** `decmpfs repeat 2`/`repeat 1`: every hostile config
+reports `stat=0 read=0B` and the read files exist at size=0. `decmpfs sweep`
+run twice (STEP-0 gate PASSED, setxattr/getxattr round-trip ok, every recipe
+step errno-0): **both valid controls fail identically** — `stat size=0 readback=0B`,
+"kernel did not engage decompression" — while the Nov 14–15 journal shows the
+same recipe producing `stat size=131072 readback=131072B` with kernel-range
+qwords on this device. Vector content is proven identical (7/7 sha256), the
+in-process xattr plumbing is proven working (gate), and `tmp` is clean — the
+filesystem/kernel simply does not engage transparent decompression on new files
+in the current process/device state. Zero-length reads are **not** a leak-oracle
+negative; scoring `leak_classify` on them is prohibited by the §2.2 MISS rule.
+Blocked on the same operator action as row 2: **app relaunch** (then re-run
+`decmpfs sweep` → `repeat 2` → pull → `leak_classify`).
+
 **Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
-Tooling: audited, fixed, tested, gate GO. Device: online (192.0.2.30,
-SPBYHelper2, `env`-verified) — the §2.3 input-prep sequence and the §4
-campaign (`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`,
-rows 1–14) are now executable on a real device; G17/G18 still need the dirty
-dispatch file, G12 closes with on-device `svcscan`. Next device action per
-runbook: §2.3 input prep, then the campaign, then §9.1/§9.2 oracles.
+`test_device_campaign` 22/22, `test_spby_pull` 13/13, count back to 681 after
+`d6c1e7ce` and this entry. Device online at 192.0.2.30 (SPBYHelper2). Open:
+row-2 IMFB section + §9.1 read oracle (both need the app relaunch), §2.2
+decode campaigns (`avcfuzz corpus.bin 0 0 120 0.35 hw`, `astcfuzz
+astc_vectors 40`) still unrun on device, G17/G18 (dirty dispatch file), G12
+(on-device `svcscan`).
