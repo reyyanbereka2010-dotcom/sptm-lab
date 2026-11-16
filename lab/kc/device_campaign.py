@@ -282,6 +282,11 @@ def main():
         print("\n(dry-run: no device contacted)")
         return
 
+    # A plan dump is a pure host-side artifact: never fall through into the
+    # on-device campaign (that would launch fuzzing off a "dump the plan" call).
+    if a.plan_json:
+        return
+
     if a.wait:
         ok, out = wait_for_device(a.host)
         print(out.strip())

@@ -113,6 +113,31 @@ def test_summary_all_clean():
     assert s["headline"] == "CLEAN" and not s["hit_any"], s
 
 
+def test_plan_json_dumps_and_returns_without_device():
+    # `--plan-json` must be a pure host-side dump: it writes the plan and returns
+    # WITHOUT falling through into the on-device campaign (a "dump the plan" call
+    # must never launch fuzzing, nor hang in per-command discovery when offline).
+    import json
+    import tempfile
+    orig_argv = sys.argv
+    orig_run = DC.run_via_spby
+
+    def _boom(*a, **k):
+        raise AssertionError("campaign ran a device command off --plan-json")
+
+    DC.run_via_spby = _boom
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            out = os.path.join(td, "plan.json")
+            sys.argv = ["device_campaign.py", "--plan-json", out]
+            DC.main()          # must return, not run the campaign
+            data = json.load(open(out))
+            assert [r["n"] for r in data] == list(range(1, 15)), data
+    finally:
+        sys.argv = orig_argv
+        DC.run_via_spby = orig_run
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     bad = 0
