@@ -402,9 +402,14 @@ classes, confirms two things a device session needs before it regenerates in ang
       --add AppleSMC=com.apple.driver.AppleSMC
   xcodegen generate --spec project.yml
   xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper -sdk iphoneos \
-      -configuration Release CODE_SIGNING_ALLOWED=NO build
+      -configuration Release -derivedDataPath /tmp/gapapply/dd \
+      CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
   # then install VTDraw.app and run `selsweep` per §4
   ```
+
+  (Flags mirror the *tested* `lab/kc/verify_app_build.sh` recipe — that script is
+  the one verified to build HEAD + the one-line fix with 0 errors; keep the two in
+  sync so the gap rebuild cannot differ from the verified one.)
 
   Wire only the classes `--svcscan` reports **openable** that are still un-wired
   (§3: `AppleMultitouchDriver`/`AppleActuatorDriver`/`AppleSMC` are expected to be
