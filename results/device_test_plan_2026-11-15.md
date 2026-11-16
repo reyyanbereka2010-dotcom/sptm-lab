@@ -198,6 +198,88 @@ skips `lpheic` so the SSH session survives automation. Fast pinned battery for
 the CLCD/scaler/ANE/IOSurface shapes: `surfhunt` (runs `clcdfuzz` + `scalerfuzz`
 + `anefuzz` + `ioscall` pins).
 
+### 2.3 Device input prep — push runbook (once per session) — [O]
+
+Every pushed-input command in §2.2 MISSes without its file in the app's
+Documents. This is the copy-paste prep sequence (after `spby_remote.py wait`).
+
+**VideoToolbox decode inputs** (`avread` / `avplay` / `avthumb`; committed,
+ffprobe-verified H.264 Constrained Baseline, 10 frames):
+
+```sh
+python3 lab/spby_remote.py push results/push_inputs/sample_h264_320x240.mp4 sample_h264.mp4
+python3 lab/spby_remote.py push results/push_inputs/sample_h264_64x64.mp4  sample_h264_64.mp4
+# then: avread sample_h264.mp4  |  avread sample_h264.mp4 native
+#       avplay sample_h264.mp4  |  avthumb sample_h264.mp4
+```
+
+More inputs when wanted:
+`ffmpeg -f lavfi -i testsrc2=duration=1:size=WxH:rate=10 -c:v libx264 -profile:v
+baseline -pix_fmt yuv420p -movflags +faststart -y out.mp4`
+
+**`avcfuzz` corpus** (one AVCF file; `Documents/corpus.bin`):
+
+```sh
+python3 lab/avc_corpus_gen.py gen --out /tmp/corpus.bin
+python3 lab/spby_remote.py push /tmp/corpus.bin corpus.bin
+# then: avcfuzz corpus.bin 0 0 120 0.35 hw
+```
+
+**`astcfuzz` corpus** (flat files; **manifest stays host-side** — the probe
+parses every non-hidden file it finds):
+
+```sh
+python3 lab/astc_corpus_gen.py gen --out results/astc_corpus
+for f in results/astc_corpus/ktx/* results/astc_corpus/astc/* \
+         results/astc_corpus/dds/* results/astc_corpus/control-*; do
+  python3 lab/spby_remote.py push "$f" astc_vectors/"$(basename "$f")"
+done
+# then: astcfuzz astc_vectors 40
+```
+
+**112611 PDFs** (`qltest` / `pdfdraw` / `pdfpreview`): the real trigger +
+control exist on disk, **untracked** (`results/shading_pdfs/` is inside the
+protected dirty set — push FROM it, never commit it):
+
+```sh
+python3 lab/spby_remote.py push results/shading_pdfs/crash_shading_type5.pdf  crash_shading_type5.pdf
+python3 lab/spby_remote.py push results/shading_pdfs/control_shading_type5.pdf control_shading_type5.pdf
+# then: pdfdraw crash_shading_type5.pdf ; pdfpreview crash_shading_type5.pdf
+#       qltest control_shading_type5.pdf crash_shading_type5.pdf
+# committed fallback for a structural run: lab/glyph_grift/fonts/trigger.pdf
+```
+
+**112621 HEIC** (`lpheic`): a static-HEIC sample exercises the
+fetch/transcode path only — the CVE trigger is an *animated*-HEIC mismatch and
+no generator for it is in the repo (the historical trigger file must come from
+the operator's PoC copy):
+
+```sh
+python3 lab/spby_remote.py push results/push_inputs/sample_static_1x1.heic trigger_static.heic
+# then: lpheic trigger_static.heic
+```
+
+**`fontprobe` mutated-font input** (optional — the system-font control needs no
+push). Note: a *relative* arg resolves against the app's working directory, not
+Documents — get the absolute Documents path from `env` first:
+
+```sh
+python3 lab/spby_remote.py run env                  # read docDir
+python3 lab/spby_remote.py push lab/glyph_grift/fonts/trigger.ttf trigger.ttf
+# then: fontprobe <docDir>/trigger.ttf
+```
+
+**decmpfs vectors** (the §9.1 read-oracle prerequisite): the full generate+push
+block lives in **§9.1** — that is the canonical copy, not duplicated here.
+
+**No push needed:** `svcscan`/`selsweep`/`fuzzsvc`, `ios*`, `f1test`,
+`scalerfuzz`, `agxfuzz`/`metalfuzz`/`metalblit`/`race`, `clcdfuzz`/`imf*`,
+`ane*`, `jpeg`/`jrace` (stage-C gated), `probe` (all), `dirace` (needs a
+mounted disk image, not a push), `dupertest`, `ipc*`, `necpfuzz`, `ksysfuzz`,
+`vtprobe`/`vtjpeg` (built-in seeds), `cfuzz`/`shading`/`cgbias`, `amfid`
+(builds its container on-device), `fdleak`, `xpcsend`, `daemons`, `env`.
+`chain` needs only the PDF + HEIC pushes above.
+
 ---
 
 ## 3. Gaps and how to close them — [O]/[TBD]
