@@ -345,3 +345,38 @@ Coverage itself and all openability remain **device-gated** (`svcscan all 30`).
 
 Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
 uid 501.
+
+## 7. Addendum — the newly-named gap surface is not a user-copy sink [O, static, bounded]
+
+Clause-1 check on the surface §1–6 just named. The gap handlers were never
+previously audited by name; the natural kern-rw question is whether any is a thin
+wrapper doing an unchecked `copyin`/`copyout` on a user-supplied size.
+
+Test: the **114 unique gap targets** (the 74 map handlers + the 39 resolved
+adapter slot targets, deduplicated) were disassembled over a 0x800-byte window
+and scanned for a direct `bl` to `copyin` (`0xa3acec0`), `copyout`
+(`0xa3ada3c`), `copyinstr` (`0xa3ad8b0`), or the copy engines
+(`0xa1f49e0`/`0xa1f4bb4`/`0xa1f4ca8`); then each target's direct callees
+(0x400-byte window) were scanned the same way.
+
+| measurement | result |
+|---|---|
+| unique gap targets scanned | 114 |
+| targets with a **direct** copy-primitive call | **0** |
+| unique direct callees of those targets | 76 |
+| callees that themselves call a copy primitive | **0** |
+
+**Finding.** No gap handler calls a user-copy primitive, directly or one level
+deep. The bodies are thin dispatchers/validators — provider null-check
+(`ldr x,[x0,#0xd8]; cbz`), an argument/size check (e.g.
+`IOStreamUserClient::openMethod`: `cbz x3; cmp x3,#4; b.hs`), then an
+authenticated virtual dispatch into the driver — not copy sinks. Consistent
+with G5 (no alloc/copy mismatch) and the G13–G16 copy-family close.
+
+**Caveat (why bounded, not proven-absent).** Depth is one call level and windows
+are 0x800/0x400 bytes; a deeper or out-of-window indirect copy is not excluded.
+This is a targeted negative on the newly-named surface, not a whole-call-graph
+proof. Grade **[O, static, bounded]**.
+
+Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+uid 501.
