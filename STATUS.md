@@ -19347,3 +19347,40 @@ row-2 IMFB section + §9.1 read oracle (both need the app relaunch), §2.2
 decode campaigns (`avcfuzz corpus.bin 0 0 120 0.35 hw`, `astcfuzz
 astc_vectors 40`) still unrun on device, G17/G18 (dirty dispatch file), G12
 (on-device `svcscan`).
+
+## 386 — post-relaunch re-test: relaunch insufficient; engagement failure + IMFB wedge are kernel-level; device reboot requested
+
+**App relaunched (operator action), fresh process, same container
+(712CCE55…, `env`-verified).** The §9.1 blockage and the row-2 wedge were both
+re-tested against the fresh process:
+
+- **`decmpfs sweep` post-relaunch: identical failure.** Gate PASSED, every
+  recipe step errno-0, and **both valid controls** still report
+  `stat size=0 readback=0B` — the filesystem/kernel still does not engage
+  transparent decompression on new files. The failure is therefore NOT
+  accumulated process state (heap/fd/mach-port degradation from the campaign
+  is now ruled out as the cause).
+- **IMFB standalone probe post-relaunch** (`selsweep
+  svc=IOMobileFramebuffer secs=10`, 42 s cap): no output, no completion — the
+  wedge persists in a fresh process → **kernel-level**, same class as the
+  engagement failure.
+- **Capacity probe:** a 3 MB push (175 chunks) landed statfile-verified →
+  ≥3 MB writable; the probe file was shrunk back to a 3-byte residue
+  (`writefile` truncates; the interpreter has no delete command — residue
+  `Documents/capacity_probe.bin` documented).
+- **Historical Nov-15 read buffers are gone:** `decmpfs_reads/
+  chunked-produce0-one_r{36,40,42}.bin` no longer exist (only today's r1/r2
+  rewrites). ~5.5 MB of files were removed outside this session's tooling
+  (operator cleanup suspected); the rest of Documents is intact (the selsweep
+  journal still holds the Nov-14/15 entries).
+
+**Conclusion.** Two independent kernel/device-level failures, both surviving an
+app relaunch, on a device that ran 26,844 wild syscalls, ~2.1 M mach ops, 800
+IMFB calls, and a whole-plane scan today. Remaining remediation: **full device
+reboot** (which row 2's IMFB section needs anyway). If the engagement failure
+persists post-reboot, the next hypothesis tier is volume/storage or OS-level
+(operator to check free storage alongside the reboot). The §9.1 zero reads
+remain unscored — no oracle verdict was or will be drawn from them.
+
+**Standing state unchanged:** no static primitive; kread `NONE`, kwrite `NONE`,
+uid 501; count → 681 after this entry.
