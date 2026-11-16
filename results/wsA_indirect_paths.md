@@ -457,3 +457,25 @@ Follow-up on §A (`IOAccessoryManager 0xfffffff0098bd7f8`). Detail:
 
 **Verdict: discounted (tool artifact).** Lead (3) is not a Workstream-A path;
 no primitive.
+
+## 12. `idx_store` sink class triaged — over-broad, no app-reachable unchecked index (2026-11-16)
+
+Follow-up on §2.5/§3's OOB-write sink class (255 `idx_store` rows, "all … a
+computed (non-constant) index"). Detail: `results/wsA_idxstore_triage_2026-11-16.md`.
+
+* **Carrier distribution:** 84 bitfield mask, **73 `mov #imm` (constant →
+  false positive)**, 24 `add`, 18 `lsl`, 16 `udiv`, 12 load, **9 multiply**,
+  4 `clz`, rest misc.
+* **The 9 multiply carriers:** 6 in `AppleARMCFIFlashController`
+  (`_programSector`/`writePort`, internal NOR-flash driver, no app path), 2 AGX
+  (caveated), **1 core-kernel** `0xa988dc4: umull x12,w26,w28` = loop counter ×
+  constant stride — bounded.
+* **The 7 terminal-argument candidates** are `cmp`-bounded before the store or
+  internal drivers (`IONVMeController` accessor, `AppleNVMeRequestPoolTagReserve`)
+  with no app trigger.
+* **Same classifier defect as §1/A:** constant-in-register and
+  masked/bitfield-derived indices are counted as "computed index".
+
+**Verdict: over-broad; no app-reachable unchecked attacker-indexed OOB write
+surfaced.** Host-static triage (≈75 % resolved), not a proof; the device
+write-direction oracle remains decisive.

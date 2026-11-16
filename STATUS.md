@@ -18155,3 +18155,45 @@ unchecked attacker-controlled dispatch index. Detail:
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 359 — Workstream A `idx_store` sink class triaged: over-broad, no app-reachable unchecked index (2026-11-16)
+
+Objective part 1. `results/wsA_indirect.json` marks **255 `idx_store`** sinks —
+"store whose address has a non-constant register index" — in the 4,996
+indirect-target functions. This is the inventory's direct OOB-**write** candidate
+class (report §2.5/§3: "all 255 have a computed (non-constant) index").
+
+**Triaged [O] — the class is over-broad; no app-reachable unchecked
+attacker-indexed OOB write surfaced.**
+
+* **Carrier distribution (last writer of the index reg):** 84 bitfield mask
+  (`and`/`bfi`/`ubfx`/`ubfiz`), **73 `mov #imm` (constant materialised into a
+  register — false positive)**, 24 `add`, 18 `lsl` (scaled), 16 `udiv` (bucket),
+  12 load (field/counter), **9 `mul`/`madd`/`umull`**, 4 `clz`, rest misc.
+* **Recursive origin** collapses `mov`/`add`: 75 terminate in a constant, 67 in a
+  bitfield mask, 16 divide, 14 load, 9 multiply, 6 count, and only **7** in a
+  bare function argument.
+* **The 9 multiply carriers** (only structurally unbounded shape): 6 in
+  `AppleARMCFIFlashController::_programSector`/`::writePort` (internal NOR-flash
+  driver, indirect-called, no app path), 2 AGX (already caveated 0/23), and
+  **1 core-kernel** (`0xa988dc4: umull x12,w26,w28`) which is **loop counter
+  `w26` × constant stride `0x18`** — bounded.
+* **The 7 terminal-argument candidates** are either `cmp`-bounded before the
+  store (`0xa8f1368`, `0xa8b89f4`, the `0xa8b8a2x` hash loops) or internal
+  drivers with no app trigger (`IONVMeController` register accessor
+  `0x9b11320`, `AppleNVMeRequestPoolTagReserve::ReturnRequestToPool`
+  `0x9ae4d28`).
+* **Representatives** (`0xa8b89a4`, `0xa98a5a0`, `0x82f6150`, `0xa9d64c4`)
+  all carry an explicit capacity/loop guard.
+
+**Limitation.** Host-static triage, not a proof: the recursive pass resolved
+~75 % of rows to a bounded/constant terminal; the residual `deep`/edge rows were
+not each closed, and observed bounds are local invariants (cf. §357, check at the
+writer). Decisive test remains the on-device write-direction oracle, blocked.
+
+**Same classifier defect as §358:** constant offsets in registers and
+masked/bitfield derives are mis-classified as "computed index". Detail:
+`results/wsA_idxstore_triage_2026-11-16.md`.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
