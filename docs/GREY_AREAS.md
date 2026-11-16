@@ -407,6 +407,41 @@ bounds-checked, and the 0x18 decode validated on-device. An output-selector
 leak scan returned no kernel-shaped qword (no info leak). No primitive found;
 the kern-rw fork stays closed at this surface.
 
+## G11 — M2Scaler accelerator selector surface (`IOSurfaceAcceleratorClient`, 12 selectors, stride `0x30`)
+
+**Anchor:** STATUS §340, `results/m2scaler_accelclient_surface_2026-11-15.md`.
+
+**Why it exists.** Every app-openable census in this tree decodes only two
+dispatch layouts — classic `IOExternalMethodDispatch` (24 B) and the 2022
+variant (40 B). `IOSurfaceAcceleratorClient` returns its selector map from
+`getTargetAndMethodForIndex` @ `0xfffffff008d01ffc` with entry stride **`0x30`**
+(table `0xfffffff007e42e70`, 12 entries), so its whole method surface is
+invisible to the census. `com.apple.driver.AppleM2ScalerCSCDriver` therefore has
+**zero table rows** in `kctriage_all_24A446_0x18_validated.json` despite being
+app-reachable (`results/wsB_memmap_inventory.md` §1 "service opens";
+`results/scaler_spu_small_recheck_2026-11-09.md` "reachable but bounded client").
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — a handler's callee closure has a store indexed/lengthed by `structureInput` with no dominating bound | a new *app-reachable* write-shaped candidate | feeds G1 with a reachable surface (unlike `T-M2S-PLANES`); rank against the closed set |
+| **CLOSED** — every such store is capacity-checked or count-bounded | the surface closes negative, with handler names | extends the §336 "openable surface is clean" negative to the selector-map layout |
+
+**Decisive test — `T-ACCEL-TABLE` (host).** In the 12 `IOSurfaceAcceleratorClient`
+selectors' direct + virtual callee closure, is there a store whose index or
+length derives from `structureInput` without a dominating bound? Start with
+`user_transform_surface` (432 B `TransformSurfaceData`) and `user_kernel_tests`
+(4008 B `IOSAKernelTestsArguments`). Session residue: AM2S `__text` carries
+**1,023** register-indexed stores, never audited; `processSdTimingInfo` spot-check
+is bounded (constant-`#5` loop).
+
+**Related, not this item:** `T-M2S-PLANES` (`setTransformFormat` plane clamp) is
+**downgraded**, not part of G11 — STATUS §340.3 closes the `configureStart`
+`+0x140` receiver as `IosaFirmwareControlMSR23::enqueueFrame` and leaves
+`setTransformFormat` with no static caller, so the 27.3 clamp reads as defensive.
+
+**Status today:** **OPEN** — surface enumerated [O] and unaudited; `T-ACCEL-TABLE`
+is the decisive host step. No device half required for the first pass.
+
 ## Where this leaves the tree
 
 * `main` — the analysis + negative-result record (G1 CLOSED, documented negative).

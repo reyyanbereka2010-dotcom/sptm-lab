@@ -17128,3 +17128,114 @@ delivery of an `IOSurface+0x98 > 3` surface to `setTransformFormat`) is
 unchanged and still bounded. `target proof: CLOSED`, kread `NONE`, kwrite
 `NONE`, uid 501. Doc: `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md` §9;
 tools `lab/kc/m2s_ab_compare.py`, `lab/kc/m2s_global_slot.py`.
+
+## 340 — Next path to kern rw: the M2Scaler accelerator selector surface (`IOSurfaceAcceleratorClient`, 12 selectors, stride `0x30`) the census never saw (2026-11-15)
+
+Response to "next path that closest to kern rw". Both devices
+(`MiPhone` `<DEVICE_UDID_14_6>`, `Ab. B` `<DEVICE_UDID_ALT>`) show
+`unavailable` in `xcrun devicectl list devices`, so this pass is **host-only** —
+no device claim. Doc: `results/m2scaler_accelclient_surface_2026-11-15.md`.
+
+### 340.1 The blind spot is a *stride*, not a caller [O]
+
+`results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json`
+enumerates **68 kexts with dispatch tables**; `com.apple.driver.AppleM2ScalerCSCDriver`
+is **not one of them** (zero table rows; zero kexts match "Scaler"). The census
+(`lab/kc/kctriage.py`, `lab/kc/method_table.py`) decodes exactly two layouts —
+classic `IOExternalMethodDispatch` (24 B) and the 2022 variant (40 B). The
+accelerator client uses neither. Its selector map is returned by
+`IOSurfaceAcceleratorClient::getTargetAndMethodForIndex` @ `0xfffffff008d01ffc`:
+
+```
+0x8d01ffc  bti     c
+0x8d02000  cmp     w2, #0xb
+0x8d02004  b.hi    0x8d02034          ; index > 11 -> NULL
+0x8d02008  mov     w8, #0x30          ; <-- entry stride 0x30
+0x8d0200c  adrp    x9, 0x7e42000
+0x8d02010  add     x9, x9, #0xe70     ; table base 0xfffffff007e42e70
+0x8d02014  umull   x8, w2, w8
+0x8d02018  str     x0, [x1]
+0x8d0201c  cmp     x8, w8, sxtw
+0x8d02020  add     x0, x9, w8, sxtw    ; entry = base + index*0x30
+0x8d0202c  csel    x0, x0, x16, eq
+0x8d02030  ret
+0x8d02034  mov     x0, #0
+0x8d02038  ret
+```
+
+A 48-byte stride is not a layout the census understands, and the table carries no
+in-image pointer that pulls it into any other pass, so the kext is invisible to
+the "app-openable surface is clean" negative re-validated in §336.
+
+### 340.2 The surface — 12 app-reachable selectors [O]
+
+`0xfffffff007e42e70`, stride `0x30`, handler pointer at entry `+0x8`:
+
+| idx | handler | declared struct size |
+|---:|---|---:|
+| 0 | `user_capture_surface(CaptureSurfaceArgs*)` | out `0xffffffff` |
+| 1 | `user_transform_surface(TransformSurfaceData*)` | in `0x1b0` (432) |
+| 2 | `user_abort_copies()` | — |
+| 3 | `user_abort_captures()` | — |
+| 4 | `user_set_filter(SetFilterArgs*)` | in `0x20` |
+| 5 | `user_get_iosurfaceaccelerator_id(uint*)` | — |
+| 6 | `user_kernel_tests(IOSAKernelTestsArguments*)` | in **`0xfa8`** (4008) |
+| 7 | `user_get_histogram(void*)` | 8 |
+| 8 | `user_get_iosaDiag(void*)` | 8 |
+| 9 | `user_get_estimation(TransformEstimationData*)` | `0x10` |
+| 10 | `user_set_client_property(IOSurfaceAcceleratorClientProperty*)` | `0x18` |
+| 11 | `user_get_capabilities(void*)` | — |
+
+Reachability substrate (carried, not re-run): `results/wsB_memmap_inventory.md`
+§1/§1.4 records `IOSurfaceAcceleratorClient` **"service opens"** from an app
+container; `results/scaler_spu_small_recheck_2026-11-09.md` records the scaler as
+a "reachable but bounded `IOSurfaceAccelerator` client". `clientMemoryForType` is
+a dead `kIOReturnError` stub — one method, not the 12-selector map. Two handlers
+stand out on declared size: `user_kernel_tests` (4008 B struct) and
+`user_transform_surface` (432 B on the main transform path).
+
+### 340.3 The `+0x140` receiver question is now closed — it is `enqueueFrame` [O]
+
+Settles the last *inferred* item of `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md`
+§8.3/§9.5. `AppleM2ScalerCSCHalMSR23::configureStart_gatedContext` resolves its
+`safeMetaCast` argument to `[0xfffffff007e3f258]` = `IosaFirmwareControlMSR23::gMetaClass`,
+and that object's vtable slot `+0x140` is
+`IosaFirmwareControlMSR23::enqueueFrame(M2ScalerCSCRequest*)` @ `0x8ce5528`
+(`+0x148` = `canEnqueueFrame` @ `0x8ce5614`) — **not** `setTransformFormat`.
+Corroboration: the slot *index* is identical in base and derived classes
+(`vtable for AppleM2ScalerCSCHal` `+0x140` = `0x8d2b3f0`; `…HalMSR` `+0x140` =
+`0x8d5bc2c` = `setTransformFormat`), so a base-typed dispatch would also be
+`+0x140` and would have appeared in the §339.4 whole-image scan. It did not.
+With the `0` direct callers (§339.3), **`setTransformFormat` has no statically
+visible caller** on 24A446, and the 27.3 plane clamp reads as **defensive** —
+`T-M2S-PLANES` keeps its definition but its expected outcome moves to *fail*.
+
+### 340.4 Where a write would have to live [O]
+
+AM2S `__text` has **1,023** register-indexed stores (`[xBase,xIndex(,lsl #n)]`);
+none has ever been fed through the openable audit, because the kext has no census
+table. The `M2ScalerCSCRequest`-parameterised virtual path
+(`enqueueFrame`/`canEnqueueFrame`/`processSdTileInfo`/`processSdTimingInfo`/…) is
+the natural sink set. Spot-checked: `processSdTimingInfo` (`0x8ce607c`) has three
+indexed stores, all in constant-`#5` loops into a 40-byte stack array —
+**bounded**. One of 1,023; the rest are the audit.
+
+### 340.5 Verdict
+
+* **OPEN (new):** accelerator selector surface — `IOSurfaceAcceleratorClient`,
+  12 selectors, stride `0x30`, unaudited.
+* **CLOSED [O, static]:** `configureStart` `+0x140` receiver =
+  `IosaFirmwareControlMSR23` (`enqueueFrame`); `setTransformFormat` has no static
+  caller; the 27.3 clamp is defensive.
+* Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite
+  `NONE`, uid 501.
+
+### 340.6 Named next move
+
+`T-ACCEL-TABLE` (host, decisive now): in the 12 selectors' direct + virtual callee
+closure, **is there a store indexed/lengthed by `structureInput` without a
+dominating bound?** Start with `user_transform_surface` and `user_kernel_tests`.
+Yes → a new app-reachable write-shaped candidate that feeds G1 with a *reachable*
+surface (unlike `T-M2S-PLANES`). No → the surface closes negative with names.
+Follow with `T-CENSUS-SELMAP` (generalize the census to
+`getTargetAndMethodForIndex`-style selector maps of any stride).
