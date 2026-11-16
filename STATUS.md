@@ -19693,3 +19693,33 @@ call level: every §4 row verdicted, §2.2 closed, §9.1 device-gated (final),
 kwrite `NONE`, uid 501. Remaining work is rebuild-class only (G17/G18
 entitlement patch inside the binary — operator-side). Count → 681 after this
 entry.
+
+## 393 — 27.0.1→27.2 unresolved-delta review: classified findings report; two §6 re-pins executed (IOHID siblings [E]→[O], SPTM TLBI knob dormant in stock DT)
+
+Deliverable: `results/unresolved_delta_review_27_0_1_vs_27_2_2026-11-16.md` —
+the 27.0.1 (24A446) → 27.2 (24B119/24B5099f) static comparison re-classified
+into fix-revealed bugs (A1–A8), sibling/residual claims (B1–B6), stripped-binary
+review debt (C1–C5), and the excluded (disproven) list (D). Every row carries
+component / bug class / evidence grade / status; KRW is never labeled —
+standing `kread NONE`, `kwrite NONE` unchanged. No device run (host-only,
+read-only).
+
+**Two audit §6 re-pins executed this session (both decisive):**
+1. **IOHID caps-table siblings [E]→[O]** (`results/iohid_caps_siblings_272_repinned_2026-11-16.md`):
+   full-image ×0x14-scale sweep of `com.apple.iokit.IOHIDFamily` on both KCs —
+   exactly **6** lookup sites; **A 6/6 unguarded; B 2/6 fixed (the 112515
+   twins) + 4/6 still wrap-only** — the duper-cves sibling claim confirmed on
+   our builds. All six are `"hid "`-magic descriptor readers, all loads (no
+   store); one sibling is chained (index from another unguarded ×0x28 read);
+   cluster roots at `0x9a96b00` (PAC vtable-slot dispatch). Reachability still
+   gated by the descriptor-producer entitlements (§149.3); the one deciding
+   test is enumerating non-gated producer paths.
+2. **SPTM `verify-gmmu-tlbis-at-sync` DT inventory** (`results/sptm_tlbi_knob_dt_inventory_2026-11-16.md`):
+   SPTM 27.2 gates the GMMU-TLBI verification on three DeviceTree properties;
+   the **shipped 24B119 d49ap DeviceTree sets none of them** (lzfse-decoded
+   full parse, controls validated) — the hardening is dormant in stock config
+   on this device. Hardening-coverage finding, not a bug claim.
+
+B3/B4 (ImageIO `_APPx`, libarchive RockRidge) remain hypothesis [E], pending a
+27.2 DSC extract (both IPSWs present in sptm-resources); plan recorded in the
+report. Count → 681 after this entry.
