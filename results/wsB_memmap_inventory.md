@@ -45,6 +45,24 @@ Base stub (evidence):
 So the map axis has **two live implementers**, not one: **IMF (type 3 only)** and
 **ANE (type-keyed)**. The ANE one is new and is the top-ranked candidate below.
 
+> **Post-hoc closure (2026-11-08, STATUS §212) — the ANE candidate is CLOSED.**
+> This section, row 1.3, §4.2/§6.3 and candidate #1 were written from the static
+> 24A446 image (this inventory is the 2026-11-06 §162 snapshot). The ANE
+> `clientMemoryForType` path was subsequently closed by status §212: the descriptor
+> table at `UC+0x188` is **never populated** from any app-reachable selector (the
+> `ANE_MemoryMapRequest` population is `blraa`-dispatched from a
+> privileged/kernel-side handler with **0** BL/data-pointer references in the full
+> 64 MB KC), confirmed live by the `anemapio` probe — `IOConnectMapMemory64` types
+> **0–20** all return `kIOReturnBadArgument` (`0xe00002c2`), and the stateful B5/B6
+> recheck returns `kIOReturnNotFound` (`0xe00002f0`) with **no mapping**. So the
+> "POSITIVE (reachable)" verdicts below mean only that the *handler* is real and
+> the *service* opens — **no descriptor is ever returned on the app path**, and
+> candidate #1's ownership/lifetime question is therefore unreachable from uid 501.
+> Receipts: `STATUS.md` §212; `results/krw_probe_2026-11-10b/anemapio.txt`;
+> `results/ane_b5_b6_stateful_recheck_2026-11-11.md`;
+> `results/krw_probe_2026-11-11j/anemapio_state.txt`. See STATUS §4 ("all wsB
+> memmap inventory candidates are now closed") and §162 for the full closure list.
+
 Two hooks stay closed by prior work, reported for completeness:
 - §121 `clientMemoryForType` — **NEGATIVE-by-prior-work** for the type/index
   interpretation of the *generic* slot; see Section 2 for the 24A446 correction.
@@ -63,7 +81,7 @@ back, and whether its contents/geometry are attacker-influenced.
 |---|---|---|---|---|---|
 | 1.1 | base `IOUserClient::clientMemoryForType` | `0xfffffff00a9c1524` (`mov w0,#0x2c7;ret`) | none — never returns a descriptor | n/a | **NEGATIVE** |
 | 1.2 | `IOMobileFramebufferUserClient::clientMemoryForType` | `0xfffffff009ac7a38`: `cmp w1,#3; b.ne →0x9ac7a8c`; `ldr x0,[x0,#0x3b8]`; `ldr x8,[x16,#0xa0]!; blraa x8,x16`; `str x0,[x20]` | `[self+0x3b8]`, a **DCP service property object** obtained via `IORegistryEntry::copyProperty("function-frame_swap")`. Set at `0xfffffff009aa9f54` (`str x0,[x19,#0x3b8]`), where `x0 = fn([x19+0x198], "function-frame_swap")`. Only `type==3` returns it; other types return success **without** writing `*memory`. | yes (types 0–7) | **POSITIVE (reachable)** / descriptor kernel-owned |
-| 1.3 | ANE `clientMemoryForType` (shared by all 5 ANE client classes) | `0xfffffff008a029cc`: `ldr x0,[x19,#0x188]`; `bl 0x89ff32c`; `… ldr x8,[x16,#0x20]!; blraa`; `str x23,[x22]` | descriptor looked up in a **type-keyed table at `[device+0x108]`** (open-addressed hashmap: helper `0x89ff504` computes `key mod capacity`, bounds-checks `idx < count`, walks buckets at `[+0x0]`, count `[+0x10]`). Table populated by ANE's memory-map selectors (`ANE_MemoryMapRequest`, `ANE_MapMutableWeightsBuffer`, `createANESurface`). `type` is a hash **key**, not pinned. | **yes (type 1)** | **POSITIVE (reachable)** / descriptor kernel-owned (needs ownership follow-up) |
+| 1.3 | ANE `clientMemoryForType` (shared by all 5 ANE client classes) | `0xfffffff008a029cc`: `ldr x0,[x19,#0x188]`; `bl 0x89ff32c`; `… ldr x8,[x16,#0x20]!; blraa`; `str x23,[x22]` | descriptor looked up in a **type-keyed table at `[device+0x108]`** (open-addressed hashmap: helper `0x89ff504` computes `key mod capacity`, bounds-checks `idx < count`, walks buckets at `[+0x0]`, count `[+0x10]`). Table populated by ANE's memory-map selectors (`ANE_MemoryMapRequest`, `ANE_MapMutableWeightsBuffer`, `createANESurface`). `type` is a hash **key**, not pinned. | **yes (type 1)** | **POSITIVE (handler reachable)** / descriptor kernel-owned — **CLOSED for the app path** (table `UC+0x188` never populated; no descriptor ever returned — Section 0 note, STATUS §212) |
 | 1.4 | `IOSurfaceAcceleratorClient::clientMemoryForType` | `0xfffffff008d02198`: `mov w0,#0x2bc; movk w0,#0xe000,lsl#16; ret` | none (`0xe00002bc` kIOReturnError) | service opens, method dead | **NEGATIVE** |
 | 1.5 | `IOSurfaceRootUserClient` descriptor creation | table A sel 0/6/7 → `create_surface`/`create_surface_fast_path`/`create_surface_client_mem` (`0x9c614e4` / `0x9c62478` / `0x9c6289c`) | allocation via IOSurface allocator; user fields (size, plane offset) recorded via `setProperty("IOSurfaceAllocSize"/"IOSurfaceOffset"/"IOSurfacePlaneOffset")` — see `0xfffffff009c62a04` (`add x1,…#0x6a3` = `IOSurfaceAllocSize`) → `[x19 vtable+0x100]` | yes (type 0) | **NEGATIVE for descriptor fabrication** (kernel allocates); bounds see §3 |
 | 1.6 | AGX / IOGPU / JPEG / KeyStore | slot 178 = base stub | none via map path | n/a | **NEGATIVE** |
@@ -142,7 +160,7 @@ table-A selectors instead (Section 3, rows 3.3–3.5). This matches prior §121.
 | # | object | evidence | ownership | uid-501 reachable | verdict |
 |---|---|---|---|---|---|
 | 4.1 | DCP `function-frame_swap` memory object | stored `0xfffffff009aa9f54`; zeroed `0xfffffff009aa40c0`, `0xfffffff009a97a80` (release paths) | owned by the DCP service object `[self+0x198]`; IMF client only borrows it. `clientMemoryForType` returns it via `vtable+0xa0` and the map path retains it through `IOMemoryMap`. | yes | **UNKNOWN** — no evidence of free-before-map; the map holds a descriptor ref |
-| 4.2 | ANE type-keyed descriptor table | `[device+0x108]`, lookup `0x89ff504`; populated by ANE memory-map selectors | owned by the ANE device object; entries removed by `ANE_MemoryUnMapRequest` / `dartUnmapHandler` | yes | **UNKNOWN** — need to check insert/remove ordering vs. an outstanding `IOMemoryMap` |
+| 4.2 | ANE type-keyed descriptor table | `[device+0x108]`, lookup `0x89ff504`; populated by ANE memory-map selectors | owned by the ANE device object; entries removed by `ANE_MemoryUnMapRequest` / `dartUnmapHandler` | yes | **UNKNOWN** — need to check insert/remove ordering vs. an outstanding `IOMemoryMap` (moot on the app path: table never populated — Section 0 note) |
 | 4.3 | `IOSurfaceRootUserClient` object itself | prior §133: CVE-2026-112477 lookup/teardown race; 0x148 bytes, `site.IOSurfaceRootUserClient`, zone ptr `0x807a100` | zone-allocated | yes | **NEGATIVE (prior)** — race victim not groomable |
 | 4.4 | IOSurface shared-memory handle | `IOSurfaceRootUserClient: asked to allocate client shared id %08x not known by IOSurfaceRoot` (`0x78a4ac8`) | root-tracked | yes | **NEGATIVE** (id must be known to root) |
 
@@ -176,7 +194,7 @@ is out of reach.
 |---|---|---|---|
 | 6.1 | async table-A selectors | `results/iosurface_table_a_24A446.json` marks sel 17 and sel 40 `async=1` (also sel 57 `append_transaction` `0x9c60a60`) | **UNKNOWN** — no DMA/write into a mapping whose owner was freed was found in static evidence |
 | 6.2 | IMF swap/fence async | DCP strings `async_remap_lock`, `iomfb_swap_fn`, `function-frame_swap`; ANE `dartMapMemoryDescriptor`, `dartUnmapMemoryDescriptor` | **UNKNOWN** — async remap exists, but no confirmation that a freed mapping is the DMA target |
-| 6.3 | ANE unmapping vs. outstanding map | `ANE_MemoryUnMapRequest`, `aneValidateVnodeFromMappedAddress`, `updateMemoryDescriptor` (`0x7448eb2`) | **UNKNOWN** — the classic "unmap while mapped" race is plausible here and is the highest-value follow-up (see candidate #1) |
+| 6.3 | ANE unmapping vs. outstanding map | `ANE_MemoryUnMapRequest`, `aneValidateVnodeFromMappedAddress`, `updateMemoryDescriptor` (`0x7448eb2`) | **UNKNOWN** — the classic "unmap while mapped" race is plausible here and is the highest-value follow-up (see candidate #1) — **no longer a follow-up: the table is never populated on the app path, so no mapping is returned (Section 0 note, STATUS §212)** |
 | 6.4 | IOSurface teardown ordering | `IOSurface released with non-zero client retain count` (`0x78a316d`), `IOFence …queue is not empty` (`0x78a31af`) | **NEGATIVE** — retain-count asserts guard teardown |
 
 No confirmed use-after-free write primitive on this axis; 6.3 is a candidate for
@@ -186,7 +204,15 @@ targeted dynamic work, not a static conclusion.
 
 ## Ranked candidate list
 
-1. **ANE `clientMemoryForType` `0xfffffff008a029cc` — HIGH (new, reachable).**
+1. **ANE `clientMemoryForType` `0xfffffff008a029cc` — CLOSED (was HIGH; closed 2026-11-08).**
+   *Superseded:* the static premise below ("maps a type-keyed kernel object", reachable
+   via `H1xANELoadBalancer` type 1) holds for the *handler*, but the descriptor table
+   at `UC+0x188` is never populated from any app-reachable selector, so the map path
+   never returns a descriptor — every `IOConnectMapMemory64` type returns
+   `0xe00002c2` and the stateful B5/B6 recheck returns `0xe00002f0` with no mapping.
+   The "next steps" below (enumerate types, check unmap-vs-map ordering) cannot be
+   reached from uid 501. **CLOSED** — STATUS §212 + `anemapio` receipts (see the
+   closure note in Section 0). The original static text is retained for provenance:
    The only app-reachable `clientMemoryForType` that maps a **type-keyed** kernel
    object and does **not** pin `type`. Reachable from uid 501 via
    `H1xANELoadBalancer`, type 1 (selsweep: 8 selectors reached). Next steps:
@@ -230,6 +256,12 @@ targeted dynamic work, not a static conclusion.
   `results/dart_client_surface_24A446.txt`.
 
 ### Item requiring human/on-device verification
-- Candidate #1 (ANE type-keyed descriptor ownership/lifetime) is static-UNKNOWN;
+- ~~Candidate #1 (ANE type-keyed descriptor ownership/lifetime) is static-UNKNOWN;
   it needs a dynamic check of the descriptor class and the unmap-vs-map ordering,
-  which cannot be settled from the kernelcache alone.
+  which cannot be settled from the kernelcache alone.~~ **RESOLVED — the dynamic
+  check ran (2026-11-08/11) and closed it:** no app-reachable selector populates
+  `UC+0x188`, so no mapping is ever returned and no unmap-vs-map ordering exists to
+  test on the app path. CLOSED, STATUS §212 + `anemapio` receipts (Section 0 note).
+  The residual is scoped, not "under test": an *independently obtained* valid ANE
+  program state could in principle reach B5/B6, but the app-reachable path supplies
+  no source of that state (STATUS §212; `ane_b5_b6_stateful_recheck_2026-11-11.md`).
