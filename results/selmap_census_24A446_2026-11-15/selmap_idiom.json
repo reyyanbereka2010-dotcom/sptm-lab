@@ -1,0 +1,141 @@
+{
+ "kernel": "lab/kc/kernel-24A446.decompressed",
+ "index_stride_sites": 285,
+ "maps": [
+  {
+   "idva": "0xfffffff008593580",
+   "count": 10,
+   "stride": "0x30",
+   "base": "0xfffffff007d0cf48",
+   "handler_off": "0x8",
+   "bound": null,
+   "indirect": false,
+   "ptr_array": null,
+   "ptr_slots": null,
+   "kext": "com.apple.driver.AppleActuatorDriver",
+   "kind": "getTargetAndMethodForIndex",
+   "dispatcher": "__ZN29AppleActuatorDeviceUserClient26getTargetAndMethodForIndexEPP9IOServicej+0x18",
+   "handlers": [
+    "0xfffffff008592114",
+    "0xfffffff008592298",
+    "0xfffffff008592404",
+    "0xfffffff008592570",
+    "0xfffffff0085925d4",
+    "0xfffffff008592864",
+    "0xfffffff00859299c",
+    "0xfffffff008592b08",
+    "0xfffffff008592b08",
+    "0xfffffff008592b84"
+   ]
+  },
+  {
+   "idva": "0xfffffff008d02014",
+   "count": 12,
+   "stride": "0x30",
+   "base": "0xfffffff007e42e70",
+   "handler_off": "0x8",
+   "bound": null,
+   "indirect": false,
+   "ptr_array": null,
+   "ptr_slots": null,
+   "kext": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "kind": "getTargetAndMethodForIndex",
+   "dispatcher": "__ZN26IOSurfaceAcceleratorClient26getTargetAndMethodForIndexEPP9IOServicej+0x18",
+   "handlers": [
+    "0xfffffff008d0329c",
+    "0xfffffff008d02b18",
+    "0xfffffff008d032ac",
+    "0xfffffff008d032bc",
+    "0xfffffff008d03038",
+    "0xfffffff008d02fd8",
+    "0xfffffff008d03248",
+    "0xfffffff008d0309c",
+    "0xfffffff008d03340",
+    "0xfffffff008d03420",
+    "0xfffffff008d035ec",
+    "0xfffffff008d03690"
+   ]
+  },
+  {
+   "idva": "0xfffffff008f170f8",
+   "count": 12,
+   "stride": "0x30",
+   "base": "0xfffffff007e885c0",
+   "handler_off": "0x8",
+   "bound": null,
+   "indirect": false,
+   "ptr_array": null,
+   "ptr_slots": null,
+   "kext": "com.apple.driver.AppleMultitouchDriver",
+   "kind": "getTargetAndMethodForIndex",
+   "dispatcher": "__ZN31AppleMultitouchDeviceUserClient26getTargetAndMethodForIndexEPP9IOServicej+0x18",
+   "handlers": [
+    "0xfffffff008f149d8",
+    "0xfffffff008f14c8c",
+    "0xfffffff008f14df8",
+    "0xfffffff008f14f64",
+    "0xfffffff008f14fc8",
+    "0xfffffff008f15e84",
+    "0xfffffff008f15e94",
+    "0xfffffff008f15ea4",
+    "0xfffffff008f15eb4",
+    "0xfffffff008f15ec4",
+    "0xfffffff008f15f1c",
+    "0xfffffff008f15f2c"
+   ]
+  },
+  {
+   "idva": "0xfffffff008fbe6d0",
+   "count": 7,
+   "stride": "0x18",
+   "base": "0xfffffff007ea2010",
+   "handler_off": "0x0",
+   "bound": null,
+   "indirect": false,
+   "ptr_array": null,
+   "ptr_slots": null,
+   "kext": "com.apple.kernel",
+   "kind": "other",
+   "dispatcher": "__ZN11PSAnalyticsC2EP9IOServiceN18ApplePMGRAnalytics14ca_pmgr_type_tENS2_13ca_ps_state_tEj+0xc8",
+   "handlers": [
+    "0xfffffff008fbe3e0",
+    "0xfffffff008fbe400",
+    "0xfffffff00aa80ba8",
+    "0xfffffff00aa80ba8",
+    "0xfffffff00aa80ba8",
+    "0xfffffff008fbe430",
+    "0xfffffff00aa80ba8"
+   ]
+  },
+  {
+   "idva": "0xfffffff009c3a90c",
+   "count": 2,
+   "stride": "0x18",
+   "base": "0xfffffff0080747b0",
+   "handler_off": "0x8",
+   "bound": null,
+   "indirect": false,
+   "ptr_array": null,
+   "ptr_slots": null,
+   "kext": "com.apple.iokit.IOStreamFamily",
+   "kind": "getTargetAndTrapForIndex",
+   "dispatcher": "__ZN18IOStreamUserClient24getTargetAndTrapForIndexEPP9IOServicej+0x20",
+   "handlers": [
+    "0xfffffff009c3a92c",
+    "0xfffffff009c3a960"
+   ]
+  }
+ ],
+ "per_kext": {
+  "com.apple.driver.AppleActuatorDriver": 1,
+  "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+  "com.apple.driver.AppleMultitouchDriver": 1,
+  "com.apple.iokit.IOStreamFamily": 1
+ },
+ "novel": [
+  "0xfffffff007d0cf48",
+  "0xfffffff007e42e70",
+  "0xfffffff007e885c0",
+  "0xfffffff0080747b0"
+ ]
+}

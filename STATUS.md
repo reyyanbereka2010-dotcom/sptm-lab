@@ -17312,3 +17312,94 @@ regenerated with names.
 * **Named next move (unchanged):** `T-CENSUS-SELMAP` (host).
 * Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
   uid 501.
+
+## 342 — `T-CENSUS-SELMAP`: the census misses the whole `getTargetAndMethodForIndex` selector-map family; `+0x08` handler field hides 14 maps in 10 kexts (2026-11-15)
+
+Response to the §341 named next move. Host-only (`MiPhone`
+`<DEVICE_UDID_14_6>` and `Ab. B` `<DEVICE_UDID_ALT>` both
+`unavailable` in `xcrun devicectl list devices`); no device claim. Doc:
+`results/selmap_census_24A446_2026-11-15.md`; tool `lab/kc/selmap_census.py`;
+output `results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json` (and
+`…/selmap_idiom.json`).
+
+### 342.1 The blind spot is the field offset, not only the stride [O]
+
+The census (`kctriage.py`) decodes `IOExternalMethodDispatch` runs with the
+handler pointer at entry **`+0x00`** (stride `0x18`/`0x28`). The
+`getTargetAnd*ForIndex` selector maps put the handler at entry **`+0x08`** and set
+`+0x00 = 0`, so the census's `+0x00` decode sees `word == 0 → BASE` ("padding")
+and never starts a run. Crucially this hides **both** the `0x30`-stride members
+(the `T-ACCEL-TABLE` observation) **and** the `0x18`-stride members
+(`IOGPUDeviceUserClient`, `IOSurfaceRootUserClient`) — the blind spot is wider
+than §340 saw. `dispatch_any_stride.py` inherits the same `+0x00` assumption and
+also misses all 14.
+
+### 342.2 Inventory: 12 dispatchers → 14 maps → 10 kexts [O]
+
+`lab/kc/selmap_census.py --dispatchers` disassembles all **12** symbols named
+`getTargetAndMethodForIndex`/`getTargetAndTrapForIndex`, recovers each
+`(base, stride)` by symbolic evaluation of the selector `w2`
+(`add xRet, xBase, xScaled`), validates the handler field offset (`0x08`
+throughout), and cross-checks the count against the selector bound.
+
+| kext | base | stride | n | hand | bound | kind |
+|---|---|---|---:|---|---:|---|
+| AppleActuatorDriver | `0x7d0cf48` | `0x30` | 10 | `0x8` | 10 | method |
+| AppleM2ScalerCSCDriver | `0x7e42e70` | `0x30` | 12 | `0x8` | 12 | method |
+| AppleMultitouchDriver | `0x7e885c0` | `0x30` | 12 | `0x8` | 12 | method |
+| AppleSMC | `0x7ee64a8` | `0x30` | 3 | `0x8` | — | method |
+| FairPlayIOKit | `0x7f79a50` | `0x30` | 21 | `0x8` | 40 | method (ptr-array `0x7f79e40`) |
+| DiskImages | `0x800abb0` | `0x30` | 2 | `0x8` | 2 | method |
+| IOAudio2Family | `0x7fd72b0` | `0x30` | 16 | `0x8` | — | method |
+| IOAudio2Family | `0x7fd7580` | `0x18` | 2 | `0x8` | — | trap |
+| IOGPUFamily | `0x7ff9720` | `0x18` | 14 | `0x8` | 14 | trap |
+| IOGPUFamily | `0x7ff9870` | `0x18` | 14 | `0x8` | 14 | trap |
+| IOStreamFamily | `0x8074630` | `0x30` | 8 | `0x8` | 8 | methodGated |
+| IOStreamFamily | `0x80747b0` | `0x18` | 2 | `0x8` | 2 | trap |
+| IOSurface | `0x80788e0` | `0x18` | 13 | `0x8` | 13 | trap |
+| IOSurface | `0x8078a18` | `0x18` | 13 | `0x8` | 13 | trap |
+
+`bound = —` = runtime bound (`ldr w8,[x0,#0x100]; cmp w2,w8`); `n` is then the
+validated run length. Handlers are real (IOSurface's are `bti c; b <handler>`
+trap thunks; IOGPU's are full `t_*` functions). One variant: FairPlay returns
+`base + (index-1)*8` where the stride-8 array points into a `0x30`-stride struct
+pool (`0x7f79a50`, 40 slots / 21 structs) — resolved by `validate_indirect`.
+
+### 342.3 Census gap [O]
+
+Against `kctriage_all_24A446_0x18_validated.json` (183 tables, 1,589 handler
+functions, 68 kexts):
+
+* **`0 / 14` table VAs are in the census.**
+* **`86 / 114` distinct handlers are outside the census handler set** (the 28 that
+  match belong to `IOGPUFamily`/`IOSurface`, whose *separate* census tables
+  reference the same trap thunks).
+* **7 of the 10 kexts have zero census tables**; the 3 that have any
+  (`AppleSMC` 1, `IOGPUFamily` 3, `IOSurface` 2) have none matching these maps.
+
+Coverage result, not a primitive: the app-openable census under-counted the
+reachable dispatch surface; the missing half is now named.
+
+### 342.4 Recall / limitations [O]
+
+* Dispatcher mode is **complete for the *named* family** (name-dependent, but all
+  12 symbols are present) and needs no brute-force stride list.
+* Idiom mode (name-free sweep) is **285 sites → 4 maps** (recall 4/12) plus 1
+  coincidental FP (`com.apple.kernel` `0x7ea2010`, a `PSAnalytics` pointer array).
+  Its misses are base-after-multiply, index-copied-off-`w2`, bitmap filter, and
+  **early `ret` before the table code**.
+* Zero-valued entries end a validated run (interior unassigned selectors shorten
+  `n`); `bound` is a heuristic used only for cross-checking / adjacent-table
+  truncation.
+
+### 342.5 Verdict
+
+* **Coverage extended, no primitive [O, static]:** the census misses 14 selector
+  maps in 10 kexts; the missing half is enumerated with bases, strides, bounds,
+  and handler addresses. `T-ACCEL-TABLE`'s `0x30` case generalizes to the whole
+  family, including the `0x18` members.
+* **Named follow-up (unchanged):** `T-ACCEL-VCALL` — audit the *handlers* of these
+  maps (per-map closure, indirect/vtable edges); a completeness gap, not a
+  candidate.
+* Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+  uid 501.

@@ -331,6 +331,23 @@ IONVMe destination is `this` with `structureInputSize == 0x18`). No primitive �
 the "clean app-openable surface" negative now holds under the corrected stride.
 `results/kctriage_0x18_reaudit_2026-11-15.md`, STATUS §336.
 
+**Census blind spot — the `getTargetAndMethodForIndex` family [O] (2026-11-15).**
+The negative above is bounded by what the census *can* decode: `+0x00` handler,
+stride `0x18`/`0x28`. `T-CENSUS-SELMAP` (§342,
+`results/selmap_census_24A446_2026-11-15.md`) enumerates the **12**
+`getTargetAndMethodForIndex`/`getTargetAndTrapForIndex` dispatchers: they return
+**14 dispatch maps across 10 kexts**, with the handler at entry **`+0x08`** (entry
+`+0x00` is zero, so the census's `+0x00` decode sees "padding" and starts no run).
+Strides are `0x18` and `0x30`; one member (FairPlay) uses a stride-8 pointer array
+into a `0x30`-stride struct pool. **`0/14` table VAs and `86/114` distinct handlers
+are in the census.** The blind spot is the *field offset*, not only the stride — it
+also hides the stride-`0x18` members `IOGPUDeviceUserClient` and
+`IOSurfaceRootUserClient`. This **widens** the "openable surface is clean"
+negative: the missing half is now enumerated with bases, strides, bounds and
+handler addresses. It is not itself a defect (no `structureInput`-indexed store
+was implicated); auditing the newly-named handlers is the named `T-ACCEL-VCALL`
+follow-up.
+
 **Unbounded-struct selectors read [O].** The only selectors where the caller
 picks how many bytes cross the boundary are those declaring
 `structureInputSize == -1` / `structureOutputSize == -1`: `6` (`0x996d6d4`),
