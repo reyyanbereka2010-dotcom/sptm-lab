@@ -229,8 +229,10 @@ The G12 coverage gap is now fully **characterized statically**: for every gap
 selector, the sweep target is known — either a named `*UserClient` method (call
 it directly / by name in the device log) or an adapter whose effect must be read
 back as `[driver_vptr + slot]`. Coverage itself (6/14 → 14/14) still needs the
-device: `svcscan all` plus the generic sweep, per
-`results/device_test_plan_2026-11-15.md` §4. No surface is asserted reachable.
+device: `svcscan all` plus the close-out sweep — `--generic` for the five
+table-less gap kexts, exact-shape `--add AppleSMC=com.apple.driver.AppleSMC` for
+the one that carries a classic table — per
+`results/device_test_plan_2026-11-15.md` §4/§7. No surface is asserted reachable.
 
 **Residual caveats.** (a) The census map bases/strides are taken as given from
 `matrix.json`; this pass did not re-derive them, and AppleSMC's 3-selector table

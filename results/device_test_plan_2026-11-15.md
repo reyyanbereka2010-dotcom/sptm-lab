@@ -398,7 +398,8 @@ classes, confirms two things a device session needs before it regenerates in ang
       /path/to/sptm-lab/results/kctriage_0x18_2026-11-15/kctriage_all_24A446_0x18_validated.json \
       JBApp/SvcSweepTable.swift --svcscan svcscan.txt \
       --generic FairPlayIOKit --generic IOAudio2Family --generic IOStreamFamily \
-      --generic AppleMultitouchDriver --generic AppleActuatorDriver --generic AppleSMC
+      --generic AppleMultitouchDriver --generic AppleActuatorDriver \
+      --add AppleSMC=com.apple.driver.AppleSMC
   xcodegen generate --spec project.yml
   xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper -sdk iphoneos \
       -configuration Release CODE_SIGNING_ALLOWED=NO build
@@ -408,7 +409,19 @@ classes, confirms two things a device session needs before it regenerates in ang
   Wire only the classes `--svcscan` reports **openable** that are still un-wired
   (§3: `AppleMultitouchDriver`/`AppleActuatorDriver`/`AppleSMC` are expected to be
   *non*-app-openable; if `svcscan` confirms, those maps correctly stay host-only
-  and their `--generic` flags are simply not passed).
+  and their flags are simply not passed).
+
+  **Route per kext, verified (2026-11-16).** Of the six gap kexts, five carry no
+  classic `kctriage` table at all (`FairPlayIOKit`, `IOAudio2Family`,
+  `IOStreamFamily`, `AppleMultitouchDriver`, `AppleActuatorDriver`) → `--generic`
+  (the blind size-ladder grid). **`AppleSMC` is the exception**: `com.apple.driver.AppleSMC`
+  *does* carry a classic table (7 entries, sels 0..6), so `--add
+  AppleSMC=com.apple.driver.AppleSMC` emits **7 exact declared shapes** (`sel0
+  so=1; sel1/2 sos=60; sel3 st=88; sel4-6 so=1`) — the precise surface, not a
+  probe. `--add` was dry-run-verified: it injects the class into `CLASS2KEXTS`
+  and emits its shapes (a control run `--add ProbeSvc=…AppleJPEGDriver` produced
+  a `ProbeSvc` block). This matches the §3 table's "`--add` may emit; else
+  `--generic`" row for `AppleSMC`.
 
 The `--generic` grid (sels 0..9 × scalar/struct size ladder) is a *probe*, not an
 exact-shape reproduction — the selector-map family validates sizes inside the
