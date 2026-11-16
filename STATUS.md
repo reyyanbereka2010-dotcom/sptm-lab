@@ -18860,3 +18860,35 @@ Device units all `unavailable` (`lab/spby_remote.py discover` → no endpoint);
 campaign runner green (`lab/test_device_campaign.py` 14/14). First device action
 when a unit is online: `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 375 — G18 addendum: the `io_connect_method*` wrappers bound counts (≤16) and sizes (≤0x1000) (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `db15da5f`;
+dirty held at 681.
+
+**What.** The typed method wrappers are part of the `io_connect_*` entry class
+(G18) and each validates its user-supplied count/size **before** the handler
+dispatch — so a huge `scalarInputCnt`/`structureInputSize` never reaches a
+handler. Verified by targeted decode at the exact file offsets:
+
+| wrapper | VA | bound |
+|---|---|---|
+| `_Xio_connect_method` | `0x…a3721c8` | `cmp w9,#0x10; b.hi` → count ≤ 16; `msgh_size == 0x5c + 8·count`; struct ≤ 0x1000 |
+| `_Xio_connect_method_scalarI_scalarO` | `0x…a3759e0` | `cmp w9,#0x10` → count ≤ 16; `msgh_size == 0x34 + 4·count` |
+| `_Xio_connect_method_scalarI_structureI` | `0x…a37578c` | `cmp w10,#0x10` → count ≤ 16; struct ≤ 0x1000 |
+| `_Xio_connect_method_scalarI_structureO` | `0x…a3758a8` | `cmp w9,#0x10` → count ≤ 16 |
+| `_Xio_connect_method_structureI_structureO` | `0x…a375618` | `cmp w9,#1,lsl#12` → struct ≤ 0x1000 |
+| `_Xio_connect_method_var_output` | `0x…a371470` | `cmp w9,#0x10` → count ≤ 16 |
+| `_Xio_connect_async_method` | `0x…a371ed0` | complex-bit + `msgh_size`/descriptor-count checks |
+
+**Consequence.** Every scalar count is capped at **16**, every structure size at
+**0x1000** (4 KiB), and `msgh_size` is cross-checked against `fixed + stride·count`
+— so the wrapper layer adds no unbounded index or length. Combined with §4 of
+`results/mig_scalar_dispatch_2026-11-16.md` (the three `+0x548` overrides bounded),
+the whole `io_connect_*` entry family is a bounded negative. Folded into the G18
+verdict in `docs/GREY_AREAS.md`.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`; campaign runner green (14/14). First device action
+when a unit is online: `lab/kc/device_campaign.py --wait --outdir
+results/campaign_<date>`.
