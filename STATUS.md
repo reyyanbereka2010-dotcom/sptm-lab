@@ -18640,3 +18640,41 @@ completeness is mirrored on the write side.
 
 **Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
 blockers unchanged (all three units `unavailable`).
+
+## 370 — T-INPUT-BASE trap-map ABI swept separately (0 flags); both entry ABIs now covered (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commits `920aafa2`
+(doc §7), `cc2d45a3` (tool `--abi trap`); dirty held at 681.
+
+**The gap.** Sections 1–6 modelled every root with the *method* ABI
+(`IOExternalMethodDispatch`: x0=target, x1=ref, **x2=IOExternalMethodArguments\***).
+The 6 `getTargetAndTrapForIndex` maps are a *second* entry point:
+`IOConnectTrapN(connect,index,p1..pN)` → `func(target,p1..pN)` with **x0 = kernel
+target (untainted)** and **x1..x6 = the user's raw `uintptr_t` scalars** — no
+`args` struct exists. Rooting those handlers with the method ABI taints the wrong
+registers, so they were re-swept with `{x1..x6: L_VAL}`.
+
+**Method.** `lab/kc/input_base_deref.py --abi trap` (new `load_trap_roots()` +
+`entry_taint("trap")`); method output is byte-identical to before
+(446 roots, 0 flags, 153/9/87/101). Disassembly confirms the ABI:
+`IOAudio2DeviceUserClient` `mov x24,x1 … mov x19,x6`; `IOGPUDeviceUserClient`
+traps consume x1..x6; `IOStreamUserClient`/`IOSurfaceRootUserClient` are
+`braa`/`b` trampolines into the real bodies.
+
+**Result [O, static].** 58 handler slots / **32 distinct roots**: **0 flags** —
+no trap handler dereferences a user scalar as an address. The 28 `importarg`
+sites resolve through the chained-fixup GOT to **13 stubs / 11 distinct core
+`__text` functions** (incl. `copyin 0xa3acec0`, `copyout 0xa3ada3c`); entering
+each with the call sites' argument taint (depth 2) gives **0 derefs**. The two
+x0-tainted rows are benign (copyin's user source address; a timebase arithmetic
+routine). **0/7 `argpass` rows have x0 (the `this` slot) user-tainted.** Positive
+control (`0xa9c6230` + `x0=L_VAL` → 3 `[x0]` flags) fires in the same harness.
+
+**Consequence.** The T-INPUT-BASE negative now covers **both** entry ABIs —
+method (446 roots) and trap (32 roots) — including their direct-import closures.
+No user value becomes a kernel address, a dereferenced import argument, or a
+virtual-call target, on either path. This was the last named static taint source.
+
+**Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
+blockers unchanged (all three units `unavailable`). Next device action when a
+unit is online: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
