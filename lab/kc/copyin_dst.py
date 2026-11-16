@@ -79,35 +79,20 @@ _BL_INDEX_CACHE = {}
 
 
 def _bl_index(data, regions):
-    """target_va -> [caller_va] for every direct `bl`/`b` in every __text region.
+    """target_va -> [caller_va] for direct `bl`/`b`, via the shared index.
 
-    A `bl` is exactly 4 bytes (`0x94000000 | imm26`), an unconditional `b` is
-    `0x14000000 | imm26`; target = pc + sign_extend(imm26, 26) * 4. Pure
-    arithmetic over the text bytes -- no disassembly.  This replaces the old
-    `bl_callers.py` cached index (module + its JSON are absent from the tree);
-    the on-the-fly scan yields the same map and removes the missing-resource
-    dependency.  Conditional branches (b.cond / cbz / tbz) are not calls and are
-    excluded, as before.
+    Delegates to `lab/kc/bl_callers.py` (the single implementation, also used by
+    `ipc_port_callers.py`, `ipc_port_plus0xc_trace.py` and `verify_ghidra_leads.py`)
+    so the map cannot drift between tools.  A `bl` (`0x94000000 | imm26`) and an
+    unconditional `b` (`0x14000000 | imm26`) are fixed 4-byte opcodes, so the scan
+    is pure arithmetic over the text bytes -- no disassembly, no cached resource.
+    Conditional branches (b.cond / cbz / tbz) are not calls and are excluded.
     """
     key = id(data)
-    if key in _BL_INDEX_CACHE:
-        return _BL_INDEX_CACHE[key]
-    idx = {}
-    for f0, f1, va, _kn, sn in regions:
-        if not (sn or "").endswith("__text"):
-            continue
-        for o in range(f0, f1 - 3, 4):
-            w = struct.unpack_from("<I", data, o)[0]
-            if (w & 0xFC000000) not in (0x94000000, 0x14000000):
-                continue
-            imm = w & 0x03FFFFFF
-            if imm & 0x02000000:            # sign-extend the 26-bit field
-                imm -= 0x04000000
-            caller = va + (o - f0)
-            tgt = (caller + (imm << 2)) & ((1 << 64) - 1)
-            idx.setdefault(tgt, []).append(caller)
-    _BL_INDEX_CACHE[key] = idx
-    return idx
+    if key not in _BL_INDEX_CACHE:
+        from bl_callers import index as bl_index  # noqa: E402
+        _BL_INDEX_CACHE[key] = bl_index(data, regions)
+    return _BL_INDEX_CACHE[key]
 
 
 def build_callers(data, regions, target, kext=None):
