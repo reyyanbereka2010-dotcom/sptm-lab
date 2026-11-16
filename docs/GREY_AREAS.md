@@ -781,6 +781,44 @@ remaining sites are resolved by hand, not automatically; the `bzero` side is
 99/100 constant). Detail: `results/mem_write_sweep_2026-11-16/README.md`,
 STATUS §354. Device-side dynamic complement queued (device blocked).
 
+## G17 — IOKit property-deserialization path (`io_connect_set_properties`) — CLOSED (negative-with-caveat) [O]
+
+**Anchor:** the last app-reachable input class distinct from the copy-from-user
+family. `T-INPUT-BASE` (`results/input_base_deref_2026-11-16.md`) models the
+method/trap ABIs whose taint source is the raw argument struct/scalars. The
+property path instead feeds a **kernel-deserialized CF object** to a per-client
+handler. Prior coverage was incidental only (`results/wsA_indirect_paths.md:284`).
+
+**Why grey:** a `setProperties` override that extracts a scalar from the
+deserialized object and treats it as a pointer/length, or indexes an array with
+it unbounded, is a kernel read/write primitive. The taint source (user bytes)
+and the sink (typed OSObject graph) are separated by the in-kernel deserializer,
+so the copy-family sweeps do not decide it.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — an override derefs/indexes a deserialized value unbounded | user-data-as-address via the property path | first real static lead; re-opens the G1 elevator |
+| **CLOSED** — statically visible indexed/address shapes are bounded | negative-with-caveat | G1 stays CLOSED; residual is the deserializer-internal type confusion |
+
+**Decisive test (ran 2026-11-16) [O]: sweep the openable `setProperties`
+overrides for register-indexed accesses, then bound each.** Entry is
+`_Xio_connect_set_properties` (`0x…a375b14`); the property buffer is capped at
+**4 MiB** (`cmp w20,#0x400,lsl#12`, `0x…a9cb964`). Of the **13** `setPropert*`
+sites inside the 21 `OPENABLE_KEXTS`, **3** contain a register-indexed memory
+access and **all 3 are bounded**: `AppleSPUInterface::_setPropertiesGated`
+clamps (`cmp w8,#0x13; csel`), `AppleUserHIDDevice::setProperties` selects
+between **constants** (2-way `csel`), `AppleEmbeddedNVMeController::setProperties`
+is a **fixed 32-iteration loop**. **0** use a deserialized value as an address.
+Verdict: **CLOSED — negative-with-caveat.** Caveat: (1) the vtable/C++ symbol
+table is stale in this range, so the exact per-client virtual slot receiving the
+object is **not pinned**; (2) taint through the deserializer is opaque to the
+toolset, so a value-as-address bug *inside* a specific handler is not excluded —
+only the statically visible indexed/address shapes. **Decisive device test
+(gap):** fuzz `io_connect_set_properties` with adversarial CF payloads; no
+command path exists in HEAD (the harness dispatch is in the forbidden dirty
+`JBApp/SSHServer.swift`). Detail: `results/iokit_property_path_2026-11-16.md`,
+STATUS §372.
+
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
 Resolved fact (not a grey item): the kernel↔user copy family has exactly
