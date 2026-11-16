@@ -239,6 +239,7 @@ every later site). The unresolved 340 are a real property, not a tracker failure
 **CLOSED — negative-with-caveat.** Residual: recall is 11.7%, so the negative is
 *sampled*, not a proof over all 420 sites. Detail:
 `results/g5_alloc_undersize_2026-11-15/README.md`, STATUS §345.
+The sibling **read** half (`copyout`, kernel→user) is G13 below.
 
 ## G6 — §144 NECP opt-0x1120 function reachability — RESOLVED [O]
 
@@ -549,6 +550,37 @@ reached only indirectly (Metal/AGX).
 **Device blocker:** both A15 units are `unavailable` in
 `xcrun devicectl list devices`, so the decisive test is queued, not run. No
 device claim is made.
+
+## G13 — kernel→user copy (`copyout`) undersized-source / over-read — CLOSED (negative-with-caveat) [O]
+
+**Anchor:** the sibling of G5's write hunt: the same tool now traces the *read*
+half. `docs/GREY_AREAS.md` G5, STATUS §345/§349,
+`results/copyout_undersize_2026-11-15/README.md`.
+
+**Why grey:** G5 proved the undersized-allocation `copyin` (kernel *write*) hunt
+negative, but the kernel→user `copyout` path — a kernel buffer read out to user
+space for `len` bytes — is the natural read-shape (an undersized kernel source
+read out = info-leak) and had never been traced.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — a `copyout` site reads `len > alloc_size` | over-read of a kernel buffer | first real kread lead: user-controlled over-read of an adjacent kernel object |
+| **CLOSED** — decidable sites converge | read half also negative-with-caveat | copy primitives are not the primitive; only the uninit-stack class remains open |
+
+**Decisive test (ran 2026-11-15) [O]: identify `copyout` structurally, then rerun
+the G5 taint with the kernel buffer as the traced register.** `copyout` =
+`0x…a3ada3c` — user-range validation on `x1` (`cmp x21,[x8,#0x10]` /
+`adds x10,x21,x19` wrap check / `cmp x10,[x8,#0x18]` → `0xe`), kernel-address
+validation on `x0` via `0x…a3ad080`, engine `0x…a1f4bb4` doing `ldp [x0]` /
+`stp [x1]`, PAN dance. `copyin`'s destination is `x1`; `copyout`'s source is `x0`
+(len = `x2` in both). The trace reaches allocator+size for **37/550** sites; the
+**5** decidable ones converge exactly (alloc size == copy length == same value;
+all 5 confirmed by disassembly), **0** show `copy_len > alloc_size`, and 32 lose
+the size to `ldr`/opaque. Result: **CLOSED — negative-with-caveat.** Residual:
+recall is 6.7%, so the negative is *sampled*, not a proof over all 550 sites.
+**Not covered:** `copyout(stack_buf, user, len)` uninitialised-stack leaks (a
+write-tracking analysis, not an allocation-size one). Detail:
+`results/copyout_undersize_2026-11-15/README.md`, STATUS §349.
 
 ## Where this leaves the tree
 

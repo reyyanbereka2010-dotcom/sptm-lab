@@ -1,5 +1,6 @@
 {
  "copyin": "0xfffffff00a3acec0",
+ "prim": "copyin",
  "sites": 420,
  "resolved": 49,
  "verdicts": {

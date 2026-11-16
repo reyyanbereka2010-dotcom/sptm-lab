@@ -1,5 +1,5 @@
 kernel           : /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
-copyin           : 0xfffffff00a3acec0
+copyin           : 0xfffffff00a3acec0   (tracing x1, len x2)
 allocators (structurally identified): 0xfffffff00a244988(x1), 0xfffffff00a24541c(x1)
 copyin call sites: 420
 

@@ -59,6 +59,21 @@ KERNEL = os.path.join(REPO, "lab/kc/kernel-24A446.decompressed")
 
 COPYIN = 0xFFFF_FFF0_0A3A_CEC0
 
+# `copyout(kaddr, uaddr, len)`: the kernel->user N-byte copy -- the *read* half of
+# the same pair.  Identified structurally (2026-11-15): it is the wrapper in the
+# `copyio` cluster that validates its x1 as a user range, canonicalises it, and
+# calls the *bulk* engine at 0xa1f4bb4 with `x0 = kernel source`, `x2 = len`.
+# (Siblings in the cluster are the `fuword`/`suword` accessors and `copyinstr`
+# = 0xa3ad8b0, which takes a 4th `lencopied` arg.)  Module docstring bank.
+COPYOUT = 0xFFFF_FFF0_0A3A_DA3C
+
+# prim -> (target_va, register to trace).  For copyin the kernel buffer is the
+# *destination* (x1); for copyout it is the *source* (x0).  In both, len = x2.
+PRIMS = {
+    "copyin": (COPYIN, "x1"),
+    "copyout": (COPYOUT, "x0"),
+}
+
 # Structurally identified allocators (see module docstring).  reg -> size arg.
 ALLOCATORS = {
     0xFFFF_FFF0_0A24_4988: "x1",   # kalloc_type_impl  (view, size, flags)
@@ -164,13 +179,16 @@ def canon(reg):
     return reg
 
 
-def taint_function(data, regions, fstart, site, copyin_va):
-    """Forward taint from fstart; return the taint of x1/x2 at the copyin *site*.
+def taint_function(data, regions, fstart, site, target_va, trace_reg):
+    """Forward taint from fstart; return the taint at the copy *site*.
 
-    `site` is the address of the specific `bl`/`b` to report at.  A function may
-    contain several `copyin` calls; returning at the first one seen (the earlier
-    behaviour) reports one site's state for all of them and fabricates converges
-    (e.g. `0x…a792b58`, where the second call writes a `sp+8` stack buffer).
+    `site` is the address of the specific `bl`/`b` to `target_va` to report at.
+    A function may contain several such calls; returning at the first one seen
+    (the earlier behaviour) reports one site's state for all of them and
+    fabricates converges (e.g. `0x…a792b58`, where the second `copyin` writes a
+    `sp+8` stack buffer).  `trace_reg` is the register holding the kernel buffer
+    (x1 for copyin's destination, x0 for copyout's source); the copy length is
+    x2 for both.
     """
     fo = v2f(regions, fstart)
     if fo is None:
@@ -199,10 +217,10 @@ def taint_function(data, regions, fstart, site, copyin_va):
         # ---- calls ----------------------------------------------------------
         if m in ("bl", "b") and ops and ops[0].type == capstone.arm64.ARM64_OP_IMM:
             tgt = ops[0].imm & 0xFFFFFFFFFFFFFFFF
-            if tgt == copyin_va and ins.address == site:
-                tx1 = T.get("x1")
-                szsym = tx1[2] if (isinstance(tx1, tuple) and tx1 and tx1[0] == "alloc") else None
-                return (tx1, T.get("x2"), C.get("x1"), C.get("x2"), szsym, S.get("x2"))
+            if tgt == target_va and ins.address == site:
+                ts = T.get(trace_reg)
+                szsym = ts[2] if (isinstance(ts, tuple) and ts and ts[0] == "alloc") else None
+                return (ts, T.get("x2"), C.get(trace_reg), C.get("x2"), szsym, S.get("x2"))
             if m == "b":
                 continue              # internal jump / sibling tail call: args unchanged
             if tgt in ALLOCATORS:
@@ -381,17 +399,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kernel", default=KERNEL)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--prim", choices=sorted(PRIMS), default="copyin",
+                    help="which copy primitive to trace: copyin (kernel write; "
+                         "traces x1) or copyout (kernel read; traces x0)")
     a = ap.parse_args()
+    target, trace_reg = PRIMS[a.prim]
 
     data = open(a.kernel, "rb").read()
     regions = kext_regions(data)
     idx = build_index(data, regions)
-    sites = sorted(idx.get(COPYIN, []))
+    sites = sorted(idx.get(target, []))
     print(f"kernel           : {a.kernel}")
-    print(f"copyin           : {COPYIN:#x}")
+    print(f"{a.prim:16s} : {target:#x}   (tracing {trace_reg}, len x2)")
     print(f"allocators (structurally identified): "
           + ", ".join(f"{k:#x}({v})" for k, v in ALLOCATORS.items()))
-    print(f"copyin call sites: {len(sites)}")
+    print(f"{a.prim} call sites: {len(sites)}")
 
     resolved = 0
     resolvable = []
@@ -403,20 +425,20 @@ def main():
         if fs is None:
             kinds["no-funcstart"] = kinds.get("no-funcstart", 0) + 1
             continue
-        r = taint_function(data, regions, fs, cva, COPYIN)
+        r = taint_function(data, regions, fs, cva, target, trace_reg)
         if not r:
             kinds["no-disasm"] = kinds.get("no-disasm", 0) + 1
             continue
-        tx1, tx2, c1, c2, szsym, lsym = r
-        if isinstance(tx1, tuple) and tx1 and tx1[0] == "alloc":
+        tsrc, tx2, c1, c2, szsym, lsym = r
+        if isinstance(tsrc, tuple) and tsrc and tsrc[0] == "alloc":
             resolved += 1
-            allocva = tx1[1]
-            szconst = tx1[3]
-            allocsite = tx1[4]
+            allocva = tsrc[1]
+            szconst = tsrc[3]
+            allocsite = tsrc[4]
             v = size_compare(szsym, lsym, szconst, c2)
             verdicts[v] = verdicts.get(v, 0) + 1
             rec = {
-                "copyin": hex(cva), "func": hex(fs),
+                a.prim: hex(cva), "func": hex(fs),
                 "alloc": hex(allocva), "alloc_site": hex(allocsite),
                 "alloc_size_sym": _srep(szsym), "copy_len_sym": _srep(lsym),
                 "alloc_size_const": None if szconst is None else hex(szconst),
@@ -428,10 +450,10 @@ def main():
             if v in ("OVERFLOW", "SUSPECT-stride"):
                 suspects.append(rec)
         else:
-            key = "x1=" + (tx1[0] if isinstance(tx1, tuple) and tx1 else "clobber/undef")
+            key = trace_reg + "=" + (tsrc[0] if isinstance(tsrc, tuple) and tsrc else "clobber/undef")
             kinds[key] = kinds.get(key, 0) + 1
 
-    print(f"\nrecall (x1 traced to a structural allocator): {resolved}/{len(sites)}")
+    print(f"\nrecall ({trace_reg} traced to a structural allocator): {resolved}/{len(sites)}")
     print("classification breakdown:")
     for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]):
         print(f"   {v:5d}  {k}")
@@ -440,7 +462,7 @@ def main():
         print(f"   {v:5d}  {k}")
     print("\nresolvable sites (alloc identity, alloc size expr, copy len expr):")
     for r in resolvable:
-        print(f"   copyin {r['copyin']}  func {r['func']}  "
+        print(f"   {a.prim} {r[a.prim]}  func {r['func']}  "
               f"alloc {r['alloc']}  "
               f"alloc_size=[{r['alloc_size_sym']} / {r['alloc_size_const']}]  "
               f"copy_len=[{r['copy_len_sym']} / {r['copy_len_const']}]  "
@@ -450,10 +472,10 @@ def main():
         print("   ", r)
 
     if a.json:
-        json.dump({"copyin": hex(COPYIN), "sites": len(sites), "resolved": resolved,
-                   "verdicts": verdicts, "resolvable": resolvable,
-                   "suspects": suspects, "kinds": kinds},
-                  open(a.json, "w"), indent=1)
+        root = {a.prim: hex(target), "prim": a.prim, "sites": len(sites),
+                "resolved": resolved, "verdicts": verdicts,
+                "resolvable": resolvable, "suspects": suspects, "kinds": kinds}
+        json.dump(root, open(a.json, "w"), indent=1)
     return 0
 
 

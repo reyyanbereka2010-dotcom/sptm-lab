@@ -17712,3 +17712,61 @@ edit — that file is dirty mid-refactor and must stay untouched).
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501. Device run still blocked (both A15 units `unavailable`).
+
+## 349 — `T-COPYOUT-READ`: the kernel→user copy is identified and its undersized-source (over-read) hunt also closes negative-with-caveat — G13 resolved (2026-11-15)
+
+Objective part 1 (host static hunt for kern rw), read half. No device claim. The
+G5 write hunt (§345) traced the *undersized-allocation* `copyin` shape; this is
+the matching **read** shape: a kernel buffer copied **out** to user space for
+more bytes than were allocated = an over-read / info-leak.
+
+### 349.1 `copyout` is identified structurally [O]
+
+The 24A446 core is stripped, so `copyout` is pinned by behaviour, not name. It is
+the wrapper at **`0x…a3ada3c`**: it validates its **`x1`** against the user
+range (`cmp x21,[x8,#0x10]` / `adds x10,x21,x19` wrap check /
+`cmp x10,[x8,#0x18]` → `0xe`), passes its **`x0`** to the kernel-address
+validator `0x…a3ad080`, and on the success path does `msr pan,#0` … `bl
+0x…a1f4bb4`, an engine that `ldp [x0]` / `stp [x1]` (then `msr pan,#1`).
+`x0` = kernel source, `x1` = user destination, `x2` = len ⇒ **kernel→user**. The
+contrast with `copyin` (`0x…a3acec0`), whose `x1` is the kernel *destination*, is
+what fixes the direction. Cluster siblings: `fuword`/`suword`
+(`0x…a3ad14c`/`0x…a3ad298`/`0x…a3ad3cc`/`0x…a3ad518`/`0x…a3ad6e4`) and
+`copyinstr` (`0x…a3ad8b0`, 4-arg with `lencopied`). PAN-dance census: only 13
+core functions carry the pattern.
+
+### 349.2 The trace reruns with the kernel buffer as source [O]
+
+`lab/kc/alloc_undersize.py` is generalised — `--prim {copyin,copyout}`; the only
+per-prim difference is the traced register (`x1` dest for `copyin`, `x0` source
+for `copyout`; len `x2` for both). The allocator set, size-symbolics, site-unique
+opaque tokens and the per-site attribution fix are shared with §345.
+
+`copyout` = 550 call sites; recall (x0 → allocator) **37/550**; verdicts
+**5 converge, 32 unknown, 0 no-size, 0 SUSPECT/OVERFLOW**. All **5** decidable
+sites were re-checked in disassembly and converge exactly (alloc size == copy
+length == same value): `0x…a501d80` (`x20`, also `brk #0x5519`),
+`0x…a725958`/`0x…a7ef430` (`a2*8`), `0x…a7ef2a8` (`a2*1`), `0x…a741e54`
+(`csel(x8,x19,lo)@0x…a741d64`). **No kernel→user copy reads past its
+allocation.**
+
+### 349.3 Verdict
+
+* **No over-read primitive in the decidable `copyout` set. G13 CLOSED
+  negative-with-caveat.** The caveat is the **6.7% recall** (lower than the
+  write half's 11.7% — a `copyout` source is more often a long-lived object
+  pointer than a fresh allocation), so the negative is *sampled*, not a proof
+  over all 550 sites.
+* **Not covered / still open as a distinct class:** `copyout(stack_buf, user,
+  len)` where `len` exceeds what was *written* into `stack_buf`
+  (uninitialised-stack leak). That needs write-tracking on the buffer, not
+  allocation-size tracking, and is not this test.
+* Detail: `results/copyout_undersize_2026-11-15/README.md`; the write half is
+  G5 / STATUS §345.
+
+The `copyin` run.json is regenerated only to carry the new `--prim` root field;
+its data is byte-identical to the §345 artifact (verified: all keys equal except
+the added `"prim": "copyin"`).
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501. Device run still blocked (both A15 units `unavailable`).
