@@ -364,12 +364,26 @@ read via `0x9c48d2c`; 27.0.1 and 27.2 use it raw. 27.3 does `cmp w0,#2; b.hi`
 → `n = 3` (`min(n,3)` for `n>0`). That is a capacity clamp on an indexed kernel
 write, not an enum gate; the earlier "merged blob / not a bound defect" reading
 is refuted. **CLOSED [O, static] as a bound-defect fix; OPEN [D] as to
-exploitability** — whether IOSurface allows `[+0x98] > 3` to reach this virtual
-(25 un-symbolicated `__DATA_CONST` slots, no caller, no dispatch entry, no KDK).
+exploitability** — whether IOSurface allows `[+0x98] > 3` to reach this virtual.
 Decisive test `T-M2S-PLANES`: a 4-plane `kIOSurfacePlaneInfo` surface installed
 as the M2Scaler source → pass if 27.0.1/27.2 corrupt `array2[0]`/`obj+0x2b0`
 while 27.3 clamps; fail if the surface is rejected before the method. STATUS
 §335.6, `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md`.
+
+**Update 2026-11-15 — symbolication done, surface side resolved, caller still
+open.** The virtual is `AppleM2ScalerCSCHalMSR::setTransformFormat`, slot
+`+0x140` of all 25 `vtable for AppleM2ScalerCSCHalMSR<N>` (STATUS §337). The
+"does IOSurface cap at 3" half of the OPEN clause is now answered **no [O]**:
+`IOSurfaceRoot`'s user-client path caps the plane count at **20** and allocates a
+`count*0x38` heap plane array for `count > 3`, so `IOSurface+0x98 ∈ 1...20` is
+user-reachable (§8.1–8.2 of the result doc). The remaining OPEN part is delivery
+only: `setTransformFormat` has **no caller inside
+`AppleM2ScalerCSCDriver/__text`** — 0 direct branches, and the 6 in-kext
+`+0x140` virtual sites are calls on `IosaFirmwareControlMSR23` (proved via
+macOS `safeMetaCast` + `IosaFirmwareControlMSR23::metaClass`),
+`ApiodmaRegStream`, `BlockDescriptorRegStreamMSR23` and one static table (§8.3).
+So `T-M2S-PLANES` is now gated on one bounded question — who dispatches slot
+`+0x140` — and no longer on the surface-side invariant.
 
 **Decisive test — RUN and PASSED [O, device] (2026-11-15).**
 `IOServiceOpen("AGXAcceleratorG14P", 1)` succeeds for uid 501 [O]; sel `0`

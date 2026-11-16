@@ -17013,3 +17013,54 @@ one static-finding name; not a device primitive. Artifacts: the `*.symbols.ext.
 json` / `*.symbols.plus.json` maps, `*.vtable_methods.json`, two stats files
 (all under `sptm-resources/lab/kc/`), and `lab/kc/kdk_kext_names.py` /
 `lab/kc/kdk_kext_vtables.py`.
+
+## 338 — `T-M2S-PLANES`: the IOSurface side is answered (cap 20, not 3); `setTransformFormat` still has no in-kext caller (2026-11-15)
+
+Move #2's host-side prerequisite, continued after §337. Two results, one
+negative.
+
+**Surface side — OPEN clause closed [O, static].** `results/m2scaler_…md` §5
+asked "whether IOSurface caps `[+0x98]` at 3". It does not. IOSurface has two
+layout paths with different caps:
+
+* `IOSurface::setLayoutFromDescriptor` (`0x9c50854`): `cmp w8,#3; b.ls` → inline
+  plane array at `+0xa8`, **failure above 3**. Descriptor path, kernel-internal.
+* properties path (`0x9c41884`, from `0x9c41284`): count taken from the
+  `"IOSurfacePlaneInfo"` array, stored raw to `+0x98`; `cmp w8,#3; b.hi` →
+  **heap array** of `count*0x38` at `+0x180`, and the only rejection is
+  `cmp w8,#0x14; b.hi` → **cap 20**.
+
+The user path is the second one:
+`IOSurfaceRootUserClient::s_create_surface_fast_path` (`0x9c5f424`) →
+`IOSurfaceRoot::createSurface` (`0x9c5a52c`) → `0x9c5a5a4` → `0x9c41284` →
+`0x9c41884` (single caller of `0x9c41284`, `bl @0x9c5a61c`). So an
+`IOSurfaceCreate` dictionary with a 4–20 entry `kIOSurfacePlaneInfo` array
+yields a consistent live surface with `[+0x98] > 3`. §2.3's 3-word request-side
+arrays (`+0x298`/`+0x2a4`) are therefore overrun by `n-3` iterations whenever
+such a surface reaches the method.
+
+**Caller side — negative [O, static].** A register-tracking scan of the whole
+`AppleM2ScalerCSCDriver/__text` (`0x8cad710..0x8dedef8`; all 328,186 decoded
+insns; `ldr xN,[xM,#0x140]` followed to an indirect branch with `xN` never
+rewritten) yields **6** sites and none is `setTransformFormat`:
+
+`0x8cc6be0` `ApiodmaRegStream::initWithOptions` (1 arg, own vtable);
+`0x8d169e8`/`0x8d16b98` `HalMSR23::configureStart_gatedContext` (1 arg);
+`0x8d1e6a8` `HalMSR23::getClockIndexByWorkload_gatedContext` (static table
+`0x7e48b18+0x140`); `0x8d223e0`/`0x8d22830` `BlockDescriptorRegStreamMSR23`
+(multi-arg, own vtable). The two `configureStart` receivers are
+`safeMetaCast([this+0x140], x25)`; in the macOS KDK build the same code loads
+`x25` from `[0x26d6d8]`, a rebase to `0x25adb8` =
+**`IosaFirmwareControlMSR23::gMetaClass`**, so the called slot belongs to
+`IosaFirmwareControlMSR23`, not to any `HalMSR`. That also names the earlier
+unnamed core-kernel call at `0x8dee218`/`0xa8b5144`:
+**`OSMetaClassBase::safeMetaCast(OSMetaClassBase const*, OSMetaClass const*)`**
+(macOS `__auth_got` `0x002A4A48`). Direct `bl`/`b` to `0x8d5bc2c`: **0**; the 25
+vtable slots remain its only references.
+
+**Verdict.** `T-M2S-PLANES` is now gated on one bounded question — who dispatches
+`HalMSR` slot `+0x140` (another kext holding a `HalMSR*`, or the abstract
+`AppleM2ScalerCSCHal::setTransformFormat` path) — and no longer on a surface-side
+invariant. `target proof: CLOSED`, kread `NONE`, kwrite `NONE`, uid 501
+unchanged. Doc: `results/m2scaler_0x8d5bc2c_planeclamp_2026-11-15.md` §8;
+`docs/GREY_AREAS.md` post-window candidate paragraph.

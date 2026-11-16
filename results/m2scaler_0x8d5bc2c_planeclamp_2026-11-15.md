@@ -272,3 +272,133 @@ What this does **not** change: §5's **OPEN** branch — whether an IOSurface wi
 `field_0x98 > 3` is deliverable to this method — remains open, and
 `T-M2S-PLANES` keeps its pass/fail definition. The naming removes §5's
 "cheaper prerequisite" blocker; it is not a reachability result.
+
+---
+
+## 8. Update (2026-11-15, later still) — the surface-side question is answered [O]
+
+§5 left two sub-questions in one sentence: *"Whether IOSurface caps it at 3 for
+this path, and whether a caller-supplied surface reaches this virtual."* The
+first is now settled, and the answer is **no, it does not cap at 3** — the user
+creation path caps at **20**.
+
+### 8.1 Two IOSurface layout paths exist, with different caps
+
+`IOSurface` keeps the plane count at `+0x98` and a plane array pointer at
+`+0x180`. Where that array *lives* depends on which creation path ran.
+
+**Descriptor path — cap 3.** `IOSurface::setLayoutFromDescriptor`
+(`0xfffffff009c50854`):
+
+```
+0x9c50990  ldr w8, [x19, #0x98]     ; count read out of the descriptor
+0x9c50998  cmp w8, #3
+0x9c5099c  b.ls  0x9c509a8          ; <= 3 -> inline array
+0x9c509a0  mov w0, #0                 ; > 3 -> return failure
+0x9c509a8  add x9, x19, #0xa8
+0x9c509ac  str x9, [x19, #0x180]     ; inline 3x0x38 array at +0xa8
+0x9c509b0  mov w8, #3
+0x9c509b4  str w8, [x19, #0x188]     ; capacity 3
+```
+
+**Properties path — cap 20.** `IOSurface::init…` from a properties dictionary
+(`0x9c41884`, reached from `0x9c41284`):
+
+```
+0x9c41b50  adrp x1, "IOSurfacePlaneInfo"
+0x9c41b5c  bl   <dict lookup>
+0x9c41b80  blraa <obj->vtable[0x90]>   ; w0 = plane-info element count
+0x9c41b84  str w0, [x19, #0x98]        ; <-- authoritative count, as given
+0x9c41bdc  cmp w8, #3
+0x9c41be0  b.hi  0x9c41d80             ; > 3 -> heap array, not failure
+0x9c41be4  add x9, x19, #0xa8          ; <= 3 -> inline array
+0x9c41d80  cmp  w8, #0x14              ; > 3 branch:
+0x9c41d84  b.hi  <error>               ;    reject only above 20
+0x9c41d88  lsl  x9, x8, #6
+0x9c41d8c  sub  x1, x9, x8, lsl #3     ;   x1 = count * 0x38
+0x9c41d98  bl   <alloc>
+0x9c41da0  str  x0, [x19, #0x180]      ;   heap plane array
+0x9c41da4  str  w8, [x19, #0x188]      ;   capacity = count
+```
+
+So the object is internally consistent at any count in `1...20`; the array is
+always `count` entries of `0x38` bytes. The cap of 3 belongs to the
+kernel-internal descriptor constructor, not to the object model.
+
+### 8.2 The user path is the 20-plane one
+
+```
+IOSurfaceRootUserClient::s_create_surface_fast_path  0x9c5f424
+  -> IOSurfaceRoot::createSurface                    0x9c5a52c
+     -> 0x9c5a5a4                                     (init from properties)
+        -> 0x9c41284                                  (IOSurface::init…)
+           -> 0x9c41884                               (plane parsing, §8.1)
+```
+
+`IOSurfaceRoot::createSurfacePtr` (`0x9c5a4d8`) wraps the same
+`createSurface`. There is exactly one caller of `0x9c41284` in the kext
+(`bl @0x9c5a61c`), so the properties path is the user-client path.
+
+**Consequence.** `IOSurface+0x98 ∈ 1...20` is user-reachable: an
+`IOSurfaceCreate` dictionary carrying a `kIOSurfacePlaneInfo` array of 4 to 20
+entries yields a live, fully-consistent surface whose count field is `> 3`.
+§5's "whether IOSurface caps it at 3" is therefore **answered no**, and §2.3's
+capacity argument now bites: the request-side arrays at `+0x298` / `+0x2a4`
+hold 3 words each, and a count `n` in `4...20` makes the loop at `0x8d5fefc`
+run `n-3` iterations past them.
+
+### 8.3 What is still not established — the caller
+
+The in-kext evidence for a call to slot `+0x140` was re-audited with a
+register-tracking scan over the whole `AppleM2ScalerCSCDriver/__text`
+(`0x8cad710..0x8dedef8`, 328 186 decoded instructions, `ldr xN,[xM,#0x140]`
+tracked to an indirect branch with the destination register never rewritten).
+Result: **6 sites, none of them `setTransformFormat`.**
+
+| site | owning method | receiver |
+|---|---|---|
+| `0x8cc6be0` | `ApiodmaRegStream::initWithOptions(AppleM2ScalerCSCHal*, unsigned int)` | `this` (ApiodmaRegStream), 1 arg |
+| `0x8d169e8` | `AppleM2ScalerCSCHalMSR23::configureStart_gatedContext(M2ScalerCSCRequest*)` | `safeMetaCast([this+0x140], x25)`, 1 arg |
+| `0x8d16b98` | same | same |
+| `0x8d1e6a8` | `AppleM2ScalerCSCHalMSR23::getClockIndexByWorkload_gatedContext(...)` | static table `0x7e48b18+0x140` |
+| `0x8d223e0` | `BlockDescriptorRegStreamMSR23::resizeNeighborChannel(M2ScalerCSCRequest*, ...)` | `this`, multi-arg |
+| `0x8d22830` | `BlockDescriptorRegStreamMSR23::configureNeighborChannel(M2ScalerCSCRequest*)` | `this`, multi-arg |
+
+The two `configureStart_gatedContext` receivers are now identified exactly. In
+the macOS KDK build the identical sequence is
+
+```
+0x158148  adrp x8, 0x26d000
+0x15814c  add  x8, x8, #0x6d8
+0x158150  ldr  x25, [x8]                 ; -> IosaFirmwareControlMSR23::metaClass
+0x158158  bl   OSMetaClassBase::safeMetaCast   ; (via auth stub 0x236f18)
+0x158184  ldr  x9, [x16, #0x200]
+0x158194  blraa x9, x17                  ; IosaFirmwareControlMSR23 method, 1 arg
+```
+
+`[0x26d6d8]` is a rebase to `0x25adb8` = `IosaFirmwareControlMSR23::gMetaClass`
+(`nm`), so the cast target — and therefore the class whose vtable slot is
+called — is **`IosaFirmwareControlMSR23`, not a `HalMSR`**. `safeMetaCast`
+being the callee also explains why the iOS side saw an unnamed
+`com.apple.kernel` function at `0xa8b5144` (§ earlier note): it is
+`OSMetaClassBase::safeMetaCast`, a core-kernel export.
+
+So `setTransformFormat` has **no in-kext caller**: 0 direct `bl`/`b`, and no
+virtual call at its slot with its `(this, u32, M2ScalerCSCRequest*)` shape.
+Its 25 vtable slots are the only references in the image. The caller is
+therefore either in another kext that holds a `HalMSR*`, or is reached through
+the abstract `AppleM2ScalerCSCHal` base, which has its own
+`setTransformFormat` (`0x16ede8` in macOS) and could be dispatched from a base
+method compiled into a different translation unit.
+
+### 8.4 Status after §8
+
+* **CLOSED [O, static]:** `IOSurface+0x98 > 3` is user-reachable (cap 20 on the
+  `IOSurfaceRoot` user-client path). §5's surface-side objection is dead.
+* **OPEN [D]:** delivery of such a surface to `setTransformFormat`. The method's
+  caller is not in `AppleM2ScalerCSCDriver/__text`; that is the remaining gap,
+  and it is now a specific, bounded question rather than a whole-kext search.
+* `T-M2S-PLANES` keeps its pass/fail definition, but its **prerequisite now
+  holds statically**, so the device test can be built: a 4-plane surface is
+  creatable from userland and only the plumbing into the transform path is
+  unproven.
