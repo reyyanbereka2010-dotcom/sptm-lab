@@ -819,6 +819,46 @@ command path exists in HEAD (the harness dispatch is in the forbidden dirty
 `JBApp/SSHServer.swift`). Detail: `results/iokit_property_path_2026-11-16.md`,
 STATUS §372.
 
+## G18 — MIG `io_connect_*` scalar entry (direct-to-virtual dispatch) — CLOSED (negative-with-caveat) [O]
+
+**Anchor:** the last entry class distinct from the `T-INPUT-BASE` method/trap
+roots. `io_connect_*` routines arrive as mach messages on the `IOConnect` port
+and dispatch straight to overridable virtual methods, **bypassing** the
+`IOExternalMethodDispatch` selector maps that `T-INPUT-BASE`
+(`results/input_base_deref_2026-11-16.md`) enumerates — so its root set does not
+cover them. Prior coverage was incidental only.
+
+**Why grey:** a MIG scalar (e.g. `registerNotificationPort(port, type, ref)`)
+flowing unchecked into a client method that indexes an array or forms an address
+is a kernel read/write primitive reached on an app-openable connection, without a
+selector map to bound it.
+
+| Branch | Meaning | Consequences |
+|---|---|---|
+| **OPEN** — a dispatched scalar indexes an array / becomes an address unbounded | user-data-as-address via the MIG entry | first real static lead; re-opens the G1 elevator |
+| **CLOSED** — the reachable indexed shapes are all bounded | negative-with-caveat | G1 stays CLOSED; residual is slot-identity ambiguity |
+
+**Decisive test (ran 2026-11-16) [O]: enumerate the app-openable `*UserClient*`
+vtable slots the `io_connect_*` routines dispatch to, and bound every
+register-indexed access.** `set_notification_port` (32/64, `0x…a375f9c` /
+`0x…a371dc8`) routes through metaclass-validated helpers (`0x…a9cd498` /
+`0x…a9cd574`) to client vtable slot **`+0x548`**. Of the openable `*UserClient*`
+vtables, the most common `+0x548` target (`0x…a9c1774`, 29 vtables) has no
+indexed access, and **exactly three** targets index a kernel array —
+AHSPowerInterfaceUserClient (`0x…a9349a8`), AppleSMCSensorDispatcherUserClient
+(`0x…a934d5c`), IOHIDEventServiceUserClient (`0x…a935054`) — and **all three
+bound the index**: negative via `tbnz wN,#0x1f`, upper via
+`cmp wN,[this+0x78]; b.ge` against the array's own count, the loaded element
+null-checked before the PAC call (base `[this+0x80]`, stride 16).
+`add_client` (`0x…a375c50`) and `get_service` (`0x…a3760a4`) move ports only
+(both descriptors port→object via `0x…a36f044`; `get_service` returns a port
+through helper `0x…a9cd3ac` → vtable `+0x570`). **0 unbounded indexes; 0
+user values used as addresses.** Verdict: **CLOSED — negative-with-caveat.**
+Caveat: the vtable/C++ symbol table is stale here, so the C++ identity of the
+`+0x548` slot per class is **not pinned** — §4-equivalent is a census of the
+offset, not a proof about a named method. Detail:
+`results/mig_scalar_dispatch_2026-11-16.md`, STATUS §373.
+
 ## Copy-primitive family — fully enumerated [O] (2026-11-15)
 
 Resolved fact (not a grey item): the kernel↔user copy family has exactly
