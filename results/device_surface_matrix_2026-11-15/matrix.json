@@ -1,0 +1,522 @@
+{
+ "dispatch_commands": [
+  "agxfuzz",
+  "amfid",
+  "aneasync",
+  "anecall",
+  "anecseq",
+  "anefuzz",
+  "anemap",
+  "anepdesc",
+  "aneprobe",
+  "aneprog",
+  "anetype",
+  "appendfile",
+  "astcfuzz",
+  "avcfuzz",
+  "ave",
+  "avplay",
+  "avread",
+  "avthumb",
+  "bgrace",
+  "cat",
+  "cd",
+  "cfuzz",
+  "cgbias",
+  "chain",
+  "clcdfuzz",
+  "cmkey",
+  "cmop",
+  "cmraw",
+  "cmsweep",
+  "daemons",
+  "decmpfs",
+  "dirace",
+  "docdir",
+  "dupertest",
+  "dyld",
+  "echo",
+  "ent",
+  "env",
+  "f1test",
+  "fdleak",
+  "fivetrack",
+  "fontprobe",
+  "fuzzsvc",
+  "gcprobe",
+  "help",
+  "helper",
+  "id",
+  "imfbringup",
+  "imffuzz",
+  "imfrace",
+  "imfrace5",
+  "imfrace5b",
+  "iomap",
+  "ios34",
+  "ioscall",
+  "ioscensus",
+  "iosclirace",
+  "iosleak6",
+  "iospin",
+  "iosrace",
+  "ipc1race",
+  "ipcfuzz",
+  "ipclong",
+  "jpeg",
+  "jrace",
+  "ksysfuzz",
+  "lpheic",
+  "ls",
+  "madvprobe",
+  "metalblit",
+  "metalfuzz",
+  "mtfuzz",
+  "mtshader",
+  "necpfuzz",
+  "pdfdraw",
+  "pdfpreview",
+  "peekmem",
+  "portcount",
+  "probe",
+  "ps",
+  "pwd",
+  "qltest",
+  "quit",
+  "race",
+  "readfile",
+  "reg",
+  "reuseprobe",
+  "scalerfuzz",
+  "selftest",
+  "selsweep",
+  "shading",
+  "statfile",
+  "surfhunt",
+  "surfoext",
+  "svclookup",
+  "svcscan",
+  "sysctl",
+  "tracetail",
+  "tryroot",
+  "uid0",
+  "uname",
+  "vtjpeg",
+  "vtprobe",
+  "whoami",
+  "writefile",
+  "xpcsend"
+ ],
+ "dispatch_command_count": 106,
+ "exact_shape_services": [
+  "AGXAcceleratorG14P",
+  "AppleCLCD2",
+  "AppleJPEGDriver",
+  "AppleM2ScalerCSCDriver",
+  "H1xANELoadBalancer",
+  "IOMobileFramebuffer",
+  "IOSurfaceRoot"
+ ],
+ "generic_services": [
+  "AppleKeyStore",
+  "AppleMesaShim",
+  "AppleSPUHIDDriver",
+  "AppleSPUButtonDriver",
+  "AppleProxHIDEventDriver",
+  "AppleM68Buttons",
+  "IOHIDEventDriver",
+  "AppleSPUCT709",
+  "AppleSPUMesaDriver",
+  "AppleICA60",
+  "AppleEmbeddedNVMeTemperatureSensor",
+  "AHSTemperatureReporter",
+  "AppleARMPMTempSensor",
+  "AppleARMPMUPowerSensor"
+ ],
+ "class2kexts": {
+  "IOSurfaceRoot": [
+   "com.apple.iokit.IOSurface"
+  ],
+  "AGXAcceleratorG14P": [
+   "com.apple.AGXG14P"
+  ],
+  "H1xANELoadBalancer": [
+   "com.apple.driver.AppleH11ANEInterface"
+  ],
+  "IOMobileFramebuffer": [
+   "com.apple.iokit.IOMobileGraphicsFamily",
+   "com.apple.iokit.IOMobileGraphicsFamily-DCP"
+  ],
+  "AppleCLCD2": [
+   "com.apple.driver.AppleMobileDispH14P-DCP",
+   "com.apple.iokit.IOMobileGraphicsFamily",
+   "com.apple.iokit.IOMobileGraphicsFamily-DCP"
+  ],
+  "AppleM2ScalerCSCDriver": [
+   "com.apple.driver.AppleM2ScalerCSCDriver"
+  ],
+  "AppleJPEGDriver": [
+   "com.apple.driver.AppleJPEGDriver"
+  ]
+ },
+ "census_maps": 14,
+ "census_kexts": 10,
+ "rows": [
+  {
+   "kext": "com.apple.driver.AppleActuatorDriver",
+   "map_base": "0xfffffff007d0cf48",
+   "stride": "0x30",
+   "selectors": 10,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.driver.AppleM2ScalerCSCDriver",
+   "map_base": "0xfffffff007e42e70",
+   "stride": "0x30",
+   "selectors": 12,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [
+    "AppleM2ScalerCSCDriver"
+   ],
+   "cmds": [
+    "scalerfuzz"
+   ],
+   "selsweep": [
+    "selsweep svc=AppleM2ScalerCSCDriver"
+   ],
+   "covered": true,
+   "note": "M2ScalerCSCDriver 12-selector map; scalerfuzz = legacy 12 pins (Agent-mode 'iosurfacc' is not an SSH command)"
+  },
+  {
+   "kext": "com.apple.driver.AppleMultitouchDriver",
+   "map_base": "0xfffffff007e885c0",
+   "stride": "0x30",
+   "selectors": 12,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.driver.AppleSMC",
+   "map_base": "0xfffffff007ee64a8",
+   "stride": "0x30",
+   "selectors": 3,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.driver.FairPlayIOKit",
+   "map_base": "0xfffffff007f79a50",
+   "stride": "0x30",
+   "selectors": 21,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.iokit.IOAudio2Family",
+   "map_base": "0xfffffff007fd72b0",
+   "stride": "0x30",
+   "selectors": 16,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.iokit.IOAudio2Family",
+   "map_base": "0xfffffff007fd7580",
+   "stride": "0x18",
+   "selectors": 2,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.iokit.IOGPUFamily",
+   "map_base": "0xfffffff007ff9720",
+   "stride": "0x18",
+   "selectors": 14,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [],
+   "cmds": [
+    "metalfuzz",
+    "metalblit",
+    "agxfuzz",
+    "race"
+   ],
+   "selsweep": [],
+   "covered": true,
+   "note": "IOGPU reached indirectly through AGX/Metal, not by a direct IOGPUDeviceUserClient selector sweep"
+  },
+  {
+   "kext": "com.apple.iokit.IOGPUFamily",
+   "map_base": "0xfffffff007ff9870",
+   "stride": "0x18",
+   "selectors": 14,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [],
+   "cmds": [
+    "metalfuzz",
+    "metalblit",
+    "agxfuzz",
+    "race"
+   ],
+   "selsweep": [],
+   "covered": true,
+   "note": "IOGPU reached indirectly through AGX/Metal, not by a direct IOGPUDeviceUserClient selector sweep"
+  },
+  {
+   "kext": "com.apple.driver.DiskImages",
+   "map_base": "0xfffffff00800abb0",
+   "stride": "0x30",
+   "selectors": 2,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [
+    "probe",
+    "dirace"
+   ],
+   "selsweep": [],
+   "covered": true,
+   "note": "DIDeviceIOUserClient sel6 0xc58-byte output (F1 info-leak candidate); 'probe -didevice'"
+  },
+  {
+   "kext": "com.apple.iokit.IOStreamFamily",
+   "map_base": "0xfffffff008074630",
+   "stride": "0x30",
+   "selectors": 8,
+   "kind": "getTargetAndMethodForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.iokit.IOStreamFamily",
+   "map_base": "0xfffffff0080747b0",
+   "stride": "0x18",
+   "selectors": 2,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [],
+   "cmds": [],
+   "selsweep": [],
+   "covered": false,
+   "note": "gap"
+  },
+  {
+   "kext": "com.apple.iokit.IOSurface",
+   "map_base": "0xfffffff0080788e0",
+   "stride": "0x18",
+   "selectors": 13,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [
+    "IOSurfaceRoot"
+   ],
+   "cmds": [
+    "ioscall",
+    "iospin",
+    "ioscensus",
+    "iosclirace",
+    "iosrace",
+    "f1test",
+    "surfhunt"
+   ],
+   "selsweep": [
+    "selsweep svc=IOSurfaceRoot"
+   ],
+   "covered": true,
+   "note": "IOSurfaceRootUserClient (table A @0x8077620, 60 sels); f1test = compressed-plane 32-bit-wrap F1OOB probe"
+  },
+  {
+   "kext": "com.apple.iokit.IOSurface",
+   "map_base": "0xfffffff008078a18",
+   "stride": "0x18",
+   "selectors": 13,
+   "kind": "getTargetAndTrapForIndex",
+   "custsweep": [
+    "IOSurfaceRoot"
+   ],
+   "cmds": [
+    "ioscall",
+    "iospin",
+    "ioscensus",
+    "iosclirace",
+    "iosrace",
+    "f1test",
+    "surfhunt"
+   ],
+   "selsweep": [
+    "selsweep svc=IOSurfaceRoot"
+   ],
+   "covered": true,
+   "note": "IOSurfaceRootUserClient (table A @0x8077620, 60 sels); f1test = compressed-plane 32-bit-wrap F1OOB probe"
+  }
+ ],
+ "other_surfaces": [
+  {
+   "surface": "AGXAcceleratorG14P",
+   "cmds": [
+    "agxfuzz",
+    "metalfuzz",
+    "metalblit",
+    "race"
+   ],
+   "note": "GPU accelerator; G11 sibling of the M2Scaler map"
+  },
+  {
+   "surface": "AppleCLCD2",
+   "cmds": [
+    "clcdfuzz",
+    "imfbringup"
+   ],
+   "note": "IMF table shapes; shares the IMF user client"
+  },
+  {
+   "surface": "IOMobileFramebuffer",
+   "cmds": [
+    "imffuzz",
+    "imfbringup",
+    "imfrace",
+    "imfrace5",
+    "imfrace5b"
+   ],
+   "note": "IMF 112459 sel15/20 race"
+  },
+  {
+   "surface": "AppleJPEGDriver",
+   "cmds": [
+    "jpeg",
+    "jrace",
+    "bgrace",
+    "madvprobe"
+   ],
+   "note": "DMA sels 1/3/4/5/6/7 (88/4096/3488); jrace = \u00a74B/\u00a74E campaign"
+  },
+  {
+   "surface": "H1xANELoadBalancer",
+   "cmds": [
+    "anefuzz",
+    "anemap",
+    "anetype",
+    "aneasync",
+    "anecall",
+    "anecseq",
+    "aneprobe",
+    "aneprog",
+    "anepdesc"
+   ],
+   "note": "ANE sels 0..10 exact-size (112509)"
+  },
+  {
+   "surface": "IOSurfaceRoot",
+   "cmds": [
+    "ioscall",
+    "iospin",
+    "ioscensus",
+    "selsweep"
+   ],
+   "note": "selsweep service name for the IOSurface user client"
+  },
+  {
+   "surface": "AppleSMC-fm",
+   "cmds": [
+    "dupertest"
+   ],
+   "note": "fm10..fm21 SMC reads + DOVI RPU crosswalk"
+  },
+  {
+   "surface": "IPC/mach-port",
+   "cmds": [
+    "ipcfuzz",
+    "ipclong",
+    "ipc1race",
+    "portcount"
+   ],
+   "note": "112507 ipc_port request-table OOB index"
+  },
+  {
+   "surface": "NECP",
+   "cmds": [
+    "necpfuzz"
+   ],
+   "note": "112507 NECP setsockopt reach"
+  },
+  {
+   "surface": "VideoToolbox/AVC",
+   "cmds": [
+    "avcfuzz",
+    "avread",
+    "avplay",
+    "avthumb",
+    "vtprobe",
+    "vtjpeg"
+   ],
+   "note": "out-of-process decode campaign"
+  },
+  {
+   "surface": "ImageIO/CG",
+   "cmds": [
+    "astcfuzz",
+    "cfuzz",
+    "lpheic",
+    "qltest",
+    "pdfdraw",
+    "pdfpreview",
+    "fontprobe",
+    "cgbias",
+    "shading"
+   ],
+   "note": "content decoders"
+  },
+  {
+   "surface": "sysctl",
+   "cmds": [
+    "ksysfuzz",
+    "sysctl"
+   ],
+   "note": "sysctl surface fuzz"
+  },
+  {
+   "surface": "whole-IOKit-plane",
+   "cmds": [
+    "svcscan",
+    "selsweep",
+    "fuzzsvc",
+    "selftest"
+   ],
+   "note": "definitive app-openable service census"
+  }
+ ],
+ "gaps": [
+  "com.apple.driver.AppleActuatorDriver",
+  "com.apple.driver.AppleMultitouchDriver",
+  "com.apple.driver.AppleSMC",
+  "com.apple.driver.FairPlayIOKit",
+  "com.apple.iokit.IOAudio2Family",
+  "com.apple.iokit.IOAudio2Family",
+  "com.apple.iokit.IOStreamFamily",
+  "com.apple.iokit.IOStreamFamily"
+ ]
+}

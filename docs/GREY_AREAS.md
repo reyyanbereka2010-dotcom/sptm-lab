@@ -488,6 +488,43 @@ fixed-offset / validated-slot). The residual therefore **closes negative** —
 the whole selector-map family inherits the "app-openable surface is clean"
 result. STATUS §343, `results/selmap_vcall_24A446_2026-11-15.md`.
 
+## G12 — Device-harness readiness & census-map coverage — buildability RESOLVED [O]; coverage OPEN
+
+**Anchor:** `results/device_test_plan_2026-11-15.md`, `STATUS.md` §344,
+`lab/kc/device_surface_matrix.py`, `lab/kc/verify_app_build.sh`,
+`results/device_surface_matrix_2026-11-15/matrix.json`.
+
+**Buildability — RESOLVED [O] (2026-11-15).** The committed harness did **not**
+build: `JBApp/WqPtrRace.swift` (added `620a9b11`, after the last successful
+build 2026-11-09) calls `c_proc_pidinfo`, which `JBApp/SSHServer.swift` declares
+`private`. One-line fix (`private func c_proc_pidinfo` → `func c_proc_pidinfo`)
+makes `xcodebuild … CODE_SIGNING_ALLOWED=NO` **SUCCEED, 0 errors**, producing
+`VTDraw.app` (arm64). Verified by `verify_app_build.sh HEAD` (`rc=0`). The
+working-tree `SSHServer.swift` carries the same fix but is a newer WIP that
+references `DnnotifyRace`/`PtmxKqueueRace`/`IokMapperProbe` and newer
+`AVEKernelWriter` members defined nowhere — completing it needs the operator's
+missing sources; the dirty paths were left untouched. So the buildable harness =
+**HEAD + the one-line fix**.
+
+**Coverage — OPEN.** `device_surface_matrix.py` maps the 14 census selector maps
+to the on-device dispatch (106 commands): **6/14 covered, 8/14 gaps** —
+`FairPlayIOKit` (21 sels), `IOAudio2Family` ×2, `IOStreamFamily` ×2,
+`AppleMultitouchDriver`, `AppleActuatorDriver`, `AppleSMC`. The IOGPU maps are
+reached only indirectly (Metal/AGX).
+
+* **OPEN branch:** ≥1 of the 8 uncovered maps backs an app-openable IOUserClient
+  → add its kext to `gen_svc_sweep.py` `CLASS2KEXTS` and sweep it on device (a
+  genuinely new, un-swept device surface).
+* **CLOSED branch:** `svcscan all` reports none of those 8 kexts openable → the
+  maps are host-only and the app-reachable surface is fully covered by the
+  existing commands.
+* **Decisive test:** run **`svcscan all 30`** on the phone (the definitive
+  app-openable census) — one command, already in the harness.
+
+**Device blocker:** both A15 units are `unavailable` in
+`xcrun devicectl list devices`, so the decisive test is queued, not run. No
+device claim is made.
+
 ## Where this leaves the tree
 
 * `main` — the analysis + negative-result record (G1 CLOSED, documented negative).

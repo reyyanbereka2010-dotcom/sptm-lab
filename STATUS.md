@@ -17455,3 +17455,64 @@ through indirect edges — notably both stride-`0x18` members the census missed:
   memory-corruption shape; the read half (copyout leak) is not implicated here.
 * Standing verdict unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
   uid 501.
+
+## 344 — `T-DEVICE-PREP`: the harness builds once a 1-line regression is fixed; 8/14 census selector maps have no on-device command (2026-11-15)
+
+Objective part 2 ("prep all surfaces/primitives for device side testing").
+Host-only (`MiPhone` `<DEVICE_UDID_14_6>` and `Ab. B`
+`<DEVICE_UDID_ALT>` both `unavailable` in `xcrun devicectl list
+devices`); no device claim. Doc: `results/device_test_plan_2026-11-15.md`;
+tool `lab/kc/device_surface_matrix.py`; verify tool `lab/kc/verify_app_build.sh`;
+matrix `results/device_surface_matrix_2026-11-15/matrix.json`.
+
+### 344.1 The committed harness does not build; the fix is one line [O]
+
+`git archive HEAD JBApp project.yml SPBYHelper.xcodeproj` + `xcodegen` +
+`xcodebuild CODE_SIGNING_ALLOWED=NO` **FAILS** with 3 errors:
+`JBApp/WqPtrRace.swift:137/161/243: 'c_proc_pidinfo' is inaccessible due to
+'private' protection level`. `JBApp/SSHServer.swift` declares `private func
+c_proc_pidinfo` (file-private); `WqPtrRace.swift` was added in `620a9b11`
+(2026-11-11), **after** the last successful build (`build/SPBYHelper-probes-*`,
+2026-11-09), so the regression was never caught. De-privatising the function
+(`private func c_proc_pidinfo` → `func c_proc_pidinfo`) makes the build
+**SUCCEED with 0 errors** and produce `VTDraw.app` (Mach-O arm64). Verified by
+`lab/kc/verify_app_build.sh HEAD`: `rc=0`, `** BUILD SUCCEEDED **`.
+
+The working tree's tracked `SSHServer.swift` already carries this exact fix, but
+it is a **newer, unbuildable WIP**: it references `DnnotifyRace`,
+`PtmxKqueueRace`, `IokMapperProbe` and newer `AVEKernelWriter` members
+(`dpbPropertyMatrix`, `ntlSafeLadder`, …) defined **nowhere** in HEAD or on disk
+(and `spby_shading_112611` from the deleted `ShadingProbe.c`). So the **buildable
+harness = HEAD + the one-line fix**; completing the working-tree consolidation
+needs the operator's missing sources. The 39 deleted `JBApp/` paths and the
+modified `SSHServer.swift` are pre-existing dirty paths and were left untouched.
+
+### 344.2 Surface → command coverage for the 14 census maps [O]
+
+`device_surface_matrix.py` joins the maps to the on-device dispatch (106 shell
+commands at HEAD) and the `selsweep` exact-shape service list (7 services).
+**6/14 maps covered, 8/14 gaps**:
+
+* covered — `AppleM2ScalerCSCDriver` (`scalerfuzz`+`selsweep`), `IOSurface` ×2
+  (`ioscall`/`iospin`/`f1test`/…), `DiskImages` (`probe -didevice`/`dirace`),
+  `IOGPUFamily` ×2 (indirect via Metal/AGX only);
+* gaps (no command) — `FairPlayIOKit` (21 sels), `IOAudio2Family` ×2,
+  `IOStreamFamily` ×2, `AppleMultitouchDriver`, `AppleActuatorDriver`,
+  `AppleSMC`.
+
+Decisive close-out is one harness command (`svcscan all 30`, the app-openable
+census): fill `gen_svc_sweep.py` `CLASS2KEXTS` only for kexts it reports
+openable. The HID/haptics/SMC maps are expected non-app-openable.
+
+### 344.3 Verdict
+
+* **Prep job 1: done, verified** — harness compiles (HEAD + 1-line fix, 0
+  errors, arm64 app). **Prep job 2: done with named gaps** — every surface is
+  mapped to a command, and the 8 uncovered maps are explicit, each with a
+  one-command decisive check.
+* **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread
+  `NONE`, kwrite `NONE`, uid 501. Only **G5** remains as a static lead with a
+  real corruption shape.
+* **Blocked on operator:** device access (both units `unavailable`) to execute
+  the §4 runbook; the missing WIP sources (`DnnotifyRace` et al.) to complete
+  the working-tree harness.

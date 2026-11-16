@@ -1,0 +1,222 @@
+# Device-side test plan & surface-coverage matrix (2026-11-15)
+
+**Objective (part 2):** "prep all surfaces/primitives for device side testing."
+**Part 1 status (unchanged):** `target proof: CLOSED`, kread `NONE`, kwrite
+`NONE`, uid 501 — no static primitive exists.
+**Device status:** both A15 units (`MiPhone` `<DEVICE_UDID_14_6>` and
+`Ab. B` `<DEVICE_UDID_ALT>`) show `unavailable` in
+`xcrun devicectl list devices`; no device run is possible this pass. Everything
+below is host-side prep that is verifiable *now* and executable the moment the
+phone is online.
+
+Inputs: `results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json` (14
+maps); `git show HEAD:JBApp/SSHServer.swift` (on-device dispatch);
+`git show HEAD:JBApp/SvcSweepTable.swift` (selsweep services); tool
+`lab/kc/device_surface_matrix.py`; machine output
+`results/device_surface_matrix_2026-11-15/matrix.json`.
+
+---
+
+## 0. The prep had two jobs: does the harness build, and is every surface wired to a command
+
+**Result of job 1 — the harness did not build as committed, and now does — [O].**
+**Result of job 2 — 8 of the 14 census selector maps have no on-device command — [O].**
+
+The selector-map family is app-reachable and fully audited statically
+(`T-CENSUS-SELMAP`, `T-ACCEL-TABLE`, `T-ACCEL-VCALL`), so it is the natural
+device target set. But the on-device harness has no command for 6 of its 10
+kexts. Both findings are recorded below as actionable gaps, not silent holes.
+
+---
+
+## 1. Harness readiness: the app compiles once one regression is fixed — [O]
+
+### 1.1 The committed harness does not build (1-line regression)
+
+`git archive HEAD JBApp project.yml SPBYHelper.xcodeproj` → `xcodegen generate`
+→ `xcodebuild … CODE_SIGNING_ALLOWED=NO build` fails with **0 vs 3 errors**:
+
+```
+JBApp/WqPtrRace.swift:137:13: error: 'c_proc_pidinfo' is inaccessible due to
+                              'private' protection level
+JBApp/WqPtrRace.swift:161:17: error: …
+JBApp/WqPtrRace.swift:243:25: error: …
+** BUILD FAILED **   (xcodebuild rc=65)
+```
+
+Cause: `JBApp/SSHServer.swift` declares `private func c_proc_pidinfo` (Swift
+file-private), while `JBApp/WqPtrRace.swift` calls it. `WqPtrRace.swift` was
+added in commit `620a9b11` (2026-11-11), **after** the last successful build
+(`build/SPBYHelper-probes-build.log`, 2026-11-09), so the regression was never
+caught — the last IPA on disk predates it.
+
+### 1.2 The fix is one line, and the harness then compiles clean
+
+De-privatising the function in a scratch copy
+(`sed 's/^private func c_proc_pidinfo/func c_proc_pidinfo/'`):
+
+```
+$ lab/kc/verify_app_build.sh HEAD
+xcodebuild rc : 0
+errors        : 0
+verdict       : ** BUILD SUCCEEDED **
+product       : …/VTDraw.app
+…/VTDraw.app/VTDraw: Mach-O 64-bit executable arm64
+```
+
+The working tree already carries exactly this change (its `SSHServer.swift`
+line 428 is `func c_proc_pidinfo`), so the maintainer reached the same fix
+independently. `lab/kc/verify_app_build.sh` reproduces the build in an isolated
+scratch tree and **never touches the working tree**.
+
+### 1.3 The working tree is a larger, unbuildable work-in-progress
+
+The tracked `JBApp/SSHServer.swift` in the working tree is **newer and larger**
+than HEAD's (it folds probe code in and adds commands), but it references
+symbols that exist **nowhere** — not in HEAD, not on disk:
+
+| symbol referenced by worktree `SSHServer.swift` | defined in |
+|---|---|
+| `DnnotifyRace` | nowhere |
+| `PtmxKqueueRace` | nowhere |
+| `IokMapperProbe` | nowhere |
+| `AVEKernelWriter.dpbPropertyMatrix` / `.externalPropertySurface` / `.dpbEncoderUsageSweep` / `.dpbPublicMatrix` / `.ntlSafeLadder` / `.ntlExactSetterReadback` | nowhere (newer API than HEAD's `AVEKernelWriter`) |
+| `spby_shading_112611` | `HEAD:JBApp/ShadingProbe.c` (deleted from the working tree) |
+
+Building HEAD's companion files with the working-tree `SSHServer.swift`
+produces many `cannot find X in scope` / "incorrect argument labels" errors.
+So:
+
+* **buildable harness now** = **HEAD + the one-line visibility fix** (§1.2,
+  verified); and
+* the working-tree consolidation cannot be completed from the repo alone — it
+  needs the operator's missing sources for the six symbols above.
+
+The 39 deleted `JBApp/` paths and the modified `SSHServer.swift` are part of the
+pre-existing dirty set and were left untouched.
+
+---
+
+## 2. Surface → command coverage: the 14 census selector maps — [O]
+
+`lab/kc/device_surface_matrix.py` joins the census maps to the on-device
+dispatch (106 shell commands at HEAD) and to `selsweep`'s exact-shape service
+list (7 services + 14 generic). Every command token below was validated against
+the live dispatch set (a stale name aborts the run).
+
+| census kext | map base | sels | on-device command(s) | covered |
+|---|---|---:|---|---|
+| `AppleM2ScalerCSCDriver` | `0x7e42e70` | 12 | `scalerfuzz`, `selsweep svc=AppleM2ScalerCSCDriver` | ✅ |
+| `IOSurface` (×2 maps) | `0x8078a18` | 13 | `ioscall`,`iospin`,`ioscensus`,`iosclirace`,`iosrace`,`f1test`,`surfhunt`,`selsweep svc=IOSurfaceRoot` | ✅ |
+| `IOGPUFamily` (×2) | `0x7ff9720`/`0x7ff9870` | 14 | `metalfuzz`,`metalblit`,`agxfuzz`,`race` (indirect via AGX/Metal) | ◑ indirect |
+| `DiskImages` | — | 2 | `probe -didevice`, `dirace` | ✅ |
+| `FairPlayIOKit` | `0x7f79a50` | 21 | — | ❌ gap |
+| `IOAudio2Family` (×2) | `0x7fd72b0`/`0x7fd7580` | 16+2 | — | ❌ gap |
+| `IOStreamFamily` (×2) | — | 8+2 | — | ❌ gap |
+| `AppleMultitouchDriver` | `0x7e885c0` | 12 | — | ❌ gap |
+| `AppleActuatorDriver` | `0x7d0cf48` | 10 | — | ❌ gap |
+| `AppleSMC` | `0x7ee64a8` | 3 | — | ❌ gap |
+
+**6 of the 14 maps (in 4 kexts) have a command; 8 maps (in 6 kexts) are gaps.**
+(The IOGPU maps are reached only *indirectly* — through the Metal/AGX path, not
+by a direct `IOGPUDeviceUserClient` selector sweep.)
+
+### 2.1 Non-census app-openable surfaces already covered
+
+| surface | commands | note |
+|---|---|---|
+| `AGXAcceleratorG14P` | `agxfuzz`,`metalfuzz`,`metalblit`,`race` | GPU accelerator (G11 sibling) |
+| `AppleCLCD2` | `clcdfuzz`,`imfbringup` | shares the IMF user client |
+| `IOMobileFramebuffer` | `imffuzz`,`imfbringup`,`imfrace`,`imfrace5`,`imfrace5b` | 112459 sel15/20 race |
+| `AppleJPEGDriver` | `jpeg`,`jrace`,`bgrace`,`madvprobe` | DMA sels 1/3/4/5/6/7 |
+| `H1xANELoadBalancer` | `anefuzz`,`anemap`,`anetype`,`aneasync`,`anecall`,`anecseq`,`aneprobe`,`aneprog`,`anepdesc` | ANE sels 0..10 |
+| IPC/mach-port | `ipcfuzz`,`ipclong`,`ipc1race`,`portcount` | 112507 ipc_port OOB index |
+| NECP | `necpfuzz` | 112507 reach |
+| VideoToolbox | `avcfuzz`,`avread`,`avplay`,`avthumb`,`vtprobe`,`vtjpeg` | out-of-process decode |
+| ImageIO/CG | `astcfuzz`,`cfuzz`,`lpheic`,`qltest`,`pdfdraw`,`pdfpreview`,`fontprobe`,`cgbias`,`shading` | content decoders |
+| IOKit plane | `svcscan`,`selsweep`,`fuzzsvc`,`selftest` | app-openable census |
+
+---
+
+## 3. Gaps and how to close them — [O]/[TBD]
+
+The gap is a *coverage* gap, and whether it is closable depends on whether the
+kext exposes an app-openable IOUserClient (the census is the *selector-map*
+family, not the app-openable set):
+
+1. **`FairPlayIOKit` (21 selectors)** — the largest gap. Two-level dispatch
+   (stride-8 pointer array → `0x30` struct pool, `T-CENSUS-SELMAP` §). No harness
+   command. *Close:* add a `FairPlayIOKit` entry to `gen_svc_sweep.py`
+   `CLASS2KEXTS` **iff** `svcscan` finds an app-openable client for it.
+2. **`IOAudio2Family` (18 selectors) / `IOStreamFamily` (10)** — media/data
+   streaming clients. *Close:* same — confirm app-openability via `svcscan`
+   first; if openable, generate exact-shape rows.
+3. **`AppleMultitouchDriver` (12)**, **`AppleActuatorDriver` (10)**,
+   **`AppleSMC` (3)** — human-interface / haptics / power clients. These are
+   **expected to be non-app-openable** (no user client reachable from a sandboxed
+   app); `svcscan all` will confirm. If confirmed, the gap is *correct* and these
+   maps stay host-only.
+4. **`IOGPUFamily` (28)** — reached only indirectly. A direct
+   `IOGPUDeviceUserClient` selector sweep would be a new `gen_svc_sweep` entry
+   (class → `com.apple.iokit.IOGPUFamily`); today only the Metal/AGX path tells
+   us anything.
+
+The decisive perkext check is one command, already in the harness:
+`svcscan all 30` — it walks the whole IOService plane and opens every node at
+types 0-7, i.e. the definitive app-openable census. The plan is: run `svcscan`
+first, then fill `CLASS2KEXTS` only for the kexts it reports as openable.
+
+---
+
+## 4. Runbook (exact commands, in priority order) — [O]
+
+When the phone is online, from this Mac (Wi-Fi SSH :2224, no cable/unlock):
+
+```bash
+python3 lab/spby_remote.py wait                 # poll until the helper answers
+python3 lab/spby_remote.py run "<command>"
+```
+
+| # | command | surface | oracle (what a "hit" is) |
+|---|---|---|---|
+| 1 | `svcscan all 30` | whole plane | baseline: the app-openable service list; validates §3 |
+| 2 | `selsweep secs=90` | 7 exact-shape services | per-shape status codes; a non-`kIOReturn` crash/panic |
+| 3 | `ioscall` / `iospin` | IOSurfaceRoot table A | sel10/70 variable-size SOUT store (info-leak shape) |
+| 4 | `f1test` | IOSurface | compressed-plane 32-bit wrap; F1OOB (documented live: no cross-object OOB on 24A446) |
+| 5 | `scalerfuzz` | M2ScalerCSCDriver | 12-selector pins; `T-M2S-PLANES` expects *fail* (defensive clamp) |
+| 6 | `agxfuzz` + `metalfuzz` | AGXAcceleratorG14P | off-by-one bound probe |
+| 7 | `jpeg` / `jrace` | AppleJPEGDriver | s1 DMA with our frames; §4B reclaim |
+| 8 | `probe -didevice` / `dirace` | DiskImages | sel6 `0xc58` output non-zero byte count (F1 leak) |
+| 9 | `anefuzz` / `anecall` | H1xANELoadBalancer | exact-size sels 0..10 |
+| 10 | `imfrace5 200` | IOMobileFramebuffer | 112459 sel15/20 race → crash is the oracle |
+| 11 | `portcount` then `ipc1race 30 4` | IPC | kernel panic at `0xa214000-0xa216000` is the oracle |
+| 12 | `necpfuzz` | NECP | bounded setsockopt reach |
+
+Everything runs out-of-process on the phone and survives a lock/SSH drop
+(`ipclong`); results land in `~/Documents/*.log` on the device and are pulled
+with `python3 lab/spby_remote.py log N`.
+
+---
+
+## 5. Verdict
+
+* **Part 2 (prep), job 1 — done and verified.** The device harness **builds**
+  from `HEAD` + a **one-line** visibility fix (0 errors, `VTDraw.app` arm64).
+  `lab/kc/verify_app_build.sh` reproduces it in an isolated tree without touching
+  the dirty working tree. The committed HEAD alone does **not** build; the
+  working tree's consolidation does not build either (six undefined symbols,
+  §1.3).
+* **Part 2 (prep), job 2 — done with named gaps.** Every surface the static
+  passes named is now mapped to its on-device command; **6/14 census maps
+  covered, 8/14 are explicit gaps** with a one-command decisive check
+  (`svcscan all`) and a named close-out (`gen_svc_sweep.py CLASS2KEXTS`).
+* **No primitive; standing gate unchanged.** `target proof: CLOSED`, kread
+  `NONE`, kwrite `NONE`, uid 501. The single remaining host item with a real
+  memory-corruption shape is **G5** (identify the allocator structurally → the
+  full-recall undersized-alloc `copyin` trace).
+
+**Blocked on the operator (device access):** the two A15 units are `unavailable`
+to `devicectl`; §4 cannot execute until one is plugged in / paired. **Blocked on
+the operator (source):** the working tree's `SSHServer.swift` consolidation
+needs the missing sources for `DnnotifyRace`, `PtmxKqueueRace`, `IokMapperProbe`
+and the newer `AVEKernelWriter` members to build as the maintainer intended.
