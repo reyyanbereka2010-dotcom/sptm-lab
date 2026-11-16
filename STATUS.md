@@ -19449,3 +19449,54 @@ AppleCLCD2 call) is kept as an ERROR receipt, not a negative.
 
 **Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
 Device interactive; decode campaigns' receipts commit this entry (→ 681).
+
+## 388 — avcfuzz hw CLOSED (surface-unreachable, foreground-tested); §9.1 operator facts (reboot confirmed, 17.6 GB free, iOS 27.0.1); row-2 budget reinterpretation + two-run completion strategy; rows 7/8 structurally blocked
+
+**avcfuzz hw row CLOSED: surface-unreachable (process-gated).** With the app
+brought to the foreground by the operator (open on screen), the
+`avcfuzz corpus.bin 0 0 120 0.35 hw` re-test still fails
+`VTDecompressionSessionCreate` with **-12911 kVTVideoDecoderNotAvailableErr**
+for all 34 entries including `control-valid` (receipt
+`s22_avcfuzz_hw_foreground.txt`; journal saved as `s22_avcfuzz_journal_12911.txt`).
+Three device/process states are now exhausted — screen dark, screen
+awake/interactive, app foregrounded — and the hardware AVC decoder is refused
+to SPBYHelper2 in all of them. The `Require-HW` decoder specification is
+categorically unavailable from this side-loaded helper process. The software
+path (no hw requirement) remains validated and clean: 34/34 decoded, no crash,
+oracle checked — but the software decoder is out-of-process userspace, a
+different target than the kernel AVD driver this row exists to test. §2.2's
+AVC verdict: **hw target unreachable from the available process; sw surface
+negative-in-window.**
+
+**§9.1 operator facts recorded:** the reboot **happened** (a restart,
+performed after §386's request); free storage is **17.6 GB** — the
+storage-pressure hypothesis is ruled out; iOS is **27.0.1** (whether that
+version was already installed on Nov 15 — i.e. whether an overnight OTA
+changed the OS build — is the one remaining open question). §9.1's standing
+verdict is unchanged: **device-gated**, now with the full chain
+(byte-verified inputs, passing gate, clean errnos, app relaunch, confirmed
+reboot, ample storage, interactive and foreground states).
+
+**Row-2 reinterpretation completes.** The journal timeline shows the 17:42–17:43
+full-sweep attempt **returned right after AppleICA60's DONE** because the
+90 s deadline expired mid-generics — meaning **the 14 generic services have
+never been swept on this device**; `secs=90` structurally cannot reach them
+with IMFB's slow (~260 ms/call) section consuming ~45 s of the budget. The
+runner's row-2 attempts died with their connections (journal idle after each
+kill — the interpreter aborts on transport loss). Two-run completion strategy
+now in flight: (1) spec-faithful `selsweep secs=90` with a 600 s transport
+window (the 7 exact-shape services' output, including leak readouts, captured
+for the first time), then (2) a generics-only extended-budget run
+(`selsweep skip=<7 exact-shape> secs=900`, 1800 s window — no display services
+in the generic set, so screen-lock insensitive).
+
+**Rows 7/8: structurally blocked, recorded as such.** Row 7 needs the stage-C
+JPEG entitlement bypass patch *in the binary* (same class as G17/G18 — requires
+a rebuild); without it the driver reports `0xe00002bc` regardless of input.
+Row 8 needs an `AppleDiskImageDevice` instance, which this app cannot create
+(entitlement-gated; no attach command in the interpreter). Both were flagged as
+false-negative risks in the runbook §2.2 table; nothing further is runnable
+from this app.
+
+**Standing state:** no static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+In flight: the two row-2 sweeps (receipts commit on completion, → 681).
