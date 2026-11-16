@@ -318,3 +318,45 @@ to `devicectl`; §4 cannot execute until one is plugged in / paired. **Blocked o
 the operator (source):** the working tree's `SSHServer.swift` consolidation
 needs the missing sources for `DnnotifyRace`, `PtmxKqueueRace`, `IokMapperProbe`
 and the newer `AVEKernelWriter` members to build as the maintainer intended.
+
+---
+
+## 6. Update (2026-11-16) — the 8 gap maps are now fully decoded and every handler is named [O]
+
+Supersedes the "stay opaque (stripped)" half of §2's *Handler legibility* note.
+The eight uncovered census maps were decoded end-to-end
+(`results/g12_gap_map_inventory_2026-11-16.md`): **all 74 gap selectors now have
+a named sweep target**, and each adapter's receiver class is pinned by the
+dispatcher (the only code that references the map base).
+
+| gap map | map base | receiver class | handler shape | named? |
+|---|---|---|---|---|
+| AppleActuatorDriver | `0x7d0cf48` | `AppleActuatorDeviceUserClient` | direct methods | 10/10 [O] |
+| AppleMultitouchDriver | `0x7e885c0` | `AppleMultitouchDeviceUserClient` | direct methods | 12/12 [O] |
+| AppleSMC | `0x7ee64a8` | `AppleSMCClient` | mix (1 adapter) | 3/3 [O] |
+| FairPlayIOKit | `0x7f79a50` | `FairPlayIOKitUserClient` | 14 adapters + 7 methods | 21/21 [O]/[I] |
+| IOAudio2Family | `0x7fd72b0` | **`IOAudio2Device`** (provider) | 14 adapters + 2 methods | 16/16 [O]/[I] |
+| IOAudio2Family/trap | `0x7fd7580` | `IOAudio2Device` | 2 methods | 2/2 [O] |
+| IOStreamFamily | `0x8074630` | `IOStreamUserClient` | 8 adapters | 8/8 [O]/[I] |
+| IOStreamFamily/trap | `0x80747b0` | `IOStreamUserClient` | 2 adapters | 2/2 [O]/[I] |
+
+Entry format corrected: the handler is the chained fixup at `entry+8`
+(`target = base + qword_lo32`), not `entry+0`. Two handler shapes: direct
+`*UserClient` method bodies vs authenticated vtable-dispatch adapters
+(`bti; ldr x16,[x0]; movk #0xcda1; autda; add x16,#slot; ldr x8,[x16]; braa`),
+whose real target is `[receiver_vptr + slot]`.
+
+**Aiming the probes (writers vs readers).** With names in hand the runbook's gap
+probes can be aimed rather than blind: writer-shaped selectors include
+`AppleMultitouchDeviceUserClient::injectFrame` / `postKeyboardEvent` /
+`setReport`, `AppleActuatorDeviceUserClient::setWaveform` /
+`setHostClickControlRequested`, `IOStreamUserClient::openMethod` / `setModeMethod`,
+and the FairPlay `ucEncrypt*` / `ProcessEncryptedData` family;
+`reservedMethod` / `clientDied` / `recacheProperties` are not writers. (Class is
+[O]; the exact method name is [O] where the vtable slot lands on a `+0x0` symbol
+start, else [I] — see the inventory's §6 caveat.)
+
+**Unchanged:** openability is still device-gated (`svcscan all 30`), and the G12
+coverage count stays **6/14 covered, 8/14 gaps** until the device run executes §4.
+Standing gate unchanged: `target proof: CLOSED`, kread `NONE`, kwrite `NONE`,
+uid 501.
