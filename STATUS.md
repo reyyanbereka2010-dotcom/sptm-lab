@@ -18934,3 +18934,36 @@ Device units all `unavailable`; campaign runner green (14/14). The static
 IOUserClient half is now exhausted (G17, G18, G19 all CLOSED); first device
 action when a unit is online: `lab/kc/device_campaign.py --wait --outdir
 results/campaign_<date>`.
+
+## 377 — host-side `pull` for the §9.1 read-leak oracle (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `355bd810`;
+dirty held at 681.
+
+**Gap closed.** The device runbook's read-leak oracle (§9.1) ends with "pull the
+raw read-backs" then `lab/kc/leak_classify.py`, but `lab/spby_remote.py` had
+`push` only — no way to move a device buffer to the host, so the oracle could not
+run end-to-end. HEAD's app already exposes `readfile <name> [offset] [len]`
+(bare base64 line) and `statfile <name>` (`size=N`).
+
+**What.** `lab/spby_remote.py` gains a `pull <remote-rel> [local]` action: run
+`statfile` for the byte count, then `readfile <name> <off> <len>` in ~18 KB
+windows (each base64 reply = one `CHUNK`-sized line, 18000 raw → 24000 b64 chars
+= `CHUNK`), decode to exact bytes, write the local file, and warn if the read-back
+length differs from `statfile`. Pure helpers `parse_stat_size` (raises on the
+`statfile:` no-such-file line) and `decode_readfile` (first non-empty line; raises
+on `readfile:`/`usage:` lines; strict base64) keep the decision logic device-free.
+Wired into argparse `choices` and the module Usage docstring.
+
+**Verification.** `lab/test_spby_pull.py` (new, pure-layer; `ssh_run`
+monkeypatched): **8/8** — size parse, base64 roundtrip, error-line rejection,
+non-base64 rejection, multi-window chunking (36123 B → 3 chunks, each window
+≤ `WINDOW`), empty file. `results/device_test_plan_2026-11-15.md` §9.1 now names
+the concrete `pull Documents/decmpfs_reads reads_rN.bin` commands. Regression:
+`lab/test_leak_classify.py` all pass, `lab/test_device_campaign.py` 15/15.
+
+**Standing state.** No static primitive; kread `NONE`, kwrite `NONE`, uid 501.
+Device units all `unavailable`; campaign runner green (14/14). §9.1 and §9.2
+primitive oracles are now both runnable with existing HEAD commands plus this
+host-side `pull`; first device action when a unit is online:
+`lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
