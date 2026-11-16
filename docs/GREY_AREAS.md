@@ -292,6 +292,16 @@ Each is its own OPEN/CLOSED fork and neither is established `[O]`:
   (that range is `0x7f2ef20..0x7f2f0b0`; the cited offsets fall in
   `com.apple.driver.AppleTriStar.__const`). Those are 27.2-KC addresses and must
   be re-derived per build before the promotion step can run.
+  *Update 2026-11-16 [O]:* **re-derived and classified on the 27.2 image.** On
+  27.2 (`kernel.decompressed`, base `0xfffffff007004000`) the two
+  `AppleT8110DART` auth-stub trampolines load slots `0x7f40580`/`0x7f40588`,
+  whose chained-fixup rebases resolve to kernel VAs `0xa29b1dc`/`0xa29bd14` — a
+  **lock acquire/release pair** (atomic owner-word CAS on `obj+8`, owner =
+  current-thread word at `tpidr_el1+0x4e8`; bodies byte-identical to pre-existing
+  24A446 functions at `0xa24a000`/`0xa24ab38`; **0** TLBI/DSB/SYS). They are
+  **not** retype/TLBI/refcnt drain, so the "unknown DART-side hardening"
+  residual here is closed: the SPTM-side hardening stands, these deltas do not.
+  See §G9 promotion, STATUS §362, `results/g9_dart_got_promotion_2026-11-16.md`.
 
 ## G9 — standing inference re-check
 
@@ -309,6 +319,20 @@ kext on 24A446 (they fall in `AppleTriStar.__const`) and must be re-derived on
 the 27.2 build; (b) `IODARTFamily 0x…993f830` and the T8110DART stub targets
 are still unnamed by the current pass. The G9 reading therefore stays **[I]**.
 No promotion.
+
+**Update 2026-11-16 — PROMOTED [I] → [O].** Both obstacles are resolved on the
+27.2 image. (a) The two `AppleT8110DART` auth-got slots re-derive to
+`0xa29b1dc`/`0xa29bd14` = a **lock acquire/release pair** (owner-word CAS on
+`obj+8`; byte-identical to pre-existing 24A446 kernel functions; no TLBI/DSB/
+SYS). (b) `IODARTFamily 0x993f830` is byte-identical to the named 24A446 symbol
+`IODARTMapper::_setActiveWithRetry(bool, StateTransitionReason, bool)` — a DART
+mapper **active-state transition with retry**, not a GMMU drain / mapping-
+validity gate (body compares requested-active vs `[this+0x1e0]&1`; no
+TLBI/DSB/SYS in 0x260 bytes). Both G9 §3 promotion paths are satisfied, so the
+load-bearing reading *"the 27.2 DART deltas are config/predicate plumbing, not a
+new retype-time invariant"* is now **[O]**. Residual: the two lock helpers' exact
+symbol names are absent from the sparse 24A446 map (role is [O] from the body,
+name stays [I]). STATUS §362, `results/g9_dart_got_promotion_2026-11-16.md`.
 
 ## G10 — AGXAcceleratorG14P type-1 selector surface (56 selectors) — CLOSED (measured)
 

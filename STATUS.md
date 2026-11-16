@@ -18274,3 +18274,45 @@ unknown. Detail: `results/m2s_caller_resolved_2026-11-16.md`,
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 362 — G9 promoted [I] → [O]: the 27.2 DART deltas are config/predicate plumbing, not a new retype invariant (2026-11-16)
+
+Objective part 2 (static surface prep). Closes the two named promotion items
+that held `docs/GREY_AREAS.md` §G9 / §G8(2) at **[I]**. Host-only. Image: 27.2
+`kernel.decompressed` (xnu-13432.40.177.0.3~16, base `0xfffffff007004000`);
+cross-build names from the 24A446 map.
+
+**Base + stub chain re-verified [O].** The documented `AppleT8110DART` stub at
+`0x93dacbc` disassembles exactly as G9 §1 (`ldrb w8,[x0,#0xc6d]; tbz; adrp
+0xaf97000; ldr x0,[x8,#0x7f8]; b 0x93dc628`), and the two `__auth_stubs`
+trampolines load `__auth_got` slots `0x7f40580`/`0x7f40588`.
+
+**Item (1) — the two auth-got callees are a lock acquire/release pair [O role].**
+Chained-fixup rebase decode: `0x7f40580 → 0xa29b1dc`, `0x7f40588 → 0xa29bd14`.
+Bodies: acquire = `mov x8,#0; mrs x1,tpidr_el1; ldr w9,[x1,#0x4e8]; add
+x10,x0,#8; casa x8,x9,[x10]; cmp x8,#0; b.ne slow`; release = `mrs x1,tpidr_el1;
+add x8,x0,#8; ldr w9,[x1,#0x4e8]; casl w2,wzr,[x8]; cmp w2,w9; b.ne slow` — an
+atomic owner-word lock pair on `obj+8`. Both are **byte-identical to pre-existing
+24A446 functions** (`0xa24a000` / `0xa24ab38`; in a symbol-map gap; 8/26 direct
+callers). A 0x180-byte scan of each: **0 TLBI, 0 DSB/DMB, 0 SYS/AT**. Not
+retype/TLBI/refcnt drain. (Name [I] — no `lck_*` symbol resolves in that range.)
+
+**Item (2) — `IODARTFamily 0x993f830` = `IODARTMapper::_setActiveWithRetry` [O].**
+Byte-identical to the named 24A446 symbol
+`__ZN12IODARTMapper19_setActiveWithRetryEb21StateTransitionReasonb`
+(`0x98fdd6c`). Body prefix: `ldrb w8,[x0,#0x1e0]; and w8,w8,#1; cmp w1,w8;
+b.eq done; mov w24,#5; …loop`. A DART mapper **active-state transition with
+retry**, not a GMMU drain / mapping-validity gate; 0x260-byte scan: **0 TLBI, 0
+DSB/DMB, 0 SYS/AT**.
+
+**Promotion.** Both G9 §3 paths satisfied ⇒ *"the 27.2 DART deltas are
+config/predicate plumbing, not a new retype-time invariant"* is now **[O]**.
+§G8(2) loses the "unknown DART-side hardening" residual; the SPTM-side hardening
+(§A–C) is unchanged and remains the standing barrier to a DART-based primitive.
+Residual: exact symbol names for the two lock helpers are absent from the sparse
+24A446 map (role [O], name [I]); `_setActiveWithRetry` body past the read window
+not exhaustively traced. Detail: `results/g9_dart_got_promotion_2026-11-16.md`,
+`docs/GREY_AREAS.md` §G8(2)/§G9.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.
