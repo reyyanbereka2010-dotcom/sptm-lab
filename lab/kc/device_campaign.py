@@ -34,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
@@ -85,8 +86,9 @@ PLAN = [
          cmds=["necpfuzz"], oracle="status", detached=False, timeout=300),
     dict(n=13, surface="BSD syscall / mach traps / per-fd ioctl",
          cmds=["ksysfuzz fdprobe", "ksysfuzz all 400 0 {seed}"],
+         post=["ksysfuzz status", "ksysfuzz hits"], settle=20,
          oracle="fuzz", detached=True, timeout=900,
-         note="detached thread; poll 'ksysfuzz status', then 'ksysfuzz hits'."),
+         note="detached thread; start, settle, then poll status + hits (runbook §4 row 13)."),
 ]
 
 # markers that mean the row's oracle fired
@@ -203,9 +205,15 @@ def wait_for_device(host=None, timeout=120.0):
 
 
 def run_row(row, host=None, seed=None, outdir=None):
-    """Execute a row's commands and return its receipt dict."""
+    """Execute a row's commands and return its receipt dict.
+
+    Detached rows (`ksysfuzz`) are started, then — after `settle` seconds — the
+    row's `post` commands are polled (`ksysfuzz status` / `ksysfuzz hits`); the
+    hit log is what the `fuzz` oracle reads, not the start-of-thread reply.
+    """
     receipts = []
-    for cmd in row["cmds"]:
+
+    def _one(cmd):
         rendered = render_command(cmd, seed)
         rc, out = run_via_spby(rendered, row["timeout"], host=host)
         receipts.append({"cmd": rendered, "rc": rc, "bytes": len(out),
@@ -215,6 +223,14 @@ def run_row(row, host=None, seed=None, outdir=None):
                                                  rendered).strip("_")[:40]
             with open(os.path.join(outdir, tag + ".txt"), "w") as fh:
                 fh.write(out)
+
+    for cmd in row["cmds"]:
+        _one(cmd)
+    if row.get("post"):
+        if row.get("settle") and not os.environ.get("DEVICE_CAMPAIGN_NOSLEEP"):
+            time.sleep(row["settle"])
+        for cmd in row["post"]:
+            _one(cmd)
     return {"row": row["n"], "surface": row["surface"],
             "oracle": row["oracle"], "receipts": receipts}
 
@@ -250,6 +266,10 @@ def main():
                   f"timeout={r['timeout']}s){det}")
             for c in r["cmds"]:
                 print(f"      $ spby_remote.py run \"{render_command(c, a.seed)}\"")
+            if r.get("post"):
+                wait = f" (after {r.get('settle', 0)}s)" if r.get("settle") else ""
+                for c in r["post"]:
+                    print(f"      $ spby_remote.py run \"{render_command(c, a.seed)}\"{wait}")
             if r.get("note"):
                 print(f"      note: {r['note']}")
         print("\n(dry-run: no device contacted)")

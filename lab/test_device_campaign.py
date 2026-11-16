@@ -37,6 +37,14 @@ def test_row13_is_detached():
     assert any(c.startswith("ksysfuzz all") for c in r13["cmds"]), r13["cmds"]
 
 
+def test_row13_polls_status_and_hits():
+    # the runbook requires polling after the detached start; the hit log -- not
+    # the start-of-thread reply -- is what the fuzz oracle reads.
+    r13 = DC.plan_rows([13])[0]
+    assert r13.get("post") == ["ksysfuzz status", "ksysfuzz hits"], r13.get("post")
+    assert r13.get("settle", 0) > 0, r13.get("settle")
+
+
 def test_seed_substitution():
     r13 = DC.plan_rows([13])[0]
     rendered = [DC.render_command(c, seed="0xdead") for c in r13["cmds"]]
