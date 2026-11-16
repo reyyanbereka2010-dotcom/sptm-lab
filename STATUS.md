@@ -18608,3 +18608,35 @@ boundary. This is the honest limit of a static taint sweep over this ABI.
 
 **Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
 blockers unchanged (all three units `unavailable`).
+
+## 369 — §4 campaign runner staged (dry-run testable); write-direction coverage is symmetric (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `a1813bb3`
+(`lab/kc/device_campaign.py` + `lab/test_device_campaign.py`); dirty held at 681.
+
+**What.** The runbook (`results/device_test_plan_2026-11-15.md` §4/§4.1, §9) is
+now a single runnable driver. `device_campaign.py` encodes the 13-row table, runs
+each row through `lab/spby_remote.py run`, writes a per-row receipt, and applies
+the row oracle to decide **HIT / PANIC / ERROR / DROP-CANDIDATE / DT-CANDIDATE /
+CLEAN**. The pure layer (`PLAN`, `plan_rows`, `render_command`, `classify`,
+`verdict_summary`) has no device/subprocess dependency and is pinned by 13
+synthetic unit cases (`lab/test_device_campaign.py`, 13/13). `--dry-run` prints
+the plan and touches nothing; row 1 is the bare `svcscan all` (no node cap — the
+§10 footgun is encoded as a tested invariant); row 13 is the detached `ksysfuzz`
+campaign with `{seed}` substitution; `leak_classify.py` is wired as the row-3/§9.1
+read oracle.
+
+**Why it matters for the objective.** This is the "prep all surfaces/primitives
+for device-side testing" half: when a unit comes online the whole §4 pass + both
+§9 oracles is one command with receipts, instead of a hand-typed sequence.
+
+**Write-direction symmetry check [O].** The static write side is not thinner than
+the read side: `lab/kc/stack_copyin.py` sweeps `copyin`-into-stack sites
+*globally* with reaching-definition destination resolution and symbolic length
+evaluation (unknown ⇒ UNDECIDED, never SAFE), and `copyin_dst.py` covers the
+destination class. Both the 26 computed-length `copyin` sites (G15) and the
+`copyout` over-read class (G14) are closed bounded. So T-INPUT-BASE's read-side
+completeness is mirrored on the write side.
+
+**Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
+blockers unchanged (all three units `unavailable`).
