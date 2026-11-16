@@ -18357,3 +18357,65 @@ Coverage stays 6/14 until the device run. Detail:
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 364 — Device-prep round: decisive-command footgun fixed, coverage lists repaired, oracles built & validated (2026-11-16)
+
+Host-only prep for the device session; **no device, no primitive**. Nine isolated
+commits; standing gate unchanged (`target proof: CLOSED`, kread `NONE`, kwrite
+`NONE`, uid 501).
+
+**1. The G12 decisive command carried a silent cap — corrected [O].**
+`cmdSvcScan` parses the first bare integer as the **node cap**
+(`cap = args.compactMap { Int($0) }.first ?? 20000`; help `svcscan [all] [CAP]`),
+so every citation of `svcscan all 30` walked only 30 nodes — the §1.2 footgun in
+`results/tooling_bugs_and_live_targeting_2026-11-10.md`. Corrected to bare
+`svcscan all` (default cap) in `docs/GREY_AREAS.md` §G12,
+`docs/NEXT_DEVICE_SESSION.md`, `results/g12_gap_map_inventory_2026-11-16.md`,
+`results/device_test_plan_2026-11-15.md` (§4/§7/§10). A whole-plane census run as
+`all 30` would have missed ~98.7% of the plane.
+
+**2. Bounded device evidence toward G12-CLOSED (coverage stays OPEN) [O].**
+`results/svcscan_openable_24A446.txt` (MiPhone 2026-11-07; 1649 nodes / 392 classes,
+attempts=1) — the existing whole-plane `svcscan all` capture — has **0/6** G12 gap
+kexts openable: 4/6 have their `*UserClient` present as a node but not openable
+(`AppleMultitouchDeviceUserClient`, `AppleSMCClient`, `IOAudio2DeviceUserClient`,
+`com_apple_driver_FairPlayIOKitUserClient`), and `IOStreamFamily`/
+`AppleActuatorDriver` are absent entirely. attempts=1, single uid-501 context →
+evidence, not the close-out. `results/device_test_plan_2026-11-15.md` §10.
+
+**3. Two coverage-list gaps in `gen_svc_sweep.py` fixed [O].** `NO_TABLE` carried a
+phantom `AppleARMPMTempSensor` and omitted two classes `svcscan` reports OPENABLE.
+Both captures list `AppleARMPMUTempSensor` (PMU "U") and `AppleUserHIDEventService`
+and never the no-U spelling. After the fix, `--svcscan` reports **0 un-wired**
+openable classes (21/21, 20/20). Regression test `lab/test_gen_svc_sweep.py` (6/6).
+
+**4. Gap close-out routed per kext [O].** Five of six gap kexts have no classic
+`kctriage` table → `--generic`. `AppleSMC` is the exception
+(`com.apple.driver.AppleSMC`, 7-entry table) → exact-shape `--add
+AppleSMC=com.apple.driver.AppleSMC` (7 shapes, dry-run verified).
+
+**5. Runbook argument *semantics* re-validated (not just token presence) [O].**
+Every numeric/positional arg in §4/§4.1 parses as the table intends; the `svcscan`
+cap was the only footgun. `results/device_test_plan_2026-11-15.md` §11.
+
+**6. Read-leak oracle built and validated on real device data [O].**
+`lab/kc/leak_classify.py` generalises the decmpfs-only `analyze_reads.py`: given
+device buffers it reports kernel-range qwords + run-to-run fingerprint and a named
+verdict (STABLE-/UNSTABLE-DISCLOSURE, UNINITIALISED-NO-POINTER, CLEAN). Unit test
+`lab/test_leak_classify.py` (13/13). On the four recorded decmpfs read-backs
+(`HEAD:results/kernel_read/leak_samples/`) it reproduces the independent README
+table exactly (kernel-range counts 1/43/105/73), locates the r40 pointer array at
+`+0xd220`, and returns **UNSTABLE-DISCLOSURE** with `stable=[]` — matching the
+documented "0 offsets stable across ≥6/50 runs". G14/G8(1) now point at the tool.
+
+**7. Last known-broken tracked static tool restored [O].** `lab/kc/copyin_dst.py`
+imported `bl_callers`, which (with its JSON) is absent from the tree. BL
+(`0x94000000|imm26`) / `b` (`0x14000000|imm26`) are fixed 4-byte opcodes, so the
+index is now computed on the fly. Tool runs end-to-end: **420** call sites
+({STACK:290, REG:83, REGDEF:34, UNKNOWN:7, MEM:6}); the BL-only subset is exactly
+**416** (the historical figure) and the 4 extra are real tail-branch callers, none
+`MEM`/`ARG` — so the restored tool does not reopen the closed G15/G16 write class.
+
+**Not claimed:** any primitive, any openability, any device result. The decisive
+G12 run (`svcscan all` + the `--generic`/`--add` gap sweep), the §4/§4.1 sweeps,
+and both primitive oracles remain device-gated (all three A15 units `unavailable`).
