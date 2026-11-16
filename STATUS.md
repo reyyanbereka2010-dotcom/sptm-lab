@@ -18678,3 +18678,46 @@ virtual-call target, on either path. This was the last named static taint source
 **Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
 blockers unchanged (all three units `unavailable`). Next device action when a
 unit is online: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
+
+## 371 — wsA item B resolved NEGATIVE: `this+0xb8` table dispatch is a bounds-checked state machine (2026-11-16)
+
+Host-only; **no device, no primitive**. Gate unchanged. Commit `6dca4240`;
+dirty held at 681.
+
+**The lead.** `results/wsA_indirect_paths.md` §B flagged a 64-byte-stride
+function-pointer table at `0xfffffff00ad43f48` indexed by a **signed 32-bit**
+selector read from `this+0xb8`, dispatched `ldr x8,[x10,#0x28]; blraa x8,x17` at
+`0xa79daf4` (reached ~depth 1 from `accept_nocancel`). Open question: *is the
+selector bounds-checked before the table walk?* (item A of the same note was
+already corrected as a tool artifact.)
+
+**Method.** Targeted decode at exact file offsets in the dispatcher function
+(prologue `0xa79d3d8`: `pacibsp; sub sp,#0x110; mov x20,x2; mov x19,x0`; nearest
+symbol is a stale `work_interval_ctl+N`, so addresses are cited). The function
+has **0 direct callers** in the image — it is reached only indirectly.
+
+**Result [O, static].** The selector is gated to `[0,7]`:
+`0xa79df18 ldr w21,[x20]` (NEW = `*(x2)`) → `0xa79df1c cmp w21,#7` →
+`0xa79df20 b.ls 0xa79e094` (table walk), else `mov w0,#6` (error, no table
+access). `b.ls` is unsigned, so negatives/out-of-range take the error path. The
+commit block `0xa79e094` has **exactly one entry** (that gate; predecessor
+`0xa79e090 b 0xa79e5f8`, no fallthrough); it calls `table[CUR].fn@8` then
+`table[NEW].fn@0`, and `w21` (NEW, already `[0,7]`) survives the `blraa`
+(callee-saved) to be committed at `0xa79e594 str w21,[x19,#0xb8]` — the
+dispatcher's **only** writer of `+0xb8` (the same field is initialized to 0 in
+the predecessor prologue `0xa79cdb0` at `0xa79cee0`). Table records `[0]…[7]` all
+hold valid `com.apple.kernel/__text` pointers at `+0x00`/`+0x28`; `[8].+0x00 =
+0x64` is not a pointer — an 8-state table behind the `cmp #7` bound. The
+`eor/tst … movk #0xc8a2` sequence at `0xa79e0b0…bc` is the PAC pointer-range
+guard, **not** a bound.
+
+**Consequence.** The wsA item-B dispatch is a bounded state machine: the index is
+range-checked, the table has 8 valid states, and the committed value is the gated
+one. This closes the last **named** unfollowed dispatch from
+`wsA_indirect_paths.md` as a negative. It is the same bounded-array (`L_OFF`)
+class as the T-INPUT-BASE `idxbase` rows (§3/§7) — object base + user index, index
+checked — and adds no strong taint flag.
+
+**Standing state.** No primitive; kread `NONE`, kwrite `NONE`, uid 501. Device
+blockers unchanged (all three units `unavailable`). Next device action when a
+unit is online: `lab/kc/device_campaign.py --wait --outdir results/campaign_<date>`.
