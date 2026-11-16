@@ -18113,3 +18113,45 @@ Detail: `results/wsA_lead2_linedisc_2026-11-16.md`; `results/wsA_indirect_paths.
 
 **No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
 kwrite `NONE`, uid 501.
+
+## 358 — Workstream A lead (3) discounted: the IOAccessoryManager "runtime-indexed table" is a tool artifact (2026-11-16)
+
+Objective part 1. §163 deep-dive **A** claimed a genuine run-time-indexed method
+dispatch in `com.apple.iokit.IOAccessoryManager`: site `0xfffffff0098bd7f8`
+(`blraa x8,x16`), caller `0x98bd6c0`, index
+`lsl(ld(ld(ld(this+0x28)+0)+0xe0)),#3)`, table `0xfffffff007fccd30`, 282
+entries / 256 targets.
+
+**Discounted [O] — the characterization does not match the code.**
+
+* **Site is a fixed slot.** `0x98bd7f8: blraa x8,x16` is fed by
+  `0x98bd7ec: ldr x8,[x16,#0x28]!` — a constant `+0x28` authenticated
+  (`autda x16,x17`, tag `0xcda1`) vtable/member slot. No register index.
+* **The `+0xe0` chain is the sibling call.** `0x98bd738: blraa x8,x16` uses
+  `0x98bd720: ldr x8,[x16,#0xe0]!` — also constant. §A conflated the two
+  indirect calls in the same function.
+* **The "282-entry table" is a C++ vtable.** `0xfffffff007fccd30` =
+  `vtable for IOAccessoryDock9Pin` (`.symbols.plus.json`); the row key
+  `indexed_table:0xfffffff007fccdc0` is just `vtable + 0x90`.
+* **The only runtime-indexed table is inert.** `0xfffffff007fcccf0` — 4 signed
+  *relative* pointers, bounded by `0x98bd740: cmp w8,#3; b.hi` — loads `x2`
+  (a call argument), never a branch register.
+* **Whole-`__text` sweep.** All **237,336** instructions of IOAccessoryManager
+  `__text` (`0x97e1230..0x98c8e90`): register-offset load → indirect branch
+  **0 sites**; taint-propagated scan (`base+index` arithmetic included) →
+  indirect branch **0 sites**. No runtime-indexed indirect dispatch exists in
+  this kext.
+* **Classification corrected.** The wsA `dynamic_index`/`indexed_table`
+  classifiers conflate **constant** vtable slots with **register**-indexed
+  tables; kext `instance_vtable`/`indexed_table` rows are **suspect** until
+  re-verified, and the `dynamic_index` bucket (8,929 sites) is over-broad. The
+  reliable route is `lab/kc/vslot_callers.py` + the `vtable for X` map (5,940
+  classes). Core-kernel rows stay corroborated by raw disassembly (lead 2).
+
+**Verdict.** Lead (3) is **not** a Workstream-A path — a tool artifact. No
+unchecked attacker-controlled dispatch index. Detail:
+`results/wsA_lead3_iopm_artifact_2026-11-16.md`; `results/wsA_indirect_paths.md`
+§11.
+
+**No primitive; standing gate unchanged:** `target proof: CLOSED`, kread `NONE`,
+kwrite `NONE`, uid 501.

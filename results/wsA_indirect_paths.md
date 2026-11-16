@@ -248,6 +248,13 @@ already in the direct closure), and the dispatch itself is unfollowed. Highest-v
 follow-up: resolve the writer of the `…+0xe0` field and whether it is populated from the
 accessory/user-client message.
 
+> **CORRECTED 2026-11-16 — tool artifact; see §11.** The cited site is a **fixed
+> `+0x28`** authenticated virtual call, the `+0xe0` chain is the sibling fixed slot at
+> `0x98bd738` (also constant), `0x7fccd30` is `vtable for IOAccessoryDock9Pin` (not an
+> indexed table), and the kext `__text` contains **no** register-indexed indirect
+> dispatch. The "runtime-index" classification is wrong. Detail:
+> `results/wsA_lead3_iopm_artifact_2026-11-16.md`.
+
 **B. kernel `0xfffffff00a79db24` (`blraa x8, x17`) — struct-table dispatch keyed by `this+0xb8`.**
 Caller `0xfffffff00a79d3d8`, reached at **depth 1** from SYS root `0xfffffff00a7ce558`;
 the site's tag set is all five classes. The selector is `ldrsw x8, [x19, #0xb8]` and the
@@ -421,3 +428,32 @@ Detail: `results/wsA_lead2_linedisc_2026-11-16.md`.
 
 **Verdict: bounded negative** — the missing local check was a local-invariant
 artifact. The top-ranked core-kernel Workstream A path is closed; no primitive.
+
+## 11. Lead (3) discounted — the IOAccessoryManager "runtime-indexed method table" is a tool artifact (2026-11-16)
+
+Follow-up on §A (`IOAccessoryManager 0xfffffff0098bd7f8`). Detail:
+`results/wsA_lead3_iopm_artifact_2026-11-16.md`.
+
+* **Site is a fixed slot.** `0x98bd7f8: blraa x8,x16` is fed by
+  `0x98bd7ec: ldr x8,[x16,#0x28]!` — a constant `+0x28` authenticated vtable
+  slot, no register index.
+* **The `+0xe0` chain is the sibling call.** `0x98bd738: blraa x8,x16` uses
+  `0x98bd720: ldr x8,[x16,#0xe0]!` — also a fixed slot. §A conflated the two.
+* **The "282-entry table" is a vtable.** `0xfffffff007fccd30` =
+  `vtable for IOAccessoryDock9Pin` (symbol map); row key
+  `indexed_table:0xfffffff007fccdc0` = `vtable + 0x90`.
+* **The only runtime-indexed table is inert.** `0xfffffff007fcccf0` (4 signed
+  relative pointers, bounded `cmp w8,#3`) loads `x2` (an argument), not a branch
+  target.
+* **Whole-`__text` sweep.** 237,336 instructions of
+  `com.apple.iokit.IOAccessoryManager.__text`: register-indexed load → indirect
+  branch **0 sites**; taint-propagated (`base+index` too) → indirect branch
+  **0 sites**.
+* **Classification corrected.** The `dynamic_index`/`indexed_table` classifiers
+  confuse constant vtable slots with register-indexed tables; kext
+  `instance_vtable`/`indexed_table` rows are suspect until re-verified, and
+  `dynamic_index` (8,929 sites) is over-broad. Use `lab/kc/vslot_callers.py`
+  and the `vtable for X` symbol map instead.
+
+**Verdict: discounted (tool artifact).** Lead (3) is not a Workstream-A path;
+no primitive.
