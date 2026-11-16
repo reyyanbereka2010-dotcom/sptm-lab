@@ -3,8 +3,8 @@
    in the AppleJPEG kext function range; print hit clusters.
 2) Mini arm64 decode (adrp/add/ldr/ret/b/bl) of the JPEG user-client
    overrides to find referenced const data addresses."""
-import struct
-KC = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed"
+import os, struct
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-24A446.decompressed")
 f = open(KC, "rb").read()
 ncmds = struct.unpack_from("<I", f, 16)[0]
 segs = []

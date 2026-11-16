@@ -19,15 +19,18 @@ from arm64_sweep import disasm_all
 
 import capstone
 
-sys.path.insert(0, "/Users/USER/sptm-lab/lab")
 from kc_rebase import walk_fixups, decode, find_kc_base  # noqa: E402
 from dart_kext_analyze import find_fileset_entries  # noqa: E402
 
-KPATH = sys.argv[1] if len(sys.argv) > 1 else "lab/kc/kernel-24A446.decompressed"
+_KC_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "kc", "kernel-24A446.decompressed")
+KPATH = sys.argv[1] if len(sys.argv) > 1 else _KC_DEFAULT
 KEXT = sys.argv[2] if len(sys.argv) > 2 else "com.apple.driver.IODARTFamily"
 
 data = open(KPATH, "rb").read()
-syms = {int(k): v for k, v in json.load(open(KPATH + ".symbols.json")).items()}
+# the *.symbols.json files live in the symlink target dir, not beside the image
+syms = {int(k): v for k, v in
+        json.load(open(os.path.realpath(KPATH) + ".symbols.json")).items()}
 locations, _ = walk_fixups(data)
 kc_base = find_kc_base(data)
 print(f"{KPATH}: KC_BASE={kc_base:#x}")

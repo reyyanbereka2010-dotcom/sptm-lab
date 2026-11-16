@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Debug: how many text-func pointers exist in data segments, and dump
 samples around the JPEG kext const area."""
-import struct, json, bisect
-KC = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed"
-SYM = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed.symbols.json"
+import os, struct, json, bisect
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-24A446.decompressed")
+SYM = os.path.realpath(KC) + ".symbols.json"
 f = open(KC, "rb").read()
 ncmds = struct.unpack_from("<I", f, 16)[0]
 segs = []

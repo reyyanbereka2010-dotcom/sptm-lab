@@ -2,9 +2,9 @@
 """Dump AppleJPEGDriver* symbols and the decoded vtable of
 AppleJPEGDriverUserClient; identify externalMethod/getTargetAndMethodForIndex
 overrides and, if present, the static method table they reference."""
-import struct, json, bisect, re
-KC = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed"
-SYM = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed.symbols.json"
+import os, struct, json, bisect, re
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-24A446.decompressed")
+SYM = os.path.realpath(KC) + ".symbols.json"
 f = open(KC, "rb").read()
 ncmds = struct.unpack_from("<I", f, 16)[0]
 segs = []

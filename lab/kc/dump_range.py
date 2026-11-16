@@ -1,5 +1,6 @@
-import struct
-f = open('/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed', 'rb').read()
+import os, struct
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-24A446.decompressed")
+f = open(KC, 'rb').read()
 BASE = 0xfffffff007004000
 DC_VA, DC_FO = 0xfffffff007bbc000, 0xbb8000
 def fo(v): return v - DC_VA + DC_FO

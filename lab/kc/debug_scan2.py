@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import struct, json, bisect
-KC = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed"
+import os, struct, json, bisect
+KC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kernel-24A446.decompressed")
 f = open(KC, "rb").read()
 fo = 0xe2b188
 print("raw @0xe2b188:", f[fo:fo+64].hex())
