@@ -19761,3 +19761,40 @@ to avoid the panic or run with panic-safe shapes).
 
 **Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. DoS confirmed [O];
 no KASLR leak; no kern rw. Count → 682.
+
+## §325 — AppleCLCD2 bringup: bring-up sequence + sel 15/20 — 2026-11-16 [O]
+
+Bring-up sequence (sel 4→7→8→5→18→25→16→19→24→27→17) run on a live
+`AppleCLCD2` connection (type 0, uid 501) after the strsweep kpanic recovery.
+Evidence: `results/clcd2_bringup_2026-11-16.txt`.
+
+| Selector | kr | Notable output |
+|----------|----|----------------|
+| 4 | 0x0 | token=`0x54d` |
+| 7 | 0x0 | — |
+| 8 | 0x0 | out[0]=`0x2ee` (750), out[1]=`0x536` (1334) |
+| 5 | 0x0 | (0x6e0-byte provider setup struct accepted) |
+| 18 | 0x0 | out=1 |
+| 25 | 0x0 | out=1 |
+| 16 | `0xe00002c7` kIOReturnUnsupported | — |
+| 19 | 0x0 | — |
+| 24 | `0xe00002c7` | — |
+| 27 | `0xe00002c7` | — |
+| 17 | `0xe00002c7` | — |
+| 15 (post) | `0xe00002bc` kIOReturnError | out=0x0 |
+| 20 (post) | `0xe00002bc` | — |
+
+**[O]:** sel 8 returns live display dimensions (750×1334 — iPhone SE 3rd gen
+native resolution). Token from sel 4 (`0x54d`) is a small integer, not a
+kernel pointer. All outputs are small integers; **no KASLR leak, no kernel
+pointer in any output**.
+
+**[I]:** sel 16/24/27/17 all return Unsupported because the display is active
+(held by SpringBoard). These exclusive-configuration selectors require the
+display to be in an unclaimed state, which is not achievable from a container
+app while SpringBoard is running. sel 15/20 fail with kIOReturnError because
+the bring-up state machine stalled at sel 16 and the required token/handle
+was never produced.
+
+**Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. Both strsweep and
+bringup paths exhausted for this session. No new primitives. Count → 683.
