@@ -19723,3 +19723,41 @@ read-only).
 B3/B4 (ImageIO `_APPx`, libarchive RockRidge) remain hypothesis [E], pending a
 27.2 DSC extract (both IPSWs present in sptm-resources); plan recorded in the
 report. Count → 681 after this entry.
+
+## §324 — AppleCLCD2 / DCP strsweep: kernel panic DoS from uid 501 container — 2026-11-16 [O]
+
+**Setup:** `clcd2 strsweep 127` runs sel 0–127 × 16 struct-input shapes
+(sis ∈ {8,16,32,64,128}, si ∈ {0,1}, so ∈ {0,1}, sos ∈ {0,8..64}),
+all struct bytes zeroed, via `IOConnectCallMethod` on an `AppleCLCD2` connection
+(type 0, uid 501). Deployed in SPBYHelper (new binary, Nov 14 build,
+strsweep+bringup strings confirmed in `VTDraw.debug.dylib` before install).
+
+**Result [O]:** kernel panic at 22:01:29 (boot 1) and 22:03:42 (boot 2) —
+two back-to-back panics, different KASLR slides, **identical panic string**:
+
+```
+panic(cpu 5): "IOReturn map_memory_dart(IOMapper *, IOMemoryDescriptor *,
+  IODirection, IODMACommand **, dva_t *):
+  IODMACommand::genIOVMSegments failed with 0xe00002e8" @DCPUtils.cpp:57
+```
+
+- Unslid caller: **`0xfffffff009acdd24`** (DCP kext, confirmed from both slides)
+  - Panic 1: slid `0xfffffff04f77dd24`, KC slide `0x45cb0000`
+  - Panic 2: slid `0xfffffff03c23dd24`, KC slide `0x32770000`
+- SPTM version: `SPTM-820.0.22` (24A446) — unchanged
+- Evidence: `results/panic_clcd2_strsweep_2026-11-16_220129.ips`,
+  `results/panic_clcd2_strsweep_2026-11-16_220342.ips`
+
+**Interpretation [I]:** one or more selectors in 0–127 accept struct input and
+initiate a DCP DMA operation (`map_memory_dart`). With a zeroed struct the
+DMA virtual address is invalid; `genIOVMSegments` returns `0xe00002e8` and
+`DCPUtils.cpp:57` calls `panic()` instead of propagating the error. The DCP
+driver treats a failed DART mapping as fatal — a DoS from an unprivileged
+container. Specific sel+shape not yet isolated (sweep did not complete).
+
+**bringup:** not run this session — device rebooted mid-strsweep; bringup
+remains pending (requires a live connection after strsweep is either narrowed
+to avoid the panic or run with panic-safe shapes).
+
+**Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. DoS confirmed [O];
+no KASLR leak; no kern rw. Count → 682.
