@@ -1,0 +1,1161 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper -configuration Debug -destination generic/platform=iOS build
+
+2026-11-11 11:33:59.297 xcodebuild[94359:9897201] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'SPBYHelper' in project 'SPBYHelper' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache
+    cd /path/to/sptm-lab/SPBYHelper.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -o ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache
+
+SwiftDriver SPBYHelper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name VTDraw -Onone @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -target arm64-apple-ios17.0 -g -module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -F ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -output-file-map ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path ~/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper_const_extract_protocols.json -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-generated-files.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-own-target-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-all-target-headers.hmap -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-project-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/include -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources-normal/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-Swift.h -import-objc-header /path/to/sptm-lab/JBApp/SPBYHelper-Bridging-Header.h -working-directory /path/to/sptm-lab -experimental-emit-module-separately -disable-cmo
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'SPBYHelper' from project 'SPBYHelper')
+1 warning generated.
+/path/to/sptm-lab/JBApp/SPBYHelper-Bridging-Header.h:1:9: warning: #pragma once in main file
+1 | #pragma once
+  |         `- warning: #pragma once in main file
+2 | 
+3 | #import "FaultTrap.h"
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 Compiling\ Theme.swift /path/to/sptm-lab/JBApp/Theme.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/Theme.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile Theme.swift
+
+SwiftCompile normal arm64 Compiling\ LifetimeProbes.swift,\ NECPProbe.swift /path/to/sptm-lab/JBApp/LifetimeProbes.swift /path/to/sptm-lab/JBApp/NECPProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:116:24: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+114 |         let kr = mach_port_request_notification(
+115 |             mach_task_self_, target, msgid, 0, sink, MAKE_SEND_ONCE, &prev)
+116 |         if prev != 0 { mach_port_destroy(mach_task_self_, prev) }
+    |                        `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+117 |         if kr != KERN_SUCCESS {
+118 |             mach_port_destroy(mach_task_self_, sink)
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:118:13: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+116 |         if prev != 0 { mach_port_destroy(mach_task_self_, prev) }
+117 |         if kr != KERN_SUCCESS {
+118 |             mach_port_destroy(mach_task_self_, sink)
+    |             `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+119 |             return 0
+120 |         }
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:163:25: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+161 |                     if ekr != KERN_SUCCESS || s == 0 {
+162 |                         ctx.lock.lock(); ctx.extractFail += 1; ctx.lock.unlock()
+163 |                         mach_port_destroy(mach_task_self_, p)
+    |                         `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+164 |                         continue
+165 |                     }
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:176:21: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+174 |                     // before the destroy path takes it for the walk.
+175 |                     for _ in 0..<4 { sched_yield() }
+176 |                     mach_port_destroy(mach_task_self_, p)
+    |                     `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+177 |                     sched_yield()
+178 |                     ctx.setHot(0)
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:179:21: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+177 |                     sched_yield()
+178 |                     ctx.setHot(0)
+179 |                     mach_port_destroy(mach_task_self_, s)
+    |                     `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+180 |                     for k in sinks { mach_port_destroy(mach_task_self_, k) }
+181 |                     ctx.lock.lock(); ctx.ownerLoops += 1; ctx.lock.unlock()
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:180:38: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+178 |                     ctx.setHot(0)
+179 |                     mach_port_destroy(mach_task_self_, s)
+180 |                     for k in sinks { mach_port_destroy(mach_task_self_, k) }
+    |                                      `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+181 |                     ctx.lock.lock(); ctx.ownerLoops += 1; ctx.lock.unlock()
+182 |                     continue
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:185:33: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+183 |                 }
+184 |                 let evict = ctx.publish(p)
+185 |                 if evict != 0 { mach_port_destroy(mach_task_self_, evict) }
+    |                                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+186 |                 var sinks: [mach_port_t] = []
+187 |                 for m in msgs {
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:194:17: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+192 |                 // kernel runs ipc_port_dnnotify over the live request table.
+193 |                 ctx.unpublish(p)
+194 |                 mach_port_destroy(mach_task_self_, p)
+    |                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+195 |                 ctx.lock.lock(); ctx.ownerLoops += 1; ctx.lock.unlock()
+196 |                 for s in sinks { mach_port_destroy(mach_task_self_, s) }
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:196:34: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+194 |                 mach_port_destroy(mach_task_self_, p)
+195 |                 ctx.lock.lock(); ctx.ownerLoops += 1; ctx.lock.unlock()
+196 |                 for s in sinks { mach_port_destroy(mach_task_self_, s) }
+    |                                  `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+197 |             }
+198 |         }
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:222:33: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+220 |                     // re-register on the same port to churn the slot back
+221 |                     let s = arm(p, m)
+222 |                     if s != 0 { mach_port_destroy(mach_task_self_, s) }
+    |                                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+223 |                 }
+224 |             }
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:238:41: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+236 |                             // transient notify so a request node is alloc/freed
+237 |                             let s = arm(p, NOTIFY_DEAD_NAME)
+238 |                             if s != 0 { mach_port_destroy(mach_task_self_, s) }
+    |                                         `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+239 |                         }
+240 |                         mach_port_destroy(mach_task_self_, p)
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:240:25: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+238 |                             if s != 0 { mach_port_destroy(mach_task_self_, s) }
+239 |                         }
+240 |                         mach_port_destroy(mach_task_self_, p)
+    |                         `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+241 |                     } else {
+242 |                         usleep(100)
+
+/path/to/sptm-lab/JBApp/LifetimeProbes.swift:256:29: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+254 |         let leftover = ctx.ring; ctx.ring.removeAll()
+255 |         ctx.lock.unlock()
+256 |         for p in leftover { mach_port_destroy(mach_task_self_, p) }
+    |                             `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+257 | 
+258 |         lines.append(wait == .timedOut ? "  run: TIMEOUT (\(secs)s cap)" : "  run: joined (\(secs)s cap)")
+
+/path/to/sptm-lab/JBApp/NECPProbe.swift:118:25: warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+116 |             for level in [SOL_SOCKET_VAL, IPPROTO_TCP] {
+117 |                 for bit in [UInt8(0), UInt8(1)] {
+118 |                     var blob = blob16(byte9: bit)
+    |                         `- warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+119 |                     var rc: Int32 = -1
+120 |                     blob.withUnsafeBytes { raw in
+
+/path/to/sptm-lab/JBApp/NECPProbe.swift:140:17: warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+138 |         if scanFd >= 0 {
+139 |             defer { close(scanFd) }
+140 |             var blob = blob16(byte9: 0)
+    |                 `- warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+141 |             var accepted: [Int32] = []
+142 |             var unusual: [(Int32, Int32)] = []
+
+/path/to/sptm-lab/JBApp/NECPProbe.swift:171:17: warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+169 |             lines.append("  PF_SYSTEM/SYSPROTO_CONTROL socket: opened ok")
+170 |             var rc: Int32 = -1
+171 |             var blob = blob16(byte9: 0)
+    |                 `- warning: variable 'blob' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+172 |             blob.withUnsafeBytes { raw in
+173 |                 rc = setsockopt(ctl, SOL_SOCKET_VAL, NECP_RESOLVER_SIG_OPT, raw.baseAddress, 16)
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/LifetimeProbes.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile LifetimeProbes.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/NECPProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile NECPProbe.swift
+
+SwiftCompile normal arm64 Compiling\ ShadingSelftest.swift /path/to/sptm-lab/JBApp/ShadingSelftest.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/ShadingSelftest.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile ShadingSelftest.swift
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ ExploitCore.swift,\ LPHeicProbe.swift /path/to/sptm-lab/JBApp/ExploitCore.swift /path/to/sptm-lab/JBApp/LPHeicProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/ExploitCore.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile ExploitCore.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/LPHeicProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile LPHeicProbe.swift
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:5314:21: warning: variable 'payload' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+5312 |                 out.append("  options=0x\(String(flags, radix: 16)) -> VENDED fd=\(v.fd)"
+5313 |                            + " size=\(v.size) isDir=\(v.isDirectory)")
+5314 |                 var payload = Array("CINDER27-WRITE-PROBE\n".utf8)
+     |                     `- warning: variable 'payload' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+5315 |                 let wrote = payload.withUnsafeBytes { raw -> Int in
+5316 |                     pwrite(v.fd, raw.baseAddress, raw.count, 0)
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:6227:28: warning: 'tracks(withMediaType:)' was deprecated in iOS 16.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+6225 |         let url = URL(fileURLWithPath: path)
+6226 |         let asset = AVURLAsset(url: url)
+6227 |         let tracks = asset.tracks(withMediaType: .video)
+     |                            `- warning: 'tracks(withMediaType:)' was deprecated in iOS 16.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+6228 |         guard let track = tracks.first else {
+6229 |             return ["avread: no video track in \(relPath)"]
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:6231:36: warning: 'naturalSize' was deprecated in iOS 16.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+6229 |             return ["avread: no video track in \(relPath)"]
+6230 |         }
+6231 |         out.append("track: \(track.naturalSize.width)x\(track.naturalSize.height) "
+     |                                    `- warning: 'naturalSize' was deprecated in iOS 16.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+6232 |                    + "duration=\(track.timeRange.duration.seconds)s nominalFrameRate=\(track.nominalFrameRate)")
+6233 |         do {
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:6231:63: warning: 'naturalSize' was deprecated in iOS 16.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+6229 |             return ["avread: no video track in \(relPath)"]
+6230 |         }
+6231 |         out.append("track: \(track.naturalSize.width)x\(track.naturalSize.height) "
+     |                                                               `- warning: 'naturalSize' was deprecated in iOS 16.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+6232 |                    + "duration=\(track.timeRange.duration.seconds)s nominalFrameRate=\(track.nominalFrameRate)")
+6233 |         do {
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:6232:40: warning: 'timeRange' was deprecated in iOS 16.0: Use load(.timeRange) instead [#DeprecatedDeclaration]
+6230 |         }
+6231 |         out.append("track: \(track.naturalSize.width)x\(track.naturalSize.height) "
+6232 |                    + "duration=\(track.timeRange.duration.seconds)s nominalFrameRate=\(track.nominalFrameRate)")
+     |                                        `- warning: 'timeRange' was deprecated in iOS 16.0: Use load(.timeRange) instead [#DeprecatedDeclaration]
+6233 |         do {
+6234 |             let reader = try AVAssetReader(asset: asset)
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:6232:94: warning: 'nominalFrameRate' was deprecated in iOS 16.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+6230 |         }
+6231 |         out.append("track: \(track.naturalSize.width)x\(track.naturalSize.height) "
+6232 |                    + "duration=\(track.timeRange.duration.seconds)s nominalFrameRate=\(track.nominalFrameRate)")
+     |                                                                                              `- warning: 'nominalFrameRate' was deprecated in iOS 16.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+6233 |         do {
+6234 |             let reader = try AVAssetReader(asset: asset)
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:961:54: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+ 959 |                                            key: kVTDecompressionPropertyKey_PixelBufferPool,
+ 960 |                                            allocator: kCFAllocatorDefault,
+ 961 |                                            valueOut: &poolRef)
+     |                                                      `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+ 962 |             if kr == noErr, let pool = poolRef {
+ 963 |                 // CVPixelBufferPoolFlushFlags: 1 = ExcessBuffers ("flush all
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:3143:66: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3141 |         var got: CFTypeRef?
+3142 |         let rs = VTSessionCopyProperty(s, key: "NumberOfTemporalLayers" as CFString,
+3143 |                                        allocator: nil, valueOut: &got)
+     |                                                                  `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3144 |         var back: String
+3145 |         if rs != noErr {
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:3403:43: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3401 |             let copyStatus = VTSessionCopyProperty(
+3402 |                 s, key: "NumberOfTemporalLayers" as CFString,
+3403 |                 allocator: nil, valueOut: &copied)
+     |                                           `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3404 |             let readback: String
+3405 |             if let number = copied as? NSNumber {
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:3447:82: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3445 |                 var copied: CFTypeRef?
+3446 |                 let copyStatus = VTSessionCopyProperty(s, key: key as CFString,
+3447 |                                                        allocator: nil, valueOut: &copied)
+     |                                                                                  `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3448 |                 let count = (copied as? NSArray)?.count ?? 0
+3449 |                 log.append("AVE HEVC length=\(length) [\(key)] set=\(setter) copy=\(copyStatus) count=\(count)")
+
+/path/to/sptm-lab/JBApp/ExploitCore.swift:3495:43: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3493 |             let copyStatus = VTSessionCopyProperty(
+3494 |                 auxSession, key: "AuxiliaryLayerProperties" as CFString,
+3495 |                 allocator: nil, valueOut: &copied)
+     |                                           `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+3496 |             let count = (copied as? NSArray)?.count ?? 0
+3497 |             log.append("AVE HEVC AuxiliaryLayerProperties set=\(setter) copy=\(copyStatus) count=\(count)")
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+SwiftCompile normal arm64 Compiling\ PayloadExecutor.swift,\ SSHServer.swift /path/to/sptm-lab/JBApp/PayloadExecutor.swift /path/to/sptm-lab/JBApp/SSHServer.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+/path/to/sptm-lab/JBApp/SSHServer.swift:2420:25: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 2418 |                 guard open == 0, conn != 0 else { continue }
+ 2419 |                 for (sel, shape) in shapes.enumerated() {
+ 2420 |                     var input = [UInt8](repeating: 0, count: shape.0)
+      |                         `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 2421 |                     var output = [UInt8](repeating: 0xCC, count: max(shape.1, 1))
+ 2422 |                     var outSize = shape.1
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:2685:17: warning: initialization of immutable value 'structM' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 2683 |                 return out.joined(separator: "\n") + "\nprobe -didevice: IOConnectCall* missing\n"
+ 2684 |             }
+ 2685 |             let structM = unsafeBitCast(fSM, to: (@convention(c)
+      |                 `- warning: initialization of immutable value 'structM' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 2686 |                 (UInt32, UInt32, UnsafeRawPointer?, Int,
+ 2687 |                  UnsafeMutableRawPointer?, UnsafeMutablePointer<Int>?) -> Int32).self)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3019:21: warning: result of call to 'capture(tag:)' is unused [#NoUsage]
+ 3017 |             let probeTag = Data(Core.canaryPrefix) + Data(repeating: 0, count: 4)
+ 3018 |             RaceTrace.trace("preflight begin mode=\(mtl.formationMode)")
+ 3019 |             try mtl.capture(tag: probeTag)
+      |                     `- warning: result of call to 'capture(tag:)' is unused [#NoUsage]
+ 3020 |             RaceTrace.trace("capture ok")
+ 3021 |             try mtl.freeGroom(CoreHandle(tag: probeTag, snapshot: Data()))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3420:21: warning: variable 'w14' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3418 |                 let srcPtr = UInt64(UInt(bitPattern: base))
+ 3419 |                 // width
+ 3420 |                 var w14: UInt32 = 128
+      |                     `- warning: variable 'w14' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3421 |                 withUnsafeBytes(of: w14) { inBuf.replaceSubrange(0x14..<0x18, with: $0) }
+ 3422 |                 // height
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3423:21: warning: variable 'h18' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3421 |                 withUnsafeBytes(of: w14) { inBuf.replaceSubrange(0x14..<0x18, with: $0) }
+ 3422 |                 // height
+ 3423 |                 var h18: UInt16 = 128
+      |                     `- warning: variable 'h18' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3424 |                 withUnsafeBytes(of: h18) { inBuf.replaceSubrange(0x18..<0x1a, with: $0) }
+ 3425 |                 // encode_mode = 2
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3426:21: warning: variable 'em' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3424 |                 withUnsafeBytes(of: h18) { inBuf.replaceSubrange(0x18..<0x1a, with: $0) }
+ 3425 |                 // encode_mode = 2
+ 3426 |                 var em: UInt32 = 2
+      |                     `- warning: variable 'em' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3427 |                 withUnsafeBytes(of: em) { inBuf.replaceSubrange(0x2c..<0x30, with: $0) }
+ 3428 |                 // input buffer VA at +0x30 (DART source)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3431:21: warning: variable 'sz48' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3429 |                 withUnsafeBytes(of: srcPtr) { inBuf.replaceSubrange(0x30..<0x38, with: $0) }
+ 3430 |                 // buffer size
+ 3431 |                 var sz48: UInt32 = UInt32(pageSize)
+      |                     `- warning: variable 'sz48' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3432 |                 withUnsafeBytes(of: sz48) { inBuf.replaceSubrange(0x48..<0x4c, with: $0) }
+ 3433 |                 var sz = 88
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3550:13: warning: initialization of immutable value 'syncCall' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 3548 |         typealias SMFn = @convention(c) (UInt32, UInt32, UnsafeRawPointer?, Int,
+ 3549 |                                          UnsafeMutableRawPointer?, UnsafeMutablePointer<Int>?) -> Int32
+ 3550 |         let syncCall = unsafeBitCast(fSM, to: SMFn.self)
+      |             `- warning: initialization of immutable value 'syncCall' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 3551 | 
+ 3552 |         guard let dict = ioMatch(service) else {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:4802:25: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4800 |                 for (si, st, soc, sos) in shapes {
+ 4801 |                     if Date() > deadline { break outer }
+ 4802 |                     var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                         `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4803 |                     var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 4804 |                     var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:4803:25: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4801 |                     if Date() > deadline { break outer }
+ 4802 |                     var input = [UInt64](repeating: 0, count: max(si, 1))
+ 4803 |                     var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                         `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4804 |                     var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 4805 |                     var out = [UInt64](repeating: 0, count: max(soc, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6184:17: warning: initialization of immutable value 'sAlloc' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 6182 |             let sUnlock = unsafeBitCast(pUnlock, to: SLock.self)
+ 6183 |             let sBase = unsafeBitCast(pBase, to: SBase.self)
+ 6184 |             let sAlloc = unsafeBitCast(pAlloc, to: SAlloc.self)
+      |                 `- warning: initialization of immutable value 'sAlloc' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 6185 | 
+ 6186 |             var kept: [CFTypeRef] = []
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6729:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6727 |         func run(sel: Int, si: Int, st: Int, soc: Int, sos: Int,
+ 6728 |                  fill: (inout [UInt8]) -> Void) -> Int32 {
+ 6729 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6730 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 6731 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6822:13: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6820 | 
+ 6821 |         // Step 1: call sel 0 with zero-filled 0x88-byte struct to populate descriptor table
+ 6822 |         var sIn  = [UInt8](repeating: 0, count: 0x88)
+      |             `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6823 |         var sOut = [UInt8](repeating: 0, count: 0x88)
+ 6824 |         var out0 = [UInt64](repeating: 0, count: 1)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6935:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6933 | 
+ 6934 |         func probe(_ sel: Int, _ si: Int, _ st: Int, _ soc: Int, _ sos: Int) -> UInt32 {
+ 6935 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6936 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 6937 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6936:17: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6934 |         func probe(_ sel: Int, _ si: Int, _ st: Int, _ soc: Int, _ sos: Int) -> UInt32 {
+ 6935 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+ 6936 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                 `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6937 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 6938 |             var out = [UInt64](repeating: 0, count: max(soc, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7033:17: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7031 | 
+ 7032 |         func runCall(_ sIn: inout [UInt8]) -> UInt32 {
+ 7033 |             var scalars = [UInt64](repeating: scalar0, count: max(si, 1))
+      |                 `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7034 |             var out = [UInt64](repeating: 0, count: max(soc, 1))
+ 7035 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7160:13: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7158 |         defer { _ = ioClose(conn) }
+ 7159 | 
+ 7160 |         var scalars = [UInt64](repeating: sc0, count: max(sic, 1))
+      |             `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7161 |         var buf = [UInt8](repeating: UInt8(fill & 0xff), count: max(st, 1))
+ 7162 |         for (off, val, w) in sets where off + w <= st {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7304:17: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7302 |             guard let sh = shapes[key] else { return (0xdeadbeef, "unknown shape") }
+ 7303 |             let (si, st, soc, sos) = sh
+ 7304 |             var scalars = [UInt64](repeating: scalar0, count: max(si, 1))
+      |                 `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7305 |             var buf = [UInt8](repeating: UInt8(fillVal & 0xff), count: max(st, 1))
+ 7306 |             for (off, val, w) in sets + extra where off + w <= st {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7432:13: warning: variable 'okr' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7430 |         if svc == 0 { return "aneasync: \(service) not present\n" }
+ 7431 |         var conn: UInt32 = 0
+ 7432 |         var okr = ioOpen(svc, task, want, &conn)
+      |             `- warning: variable 'okr' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7433 |         if okr != 0 || conn == 0 {
+ 7434 |             return String(format: "aneasync: open %@ type %d failed 0x%08x\n",
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7452:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7450 | 
+ 7451 |         func run(_ structBytes: inout [UInt8], _ inputVal: UInt64) -> Int32 {
+ 7452 |             var input: [UInt64] = [inputVal]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7453 |             var out = [UInt64](repeating: 0, count: 1)
+ 7454 |             var soCnt: UInt32 = 0
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7854:13: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7852 |         }
+ 7853 | 
+ 7854 |         var scalars = scVals
+      |             `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7855 |         var out = [UInt64](repeating: 0, count: max(soc, 1))
+ 7856 |         var soCnt: UInt32 = UInt32(soc)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7991:13: warning: variable 'si0' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7989 |         // producing an IOMemoryMap whose getVirtualAddress()==0 → validator cbz x1
+ 7990 |         // fires → kIOReturnBadArgument.
+ 7991 |         var si0 = [UInt8](repeating: 0, count: 0x88)
+      |             `- warning: variable 'si0' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7992 |         var so0 = [UInt8](repeating: 0, count: 0x88)
+ 7993 |         var dummy64_0: UInt32 = 0; var dummy0sz = 0x88
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8044:23: warning: immutable value 'fSurfUnlock' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 8042 |                   let fSurfCreate = dlsym(sk, "IOSurfaceCreate"),
+ 8043 |                   let fSurfLock   = dlsym(sk, "IOSurfaceLock"),
+ 8044 |                   let fSurfUnlock = dlsym(sk, "IOSurfaceUnlock"),
+      |                       `- warning: immutable value 'fSurfUnlock' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 8045 |                   let fSurfBase   = dlsym(sk, "IOSurfaceGetBaseAddress")
+ 8046 |             else {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8115:13: warning: variable 'noScalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8113 |             si2[0x18 + i] = UInt8((pSz >> (8 * UInt64(i))) & 0xff)
+ 8114 |         }
+ 8115 |         var noScalars = [UInt64](); var dummy64: UInt32 = 0; var dummySz = 0
+      |             `- warning: variable 'noScalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8116 |         let kr2: Int32 = noScalars.withUnsafeBufferPointer { sp in
+ 8117 |             si2.withUnsafeBytes { sb in
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8154:13: warning: variable 'sc5' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8152 |         b5Struct[0x812] = UInt8((loopCount >> 16) & 0xff)
+ 8153 |         b5Struct[0x813] = UInt8((loopCount >> 24) & 0xff)
+ 8154 |         var sc5: [UInt64] = [0]  // scalar[0] = 0
+      |             `- warning: variable 'sc5' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8155 |         var dummy64b: UInt32 = 0; var dummySzb = 0
+ 8156 |         let kr5: Int32 = sc5.withUnsafeBufferPointer { sp in
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8242:17: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8240 |             var input = [UInt64](repeating: 0, count: max(Int(si), 1))
+ 8241 |             for (i, v) in inScalars.prefix(Int(si)).enumerated() { input[i] = v }
+ 8242 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                 `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8243 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 8244 |             var out = [UInt64](repeating: 0, count: max(Int(soc), 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8306:21: warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8304 |                 var soCnt: UInt32 = 0
+ 8305 |                 var stoCnt = 0
+ 8306 |                 var emptyIn = [UInt64]()
+      |                     `- warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8307 |                 let kr = sIn.withUnsafeBytes { src -> Int32 in
+ 8308 |                     call(conn, 5, emptyIn, 0, src.baseAddress!, 0x6e0, &out, &soCnt, nil, &stoCnt)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8395:21: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8393 |             var h: UInt32 = 0
+ 8394 |             func step(_ sel: UInt32, _ si: UInt32, _ st: Int, _ soc: UInt32, _ sos: Int) -> [UInt64] {
+ 8395 |                 var input = [UInt64](repeating: 0, count: max(Int(si), 1))
+      |                     `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8396 |                 var out = [UInt64](repeating: 0, count: max(Int(soc), 1))
+ 8397 |                 var soCnt = soc
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8410:17: warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8408 |             s5[8] = UInt8(w & 0xff); s5[9] = UInt8((w >> 8) & 0xff)
+ 8409 |             s5[12] = UInt8(h & 0xff); s5[13] = UInt8((h >> 8) & 0xff)
+ 8410 |             var emptyIn = [UInt64]()
+      |                 `- warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8411 |             var out = [UInt64](repeating: 0, count: 1)
+ 8412 |             var soCnt: UInt32 = 0
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8426:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8424 |         var ok15 = 0, ok20 = 0, err = 0, lastKr: UInt32 = 0
+ 8425 |         let sel15: (UInt32, UInt64) -> Int32 = { conn, tok in
+ 8426 |             var input: [UInt64] = [tok, 0]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8427 |             var out = [UInt64](repeating: 0, count: 1)
+ 8428 |             var soCnt: UInt32 = 1
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8433:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8431 |         }
+ 8432 |         let sel20: (UInt32, UInt64) -> Int32 = { conn, tok in
+ 8433 |             var input: [UInt64] = [tok, 0]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8434 |             var out = [UInt64](repeating: 0, count: 1)
+ 8435 |             var soCnt: UInt32 = 0
+
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/PayloadExecutor.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile PayloadExecutor.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/SSHServer.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile SSHServer.swift
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8525:21: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8523 |             var h: UInt32 = 0
+ 8524 |             func step(_ sel: UInt32, _ si: UInt32, _ st: Int, _ soc: UInt32, _ sos: Int) -> [UInt64] {
+ 8525 |                 var input = [UInt64](repeating: 0, count: max(Int(si), 1))
+      |                     `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8526 |                 var out = [UInt64](repeating: 0, count: max(Int(soc), 1))
+ 8527 |                 var soCnt = soc
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8540:17: warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8538 |             }
+ 8539 |             let s5 = fillSel5V0(token: token, w: w, h: h)
+ 8540 |             var emptyIn = [UInt64]()
+      |                 `- warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8541 |             var out = [UInt64](repeating: 0, count: 1)
+ 8542 |             var soCnt: UInt32 = 0
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8551:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8549 | 
+ 8550 |         func sel15(_ conn: UInt32, _ token: UInt64) -> Int32 {
+ 8551 |             var input: [UInt64] = [token, 0]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8552 |             var out = [UInt64](repeating: 0, count: 1)
+ 8553 |             var soCnt: UInt32 = 1
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8679:21: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8677 |             var h: UInt32 = 0
+ 8678 |             func step(_ sel: UInt32, _ si: UInt32, _ st: Int, _ soc: UInt32, _ sos: Int) -> [UInt64] {
+ 8679 |                 var input = [UInt64](repeating: 0, count: max(Int(si), 1))
+      |                     `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8680 |                 var out = [UInt64](repeating: 0, count: max(Int(soc), 1))
+ 8681 |                 var soCnt = soc
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8694:17: warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8692 |             }
+ 8693 |             let s5 = fillSel5V0(token: token, w: w, h: h)
+ 8694 |             var emptyIn = [UInt64]()
+      |                 `- warning: variable 'emptyIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8695 |             var out = [UInt64](repeating: 0, count: 1)
+ 8696 |             var soCnt: UInt32 = 0
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8734:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8732 | 
+ 8733 |         func imfStep(_ conn: UInt32, sel: UInt32, si: UInt32, soc: UInt32) -> Int32 {
+ 8734 |             var input = [UInt64](repeating: 0, count: max(Int(si), 1))
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8735 |             var out = [UInt64](repeating: 0, count: max(Int(soc), 1))
+ 8736 |             var soCnt = soc
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8780:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8778 | 
+ 8779 |         func sel15(_ conn: UInt32, _ token: UInt64, w1: UInt64) -> Int32 {
+ 8780 |             var input: [UInt64] = [token, w1]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8781 |             var out = [UInt64](repeating: 0, count: 1)
+ 8782 |             var soCnt: UInt32 = 1
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8921:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8919 |         var lines = ["\(label): \(service) type \(usedType) — \(probes.count) exact-size selectors"]
+ 8920 |         for (sel, si, st, soc, sos) in probes {
+ 8921 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8922 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 8923 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8922:17: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8920 |         for (sel, si, st, soc, sos) in probes {
+ 8921 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+ 8922 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                 `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8923 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 8924 |             var out = [UInt64](repeating: 0, count: max(soc, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9078:29: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9076 |                     for (si, st) in shapes {
+ 9077 |                         if Date() > deadline { break outer }
+ 9078 |                         var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                             `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9079 |                         var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 9080 |                         var sOut = [UInt8](repeating: 0, count: 64)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9079:29: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9077 |                         if Date() > deadline { break outer }
+ 9078 |                         var input = [UInt64](repeating: 0, count: max(si, 1))
+ 9079 |                         var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                             `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9080 |                         var sOut = [UInt8](repeating: 0, count: 64)
+ 9081 |                         var out = [UInt64](repeating: 0, count: 1)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9210:17: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+ 9208 |             return lines.joined(separator: "\n") + String(format: "\n  mach port allocation failed 0x%08x\n", pkr)
+ 9209 |         }
+ 9210 |         defer { mach_port_destroy(mach_task_self_, port) }
+      |                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+ 9211 | 
+ 9212 |         let props: [CFString: Any] = [
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9335:21: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+ 9333 |             return lines.joined(separator: "\n") + String(format: "\n  mach port allocate failed 0x%08x\n", allocKr)
+ 9334 |         }
+ 9335 |         defer { _ = mach_port_destroy(mach_task_self_, wake) }
+      |                     `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+ 9336 |         let insertKr = mach_port_insert_right(mach_task_self_, wake, wake,
+ 9337 |                                                mach_msg_type_name_t(MACH_MSG_TYPE_MAKE_SEND))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9550:21: warning: using '_' to ignore the result of a Void-returning function is redundant
+ 9548 |                 done.enter()
+ 9549 |                 DispatchQueue.global().async {
+ 9550 |                     _ = start.wait()
+      |                     `- warning: using '_' to ignore the result of a Void-returning function is redundant
+ 9551 |                     let r = ioClose(conn)
+ 9552 |                     if r == 0 {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:10624:59: warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+10622 |                 session,
+10623 |                 key: kVTDecompressionPropertyKey_UsingHardwareAcceleratedVideoDecoder,
+10624 |                 allocator: kCFAllocatorDefault, valueOut: &hwRef) == noErr,
+      |                                                           `- warning: forming 'UnsafeMutableRawPointer' to a variable of type 'Optional<AnyObject>'; this is likely incorrect because 'Optional<AnyObject>' may contain an object reference.
+10625 |                let isHW = hwRef as? Bool {
+10626 |                 if isHW { hwDecodes += 1 } else { swDecodes += 1 }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+SwiftCompile normal arm64 Compiling\ DecmpfsSweep.swift,\ DuperLeadsProbe.swift /path/to/sptm-lab/JBApp/DecmpfsSweep.swift /path/to/sptm-lab/JBApp/DuperLeadsProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+/path/to/sptm-lab/JBApp/DecmpfsSweep.swift:245:37: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+243 |                 log.append("g r\(run): trigger attach failed [O]")
+244 |                 try? FileManager.default.removeItem(atPath: p)
+245 |                 for port in ports { mach_port_destroy(mach_task_self_, port) }
+    |                                     `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+246 |                 continue
+247 |             }
+
+/path/to/sptm-lab/JBApp/DecmpfsSweep.swift:277:33: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+275 | 
+276 |             try? FileManager.default.removeItem(atPath: p)
+277 |             for port in ports { mach_port_destroy(mach_task_self_, port) }
+    |                                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+278 |         }
+279 |         log.append("=== decmpfs groom end ===")
+
+/path/to/sptm-lab/JBApp/DecmpfsSweep.swift:343:25: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+341 |                         holders.append(h)
+342 |                     } else {
+343 |                         mach_port_destroy(mach_task_self_, h)
+    |                         `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+344 |                     }
+345 |                 }
+
+/path/to/sptm-lab/JBApp/DecmpfsSweep.swift:358:32: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+356 |                 }
+357 |             }
+358 |             for h in holders { mach_port_destroy(mach_task_self_, h) }
+    |                                `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+359 |             for p in srcPorts { mach_port_destroy(mach_task_self_, p) }
+360 | 
+
+/path/to/sptm-lab/JBApp/DecmpfsSweep.swift:359:33: warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+357 |             }
+358 |             for h in holders { mach_port_destroy(mach_task_self_, h) }
+359 |             for p in srcPorts { mach_port_destroy(mach_task_self_, p) }
+    |                                 `- warning: 'mach_port_destroy' was deprecated in iOS 15.0: Inherently unsafe API: instead manage rights with mach_port_destruct(), mach_port_deallocate() or mach_port_mod_refs() [#DeprecatedDeclaration]
+360 | 
+361 |             // (c) trigger: produce=0 read-back through transparent decompression
+
+/path/to/sptm-lab/JBApp/DuperLeadsProbe.swift:49:30: warning: result of call to function returning 'Int32' is unused [#NoUsage]
+ 47 |                 var conn: UInt32 = 0
+ 48 |                 let kr = ioOpen(svc, t, task, &conn)
+ 49 |                 if kr == 0 { ioClose(conn) }
+    |                              `- warning: result of call to function returning 'Int32' is unused [#NoUsage]
+ 50 |                 out.append("  \(name) type=\(t) open=\(kern(kr))")
+ 51 |             }
+
+/path/to/sptm-lab/JBApp/DuperLeadsProbe.swift:104:46: warning: 'duration' was deprecated in iOS 16.0: Use load(.duration) instead [#DeprecatedDeclaration]
+102 |         if let first = movies.first {
+103 |             let asset = AVURLAsset(url: first)
+104 |             let dur = CMTimeGetSeconds(asset.duration)
+    |                                              `- warning: 'duration' was deprecated in iOS 16.0: Use load(.duration) instead [#DeprecatedDeclaration]
+105 |             out.append(String(format: "  avasset %@ duration=%.2fs (parse reach smoke)", first.lastPathComponent, dur))
+106 |         } else {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/DecmpfsSweep.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile DecmpfsSweep.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/DuperLeadsProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile DuperLeadsProbe.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ VTDraw (in target 'SPBYHelper' from project 'SPBYHelper')
+/path/to/sptm-lab/JBApp/DuperLeadsProbe.swift:104:46: warning: 'duration' was deprecated in iOS 16.0: Use load(.duration) instead [#DeprecatedDeclaration]
+102 |         if let first = movies.first {
+103 |             let asset = AVURLAsset(url: first)
+104 |             let dur = CMTimeGetSeconds(asset.duration)
+    |                                              `- warning: 'duration' was deprecated in iOS 16.0: Use load(.duration) instead [#DeprecatedDeclaration]
+105 |             out.append(String(format: "  avasset %@ duration=%.2fs (parse reach smoke)", first.lastPathComponent, dur))
+106 |         } else {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3420:21: warning: variable 'w14' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3418 |                 let srcPtr = UInt64(UInt(bitPattern: base))
+ 3419 |                 // width
+ 3420 |                 var w14: UInt32 = 128
+      |                     `- warning: variable 'w14' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3421 |                 withUnsafeBytes(of: w14) { inBuf.replaceSubrange(0x14..<0x18, with: $0) }
+ 3422 |                 // height
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3423:21: warning: variable 'h18' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3421 |                 withUnsafeBytes(of: w14) { inBuf.replaceSubrange(0x14..<0x18, with: $0) }
+ 3422 |                 // height
+ 3423 |                 var h18: UInt16 = 128
+      |                     `- warning: variable 'h18' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3424 |                 withUnsafeBytes(of: h18) { inBuf.replaceSubrange(0x18..<0x1a, with: $0) }
+ 3425 |                 // encode_mode = 2
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3426:21: warning: variable 'em' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3424 |                 withUnsafeBytes(of: h18) { inBuf.replaceSubrange(0x18..<0x1a, with: $0) }
+ 3425 |                 // encode_mode = 2
+ 3426 |                 var em: UInt32 = 2
+      |                     `- warning: variable 'em' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3427 |                 withUnsafeBytes(of: em) { inBuf.replaceSubrange(0x2c..<0x30, with: $0) }
+ 3428 |                 // input buffer VA at +0x30 (DART source)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:3431:21: warning: variable 'sz48' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3429 |                 withUnsafeBytes(of: srcPtr) { inBuf.replaceSubrange(0x30..<0x38, with: $0) }
+ 3430 |                 // buffer size
+ 3431 |                 var sz48: UInt32 = UInt32(pageSize)
+      |                     `- warning: variable 'sz48' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 3432 |                 withUnsafeBytes(of: sz48) { inBuf.replaceSubrange(0x48..<0x4c, with: $0) }
+ 3433 |                 var sz = 88
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:4802:25: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4800 |                 for (si, st, soc, sos) in shapes {
+ 4801 |                     if Date() > deadline { break outer }
+ 4802 |                     var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                         `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4803 |                     var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 4804 |                     var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:4803:25: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4801 |                     if Date() > deadline { break outer }
+ 4802 |                     var input = [UInt64](repeating: 0, count: max(si, 1))
+ 4803 |                     var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                         `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 4804 |                     var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 4805 |                     var out = [UInt64](repeating: 0, count: max(soc, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:6822:13: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6820 | 
+ 6821 |         // Step 1: call sel 0 with zero-filled 0x88-byte struct to populate descriptor table
+ 6822 |         var sIn  = [UInt8](repeating: 0, count: 0x88)
+      |             `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 6823 |         var sOut = [UInt8](repeating: 0, count: 0x88)
+ 6824 |         var out0 = [UInt64](repeating: 0, count: 1)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7160:13: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7158 |         defer { _ = ioClose(conn) }
+ 7159 | 
+ 7160 |         var scalars = [UInt64](repeating: sc0, count: max(sic, 1))
+      |             `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7161 |         var buf = [UInt8](repeating: UInt8(fill & 0xff), count: max(st, 1))
+ 7162 |         for (off, val, w) in sets where off + w <= st {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7854:13: warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7852 |         }
+ 7853 | 
+ 7854 |         var scalars = scVals
+      |             `- warning: variable 'scalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7855 |         var out = [UInt64](repeating: 0, count: max(soc, 1))
+ 7856 |         var soCnt: UInt32 = UInt32(soc)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:7991:13: warning: variable 'si0' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7989 |         // producing an IOMemoryMap whose getVirtualAddress()==0 → validator cbz x1
+ 7990 |         // fires → kIOReturnBadArgument.
+ 7991 |         var si0 = [UInt8](repeating: 0, count: 0x88)
+      |             `- warning: variable 'si0' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 7992 |         var so0 = [UInt8](repeating: 0, count: 0x88)
+ 7993 |         var dummy64_0: UInt32 = 0; var dummy0sz = 0x88
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8044:23: warning: immutable value 'fSurfUnlock' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 8042 |                   let fSurfCreate = dlsym(sk, "IOSurfaceCreate"),
+ 8043 |                   let fSurfLock   = dlsym(sk, "IOSurfaceLock"),
+ 8044 |                   let fSurfUnlock = dlsym(sk, "IOSurfaceUnlock"),
+      |                       `- warning: immutable value 'fSurfUnlock' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 8045 |                   let fSurfBase   = dlsym(sk, "IOSurfaceGetBaseAddress")
+ 8046 |             else {
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8115:13: warning: variable 'noScalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8113 |             si2[0x18 + i] = UInt8((pSz >> (8 * UInt64(i))) & 0xff)
+ 8114 |         }
+ 8115 |         var noScalars = [UInt64](); var dummy64: UInt32 = 0; var dummySz = 0
+      |             `- warning: variable 'noScalars' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8116 |         let kr2: Int32 = noScalars.withUnsafeBufferPointer { sp in
+ 8117 |             si2.withUnsafeBytes { sb in
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8154:13: warning: variable 'sc5' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8152 |         b5Struct[0x812] = UInt8((loopCount >> 16) & 0xff)
+ 8153 |         b5Struct[0x813] = UInt8((loopCount >> 24) & 0xff)
+ 8154 |         var sc5: [UInt64] = [0]  // scalar[0] = 0
+      |             `- warning: variable 'sc5' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8155 |         var dummy64b: UInt32 = 0; var dummySzb = 0
+ 8156 |         let kr5: Int32 = sc5.withUnsafeBufferPointer { sp in
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8426:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8424 |         var ok15 = 0, ok20 = 0, err = 0, lastKr: UInt32 = 0
+ 8425 |         let sel15: (UInt32, UInt64) -> Int32 = { conn, tok in
+ 8426 |             var input: [UInt64] = [tok, 0]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8427 |             var out = [UInt64](repeating: 0, count: 1)
+ 8428 |             var soCnt: UInt32 = 1
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8433:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8431 |         }
+ 8432 |         let sel20: (UInt32, UInt64) -> Int32 = { conn, tok in
+ 8433 |             var input: [UInt64] = [tok, 0]
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8434 |             var out = [UInt64](repeating: 0, count: 1)
+ 8435 |             var soCnt: UInt32 = 0
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8921:17: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8919 |         var lines = ["\(label): \(service) type \(usedType) — \(probes.count) exact-size selectors"]
+ 8920 |         for (sel, si, st, soc, sos) in probes {
+ 8921 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                 `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8922 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 8923 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:8922:17: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8920 |         for (sel, si, st, soc, sos) in probes {
+ 8921 |             var input = [UInt64](repeating: 0, count: max(si, 1))
+ 8922 |             var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                 `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 8923 |             var sOut = [UInt8](repeating: 0, count: max(sos, 1))
+ 8924 |             var out = [UInt64](repeating: 0, count: max(soc, 1))
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9078:29: warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9076 |                     for (si, st) in shapes {
+ 9077 |                         if Date() > deadline { break outer }
+ 9078 |                         var input = [UInt64](repeating: 0, count: max(si, 1))
+      |                             `- warning: variable 'input' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9079 |                         var sIn = [UInt8](repeating: 0, count: max(st, 1))
+ 9080 |                         var sOut = [UInt8](repeating: 0, count: 64)
+
+/path/to/sptm-lab/JBApp/SSHServer.swift:9079:29: warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9077 |                         if Date() > deadline { break outer }
+ 9078 |                         var input = [UInt64](repeating: 0, count: max(si, 1))
+ 9079 |                         var sIn = [UInt8](repeating: 0, count: max(st, 1))
+      |                             `- warning: variable 'sIn' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+ 9080 |                         var sOut = [UInt8](repeating: 0, count: 64)
+ 9081 |                         var out = [UInt64](repeating: 0, count: 1)
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+
+SwiftCompile normal arm64 (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+
+SwiftCompile normal arm64 Compiling\ AVEHEVCProbe.swift,\ Agent.swift /path/to/sptm-lab/JBApp/AVEHEVCProbe.swift /path/to/sptm-lab/JBApp/Agent.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/AVEHEVCProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile AVEHEVCProbe.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/Agent.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile Agent.swift
+
+SwiftCompile normal arm64 Compiling\ ConsoleView.swift,\ ContentView.swift /path/to/sptm-lab/JBApp/ConsoleView.swift /path/to/sptm-lab/JBApp/ContentView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+/path/to/sptm-lab/JBApp/ContentView.swift:297:18: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+295 |                 }
+296 |                 .background(Color.black)
+297 |                 .onChange(of: agent.log) { _ in
+    |                  `- warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+298 |                     let count = min(
+299 |                         agent.log.split(separator: "\n", omittingEmptySubsequences: false).count,
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/ConsoleView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile ConsoleView.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/ContentView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 Compiling\ AgentSnapshot.swift,\ CampaignView.swift /path/to/sptm-lab/JBApp/AgentSnapshot.swift /path/to/sptm-lab/JBApp/CampaignView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/AgentSnapshot.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile AgentSnapshot.swift
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/CampaignView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile CampaignView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LifetimeProbes.swift, NECPProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Theme.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 Compiling\ ShellBridge.swift /path/to/sptm-lab/JBApp/ShellBridge.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/ShellBridge.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile ShellBridge.swift
+
+SwiftCompile normal arm64 Compiling\ FindingsView.swift /path/to/sptm-lab/JBApp/FindingsView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/FindingsView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile FindingsView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling DecmpfsSweep.swift, DuperLeadsProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 Compiling\ AppLog.swift /path/to/sptm-lab/JBApp/AppLog.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/AppLog.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile AppLog.swift
+
+SwiftCompile normal arm64 Compiling\ IpcLongRun.swift /path/to/sptm-lab/JBApp/IpcLongRun.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/IpcLongRun.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile IpcLongRun.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ShadingSelftest.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FindingsView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AVEHEVCProbe.swift, Agent.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 Compiling\ JBAppApp.swift /path/to/sptm-lab/JBApp/JBAppApp.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftCompile normal arm64 /path/to/sptm-lab/JBApp/JBAppApp.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-SwiftPerFileCompile JBAppApp.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ShellBridge.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AgentSnapshot.swift, CampaignView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppLog.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IpcLongRun.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling JBAppApp.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ConsoleView.swift, ContentView.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for VTDraw (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriver\ Compilation\ Requirements SPBYHelper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name VTDraw -Onone @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -target arm64-apple-ios17.0 -g -module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -F ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -output-file-map ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path ~/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper_const_extract_protocols.json -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-generated-files.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-own-target-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-all-target-headers.hmap -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-project-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/include -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources-normal/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-Swift.h -import-objc-header /path/to/sptm-lab/JBApp/SPBYHelper-Bridging-Header.h -working-directory /path/to/sptm-lab -experimental-emit-module-separately -disable-cmo
+
+Copy ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftsourceinfo (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftsourceinfo ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+ScanDependencies ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o /path/to/sptm-lab/JBApp/FaultTrap.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o.scan -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.dia -c /path/to/sptm-lab/JBApp/FaultTrap.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o
+
+ScanDependencies ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o /path/to/sptm-lab/JBApp/FramePointerHelper.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o.scan -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.dia -c /path/to/sptm-lab/JBApp/FramePointerHelper.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o
+
+ScanDependencies ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o /path/to/sptm-lab/JBApp/KFuzz.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o.scan -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.dia -c /path/to/sptm-lab/JBApp/KFuzz.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o
+
+ScanDependencies ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o /path/to/sptm-lab/JBApp/ShadingProbe.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o.scan -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.dia -c /path/to/sptm-lab/JBApp/ShadingProbe.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o
+
+Copy ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.swiftdoc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftdoc (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftdoc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.swiftmodule ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.abi.json ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.abi.json (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.abi.json ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.swiftmodule/arm64-apple-ios.abi.json
+
+CompileC ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o /path/to/sptm-lab/JBApp/FramePointerHelper.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.dia -c /path/to/sptm-lab/JBApp/FramePointerHelper.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FramePointerHelper.o
+
+CompileC ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o /path/to/sptm-lab/JBApp/KFuzz.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.dia -c /path/to/sptm-lab/JBApp/KFuzz.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/KFuzz.o
+
+CompileC ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o /path/to/sptm-lab/JBApp/FaultTrap.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.dia -c /path/to/sptm-lab/JBApp/FaultTrap.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/FaultTrap.o
+
+CompileC ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o /path/to/sptm-lab/JBApp/ShadingProbe.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Using response file: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -target arm64-apple-ios17.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.d --serialize-diagnostics ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.dia -c /path/to/sptm-lab/JBApp/ShadingProbe.c -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o -index-unit-output-path /SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ShadingProbe.o
+
+SwiftDriverJobDiscovery normal arm64 Compiling ExploitCore.swift, LPHeicProbe.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PayloadExecutor.swift, SSHServer.swift (in target 'SPBYHelper' from project 'SPBYHelper')
+
+SwiftDriver\ Compilation SPBYHelper normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name VTDraw -Onone @~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -target arm64-apple-ios17.0 -g -module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -F ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache -output-file-map ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path ~/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file ~/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/SPBYHelper_const_extract_protocols.json -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-generated-files.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-own-target-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-all-target-headers.hmap -Xcc -iquote -Xcc ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-project-headers.hmap -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/include -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources-normal/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources/arm64 -Xcc -I~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw-Swift.h -import-objc-header /path/to/sptm-lab/JBApp/SPBYHelper-Bridging-Header.h -working-directory /path/to/sptm-lab -experimental-emit-module-separately -disable-cmo
+
+Ld ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib normal (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -F~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -filelist ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.LinkFileList -install_name @rpath/VTDraw.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib
+
+ConstructStubExecutorLinkFileList ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-ExecutorLinkFileList-normal-arm64.txt (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    construct-stub-executor-link-file-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'SPBYHelper' from project 'SPBYHelper')
+
+Ld ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw normal (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -F~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw-ExecutorLinkFileList-normal-arm64.txt ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib -Xlinker -no_adhoc_codesign -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw
+
+CopySwiftLibs ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-swiftStdLibTool --copy --verbose --sign 664B3686B40157805A9609AE9A0A7A76D1C69832 --scan-executable ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Frameworks --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/PlugIns --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/SystemExtensions --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.7m9I5n/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.7m9I5n/Metal.xctoolchain --module-name VTDraw --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk --xcode-version 27A9269 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.sptm-lab.SPBYHelper2 --output ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app --target-triple arm64-apple-ios17.0 --binary-file ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw --dependency-file ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw_dependency_info.dat --stringsdata-file ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.SwiftFileList --metadata-file-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw.DependencyMetadataFileList --static-metadata-file-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw.DependencyStaticMetadataFileList --swift-const-vals-list ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/Objects-normal/arm64/VTDraw.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-11 11:34:06.027 appintentsmetadataprocessor[94401:9897527] Starting appintentsmetadataprocessor export
+2026-11-11 11:34:06.067 appintentsmetadataprocessor[94401:9897527] Extracted no relevant App Intents symbols, skipping writing output
+
+CodeSign ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Signing Identity:     "Apple Development: researcher@example.invalid (HWF8Y86594)"
+    Provisioning Profile: "iOS Team Provisioning Profile: *"
+                          (12e441c0-f9ad-4e0f-9740-448afc3eb1b5)
+    
+    /usr/bin/codesign --force --sign 664B3686B40157805A9609AE9A0A7A76D1C69832 --timestamp\=none --generate-entitlement-der ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib
+
+CodeSign ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/__preview.dylib (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Signing Identity:     "Apple Development: researcher@example.invalid (HWF8Y86594)"
+    Provisioning Profile: "iOS Team Provisioning Profile: *"
+                          (12e441c0-f9ad-4e0f-9740-448afc3eb1b5)
+    
+    /usr/bin/codesign --force --sign 664B3686B40157805A9609AE9A0A7A76D1C69832 --timestamp\=none --generate-entitlement-der ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/__preview.dylib
+~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/__preview.dylib: replacing existing signature
+
+CodeSign ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    
+    Signing Identity:     "Apple Development: researcher@example.invalid (HWF8Y86594)"
+    Provisioning Profile: "iOS Team Provisioning Profile: *"
+                          (12e441c0-f9ad-4e0f-9740-448afc3eb1b5)
+    
+    /usr/bin/codesign --force --sign 664B3686B40157805A9609AE9A0A7A76D1C69832 --entitlements ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/VTDraw.app.xcent --timestamp\=none --generate-entitlement-der ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app
+
+Validate ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-validationUtility ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app -shallow-bundle -infoplist-subpath Info.plist
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+

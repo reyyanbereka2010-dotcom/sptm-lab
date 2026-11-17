@@ -29,12 +29,16 @@ import json
 import struct
 import sys
 
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, _HERE)
 import capstone
 import funcstarts
 import kernel_func_match as KFM
+from arm64_sweep import disasm_all  # noqa: E402
 
-HERE = "/path/to/sptm-lab/lab/kc"
+HERE = _HERE
 IMAGE = HERE + "/kernel-24A446.decompressed"
 IMAGE_BASE = 0xfffffff007004000
 
@@ -89,9 +93,7 @@ def fixup(img, w):
         return None
     if (w >> 63) & 1:                       # authenticate/rebase
         return IMAGE_BASE + (w & 0xffffffff)
-    if (w >> 62) & 1:                       # bind
-        return None
-    return IMAGE_BASE + (w & ((1 << 43) - 1))
+    return IMAGE_BASE + (w & 0xffffffff)
 
 
 def valid_ptr(img, w):
@@ -191,7 +193,7 @@ def build_graph(img):
     for s in img.starts:
         e = img.end_of(s)
         outs = set()
-        for ins in MD.disasm(img.rd(s, e - s), s):
+        for ins in disasm_all(MD, img.rd(s, e - s), s):
             if ins.mnemonic in ("bl", "b") and ins.operands:
                 op = ins.operands[0]
                 if op.type == capstone.arm64.ARM64_OP_IMM:
@@ -243,7 +245,7 @@ def indexed_stores(img, funcs):
     out = []
     for s in funcs:
         e = img.end_of(s)
-        for ins in MD.disasm(img.rd(s, e - s), s):
+        for ins in disasm_all(MD, img.rd(s, e - s), s):
             if ins.mnemonic not in STORE_OPS:
                 continue
             for op in ins.operands:
@@ -311,7 +313,7 @@ def main():
     # reachable set is a lower bound.  Count them so the boundary is explicit.
     indirect = []
     for s in seen:
-        for ins in MD.disasm(img.rd(s, img.end_of(s) - s), s):
+        for ins in disasm_all(MD, img.rd(s, img.end_of(s) - s), s):
             if ins.mnemonic in ("blr", "braa", "blraa", "braaz", "blraaz",
                                 "br"):
                 indirect.append((s, ins.address, ins.mnemonic))

@@ -72,6 +72,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from kext_callers import kext_regions                          # noqa: E402
 from dart_kext_analyze import find_fileset_entries             # noqa: E402
 import funcstarts                                              # noqa: E402
+import isa_mnem                                                # noqa: E402
 
 IMAGE = os.path.join(HERE, "kernel-24A446.decompressed")
 IMAGE_BASE = 0xFFFF_FFF0_0700_4000
@@ -186,9 +187,7 @@ class Image:
             return None
         if (w >> 63) & 1:
             return IMAGE_BASE + (w & 0xFFFFFFFF)
-        if (w >> 62) & 1:
-            return None
-        return IMAGE_BASE + (w & ((1 << 43) - 1))
+        return IMAGE_BASE + (w & 0xFFFFFFFF)
 
     def ptr(self, va):
         return self.fixup(self.q(va))
@@ -335,7 +334,7 @@ def writes(ins):
     """Architectural write set (capstone's operand.access is wrong here)."""
     m = ins.mnemonic
     ops = ins.operands
-    if m in NODST or m in STORE or m.startswith("st"):
+    if m in NODST or isa_mnem.is_store(m) or m.startswith("st"):
         return _wb(ins)
     if m in ("bl", "blr"):
         return {capstone.arm64.ARM64_REG_LR}
@@ -651,7 +650,7 @@ def sink_scan(img, f, copyish):
     out = []
     for i, ins in enumerate(f.ins):
         m = ins.mnemonic
-        if m in STORE:
+        if isa_mnem.is_store(m):
             mem = mem_of(ins)
             if mem is None:
                 continue

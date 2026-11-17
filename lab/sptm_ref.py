@@ -12,7 +12,12 @@ Usage: sptm_ref.py OLD.bin NEW.bin SYMBOL [window]
 import struct
 import sys
 
+import os
+
 import capstone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = True
@@ -75,7 +80,7 @@ def scan_refs(buf, sects, target_vas):
     targets = set(target_vas)
     hits = []
     adrp_vals = {}
-    for ins in MD.disasm(code, taddr):
+    for ins in disasm_all(MD, code, taddr):
         if ins.mnemonic == "adr":
             try:
                 tgt = ins.operands[1].imm & MASK64
@@ -107,7 +112,7 @@ def scan_refs(buf, sects, target_vas):
 def disasm_window(buf, sects, va, win=0x80):
     off = va_to_off(sects, va)
     code = buf[off:off + win]
-    for ins in MD.disasm(code, va):
+    for ins in disasm_all(MD, code, va):
         print(f"    {ins.address:#012x}: {ins.mnemonic:<8}{ins.op_str}")
 
 

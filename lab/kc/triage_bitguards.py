@@ -32,6 +32,7 @@ KC = Path(__file__).resolve().parent
 sys.path.insert(0, str(KC))
 sys.path.insert(0, str(KC.parent))
 
+from arm64_sweep import disasm_all  # noqa: E402
 from dump_action_diff import func_insns  # noqa: E402
 from kext_func_diff import get_section, kext_sections  # noqa: E402
 import funcstarts  # noqa: E402
@@ -68,7 +69,7 @@ def _finsns(path, addr, name="com.apple.kernel"):
         return None
     nxt = starts[i + 1] if i + 1 < len(starts) else tva + len(text)
     md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
-    return norm(md.disasm(text[addr - tva:nxt - tva], addr))
+    return norm(disasm_all(md, text[addr - tva:nxt - tva], addr))
 
 BITBR = re.compile(r"^(tbz|tbnz)\b")
 LOAD = re.compile(r"^(ldr|ldrb|ldrh|ldursb|ldursh|ldur|ldursw|ldrsw)\b")

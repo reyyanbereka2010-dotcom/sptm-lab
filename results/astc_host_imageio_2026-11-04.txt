@@ -1,0 +1,25 @@
+host ImageIO ASTC probe (macOS, not device)
+=== wrap_0.astc ===
+/path/to/sptm-lab/lab/astc_vectors/astc/wrap_0.astc
+  typeIdentifier: org.khronos.astc
+  format: astc
+  formatOptions: default
+  dpiWidth: 72.000
+  dpiHeight: 72.000
+  hasAlpha: no
+=== dim_x_ffffff.astc ===
+/path/to/sptm-lab/lab/astc_vectors/astc/dim_x_ffffff.astc
+  typeIdentifier: org.khronos.astc
+  format: astc
+  formatOptions: default
+  dpiWidth: 72.000
+  dpiHeight: 72.000
+  hasAlpha: no
+=== w_ffffff.dds ===
+/path/to/sptm-lab/lab/astc_vectors/dds/w_ffffff.dds
+  typeIdentifier: com.microsoft.dds
+  format: dds
+  formatOptions: default
+  dpiWidth: 72.000
+  dpiHeight: 72.000
+  hasAlpha: no

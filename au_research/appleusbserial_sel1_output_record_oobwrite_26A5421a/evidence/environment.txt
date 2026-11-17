@@ -1,0 +1,8 @@
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A5421a
+Darwin hacker.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 22:18:52 PDT 2026; root:xnu-13432.1.9~3/RELEASE_ARM64_T6000 arm64
+kern.bootargs: -zp gzalloc_min=16 gzalloc_max=98304 keepsyms=1 gzalloc_fc_size=8
+boot-args	-zp gzalloc_min=16 gzalloc_max=98304 keepsyms=1 gzalloc_fc_size=8
+System Integrity Protection status: disabled.
+Authenticated Root status: enabled

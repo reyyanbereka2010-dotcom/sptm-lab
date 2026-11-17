@@ -5,6 +5,8 @@ usage: dd2.py <libname> [keyword-regex]
 expects /tmp/dscx2/<lib> (A) and /tmp/dscB/<lib> (B), plus /tmp/A_<tag>.nm /tmp/B_<tag>.nm
 """
 import subprocess, re, bisect, difflib, sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 
 md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
@@ -61,7 +63,7 @@ def split_ops(s):
 
 def disas(data, off, size):
     res, pagereg = [], {}
-    for i in md.disasm(data[off:off + size], 0):
+    for i in disasm_all(md, data[off:off + size], 0):
         mnem, ops = i.mnemonic, (split_ops(i.op_str) if i.op_str else [])
         nops = []
         if mnem in ('adrp', 'adr'):

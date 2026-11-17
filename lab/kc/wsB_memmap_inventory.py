@@ -19,6 +19,9 @@ Usage:
 """
 from __future__ import annotations
 
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
+
 import argparse
 import bisect
 import json
@@ -98,18 +101,28 @@ def make_md():
 
 
 def classify_handler(img: Image, md, va: int, span: int = 12) -> str:
-    """Return 'stub:<ret>' when the handler is a pure kIOReturn* stub, else 'body'."""
+    """Return 'stub:<ret>' when the handler is a pure kIOReturn* stub, else 'body'.
+
+    A stub is a straight-line sequence ending in ``ret`` with no conditional
+    branches — ``bti c ; mov w0,#imm ; movk w0,#0xe000,lsl#16 ; ret``.
+    If any conditional branch (cbz/cbnz/tbz/tbnz/b.cond) precedes the first
+    ``ret``, the ``ret`` may be an early-return guard and the function has a
+    real body.
+    """
     fo = img.fo_of_va(va)
     if fo is None:
         return "unknown"
-    insns = list(md.disasm(img.data[fo:fo + 4 * span], va))
+    insns = list(disasm_all(md, img.data[fo:fo + 4 * span], va))
     if len(insns) < 3:
         return "unknown"
-    # pattern: bti c ; mov w0,#imm ; movk w0,#0xe000,lsl#16 ; ret
-    txt = [i.mnemonic for i in insns]
+    COND_BRANCH = {"cbz", "cbnz", "tbz", "tbnz"}
     for i, ins in enumerate(insns):
         if ins.mnemonic == "ret" and i <= 6:
-            # look for mov/movk w0 encoding e0000xxx
+            has_cond = any(
+                insns[j].mnemonic in COND_BRANCH or insns[j].mnemonic.startswith("b.")
+                for j in range(i))
+            if has_cond:
+                return "body"
             imm_hi = None
             for j in range(1, i):
                 if insns[j].mnemonic == "movk":
@@ -226,7 +239,7 @@ def part_d(img, md):
         fo = img.fo_of_va(va)
         first = []
         if fo is not None:
-            for i in list(md.disasm(img.data[fo:fo + 4 * 8], va))[:6]:
+            for i in list(disasm_all(md, img.data[fo:fo + 4 * 8], va))[:6]:
                 first.append(f"{i.mnemonic} {i.op_str}".strip())
         out.append({"name": name, "va": va, "note": note, "head": first})
     return out

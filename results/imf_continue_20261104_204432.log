@@ -1,0 +1,48 @@
+imf continue → /path/to/sptm-lab/results/imf_continue_20261104_204432.log
+=== profile tail12 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+imfrace5b: 350 round(s), AppleCLCD2, bursts/round=4, profile=tail12
+  sel5 ok/fail: 700/0
+  tail sel18 ok=2800 kr: 0x00000000=2800
+  tail sel25 ok=2800 kr: 0x00000000=2800
+  bridge sel20 ok=0 kr: (none)
+  bridge sel6 ok=0 kr: (none)
+  bridge sel12 ok=2800 kr: 0x00000000=2800
+  sel15 ok: 0
+  sel15 kr histogram: 0xe00002bc=2800
+  uid=501 — survived (no panic this window)
+=== profile tail20 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+imfrace5b: 350 round(s), AppleCLCD2, bursts/round=4, profile=tail20
+  sel5 ok/fail: 700/0
+  tail sel18 ok=2800 kr: 0x00000000=2800
+  tail sel25 ok=2800 kr: 0x00000000=2800
+  bridge sel20 ok=0 kr: 0xe00002c2=2800
+  bridge sel6 ok=0 kr: (none)
+  bridge sel12 ok=0 kr: (none)
+  sel15 ok: 0
+  sel15 kr histogram: 0xe00002bc=2800
+  uid=501 — survived (no panic this window)
+=== profile tail1912 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+imfrace5b: 350 round(s), AppleCLCD2, bursts/round=4, profile=tail1912
+  sel5 ok/fail: 700/0
+  tail sel18 ok=2800 kr: 0x00000000=2800
+  tail sel25 ok=2800 kr: 0x00000000=2800
+  tail sel19 ok=2800 kr: 0x00000000=2800
+  bridge sel20 ok=0 kr: 0xe00002c2=2800
+  bridge sel6 ok=0 kr: (none)
+  bridge sel12 ok=2800 kr: 0x00000000=2800
+  sel15 ok: 0
+  sel15 kr histogram: 0xe00002bc=2800
+  uid=501 — survived (no panic this window)
+=== profile 12 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+imfrace5b: 350 round(s), AppleCLCD2, bursts/round=4, profile=12
+  sel5 ok/fail: 700/0
+  bridge sel20 ok=0 kr: (none)
+  bridge sel6 ok=0 kr: (none)
+  bridge sel12 ok=2800 kr: 0x00000000=2800
+  sel15 ok: 0
+  sel15 kr histogram: 0xe00002bc=2800
+  uid=501 — survived (no panic this window)

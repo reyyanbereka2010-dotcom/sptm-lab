@@ -1,0 +1,104 @@
+kernel: /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
+__text sections walked: 257   instructions decoded: 10704760
+store sites (isa_mnem.is_store): 1038585
+
+store mnemonics by count:
+  stp          531400
+  str          378260
+  stur         44056
+  strb         43111
+  strh         14404
+  casl         6981
+  ldadd        6444
+  casa         5839
+  sturb        2250
+  sturh        1496
+  ldaddl       821
+  ldset        419
+  ldclr        381
+  ldadda       353
+  stlr         310
+  st1          307
+  casal        283
+  cas          241
+  ldaddal      187
+  stlrb        145
+  ldaddh       84
+  stlur        53
+  ldseth       51
+  stlurb       47
+  casp         44
+  ldclrl       38
+  ldseta       37
+  st2          34
+  swp          33
+  cash         30
+  casalb       28
+  ldclrh       25
+  ldsetb       24
+  ldsetl       23
+  swpl         21
+  ldsetal      20
+  casb         20
+  swpb         18
+  ldumax       18
+  swpal        16
+  ldclrb       16
+  stnp         15
+  stxrb        14
+  ldaddb       12
+  swpalb       11
+  casah        11
+  ldeora       11
+  st4          9
+  stlurh       9
+  ldclral      8
+  stlrh        8
+  ldaddalh     7
+  ldaddalb     6
+  ldeor        6
+  swplb        6
+  ldsetalb     6
+  ldclrlb      6
+  swplh        6
+  ldclra       6
+  swpab        4
+  swpalh       4
+  ldeorl       4
+  ldaddah      4
+  swpa         3
+  ldclralb     3
+  ldaddlh      3
+  casab        3
+  st1h         2
+  st2g         2
+  st3          2
+  ldaddlb      2
+  stnt1h       2
+  ldumaxah     2
+  ldsmax       2
+  ldeoral      2
+  caspal       2
+  st1q         1
+  stlxrb       1
+  st4h         1
+  sttr         1
+  stxr         1
+  casalh       1
+  swph         1
+  ldclralh     1
+  ldeoralb     1
+  ldsetalh     1
+  ldeoralh     1
+  ldsetlh      1
+  ldeorb       1
+  ldeorh       1
+
+per historical hand list (a store mnemonic absent from a set is a site that set silently drops):
+  openable_idxstore.STORE_MNEMONICS        catches 1015808  misses   22777  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, casal:283]
+  dcp_vtable_audit.STORE_MNEMONICS         catches 1014992  misses   23593  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, stlr:310]
+  handler_scan.STORE                       catches 1014977  misses   23608  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, stlr:310]
+  ioctl_audit.STORE_OPS                    catches 1015299  misses   23286  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, stlr:310]
+  uc_flow_audit.STORE                      catches 1014992  misses   23593  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, stlr:310]
+  uc_size_audit.STORE                      catches 1014992  misses   23593  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, stlr:310]
+  kext_callers.NO_WRITE (historical)       catches 1015287  misses   23298  [casl:6981, ldadd:6444, casa:5839, ldaddl:821, ldset:419, ldclr:381, ldadda:353, st1:307]

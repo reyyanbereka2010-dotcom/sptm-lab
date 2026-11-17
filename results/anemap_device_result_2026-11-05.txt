@@ -1,0 +1,53 @@
+anemap — live ANE structure sweep, MiPhone iPhone14,6 27.0.1 (24A446)
+Deployed build: VTDraw com.sptm-lab.SPBYHelper2 built 2026-11-05 13:54, installed
+via ideviceinstaller over USB lockdown (devicectl/CoreDevice tunnel unavailable).
+Shell: in-app interpreter, SSH via iproxy 2224.
+
+Command: `anemap`  (JBApp/SSHServer.swift cmdANEMap)
+Service: H1xANELoadBalancer, opened type 1, uid=501.
+Method: for each selector with a struct input (st_in >= 4), run once with an
+all-zero struct (baseline), then sweep every aligned 4-byte field with
+[0x40, 0x100, 0x1000, 0x40000000, 0x7fffffff, 0xfffffffe]; report any
+kern_return differing from the baseline.
+
+Output:
+anemap: H1xANELoadBalancer type 1 uid=501 — struct field sweep
+  sel 0  st_in=0x88 base=0x00000000  distinct=12
+    +0000=0x00000040 -> 0xe00002f0
+    +0000=0x00000100 -> 0xe00002f0
+    +0000=0x00001000 -> 0xe00002f0
+    +0000=0x40000000 -> 0xe00002f0
+    +0000=0x7fffffff -> 0xe00002f0
+    +0000=0xfffffffe -> 0xe00002f0
+    +0x04=0x00000040 -> 0xe00002f0
+    +0x04=0x00000100 -> 0xe00002f0
+    +0x04=0x00001000 -> 0xe00002f0
+    +0x04=0x40000000 -> 0xe00002f0
+    +0x04=0x7fffffff -> 0xe00002f0
+    +0x04=0xfffffffe -> 0xe00002f0
+  sel 2  st_in=0x20 base=0xe00002c2  distinct=0
+  sel 3  st_in=0x20 base=0xe00002c2  distinct=0
+  sel 4  st_in=0x38 base=0xe00002c2  distinct=0
+  sel 5  st_in=0x38 base=0xe00002c2  distinct=0
+  sel 6  st_in=0x10 base=0xe00002c2  distinct=0
+  sel 8  st_in=0x20 base=0xe00002c2  distinct=0
+  sel 9  st_in=0x20 base=0xe00002c2  distinct=0
+  sel 10 st_in=0x10 base=0xe00002c2  distinct=0
+  (sel 1, 7 have st_in=0 — no struct to sweep)
+
+Findings
+- Only sel 0 reads its 0x88-byte struct. Fields +0x00 and +0x04 are gated:
+  any nonzero value returns kIOReturn 0xe00002f0 (version/flags check) before
+  doing work; every other offset in [0,0x88) is ignored (return unchanged).
+- Selectors 2..10 reject with 0xe00002c2 for every field value — they validate
+  shape/size before touching the struct, so no field is user-observable.
+- No crash, no privileged return, no field that flips a rejection into an
+  accepted path. Conclusion: the raw H1xANELoadBalancer selector surface does
+  NOT expose the 27.2 ANE validation gaps.
+
+Why (consistent with static): the guard-gaining functions
+(`processInputBufferMappingInfo` VA 0xfffffff0089cef88, and 0xfffffff00899ad70)
+are internal — the direct `bl` caller graph dead-ends at indirect calls.
+Reaching them requires the real ANE request-submission path (program load +
+input IOSurface mapping list), not a bare selector. Next step is to locate the
+callback/vtable registration that points at those internal functions.

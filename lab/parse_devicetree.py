@@ -94,7 +94,10 @@ def parse_node(buf: bytes, off: int, parent_path: str, fallback_name: str = ""):
         path = f"{parent_path}/{leaf}" if parent_path else f"/{leaf}"
     else:
         path = parent_path
-    node = {"__path": path, "props": props, "children": []}
+    # `__name` keeps the raw node name for filters. `props["name"]` stays in
+    # its decoded shape (int/dict for 4/8-byte names like "sgx"), which
+    # test_parser_robustness depends on.
+    node = {"__path": path, "__name": leaf, "props": props, "children": []}
     for i in range(nchildren):
         child, off = parse_node(buf, off, path, f"child{i}")
         node["children"].append(child)
@@ -107,10 +110,16 @@ def walk(node: dict, out: list):
         walk(child, out)
 
 
-def is_target(props: dict) -> bool:
-    name = str(props.get("name", "")).lower()
+def is_target(node: dict) -> bool:
+    """Match DART/GPU nodes by raw `__name`, not decoded `props['name']`.
+
+    `decode_value` turns 4-byte names like `sgx` into an int/dict, so
+    `str(props['name'])` is not the node name and misses the GPU node.
+    """
+    name = str(node.get("__name", "")).lower()
     if any(t in name for t in ("dart", "sgx", "gpu")):
         return True
+    props = node.get("props", {})
     return any(
         any(sub in str(k).lower() for sub in SPTM_KNOB_SUBSTRINGS)
         for k in props
@@ -136,9 +145,10 @@ def main() -> int:
     print(f"blob {len(buf)} B, parsed {end} B, {len(nodes)} nodes "
           f"-> {out_json}\n")
 
-    hits = [n["props"] for n in nodes if is_target(n["props"])]
-    for props in hits:
-        print(f"## {props.get('__path', props.get('name', '?'))}")
+    hits = [n for n in nodes if is_target(n)]
+    for node in hits:
+        props = node["props"]
+        print(f"## {node.get('__path', node.get('__name', '?'))}")
         for k, v in sorted(props.items()):
             key = str(k).lower()
             if any(sub in key for sub in SPTM_KNOB_SUBSTRINGS) \

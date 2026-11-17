@@ -41,6 +41,7 @@ import capstone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import funcstarts  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 U32 = lambda b, o: struct.unpack_from("<I", b, o)[0]
 U64 = lambda b, o: struct.unpack_from("<Q", b, o)[0]
@@ -76,7 +77,7 @@ def mnem_key(code, start):
     """(hash, n_insns) of the multiset of instruction mnemonics."""
     hist = collections.Counter()
     n = 0
-    for ins in MD.disasm(code, start):
+    for ins in disasm_all(MD, code, start):
         hist[ins.mnemonic] += 1
         n += 1
     blob = ";".join("%s=%d" % (m, c) for m, c in sorted(hist.items()))

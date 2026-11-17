@@ -1,0 +1,13 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+anemapio: sel0 kr=0x00000000 (populate descriptor table)
+  sel0 output[0..7]: 00 00 00 00 00 00 00 00
+anemapio: stateful B5/B6 on same type=1 connection uid=501 scalar0=0x1 f800=0 f808=0 f810=0x1 f818=0 f820=0
+  pre type=0 map=0xe00002c2 mapped=0 size=0
+  pre type=0x1 map=0xe00002c2 mapped=0 size=0
+  pre type=0x4 map=0xe00002c2 mapped=0 size=0
+  sel5 B5 map kr=0xe00002f0 scalarOutCnt=1 scalarOut[0]=0 request=f800=0 f808=0 f810=0x1 f818=0 f820=0
+  sel6 B6 unmap kr=0xe00002f0 request=f800=0 f808=0 f810=0x1 f818=0 f820=0
+  post-B6 type=0 map=0xe00002c2 mapped=0 size=0
+  post-B6 type=0x1 map=0xe00002c2 mapped=0 size=0
+  post-B6 type=0x4 map=0xe00002c2 mapped=0 size=0
+anemapio: stateful probe complete; mapped addresses intentionally not dereferenced

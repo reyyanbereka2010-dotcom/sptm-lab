@@ -36,6 +36,7 @@ import capstone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import funcstarts  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 U32 = lambda b, o: struct.unpack_from("<I", b, o)[0]
 U64 = lambda b, o: struct.unpack_from("<Q", b, o)[0]
@@ -105,7 +106,7 @@ def build(path):
     funcs = {}
     for i, st in enumerate(starts):
         end = starts[i + 1] if i + 1 < len(starts) else st + 0x400
-        insns = list(MD.disasm(text[st - vm:end - vm], st))
+        insns = list(disasm_all(MD, text[st - vm:end - vm], st))
         funcs.setdefault(mnem_key(insns), []).append((st, end, guard_consts(insns)))
     return funcs
 

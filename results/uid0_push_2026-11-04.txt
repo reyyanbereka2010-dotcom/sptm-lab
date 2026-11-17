@@ -1,0 +1,16 @@
+uid 0 push — 2026-11-04 (operator: find any way to uid 0, ignore repo docs)
+
+VERDICT: uid 0 NOT achieved. getuid()=501 throughout.
+
+Paths exercised this session [O device]:
+1. tryroot — setuid/seteuid/setreuid/task_for_pid/host_get_special_port all denied (errno 1 / kr 0x5).
+2. stage B via :5350 — in-app payload exec (not kernel); RX/ucred path can drop :5350; verify knock is not root.
+3. imfbringup — sel 4/7/8/18/25 OK; sel 17 BadArgument; sel 15 NotOpen (0xe00002bc) even with sel4 token w0=0x3da85; sel 20 OK with token.
+4. imfrace 2000 — tok1/tok2 from sel4; sel20 kr=0 x4000; sel15 still NotOpen x4000; no panic; uid=501.
+5. race noCopy 6x2 — stale GPU read after munmap (canary), pte_structured=0, hits=0.
+
+Blocker (unchanged): root on 24A446 requires patching ucred in kernel. No working kernel write primitive observed from ANE/IMF/decmpfs/Metal-TOCTOU in this window.
+
+New tooling shipped: imfbringup + imfrace uses sel4 display token for sel 20 (installed build).
+
+Next highest-leverage (not run): sel 15 NotOpen = display layer not "open" for UC — may need sel 5 (0x6e0 struct) or entitlement bit at struct+0x3f2; IOSurface 112477 helper-list race; kern rw (TOCTOU §4E or future kernel agent) before stage C.

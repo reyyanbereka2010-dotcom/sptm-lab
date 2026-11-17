@@ -25,14 +25,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import capstone                                            # noqa: E402
+import isa_mnem                                            # noqa: E402
 import uc_flow_audit as UA                                 # noqa: E402
 import funcstarts                                          # noqa: E402
 from dart_kext_analyze import find_fileset_entries         # noqa: E402
 from openable_audit import OPENABLE_KEXTS                  # noqa: E402
+from arm64_sweep import disasm_all                         # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
-STORE = {"str", "strb", "strh", "stur", "sturb", "sturh", "stp", "stnp"}
 
 
 def build_global_starts(data):
@@ -56,27 +57,39 @@ def fn_body(ctx, va, cap=0x8000):
     if o is None:
         return None, None
     raw = ctx.data[o:o + (hi - lo)]
-    insns = list(MD.disasm(raw, lo))
+    insns = list(disasm_all(MD, raw, lo))
     return lo, insns
 
 
 def reachable(ctx, entry, depth, seen):
-    """Direct-bl callee closure (addresses only)."""
+    """Direct bl + tail-call (b) callee closure (addresses only).
+
+    Prior version followed only ``bl``, missing every handler that
+    tail-calls into its real implementation via ``b <target>``.
+    Now also follows unconditional ``b`` when the target is OUTSIDE the
+    current function (i.e. a tail call, not an intra-function branch).
+    """
     stack = [(entry, depth)]
     while stack:
         va, d = stack.pop()
         if va in seen or d < 0:
             continue
         seen.add(va)
-        _, insns = fn_body(ctx, va)
+        fn_lo, insns = fn_body(ctx, va)
         if not insns:
             continue
+        ex = ctx.extent(va)
+        fn_hi = ex[1] if ex else va + 0x8000
         for ins in insns:
-            if ins.mnemonic == "bl" and ins.operands and \
+            if ins.operands and \
                ins.operands[0].type == capstone.arm64.ARM64_OP_IMM:
                 tgt = ins.operands[0].imm & 0xFFFFFFFFFFFFFFFF
-                if tgt not in seen:
-                    stack.append((tgt, d - 1))
+                if ins.mnemonic == "bl":
+                    if tgt not in seen:
+                        stack.append((tgt, d - 1))
+                elif ins.mnemonic == "b" and not (fn_lo <= tgt < fn_hi):
+                    if tgt not in seen:
+                        stack.append((tgt, d - 1))
 
 
 def main(argv=None):
@@ -109,7 +122,7 @@ def main(argv=None):
                 if not insns:
                     continue
                 for i, ins in enumerate(insns):
-                    if ins.mnemonic not in STORE:
+                    if not isa_mnem.is_store(ins.mnemonic):
                         continue
                     mem = None
                     for op in ins.operands:

@@ -10,7 +10,9 @@ Normalized away (proven layout-dependent):
 Everything else must match exactly, so constant-only bounds fixes still show up
 (cmp/mov/movk/tst immediates are preserved).
 """
-import subprocess, re, bisect, difflib, sys
+import subprocess, re, bisect, difflib, sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 
 def sections(path):
@@ -75,7 +77,7 @@ def disas(data, off, size):
     code = data[off:off + size]
     res = []
     pagereg = {}          # reg -> True if it holds an adrp page base
-    for i in md.disasm(code, 0):
+    for i in disasm_all(md, code, 0):
         mnem = i.mnemonic
         ops = split_ops(i.op_str) if i.op_str else []
         nops = []

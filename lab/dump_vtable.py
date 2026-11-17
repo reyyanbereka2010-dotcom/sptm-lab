@@ -16,7 +16,7 @@ def load():
 
 def decode(value):
     is_auth = bool(value >> 63)
-    target = value & (0xFFFFFFFF if is_auth else 0xFFFFFFFFF)
+    target = value & 0xFFFFFFFF
     return is_auth, target
 
 

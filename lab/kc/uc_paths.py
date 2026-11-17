@@ -16,6 +16,9 @@ Usage:
   uc_paths.py <kernel.decompressed> --slot 0x..            # step 3
   uc_paths.py <kernel.decompressed> --dump-sym "vtable for X"
 """
+__import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
+
 import argparse
 import bisect
 import json
@@ -135,7 +138,7 @@ class Image:
             for i in cand.tolist():
                 va = v + i * 4
                 s = max(f0, f0 + i * 4 - back * 4)
-                insns = list(md.disasm(blob[s:f0 + i * 4 + 4], v + (s - f0) // 4 * 4))
+                insns = list(disasm_all(md, blob[s:f0 + i * 4 + 4], v + (s - f0) // 4 * 4))
                 for k, ins in enumerate(insns):
                     if ins.address != va or ins.mnemonic != "add" or len(ins.operands) != 3:
                         continue
@@ -161,7 +164,7 @@ class Image:
             if kext_filter and kext_filter.lower() not in kn.lower():
                 continue
             text = self.data[f0:f1]
-            insns = list(md.disasm(text, v))
+            insns = list(disasm_all(md, text, v))
             for i, ins in enumerate(insns):
                 if ins.mnemonic != "adrp":
                     continue

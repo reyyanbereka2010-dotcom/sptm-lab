@@ -1,0 +1,56 @@
+# angr diagnostic report
+
+Generated: 2026-11-10T19:12:38
+
+## Environment
+
+- interpreter: `/Users/USER/angr-lab/.venv/bin/python`
+- python: 3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+- versions: `{"angr": "10.0.6", "archinfo": "10.0.6", "pyvex": "10.0.6", "capstone": "5.0.9", "cle": "10.0.6", "claripy": null}`
+- capabilities: `{"unicorn_concrete_exec": false}`
+- import OK: True
+
+## Notes / limitations
+
+- Read-only: no angr state is executed; no target file is modified.
+- unicorn is unavailable in this interpreter -> concrete/symbolic execution is disabled; only static lifting/disassembly is used.
+
+## blob `prologue_ret` (base 0x1000, 16 bytes)
+
+- cross-check verdict: **VEX_UNAVAILABLE**
+- capstone=4 pyvex=0  (pyvex jumpkind=Ijk_NoDecode)
+
+## blob `adrp_ldr_ret` (base 0x1000, 12 bytes)
+
+- cross-check verdict: **VEX_UNAVAILABLE**
+- capstone=3 pyvex=0  (pyvex jumpkind=Ijk_NoDecode)
+
+## blob `stp_ldp_ret` (base 0x1000, 16 bytes)
+
+- cross-check verdict: **VEX_UNAVAILABLE**
+- capstone=3 pyvex=0  (pyvex jumpkind=Ijk_NoDecode)
+
+## blob `movz_movk_ret` (base 0x1000, 12 bytes)
+
+- cross-check verdict: **VEX_UNAVAILABLE**
+- capstone=3 pyvex=0  (pyvex jumpkind=Ijk_NoDecode)
+
+## blob `alu_straightline` (base 0x1000, 40 bytes)
+
+- cross-check verdict: **VEX_UNAVAILABLE**
+- capstone=10 pyvex=0  (pyvex jumpkind=Ijk_NoDecode)
+
+## macho — `/path/to/sptm-lab/results/angr_demo_src/hello_arm64`
+
+- **did NOT load** (TypeError at angr.Project): Loader.__init__() got an unexpected keyword argument 'default_opts'
+- classification: unexpected loader failure
+
+## unsupported_demo — `/path/to/sptm-lab/results/angr_demo_src/not_a_macho.bin`
+
+- **did NOT load** (TypeError at angr.Project): Loader.__init__() got an unexpected keyword argument 'default_opts'
+- classification: unexpected loader failure
+
+## truncated_demo — `/path/to/sptm-lab/results/angr_demo_src/truncated.macho`
+
+- **did NOT load** (TypeError at angr.Project): Loader.__init__() got an unexpected keyword argument 'default_opts'
+- classification: unexpected loader failure

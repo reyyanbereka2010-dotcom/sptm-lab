@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capstone  # noqa: E402
 import kcfileset as KF  # noqa: E402
 import funcstarts  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 A_PATH = "lab/kc/kernel-24A446.decompressed"
 B_PATH = "lab/kc/kernel-24B119.decompressed"
@@ -87,7 +88,7 @@ def dis(K, va, end):
     end = starts[j] if j < len(starts) else end
     body = read(K, st, end - st) or b""
     out = []
-    for ins in MD.disasm(body, st):
+    for ins in disasm_all(MD, body, st):
         folded = []
         for o in ins.operands:
             if o.type == capstone.arm64.ARM64_OP_IMM:

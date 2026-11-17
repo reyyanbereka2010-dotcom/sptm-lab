@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kext_callers import kext_regions                    # noqa: E402
 from kext_func_diff import get_section, kext_sections    # noqa: E402
 from funcstarts import decode as decode_funcstarts       # noqa: E402
+from arm64_sweep import disasm_all                       # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
@@ -89,7 +90,7 @@ def main(argv=None):
     print(f"function : {va:#x} .. {lo + n * 4:#x}  ({n} instructions)\n")
 
     page = {}
-    for ins in MD.disasm(text[va - taddr: va - taddr + n * 4], va):
+    for ins in disasm_all(MD, text[va - taddr: va - taddr + n * 4], va):
         m, ops = ins.mnemonic, ins.op_str
         note = ""
         if m == "adrp":

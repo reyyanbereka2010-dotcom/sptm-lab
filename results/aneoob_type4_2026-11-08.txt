@@ -1,0 +1,5 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+aneoob: H1xANELoadBalancer type 4 conn=0xc163 uid=501 lc=0x1 fill=0x1
+  mlock desc=0 param=0 (0=ok, errno on fail)
+  sel2 (DoProgramCreate): kr=0xe00002c2  desc=0x105e10000 param=0x105e1c000 fill=0x01
+  sel2 failed 0xe00002c2 — mlock ok but prepare() still failed

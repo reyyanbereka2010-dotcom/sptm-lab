@@ -1,0 +1,152 @@
+insns_walked 2247734
+hits 74
+text 0xfffffff00a1f1000 size 8990936
+
+0xfffffff00a1fb3a4  csel x21, xzr, x8, eq
+  0xfffffff00a1fb3b4  ldr x8, [x8, #0x40]
+0xfffffff00a2147d8  csel x10, xzr, x12, hi
+  0xfffffff00a2147ec  str x9, [x12]
+0xfffffff00a2150dc  csel x10, xzr, x12, hi
+  0xfffffff00a2150e0  ldr x9, [x12]
+0xfffffff00a22cef0  csel x0, xzr, x8, lo
+  0xfffffff00a22cf00  ldr x8, [x8, #0xb50]
+0xfffffff00a2594f8  csel x13, xzr, x14, eq
+  0xfffffff00a259514  ldr w14, [x14, #0x14]
+0xfffffff00a26d1e0  csel x25, xzr, x8, lo
+  0xfffffff00a26d1fc  ldr w2, [x8, #0x7b0]
+0xfffffff00a29ca8c  csel x9, xzr, x10, eq
+  0xfffffff00a29caa8  ldr x10, [x10, #0xb50]
+0xfffffff00a2e9c20  csel x1, xzr, x9, eq
+  0xfffffff00a2e9c38  ldr x9, [x9]
+0xfffffff00a2ef5ac  csel x9, xzr, x8, eq
+  0xfffffff00a2ef5bc  ldr x17, [x8, #0x50]
+0xfffffff00a2f3bd0  csel x8, xzr, x24, eq
+  0xfffffff00a2f3bd8  ldp x22, x26, [x24, #0x38]
+0xfffffff00a2f4230  csel x2, xzr, x9, eq
+  0xfffffff00a2f4248  ldr x8, [x9, #0xd38]
+0xfffffff00a2fbb30  csel x23, xzr, x8, eq
+  0xfffffff00a2fbb4c  ldxr x9, [x8]
+0xfffffff00a2fd634  csel x27, xzr, x9, eq
+  0xfffffff00a2fd648  ldr x9, [x9, #8]
+0xfffffff00a3022ac  csel x9, xzr, x10, eq
+  0xfffffff00a3022bc  ldr x10, [x10, #0x10]
+0xfffffff00a32aa60  csel x12, xzr, x9, eq
+  0xfffffff00a32aa78  str w8, [x9, #0x10]
+0xfffffff00a32b328  csel x12, xzr, x9, eq
+  0xfffffff00a32b340  str w8, [x9, #0x10]
+0xfffffff00a32b3f4  csel x12, xzr, x9, eq
+  0xfffffff00a32b40c  str w8, [x9, #0x10]
+0xfffffff00a32cf38  csel x23, xzr, x9, eq
+  0xfffffff00a32cf54  ldr x9, [x9, #8]
+0xfffffff00a3321a8  csel x0, xzr, x8, eq
+  0xfffffff00a3321b4  ldr x2, [x8, #0x20]
+0xfffffff00a3333b8  csel x13, xzr, x10, eq
+  0xfffffff00a3333d0  str w9, [x10, #0x10]
+0xfffffff00a33460c  csel x0, xzr, x9, eq
+  0xfffffff00a33461c  ldr x22, [x9, #0x20]
+0xfffffff00a335288  csel x21, xzr, x27, eq
+  0xfffffff00a335294  ldrb w8, [x27, #0x75]
+0xfffffff00a335644  csel x12, xzr, x9, eq
+  0xfffffff00a33565c  str w8, [x9]
+0xfffffff00a337ca8  csel x27, xzr, x26, eq
+  0xfffffff00a337cb8  ldr w8, [x26, #0x1c]
+0xfffffff00a3381b0  csel x11, xzr, x8, lo
+  0xfffffff00a3381bc  ldr w11, [x8, #0xef8]
+0xfffffff00a33821c  csel x9, xzr, x10, lo
+  0xfffffff00a338224  str x9, [x10, #0x7f8]
+0xfffffff00a338640  csel x26, xzr, x11, eq
+  0xfffffff00a338650  ldr w11, [x11, #0x4b8]
+0xfffffff00a338680  csel x26, xzr, x12, eq
+  0xfffffff00a338684  ldr w11, [x12, #0x1c]
+0xfffffff00a338b08  csel x8, xzr, x9, eq
+  0xfffffff00a338b10  str x8, [x9, #0xd8]
+0xfffffff00a33b628  csel x10, xzr, x8, eq
+  0xfffffff00a33b640  ldr w10, [x8]
+0xfffffff00a33b658  csel x9, xzr, x8, eq
+  0xfffffff00a33b660  str xzr, [x8]
+0xfffffff00a33bf20  csel x8, xzr, x25, eq
+  0xfffffff00a33bf28  str xzr, [x25]
+0xfffffff00a34f1b8  csel x19, xzr, x10, eq
+  0xfffffff00a34f1c4  ldr x10, [x10, #0x20]
+0xfffffff00a34f1dc  csel x19, xzr, x8, eq
+  0xfffffff00a34f1e8  ldr x8, [x8, #0x20]
+0xfffffff00a34ff2c  csel x23, xzr, x22, eq
+  0xfffffff00a34ff3c  ldr w8, [x22, #0x1c]
+0xfffffff00a37fc38  csel x20, xzr, x8, ne
+  0xfffffff00a37fc44  ldr w8, [x8, #0x92c]
+0xfffffff00a37fe20  csel x20, xzr, x8, ne
+  0xfffffff00a37fe2c  ldr w8, [x8, #0x92c]
+0xfffffff00a4c89f0  csel x24, xzr, x8, ne
+  0xfffffff00a4c89f8  ldr x8, [x8, #0x18]
+0xfffffff00a6b9d90  csel x20, xzr, x10, eq
+  0xfffffff00a6b9d9c  ldr w10, [x10, #0x390]
+0xfffffff00a6c155c  csel x23, xzr, x8, eq
+  0xfffffff00a6c1570  ldr x8, [x8]
+0xfffffff00a6cc800  csel x22, xzr, x23, eq
+  0xfffffff00a6cc80c  ldr w8, [x23, #0x40]
+0xfffffff00a6f4cb8  csel x8, xzr, x9, ne
+  0xfffffff00a6f4cc8  ldrb w8, [x9, x8]
+0xfffffff00a7007ac  csel x20, xzr, x8, lo
+  0xfffffff00a7007bc  ldr x8, [x8, #0xb50]
+0xfffffff00a74e6b4  csel x0, xzr, x8, eq
+  0xfffffff00a74e6cc  ldrsw x8, [x8, #0xf48]
+0xfffffff00a75652c  csel x0, xzr, x23, eq
+  0xfffffff00a75653c  ldr x21, [x23, #0x320]
+0xfffffff00a756650  csel x0, xzr, x8, eq
+  0xfffffff00a756660  ldr x8, [x8, #0x148]
+0xfffffff00a76c44c  csel x17, xzr, x8, eq
+  0xfffffff00a76c454  ldr x8, [x8, #0xf10]
+0xfffffff00a7701bc  csel x21, xzr, x8, eq
+  0xfffffff00a7701c4  ldr w8, [x8, #0x230]
+0xfffffff00a7736f8  csel x19, xzr, x8, eq
+  0xfffffff00a77370c  ldr w8, [x8, #0x230]
+0xfffffff00a773784  csel x19, xzr, x8, eq
+  0xfffffff00a77379c  ldr x20, [x8, #0x838]
+0xfffffff00a777c28  csel x0, xzr, x8, eq
+  0xfffffff00a777c40  ldr x1, [x8, #0x5d8]
+0xfffffff00a77d748  csel x13, xzr, x9, eq
+  0xfffffff00a77d758  ldr w10, [x9, #0x39c]
+0xfffffff00a7b1904  csel x8, xzr, x19, eq
+  0xfffffff00a7b1908  str x8, [x19, #0x38]
+0xfffffff00a7b7ab0  csel x8, xzr, x19, eq
+  0xfffffff00a7b7ab4  str q0, [x19, #0x20]
+0xfffffff00a7da18c  csel x0, xzr, x8, eq
+  0xfffffff00a7da1a8  ldp x0, x9, [x8, #8]
+0xfffffff00a7ecaf4  csel x23, xzr, x22, eq
+  0xfffffff00a7ecafc  ldr x1, [x22, #0x5d8]
+0xfffffff00a7f0408  csel x2, xzr, x8, eq
+  0xfffffff00a7f0424  ldr x8, [x8, #0x4e0]
+0xfffffff00a7f0508  csel x0, xzr, x8, eq
+  0xfffffff00a7f0520  ldr x26, [x8, #0x108]
+0xfffffff00a80f04c  csel x23, xzr, x8, eq
+  0xfffffff00a80f064  ldr x8, [x8, #0x790]
+0xfffffff00a8238f8  csel x28, xzr, x8, eq
+  0xfffffff00a823910  ldr x8, [x8, #0x138]
+0xfffffff00a826b80  csel x26, xzr, x8, eq
+  0xfffffff00a826b98  ldr x8, [x8, #0x1b0]
+0xfffffff00a82aed0  csel x27, xzr, x8, eq
+  0xfffffff00a82aee8  ldr x8, [x8, #0x220]
+0xfffffff00a830c7c  csel x25, xzr, x8, eq
+  0xfffffff00a830c94  ldr x8, [x8, #0x790]
+0xfffffff00a830f0c  csel x23, xzr, x8, eq
+  0xfffffff00a830f24  ldr x8, [x8, #0x790]
+0xfffffff00a8975bc  csel x3, xzr, x8, eq
+  0xfffffff00a8975d4  ldr x10, [x8, #0x58]
+0xfffffff00a90d88c  csel x0, xzr, x8, hi
+  0xfffffff00a90d89c  ldr x9, [x8, #0x3f8]
+0xfffffff00a99400c  csel x8, xzr, x11, eq
+  0xfffffff00a994014  ldr w12, [x11, #0x28]
+0xfffffff00a9947d8  csel x8, xzr, x11, eq
+  0xfffffff00a9947e0  ldr w12, [x11, #0x28]
+0xfffffff00a99638c  csel x9, xzr, x1, eq
+  0xfffffff00a996394  ldr w10, [x1, #0x28]
+0xfffffff00a997110  csel x10, xzr, x15, eq
+  0xfffffff00a997118  ldr w17, [x15, #0x28]
+0xfffffff00a9aa724  csel x13, xzr, x10, eq
+  0xfffffff00a9aa730  ldr x11, [x10, #8]
+0xfffffff00a9fe6e8  csel x1, xzr, x8, eq
+  0xfffffff00a9fe6f8  ldr x0, [x8, #0x328]
+0xfffffff00aa61fbc  csel x12, xzr, x10, eq
+  0xfffffff00aa61fc8  ldrh w13, [x10, x11, lsl #1]
+0xfffffff00aa768c0  csel x9, xzr, x10, lo
+  0xfffffff00aa768cc  ldr x9, [x10, x9, lsl #3]

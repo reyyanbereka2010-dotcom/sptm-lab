@@ -21,12 +21,15 @@ Usage: gen_syscall_kfuzz.py <syscalls.master> <out.h> [kernel]
 import re
 import sys
 
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
 MASTER = sys.argv[1] if len(sys.argv) > 1 else \
-    "/path/to/sptm-lab/lab/tmp_work/xnu-main/bsd/kern/syscalls.master"
+    os.path.join(_REPO, 'lab', 'tmp_work', 'xnu-main', 'bsd', 'kern', 'syscalls.master')
 OUT = sys.argv[2] if len(sys.argv) > 2 else \
-    "/path/to/sptm-lab/JBApp/KFuzzSyscalls.h"
+    os.path.join(_REPO, 'JBApp', 'KFuzzSyscalls.h')
 KERNEL = sys.argv[3] if len(sys.argv) > 3 else \
-    "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed"
+    os.path.join(_HERE, 'kernel-24A446.decompressed')
 
 
 def kernel_stub_indices(path, count):
@@ -39,7 +42,7 @@ def kernel_stub_indices(path, count):
     (e.g. a number the master marks real but this kernel maps to nosys).
     """
     try:
-        sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+        sys.path.insert(0, _HERE)
         from syscall_surface import MachO, BSD_TABLE, fixup
         from collections import Counter
         m = MachO(path)

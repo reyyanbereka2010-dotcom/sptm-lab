@@ -1,0 +1,28 @@
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A5388g
+Darwin tests-Virtual-Machine 27.0.0 Darwin Kernel Version 27.0.0: Tue Jul 14 21:39:48 PDT 2026; root:xnu-13432.0.94.501.4~1/RELEASE_ARM64_VMAPPLE arm64
+System Integrity Protection status: enabled.
+boot-args	
+uid=501(testtest) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1)
+82c49ab74e3b4f1e8ec2033f2fb974850da4219fcf00d4457ff3ec0f6e6e90c1  /Users/testtest/apfs_keybag_singlevol_tail_disclosure.raw
+abcb66f0286c0aa6e11a60cbf5ac1fa968e6b13a4ba5011e7eaaf02307b8ea35  /Users/testtest/apfs_get_record
+3759ed27ea5bf8b86603518b6a40c662244ece281c61faa67935271283765695  /Users/testtest/apfs_stock_sipon_leak.bin
+observed: selector=0x0d index=0 kr=0 length=0x200 reply_size=0x208
+boundary=0x88 leak_length=0x178
+00000070: 68 ce 50 be 3c d3 03 3e 95 84 23 46 43 4f 44 58  h.P.<..>..#FCODX
+00000080: 42 4f 55 4e 44 41 52 59 fa de 0c c0 00 00 14 3c  BOUNDARY.......<
+00000090: 00 00 00 03 00 00 00 00 00 00 00 24 00 00 00 02  ...........$....
+000000a0: 00 00 02 15 00 01 00 00 00 00 02 5d fa de 0c 02  ...........]....
+000000b0: 00 00 01 f1 00 02 04 00 00 00 00 00 00 00 00 d1  ................
+000000c0: 00 00 00 58 00 00 00 03 00 00 00 09 00 02 22 f0  ...X..........".
+000000d0: 20 02 1a 0e 00 00 00 00 00 00 00 00 00 00 00 00   ...............
+000000e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000000f0: 00 00 00 00 00 00 00 00 00 01 80 00 00 00 00 00  ................
+00000100: 00 00 00 00 63 6f 6d 2e 61 70 70 6c 65 2e 44 41  ....com.apple.DA
+00000110: 44 61 65 6d 6f 6e 53 75 62 43 61 6c 00 54 c0 7b  DaemonSubCal.T.{
+00000120: 4c 0c 05 87 dc 53 fa 4b 37 de c9 85 26 99 3e b4  L....S.K7...&.>.
+00000130: ea e3 92 93 81 64 f4 21 57 b4 e9 03 78 64 c3 63  .....d.!W...xd.c
+00000140: f6 57 39 b6 e8 f9 9b 22 3c 2d 18 86 fe a4 1b 34  .W9...."<-.....4
+00000150: b4 fb dd da e4 53 cf 19 67 db 57 46 95 db 0e 99  .....S..g.WF....
+00000160: cd 86 4c c3 ef ee 0b 2c 24 72 10 a6 56 8b 72 d8  ..L....,$r..V.r.

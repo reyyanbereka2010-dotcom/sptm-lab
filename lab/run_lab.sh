@@ -8,10 +8,16 @@
 #   1. hash + file-type verification (lab/verify_inputs.sh);
 #   2. deterministic model tests (lab/test_sptm_toctou_sim.py);
 #   3. deterministic kernelcache-parser tests (lab/test_kc_offsets.py);
-#   4. byte-parser regression tests (lab/test_parser_robustness.py) —
+#   4. byte-parser + string-reader regressions
+#      (lab/test_parser_robustness.py, lab/test_sptm_strings.py) —
 #      DeviceTree paths, Mach-O segment/section split, IM4P + LZFSE gates,
-#      DAPF slice layout;
-#   5. the synthetic race model (lab/sptm_toctou_sim.py), writing
+#      DAPF slice layout, zerofill string reads;
+#   5. tooling FP/FN pins (lab/test_tooling_fp_fn.py) — sgx target, dart
+#      count, dt_verify cwd, kext short-name resolution, method_table
+#      short==full when a local kernelcache is present;
+#   6. DAPF filter parity against pinned dart-pmp aggregates
+#      (test_dapf_parity.py);
+#   7. the synthetic race model (lab/sptm_toctou_sim.py), writing
 #      results/sptm-toctou-results.json (default parameters) or
 #      results/sptm-toctou-results.bounded.json (any override).
 #
@@ -36,19 +42,25 @@ else
     OUTPUT="results/sptm-toctou-results.bounded.json"
 fi
 
-echo "== [1/5] verify hash-pinned inputs (lab/verify_inputs.sh) =="
+echo "== [1/7] verify hash-pinned inputs (lab/verify_inputs.sh) =="
 ./lab/verify_inputs.sh
 
-echo "== [2/5] deterministic model tests (lab/test_sptm_toctou_sim.py) =="
+echo "== [2/7] deterministic model tests (lab/test_sptm_toctou_sim.py) =="
 python3 -m unittest lab.test_sptm_toctou_sim -v
 
-echo "== [3/5] deterministic parser tests (lab/test_kc_offsets.py) =="
+echo "== [3/7] deterministic parser tests (lab/test_kc_offsets.py) =="
 python3 lab/test_kc_offsets.py
 
-echo "== [4/5] byte-parser regression tests (lab/test_parser_robustness.py) =="
-python3 -m unittest lab.test_parser_robustness
+echo "== [4/7] byte-parser + string-reader regressions =="
+python3 -m unittest lab.test_parser_robustness lab.test_sptm_strings
 
-echo "== [5/5] synthetic race model -> $OUTPUT =="
+echo "== [5/7] tooling FP/FN pins (lab/test_tooling_fp_fn.py) =="
+python3 -m unittest lab.test_tooling_fp_fn
+
+echo "== [6/7] DAPF filter parity (test_dapf_parity.py) =="
+python3 test_dapf_parity.py
+
+echo "== [7/7] synthetic race model -> $OUTPUT =="
 python3 lab/sptm_toctou_sim.py \
     --mode both \
     --iterations "$ITERATIONS" \

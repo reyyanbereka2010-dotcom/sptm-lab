@@ -27,13 +27,17 @@ import json
 import struct
 import sys
 
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
-sys.path.insert(0, "/path/to/sptm-lab/lab")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, _HERE)
+sys.path.insert(0, os.path.join(_REPO, 'lab'))
 import capstone
 import funcstarts
 import kernel_func_match as KFM
+from arm64_sweep import disasm_all  # noqa: E402
 
-HERE = "/path/to/sptm-lab/lab/kc"
+HERE = _HERE
 A_PATH = HERE + "/kernel-24A446.decompressed"
 B_PATH = HERE + "/kernel-24B119.decompressed"
 IMAGE_BASE = 0xfffffff007004000
@@ -81,9 +85,7 @@ def fixup(w):
         return None
     if (w >> 63) & 1:                       # auth rebase
         return IMAGE_BASE + (w & 0xffffffff)
-    if (w >> 62) & 1:                       # bind
-        return None
-    return IMAGE_BASE + (w & ((1 << 43) - 1))
+    return IMAGE_BASE + (w & 0xffffffff)
 
 
 def parse_bsd(path=A_PATH):
@@ -133,7 +135,7 @@ def analyze(path):
         end = starts[i + 1] if i + 1 < len(starts) else s + 0x400
         mkey[s] = KFM.mnem_key(text[s - vm:end - vm], s)[0]
         outs = []
-        for ins in MD.disasm(text[s - vm:end - vm], s):
+        for ins in disasm_all(MD, text[s - vm:end - vm], s):
             if ins.mnemonic in ("bl", "b") and ins.operands:
                 op = ins.operands[0]
                 if op.type == capstone.arm64.ARM64_OP_IMM:

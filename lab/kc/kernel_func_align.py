@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import funcstarts  # noqa: E402
 from delta_string_fingerprint import KernelStrings  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 U32 = lambda b, o: struct.unpack_from("<I", b, o)[0]
 U64 = lambda b, o: struct.unpack_from("<Q", b, o)[0]
@@ -77,7 +78,7 @@ def load(path):
     funcs = []
     for i, st in enumerate(starts):
         end = starts[i + 1] if i + 1 < len(starts) else st + 0x400
-        insns = [ins.mnemonic for ins in MD.disasm(text[st - vm:end - vm], st)]
+        insns = [ins.mnemonic for ins in disasm_all(MD, text[st - vm:end - vm], st)]
         hist = collections.Counter(insns)
         key = ";".join("%s=%d" % (m, c) for m, c in sorted(hist.items()))
         funcs.append({"start": st, "end": end, "key": key, "hist": hist,

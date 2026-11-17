@@ -28,6 +28,7 @@ import capstone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 
 from dart_kext_analyze import find_fileset_entries          # noqa: E402
 from kext_callers import kext_regions, va_of                # noqa: E402
@@ -71,7 +72,7 @@ def main(argv=None):
         taddr, text = get_section(data, sections, "__TEXT_EXEC", "__text")
         if not text:
             continue
-        insns = list(MD.disasm(text, taddr))
+        insns = list(disasm_all(MD, text, taddr))
         hits = []
         for i, ins in enumerate(insns):
             if ins.mnemonic != "ldr":

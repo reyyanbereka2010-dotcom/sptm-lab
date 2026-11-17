@@ -1,0 +1,40 @@
+WS-A kernel ioctl dispatch follow-up — tty line-discipline index is bounded
+Date: 2026-11-08
+Device target: iPhone14,6 / A15 t8110 / iOS 27.0.1 / 24A446
+
+Static target
+------------
+The unresolved dispatch at kernel VA 0xfffffff00a79db24 is in the tty ioctl
+handler at 0xfffffff00a79d3d8. It uses tty+0xb8 as a signed table index:
+
+  ldrsw x8, [x19, #0xb8]
+  add   x10, table, x8, lsl #6
+  ldr   x8, [x10, #0x28]
+  blraa x8, x17
+
+The field is the tty line-discipline number. The corresponding TIOCSETD path
+at 0xfffffff00a79df18 reads the user value and performs:
+
+  ldr  w21, [x20]
+  cmp  w21, #7
+  b.ls accept
+  mov  w0, #6
+  return
+
+Thus the field writer reachable from an unprivileged ioctl is clamped to 0..7
+before the later signed index is consumed. No negative or out-of-range signed
+index can be supplied through TIOCSETD on 24A446.
+
+Live corroboration
+------------------
+The repository's KFuzz ioctl corpus includes TIOCSETD and the tty device
+surface. Its prior full ioctl campaign produced no guard write, panic, or
+kernel R/W signal. The current helper remains alive after the shading heap
+probe; uid verification remains a separate command and is not inferred from
+survival.
+
+Verdict
+-------
+This WS-A row is closed as a privilege-escalation lead. It does not provide a
+kernel write or uid-0 transition. The remaining root gap is unchanged: a real
+kernel write primitive is still required.

@@ -1,0 +1,3 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+Connection to 127.0.0.1 closed by remote host.
+SSH_RC=255 15:04:45

@@ -1,0 +1,22 @@
+kernel: /path/to/sptm-lab/lab/kc/kernel-24A446.decompressed
+__text words: 10708343   undecodable words: 3583
+functions in gap-bearing sections: 44700
+functions whose extent contains a gap (raw truncation): 287
+  of those, real code (prologue + code after the gap): 219
+
+top kexts by functions with a gap:
+  com.apple.kernel                                     232  (real-code 201)
+  com.apple.kec.Libm                                   14  (real-code 8)
+  com.apple.kec.corecrypto                             11  (real-code 1)
+  com.apple.AppleFSCompression.AppleFSCompressionTypeZlib 4  (real-code 3)
+  com.apple.driver.FairPlayIOKit                       4  (real-code 0)
+  com.apple.driver.DiskImages.UDIFDiskImage            4  (real-code 3)
+  com.apple.kec.Compression                            2  (real-code 2)
+  com.apple.iokit.IONVMeFamily                         2  (real-code 0)
+  com.apple.iokit.IOSkywalkFamily                      2  (real-code 0)
+  com.apple.AGXG14P                                    1  (real-code 0)
+  com.apple.driver.ASIOKit                             1  (real-code 0)
+  com.apple.driver.AppleAVE2                           1  (real-code 1)
+  com.apple.driver.AppleBluetoothModule                1  (real-code 0)
+  com.apple.driver.AppleJPEGDriver                     1  (real-code 0)
+  com.apple.driver.AppleOLYHAL                         1  (real-code 0)

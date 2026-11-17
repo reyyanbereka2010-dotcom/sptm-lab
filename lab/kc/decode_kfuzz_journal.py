@@ -27,6 +27,9 @@ import re
 import struct
 import sys
 
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
 MAGIC = 0x4B465A4A4F55524E   # "KFZJOURN"
 GOLDEN = 0x9E3779B97F4A7C15
 MASK = 0xFFFFFFFFFFFFFFFF
@@ -78,9 +81,9 @@ def main():
     ap.add_argument("file")
     ap.add_argument("--last", type=int, default=64)
     ap.add_argument("--name-index",
-                    default="/path/to/sptm-lab/JBApp/KFuzzSyscalls.h")
+                    default=os.path.join(_REPO, 'JBApp', 'KFuzzSyscalls.h'))
     ap.add_argument("--mach-index",
-                    default="/path/to/sptm-lab/JBApp/KFuzzMachTraps.h")
+                    default=os.path.join(_REPO, 'JBApp', 'KFuzzMachTraps.h'))
     a = ap.parse_args()
 
     recs = decode(a.file)

@@ -1,0 +1,5 @@
+2026-11-04T14:17:32Z
+size_bytes=11173254598
+expected_bytes=11173254598
+percent=100
+path=/path/to/sptm-lab/iPhone14,6_27.3_24C5037i_Restore.ipsw

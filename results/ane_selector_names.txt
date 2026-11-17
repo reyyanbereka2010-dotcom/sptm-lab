@@ -1,0 +1,120 @@
+ANE_UserClientOpen (0xfffffff00744c20b):
+   0xfffffff0089c36ec
+   0xfffffff0089c3ce0
+ANE_UserClientClose (0xfffffff00744c21e):
+   0xfffffff0089c3e0c
+ANE_UserClientCleanup (0xfffffff00744c2ad):
+   0xfffffff0089c4194
+ANE_AddClientForProgram (0xfffffff00744c2c3):
+   0xfffffff0089c45f0
+   0xfffffff0089c46e0
+   0xfffffff0089c4720
+   0xfffffff0089c4768
+   0xfffffff0089c4a78
+   0xfffffff0089c4c94
+   0xfffffff0089c4cdc
+   0xfffffff0089c4d4c
+   0xfffffff0089c4ed8
+   0xfffffff0089c4f48
+   0xfffffff0089c4fb4
+   0xfffffff0089c502c
+   0xfffffff0089c50a8
+   0xfffffff0089c5120
+   0xfffffff0089c519c
+   0xfffffff0089c51d8
+   0xfffffff0089c5258
+   0xfffffff0089c52d0
+   0xfffffff0089c53f0
+ANE_DoProgramCreate (0xfffffff00744c2fe):
+   0xfffffff0089c5964
+   0xfffffff0089c59a8
+   0xfffffff0089c5a60
+   0xfffffff0089c5bac
+   0xfffffff0089c5cb4
+   0xfffffff0089c5d04
+   0xfffffff0089c5dac
+   0xfffffff008a03a20  <== A2+0x3c
+ANE_PopulateProgramOutput (0xfffffff00744c312):
+   0xfffffff0089c6460
+   0xfffffff008a03bc8  <== A3+0x3c
+ANE_CompleteProgramCreate (0xfffffff00744c32c):
+   0xfffffff0089c60c4
+   0xfffffff0089c62a4
+   0xfffffff0089c6320
+   0xfffffff0089c6388
+ANE_GetProgramOutput (0xfffffff00744c346):
+   0xfffffff0089c6fbc
+   0xfffffff0089c70b8
+   0xfffffff0089c7168
+   0xfffffff008a04184  <== A8+0x3c
+ANE_DoProgramCreateInstance (0xfffffff00744c35b):
+   0xfffffff0089c7400
+   0xfffffff0089c7454
+   0xfffffff0089c7640
+   0xfffffff0089c7684
+   0xfffffff0089c7734
+   0xfffffff0089c7778
+   0xfffffff0089c7988
+   0xfffffff0089c79e0
+   0xfffffff0089c7b50
+   0xfffffff0089c7cd0
+   0xfffffff0089c7d1c
+   0xfffffff0089c7d90
+   0xfffffff008a04330  <== A9+0x3c
+ANE_GetMutableWeightsBuffer (0xfffffff00744c377):
+   0xfffffff0089c8664
+   0xfffffff0089c86b0
+   0xfffffff0089c8724
+   0xfffffff008a835e4
+ANE_ProgramPrepare (0xfffffff00744c393):
+   0xfffffff0089c88b4
+   0xfffffff0089c8994
+   0xfffffff0089c8b78
+   0xfffffff0089c8bb4
+   0xfffffff0089c8c44
+   0xfffffff0089c8c94
+   0xfffffff0089c8eb0
+   0xfffffff008a03dc8  <== A4+0x94
+ANE_ProgramUnprepare (0xfffffff00744c3a6):
+   0xfffffff0089c8fcc
+   0xfffffff008a03f0c  <== A5+0x94
+ANE_ProgramDestroy (0xfffffff00744c3ca):
+   0xfffffff0089c925c
+   0xfffffff008a03ffc  <== A6+0x94
+ANE_ProgramSendRequest (0xfffffff00744c3dd):
+   0xfffffff0089c9a00
+   0xfffffff0089c9a88
+   0xfffffff0089c9ad0
+   0xfffffff0089c9b60
+   0xfffffff008a046e0  <== B2+0xa8
+   0xfffffff008a04880  <== B2+0x248
+   0xfffffff008a048b8  <== B2+0x280
+ANE_ProgramCheckAndPrewireBuffers (0xfffffff00744c422):
+   0xfffffff0089cbf9c
+   0xfffffff0089cc208
+   0xfffffff0089cc3a4
+   0xfffffff0089cc514
+ANE_ProgramPrepareAndSubmitRequest (0xfffffff00744c453):
+   0xfffffff0089caaa8
+   0xfffffff0089caae0
+   0xfffffff0089cac38
+   0xfffffff0089cac74
+   0xfffffff0089cad10
+   0xfffffff0089caeec
+   0xfffffff0089cb1b4
+   0xfffffff0089cb278
+ANE_MemoryMapRequest (0xfffffff00744c476):
+   0xfffffff0089cec00
+   0xfffffff0089cec6c
+   0xfffffff008a04b90  <== B5+0x94
+   0xfffffff008a04c48  <== B5+0x14c
+ANE_MemoryUnMapRequest (0xfffffff00744c63d):
+   0xfffffff0089d10dc
+   0xfffffff0089d1174
+   0xfffffff008a04d24  <== B6+0x94
+   0xfffffff008a04dc8  <== B6+0x138
+ANE_SessionHintRequest (0xfffffff00744c723):
+   0xfffffff0089d2610
+   0xfffffff0089d2660
+   0xfffffff0089d26e0
+   0xfffffff008a04e4c  <== B7+0x3c

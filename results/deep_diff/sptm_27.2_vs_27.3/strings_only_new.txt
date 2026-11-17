@@ -1,0 +1,24 @@
+"@9q 
+%s(%s:%d) - papt_start(%#llx), num_mappings(%u), flags(%#x)
+%s: (range %s): no primary range found for requested alias at phys %p, size %u
+%s: (range %s): reserved VA range must not have a physical address
+)Qiyi
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/boot/hib/hibernate_restore.c
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/core/sptm_hibentry.c
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/iommu/dart/t8110dart.c
+1@9i
+8kA3
+@9H2
+@9i0
+BA6(
+D)`$
+D@9H
+L@9h
+SPTM-820.60.12|2026-10-24:01:08:56.464194|
+SPTM_FUNCTIONID_REMAP_REGION_RNX
+X6I)A
+eR9c
+sptm_prepare_region_for_remapping
+sptm_remap_region_rnx
+target_papt.num_mappings
+target_papt.start

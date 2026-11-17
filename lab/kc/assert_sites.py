@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kext_func_diff import get_section, kext_sections       # noqa: E402
 from funcstarts import decode as decode_funcstarts          # noqa: E402
+from arm64_sweep import disasm_all                          # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True          # operand access needs detail; without it capstone
@@ -68,7 +69,7 @@ def find_refs(data, sections, target_va, lookahead=6):
         taddr, text = get_section(data, sections, "__TEXT", "__text")
     if not text:
         return []
-    insns = list(MD.disasm(text, taddr))
+    insns = list(disasm_all(MD, text, taddr))
     hits = []
     for i, ins in enumerate(insns):
         if ins.mnemonic != "adrp":

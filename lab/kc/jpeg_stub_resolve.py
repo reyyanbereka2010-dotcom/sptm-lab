@@ -1,5 +1,7 @@
 """Resolve AppleJPEG chained-fixup import stubs to real targets."""
-import struct, bisect, json
+import struct, bisect, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all
 
 KC = "kernel-24A446.decompressed"
 f = open(KC, "rb").read()
@@ -45,7 +47,7 @@ md.detail = True
 def resolve_stub(va):
     off = v2f(va)
     page = None; disp = None
-    for i in md.disasm(f[off:off+16], va):
+    for i in disasm_all(md, f[off:off+16], va):
         if i.mnemonic == 'adrp':
             page = int(i.op_str.split('#')[1], 16)
         elif i.mnemonic == 'add' and page is not None:

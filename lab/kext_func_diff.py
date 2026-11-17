@@ -15,9 +15,14 @@ import re
 import struct
 import sys
 
+import os
+
 import capstone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all  # noqa: E402
 from dart_kext_analyze import find_fileset_entries
+from kext_names import KextNameError, resolve_kext_name
 
 MH_MAGIC_64 = 0xFEEDFACF
 
@@ -31,9 +36,19 @@ def u64(buf, off):
 
 
 def kext_sections(data, name_filter):
+    """Resolve `name_filter` uniquely, then return that kext's sections.
+
+    First-substring matching is forbidden: it silently picks the wrong kext
+    when several names share a token (e.g. Compression).
+    """
+    known = [nm for _fo, _vm, nm in find_fileset_entries(data)]
+    try:
+        want = resolve_kext_name(name_filter, known)
+    except KextNameError as exc:
+        raise SystemExit(str(exc)) from exc
     match = None
     for fo, vm, nm in find_fileset_entries(data):
-        if name_filter.lower() in nm.lower():
+        if nm == want:
             match = (fo, vm, nm)
             break
     if match is None:
@@ -69,8 +84,13 @@ def kext_sections(data, name_filter):
 
 
 def get_section(data, sections, segname, sectname):
+    # Prefer an exact segment+section match; fall back to section name only so
+    # callers that pass a preferred segment still find a unique __text blob.
     for sn, so, addr, sz, fo in sections:
         if sn == segname and so == sectname:
+            return addr, data[fo: fo + sz]
+    for sn, so, addr, sz, fo in sections:
+        if so == sectname:
             return addr, data[fo: fo + sz]
     return None, b""
 
@@ -106,7 +126,7 @@ def canon_insns(text, base, sections):
             secmap.append((addr, addr + sz, f"{seg}__{sn}"))
     out = []
     adrp_regs = {}
-    for insn in MD.disasm(text, base):
+    for insn in disasm_all(MD, text, base):
         s = f"{insn.mnemonic} {insn.op_str}"
         def canon(v):
             v = v if v < (1 << 63) else v - (1 << 64)

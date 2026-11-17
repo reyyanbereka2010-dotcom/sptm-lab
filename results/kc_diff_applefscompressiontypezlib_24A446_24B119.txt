@@ -1,0 +1,36 @@
+kext: com.apple.AppleFSCompression.AppleFSCompressionTypeZlib (old) / com.apple.AppleFSCompression.AppleFSCompressionTypeZlib (new)
+__text: old 0x8cd8 @ 0xfffffff0088c6e40  new 0x8d88 @ 0xfffffff0088f4200  (delta +0xb0)
+
+cstrings: 39 old, 40 new; +3 added, -2 removed
+  + /Library/Caches/com.apple.xbs/DA9B7F62-AD1A-4989-9C55-83E79CFB3FB1/TemporaryDirectory.RjpMJC/Sources/AppleFSCompression/Compressors/Zlib/compressorKext.c
+  + /Library/Caches/com.apple.xbs/DA9B7F62-AD1A-4989-9C55-83E79CFB3FB1/TemporaryDirectory.RjpMJC/Sources/AppleFSCompression/Common/ChunkCompression.cpp
+  + %s:%d: chunk %u produced %lld of %lld expected bytes
+
+  - /Library/Caches/com.apple.xbs/09D86C90-0495-43E2-9DA2-12489E178682/TemporaryDirectory.9VDJmK/Sources/AppleFSCompression/Compressors/Zlib/compressorKext.c
+  - /Library/Caches/com.apple.xbs/09D86C90-0495-43E2-9DA2-12489E178682/TemporaryDirectory.9VDJmK/Sources/AppleFSCompression/Common/ChunkCompression.cpp
+
+functions (bti c): old 25, new 25
+  replace: old[2:11] -> new[2:3]
+    - func 2: insn 16 @ 0xfffffff0088c6e80 (7256275010463512209 hash)
+    - func 3: insn 119 @ 0xfffffff0088c701c (6000467180345222141 hash)
+    - func 4: insn 133 @ 0xfffffff0088c7054 (-5655186411600800458 hash)
+    - func 5: insn 147 @ 0xfffffff0088c708c (-7114056672812018794 hash)
+    - func 6: insn 221 @ 0xfffffff0088c71b4 (-2456639747541830937 hash)
+    - func 7: insn 231 @ 0xfffffff0088c71dc (-6323736274109836947 hash)
+    - func 8: insn 242 @ 0xfffffff0088c7208 (-163863830515366034 hash)
+    - func 9: insn 249 @ 0xfffffff0088c7224 (5013884128196291207 hash)
+    - func 10: insn 303 @ 0xfffffff0088c72fc (-2039689233418384747 hash)
+    + func 2: insn 16 @ 0xfffffff0088f4240 (-4082952919987063022 hash)
+  replace: old[12:14] -> new[4:14]
+    - func 12: insn 317 @ 0xfffffff0088c7334 (2450804736003930935 hash)
+    - func 13: insn 329 @ 0xfffffff0088c7364 (-3242272857806905777 hash)
+    + func 4: insn 53 @ 0xfffffff0088f42d4 (3231066711657013375 hash)
+    + func 5: insn 67 @ 0xfffffff0088f430c (6821012305526513572 hash)
+    + func 6: insn 81 @ 0xfffffff0088f4344 (7118676485659312920 hash)
+    + func 7: insn 223 @ 0xfffffff0088f457c (5854906619256558993 hash)
+    + func 8: insn 235 @ 0xfffffff0088f45ac (-640324591521277923 hash)
+    + func 9: insn 245 @ 0xfffffff0088f45d4 (-2965231093160235908 hash)
+    + func 10: insn 256 @ 0xfffffff0088f4600 (2426387497037995986 hash)
+    + func 11: insn 263 @ 0xfffffff0088f461c (-2033791794998859795 hash)
+    + func 12: insn 317 @ 0xfffffff0088f46f4 (-7577020904801229675 hash)
+    + func 13: insn 328 @ 0xfffffff0088f4720 (1851336206735060047 hash)

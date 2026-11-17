@@ -1,0 +1,17 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ptmx — ptmx_ioctl knote-hook lifetime race (CVE-2026-112474 candidate)
+  A 24A446 hook = struct ptmx_ioctl * (freed by ptmx_free_ioctl on last close)
+  B 24B119 hook = struct tty * + _state.pis_ioctl_list lookup under DEVFS_LOCK
+  oracle: panic PC static 0xfffffff00a7a38a0-0xfffffff00a7a3e00 (24A446 ptmx kqops)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  mode=close slots=6 scanners=6
+  run: joined (60s cap)
+  ptys ok=0 master_fail=1177423 slave_fail=0 reg_fail=0
+  closes=0 scans=0 zero=0 err=0
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_112474_crash.py`
+  reachability note: the arm never reached the kernel — all 1,177,423
+  open("/dev/ptmx") calls failed.  The app-sandbox denial was confirmed
+  out-of-band: `cat /dev/ptmx` -> "Operation not permitted" (EPERM).
+  Static fix shape is real (24B119 hook = tty + pis_ioctl_list lookup),
+  but this app cannot exercise the surface.  NOT HIT.

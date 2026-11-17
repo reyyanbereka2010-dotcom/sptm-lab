@@ -27,14 +27,19 @@ import sys
 
 import capstone
 
-sys.path.insert(0, "/path/to/sptm-lab/lab")
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, os.path.join(_REPO, 'lab'))
+sys.path.insert(0, _HERE)
 
 import uc_paths                                     # noqa: E402
 import funcstarts                                   # noqa: E402
+import isa_mnem                                     # noqa: E402
 from dart_kext_analyze import find_fileset_entries  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
-DATA = "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed"
+DATA = os.path.join(_HERE, 'kernel-24A446.decompressed')
 CHAIN_BASE = 0xfffffff007004000
 VARIABLE = 0xffffffff
 STATS = {"fns": set(), "stores": 0, "insns": 0, "store_addrs": set(), "insn_addrs": set()}
@@ -128,7 +133,7 @@ def analyze(ctx, fn, entry_map, decl, depth, seen, out, label):
     if o is None:
         return
     raw = ctx.data[o:o + min(hi - lo, 0x1000)]
-    code = {i.address: i for i in MD.disasm(raw, lo)}
+    code = {i.address: i for i in disasm_all(MD, raw, lo)}
     if not code:
         return
 
@@ -203,7 +208,7 @@ def analyze(ctx, fn, entry_map, decl, depth, seen, out, label):
                 addr = nxt
                 continue
 
-            if m in STORE:
+            if isa_mnem.is_store(m):
                 STATS["stores"] += 1; STATS["store_addrs"].add((fn, addr))
                 mem = next((op for op in ops if op.type == capstone.arm64.ARM64_OP_MEM), None)
                 if mem is not None:

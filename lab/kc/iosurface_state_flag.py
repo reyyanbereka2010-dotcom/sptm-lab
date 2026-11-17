@@ -59,6 +59,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from kext_func_diff import get_section, kext_sections   # noqa: E402
+from arm64_sweep import disasm_all                       # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 
@@ -114,7 +115,7 @@ def build_stream(text, base, sections, data):
     """
     page = {}
     entries = []
-    for insn in MD.disasm(text, base):
+    for insn in disasm_all(MD, text, base):
         m, ops = insn.mnemonic, insn.op_str
         if m == "adrp":
             g = ADRP_RE.match(ops)

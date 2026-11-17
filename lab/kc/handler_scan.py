@@ -29,7 +29,7 @@ import capstone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kext_names import resolve_kext_name  # noqa: E402
+from kext_names import KextNameError, resolve_kext_name  # noqa: E402
 
 import ax                                      # noqa: E402
 from dart_kext_analyze import find_fileset_entries  # noqa: E402
@@ -136,11 +136,16 @@ def main(argv=None):
     d = json.load(open(args.triage))
 
     # Resolve a short --kext name against the triage file's bundle ids; an
-    # unresolved name used to skip every table and print nothing.
+    # unresolved name used to skip every table and print nothing (false negative).
     known = {t["kext"] for t in d["tables"]}
-    want = resolve_kext_name(args.kext, known) if args.kext else None
-    if args.kext and want not in known:
-        sys.exit(f"kext not in triage file: {args.kext!r}")
+    want = None
+    if args.kext:
+        try:
+            want = resolve_kext_name(args.kext, known)
+        except KextNameError as exc:
+            sys.exit(f"kext not in triage file: {args.kext!r} ({exc})")
+        if want not in known:
+            sys.exit(f"kext not in triage file: {args.kext!r}")
     out = []
     for t in d["tables"]:
         kn = t["kext"]

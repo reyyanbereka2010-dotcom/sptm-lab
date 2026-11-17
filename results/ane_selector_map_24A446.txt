@@ -1,0 +1,24 @@
+AppleH11ANEInterface IOExternalMethodDispatch2022 @ 0x7dcf878
+kernel: kernel-24A446.decompressed
+active selectors: 11
+
+sel  handler           scalarIn  structIn  scalarOut structOut
+  0  0xfffffff008a037a4         0      0x88         0      0x88
+  1  0xfffffff008a038fc         0       0x0         0       0x0
+  2  0xfffffff008a039e4         0      0x20         0       0x0
+  3  0xfffffff008a03b8c         0      0x20         0       0x0
+  4  0xfffffff008a03d34         0      0x38         0      0x38
+  5  0xfffffff008a03e78         0      0x38         0       0x0
+  6  0xfffffff008a03f68         0      0x10         0       0x0
+  7  0xfffffff008a04058         0       0x0         0      0x80
+  8  0xfffffff008a04148         0      0x20         0       0x0
+  9  0xfffffff008a042f4         0      0x20         0       0x0
+ 10  0xfffffff008a044a0         0      0x10         0      0x18
+
+Device probe (exact-size IOConnectCallMethod):
+  open H1xANELoadBalancer type 1
+  sel 0: struct in/out 0x88
+  sel 4/10: struct in/out 0x38 / 0x18
+  sel 7: struct out 0x80 (scalar counts per table)
+
+Static write lens [O]: uc_flow_audit depth 5 → 0 violations (STATUS 137).

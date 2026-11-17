@@ -26,6 +26,7 @@ KC = Path(__file__).resolve().parent
 sys.path.insert(0, str(KC))
 sys.path.insert(0, str(KC.parent))
 
+from arm64_sweep import disasm_all  # noqa: E402
 import capstone  # noqa: E402
 import difflib  # noqa: E402
 import funcstarts  # noqa: E402
@@ -65,7 +66,7 @@ class KCache:
             return None
         nxt = starts[i + 1] if i + 1 < len(starts) else tva + len(text)
         md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
-        return list(md.disasm(text[addr - tva:nxt - tva], addr))
+        return list(disasm_all(md, text[addr - tva:nxt - tva], addr))
 
 
 def canon(insns):

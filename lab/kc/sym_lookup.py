@@ -1,5 +1,5 @@
 import json, bisect, sys
-symd = json.load(open('kernel-24A446.decompressed.symbols.json'))
+symd = json.load(open('/path/to/sptm-resources/lab/kc/kernel-24A446.decompressed.symbols.json'))
 syms = sorted((int(k), v) for k, v in symd.items())
 addrs = [a for a, _ in syms]
 for a in sys.argv[1:]:

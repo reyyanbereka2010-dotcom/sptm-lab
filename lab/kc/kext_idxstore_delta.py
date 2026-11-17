@@ -44,6 +44,7 @@ import capstone  # noqa: E402
 import kcfileset as KF  # noqa: E402
 import funcstarts as FS  # noqa: E402
 import fn_band_diff as FBD  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 A_PATH = os.path.join(HERE, "kernel-24A446.decompressed")
 B_PATH = os.path.join(HERE, "kernel-24B119.decompressed")
@@ -117,7 +118,7 @@ def build_funcs(data, K, starts):
             if off is None:
                 continue
             body = data[off:off + (e - s)]
-            ins = list(MD.disasm(body, s))
+            ins = list(disasm_all(MD, body, s))
             if not ins:
                 continue
             # mnemonic multiset signature

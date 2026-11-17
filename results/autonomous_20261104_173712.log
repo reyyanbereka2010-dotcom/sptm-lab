@@ -1,0 +1,8 @@
+[17:37:12] autonomous start host=127.0.0.1 log=/path/to/sptm-lab/results/autonomous_20261104_173712.log
+[17:37:17] === imfrace-10000 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+imfrace: 10000 iters, tok1=0x3e0f5 tok2=0x3e0f6, sel15/20 interleave
+  sel15 success (kr=0): 0
+  sel20 success (kr=0): 20000
+  other errors: 20000 (last=0xe00002bc)
+  uid=501 — survived (no panic this window)[17:37:19] === race-maphold-36x3 ===

@@ -1,0 +1,383 @@
+==== oracle run 2026-11-11 11:27:35 ====
+--- id ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+(not root — stage C's kernel-write ucred patch has not landed)
+--- uname ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+Darwin
+--- portcount ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+portcount: table_size=256 in_use=165 headroom=91
+burst_needed: 219 ports to reliably trigger grow
+--- uid0 (stage-C/D, expected errNoKernelPrimitive) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+setuid(0) → rc=-1, errno=1 (Operation not permitted); getuid() still 501
+On iOS 27.x a mobile process cannot setuid(0) from userspace. Root here
+requires the stage-C kernel write primitive to patch this proc's ucred
+(proc →+0x18→ p_proc_ro →+0x28→ p_ucred; cr_uid +0x18 / cr_ruid +0x1c /
+cr_svuid +0x20 → 0 — offsets_27.0.1.json). The primitive is the open
+research milestone (§4E), not a flag we can flip from userspace.
+--- ipc1race 20 4 (CVE-2026-112507 request-table campaign) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipc1race — K-IPC1 entry-table grow race → request-table OOB index
+  target A/24A446 oracle: panic PC in 0xfffffff00a214000-0xfffffff00a216000
+  fixed  B/24B119 oracle: brk @ desc 0xc7bddc/0xc7bdc8/0xc7bdb4/0xc7bda0
+  a surviving process with normal kr means the producer was NOT hit
+  seeded live pool=64
+  table_size=256 in_use=235 headroom=21 → start burst=149 (ratcheted per round)
+  run: TIMEOUT (20s cap, workers stopped)
+  entry-table grows completed=60 rounds=305 final_size=68266
+  alloc: ok=4466128 fail=0
+  notify: register_ok=2182398 cancel_ok=2175430
+  sparm: arm_rounds=17893 {0x10000004:17893}
+  kern_return histogram (2200904 notify calls):
+    kr=0 count=2200291
+    kr=0xf count=613
+  survived=yes  (no kernel abort observed this run)
+  note: a hit is a panic/brk, not a userspace kr. After reboot run
+        `portcount` for the IPC table state and capture the panic log
+        from the device console (the in-process state is gone).
+--- ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+AVE NTL: exact external-repo Int setter/readback
+AVE exact [1]: EncoderUsage=0 setter=0 copy=0 readback=1 prepare=0
+AVE exact [7]: EncoderUsage=0 setter=0 copy=0 readback=1 prepare=0
+AVE exact [13]: EncoderUsage=0 setter=0 copy=0 readback=1 prepare=0
+AVE exact [15]: EncoderUsage=0 setter=0 copy=0 readback=1 prepare=0
+AVE exact: no panic-band value used; no kernel write attempted
+--- dnnotify 20 4 (CVE-2026-84495 H1 ipc_port_dnnotify request-table walk) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+dnnotify — H1 `_ipc_port_dnnotify` request-table walk race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00a215e24-0xfffffff00a215f18 (24A446)
+          (neighbouring 112507 band 0xfffffff00a21475c-0xfffffff00a21512c)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  run: TIMEOUT (20s cap)
+  owner: destroy-with-requests loops=1112501
+  cancel: ok=272859 fail=123045
+  register_ok=3337503
+  kern_return histogram (395904 calls):
+    kr=0 count=272859
+    kr=0xf count=123045
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+--- iokmap 20 4 (CVE-2026-84495 H2 IOSKMapper::free teardown race) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iokmap — H2 `IOSKMapper::free` teardown race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00aa064c4-0xfffffff00aa065fc (24A446)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  IOSurfaceRoot connections=8 types 0..15
+  run: TIMEOUT (20s cap)
+  map ok=0 fail=1238239 head_reachable=0
+  unmap=0  connection_closes=382571 reopen_fail=0
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+--- 112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+112611 — CVE-2026-112611 exploit chain
+pdf=2994b page=0x104478000 tried=1 exec=no pac_sigill=no uid=501 fault_addr=0x606dc0000000011c
+fault caught but callback did not fire (fake page not reached)
+  fault_page=0x0000000104478000 bytes=3 first=+0x20
+  sample: 0000000401000000c06d600401000000c06d600401000000c06d600401000000
+--- race 8 2 noCopyDrain 16 384 (4C/4D/4E designed DMA TOCTOU write path) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 8, rounds 2, mode noCopyDrain)
+  trace file: /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log
+  noCopyDrain: free-list pre-hold then munmap+spray (see docs/NEXT_DEVICE_SESSION.md H1)
+  fire path: metal-blit-agx — preflight OK (formation noCopyDrain)
+  🧠 exploit core: 8 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[1]: src-post: released(unmapped)
+     formation[2]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[3]: src-post: released(unmapped)
+     formation[4]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[5]: src-post: released(unmapped)
+     formation[6]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[7]: src-post: released(unmapped)
+     formation[8]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[9]: src-post: released(unmapped)
+     formation[10]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[11]: src-post: released(unmapped)
+     formation[12]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[13]: src-post: released(unmapped)
+     formation[14]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-di…
+     formation[15]: src-post: released(unmapped)
+     formation: +34 more entries (full trace /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log)
+     formation totals: groom 50, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (8 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=1.2910004443256184e-06s duration=0.23682266699870524s
+     trial 2: verdict=canary pte_structured=false sleep=2.9169987101340666e-06s duration=0.216946917000314s
+     trial 3: verdict=canary pte_structured=false sleep=1.0840012691915035e-06s duration=0.18877708299987717s
+     trial 4: verdict=canary pte_structured=false sleep=1.6669982869643718e-06s duration=0.17259799999919778s
+     trial 5: verdict=canary pte_structured=false sleep=1.1249994713580236e-06s duration=0.17875241699948674s
+     trial 6: verdict=canary pte_structured=false sleep=1.207999957841821e-06s duration=0.1728669580006681s
+     trial 7: verdict=canary pte_structured=false sleep=1.2500004231696948e-06s duration=0.17064358300012827s
+     trial 8: verdict=canary pte_structured=false sleep=5.829988367622718e-07s duration=0.18129754199981107s
+     — per-trial log @ delta=0.05 (8 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.0550470830003178s duration=0.22667633400124032s
+     trial 2: verdict=canary pte_structured=false sleep=0.055045541001163656s duration=0.2369877910005016s
+     trial 3: verdict=canary pte_structured=false sleep=0.055017041999235516s duration=0.234182416999829s
+     trial 4: verdict=canary pte_structured=false sleep=0.05515604200081725s duration=0.23631195800044225s
+     trial 5: verdict=canary pte_structured=false sleep=0.05204683300144097s duration=0.23070104100042954s
+     trial 6: verdict=canary pte_structured=false sleep=0.05514158400001179s duration=0.2333230000003823s
+     trial 7: verdict=canary pte_structured=false sleep=0.055074125000828644s duration=0.23333787499905156s
+     trial 8: verdict=canary pte_structured=false sleep=0.05531808400155569s duration=0.22844908299884992s
+     — per-trial log @ delta=0.1 (8 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.10508604099959484s duration=0.2815743339997425s
+     trial 2: verdict=canary pte_structured=false sleep=0.10501995800041186s duration=0.27860524999960035s
+     trial 3: verdict=canary pte_structured=false sleep=0.10269433299981756s duration=0.2776688750000176s
+     trial 4: verdict=canary pte_structured=false sleep=0.10501616599867702s duration=0.2849512920001871s
+     trial 5: verdict=canary pte_structured=false sleep=0.10510270899976604s duration=0.2839330000006157s
+     trial 6: verdict=canary pte_structured=false sleep=0.10533974999998463s duration=0.2835973750006815s
+     trial 7: verdict=canary pte_structured=false sleep=0.10541625000041677s duration=0.29007104199990863s
+     trial 8: verdict=canary pte_structured=false sleep=0.1051383750000241s duration=0.28324029100076586s
+     delta=0.0: hits=0/8 verdicts(canary=8 fault=0 pte=0)
+     delta=0.05: hits=0/8 verdicts(canary=8 fault=0 pte=0)
+     delta=0.1: hits=0/8 verdicts(canary=8 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+  formation: noCopyDrain: pre-hold=1472MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | noCopyDrain: pre-hold=1536MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | src-post: released(unmapped)
+  formation totals: groom-observed 50/50; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log):
+     2026-11-11T17:28:50.882Z noCopy: spray=384 ptZone=8MB
+     2026-11-11T17:28:50.936Z freeGroom done: noCopyDrain: pre-hold=1472MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-11T17:28:51.043Z fireRead: blit2 begin
+     2026-11-11T17:28:51.047Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T17:28:51.048Z fireRead: blit2 ok
+     2026-11-11T17:28:51.050Z fireRead: getBytes ok len=262144
+     2026-11-11T17:28:51.050Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-11T17:28:51.052Z fireRead: src-post released(unmapped)
+     2026-11-11T17:28:51.053Z §4D pages: canary=16 structured=0 other=0 of 16
+     2026-11-11T17:28:51.067Z capture begin mode=noCopyDrain
+     2026-11-11T17:28:51.069Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T17:28:51.069Z capture done (prime blit ok)
+     2026-11-11T17:28:51.070Z freeGroom begin
+     2026-11-11T17:28:51.185Z noCopyDrain: pre-hold=1472MB held
+     2026-11-11T17:28:51.186Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-11T17:28:51.187Z noCopy: spray=384 ptZone=8MB
+     2026-11-11T17:28:51.238Z freeGroom done: noCopyDrain: pre-hold=1472MB HELD through trial (released in flush); noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=384 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-11T17:28:51.344Z fireRead: blit2 begin
+     2026-11-11T17:28:51.347Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-11T17:28:51.348Z fireRead: blit2 ok
+     2026-11-11T17:28:51.349Z fireRead: getBytes ok len=262144
+     2026-11-11T17:28:51.350Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-11T17:28:51.351Z fireRead: src-post released(unmapped)
+     2026-11-11T17:28:51.352Z §4D pages: canary=16 structured=0 other=0 of 16
+  report json (10286 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":8,"iterations_per_round":4,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":8,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":8,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":8,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":8,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":8,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":8,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.2910004443256184e-06,"trial":1,"trial_duration":0.23682266699870524,"trial_in_round":0,"ts_capture":9102.9198510410006,"ts_fire":9103.1488256659995,"ts_groom":9103.1488243749991,"ts_readback":9103.1566737079993,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":2.9169987101340666e-06,"trial":2,"trial_duration":0.21694691700031399,"trial_in_round":1,"ts_capture":9103.1796175830004,"ts_fire":9103.3859102499991,"ts_groom":9103.3859073330004,"ts_readback":9103.3965645000007,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.0840012691915035e-06,"trial":3,"trial_duration":0.18877708299987717,"trial_in_round":2,"ts_capture":9103.4153208749995,"ts_fire":9103.5946982500009,"ts_groom":9103.5946971659996,"ts_readback":9103.6040979579993,"verdict":"canary"},{"content_class":"29e639cda56855f1","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.6669982869643718e-06,"trial":4,"trial_duration":0.17259799999919778,"trial_in_round":3,"ts_capture":9103.6212691250003,"ts_fire":9103.7850799579992,"ts_groom":9103.7850782910009,"ts_readback":9103.7938671249995,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.1249994713580236e-06,"trial":5,"trial_duration":0.17875241699948674,"trial_in_round":0,"ts_capture":9103.809840291,"ts_fire":9103.979760958,"ts_groom":9103.9797598330006,"ts_readback":9103.9885927079995,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.207999957841821e-06,"trial":6,"trial_duration":0.17286695800066809,"trial_in_round":1,"ts_capture":9104.0046164579999,"ts_fire":9104.1691347079995,"ts_groom":9104.1691334999996,"ts_readback":9104.1774834160005,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.2500004231696948e-06,"trial":7,"trial_duration":0.17064358300012827,"trial_in_round":2,"ts_capture":9104.193011583,"ts_fire":9104.3570583750006,"ts_groom":9104.3570571250002,"ts_readback":9104.3636551660002,"verdict":"canary"},{"content_class":"19a531cfeeee2138","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":5.8299883676227182e-07,"trial":8,"trial_duration":0.18129754199981107,"trial_in_round":3,"ts_capture":9104.3790261659997,"ts_fire":9104.5510857909994,"ts_groom":9104.5510852080006,"ts_readback":9104.5603237079995,"verdict":"canary"}],"delta=0.1":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10508604099959484,"trial":1,"trial_duration":0.28157433399974252,"trial_in_round":0,"ts_capture":9106.5686372910004,"ts_fire":9106.8389289160004,"ts_groom":9106.7338428750008,"ts_readback":9106.8502116250002,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10501995800041186,"trial":2,"trial_duration":0.27860524999960035,"trial_in_round":1,"ts_capture":9106.8664691659997,"ts_fire":9107.1358926659996,"ts_groom":9107.0308727079992,"ts_readback":9107.1450744159993,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10269433299981756,"trial":3,"trial_duration":0.27766887500001758,"trial_in_round":2,"ts_capture":9107.1612647910006,"ts_fire":9107.4284807080003,"ts_groom":9107.3257863750005,"ts_readback":9107.4389336660006,"verdict":"canary"},{"content_class":"29e639cda56855f1","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10501616599867702,"trial":4,"trial_duration":0.2849512920001871,"trial_in_round":3,"ts_capture":9107.455201666,"ts_fire":9107.7305155409995,"ts_groom":9107.6254993750008,"ts_readback":9107.7401529580002,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10510270899976604,"trial":5,"trial_duration":0.28393300000061572,"trial_in_round":0,"ts_capture":9107.7567313330001,"ts_fire":9108.0296159999998,"ts_groom":9107.924513291,"ts_readback":9108.0406643330007,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10533974999998463,"trial":6,"trial_duration":0.2835973750006815,"trial_in_round":1,"ts_capture":9108.057032916,"ts_fire":9108.3328926249997,"ts_groom":9108.2275528749997,"ts_readback":9108.3406302910007,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10541625000041677,"trial":7,"trial_duration":0.29007104199990863,"trial_in_round":2,"ts_capture":9108.3570157079994,"ts_fire":9108.6359541660004,"ts_groom":9108.530537916,"ts_readback":9108.6470867499993,"verdict":"canary"},{"content_class":"19a531cfeeee2138","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.1051383750000241,"trial":8,"trial_duration":0.28324029100076586,"trial_in_round":3,"ts_capture":9108.6635046249994,"ts_fire":9108.9372106249994,"ts_groom":9108.8320722499993,"ts_readback":9108.9467449160002,"verdict":"canary"}],"delta=0.05":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055047083000317798,"trial":1,"trial_duration":0.22667633400124032,"trial_in_round":0,"ts_capture":9104.5763851659995,"ts_fire":9104.7936900410004,"ts_groom":9104.7386429580001,"ts_readback":9104.8030615000007,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055045541001163656,"trial":2,"trial_duration":0.2369877910005016,"trial_in_round":1,"ts_capture":9104.8194241250003,"ts_fire":9105.0435837910009,"ts_groom":9104.9885382499997,"ts_readback":9105.0564119160008,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055017041999235516,"trial":3,"trial_duration":0.234182416999829,"trial_in_round":2,"ts_capture":9105.0725962079996,"ts_fire":9105.2964543329999,"ts_groom":9105.2414372910007,"ts_readback":9105.3067786249994,"verdict":"canary"},{"content_class":"29e639cda56855f1","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055156042000817251,"trial":4,"trial_duration":0.23631195800044225,"trial_in_round":3,"ts_capture":9105.3230712080003,"ts_fire":9105.5454372500008,"ts_groom":9105.4902812079999,"ts_readback":9105.5593831660008,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.052046833001440973,"trial":5,"trial_duration":0.23070104100042954,"trial_in_round":0,"ts_capture":9105.5773313749996,"ts_fire":9105.7993277910009,"ts_groom":9105.7472809579995,"ts_readback":9105.8080324160001,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.05514158400001179,"trial":6,"trial_duration":0.23332300000038231,"trial_in_round":1,"ts_capture":9105.8247187079996,"ts_fire":9106.0483403750004,"ts_groom":9105.9931987910004,"ts_readback":9106.058041708,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055074125000828644,"trial":7,"trial_duration":0.23333787499905156,"trial_in_round":2,"ts_capture":9106.0751243750001,"ts_fire":9106.298820041,"ts_groom":9106.2437459159992,"ts_readback":9106.3084622499991,"verdict":"canary"},{"content_class":"19a531cfeeee2138","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.05531808400155569,"trial":8,"trial_duration":0.22844908299884992,"trial_in_round":3,"ts_capture":9106.3246583750006,"ts_fire":9106.5437101250009,"ts_groom":9106.4883920409993,"ts_readback":9106.5531074579994,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 6.059s
+--- race 6 2 pressureios (H2 IOSurface pressure purge + stale AGX read) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 6, rounds 2, mode pressureios)
+  trace file: /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log
+  fire path: metal-blit-agx — preflight OK (formation pressureios)
+  🧠 exploit core: 6 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[1]: src-post: intact
+     formation[2]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[3]: src-post: intact
+     formation[4]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[5]: src-post: intact
+     formation[6]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[7]: src-post: intact
+     formation[8]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[9]: src-post: intact
+     formation[10]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[11]: src-post: intact
+     formation[12]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[13]: src-post: intact
+     formation[14]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+     formation[15]: src-post: intact
+     formation: +22 more entries (full trace /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log)
+     formation totals: groom 38, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=1.3329990906640887e-06s duration=0.1408587500009162s
+     trial 2: verdict=canary pte_structured=false sleep=8.33999365568161e-07s duration=0.14229304199943726s
+     trial 3: verdict=canary pte_structured=false sleep=9.57999873207882e-07s duration=0.1436933749992022s
+     trial 4: verdict=canary pte_structured=false sleep=3.3299875212833285e-07s duration=0.13956454199978907s
+     trial 5: verdict=canary pte_structured=false sleep=8.329989213962108e-07s duration=0.140561666999929s
+     trial 6: verdict=canary pte_structured=false sleep=7.500002539018169e-07s duration=0.1404332499987504s
+     — per-trial log @ delta=0.05 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.055024040999342105s duration=0.2046117919999233s
+     trial 2: verdict=canary pte_structured=false sleep=0.051143874999979744s duration=0.193226291999963s
+     trial 3: verdict=canary pte_structured=false sleep=0.054730458999983966s duration=0.19757858299999498s
+     trial 4: verdict=canary pte_structured=false sleep=0.05512970800009498s duration=0.19803416700051457s
+     trial 5: verdict=canary pte_structured=false sleep=0.05502395800067461s duration=0.20071179100159497s
+     trial 6: verdict=canary pte_structured=false sleep=0.055181249999805004s duration=0.20241300000088813s
+     — per-trial log @ delta=0.1 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.1050225409999257s duration=0.248487708000539s
+     trial 2: verdict=canary pte_structured=false sleep=0.10502316699967196s duration=0.25474279199988814s
+     trial 3: verdict=canary pte_structured=false sleep=0.10581575000105659s duration=0.2569935000010446s
+     trial 4: verdict=canary pte_structured=false sleep=0.10561720800069452s duration=0.25375274999896646s
+     trial 5: verdict=canary pte_structured=false sleep=0.10501958399981959s duration=0.25442766699961794s
+     trial 6: verdict=canary pte_structured=false sleep=0.10502154100140615s duration=0.25703512499967474s
+     delta=0.0: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.05: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.1: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none
+  formation: ios volatile kr=0 old=0; ios hold=1536MB purged=0 churn=16x64 none | src-post: intact
+  formation totals: groom-observed 38/38; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log):
+     2026-11-11T17:28:54.978Z fireRead: getBytes ok len=16384
+     2026-11-11T17:28:54.979Z diag: lock begin
+     2026-11-11T17:28:54.979Z diag: lock ok
+     2026-11-11T17:28:54.980Z diag: base ok
+     2026-11-11T17:28:54.981Z diag: cmp ok state=intact
+     2026-11-11T17:28:54.982Z diag: unlock ok
+     2026-11-11T17:28:54.982Z fireRead: src-post intact
+     2026-11-11T17:28:54.982Z §4D pages: canary=1 structured=0 other=0 of 1
+     2026-11-11T17:28:54.984Z capture begin mode=pressureios
+     2026-11-11T17:28:54.985Z capture done (prime blit ok)
+     2026-11-11T17:28:54.986Z freeGroom begin
+     2026-11-11T17:28:54.986Z pressureios: volatile set (old=0), climb begin
+     2026-11-11T17:28:55.110Z pressureios: climb end held=1536MB purged=0
+     2026-11-11T17:28:55.125Z freeGroom done: ios volatile kr=0 old=0; ios hold=1536MB purged=0 none
+     2026-11-11T17:28:55.232Z fireRead: blit2 begin
+     2026-11-11T17:28:55.234Z fireRead: blit2 ok
+     2026-11-11T17:28:55.235Z fireRead: getBytes ok len=16384
+     2026-11-11T17:28:55.235Z diag: lock begin
+     2026-11-11T17:28:55.236Z diag: lock ok
+     2026-11-11T17:28:55.237Z diag: base ok
+     2026-11-11T17:28:55.239Z diag: cmp ok state=intact
+     2026-11-11T17:28:55.240Z diag: unlock ok
+     2026-11-11T17:28:55.241Z fireRead: src-post intact
+     2026-11-11T17:28:55.242Z §4D pages: canary=1 structured=0 other=0 of 1
+  report json (8083 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":6,"iterations_per_round":3,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.3329990906640887e-06,"trial":1,"trial_duration":0.14085875000091619,"trial_in_round":0,"ts_capture":9109.2229925829997,"ts_fire":9109.3565740409995,"ts_groom":9109.3565727080004,"ts_readback":9109.3638513330006,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":8.3399936556816101e-07,"trial":2,"trial_duration":0.14229304199943726,"trial_in_round":1,"ts_capture":9109.3663680410009,"ts_fire":9109.5000639999998,"ts_groom":9109.5000631660005,"ts_readback":9109.5086610830003,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":9.5799987320788205e-07,"trial":3,"trial_duration":0.14369337499920221,"trial_in_round":2,"ts_capture":9109.5112677910001,"ts_fire":9109.6436236659993,"ts_groom":9109.6436227079994,"ts_readback":9109.6549611659993,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":3.3299875212833285e-07,"trial":4,"trial_duration":0.13956454199978907,"trial_in_round":0,"ts_capture":9109.6575325829999,"ts_fire":9109.7909984159996,"ts_groom":9109.7909980830009,"ts_readback":9109.7970971249997,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":8.3299892139621079e-07,"trial":5,"trial_duration":0.140561666999929,"trial_in_round":1,"ts_capture":9109.7992602079994,"ts_fire":9109.9328536659996,"ts_groom":9109.9328528330007,"ts_readback":9109.9398218749993,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":7.500002539018169e-07,"trial":6,"trial_duration":0.1404332499987504,"trial_in_round":2,"ts_capture":9109.9421732080009,"ts_fire":9110.0753098330006,"ts_groom":9110.0753090830003,"ts_readback":9110.0826064579996,"verdict":"canary"}],"delta=0.1":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.1050225409999257,"trial":1,"trial_duration":0.24848770800053899,"trial_in_round":0,"ts_capture":9111.2973813749995,"ts_fire":9111.5374641660001,"ts_groom":9111.4324416250001,"ts_readback":9111.5458690830001,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10502316699967196,"trial":2,"trial_duration":0.25474279199988814,"trial_in_round":1,"ts_capture":9111.5485221660001,"ts_fire":9111.7914818749996,"ts_groom":9111.6864587079999,"ts_readback":9111.803264958,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10581575000105659,"trial":3,"trial_duration":0.25699350000104459,"trial_in_round":2,"ts_capture":9111.8060416659991,"ts_fire":9112.0491217500003,"ts_groom":9111.9433059999992,"ts_readback":9112.0630351660002,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10561720800069452,"trial":4,"trial_duration":0.25375274999896646,"trial_in_round":0,"ts_capture":9112.0658358750006,"ts_fire":9112.3079688329999,"ts_groom":9112.2023516249992,"ts_readback":9112.3195886249996,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10501958399981959,"trial":5,"trial_duration":0.25442766699961794,"trial_in_round":1,"ts_capture":9112.3223738329998,"ts_fire":9112.5663651249997,"ts_groom":9112.4613455409999,"ts_readback":9112.5768014999994,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10502154100140615,"trial":6,"trial_duration":0.25703512499967474,"trial_in_round":2,"ts_capture":9112.579496458,"ts_fire":9112.8245647910007,"ts_groom":9112.7195432499993,"ts_readback":9112.8365315829997,"verdict":"canary"}],"delta=0.05":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055024040999342105,"trial":1,"trial_duration":0.2046117919999233,"trial_in_round":0,"ts_capture":9110.0849645830003,"ts_fire":9110.2731216659995,"ts_groom":9110.2180976250002,"ts_readback":9110.2895763750003,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.051143874999979744,"trial":2,"trial_duration":0.193226291999963,"trial_in_round":1,"ts_capture":9110.2920537909995,"ts_fire":9110.4764250000007,"ts_groom":9110.4252811250008,"ts_readback":9110.4852800829995,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.054730458999983966,"trial":3,"trial_duration":0.19757858299999498,"trial_in_round":2,"ts_capture":9110.487671375,"ts_fire":9110.6760347500003,"ts_groom":9110.6213042910003,"ts_readback":9110.685249958,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055129708000094979,"trial":4,"trial_duration":0.19803416700051457,"trial_in_round":0,"ts_capture":9110.6884292909999,"ts_fire":9110.8782003329998,"ts_groom":9110.8230706249997,"ts_readback":9110.8864634580004,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055023958000674611,"trial":5,"trial_duration":0.20071179100159497,"trial_in_round":1,"ts_capture":9110.8889837499992,"ts_fire":9111.0794141660008,"ts_groom":9111.0243902080001,"ts_readback":9111.0896955410008,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055181249999805004,"trial":6,"trial_duration":0.20241300000088813,"trial_in_round":2,"ts_capture":9111.0923565829999,"ts_fire":9111.2833334579991,"ts_groom":9111.2281522079993,"ts_readback":9111.2947695830007,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 3.628s
+--- race 6 2 maphold (H3 wired-surface reclaim + spray) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 6, rounds 2, mode maphold)
+  trace file: /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log
+  fire path: metal-blit-agx — preflight OK (formation maphold)
+  🧠 exploit core: 6 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[1]: src-post: intact
+     formation[2]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[3]: src-post: intact
+     formation[4]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[5]: src-post: intact
+     formation[6]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[7]: src-post: intact
+     formation[8]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[9]: src-post: intact
+     formation[10]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[11]: src-post: intact
+     formation[12]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[13]: src-post: intact
+     formation[14]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+     formation[15]: src-post: intact
+     formation: +22 more entries (full trace /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log)
+     formation totals: groom 38, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=1.2500004231696948e-06s duration=0.1849011670001346s
+     trial 2: verdict=canary pte_structured=false sleep=1.2500004231696948e-06s duration=0.18495654199978162s
+     trial 3: verdict=canary pte_structured=false sleep=9.57999873207882e-07s duration=0.18261020799945982s
+     trial 4: verdict=canary pte_structured=false sleep=1.8330010789213702e-06s duration=0.17964370799927565s
+     trial 5: verdict=canary pte_structured=false sleep=3.2500011002412066e-06s duration=0.18174800000087998s
+     trial 6: verdict=canary pte_structured=false sleep=9.57999873207882e-07s duration=0.18163633299991488s
+     — per-trial log @ delta=0.05 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.055153499999505584s duration=0.23857383299946378s
+     trial 2: verdict=canary pte_structured=false sleep=0.055817541000578785s duration=0.24184895800135564s
+     trial 3: verdict=canary pte_structured=false sleep=0.055530499999804306s duration=0.24452754199955962s
+     trial 4: verdict=canary pte_structured=false sleep=0.0550205419986014s duration=0.24118629199983843s
+     trial 5: verdict=canary pte_structured=false sleep=0.055548291999002686s duration=0.24387745799867844s
+     trial 6: verdict=canary pte_structured=false sleep=0.05541375000029802s duration=0.24120387500079232s
+     — per-trial log @ delta=0.1 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.10525099999904342s duration=0.2938431250004214s
+     trial 2: verdict=canary pte_structured=false sleep=0.10506783399978303s duration=0.2934081250004965s
+     trial 3: verdict=canary pte_structured=false sleep=0.10556108300079359s duration=0.2972941250009171s
+     trial 4: verdict=canary pte_structured=false sleep=0.10502129200176569s duration=0.29965829200045846s
+     trial 5: verdict=canary pte_structured=false sleep=0.1051924589992268s duration=0.2982070840007509s
+     trial 6: verdict=canary pte_structured=false sleep=0.10513329199966392s duration=0.30273933299940836s
+     delta=0.0: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.05: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.1: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB
+  formation: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released churn=4x64 pressure=512MB | src-post: intact
+  formation totals: groom-observed 38/38; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  §4D wide readback: 0 structured page(s) total; peak 0/1 in one trial
+     §4D pages: canary=1 structured=0 other=0 of 1
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/182BFAE5-7A25-49A0-8618-F776D871DFCA/tmp/race_debug.log):
+     2026-11-11T17:28:59.610Z fireRead: getBytes ok len=16384
+     2026-11-11T17:28:59.610Z diag: lock begin
+     2026-11-11T17:28:59.611Z diag: lock ok
+     2026-11-11T17:28:59.612Z diag: base ok
+     2026-11-11T17:28:59.614Z diag: cmp ok state=intact
+     2026-11-11T17:28:59.615Z diag: unlock ok
+     2026-11-11T17:28:59.616Z fireRead: src-post intact
+     2026-11-11T17:28:59.616Z §4D pages: canary=1 structured=0 other=0 of 1
+     2026-11-11T17:28:59.619Z capture begin mode=maphold
+     2026-11-11T17:28:59.620Z capture done (prime blit ok)
+     2026-11-11T17:28:59.620Z freeGroom begin
+     2026-11-11T17:28:59.662Z maphold: volatile set kr=0 old=0
+     2026-11-11T17:28:59.790Z maphold: spray=512 pre=1536MB
+     2026-11-11T17:28:59.804Z freeGroom done: maphold volatile kr=0 old=0; maphold pre=1536MB (floor, no reclaim); maphold spray=512; maphold: pre released pressure=512MB
+     2026-11-11T17:28:59.910Z fireRead: blit2 begin
+     2026-11-11T17:28:59.913Z fireRead: blit2 ok
+     2026-11-11T17:28:59.914Z fireRead: getBytes ok len=16384
+     2026-11-11T17:28:59.914Z diag: lock begin
+     2026-11-11T17:28:59.916Z diag: lock ok
+     2026-11-11T17:28:59.916Z diag: base ok
+     2026-11-11T17:28:59.917Z diag: cmp ok state=intact
+     2026-11-11T17:28:59.917Z diag: unlock ok
+     2026-11-11T17:28:59.919Z fireRead: src-post intact
+     2026-11-11T17:28:59.921Z §4D pages: canary=1 structured=0 other=0 of 1
+  report json (8098 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":6,"iterations_per_round":3,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.2500004231696948e-06,"trial":1,"trial_duration":0.18490116700013459,"trial_in_round":0,"ts_capture":9113.1302459159997,"ts_fire":9113.3074166660008,"ts_groom":9113.3074154160004,"ts_readback":9113.3151470829998,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.2500004231696948e-06,"trial":2,"trial_duration":0.18495654199978162,"trial_in_round":1,"ts_capture":9113.3180730830009,"ts_fire":9113.4951070410007,"ts_groom":9113.4951057910002,"ts_readback":9113.5030296250006,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":9.5799987320788205e-07,"trial":3,"trial_duration":0.18261020799945982,"trial_in_round":2,"ts_capture":9113.5063978329999,"ts_fire":9113.6810810829993,"ts_groom":9113.6810801249994,"ts_readback":9113.6890080409994,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.8330010789213702e-06,"trial":4,"trial_duration":0.17964370799927565,"trial_in_round":0,"ts_capture":9113.6920133330004,"ts_fire":9113.8652287910008,"ts_groom":9113.8652269579998,"ts_readback":9113.8716570409997,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":3.2500011002412066e-06,"trial":5,"trial_duration":0.18174800000087998,"trial_in_round":1,"ts_capture":9113.8748084159997,"ts_fire":9114.0485842500002,"ts_groom":9114.0485809999991,"ts_readback":9114.0565564160006,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":9.5799987320788205e-07,"trial":6,"trial_duration":0.18163633299991488,"trial_in_round":2,"ts_capture":9114.0596427500004,"ts_fire":9114.2344712909999,"ts_groom":9114.234470333,"ts_readback":9114.2412790830003,"verdict":"canary"}],"delta=0.1":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10525099999904342,"trial":1,"trial_duration":0.29384312500042142,"trial_in_round":0,"ts_capture":9115.7143960409994,"ts_fire":9115.9969422499998,"ts_groom":9115.8916912500008,"ts_readback":9116.0082391659998,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10506783399978303,"trial":2,"trial_duration":0.29340812500049651,"trial_in_round":1,"ts_capture":9116.0121567499991,"ts_fire":9116.2944747500005,"ts_groom":9116.1894069160007,"ts_readback":9116.3055648749996,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10556108300079359,"trial":3,"trial_duration":0.29729412500091712,"trial_in_round":2,"ts_capture":9116.3089642909999,"ts_fire":9116.5976398330004,"ts_groom":9116.4920787499996,"ts_readback":9116.6062584160009,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10502129200176569,"trial":4,"trial_duration":0.29965829200045846,"trial_in_round":0,"ts_capture":9116.6093996660002,"ts_fire":9116.8981378330009,"ts_groom":9116.7931165409991,"ts_readback":9116.9090579580006,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.1051924589992268,"trial":5,"trial_duration":0.29820708400075091,"trial_in_round":1,"ts_capture":9116.9124884159992,"ts_fire":9117.1994387499999,"ts_groom":9117.0942462910007,"ts_readback":9117.2106954999999,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10513329199966392,"trial":6,"trial_duration":0.30273933299940836,"trial_in_round":2,"ts_capture":9117.2142093330003,"ts_fire":9117.5031229579999,"ts_groom":9117.3979896660003,"ts_readback":9117.5169486659997,"verdict":"canary"}],"delta=0.05":[{"content_class":"a702e62c0eb432e7","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055153499999505584,"trial":1,"trial_duration":0.23857383299946378,"trial_in_round":0,"ts_capture":9114.2444280830005,"ts_fire":9114.4733663749994,"ts_groom":9114.4182128749999,"ts_readback":9114.4830019159999,"verdict":"canary"},{"content_class":"52e398bd85f8dfa3","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055817541000578785,"trial":2,"trial_duration":0.24184895800135564,"trial_in_round":1,"ts_capture":9114.4861314579994,"ts_fire":9114.7171552910004,"ts_groom":9114.6613377499998,"ts_readback":9114.7279804160007,"verdict":"canary"},{"content_class":"3c57b48d2a246da5","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055530499999804306,"trial":3,"trial_duration":0.24452754199955962,"trial_in_round":2,"ts_capture":9114.7311024160008,"ts_fire":9114.9633637909992,"ts_groom":9114.9078332909994,"ts_readback":9114.9756299580004,"verdict":"canary"},{"content_class":"e0a4f54479aa7f9b","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055020541998601402,"trial":4,"trial_duration":0.24118629199983843,"trial_in_round":0,"ts_capture":9114.9788146659994,"ts_fire":9115.2102157499994,"ts_groom":9115.1551952080008,"ts_readback":9115.2200009579992,"verdict":"canary"},{"content_class":"4b8986ad742318ed","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055548291999002686,"trial":5,"trial_duration":0.24387745799867844,"trial_in_round":1,"ts_capture":9115.2230039580008,"ts_fire":9115.4543778749994,"ts_groom":9115.3988295830004,"ts_readback":9115.4668814159995,"verdict":"canary"},{"content_class":"b72962c194556985","content_len":16384,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055413750000298023,"trial":6,"trial_duration":0.24120387500079232,"trial_in_round":2,"ts_capture":9115.4699567499993,"ts_fire":9115.7019147499996,"ts_groom":9115.6465009999993,"ts_readback":9115.711160625,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 4.403s
+--- id (post-kern-write-arms: independent end-state uid check) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+(not root — stage C's kernel-write ucred patch has not landed)
+--- iosclirace secs=12 churn=2 storm=4 sel17=24 (CVE-2026-112477; closed DoS) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iosclirace: 2 churner(s), 4 stormer(s), 12s, sel17=24 insert storm
+  churn open/close cycles: 504  (IOServiceOpen errors 0)
+  racing double-close cycles: 0, successful closes: 0  (> churns ⇒ both closes took the same client)
+  sel17 async inserts: 0 calls, ok=0 dup=0 err=0
+    rc histogram: badArg(0xe00002c2)=0 notReady(0xe00002d8)=0 notOpen(0xe00002bc)=0 other=0
+  surface create+drop: 271559
+  lookups: 3639648  (misses 2155605)
+  survived: no panic. The race did not fire in this window;
+  it proves nothing either way, and is safe to repeat.
+--- iosclirace secs=8 churn=2 storm=2 double (112477 late-gate double close; closed DoS) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iosclirace: 2 churner(s), 2 stormer(s), 8s, double-close mode
+  churn open/close cycles: 90384  (IOServiceOpen errors 0)
+  racing double-close cycles: 90384, successful closes: 166037  (> churns ⇒ both closes took the same client)
+  surface create+drop: 42340
+  lookups: 2413694  (misses 2111604)
+  survived: no panic. The race did not fire in this window;
+  it proves nothing either way, and is safe to repeat.
+==== battery verdict 2026-11-11 11:29:20 ====
+battery_verdict — 15 section(s)
+  id                                                                                              INFO       [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+  uname                                                                                           INFO       [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+  portcount                                                                                       INFO       [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+  uid0 (stage-C/D, expected errNoKernelPrimitive)                                                 NO-VERDICT 
+  ipc1race 20 4 (CVE-2026-112507 request-table campaign)                                          NOTABLE    IPC entry-table grew (rescan window open)
+  ave ntl-exact (AVE NTL exact bridged-Int setter + CopyProperty readback; no panic-band value)   NO-VERDICT 
+  dnnotify 20 4 (CVE-2026-84495 H1 ipc_port_dnnotify request-table walk)                          NEGATIVE   survived=yes
+  iokmap 20 4 (CVE-2026-84495 H2 IOSKMapper::free teardown race)                                  NEGATIVE   survived=yes
+  112611 (CG Type-5 OOB write -> fake-page callback; verifier-FP fix in situ)                     NOTABLE    112611 CoreGraphics wrote our fake page (userspace OOB-write signal)
+  race 8 2 noCopyDrain 16 384 (4C/4D/4E designed DMA TOCTOU write path)                           NEGATIVE   §4E: no hits yet
+  race 6 2 pressureios (H2 IOSurface pressure purge + stale AGX read)                             NEGATIVE   §4E: no hits yet
+  race 6 2 maphold (H3 wired-surface reclaim + spray)                                             NEGATIVE   §4E: no hits yet
+  id (post-kern-write-arms: independent end-state uid check)                                      INFO       [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+  iosclirace secs=12 churn=2 storm=4 sel17=24 (CVE-2026-112477; closed DoS)                       NEGATIVE   survived: no panic
+  iosclirace secs=8 churn=2 storm=2 double (112477 late-gate double close; closed DoS)            NOTABLE    both closes took the same client
+summary: HIT=0 NOTABLE=3 NEGATIVE=6 INFO=4 ERROR=0 NO-VERDICT=2 missing=0
+verdict: no primitive marker; standing verdict stands

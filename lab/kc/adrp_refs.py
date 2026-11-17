@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kext_func_diff import get_section, kext_sections    # noqa: E402
 from funcstarts import decode as decode_funcstarts       # noqa: E402
+from arm64_sweep import disasm_all                       # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
@@ -46,7 +47,7 @@ def main(argv=None):
     _kn, _b, starts = decode_funcstarts(data, args.kext)
     sst = sorted(starts)
 
-    insns = list(MD.disasm(text, taddr))
+    insns = list(disasm_all(MD, text, taddr))
     print(f"kernel : {args.kernel}")
     print(f"kext   : {args.kext}   target {want:#x}   {len(insns)} insns")
 

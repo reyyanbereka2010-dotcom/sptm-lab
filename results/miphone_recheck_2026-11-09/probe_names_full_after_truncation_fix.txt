@@ -1,0 +1,5 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleUSB20XHCILightningPort      svc=0x790b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+  AppleT8101USB20XHCILightningPort svc=0x790b t0=0xe00002c7(Unsupported) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)

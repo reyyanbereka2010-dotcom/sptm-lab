@@ -1,0 +1,15 @@
+&@)(}
+/Library/Caches/com.apple.xbs/A267F2D6-68AA-452C-90D6-8AB892E8C8C5/TemporaryDirectory.v3r2fp/Binaries/AppleImage4_txm/install/Symbols/image4_TXM
+06{{
+<string>27.3</string>
+<string>27A225b</string>
+<string>iphoneos27.3.internal</string>
+@(#)VERSION:Code Signing Monitor Image4 Module Version 7.0.0: Thu Oct 22 22:26:58 PDT 2026; root:AppleImage4_txm-374~9016/libimage4_TXM/RELEASE_ARM64E
+@9?u
+A{9H
+Code Signing Monitor Image4 Module Version 7.0.0: Thu Oct 22 22:26:58 PDT 2026; root:AppleImage4_txm-374~9016/libimage4_TXM/RELEASE_ARM64E
+D9@z
+D9@z 
+Q1x(
+h&@)
+txm.iphoneos.release.TrustedExecutionMonitor_Guarded-217.60.2

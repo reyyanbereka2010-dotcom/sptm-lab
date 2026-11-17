@@ -35,7 +35,7 @@ script never overwrites an existing report).  Touches no device, runs no code.
 
 Usage:
     venv/bin/python lab/kc/mnem_census.py [kernel] [--json PATH]
-    /Users/USER/angr-lab/.venv/bin/python lab/kc/mnem_census.py [kernel]
+    python lab/kc/mnem_census.py [kernel]
 """
 import collections
 import json

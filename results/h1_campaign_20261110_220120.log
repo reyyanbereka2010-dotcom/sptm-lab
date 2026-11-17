@@ -1,0 +1,309 @@
+[22:01:20] H1 campaign: 4 rounds of dnnotify 75s x4 threads
+[22:01:20] log=/path/to/sptm-lab/results/h1_campaign_20261110_220120.log
+--- round 1 ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+dnnotify — H1 `_ipc_port_dnnotify` request-table walk race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00a215e24-0xfffffff00a215f18 (24A446)
+          (neighbouring 112507 band 0xfffffff00a21475c-0xfffffff00a21512c)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  run: TIMEOUT (75s cap)
+  owner: destroy-with-requests loops=2288289
+  cancel: ok=572272 fail=616424
+  register_ok=6864867
+  kern_return histogram (1188696 calls):
+    kr=0 count=572272
+    kr=0xf count=616424
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+[22:02:38] round 1: loops=2288289  running_total=2288289
+--- round 2 ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+dnnotify — H1 `_ipc_port_dnnotify` request-table walk race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00a215e24-0xfffffff00a215f18 (24A446)
+          (neighbouring 112507 band 0xfffffff00a21475c-0xfffffff00a21512c)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  run: TIMEOUT (75s cap)
+  owner: destroy-with-requests loops=2105737
+  cancel: ok=676510 fail=630494
+  register_ok=6317211
+  kern_return histogram (1307004 calls):
+    kr=0 count=676510
+    kr=0xf count=630494
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+[22:03:56] round 2: loops=2105737  running_total=4394026
+--- round 3 ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+dnnotify — H1 `_ipc_port_dnnotify` request-table walk race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00a215e24-0xfffffff00a215f18 (24A446)
+          (neighbouring 112507 band 0xfffffff00a21475c-0xfffffff00a21512c)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  run: TIMEOUT (75s cap)
+  owner: destroy-with-requests loops=2071502
+  cancel: ok=686587 fail=436790
+  register_ok=6214506
+  kern_return histogram (1123377 calls):
+    kr=0 count=686587
+    kr=0xf count=436790
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+[22:05:14] round 3: loops=2071502  running_total=6465528
+--- round 4 ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+dnnotify — H1 `_ipc_port_dnnotify` request-table walk race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00a215e24-0xfffffff00a215f18 (24A446)
+          (neighbouring 112507 band 0xfffffff00a21475c-0xfffffff00a21512c)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  run: TIMEOUT (75s cap)
+  owner: destroy-with-requests loops=2085719
+  cancel: ok=657678 fail=531048
+  register_ok=6257157
+  kern_return histogram (1188726 calls):
+    kr=0 count=657678
+    kr=0xf count=531048
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+[22:06:32] round 4: loops=2085719  running_total=8551247
+[22:06:32] rounds complete; H1 cycles this campaign=8551247
+[22:06:32] --- H2 iokmap 5s x2 (expected inert) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iokmap — H2 `IOSKMapper::free` teardown race (CVE-2026-84495)
+  oracle: panic PC static 0xfffffff00aa064c4-0xfffffff00aa065fc (24A446)
+  a clean run means NOT hit; a hit is a panic/reboot, not a userspace kr
+  IOSurfaceRoot connections=4 types 0..15
+  run: TIMEOUT (5s cap)
+  map ok=0 fail=201612 head_reachable=0
+  unmap=0  connection_closes=92358 reopen_fail=0
+  survived=yes  (no kernel abort observed this run)
+  hit check: on reboot run `python3 lab/classify_84495_crash.py`
+[22:06:40] --- pull panics via idevicecrashreport ---
+Copy: /SportsWidget-2026-11-10-053646.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-08-120507.ips
+Copy: /audiomxd-2026-11-10-053124.ips
+Copy: /audiomxd-2026-11-10-053118.ips
+Copy: /SiriSearchFeedback-2026-11-08-154606.ips
+Copy: /VTDraw-2026-11-07-231429.ips
+Copy: /WidgetExtension-2026-11-10-072408.ips
+Copy: /audiomxd-2026-11-10-053050.ips
+Copy: /biomesyncd.diskwrites_resource-2026-11-09-124701.ips
+Copy: /audiomxd-2026-11-10-053044.ips
+Copy: /Analytics-2026-11-08-180009.ips.ca
+Copy: /JetsamEvent-2026-11-09-172954.ips
+Copy: /VTDraw.cpu_resource-2026-11-08-122155.ips
+Copy: /audiomxd-2026-11-10-053247.ips
+Copy: /mediaplaybackd-2026-11-08-200535.ips
+Copy: /SFA-sos.json-2026-11-08-125914.000.ips
+Copy: /SFA-CloudServices.json-2026-11-08-125907.ips
+Copy: /SiriSearchFeedback-2026-11-09-035336.ips
+Copy: /VTDraw-2026-11-09-174843.ips
+Copy: /ResetCounter-2026-11-10-072335.ips
+Copy: /ResetCounter-2026-11-09-222757.ips
+Copy: /SiriSearchFeedback-2026-11-08-052710.ips
+Copy: /proactive_event_tracker-com_apple_Trial-com_apple_triald-2026-11-09-214714.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-08-001253.ips
+Copy: /VTDraw-2026-11-08-001901.ips
+Copy: /SportsWidget-2026-11-08-145926.ips
+Copy: /ExcResource_VTDraw-2026-11-07-231214.ips
+Copy: /IntentsExtension-2026-11-08-132833.ips
+Copy: /ResetCounter-2026-11-08-150302.ips
+Copy: /WiFiConnectionQuality-2026-11-08-195719.ips
+Copy: /VTDraw-2026-11-08-025732.ips
+Copy: /SiriSearchFeedback-2026-11-09-171003.ips
+Copy: /Bench27-2026-11-08-083434.ips
+Copy: /Bench27-2026-11-08-083420.ips
+Copy: /SiriSearchFeedback-2026-11-09-160052.ips
+Copy: /audiomxd-2026-11-10-053056.ips
+Copy: /VTDraw-2026-11-09-155733.ips
+Copy: /SFA-networking.json-2026-11-08-220408.ips
+Copy: /SiriSearchFeedback-2026-11-08-110902.ips
+Copy: /VTDraw-2026-11-08-030104.ips
+Copy: /SiriSearchFeedback-2026-11-08-150329.ips
+Copy: /ExcResource_VTDraw-2026-11-07-231403.ips
+Copy: /VTDraw-2026-11-08-065311.ips
+Copy: /ResetCounter-2026-11-07-185820.ips
+Copy: /JetsamEvent-2026-11-10-095249.ips
+Copy: /VTDraw.cpu_resource-2026-11-08-230843.ips
+Copy: /Bench27-2026-11-07-224137.ips
+Copy: /VTDraw-2026-11-08-234051.ips
+Copy: /SFA-ckks.json-2026-11-09-113636.ips
+Copy: /VTDraw-2026-11-08-185145.ips
+Copy: /SiriSearchFeedback-2026-11-09-113733.ips
+Copy: /proactive_event_tracker-com_apple_Trial-com_apple_triald-2026-11-08-221920.ips
+Copy: /SFA-sos.json-2026-11-08-220409.000.ips
+Copy: /audiomxd-2026-11-10-053134.ips
+Copy: /nsurlsessiond.diskwrites_resource-2026-11-10-092145.ips
+Copy: /SiriSearchFeedback-2026-11-09-170436.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-10-002544.ips
+Copy: /JetsamEvent-2026-11-10-095830.ips
+Copy: /VTDraw-2026-11-09-134801.ips
+Copy: /JetsamEvent-2026-11-10-094051.ips
+Copy: /audiomxd-2026-11-10-053033.ips
+Copy: /SFA-CloudServices.json-2026-11-08-005901.ips
+Copy: /ResetCounter-2026-11-08-180157.ips
+Copy: /SFA-networking.json-2026-11-08-005901.000.ips
+Copy: /DiagnosticLogs/Search/spotlight_heartbeat_last.plist
+Copy: /AVETemporalPoC.cpu_resource-2026-11-08-073237.ips
+Copy: /JetsamEvent-2026-11-09-173546.ips
+Copy: /WidgetExtension-2026-11-08-150312.ips
+Copy: /biomesyncd.diskwrites_resource-2026-11-10-055956.ips
+Copy: /SiriSearchFeedback-2026-11-10-072150.ips
+Copy: /VehicleConnection_NOT_A_CRASH-2026-11-10-094808.ips
+Copy: /VTDraw-2026-11-08-011754.ips
+Copy: /SFA-pcs.json-2026-11-08-125915.ips
+Copy: /audiomxd-2026-11-10-053145.ips
+Copy: /audiomxd-2026-11-10-053151.ips
+Copy: /VTDraw-2026-11-08-184831.ips
+Copy: /PerfPowerServices.diskwrites_resource-2026-11-08-071820.ips
+Copy: /QuickLookUIExtension-2026-11-08-065258.ips
+Copy: /SiriSearchFeedback-2026-11-08-084720.ips
+Copy: /JetsamEvent-2026-11-08-084600.ips
+Copy: /forceReset-full-2026-11-10-075333.0002.ips
+Copy: /SiriSearchFeedback-2026-11-09-222906.ips
+Copy: /SiriSearchFeedback-2026-11-08-154606.000.ips
+Copy: /SiriSearchFeedback-2026-11-09-173500.ips
+Copy: /SportsWidget-2026-11-07-204522.ips
+Copy: /QuickLookUIExtension-2026-11-08-065259.ips
+Copy: /JetsamEvent-2026-11-10-100233.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-09-121759.ips
+Copy: /SFA-local.json-2026-11-09-113637.000.ips
+Copy: /JetsamEvent-2026-11-08-113145.ips
+Copy: /audiomxd-2026-11-10-053140.ips
+Copy: /SiriSearchFeedback-2026-11-09-225113.ips
+Copy: /VTDraw-2026-11-09-174603.ips
+Copy: /ResetCounter-2026-11-10-075401.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-10-121039.ips
+Copy: /audiomxd-2026-11-10-053156.ips
+Copy: /Deen-2026-11-08-150254.ips
+Copy: /mediaplaybackd-2026-11-09-070317.ips
+Copy: /VehicleConnection_NOT_A_CRASH-2026-11-10-093740.ips
+Copy: /SiriSearchFeedback-2026-11-08-071557.ips
+Copy: /SiriSearchFeedback-2026-11-08-075725.ips
+Copy: /audiomxd-2026-11-10-053022.ips
+Copy: /SiriSearchFeedback-2026-11-08-130720.ips
+Copy: /VTDraw.cpu_resource-2026-11-10-160036.ips
+Copy: /SiriSearchFeedback-2026-11-10-053012.ips
+Copy: /VehicleConnection_NOT_A_CRASH-2026-11-10-095442.ips
+Copy: /SFA-sos.json-2026-11-08-005903.000.ips
+Copy: /SportsWidget-2026-11-10-103002.ips
+Copy: /SFA-ckks.json-2026-11-08-005903.ips
+Copy: /JetsamEvent-2026-11-10-094851.ips
+Copy: /SFA-local.json-2026-11-08-220409.0003.ips
+Copy: /VTDraw-2026-11-07-231537.ips
+Copy: /log-power-2026-11-09-113905.session
+Copy: /audiomxd-2026-11-10-053006.ips
+Copy: /log-power-2026-11-10-152417.session
+Copy: /SportsWidget-2026-11-10-102933.ips
+Copy: /VTDraw-2026-11-09-175114.ips
+Copy: /SFA-local.json-2026-11-08-005903.0003.ips
+Copy: /log-power-2026-11-09-151616.session
+Copy: /SiriSearchFeedback-2026-11-08-194105.ips
+Copy: /VehicleConnection_NOT_A_CRASH-2026-11-10-073308.ips
+Copy: /SiriSearchFeedback-2026-11-07-190314.ips
+Copy: /VTDraw-2026-11-09-175116.ips
+Copy: /SiriSearchFeedback-2026-11-10-075150.ips
+Copy: /VTDraw.cpu_resource-2026-11-08-023021.ips
+Copy: /audiomxd-2026-11-10-053207.ips
+Copy: /audiomxd-2026-11-10-053213.ips
+Copy: /JetsamEvent-2026-11-10-111723.ips
+Copy: /SFA-pcs.json-2026-11-09-113637.ips
+Copy: /audiomxd-2026-11-10-053011.ips
+Copy: /SiriSearchFeedback-2026-11-08-113849.ips
+Copy: /audiomxd-2026-11-10-053039.ips
+Copy: /ResetCounter-2026-11-08-200530.ips
+Copy: /Preferences-2026-11-10-095332.ips
+Copy: /YouTube.diskwrites_resource-2026-11-09-074529.ips
+Copy: /ResetCounter-2026-11-10-100047.ips
+Copy: /Analytics-2026-11-09-180008.000.ips.ca
+Copy: /Retired/Analytics-2026-11-10-011253...session.ips.ca
+Copy: /Retired/Analytics-2026-11-08-022750...session.ips.ca
+Copy: /Retired/VTDraw-2026-11-08-115745.ips
+Copy: /Retired/VTDraw-2026-11-08-115021.ips
+Copy: /Retired/Analytics-2026-11-08-192737...session.ips.ca
+Copy: /Retired/Analytics-2026-11-08-105757...session.ips.ca
+Copy: /Retired/Analytics-2026-11-08-234154...session.ips.ca
+Copy: /Retired/panic-full-2026-11-08-150227.0002.ips
+Copy: /Retired/AVETemporalPoC-2026-11-08-200338.ips
+Copy: /Retired/Analytics-2026-11-07-221211...session.ips.ca
+Copy: /Retired/Analytics-2026-11-09-171017...session.ips.ca
+Copy: /Retired/Analytics-Census-2026-11-08-180020.ips.ca
+Copy: /Retired/panic-full-2026-11-07-185735.0002.ips
+Copy: /Retired/panic-full-2026-11-08-084055.0002.ips
+Copy: /Retired/Analytics-2026-11-10-011308...session.ips.ca
+Copy: /Retired/Analytics-2026-11-09-180008.ips.ca
+Copy: /Retired/Analytics-2026-11-08-151813...session.ips.ca
+Copy: /Retired/Analytics-2026-11-09-174406...session.ips.ca
+Copy: /Retired/VTDraw-2026-11-08-115415.ips
+Copy: /Retired/Analytics-2026-11-08-180008.ips.ca
+Copy: /Retired/panic-full-2026-11-08-200455.0002.ips
+Copy: /Retired/Analytics-2026-11-09-214712...session.ips.ca
+Copy: /VTDraw-2026-11-09-175113.ips
+Copy: /audiomxd-2026-11-10-053202.ips
+Copy: /SFA-CloudServices.json-2026-11-09-213015.ips
+Copy: /audiomxd-2026-11-10-053028.ips
+Copy: /JetsamEvent-2026-11-09-172910.ips
+Copy: /VTDraw-2026-11-09-121755.ips
+Copy: /VTDraw-2026-11-09-175112.ips
+Copy: /dtfileserviced-2026-11-08-001935.ips
+Copy: /SFA-pcs.json-2026-11-08-220409.0002.ips
+Copy: /ResetCounter-2026-11-08-084116.ips
+Copy: /audiomxd-2026-11-10-053017.ips
+Copy: /audiomxd-2026-11-10-053003.ips
+Copy: /dtfileserviced-2026-11-08-191855.ips
+Copy: /VTDraw-2026-11-09-175111.ips
+Copy: /SFA-pcs.json-2026-11-08-005903.0002.ips
+Copy: /SFA-local.json-2026-11-08-125915.000.ips
+Copy: /VTDraw-2026-11-07-220600.ips
+Copy: /VTDraw-2026-11-09-204327.ips
+Copy: /Bench27-2026-11-08-071518.ips
+Copy: /JetsamEvent-2026-11-10-102844.ips
+Copy: /Bench27-2026-11-08-083407.ips
+Copy: /JetsamEvent-2026-11-10-102918.ips
+Copy: /SFA-networking.json-2026-11-08-125909.ips
+Copy: /JetsamEvent-2026-11-10-095126.ips
+Copy: /Analytics-2026-11-08-180020.000.ips.ca
+Copy: /ResetCounter-2026-11-09-223118.ips
+Copy: /Bench27-2026-11-08-071519.ips
+Copy: /SiriSearchFeedback-2026-11-08-134313.ips
+Copy: /QuickLookUIExtension-2026-11-08-065258.000.ips
+Copy: /VTDraw-2026-11-09-175203.ips
+Copy: /audiomxd-2026-11-10-053112.ips
+Copy: /Bench27-2026-11-07-224058.ips
+Copy: /QuickLookUIExtension-2026-11-08-065258.0002.ips
+Copy: /VTDraw-2026-11-08-184916.ips
+Copy: /xp_amp_app_usage_dnu-2026-11-09-000316.ips
+Copy: /JetsamEvent-2026-11-07-204505.ips
+Copy: /JetsamEvent-2026-11-09-222652.ips
+Copy: /Bench27-2026-11-08-083407.000.ips
+Copy: /SFA-ckks.json-2026-11-08-220409.ips
+Copy: /SFA-networking.json-2026-11-09-113635.000.ips
+Copy: /QuickLookUIExtension-2026-11-08-065258.0003.ips
+Copy: /Bench27-2026-11-08-083405.ips
+Copy: /SiriSearchFeedback-2026-11-08-212409.ips
+Copy: /audiomxd-2026-11-10-053107.ips
+Copy: /SFA-sos.json-2026-11-09-113636.000.ips
+Copy: /forceReset-full-2026-11-10-100031.0002.ips
+Copy: /JetsamEvent-2026-11-09-222904.ips
+Copy: /VTDraw-2026-11-09-121643.ips
+Copy: /SFA-CloudServices.json-2026-11-08-220407.ips
+Copy: /VTDraw-2026-11-09-203248.ips
+Copy: /ExcUserFault_SpringBoard-2026-11-09-173711.ips
+Copy: /JetsamEvent-2026-11-10-095915.ips
+Copy: /JetsamEvent-2026-11-10-100259.ips
+Copy: /VTDraw-2026-11-09-174441.ips
+Copy: /Bench27-2026-11-08-071537.ips
+Copy: /audiomxd-2026-11-10-053128.ips
+Copy: /JetsamEvent-2026-11-07-185847.ips
+Copy: /ExcUserFault_SpringBoard-2026-11-09-173711.000.ips
+Copy: /WiFiConnectionQuality-2026-11-10-093520.ips
+Copy: /SFA-ckks.json-2026-11-08-125914.ips
+Copy: /JetsamEvent-2026-11-10-095334.ips
+Copy: /JetsamEvent-2026-11-10-094942.ips
+Copy: /VTDraw-2026-11-07-231626.ips
+Copy: /proactive_event_tracker-com_apple_Trial-com_apple_triald-2026-11-07-221545.ips
+Copy: /SFA-CloudServices.json-2026-11-09-113635.ips
+Copy: /ResetCounter-2026-11-09-163026.ips
+Copy: /audiomxd-2026-11-10-053101.ips
+Done.
+[22:06:52] summary: results/h1_campaign_summary_20261110_220120.md
+[22:06:52] === final alive ===
+[22:06:52] app up

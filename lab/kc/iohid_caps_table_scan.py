@@ -11,12 +11,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 from capstone import CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN, Cs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 from kext_func_diff import get_section, kext_sections  # noqa: E402
 import funcstarts  # noqa: E402
 
@@ -49,7 +52,7 @@ def scan_kernel(path: Path) -> dict:
         nxt = starts[i + 1] if i + 1 < len(starts) else text_va + len(text)
         off = fn_va - text_va
         blob = text[off : nxt - text_va]
-        insns = list(md.disasm(blob, fn_va))
+        insns = list(disasm_all(md, blob, fn_va))
         body = " ".join(f"{x.mnemonic} {x.op_str}" for x in insns)
         has_smull14 = "smull" in body and "#0x14" in body
         has_add8 = "add" in body and "#8" in body

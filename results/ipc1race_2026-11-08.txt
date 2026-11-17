@@ -1,0 +1,28 @@
+IPC1 request-table grow race — 24A446 on-device run [O]
+Date: 2026-11-08
+Target: iPhone14,6 / iOS 27.0.1 / build 24A446
+Command: ipc1race 60 8
+
+Static target:
+  A446 ipc_port_request_cancel: 0xfffffff00a215050
+  A446 ipc_port_request_alloc:   0xfffffff00a21475c
+  Fixed-build oracle: brk descriptors in the corresponding B119 paths
+
+Observed:
+  seeded live pool=64
+  table_size=341 in_use=265 headroom=76 -> start burst=204
+  run: TIMEOUT (60s cap, workers stopped)
+  entry-table grows completed=9 rounds=4680 final_size=4778
+  alloc: ok=25270100 fail=0
+  notify: register_ok=2289483 cancel_ok=2239720
+  sparm: arm_rounds=48788 {0x10000004:48788}
+  kern_return histogram: kr=0 count=2338271; kr=0xf count=1453
+  survived=yes; no kernel abort observed
+
+Post-run identity:
+  uid=501(mobile) euid=501(mobile) gid=501(mobile)
+
+Verdict [O]: The producer race did not reach an observable A446 panic or
+unchecked request-table store in this 60-second run. The app remained uid 501.
+This is a stronger negative reachability result for the existing IPC lead, not
+a kernel-write or uid-0 result.

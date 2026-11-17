@@ -1,0 +1,27 @@
+# SPBY deploy + chain run 2026-11-04 [O]
+
+## Done
+- Signed build + devicectl install → com.sptm-lab.SPBYHelper2 (VTDraw)
+- Launch: `devicectl … launch … -- -startHelper`
+- New builtins live on device: `chain`, `lpheic`, `decmpfs leak-summary`
+- `chain quick-noheic` full transcript: results/chain_linked_2026-11-04_postinstall.txt
+  - S2b: chunked-produce0-one 131072B read, kernel-class qwords in journal
+  - qltest: 0 new QuickLookUIExtension crashes (this run; hold 4s)
+  - fdleak: MediaLibrary.sqlitedb 839680B sha256=8dd51a53… (unchanged)
+- `lpheic trigger_112621.heic`: SSH session dropped (app crash or LP fault) [O]
+
+## Fix shipped same session
+- `chain` now streams sections (buffered return used to lose all output when lpheic crashed)
+- `chain quick-noheic` for automation; `lab/chain_run.py --app-chain` uses it + separate lpheic
+- `lab/install_spby.sh` — build/install/launch one script
+
+## Blocked now
+- Phone LOCKED after terminate: devicectl launch refused. Unlock MiPhone, then:
+    ./lab/install_spby.sh
+  or open SPBY Helper manually (SSH starts in Agent.init even without Campaign “Start”).
+
+## What we need next (priority)
+1. **Kernel write (S5)** — stage C ucred patch / SPTM §4E; nothing in the CVE chain closes this.
+2. **112611 weaponization** — in-process `shading` / `pdfdraw` path (QL oracle showed 0 this run; prior run had 5 extension crashes).
+3. **Stage C on device** — `python3 sptm_jb.py --app-host … --stage C` then `jpeg` / `jrace` (ent patches + direct JPEG DMA).
+4. **112621** — treat lpheic crash as signal; pull `.ips` via fdleak/CrashReporter after unlock + rerun.

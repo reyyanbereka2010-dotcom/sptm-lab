@@ -1,0 +1,22 @@
+up: 192.0.2.50:2224
+host=192.0.2.50 minutes=480
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipclong stop ok (was_running=false)
+ipclong status running=false
+  round=0 last_kr=0/0
+  keepalive=false
+  log=/var/mobile/Containers/Data/Application/1DC3D5B2-D0B5-4C74-870E-C5B7351E2F94/Documents/ipclong.log
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipclong — async Site-2 campaign (lock screen: enable Background Audio)
+  duration_min=480 ops_per_round=40000 threads=6
+  log=/var/mobile/Containers/Data/Application/1DC3D5B2-D0B5-4C74-870E-C5B7351E2F94/Documents/ipclong.log
+  SSH can disconnect; tail log via: ipclong tail
+  stop: ipclong stop
+  started=yes
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipclong status running=true
+  started=1793845995.273165
+  ends=1793874795.273165 remaining_s=28799
+  round=1 last_kr=0/0
+  keepalive=true
+  log=/var/mobile/Containers/Data/Application/1DC3D5B2-D0B5-4C74-870E-C5B7351E2F94/Documents/ipclong.log

@@ -22,13 +22,18 @@ import json
 import re
 import sys
 
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
-sys.path.insert(0, "/path/to/sptm-lab/lab")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, _HERE)
+sys.path.insert(0, os.path.join(_REPO, 'lab'))
 import capstone
 import funcstarts
+import isa_mnem
 import kernel_func_match as KFM
+from arm64_sweep import disasm_all  # noqa: E402
 
-HERE = "/path/to/sptm-lab/lab/kc"
+HERE = _HERE
 A_PATH = HERE + "/kernel-24A446.decompressed"
 B_PATH = HERE + "/kernel-24B119.decompressed"
 
@@ -73,7 +78,7 @@ class Img:
     def dis(self, st):
         i = bisect.bisect_left(self.starts, st)
         end = self.starts[i + 1] if i + 1 < len(self.starts) else st + 0x400
-        return list(MD.disasm(self.text[st - self.vm:end - self.vm], st))
+        return list(disasm_all(MD, self.text[st - self.vm:end - self.vm], st))
 
     def key(self, st):
         if st not in self.mkey:
@@ -167,7 +172,7 @@ def shapes(IA, IB, a, b, band=600):
             if IDXSTORE.match(f"{x.mnemonic} {x.op_str}"):
                 idx.append((x.address, f"{x.mnemonic} {x.op_str}"))
         g = [i for i, x in enumerate(blk) if GUARD.match(x.mnemonic)]
-        s = [i for i, x in enumerate(blk) if STORE.match(x.mnemonic)]
+        s = [i for i, x in enumerate(blk) if isa_mnem.is_store(x.mnemonic)]
         for gi in g:
             nsi = [si for si in s if gi < si <= gi + 5]
             if nsi:

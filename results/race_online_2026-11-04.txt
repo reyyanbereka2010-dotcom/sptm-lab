@@ -1,0 +1,84 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 4, rounds 2, mode noCopy)
+  trace file: /private/var/mobile/Containers/Data/Application/E9B00530-A6B9-4CCF-93D8-BA546BAAEEC9/tmp/race_debug.log
+  ⚠️ noCopy = the §4B munmap arm: freeGroom() munmaps the pages
+     backing the bytesNoCopy buffer (the release the arm always
+     intended — MADV_DONTNEED was a silent no-op that released
+     nothing [O madvprobe 2026-10-28]), then the GPU fires through
+     the surviving dart-sgx mapping. The CPU post-fire diagnostic of
+     src is skipped by construction (its pages are gone).
+  noCopy settings: 16 candidate frame(s), churnSprays=512
+  fire path: metal-blit-agx — preflight OK (formation noCopy)
+  🧠 exploit core: 4 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[1]: src-post: released(unmapped)
+     formation[2]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[3]: src-post: released(unmapped)
+     formation[4]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[5]: src-post: released(unmapped)
+     formation[6]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[7]: src-post: released(unmapped)
+     formation[8]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[9]: src-post: released(unmapped)
+     formation[10]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[11]: src-post: released(unmapped)
+     formation[12]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[13]: src-post: released(unmapped)
+     formation[14]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[15]: src-post: released(unmapped)
+     formation: +10 more entries (full trace /private/var/mobile/Containers/Data/Application/E9B00530-A6B9-4CCF-93D8-BA546BAAEEC9/tmp/race_debug.log)
+     formation totals: groom 26, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (4 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=5.420006345957518e-07s duration=0.04523270800564205s
+     trial 2: verdict=canary pte_structured=false sleep=2.079978003166616e-07s duration=0.04435083299904363s
+     trial 3: verdict=canary pte_structured=false sleep=1.66997779160738e-07s duration=0.044498167000710964s
+     trial 4: verdict=canary pte_structured=false sleep=2.0899460650980473e-07s duration=0.04542170899367193s
+     — per-trial log @ delta=0.05 (4 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.05516545799764572s duration=0.09966237500339048s
+     trial 2: verdict=canary pte_structured=false sleep=0.055245791998459026s duration=0.10244325000530807s
+     trial 3: verdict=canary pte_structured=false sleep=0.05526000000099884s duration=0.10248654099996202s
+     trial 4: verdict=canary pte_structured=false sleep=0.05865225000161445s duration=0.10760566699900664s
+     — per-trial log @ delta=0.1 (4 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.10501458300132072s duration=0.15185495799960336s
+     trial 2: verdict=canary pte_structured=false sleep=0.10511099999712314s duration=0.15265199999703327s
+     trial 3: verdict=canary pte_structured=false sleep=0.10503712500212714s duration=0.15262649999931455s
+     trial 4: verdict=canary pte_structured=false sleep=0.10504650000075344s duration=0.15296154099632986s
+     delta=0.0: hits=0/4 verdicts(canary=4 fault=0 pte=0)
+     delta=0.05: hits=0/4 verdicts(canary=4 fault=0 pte=0)
+     delta=0.1: hits=0/4 verdicts(canary=4 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+  formation: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | src-post: released(unmapped)
+  formation totals: groom-observed 26/26; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/E9B00530-A6B9-4CCF-93D8-BA546BAAEEC9/tmp/race_debug.log):
+     2026-11-04T16:17:14.735Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T16:17:14.736Z noCopy: spray=512 ptZone=8MB
+     2026-11-04T16:17:14.773Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T16:17:14.879Z fireRead: blit2 begin
+     2026-11-04T16:17:14.882Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T16:17:14.883Z fireRead: blit2 ok
+     2026-11-04T16:17:14.883Z fireRead: getBytes ok len=262144
+     2026-11-04T16:17:14.885Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T16:17:14.886Z fireRead: src-post released(unmapped)
+     2026-11-04T16:17:14.887Z §4D pages: canary=16 structured=0 other=0 of 16
+     2026-11-04T16:17:14.891Z capture begin mode=noCopy
+     2026-11-04T16:17:14.893Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T16:17:14.893Z capture done (prime blit ok)
+     2026-11-04T16:17:14.893Z freeGroom begin
+     2026-11-04T16:17:14.894Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T16:17:14.895Z noCopy: spray=512 ptZone=8MB
+     2026-11-04T16:17:14.931Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=512 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T16:17:15.037Z fireRead: blit2 begin
+     2026-11-04T16:17:15.039Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T16:17:15.040Z fireRead: blit2 ok
+     2026-11-04T16:17:15.042Z fireRead: getBytes ok len=262144
+     2026-11-04T16:17:15.043Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T16:17:15.043Z fireRead: src-post released(unmapped)
+     2026-11-04T16:17:15.046Z §4D pages: canary=16 structured=0 other=0 of 16
+  report json (5913 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":4,"iterations_per_round":2,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":4,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":4,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":4,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":4,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":4,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":4,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":5.4200063459575176e-07,"trial":1,"trial_duration":0.045232708005642053,"trial_in_round":0,"ts_capture":48099.052069874997,"ts_fire":48099.091469332998,"ts_groom":48099.091468790997,"ts_readback":48099.097302583003,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":2.079978003166616e-07,"trial":2,"trial_duration":0.044350832999043632,"trial_in_round":1,"ts_capture":48099.103980624997,"ts_fire":48099.141381415997,"ts_groom":48099.141381207999,"ts_readback":48099.148331457996,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.6699777916073799e-07,"trial":3,"trial_duration":0.044498167000710964,"trial_in_round":0,"ts_capture":48099.154445790999,"ts_fire":48099.192353124999,"ts_groom":48099.192352958002,"ts_readback":48099.198943957999,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":2.0899460650980473e-07,"trial":4,"trial_duration":0.045421708993671928,"trial_in_round":1,"ts_capture":48099.205307916003,"ts_fire":48099.244112624998,"ts_groom":48099.244112416003,"ts_readback":48099.250729624997,"verdict":"canary"}],"delta=0.1":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10501458300132072,"trial":1,"trial_duration":0.15185495799960336,"trial_in_round":0,"ts_capture":48099.694410999997,"ts_fire":48099.837388416003,"ts_groom":48099.732373833001,"ts_readback":48099.846265957996,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10511099999712314,"trial":2,"trial_duration":0.15265199999703327,"trial_in_round":1,"ts_capture":48099.852551958,"ts_fire":48099.996262957997,"ts_groom":48099.891151958,"ts_readback":48100.005203957997,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10503712500212714,"trial":3,"trial_duration":0.15262649999931455,"trial_in_round":0,"ts_capture":48100.011657707997,"ts_fire":48100.155339249999,"ts_groom":48100.050302124997,"ts_readback":48100.164284207996,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10504650000075344,"trial":4,"trial_duration":0.15296154099632986,"trial_in_round":1,"ts_capture":48100.170608375003,"ts_fire":48100.313473875001,"ts_groom":48100.208427375001,"ts_readback":48100.323569916,"verdict":"canary"}],"delta=0.05":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055165457997645717,"trial":1,"trial_duration":0.09966237500339048,"trial_in_round":0,"ts_capture":48099.256910249998,"ts_fire":48099.350388915998,"ts_groom":48099.295223458001,"ts_readback":48099.356572625002,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055245791998459026,"trial":2,"trial_duration":0.10244325000530807,"trial_in_round":1,"ts_capture":48099.362936874997,"ts_fire":48099.456730958002,"ts_groom":48099.401485166003,"ts_readback":48099.465380125002,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055260000000998843,"trial":3,"trial_duration":0.10248654099996202,"trial_in_round":0,"ts_capture":48099.471687124998,"ts_fire":48099.564766875003,"ts_groom":48099.509506875002,"ts_readback":48099.574173665998,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.058652250001614448,"trial":4,"trial_duration":0.10760566699900664,"trial_in_round":1,"ts_capture":48099.580341207999,"ts_fire":48099.677640250004,"ts_groom":48099.618988000002,"ts_readback":48099.687946874998,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 1.285s

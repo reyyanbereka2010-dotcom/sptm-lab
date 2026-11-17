@@ -1,0 +1,46 @@
+## IntelligenceFlowAppIntentsPreviewToolSupport
+
+> `/System/Library/PrivateFrameworks/IntelligenceFlowAppIntentsPreviewToolSupport.framework/IntelligenceFlowAppIntentsPreviewToolSupport`
+
+```diff
+
+-3610.18.2.501.3
+-  __TEXT.__text: 0x7810
+-  __TEXT.__const: 0x36c
+-  __TEXT.__swift5_typeref: 0x1ee
++3605.22.501.13.0
++  __TEXT.__text: 0x777c
++  __TEXT.__const: 0x35c
++  __TEXT.__swift5_typeref: 0x1e6
+   __TEXT.__swift5_capture: 0x70
+   __TEXT.__oslogstring: 0xa
+   __TEXT.__constg_swiftt: 0x90
+
+   __DATA_CONST.__objc_imageinfo: 0x8
+   __DATA_CONST.__got: 0x0
+   __AUTH_CONST.__const: 0x270
+-  __AUTH_CONST.__auth_got: 0x628
+-  __AUTH_CONST.__auth_ptr: 0x168
++  __AUTH_CONST.__auth_got: 0x618
++  __AUTH_CONST.__auth_ptr: 0x160
+   __AUTH.__data: 0x90
+-  __DATA.__data: 0x130
++  __DATA.__data: 0x128
+   __DATA.__bss: 0x100
+   - /System/Library/Frameworks/Foundation.framework/Foundation
+   - /System/Library/PrivateFrameworks/IntelligenceFlow.framework/IntelligenceFlow
+
+   - /usr/lib/swift/libswift_Concurrency.dylib
+   - /usr/lib/swift/libswiftos.dylib
+   - /usr/lib/swift/libswiftsimd.dylib
+-  Functions: 159
+-  Symbols:   95
++  Functions: 158
++  Symbols:   94
+   CStrings:  4
+ 
+Symbols:
++ _swift_retain_x28
+- _swift_release_x23
+- _swift_retain_x23
+```

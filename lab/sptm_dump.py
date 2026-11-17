@@ -3,7 +3,13 @@
 import struct
 import sys
 
+import os
+import sys
+
 import capstone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arm64_sweep import disasm_all  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = True
@@ -39,7 +45,7 @@ def main():
     if off is None:
         print(f"{va:#x}: outside all file-backed segments")
         return 1
-    for ins in MD.disasm(buf[off:off + ln], va):
+    for ins in disasm_all(MD, buf[off:off + ln], va):
         print(f"{ins.address:#012x}: {ins.mnemonic:<9}{ins.op_str}")
     return 0
 

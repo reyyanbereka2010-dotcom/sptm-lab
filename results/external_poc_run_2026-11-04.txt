@@ -1,0 +1,218 @@
+# external PoC run 2026-11-04
+up: 127.0.0.1:2224
+== push crash_shading_type5.pdf ==
+pushed 1904 bytes -> crash_shading_type5.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+== push control_shading_type5.pdf ==
+pushed 823 bytes -> control_shading_type5.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+== push oracle_cmap_csr128.pdf ==
+pushed 1858 bytes -> oracle_cmap_csr128.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+== push control_cmap.pdf ==
+pushed 1384 bytes -> control_cmap.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+== push trigger_112621.heic ==
+pushed 807 bytes -> trigger_112621.heic (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+== qltest shading oracle: qltest crash_shading_type5.pdf control_shading_type5.pdf ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+qltest: 2 file(s), hold 4s
+  crash_shading_type5.pdf new-crashes 5  crashed: QuickLookUIExtension-2026-11
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+  control_shading_type5.pdf new-crashes 0
+rc=0
+== qltest cmap oracle: qltest oracle_cmap_csr128.pdf control_cmap.pdf ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+qltest: 2 file(s), hold 4s
+  oracle_cmap_csr128.pdf new-crashes 0
+  control_cmap.pdf new-crashes 0
+rc=0
+== qltest HEIC (112621) — may crash in-app if LP in-process: qltest trigger_112621.heic ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+qltest: 1 file(s), hold 4s
+  trigger_112621.heic new-crashes 0
+rc=0
+== fdleak iTunes DB probe (112706): fdleak /private/var/mobile/Media/iTunes_Control/iTunes/iTunesMetadata.plist ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+CMFdLeak — CoreMedia bytestream XPC descriptor vending
+service: com.apple.coremedia.mediaplaybackd.bytestream.xpc
+target : /private/var/mobile/Media/iTunes_Control/iTunes/iTunesMetadata.plist
+CONTROL: our own open() DENIED errno=1 (Operation not permitted)
+bind:
+  19/19 symbols resolved (5 Fig* in CoreMedia, 14 in libxpc)
+handshake:
+  connection created + resumed (lazy: proves nothing alone)
+  leg '.rp1' -> dictionary err=0
+  leg '.rp2' recipient=0 -> dictionary err=0
+  leg '.org' begin=0 -> dictionary err=0
+  leg '.org' complete=0 origin=true
+  established=true replyTypes=[dictionary, dictionary, dictionary]
+vend: ok=false no such file (-17913)
+  serverCode: no such file (-17913)
+probes (6):
+  exists-denied   /private/var/mobile/Library/TCC/TCC.db
+  exists-denied   /private/var/Keychains/keychain-2.db
+  exists-denied   /private/var/mobile/Library/Safari
+  exists-denied   /private/var/mobile/Media/DCIM
+  VENDED(fd)      /private/var/mobile/Media/iTunes_Control/iTunes
+  absent          /nonexistent/cinder27-control
+done (this process survived; that alone is not a finding)
+rc=0
+== decmpfs 113910 sweep: decmpfs ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+=== decmpfs sweep start (2026-11-04 13:06:26 +0000) ===
+loaded 8 vector(s) [O]
+=== STEP-0 GATE ===
+gate: setxattr ok, getxattr round-trip ok [O]
+gate: PASSED — proceeding to sweep [O]
+--- inline-valid:  [control]
+  setxattr decmpfs(325B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=4096 readback=4096B expected=4096B [O]
+  VERDICT: kernel decompressed content exactly [O] — format accepted
+  classification: other=512
+--- chunked-valid:  [control]
+  setxattr rfork(1489B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=131072 readback=131072B expected=131072B [O]
+  VERDICT: kernel decompressed content exactly [O] — format accepted
+  classification: other=16384
+--- chunked-produce0-one:  [hostile]
+  setxattr rfork(910B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=131072 readback=131072B expected=131072B [O]
+  VERDICT: partial/other readback — analyzing [O]
+  classification: kernel-data/other?=150 other=2320 small-int=575 user-range=216 zero=13123
+    +0x4600 0xffffffffff957a00 (kernel-data/other?)
+    +0x4608 0xffffffffff986058 (kernel-data/other?)
+    +0x4730 0xffffffffffffffff (kernel-data/other?)
+    +0x4740 0xffffffffffffffff (kernel-data/other?)
+    +0x4750 0xffffffffffffffff (kernel-data/other?)
+    +0x4760 0xffffffffffffffff (kernel-data/other?)
+    +0x4770 0xffffffffffffffff (kernel-data/other?)
+    +0x4780 0xffffffffffffffff (kernel-data/other?)
+--- chunked-produce0-all:  [hostile]
+  setxattr rfork(332B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=131072 readback=131072B expected=131072B [O]
+  VERDICT: partial/other readback — analyzing [O]
+  classification: zero=16384
+--- chunked-short-last:  [hostile]
+  setxattr rfork(1387B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=131072 readback=131072B expected=131072B [O]
+  VERDICT: partial/other readback — analyzing [O]
+  classification: other=12288 zero=4096
+--- chunked-zlib-corrupt:  [hostile]
+  setxattr rfork(1265B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=131072 readback=131072B expected=131072B [O]
+  VERDICT: partial/other readback — analyzing [O]
+  classification: other=3343 zero=13041
+--- chunked-count-mismatch:  [hostile]
+  setxattr rfork(1489B) -> ok [O]
+  setxattr decmpfs(16B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=262144 readback=0B expected=131072B [O]
+  VERDICT: read-back empty — kernel did not engage decompression [O]
+--- inline-size-mismatch:  [hostile]
+  setxattr decmpfs(325B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=1048576 readback=0B expected=4096B [O]
+  VERDICT: read-back empty — kernel did not engage decompression [O]
+=== decmpfs sweep end ===
+rc=0
+
+== follow-up fdleak MediaLibrary.sqlitedb [O] ==
+vend: ok=true fd=95, pread SQLite header, drained 839680 B complete
+(target iTunesMetadata.plist was absent — no such file -17913)

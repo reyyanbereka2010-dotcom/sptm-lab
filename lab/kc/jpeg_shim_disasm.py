@@ -1,6 +1,8 @@
 from capstone import *
 from capstone.arm64 import *
-import struct, json, bisect
+import os, struct, json, bisect, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all
 BASE = 0xfffffff007004000
 img = open('kernel-24A446.decompressed', 'rb').read()
 symd = json.load(open('kernel-24A446.decompressed.symbols.json'))
@@ -18,7 +20,7 @@ md.detail = True
 va = 0xfffffff00aa8166c
 off = va - BASE
 prev = {}
-for i in md.disasm(img[off:off+0x400], va):
+for i in disasm_all(md, img[off:off+0x400], va):
     ann = ''
     if i.mnemonic == 'adrp':
         prev[i.reg_name(i.operands[0].reg)] = (i.operands[1].imm & 0xfffffffff) << 12

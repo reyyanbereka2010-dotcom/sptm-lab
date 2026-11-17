@@ -12,6 +12,10 @@ lab/kc/kernelcache.release.iphone14c
 # Python build/cache artifacts
 __pycache__/
 *.py[cod]
+venv/
+
+# Local device discovery cache (LAN IP — operator-specific)
+lab/.spby_remote.json
 
 # Locally extracted firmware and large analysis intermediates
 lab/kc/kernel-*.bvx2

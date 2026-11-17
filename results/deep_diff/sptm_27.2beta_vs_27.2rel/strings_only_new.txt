@@ -1,0 +1,26 @@
+%79)!
+%s: dart %p (%s:%u): Inconsistent unganged clock protection configuration
+(&dart_gapf_ungang_map[state->gapf_ungang_map_index].lock)
+(M@8(.
+(k!l
+/Library/Caches/com.apple.xbs/DA043924-204F-486E-9EC6-E67E4BE3EEE0/TemporaryDirectory.mLH893/Sources/SPTM/sptm/boot/hib/hibernate_restore.c
+/Library/Caches/com.apple.xbs/DA043924-204F-486E-9EC6-E67E4BE3EEE0/TemporaryDirectory.mLH893/Sources/SPTM/sptm/core/sptm_hibentry.c
+/Library/Caches/com.apple.xbs/DA043924-204F-486E-9EC6-E67E4BE3EEE0/TemporaryDirectory.mLH893/Sources/SPTM/sptm/iommu/dart/t8110dart.c
+6hBp9H"
+@x)*
+R)k(8;
+SPTM-820.40.24|2026-10-03:14:50:35.671934|
+T_y,
+Th"p9(
+Th:p9
+ThBp9
+ThBp9h
+ThNp9(r
+hBp9(
+hBp9h
+hKA6H
+iZp9)
+jZp9J
+kZp9k
+o9(n
+sptm_t8110dart_skip_disable_clock_protection_write

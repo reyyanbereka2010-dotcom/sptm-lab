@@ -1,0 +1,379 @@
+kexts to scan: 255 (excl. com.apple.kernel)
+  [  1/255] com.apple.AGXFirmwareKextG14PRTBuddy                             fA=   72 fB=   72 pairs=   72 newB=  0 hits= 0 (0.0s)
+  [  2/255] com.apple.AGXFirmwareKextRTBuddy64                               fA=    2 fB=    2 pairs=    2 newB=  0 hits= 0 (0.0s)
+  [  3/255] com.apple.AGXG14P                                                fA= 2813 fB= 2815 pairs= 2812 newB=  3 hits= 0 (24.9s)
+  [  4/255] com.apple.AUC                                                    fA=  240 fB=  240 pairs=  240 newB=  0 hits= 0 (0.1s)
+  [  5/255] com.apple.AppleFSCompression.AppleFSCompressionTypeZlib          fA=   67 fB=   66 pairs=   65 newB=  1 hits= 0 (2.1s)
+  [  6/255] com.apple.EXBrightCalibrationConsumer                            fA=   30 fB=   30 pairs=   30 newB=  0 hits= 0 (0.0s)
+  [  7/255] com.apple.IOTextEncryptionFamily                                 fA=   88 fB=   88 pairs=   88 newB=  0 hits= 0 (0.0s)
+  [  8/255] com.apple.driver.AFKHIDTBDevice                                  fA=  305 fB=  305 pairs=  305 newB=  0 hits= 0 (0.1s)
+  [  9/255] com.apple.driver.AOPTouchKext                                    fA=   96 fB=   96 pairs=   96 newB=  0 hits= 0 (0.0s)
+  [ 10/255] com.apple.driver.ASIOKit                                         fA=   98 fB=   97 pairs=   87 newB= 10 hits= 0 (1.9s)
+  [ 11/255] com.apple.driver.AppleA7IOP                                      fA=  280 fB=  280 pairs=  280 newB=  0 hits= 0 (0.1s)
+  [ 12/255] com.apple.driver.AppleA7IOP-ASCWrap-v4                           fA=   90 fB=   90 pairs=   90 newB=  0 hits= 0 (0.0s)
+  [ 13/255] com.apple.driver.AppleAD5860                                     fA=   79 fB=   79 pairs=   79 newB=  0 hits= 0 (0.5s)
+  [ 14/255] com.apple.driver.AppleAD81006                                    fA=   36 fB=   36 pairs=   36 newB=  0 hits= 0 (0.0s)
+  [ 15/255] com.apple.driver.AppleALSColorSensor                             fA=  643 fB=  643 pairs=  643 newB=  0 hits= 0 (2.5s)
+  [ 16/255] com.apple.driver.AppleAOPAD5860                                  fA=  107 fB=  107 pairs=  107 newB=  0 hits= 0 (0.0s)
+  [ 17/255] com.apple.driver.AppleAOPAudio                                   fA= 1225 fB= 1225 pairs= 1225 newB=  0 hits= 0 (0.5s)
+  [ 18/255] com.apple.driver.AppleAOPHaptics                                 fA=  154 fB=  154 pairs=  154 newB=  0 hits= 0 (0.0s)
+  [ 19/255] com.apple.driver.AppleAOPVoiceTrigger                            fA=  139 fB=  139 pairs=  139 newB=  0 hits= 0 (0.3s)
+  [ 20/255] com.apple.driver.AppleARMPMU                                     fA=  270 fB=  270 pairs=  270 newB=  0 hits= 0 (1.8s)
+  [ 21/255] com.apple.driver.AppleARMPlatform                                fA= 2240 fB= 2240 pairs= 2240 newB=  0 hits= 0 (10.2s)
+  [ 22/255] com.apple.driver.AppleARMWatchdogTimer                           fA=  189 fB=  189 pairs=  189 newB=  0 hits= 0 (0.0s)
+  [ 23/255] com.apple.driver.AppleAVD                                        fA= 2329 fB= 2329 pairs= 2328 newB=  1 hits= 0 (1.2s)
+  [ 24/255] com.apple.driver.AppleAVE2                                       fA= 3007 fB= 3010 pairs= 3007 newB=  3 hits= 0 (79.1s)
+  [ 25/255] com.apple.driver.AppleAcornDisplayPMU                            fA=   64 fB=   64 pairs=   64 newB=  0 hits= 0 (0.1s)
+  [ 26/255] com.apple.driver.AppleActuatorDriver                             fA=  214 fB=  214 pairs=  214 newB=  0 hits= 0 (0.3s)
+  [ 27/255] com.apple.driver.AppleAstrisGpioProbe                            fA=  132 fB=  132 pairs=  132 newB=  0 hits= 0 (0.1s)
+  [ 28/255] com.apple.driver.AppleAudioClockLibs                             fA=   13 fB=   13 pairs=   13 newB=  0 hits= 0 (0.0s)
+  [ 29/255] com.apple.driver.AppleAuthCP                                     fA=  639 fB=  639 pairs=  639 newB=  0 hits= 0 (0.5s)
+  [ 30/255] com.apple.driver.AppleAvalancheErrorHandler                      fA=   38 fB=   38 pairs=   38 newB=  0 hits= 0 (0.0s)
+  [ 31/255] com.apple.driver.AppleBSDKextStarter                             fA=   25 fB=   25 pairs=   25 newB=  0 hits= 0 (0.0s)
+  [ 32/255] com.apple.driver.AppleBasebandM20                                fA=  845 fB=  845 pairs=  845 newB=  0 hits= 0 (2.9s)
+  [ 33/255] com.apple.driver.AppleBasebandPCI                                fA= 2233 fB= 2233 pairs= 2233 newB=  0 hits= 0 (1.1s)
+  [ 34/255] com.apple.driver.AppleBasebandPCIMAVControl                      fA= 1079 fB= 1079 pairs= 1079 newB=  0 hits= 0 (1.5s)
+  [ 35/255] com.apple.driver.AppleBasebandPCIMAVPDP                          fA=  390 fB=  390 pairs=  390 newB=  0 hits= 0 (0.1s)
+  [ 36/255] com.apple.driver.AppleBiometricSensor                            fA=  936 fB=  936 pairs=  936 newB=  0 hits= 0 (2.3s)
+  [ 37/255] com.apple.driver.AppleBiometricServices                          fA=   29 fB=   29 pairs=   29 newB=  0 hits= 0 (0.0s)
+  [ 38/255] com.apple.driver.AppleBluetoothDebug                             fA=  164 fB=  164 pairs=  164 newB=  0 hits= 0 (0.1s)
+  [ 39/255] com.apple.driver.AppleBluetoothDebugService                      fA=   26 fB=   26 pairs=   26 newB=  0 hits= 0 (0.0s)
+  [ 40/255] com.apple.driver.AppleBluetoothModule                            fA=  147 fB=  147 pairs=  147 newB=  0 hits= 0 (1.2s)
+  [ 41/255] com.apple.driver.AppleC26Charger                                 fA=  603 fB=  603 pairs=  603 newB=  0 hits= 0 (0.4s)
+  [ 42/255] com.apple.driver.AppleCS35L27Amp                                 fA=  295 fB=  295 pairs=  295 newB=  0 hits= 0 (0.4s)
+  [ 43/255] com.apple.driver.AppleCS42L77Audio                               fA= 1117 fB= 1117 pairs= 1117 newB=  0 hits= 0 (2.1s)
+  [ 44/255] com.apple.driver.AppleCSEmbeddedAudio                            fA=  243 fB=  243 pairs=  243 newB=  0 hits= 0 (0.1s)
+  [ 45/255] com.apple.driver.AppleCallbackPowerSource                        fA=   64 fB=   64 pairs=   64 newB=  0 hits= 0 (3.1s)
+  [ 46/255] com.apple.driver.AppleChestnutDisplayPMU                         fA=   61 fB=   61 pairs=   61 newB=  0 hits= 0 (0.0s)
+  [ 47/255] com.apple.driver.AppleConvergedIPCOLYBTControl                   fA= 1079 fB= 1079 pairs= 1079 newB=  0 hits= 0 (1.7s)
+  [ 48/255] com.apple.driver.AppleConvergedPCI                               fA= 1089 fB= 1091 pairs= 1089 newB=  2 hits= 0 (3.3s)
+  [ 49/255] com.apple.driver.AppleDCP                                        fA=  205 fB=  215 pairs=  205 newB= 10 hits= 0 (1.9s)
+  [ 50/255] com.apple.driver.AppleDCPDPTXProxy                               fA=  334 fB=  334 pairs=  334 newB=  0 hits= 0 (0.2s)
+  [ 51/255] com.apple.driver.AppleDiagnosticDataAccessReadOnly               fA=   36 fB=   36 pairs=   35 newB=  1 hits= 0 (0.1s)
+  [ 52/255] com.apple.driver.AppleDialogPMU                                  fA=   90 fB=   90 pairs=   90 newB=  0 hits= 0 (0.0s)
+  [ 53/255] com.apple.driver.AppleDiskImages2                                fA=  400 fB=  400 pairs=  400 newB=  0 hits= 0 (0.2s)
+  [ 54/255] com.apple.driver.AppleDockChannel                                fA=   89 fB=   89 pairs=   89 newB=  0 hits= 0 (0.0s)
+  [ 55/255] com.apple.driver.AppleEffaceableBlockDevice                      fA=   51 fB=   51 pairs=   51 newB=  0 hits= 0 (0.0s)
+  [ 56/255] com.apple.driver.AppleEffaceableStorage                          fA=  135 fB=  135 pairs=  135 newB=  0 hits= 0 (0.0s)
+  [ 57/255] com.apple.driver.AppleEmbeddedAudio                              fA= 1122 fB= 1122 pairs= 1122 newB=  0 hits= 0 (3.3s)
+  [ 58/255] com.apple.driver.AppleEmbeddedAudioLibs                          fA=  438 fB=  438 pairs=  438 newB=  0 hits= 0 (0.2s)
+  [ 59/255] com.apple.driver.AppleEmbeddedAudioResourceManager               fA=   54 fB=   54 pairs=   54 newB=  0 hits= 0 (0.0s)
+  [ 60/255] com.apple.driver.AppleEmbeddedGPS                                fA=  134 fB=  134 pairs=  134 newB=  0 hits= 0 (0.0s)
+  [ 61/255] com.apple.driver.AppleEmbeddedLightSensor                        fA=  350 fB=  350 pairs=  350 newB=  0 hits= 0 (1.2s)
+  [ 62/255] com.apple.driver.AppleEmbeddedMikeyBus                           fA=  515 fB=  515 pairs=  515 newB=  0 hits= 0 (0.2s)
+  [ 63/255] com.apple.driver.AppleEmbeddedPCIE                               fA=  509 fB=  509 pairs=  509 newB=  0 hits= 0 (8.2s)
+  [ 64/255] com.apple.driver.AppleEmbeddedTempSensor                         fA=  561 fB=  561 pairs=  561 newB=  0 hits= 0 (0.2s)
+  [ 65/255] com.apple.driver.AppleEmbeddedUSB                                fA=  210 fB=  210 pairs=  210 newB=  0 hits= 0 (0.1s)
+  [ 66/255] com.apple.driver.AppleEmbeddedUSBHost                            fA=  224 fB=  224 pairs=  224 newB=  0 hits= 0 (0.1s)
+  [ 67/255] com.apple.driver.AppleEventLogHandler                            fA=   54 fB=   54 pairs=   54 newB=  0 hits= 0 (0.0s)
+  [ 68/255] com.apple.driver.AppleFAN53740                                   fA=   57 fB=   57 pairs=   57 newB=  0 hits= 0 (0.0s)
+  [ 69/255] com.apple.driver.AppleFireStormErrorHandler                      fA=   38 fB=   38 pairs=   38 newB=  0 hits= 0 (0.0s)
+  [ 70/255] com.apple.driver.AppleFirmwareKit                                fA= 2640 fB= 2640 pairs= 2640 newB=  0 hits= 0 (0.9s)
+  [ 71/255] com.apple.driver.AppleFirmwareUpdateKext                         fA=   84 fB=   84 pairs=   84 newB=  0 hits= 0 (0.0s)
+  [ 72/255] com.apple.driver.AppleGPIOICController                           fA=  294 fB=  294 pairs=  294 newB=  0 hits= 0 (0.1s)
+  [ 73/255] com.apple.driver.AppleGameControllerPersonality                  fA=   77 fB=   77 pairs=   77 newB=  0 hits= 0 (0.0s)
+  [ 74/255] com.apple.driver.AppleH10PearlCameraInterface                    fA=  390 fB=  390 pairs=  390 newB=  0 hits= 0 (0.1s)
+  [ 75/255] com.apple.driver.AppleH11ANEInterface                            fA= 4906 fB= 5047 pairs= 4901 newB=146 hits= 1 (48.2s)
+  [ 76/255] com.apple.driver.AppleH13CameraInterface                         fA= 1384 fB= 1384 pairs= 1384 newB=  0 hits= 0 (17.3s)
+  [ 77/255] com.apple.driver.AppleHIDKeyboard                                fA=  123 fB=  123 pairs=  123 newB=  0 hits= 0 (0.3s)
+  [ 78/255] com.apple.driver.AppleHIDTransport                               fA= 2237 fB= 2237 pairs= 2237 newB=  0 hits= 0 (6.3s)
+  [ 79/255] com.apple.driver.AppleHIDTransportFIFO                           fA=  333 fB=  333 pairs=  333 newB=  0 hits= 0 (1.0s)
+  [ 80/255] com.apple.driver.AppleHIDTransportSCMCommon                      fA=  158 fB=  158 pairs=  158 newB=  0 hits= 0 (0.0s)
+  [ 81/255] com.apple.driver.AppleHIDTransportSPI                            fA= 1017 fB= 1017 pairs= 1017 newB=  0 hits= 0 (1.5s)
+  [ 82/255] com.apple.driver.AppleHapticsSupportLEAP                         fA= 1203 fB= 1203 pairs= 1203 newB=  0 hits= 0 (0.6s)
+  [ 83/255] com.apple.driver.AppleHapticsSupportNVM                          fA=   35 fB=   35 pairs=   35 newB=  0 hits= 0 (0.0s)
+  [ 84/255] com.apple.driver.AppleIDAMInterface                              fA=   31 fB=   31 pairs=   31 newB=  0 hits= 0 (0.0s)
+  [ 85/255] com.apple.driver.AppleIDV                                        fA=  187 fB=  177 pairs=  172 newB=  5 hits= 0 (0.1s)
+  [ 86/255] com.apple.driver.AppleIISController                              fA=  202 fB=  202 pairs=  202 newB=  0 hits= 0 (0.0s)
+  [ 87/255] com.apple.driver.AppleIPAppender                                 fA=  168 fB=  168 pairs=  168 newB=  0 hits= 0 (0.0s)
+  [ 88/255] com.apple.driver.AppleInputDeviceSupport                         fA=  878 fB=  878 pairs=  878 newB=  0 hits= 0 (0.2s)
+  [ 89/255] com.apple.driver.AppleInterruptControllerV2                      fA=   65 fB=   65 pairs=   65 newB=  0 hits= 0 (0.0s)
+  [ 90/255] com.apple.driver.AppleJPEGDriver                                 fA= 1807 fB= 1807 pairs= 1807 newB=  0 hits= 0 (0.3s)
+  [ 91/255] com.apple.driver.AppleLMBacklight                                fA=  119 fB=  119 pairs=  119 newB=  0 hits= 0 (0.0s)
+  [ 92/255] com.apple.driver.AppleLockdownMode                               fA=  211 fB=  211 pairs=  211 newB=  0 hits= 0 (0.6s)
+  [ 93/255] com.apple.driver.AppleM2ScalerCSCDriver                          fA=10266 fB=10280 pairs=10262 newB= 18 hits= 0 (18.6s)
+  [ 94/255] com.apple.driver.AppleM68Buttons                                 fA=  328 fB=  328 pairs=  328 newB=  0 hits= 0 (0.8s)
+  [ 95/255] com.apple.driver.AppleMCA2-T8110                                 fA= 1262 fB= 1262 pairs= 1262 newB=  0 hits= 0 (1.0s)
+  [ 96/255] com.apple.driver.AppleMesaSEPDriver                              fA=  427 fB=  428 pairs=  427 newB=  1 hits= 0 (7.0s)
+  [ 97/255] com.apple.driver.AppleMikeyBusAudio                              fA=  357 fB=  357 pairs=  357 newB=  0 hits= 0 (0.4s)
+  [ 98/255] com.apple.driver.AppleMobileApNonce                              fA=  104 fB=  104 pairs=  104 newB=  0 hits= 0 (0.1s)
+  [ 99/255] com.apple.driver.AppleMobileDispH14P-DCP                         fA= 1858 fB= 1883 pairs= 1857 newB= 26 hits= 0 (4.1s)
+  [100/255] com.apple.driver.AppleMobileFileIntegrity                        fA=  917 fB=  917 pairs=  917 newB=  0 hits= 0 (3.6s)
+  [101/255] com.apple.driver.AppleMultiFunctionManager                       fA=  266 fB=  265 pairs=  265 newB=  0 hits= 0 (0.9s)
+  [102/255] com.apple.driver.AppleMultitouchDriver                           fA=  546 fB=  546 pairs=  544 newB=  2 hits= 0 (1.6s)
+  [103/255] com.apple.driver.AppleMultitouchSPI                              fA=   19 fB=   19 pairs=   19 newB=  0 hits= 0 (0.0s)
+  [104/255] com.apple.driver.AppleNANDConfigAccess                           fA=   26 fB=   26 pairs=   26 newB=  0 hits= 0 (0.0s)
+  [105/255] com.apple.driver.AppleOLYHAL                                     fA=  585 fB=  585 pairs=  585 newB=  0 hits= 0 (2.4s)
+  [106/255] com.apple.driver.AppleOnboardSerial                              fA=  462 fB=  462 pairs=  462 newB=  0 hits= 0 (0.4s)
+  [107/255] com.apple.driver.AppleOrion                                      fA=  443 fB=  443 pairs=  443 newB=  0 hits= 0 (1.0s)
+  [108/255] com.apple.driver.ApplePIODMA                                     fA=   97 fB=   97 pairs=   97 newB=  0 hits= 0 (0.9s)
+  [109/255] com.apple.driver.ApplePMGR                                       fA= 2867 fB= 2873 pairs= 2867 newB=  6 hits= 0 (12.8s)
+  [110/255] com.apple.driver.ApplePMP                                        fA=  403 fB=  403 pairs=  403 newB=  0 hits= 0 (0.2s)
+  [111/255] com.apple.driver.ApplePMPFirmware                                fA=   33 fB=   33 pairs=   33 newB=  0 hits= 0 (0.2s)
+  [112/255] com.apple.driver.ApplePPMCPMS                                    fA= 2171 fB= 2186 pairs= 2169 newB= 17 hits= 1 (8.8s)
+  [113/255] com.apple.driver.AppleParrot                                     fA=   35 fB=   35 pairs=   35 newB=  0 hits= 0 (0.0s)
+  [114/255] com.apple.driver.ApplePearlSEPDriver                             fA=  753 fB=  757 pairs=  750 newB=  7 hits= 0 (10.9s)
+  [115/255] com.apple.driver.ApplePhoneBTM                                   fA= 1114 fB= 1114 pairs= 1114 newB=  0 hits= 0 (0.3s)
+  [116/255] com.apple.driver.ApplePhotonDetector                             fA=   97 fB=   97 pairs=   97 newB=  0 hits= 0 (0.0s)
+  [117/255] com.apple.driver.ApplePinotLCD                                   fA=   34 fB=   34 pairs=   34 newB=  0 hits= 0 (0.0s)
+  [118/255] com.apple.driver.AppleProResHW                                   fA= 3015 fB= 3015 pairs= 3015 newB=  0 hits= 0 (1.3s)
+  [119/255] com.apple.driver.AppleProxDriver                                 fA=  196 fB=  196 pairs=  196 newB=  0 hits= 0 (0.1s)
+  [120/255] com.apple.driver.AppleS5L8920XPWM                                fA=   80 fB=   80 pairs=   80 newB=  0 hits= 0 (0.0s)
+  [121/255] com.apple.driver.AppleS5L8940XI2C                                fA=   57 fB=   57 pairs=   57 newB=  0 hits= 0 (0.0s)
+  [122/255] com.apple.driver.AppleS5L8960XNCO                                fA=   45 fB=   45 pairs=   45 newB=  0 hits= 0 (0.0s)
+  [123/255] com.apple.driver.AppleS8000AES                                   fA=  112 fB=  112 pairs=  112 newB=  0 hits= 0 (0.0s)
+  [124/255] com.apple.driver.AppleS8000DWI                                   fA=   65 fB=   65 pairs=   65 newB=  0 hits= 0 (0.0s)
+  [125/255] com.apple.driver.AppleSART                                       fA=  126 fB=  126 pairs=  126 newB=  0 hits= 0 (0.0s)
+  [126/255] com.apple.driver.AppleSEPCredentialManager                       fA= 1021 fB= 1022 pairs= 1019 newB=  3 hits= 0 (2.7s)
+  [127/255] com.apple.driver.AppleSEPKeyStore                                fA= 1059 fB= 1061 pairs= 1059 newB=  2 hits= 0 (10.6s)
+  [128/255] com.apple.driver.AppleSEPManager                                 fA= 2544 fB= 2544 pairs= 2544 newB=  0 hits= 0 (0.7s)
+  [129/255] com.apple.driver.AppleSMC                                        fA= 1010 fB= 1010 pairs= 1010 newB=  0 hits= 0 (1.4s)
+  [130/255] com.apple.driver.AppleSMCWirelessCharger                         fA=  212 fB=  212 pairs=  212 newB=  0 hits= 0 (1.6s)
+  [131/255] com.apple.driver.AppleSPIMC                                      fA=  131 fB=  131 pairs=  131 newB=  0 hits= 0 (0.7s)
+  [132/255] com.apple.driver.AppleSPMI                                       fA=  226 fB=  226 pairs=  226 newB=  0 hits= 0 (0.8s)
+  [133/255] com.apple.driver.AppleSPMIPMU                                    fA=  192 fB=  192 pairs=  192 newB=  0 hits= 0 (0.2s)
+  [134/255] com.apple.driver.AppleSPU                                        fA= 2330 fB= 2330 pairs= 2330 newB=  0 hits= 0 (3.9s)
+  [135/255] com.apple.driver.AppleSPURose                                    fA=  670 fB=  670 pairs=  670 newB=  0 hits= 0 (0.2s)
+  [136/255] com.apple.driver.AppleSPUSphere                                  fA=   59 fB=   59 pairs=   59 newB=  0 hits= 0 (0.0s)
+  [137/255] com.apple.driver.AppleSSE                                        fA=  132 fB=  132 pairs=  132 newB=  0 hits= 0 (0.2s)
+  [138/255] com.apple.driver.AppleSamsungSerial                              fA=   55 fB=   55 pairs=   55 newB=  0 hits= 0 (0.0s)
+  [139/255] com.apple.driver.AppleSerialShim                                 fA=   25 fB=   25 pairs=   25 newB=  0 hits= 0 (0.0s)
+  [140/255] com.apple.driver.AppleSmartBatteryManagerEmbedded                fA=  697 fB=  698 pairs=  696 newB=  2 hits= 0 (12.4s)
+  [141/255] com.apple.driver.AppleSmartIO2                                   fA=  494 fB=  494 pairs=  494 newB=  0 hits= 0 (0.1s)
+  [142/255] com.apple.driver.AppleStockholmControl                           fA=  240 fB=  240 pairs=  240 newB=  0 hits= 0 (0.3s)
+  [143/255] com.apple.driver.AppleSynopsysMIPIDSI                            fA=  240 fB=  240 pairs=  240 newB=  0 hits= 0 (0.0s)
+  [144/255] com.apple.driver.AppleT8030SOCTuner                              fA=   90 fB=   90 pairs=   90 newB=  0 hits= 0 (0.0s)
+  [145/255] com.apple.driver.AppleT8101TypeCPhy                              fA=   62 fB=   62 pairs=   62 newB=  0 hits= 0 (0.0s)
+  [146/255] com.apple.driver.AppleT8110                                      fA=  611 fB=  611 pairs=  611 newB=  0 hits= 0 (1.3s)
+  [147/255] com.apple.driver.AppleT8110CLPC                                  fA= 1345 fB= 1347 pairs= 1342 newB=  5 hits= 1 (12.3s)
+  [148/255] com.apple.driver.AppleT8110DART                                  fA=  163 fB=  166 pairs=  163 newB=  3 hits= 0 (1.3s)
+  [149/255] com.apple.driver.AppleT8110PCIe                                  fA=  197 fB=  197 pairs=  197 newB=  0 hits= 0 (0.1s)
+  [150/255] com.apple.driver.AppleT8110PMGR                                  fA=  532 fB=  533 pairs=  532 newB=  1 hits= 0 (0.1s)
+  [151/255] com.apple.driver.AppleTemperatureSensor                          fA=  366 fB=  366 pairs=  366 newB=  0 hits= 0 (0.1s)
+  [152/255] com.apple.driver.AppleTopCaseHIDEventDriver                      fA=  163 fB=  163 pairs=  163 newB=  0 hits= 0 (0.1s)
+  [153/255] com.apple.driver.AppleTriStar                                    fA=  560 fB=  560 pairs=  560 newB=  0 hits= 0 (1.3s)
+  [154/255] com.apple.driver.AppleTypeCPhy                                   fA=  254 fB=  254 pairs=  254 newB=  0 hits= 0 (1.3s)
+  [155/255] com.apple.driver.AppleUSBAudio                                   fA= 1607 fB= 1607 pairs= 1607 newB=  0 hits= 0 (3.1s)
+  [156/255] com.apple.driver.AppleUSBCardReader                              fA=  225 fB=  225 pairs=  225 newB=  0 hits= 0 (0.1s)
+  [157/255] com.apple.driver.AppleUSBDeviceAudioController                   fA=   79 fB=   79 pairs=   79 newB=  0 hits= 0 (0.0s)
+  [158/255] com.apple.driver.AppleUSBDeviceMux                               fA=   98 fB=   98 pairs=   98 newB=  0 hits= 0 (0.1s)
+  [159/255] com.apple.driver.AppleUSBDeviceNCM                               fA=  226 fB=  222 pairs=  221 newB=  1 hits= 0 (0.9s)
+  [160/255] com.apple.driver.AppleUSBEthernetDevice                          fA=  106 fB=  106 pairs=  106 newB=  0 hits= 0 (0.0s)
+  [161/255] com.apple.driver.AppleUSBEthernetHost                            fA=  109 fB=  109 pairs=  108 newB=  1 hits= 0 (0.1s)
+  [162/255] com.apple.driver.AppleUSBHostMergeProperties                     fA=   25 fB=   25 pairs=   25 newB=  0 hits= 0 (0.0s)
+  [163/255] com.apple.driver.AppleUSBMassStorageInterfaceNub                 fA=   32 fB=   32 pairs=   32 newB=  0 hits= 0 (0.0s)
+  [164/255] com.apple.driver.AppleUSBMike                                    fA=   71 fB=   71 pairs=   71 newB=  0 hits= 0 (0.1s)
+  [165/255] com.apple.driver.AppleUSBTopCaseDriver                           fA=   23 fB=   23 pairs=   23 newB=  0 hits= 0 (0.0s)
+  [166/255] com.apple.driver.AppleUSBXDCI                                    fA=  287 fB=  287 pairs=  287 newB=  0 hits= 0 (1.9s)
+  [167/255] com.apple.driver.AppleUSBXDCIARM                                 fA=  470 fB=  470 pairs=  470 newB=  0 hits= 0 (5.5s)
+  [168/255] com.apple.driver.AudioDMAController-T8110                        fA=  340 fB=  340 pairs=  340 newB=  0 hits= 0 (0.4s)
+  [169/255] com.apple.driver.DCPAVFamilyProxy                                fA=  891 fB=  892 pairs=  890 newB=  2 hits= 0 (0.1s)
+  [170/255] com.apple.driver.DCPDPFamilyProxy                                fA=  203 fB=  203 pairs=  203 newB=  0 hits= 0 (0.0s)
+  [171/255] com.apple.driver.DiskImages                                      fA=  265 fB=  265 pairs=  265 newB=  0 hits= 0 (0.0s)
+  [172/255] com.apple.driver.DiskImages.FileBackingStore                     fA=   32 fB=   32 pairs=   32 newB=  0 hits= 0 (0.0s)
+  [173/255] com.apple.driver.DiskImages.KernelBacked                         fA=  212 fB=  212 pairs=  212 newB=  0 hits= 0 (0.0s)
+  [174/255] com.apple.driver.DiskImages.RAMBackingStore                      fA=   28 fB=   28 pairs=   28 newB=  0 hits= 0 (0.0s)
+  [175/255] com.apple.driver.DiskImages.ReadWriteDiskImage                   fA=   24 fB=   24 pairs=   24 newB=  0 hits= 0 (0.0s)
+  [176/255] com.apple.driver.DiskImages.UDIFDiskImage                        fA=  191 fB=  191 pairs=  191 newB=  0 hits= 0 (2.1s)
+  [177/255] com.apple.driver.ExclavesAudioKext                               fA=  702 fB=  702 pairs=  702 newB=  0 hits= 0 (0.1s)
+  [178/255] com.apple.driver.FairPlayIOKit                                   fA=  479 fB=  479 pairs=  449 newB= 30 hits= 0 (5.2s)
+  [179/255] com.apple.driver.IISAudioIsolatedStreamECProxy                   fA=   91 fB=   91 pairs=   91 newB=  0 hits= 0 (0.1s)
+  [180/255] com.apple.driver.IOAudioCodecs                                   fA=  401 fB=  402 pairs=  401 newB=  1 hits= 1 (0.4s)
+  [181/255] com.apple.driver.IODARTFamily                                    fA=  385 fB=  385 pairs=  385 newB=  0 hits= 0 (0.1s)
+  [182/255] com.apple.driver.IOHIDPowerSource                                fA=  237 fB=  237 pairs=  237 newB=  0 hits= 0 (0.4s)
+  [183/255] com.apple.driver.IOSlaveProcessor                                fA=  110 fB=  110 pairs=  110 newB=  0 hits= 0 (0.0s)
+  [184/255] com.apple.driver.RTBuddy                                         fA= 2426 fB= 2456 pairs= 2423 newB= 33 hits= 1 (1.9s)
+  [185/255] com.apple.driver.VideoProcessing                                 fA=   32 fB=   32 pairs=   32 newB=  0 hits= 0 (0.0s)
+  [186/255] com.apple.driver.corecapture                                     fA=  880 fB=  880 pairs=  880 newB=  0 hits= 0 (2.4s)
+  [187/255] com.apple.driver.mDNSOffloadUserClient-Embedded                  fA=   73 fB=   73 pairs=   73 newB=  0 hits= 0 (0.0s)
+  [188/255] com.apple.driver.usb.AppleSynopsysUSBXHCI                        fA=  653 fB=  653 pairs=  653 newB=  0 hits= 0 (25.1s)
+  [189/255] com.apple.driver.usb.AppleUSBCommon                              fA=  219 fB=  219 pairs=  219 newB=  0 hits= 0 (0.0s)
+  [190/255] com.apple.driver.usb.AppleUSBHostCompositeDevice                 fA=   67 fB=   67 pairs=   67 newB=  0 hits= 0 (0.0s)
+  [191/255] com.apple.driver.usb.AppleUSBHostDeviceSupport                   fA=   24 fB=   24 pairs=   24 newB=  0 hits= 0 (0.0s)
+  [192/255] com.apple.driver.usb.AppleUSBHostPacketFilter                    fA=   38 fB=   38 pairs=   38 newB=  0 hits= 0 (0.1s)
+  [193/255] com.apple.driver.usb.AppleUSBHostiOSDevice                       fA=   29 fB=   29 pairs=   29 newB=  0 hits= 0 (0.0s)
+  [194/255] com.apple.driver.usb.AppleUSBHub                                 fA=  254 fB=  254 pairs=  254 newB=  0 hits= 0 (0.3s)
+  [195/255] com.apple.driver.usb.AppleUSBXHCI                                fA=  842 fB=  842 pairs=  842 newB=  0 hits= 0 (8.8s)
+  [196/255] com.apple.driver.usb.IOUSBHostHIDDevice                          fA=   86 fB=   86 pairs=   86 newB=  0 hits= 0 (0.3s)
+  [197/255] com.apple.driver.usb.cdc                                         fA=   60 fB=   60 pairs=   60 newB=  0 hits= 0 (0.0s)
+  [198/255] com.apple.driver.usb.cdc.ecm                                     fA=  137 fB=  137 pairs=  137 newB=  0 hits= 0 (0.0s)
+  [199/255] com.apple.driver.usb.cdc.ncm                                     fA=  355 fB=  355 pairs=  355 newB=  0 hits= 0 (1.7s)
+  [200/255] com.apple.driver.usb.ethernet.asix                               fA=  294 fB=  294 pairs=  294 newB=  0 hits= 0 (0.1s)
+  [201/255] com.apple.driver.usb.networking                                  fA=  152 fB=  150 pairs=  138 newB= 12 hits= 0 (0.1s)
+  [202/255] com.apple.filesystems.apfs                                       fA= 2404 fB= 2407 pairs= 2402 newB=  5 hits= 0 (36.8s)
+  [203/255] com.apple.filesystems.lifs                                       fA=  460 fB=  463 pairs=  460 newB=  3 hits= 0 (2.0s)
+  [204/255] com.apple.filesystems.tmpfs                                      fA=  153 fB=  154 pairs=  153 newB=  1 hits= 0 (0.5s)
+  [205/255] com.apple.iokit.AppleARMIISAudio                                 fA=  323 fB=  323 pairs=  323 newB=  0 hits= 0 (0.1s)
+  [206/255] com.apple.iokit.AppleSEPGenericTransfer                          fA=  106 fB=  106 pairs=  106 newB=  0 hits= 0 (0.0s)
+  [207/255] com.apple.iokit.CoreAnalyticsFamily                              fA=  261 fB=  261 pairs=  261 newB=  0 hits= 0 (0.1s)
+  [208/255] com.apple.iokit.IOAVFamily                                       fA= 3446 fB= 3448 pairs= 3446 newB=  2 hits= 0 (3.9s)
+  [209/255] com.apple.iokit.IOAccessoryManager                               fA= 5014 fB= 5014 pairs= 5014 newB=  0 hits= 0 (6.6s)
+  [210/255] com.apple.iokit.IOAccessoryPortUSB                               fA=   46 fB=   46 pairs=   46 newB=  0 hits= 0 (0.0s)
+  [211/255] com.apple.iokit.IOAudio2Family                                   fA=  254 fB=  254 pairs=  254 newB=  0 hits= 0 (0.0s)
+  [212/255] com.apple.iokit.IOBiometricFamily                                fA=  509 fB=  509 pairs=  509 newB=  0 hits= 0 (0.3s)
+  [213/255] com.apple.iokit.IOCECFamily                                      fA=  103 fB=  103 pairs=  103 newB=  0 hits= 0 (0.0s)
+  [214/255] com.apple.iokit.IOCryptoAcceleratorFamily                        fA=  106 fB=  106 pairs=  106 newB=  0 hits= 0 (0.2s)
+  [215/255] com.apple.iokit.IODisplayPortFamily                              fA= 2623 fB= 2624 pairs= 2623 newB=  1 hits= 0 (1.6s)
+  [216/255] com.apple.iokit.IOGPUFamily                                      fA= 2002 fB= 2004 pairs= 2001 newB=  3 hits= 0 (2.6s)
+  [217/255] com.apple.iokit.IOGameControllerFamily                           fA=  673 fB=  673 pairs=  673 newB=  0 hits= 0 (0.9s)
+  [218/255] com.apple.iokit.IOHDCPFamily                                     fA=  395 fB=  395 pairs=  395 newB=  0 hits= 0 (0.6s)
+  [219/255] com.apple.iokit.IOHIDFamily                                      fA= 2808 fB= 2809 pairs= 2808 newB=  1 hits= 0 (2.4s)
+  [220/255] com.apple.iokit.IOMIPIFamily                                     fA=   69 fB=   69 pairs=   69 newB=  0 hits= 0 (0.0s)
+  [221/255] com.apple.iokit.IOMikeyBusFamily                                 fA=  676 fB=  676 pairs=  676 newB=  0 hits= 0 (1.2s)
+  [222/255] com.apple.iokit.IOMobileGraphicsFamily                           fA= 1156 fB= 1156 pairs= 1156 newB=  0 hits= 0 (2.5s)
+  [223/255] com.apple.iokit.IOMobileGraphicsFamily-DCP                       fA=  800 fB=  800 pairs=  800 newB=  0 hits= 0 (1.4s)
+  [224/255] com.apple.iokit.IONVMeFamily                                     fA= 3589 fB= 3556 pairs= 3552 newB=  4 hits= 0 (1.9s)
+  [225/255] com.apple.iokit.IONetworkFamily                                  fA=   22 fB=   22 pairs=   22 newB=  0 hits= 0 (0.0s)
+  [226/255] com.apple.iokit.IONetworkingFamily                               fA=  862 fB=  862 pairs=  862 newB=  0 hits= 0 (0.9s)
+  [227/255] com.apple.iokit.IOPCIFamily                                      fA=  723 fB=  723 pairs=  723 newB=  0 hits= 0 (1.2s)
+  [228/255] com.apple.iokit.IOPortFamily                                     fA=    5 fB=    5 pairs=    5 newB=  0 hits= 0 (0.0s)
+  [229/255] com.apple.iokit.IOReportFamily                                   fA=   69 fB=   69 pairs=   69 newB=  0 hits= 0 (0.1s)
+  [230/255] com.apple.iokit.IOSCSIArchitectureModelFamily                    fA=  734 fB=  734 pairs=  734 newB=  0 hits= 0 (0.1s)
+  [231/255] com.apple.iokit.IOSCSIBlockCommandsDevice                        fA=  303 fB=  303 pairs=  303 newB=  0 hits= 0 (0.1s)
+  [232/255] com.apple.iokit.IOSerialFamily                                   fA=  155 fB=  155 pairs=  155 newB=  0 hits= 0 (0.0s)
+  [233/255] com.apple.iokit.IOSkywalkFamily                                  fA= 2166 fB= 2166 pairs= 2166 newB=  0 hits= 0 (3.0s)
+  [234/255] com.apple.iokit.IOSlowAdaptiveClockingFamily                     fA=   76 fB=   76 pairs=   76 newB=  0 hits= 0 (0.0s)
+  [235/255] com.apple.iokit.IOStorageFamily                                  fA=  563 fB=  563 pairs=  563 newB=  0 hits= 0 (0.3s)
+  [236/255] com.apple.iokit.IOStreamFamily                                   fA=  159 fB=  159 pairs=  159 newB=  0 hits= 0 (0.0s)
+  [237/255] com.apple.iokit.IOSurface                                        fA= 1331 fB= 1331 pairs= 1331 newB=  0 hits= 0 (0.7s)
+  [238/255] com.apple.iokit.IOTimeSyncFamily                                 fA= 1488 fB= 1474 pairs= 1471 newB=  3 hits= 0 (1.1s)
+  [239/255] com.apple.iokit.IOUSBDeviceFamily                                fA=  740 fB=  740 pairs=  740 newB=  0 hits= 0 (0.4s)
+  [240/255] com.apple.iokit.IOUSBHostFamily                                  fA= 1981 fB= 1981 pairs= 1981 newB=  0 hits= 0 (49.3s)
+  [241/255] com.apple.iokit.IOUSBMassStorageDriver                           fA=  669 fB=  669 pairs=  669 newB=  0 hits= 0 (0.9s)
+  [242/255] com.apple.iokit.IOUserEthernet                                   fA=  166 fB=  167 pairs=  166 newB=  1 hits= 0 (0.1s)
+  [243/255] com.apple.kec.Compression                                        fA=   41 fB=   41 pairs=   41 newB=  0 hits= 0 (0.2s)
+  [244/255] com.apple.kec.Libm                                               fA=   55 fB=   55 pairs=   55 newB=  0 hits= 0 (0.0s)
+  [245/255] com.apple.kec.corecrypto                                         fA= 1948 fB= 1955 pairs= 1944 newB= 11 hits= 0 (1.4s)
+  [246/255] com.apple.kec.pthread                                            fA=   95 fB=   95 pairs=   95 newB=  0 hits= 0 (0.0s)
+  [247/255] com.apple.kext.AppleMatch                                        fA=   35 fB=   35 pairs=   35 newB=  0 hits= 0 (0.0s)
+  [248/255] com.apple.kext.CoreTrust                                         fA=  139 fB=  139 pairs=  139 newB=  0 hits= 0 (0.1s)
+  [249/255] com.apple.nke.l2tp                                               fA=   61 fB=   61 pairs=   61 newB=  0 hits= 0 (0.0s)
+  [250/255] com.apple.nke.ppp                                                fA=  107 fB=  107 pairs=  107 newB=  0 hits= 0 (0.3s)
+  [251/255] com.apple.plugin.IOgPTPPlugin                                    fA= 1642 fB= 1620 pairs= 1620 newB=  0 hits= 0 (5.1s)
+  [252/255] com.apple.security.AKSAnalytics                                  fA=  130 fB=  130 pairs=  130 newB=  0 hits= 0 (0.0s)
+  [253/255] com.apple.security.AppleImage4                                   fA= 1190 fB= 1190 pairs= 1190 newB=  0 hits= 0 (0.3s)
+  [254/255] com.apple.security.Image4                                        fA=  513 fB=  513 pairs=  513 newB=  0 hits= 0 (0.1s)
+  [255/255] com.apple.security.sandbox                                       fA=  660 fB=  659 pairs=  658 newB=  1 hits= 1 (7.7s)
+
+PER-KEXT A(24A446)->B(24B119) INDEXED-STORE DELTA
+kexts scanned: 255  funcs(A+B): 313195  elapsed 573s
+paired-changed functions with an INSERTED indexed store/guard: 6
+new-in-B functions containing an indexed store: 22
+
+=== PAIRED-CHANGED: inserted indexed stores (write-primitive shape) ===
+
+com.apple.driver.AppleH11ANEInterface  A 0xfffffff0089d52f4 -> B 0xfffffff0089d1834  (nA=121 nB=140 matchfrac=0.864)
+    *** INDEXED STORE  B 0xfffffff0089d1998: strb wzr, [x19, x8]
+    guard->store  B 0xfffffff0089d19a4: b.ne #0xfffffff0089d1998  ->  strb wzr, [x19, x8]   (store_in_hunk=False)
+
+com.apple.driver.ApplePPMCPMS  A 0xfffffff008ff88ec -> B 0xfffffff009031154  (nA=1149 nB=1149 matchfrac=0.889)
+    *** INDEXED STORE  B 0xfffffff009031ff0: str w8, [x10, x9, lsl #2]
+
+com.apple.driver.AppleT8110CLPC  A 0xfffffff009370ba8 -> B 0xfffffff0093aa7c0  (nA=556 nB=588 matchfrac=0.946)
+    *** INDEXED STORE  B 0xfffffff0093aaae8: str x8, [x9, x22, lsl #3]
+
+com.apple.driver.IOAudioCodecs  A 0xfffffff0098d65c4 -> B 0xfffffff009912f38  (nA=697 nB=714 matchfrac=0.947)
+    *** INDEXED STORE  B 0xfffffff00991354c: strh w9, [x8, x19]
+
+com.apple.driver.RTBuddy  A 0xfffffff009f65ca8 -> B 0xfffffff009fa0ccc  (nA=52 nB=65 matchfrac=0.754)
+    *** INDEXED STORE  B 0xfffffff009fa0da8: str q0, [x9, x8]
+
+com.apple.security.sandbox  A 0xfffffff009fa99b0 -> B 0xfffffff009fe5894  (nA=1397 nB=1409 matchfrac=0.991)
+    *** INDEXED STORE  B 0xfffffff009fe5d4c: str x9, [x22, w8, uxtw #3]
+
+=== NEW-IN-B functions containing an indexed store ===
+  com.apple.driver.FairPlayIOKit  B 0xfffffff0095cc31c (nB=38959)
+      0xfffffff0095d2730: str x1, [x15, w17, uxtw #3]
+      0xfffffff0095d2c2c: strb w1, [x11, w20, uxtw]
+      0xfffffff0095d2c3c: strb w1, [x11, w20, uxtw]
+      0xfffffff0095d2c4c: strb w1, [x11, w20, uxtw]
+      0xfffffff0095d2c5c: strb w1, [x11, w20, uxtw]
+      0xfffffff0095d2c6c: strb w1, [x11, w20, uxtw]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff00957312c (nB=65427)
+      0xfffffff0095745c4: str wzr, [x11, w9, uxtw #2]
+      0xfffffff009574aec: strb w1, [x11, w19, uxtw]
+      0xfffffff009574b04: strb w17, [x11, w1, uxtw]
+      0xfffffff009574b14: strb w17, [x11, w1, uxtw]
+      0xfffffff009574b24: strb w17, [x11, w1, uxtw]
+      0xfffffff009574b34: strb w17, [x11, w1, uxtw]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff009606e08 (nB=47036)
+      0xfffffff009607a1c: str x15, [x11, w13, uxtw #3]
+      0xfffffff00960bc04: strb w1, [x10, x21]
+      0xfffffff00960bc14: strb w1, [x10, x21]
+      0xfffffff00960bc28: strb w1, [x10, x21]
+      0xfffffff00960bc38: strb w1, [x10, x21]
+      0xfffffff00960bc48: strb w1, [x10, x21]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff0095f41a8 (nB=18803)
+      0xfffffff0095f4ce8: strb w14, [x9, x13]
+      0xfffffff0095f7a24: strb w14, [x6, w15, uxtw]
+      0xfffffff0095f7a34: strb w14, [x6, w15, uxtw]
+      0xfffffff0095f7a44: strb w14, [x6, w15, uxtw]
+      0xfffffff0095f7a58: strb w14, [x6, w15, uxtw]
+      0xfffffff0095f7a6c: strb w14, [x6, w15, uxtw]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff00964c428 (nB=9825)
+      0xfffffff00964e898: str w8, [x0, w12, uxtw #2]
+      0xfffffff00964f984: strb w12, [x0, x11]
+      0xfffffff00964fcd0: strb w15, [x6, w17, uxtw]
+      0xfffffff00964fce0: strb w15, [x6, w17, uxtw]
+      0xfffffff00964fcf4: strb w15, [x6, w17, uxtw]
+      0xfffffff00964fd10: strb w15, [x6, w17, uxtw]
+  com.apple.driver.AppleT8110CLPC  B 0xfffffff0093ac838 (nB=350)
+      0xfffffff0093aca70: str x19, [x22, x4, lsl #3]
+      0xfffffff0093aca84: str x8, [x9, x4, lsl #3]
+      0xfffffff0093aca94: str x8, [x6, x4, lsl #3]
+      0xfffffff0093acaa8: str x6, [x21, x4, lsl #3]
+      0xfffffff0093acabc: str x6, [x21, x4, lsl #3]
+      0xfffffff0093acad0: str x6, [x21, x4, lsl #3]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff009634f2c (nB=23697)
+      0xfffffff009636914: strb w12, [x10, x8]
+      0xfffffff009636ee0: str x2, [x16, w0, uxtw #3]
+      0xfffffff009637234: strb wzr, [x8, x19]
+      0xfffffff009637d80: strb w15, [x0, x11]
+      0xfffffff0096386fc: strb w9, [x12, x10]
+      0xfffffff0096392e4: strb w11, [x12, x10]
+  com.apple.driver.ASIOKit  B 0xfffffff00823b880 (nB=132)
+      0xfffffff00823b9b8: strb w28, [x22, w26, uxtw]
+      0xfffffff00823b9c8: strb w9, [x22, w8, uxtw]
+      0xfffffff00823b9d4: strb w8, [x22, w10, uxtw]
+      0xfffffff00823b9e0: strb w8, [x22, w9, uxtw]
+  com.apple.kec.corecrypto  B 0xfffffff00a19a978 (nB=52)
+      0xfffffff00a19a9e8: str w12, [x0, x13]
+      0xfffffff00a19aa04: str w13, [x0, x14]
+      0xfffffff00a19aa34: str w13, [x0, x14]
+      0xfffffff00a19aa38: str w11, [x0, x12]
+  com.apple.driver.ASIOKit  B 0xfffffff00824174c (nB=3394)
+      0xfffffff0082428d8: strb w9, [x14, w15, uxtw]
+      0xfffffff0082429bc: strb w11, [x10, w9, uxtw]
+      0xfffffff008242a5c: strb w17, [x16, w11, uxtw]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff0095bfa14 (nB=11577)
+      0xfffffff0095bfefc: strb w14, [x23, w13, uxtw]
+      0xfffffff0095c6424: strb w9, [x23, x8]
+      0xfffffff0095c6458: strb w8, [x23, w12, uxtw]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff0095b4eac (nB=10059)
+      0xfffffff0095b5334: strb w14, [x22, w13, uxtw]
+      0xfffffff0095b9f1c: strb w14, [x22, w13, uxtw]
+  com.apple.filesystems.apfs  B 0xfffffff00a11b110 (nB=520)
+      0xfffffff00a11b744: strh w11, [x9, x10]
+      0xfffffff00a11b834: strh w11, [x9, x10]
+  com.apple.kec.corecrypto  B 0xfffffff00a19a14c (nB=31)
+      0xfffffff00a19a1a0: str w17, [x1, x8, lsl #2]
+      0xfffffff00a19a1b4: str w16, [x2, x8, lsl #2]
+  com.apple.driver.ASIOKit  B 0xfffffff008285c70 (nB=5672)
+      0xfffffff008287240: strb w12, [x10, w14, uxtw]
+  com.apple.driver.AppleH11ANEInterface  B 0xfffffff008a769bc (nB=170)
+      0xfffffff008a769f8: strb wzr, [x19, x9]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff00956d83c (nB=531)
+      0xfffffff00956dedc: str x15, [x11, w13, uxtw #3]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff00956e4e0 (nB=4869)
+      0xfffffff00956f590: strb w14, [x8, x17]
+  com.apple.driver.FairPlayIOKit  B 0xfffffff0095f23d8 (nB=1497)
+      0xfffffff0095f2918: strb w14, [x9, x13]
+  com.apple.driver.RTBuddy  B 0xfffffff009fa1008 (nB=72)
+      0xfffffff009fa10f0: str q0, [x9, x8]
+  com.apple.kec.corecrypto  B 0xfffffff00a19a0f0 (nB=23)
+      0xfffffff00a19a134: str w11, [x1, x9, lsl #2]
+  com.apple.kec.corecrypto  B 0xfffffff00a19a1c8 (nB=43)
+      0xfffffff00a19a260: str w17, [x1, x8, lsl #2]
+
+[written results/kext_idxstore_delta_2026-11-06.txt]
+[written results/kext_idxstore_delta_2026-11-06.json]

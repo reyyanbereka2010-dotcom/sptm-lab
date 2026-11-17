@@ -1,0 +1,20 @@
+## MPSMatrix
+
+> `/System/Library/Frameworks/MetalPerformanceShaders.framework/Frameworks/MPSMatrix.framework/MPSMatrix`
+
+```diff
+
+-130.2.2.0.0
+-  __TEXT.__text: 0x1e308
++130.1.4.0.0
++  __TEXT.__text: 0x1e2ec
+   __TEXT.__objc_methlist: 0xdc4
+   __TEXT.__const: 0x2cf0
+   __TEXT.__gcc_except_tab: 0x378
+Symbols:
++ __ZN10MPSLibrary19CreateUberShaderKeyEP8NSStringRK23MPSFunctionConstantListyPFPU22objcproto11MTLFunction11objc_objectPU21objcproto10MTLLibrary11objc_objectPK13MPSKernelInfoS4_RK33MPSFunctionConstructorExtraParamsPP7NSErrorEy30MPSThreadGroupSizeMultipleType24MPSDriverCompilerOptions23MPSForwardProgressUsageP18MPSKernelDAGObjectS1_mP20MPSKernelUserDAGInfoP7NSArrayIS6_EPSR_ISO_E
+- __ZN10MPSLibrary19CreateUberShaderKeyEP8NSStringRK23MPSFunctionConstantListyPFPU22objcproto11MTLFunction11objc_objectPU21objcproto10MTLLibrary11objc_objectPK13MPSKernelInfoS4_RK33MPSFunctionConstructorExtraParamsPP7NSErrorEy30MPSThreadGroupSizeMultipleType24MPSDriverCompilerOptions23MPSForwardProgressUsageP18MPSKernelDAGObjectS1_mP20MPSKernelUserDAGInfoP7NSArrayIS6_EPSR_ISO_Em
+Functions:
+~ sub_252303b30 -> sub_24e4dcb30 : 12672 -> 12652
+~ sub_25230cd90 -> sub_24e4e5d7c : 1280 -> 1272
+```

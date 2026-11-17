@@ -38,10 +38,13 @@ Usage: gen_machtrap_kfuzz.py <syscall_sw.c> <out.h>
 import re
 import sys
 
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
 SRC = sys.argv[1] if len(sys.argv) > 1 else \
-    "/path/to/sptm-lab/lab/tmp_work/xnu-main/osfmk/kern/syscall_sw.c"
+    os.path.join(_REPO, 'lab', 'tmp_work', 'xnu-main', 'osfmk', 'kern', 'syscall_sw.c')
 OUT = sys.argv[2] if len(sys.argv) > 2 else \
-    "/path/to/sptm-lab/JBApp/KFuzzMachTraps.h"
+    os.path.join(_REPO, 'JBApp', 'KFuzzMachTraps.h')
 
 NONE, PTR, INT, SIZE, FD, S64, CNT = 0, 1, 2, 3, 4, 5, 6
 SKIP = 4

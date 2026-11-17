@@ -36,6 +36,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from kext_func_diff import get_section, kext_sections, split_functions  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True          # required for operand access; without it capstone
@@ -57,7 +58,7 @@ def shape(body, base):
     """
     out = []
     adrp_regs = set()
-    for ins in MD.disasm(body, base):
+    for ins in disasm_all(MD, body, base):
         m = ins.mnemonic
         if m in BRANCHES or m.startswith("b."):
             out.append(m)                       # target is noise

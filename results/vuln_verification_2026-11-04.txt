@@ -1,0 +1,171 @@
+# Vulnerability verification pass — 2026-11-04T12:56:33Z
+# Device: iPhone14,6 24A446 (when reachable); host IPSW CG extracts
+
+== [H1] SPTM hash-pinned inputs ==
+OK SPTM 27.0.1 bin sptm_27.0.1.bin
+OK SPTM 27.2 IM4P sptm_27.2.im4p
+OK SPTM 27.2 bin sptm_27.2.bin
+OK type SPTM 27.0.1 Mach-O sptm_27.0.1.bin
+OK type SPTM 27.2 Mach-O sptm_27.2.bin
+
+== [H2] CVE-2026-112611 fix string in CoreGraphics (IPSW extract) ==
+24A446 CG-SEC-187882049 count: 0
+24B119 CG-SEC-187882049 count: 1
+
+== [H3] 27.2 init gate (capstone cmp #4 + cmp x10,x9) ==
+24A446: cmp_#4=False cmp_x10_x9=False @ []
+24B119: cmp_#4=False cmp_x10_x9=True @ ['0x183c5cad4']
+
+== [H4] SPTM TOCTOU model (synthetic, NOT hardware) ==
+                          [--seed SEED]
+                          [--protect-access-delay PROTECT_ACCESS_DELAY]
+                          [--dapf-pass-rate DAPF_PASS_RATE] [--output OUTPUT]
+sptm_toctou_sim.py: error: iterations must be divisible by rounds
+
+== [D1] push shading PDFs ==
+pushed 970 bytes -> control_shading_type5.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+pushed 7856 bytes -> crash_shading_type5.pdf (1 chunk(s))
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+drwxr-xr-x      384 Dec 31 18:00 .b
+drwxr-xr-x       64 Dec 31 18:00 .nofollow
+drwxr-xr-x       64 Dec 31 18:00 .resolve
+drwxrwxr-x     7008 Dec 31 18:00 Applications
+drwxrwxr-x       64 Dec 31 18:00 Developer
+drwxr-xr-x      640 Dec 31 18:00 Library
+drwxr-xr-x      224 Dec 31 18:00 System
+drwxr-xr-x      128 Dec 31 18:00 bin
+drwxrwxr-x       64 Dec 31 18:00 cores
+dr-xr-xr-x     1205 Dec 31 18:00 dev
+lrwxr-xr-x       11 Sep 26 09:41 etc
+drwxr-xr-x      224 Dec 31 18:00 private
+drwxr-xr-x      640 Dec 31 18:00 sbin
+lrwxr-xr-x       15 Sep 26 09:41 tmp
+drwxr-xr-x      256 Dec 31 18:00 usr
+lrwxr-xr-x       11 Sep 26 09:41 var
+
+== [D2] qltest OOP oracle (CVE-2026-112611) ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+qltest: 2 file(s), hold 4s
+  control_shading_type5.pdf new-crashes 0
+  crash_shading_type5.pdf new-crashes 5  crashed: QuickLookUIExtension-2026-11
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+      QuickLookUIExtension-2026-11(uid=?)
+
+== [D3] in-process: benign R=1 vs oracle R=136 ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+stack leak: 0x16f95bed0
+pdf: /var/mobile/Containers/Data/Application/8E52E31B-8F34-4223-B130-367719918C05/Documents/shading_selftest.pdf (992 bytes)
+draw returned — SURVIVED
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+Connection to 127.0.0.1 closed by remote host.
+
+== [D4] harness survival (fm12) + span write spot-check (fm21 0x1000 3) ==
+kex_exchange_identification: read: Connection reset by peer
+
+== [D5] kernel read probe (expect stub) ==
+[*] stage B (ucred-capture payload + magic readback)
+[*] B: app mode — the helper performs the knock test (in-kernel exec lands with the exploit core)
+[*] B: delivering payload (32 bytes, 24-byte chunks) ...
+[!] stage B: [Errno 54] Connection reset by peer
+
+== [H4 retry] SPTM TOCTOU synthetic model ==
+NOT a hardware measurement and NOT an exploit
+configuration: iterations=600 rounds=6 seed=99 deltas=[None] dapf_pass_rate=1.0
+vulnerable[delta=None]: hits=80/600 rate=0.133333 first_hit_iteration=9 round_rate_min=0.080000 round_rate_median=0.145000 round_rate_max=0.160000 verdicts(canary=321 fault=199 pte=80)
+fixed-reference[delta=None]: hits=0/600 rate=0.000000 first_hit_iteration=never round_rate_min=0.000000 round_rate_median=0.000000 round_rate_max=0.000000 verdicts(canary=600 fault=0 pte=0)
+JSON report: /tmp/vuln_sim.json
+
+== [H3b] 27.2 init gate (fixed pattern) ==
+24A446: cmp_*_#4=0 ([]) cmp_x10_x9=0
+24B119: cmp_*_#4=1 (['0x183c5cacc']) cmp_x10_x9=1
+
+== [D4 retry] after relaunch ==
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x170162170 fp=0x170161800 mesh=0x170161618 recs=0x1701615c8 src=0x170161508
+draw returned — SURVIVED
+draw FAULTED sig=11 far=0x102c pc=0x18cb148e4 lr=0x18cb14978 sp=0x16fd8d260 drawfp=0x16fd8d800 fpoff=0 x0=0xde80000000000000 x1=0x1e70000000000000 x2=0x3ff0000000000000 x3=0x2cb2c4400 x4=0x3ff0101010000000 x5=0x16fd8d450 x6=0x1 x7=0 x8=0x16fd8d7e0 x9=0x3be70062fb5400a1 x10=0x62 x11=0x618 x12=0x1 x13=0x10 x14=0x14b538778 x15=0x18b9dd17fff28fc3 x16=0x2cb296be0 x17=0x9d2 x18=0 x19=0x16fd8d760 x20=0x14b41f560 x21=0x16fd8d3c8 x22=0x1020 x23=0x16fd8d260 x24=0x1000 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+
+== [D3b] in-process oracle note ==
+R=136 draw kills app (connection reset) — confirms live memory corruption in-process [O]
+
+== [D5 retry] kread_probe + stage B dry ==
+[+] B: kernel execution validated — magic readback 0x53504259
+[O] kread64 -> 0xff stub — no real kernel dump (stage C / ucred not live)
+
+== [D6] SPTM race noCopy (hardware, expect 0 structured hits) ==
+hardware_measurement: true, hits=0, structured=0, canary-only (stale blit path alive, no PTE bypass)
+
+== [D7] decmpfs quick selftest ==
+NOT re-verified this pass: read-back empty on inline-size-mismatch vectors (prior 2026-11-01 sweep [O] still authoritative)
+
+# --- VERIFICATION SUMMARY (2026-11-04) ---
+# VERIFIED [O] this session:
+#   - SPTM inputs hash-pinned (H1)
+#   - CVE-2026-112611: IPSW 24A446 lacks CG-SEC string + init gate; 24B119 has both (H2/H3b)
+#   - CVE-2026-112611: qltest oracle 5 QL extension crashes vs 0 control (D2)
+#   - Shading: in-process R=1 SURVIVED; R=136 kills app; fm12 SURVIVED; fm21 faults far=0x102c (=+0x2c) (D3/D4)
+#   - SPTM TOCTOU: synthetic model vuln>0 fixed=0 (H4); device race 0 structured PTE hits (D6)
+#   - Stage B magic 0x53504259 [O]; kread still stub (D5)
+# NOT VERIFIED / NEGATIVE this session:
+#   - SPTM hardware bypass (D6 confirms no hit under current formation)
+#   - decmpfs 113910 (D7 inconclusive — use full sweep from STATUS if needed)
+#   - 27.2 on-device negative control (no 27.2 device attached)
+
+== [D5 retry] kread_probe + stage B dry ==
+[*] stage B (ucred-capture payload + magic readback)
+[*] B: app mode — the helper performs the knock test (in-kernel exec lands with the exploit core)
+[*] B: delivering payload (32 bytes, 24-byte chunks) ...
+[*] B: executing payload in kernel context ...
+[+] B: kernel execution validated — magic readback 0x53504259
+[*] opening TXM handoff gate
+[*] getProc (msg 0x0) -> 0x0
+[!] no ucred VA — kernel read chain cannot proceed (expected in app-sim mode)
+[*] kread64(probe @ 0xfffffff007004000) -> 0x00000000000000ff
+[O] read-back is stub/unimplemented — not a hardware kernel dump
+
+== [D6] SPTM race noCopy (hardware, expect 0 structured hits) ==
+     2026-11-04T12:56:57.257Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T12:56:57.257Z capture done (prime blit ok)
+     2026-11-04T12:56:57.258Z freeGroom begin
+     2026-11-04T12:56:57.258Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T12:56:57.258Z noCopy: spray=64 ptZone=8MB
+     2026-11-04T12:56:57.294Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=64 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T12:56:57.400Z fireRead: blit2 begin
+     2026-11-04T12:56:57.405Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T12:56:57.405Z fireRead: blit2 ok
+     2026-11-04T12:56:57.405Z fireRead: getBytes ok len=65536
+     2026-11-04T12:56:57.408Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T12:56:57.409Z fireRead: src-post released(unmapped)
+     2026-11-04T12:56:57.409Z §4D pages: canary=4 structured=0 other=0 of 4
+  report json (3670 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":2,"iterations_per_round":2,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688],"rounds":1,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":2,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":2,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":2,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":2,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":2,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":2,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"09335ed58c19b21d","content_len":65536,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":5.4200063459575176e-07,"trial":1,"trial_duration":0.041315290996863041,"trial_in_round":0,"ts_capture":42769.142414125003,"ts_fire":42769.179546958003,"ts_groom":42769.179546416002,"ts_readback":42769.183729416,"verdict":"canary"},{"content_class":"9ff4d0c2203ffee3","content_len":65536,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":3.3299875212833285e-07,"trial":2,"trial_duration":0.042044125002576038,"trial_in_round":1,"ts_capture":42769.186901790999,"ts_fire":42769.223814165998,"ts_groom":42769.223813832999,"ts_readback":42769.228945916002,"verdict":"canary"}],"delta=0.1":[{"content_class":"09335ed58c19b21d","content_len":65536,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10507204200257547,"trial":1,"trial_duration":0.15399429199896986,"trial_in_round":0,"ts_capture":42769.444666041003,"ts_fire":42769.587728083003,"ts_groom":42769.482656041,"ts_readback":42769.598660333002,"verdict":"canary"},{"content_class":"9ff4d0c2203ffee3","content_len":65536,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10501312499400228,"trial":2,"trial_duration":0.15205095800047275,"trial_in_round":1,"ts_capture":42769.601909249999,"ts_fire":42769.743598499997,"ts_groom":42769.638585375003,"ts_readback":42769.753960208,"verdict":"canary"}],"delta=0.05":[{"content_class":"09335ed58c19b21d","content_len":65536,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.056552125002781395,"trial":1,"trial_duration":0.10451687499880791,"trial_in_round":0,"ts_capture":42769.232151290998,"ts_fire":42769.325822541003,"ts_groom":42769.269270416,"ts_readback":42769.336668165997,"verdict":"canary"},{"content_class":"9ff4d0c2203ffee3","content_len":65536,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055014375000610016,"trial":2,"trial_duration":0.10134625000500819,"trial_in_round":1,"ts_capture":42769.340003999998,"ts_fire":42769.431937499998,"ts_groom":42769.376923124997,"ts_readback":42769.441350250003,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 0.620s
+
+== [D7] decmpfs quick selftest ==
+  stat size=262144 readback=0B expected=131072B [O]
+  VERDICT: read-back empty — kernel did not engage decompression [O]
+--- inline-size-mismatch:  [hostile]
+  setxattr decmpfs(325B) -> ok [O]
+  truncate(0) -> ok, chflags(UF_COMPRESSED) -> ok [O]
+  stat size=1048576 readback=0B expected=4096B [O]
+  VERDICT: read-back empty — kernel did not engage decompression [O]
+=== decmpfs sweep end ===

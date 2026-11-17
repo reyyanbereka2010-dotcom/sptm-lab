@@ -1,0 +1,61 @@
+kext=com.apple.filesystems.apfs segment=__TEXT_EXEC function=_container_keybag_lookup_record@0xfffffe0009ac7530 target=0xfffffe0009ac7530
+>> 0xfffffe0009ac7530  pacibsp   <_container_keybag_lookup_record>
+   0xfffffe0009ac7534  stp      x28, x27, [sp, #-0x40]!
+   0xfffffe0009ac7538  stp      x22, x21, [sp, #0x10]
+   0xfffffe0009ac753c  stp      x20, x19, [sp, #0x20]
+   0xfffffe0009ac7540  stp      x29, x30, [sp, #0x30]
+   0xfffffe0009ac7544  add      x29, sp, #0x30
+   0xfffffe0009ac7548  sub      sp, sp, #0x250
+   0xfffffe0009ac754c  mov      x19, x3
+   0xfffffe0009ac7550  mov      x21, x2
+   0xfffffe0009ac7554  mov      x22, x1
+   0xfffffe0009ac7558  mov      x20, x0
+   0xfffffe0009ac755c  adrp     x8, #0xfffffe0007f5c000
+   0xfffffe0009ac7560  ldr      x8, [x8, #0x8d0]
+   0xfffffe0009ac7564  ldr      x8, [x8]
+   0xfffffe0009ac7568  stur     x8, [x29, #-0x38]
+   0xfffffe0009ac756c  add      x0, sp, #0x20
+   0xfffffe0009ac7570  mov      w1, #0x228
+   0xfffffe0009ac7574  bl       #0xfffffe0009bfe1a0
+   0xfffffe0009ac7578  cbz      x20, #0xfffffe0009ac75f0
+   0xfffffe0009ac757c  add      x0, sp, #0x20
+   0xfffffe0009ac7580  mov      x1, x22
+   0xfffffe0009ac7584  bl       #0xfffffe0009bff3f0
+   0xfffffe0009ac7588  strh     w21, [sp, #0x30]
+   0xfffffe0009ac758c  mov      w8, #0x200
+   0xfffffe0009ac7590  strh     w8, [sp, #0x32]
+   0xfffffe0009ac7594  add      x2, sp, #0x20
+   0xfffffe0009ac7598  mov      x0, x20
+   0xfffffe0009ac759c  mov      x1, #0
+   0xfffffe0009ac75a0  mov      x3, #0
+   0xfffffe0009ac75a4  mov      w4, #0
+   0xfffffe0009ac75a8  mov      w5, #1
+   0xfffffe0009ac75ac  bl       #0xfffffe0009ac3c08
+   0xfffffe0009ac75b0  cbnz     w0, #0xfffffe0009ac75f4
+   0xfffffe0009ac75b4  cbz      x19, #0xfffffe0009ac7624
+   0xfffffe0009ac75b8  ldr      x8, [x19, #8]
+   0xfffffe0009ac75bc  ldrh     w2, [sp, #0x32]
+   0xfffffe0009ac75c0  cmp      x8, x2
+   0xfffffe0009ac75c4  b.hs     #0xfffffe0009ac762c
+   0xfffffe0009ac75c8  stp      x8, x2, [sp, #0x10]
+   0xfffffe0009ac75cc  mov      w8, #0xaa7
+   0xfffffe0009ac75d0  adrp     x9, #0xfffffe0007771000
+   0xfffffe0009ac75d4  add      x9, x9, #0xead
+   0xfffffe0009ac75d8  stp      x9, x8, [sp]
+   0xfffffe0009ac75dc  adrp     x0, #0xfffffe0007771000
+   0xfffffe0009ac75e0  add      x0, x0, #0xe6f
+   0xfffffe0009ac75e4  bl       #0xfffffe0009b0259c
+   0xfffffe0009ac75e8  mov      w0, #0x16
+   0xfffffe0009ac75ec  b        #0xfffffe0009ac75f4
+   0xfffffe0009ac75f0  mov      w0, #2
+   0xfffffe0009ac75f4  ldur     x8, [x29, #-0x38]
+   0xfffffe0009ac75f8  adrp     x9, #0xfffffe0007f5c000
+   0xfffffe0009ac75fc  ldr      x9, [x9, #0x8d0]
+   0xfffffe0009ac7600  ldr      x9, [x9]
+   0xfffffe0009ac7604  cmp      x9, x8
+   0xfffffe0009ac7608  b.ne     #0xfffffe0009ac764c
+   0xfffffe0009ac760c  add      sp, sp, #0x250
+   0xfffffe0009ac7610  ldp      x29, x30, [sp, #0x30]
+   0xfffffe0009ac7614  ldp      x20, x19, [sp, #0x20]
+   0xfffffe0009ac7618  ldp      x22, x21, [sp, #0x10]
+   0xfffffe0009ac761c  ldp      x28, x27, [sp], #0x40

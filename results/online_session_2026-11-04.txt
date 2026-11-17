@@ -1,0 +1,29 @@
+# MiPhone online session — 2026-11-04 [O device]
+
+Device: iPhone14,6 · iOS 27.0.1 · Build 24A446 · UDID <UDID>
+Transport: USB iproxy 2224→2224 (SSH built-in shell), app com.sptm-lab.SPBYHelper2 launched via devicectl
+UID: 501 (stage C kernel ucred patch + JPEG ent kwrites not applied)
+
+## Connectivity
+- ideviceinfo / usbmux: paired, Network + USB paths visible
+- `lab/spby_remote.py --host 127.0.0.1`: OK after launch
+- SPTM port 5350: stage B failed (connection reset) — NWListener on 5350 not up until **Start helper** tapped (or `-startHelper` onAppear; devicectl launch args did not start listener this run)
+
+## jpeg [O]
+- IOServiceOpen kr=0
+- s8/s9 → 0xe00002bc (ent gate / delegate path — patches need real stage C kwrite)
+- s1/s3 → 0xe00002cc CannotLock
+
+## race 4 2 noCopy 16 512 [O]
+- hardware_measurement: true · hits=0 all δ · canary=16/16 pages per wide readback, structured=0
+- Confirms §4B stale AGX read after munmap; no PT-page recycle into spray window
+- Full JSON in command output; saved copy: results/race_online_2026-11-04.txt
+
+## decmpfs repeat 1 chunked-produce0-one [O]
+- This run: small-int=4 zero=16380 (no kernel-class KR lines in tail)
+- Prior journal entries on device still show occasional kernel-range qwords from earlier sweeps
+
+## Next (operator)
+1. On phone: open SPBY Helper → **Start helper** (5350), then `python3 sptm_jb.py --app-host 127.0.0.1 --stage B` (with iproxy 5350)
+2. Real stage C still blocked on exploit-core kernel write (app mode simulates B only)
+3. JPEG/jrace path: needs live kwrite ent patches from stage C with real bypass, not app sim

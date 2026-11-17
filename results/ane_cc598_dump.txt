@@ -1,0 +1,1106 @@
+=== pre 0x89cc458 func 0xfffffff0089cc1c0..0xfffffff0089cc598 ===
+  0xfffffff0089cc1c0  mov x25, x26
+  0xfffffff0089cc1c4  tbz w9, #2, #0xfffffff0089cc238
+  0xfffffff0089cc1c8  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc1cc  add x8, x8, #0x860
+  0xfffffff0089cc1d0  ldr w9, [x8]
+  0xfffffff0089cc1d4  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc1d8  add x8, x8, #0xaec
+  0xfffffff0089cc1dc  cmp w9, #3
+  0xfffffff0089cc1e0  b.hi #0xfffffff0089cc208
+  0xfffffff0089cc1e4  lsl x8, x9, #3
+  0xfffffff0089cc1e8  adrp x10, #0xfffffff007dca000
+  0xfffffff0089cc1ec  add x10, x10, #0xcc8
+  0xfffffff0089cc1f0  cmp x8, w8, sxtw
+  0xfffffff0089cc1f4  add x9, x10, w8, sxtw
+  0xfffffff0089cc1f8  add x16, x10, x8
+  0xfffffff0089cc1fc  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc200  csel x9, x9, x16, eq
+  0xfffffff0089cc204  ldr x8, [x9]
+  0xfffffff0089cc208  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc20c  add x9, x9, #0x422
+  0xfffffff0089cc210  stp x8, x9, [sp]
+  0xfffffff0089cc214  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc218  add x0, x0, #0x310
+  0xfffffff0089cc21c  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc220  ldr x1, [x1, #0x540]
+  0xfffffff0089cc224  mov w2, #0
+  0xfffffff0089cc228  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc22c  add x3, x3, #0x8b8
+  0xfffffff0089cc230  bl #0xfffffff008a85008
+  0xfffffff0089cc234  ldur x8, [x29, #-0x78]
+  0xfffffff0089cc238  ldur x0, [x29, #-0x70]
+  0xfffffff0089cc23c  stp x8, x0, [sp, #0x88]
+  0xfffffff0089cc240  cbz x0, #0xfffffff0089cc248
+  0xfffffff0089cc244  bl #0xfffffff0089c1774
+  0xfffffff0089cc248  add x1, sp, #0x88
+  0xfffffff0089cc24c  ldr x0, [sp, #0x48]
+  0xfffffff0089cc250  bl #0xfffffff0089e4d20
+  0xfffffff0089cc254  ldr x0, [sp, #0x90]
+  0xfffffff0089cc258  cbz x0, #0xfffffff0089cc260
+  0xfffffff0089cc25c  bl #0xfffffff0089c179c
+  0xfffffff0089cc260  mov w20, #0xd
+  0xfffffff0089cc264  b #0xfffffff0089cc2e4
+  0xfffffff0089cc268  cbnz x23, #0xfffffff0089cc2a8
+  0xfffffff0089cc26c  ldr x8, [sp, #0x30]
+  0xfffffff0089cc270  ldr x0, [x8, #0x10]
+  0xfffffff0089cc274  ldr x1, [x8, #0x68]
+  0xfffffff0089cc278  add x8, sp, #0x60
+  0xfffffff0089cc27c  bl #0xfffffff0089ab2d0
+  0xfffffff0089cc280  ldp x23, x20, [sp, #0x60]
+  0xfffffff0089cc284  stp xzr, xzr, [sp, #0x60]
+  0xfffffff0089cc288  ldr x0, [sp, #0x38]
+  0xfffffff0089cc28c  cbz x0, #0xfffffff0089cc2a0
+  0xfffffff0089cc290  bl #0xfffffff0089c179c
+  0xfffffff0089cc294  ldr x0, [sp, #0x68]
+  0xfffffff0089cc298  cbz x0, #0xfffffff0089cc2a0
+  0xfffffff0089cc29c  bl #0xfffffff0089c179c
+  0xfffffff0089cc2a0  cbz x23, #0xfffffff0089cc310
+  0xfffffff0089cc2a4  str x20, [sp, #0x38]
+  0xfffffff0089cc2a8  mov w20, #0
+  0xfffffff0089cc2ac  ldr w8, [x22, w25, uxtw #2]
+  0xfffffff0089cc2b0  add x9, x23, #0x90
+  0xfffffff0089cc2b4  mov w10, w28
+  0xfffffff0089cc2b8  ubfiz x11, x28, #4, #0x20
+  0xfffffff0089cc2bc  str w8, [x9, x11]
+  0xfffffff0089cc2c0  ldr w8, [x21, w25, uxtw #2]
+  0xfffffff0089cc2c4  mov w11, #4
+  0xfffffff0089cc2c8  bfi x11, x10, #4, #0x20
+  0xfffffff0089cc2cc  str w8, [x9, x11]
+  0xfffffff0089cc2d0  mov w8, #8
+  0xfffffff0089cc2d4  bfi x8, x10, #4, #0x20
+  0xfffffff0089cc2d8  str d8, [x9, x8]
+  0xfffffff0089cc2dc  add w28, w28, #1
+  0xfffffff0089cc2e0  mov x25, x26
+  0xfffffff0089cc2e4  ldur x0, [x29, #-0x70]
+  0xfffffff0089cc2e8  cbz x0, #0xfffffff0089cc2f0
+  0xfffffff0089cc2ec  bl #0xfffffff0089c179c
+  0xfffffff0089cc2f0  cmp w20, #0xd
+  0xfffffff0089cc2f4  b.eq #0xfffffff0089cc2fc
+  0xfffffff0089cc2f8  cbnz w20, #0xfffffff0089cc390
+  0xfffffff0089cc2fc  add w19, w19, #1
+  0xfffffff0089cc300  ldr w8, [x24, #0x81c]
+  0xfffffff0089cc304  cmp w19, w8
+  0xfffffff0089cc308  b.lo #0xfffffff0089cc188
+  0xfffffff0089cc30c  b #0xfffffff0089cc3e0
+  0xfffffff0089cc310  mov x25, x20
+  0xfffffff0089cc314  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc318  add x8, x8, #0x860
+  0xfffffff0089cc31c  ldr w9, [x8]
+  0xfffffff0089cc320  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc324  add x8, x8, #0xaec
+  0xfffffff0089cc328  cmp w9, #3
+  0xfffffff0089cc32c  b.hi #0xfffffff0089cc354
+  0xfffffff0089cc330  lsl x8, x9, #3
+  0xfffffff0089cc334  adrp x10, #0xfffffff007dca000
+  0xfffffff0089cc338  add x10, x10, #0xcc8
+  0xfffffff0089cc33c  cmp x8, w8, sxtw
+  0xfffffff0089cc340  add x9, x10, w8, sxtw
+  0xfffffff0089cc344  add x16, x10, x8
+  0xfffffff0089cc348  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc34c  csel x9, x9, x16, eq
+  0xfffffff0089cc350  ldr x8, [x9]
+  0xfffffff0089cc354  adrp x9, #0xfffffff007446000
+  0xfffffff0089cc358  add x9, x9, #0xe23
+  0xfffffff0089cc35c  stp x8, x9, [sp]
+  0xfffffff0089cc360  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc364  add x0, x0, #0x310
+  0xfffffff0089cc368  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc36c  ldr x1, [x1, #0x540]
+  0xfffffff0089cc370  mov w2, #0x10
+  0xfffffff0089cc374  adrp x3, #0xfffffff007473000
+  0xfffffff0089cc378  add x3, x3, #0xe18
+  0xfffffff0089cc37c  bl #0xfffffff008a85008
+  0xfffffff0089cc380  mov x23, #0
+  0xfffffff0089cc384  mov w20, #1
+  0xfffffff0089cc388  str x25, [sp, #0x38]
+  0xfffffff0089cc38c  b #0xfffffff0089cc2e0
+  0xfffffff0089cc390  mov w19, #0x2bd
+  0xfffffff0089cc394  movk w19, #0xe000, lsl #16
+  0xfffffff0089cc398  b #0xfffffff0089cc540
+  0xfffffff0089cc39c  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc3a0  add x8, x8, #0xaec
+  0xfffffff0089cc3a4  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc3a8  add x9, x9, #0x422
+  0xfffffff0089cc3ac  stp x8, x9, [sp]
+  0xfffffff0089cc3b0  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc3b4  add x0, x0, #0x310
+  0xfffffff0089cc3b8  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc3bc  ldr x1, [x1, #0x540]
+  0xfffffff0089cc3c0  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc3c4  add x3, x3, #0x849
+  0xfffffff0089cc3c8  mov w2, #0x10
+  0xfffffff0089cc3cc  bl #0xfffffff008a85008
+  0xfffffff0089cc3d0  mov w8, #0x2bd
+  0xfffffff0089cc3d4  movk w8, #0xe000, lsl #16
+  0xfffffff0089cc3d8  add w19, w8, #5
+  0xfffffff0089cc3dc  b #0xfffffff0089cc564
+  0xfffffff0089cc3e0  cbz w28, #0xfffffff0089cc4b4
+  0xfffffff0089cc3e4  ldr x8, [x24]
+  0xfffffff0089cc3e8  str x8, [x23, #0x1088]
+  0xfffffff0089cc3ec  ldr w8, [x24, #0x1c]
+  0xfffffff0089cc3f0  str w8, [x23, #0x1094]
+  0xfffffff0089cc3f4  str w28, [x23, #0x1090]
+  0xfffffff0089cc3f8  ldr x8, [x25, #8]
+  0xfffffff0089cc3fc  str x8, [x23, #0x1080]
+  0xfffffff0089cc400  ldp x8, x20, [sp, #0x30]
+  0xfffffff0089cc404  ldrb w8, [x8, #0x51]
+  0xfffffff0089cc408  tbnz w8, #0, #0xfffffff0089cc424
+  0xfffffff0089cc40c  ldr x8, [sp, #0x30]
+  0xfffffff0089cc410  ldr x8, [x8, #0x18]
+  0xfffffff0089cc414  ldrb w8, [x8, #0x170]
+  0xfffffff0089cc418  tbz w8, #0, #0xfffffff0089cc424
+  0xfffffff0089cc41c  mov w19, #1
+  0xfffffff0089cc420  b #0xfffffff0089cc428
+  0xfffffff0089cc424  mov w19, #0
+  0xfffffff0089cc428  stp x23, x20, [sp, #0x60]
+  0xfffffff0089cc42c  cbz x20, #0xfffffff0089cc438
+  0xfffffff0089cc430  mov x0, x20
+  0xfffffff0089cc434  bl #0xfffffff0089c1774
+  0xfffffff0089cc438  strb wzr, [sp, #0x70]
+  0xfffffff0089cc43c  str w19, [sp, #0x74]
+  0xfffffff0089cc440  ldr x8, [sp, #0x20]
+  0xfffffff0089cc444  str x8, [sp, #0x78]
+  0xfffffff0089cc448  ldr w8, [x24, #0x18]
+  0xfffffff0089cc44c  str w8, [sp, #0x80]
+  0xfffffff0089cc450  add x1, sp, #0x60
+  0xfffffff0089cc454  ldr x0, [sp, #0x30]
+  0xfffffff0089cc458  bl #0xfffffff0089cc598
+  0xfffffff0089cc45c  mov x19, x0
+  0xfffffff0089cc460  mov x0, x20
+  0xfffffff0089cc464  cbz x20, #0xfffffff0089cc474
+  0xfffffff0089cc468  ldr x0, [sp, #0x38]
+  0xfffffff0089cc46c  bl #0xfffffff0089c179c
+  0xfffffff0089cc470  ldr x0, [sp, #0x38]
+  0xfffffff0089cc474  cbz w19, #0xfffffff0089cc4bc
+  0xfffffff0089cc478  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc47c  add x8, x8, #0x860
+  0xfffffff0089cc480  ldr w8, [x8]
+  0xfffffff0089cc484  cmp w8, #3
+  0xfffffff0089cc488  b.hi #0xfffffff0089cc504
+  0xfffffff0089cc48c  lsl x8, x8, #3
+  0xfffffff0089cc490  adrp x10, #0xfffffff007dca000
+  0xfffffff0089cc494  add x10, x10, #0xcc8
+  0xfffffff0089cc498  cmp x8, w8, sxtw
+  0xfffffff0089cc49c  add x9, x10, w8, sxtw
+  0xfffffff0089cc4a0  add x16, x10, x8
+  0xfffffff0089cc4a4  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc4a8  csel x9, x9, x16, eq
+  0xfffffff0089cc4ac  ldr x8, [x9]
+  0xfffffff0089cc4b0  b #0xfffffff0089cc50c
+  0xfffffff0089cc4b4  mov w19, #0
+  0xfffffff0089cc4b8  b #0xfffffff0089cc540
+  0xfffffff0089cc4bc  ldr x8, [x23, #0x88]
+  0xfffffff0089cc4c0  ldr x19, [x8, #0x20]
+  0xfffffff0089cc4c4  cbz x19, #0xfffffff0089cc58c
+  0xfffffff0089cc4c8  ldr x20, [sp, #0x28]
+  0xfffffff0089cc4cc  ldr x0, [x19, #0x18]
+  0xfffffff0089cc4d0  ldr q0, [x19, #0x10]
+  0xfffffff0089cc4d4  str q0, [sp, #0x50]
+  0xfffffff0089cc4d8  cbz x0, #0xfffffff0089cc4e0
+  0xfffffff0089cc4dc  bl #0xfffffff0089c1774
+  0xfffffff0089cc4e0  add x1, sp, #0x50
+  0xfffffff0089cc4e4  ldr x0, [sp, #0x48]
+  0xfffffff0089cc4e8  bl #0xfffffff0089e4d20
+  0xfffffff0089cc4ec  ldr x0, [sp, #0x58]
+  0xfffffff0089cc4f0  cbz x0, #0xfffffff0089cc4f8
+  0xfffffff0089cc4f4  bl #0xfffffff0089c179c
+  0xfffffff0089cc4f8  ldr x19, [x19]
+  0xfffffff0089cc4fc  cbnz x19, #0xfffffff0089cc4cc
+  0xfffffff0089cc500  b #0xfffffff0089cc544
+  0xfffffff0089cc504  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc508  add x8, x8, #0xaec
+  0xfffffff0089cc50c  ldr w9, [x23, #0x1090]
+  0xfffffff0089cc510  stp x9, x19, [sp, #0x10]
+  0xfffffff0089cc514  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc518  add x9, x9, #0x422
+  0xfffffff0089cc51c  stp x8, x9, [sp]
+  0xfffffff0089cc520  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc524  add x0, x0, #0x310
+  0xfffffff0089cc528  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc52c  ldr x1, [x1, #0x540]
+  0xfffffff0089cc530  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc534  add x3, x3, #0x8f8
+  0xfffffff0089cc538  mov w2, #0x10
+  0xfffffff0089cc53c  bl #0xfffffff008a85008
+  0xfffffff0089cc540  ldr x20, [sp, #0x28]
+  0xfffffff0089cc544  ldr x0, [sp, #0x38]
+  0xfffffff0089cc548  cbz x20, #0xfffffff0089cc55c
+  0xfffffff0089cc54c  mov x21, x0
+  0xfffffff0089cc550  mov x0, x20
+  0xfffffff0089cc554  bl #0xfffffff0089c179c
+  0xfffffff0089cc558  mov x0, x21
+  0xfffffff0089cc55c  cbz x0, #0xfffffff0089cc564
+  0xfffffff0089cc560  bl #0xfffffff0089c179c
+  0xfffffff0089cc564  mov x0, x19
+  0xfffffff0089cc568  ldp x29, x30, [sp, #0x120]
+  0xfffffff0089cc56c  ldp x20, x19, [sp, #0x110]
+  0xfffffff0089cc570  ldp x22, x21, [sp, #0x100]
+  0xfffffff0089cc574  ldp x24, x23, [sp, #0xf0]
+  0xfffffff0089cc578  ldp x26, x25, [sp, #0xe0]
+  0xfffffff0089cc57c  ldp x28, x27, [sp, #0xd0]
+  0xfffffff0089cc580  ldp d9, d8, [sp, #0xc0]
+  0xfffffff0089cc584  add sp, sp, #0x130
+  0xfffffff0089cc588  retab 
+  0xfffffff0089cc58c  ldr x20, [sp, #0x28]
+  0xfffffff0089cc590  cbnz x20, #0xfffffff0089cc54c
+  0xfffffff0089cc594  b #0xfffffff0089cc55c
+=== CheckPrewire 0x89cc598 0xfffffff0089cc598..0xfffffff0089cd300 ===
+  0xfffffff0089cc598  bti c
+  0xfffffff0089cc59c  pacibsp 
+  0xfffffff0089cc5a0  sub sp, sp, #0x1a0
+  0xfffffff0089cc5a4  stp x28, x27, [sp, #0x140]
+  0xfffffff0089cc5a8  stp x26, x25, [sp, #0x150]
+  0xfffffff0089cc5ac  stp x24, x23, [sp, #0x160]
+  0xfffffff0089cc5b0  stp x22, x21, [sp, #0x170]
+  0xfffffff0089cc5b4  stp x20, x19, [sp, #0x180]
+  0xfffffff0089cc5b8  stp x29, x30, [sp, #0x190]
+  0xfffffff0089cc5bc  add x29, sp, #0x190
+  0xfffffff0089cc5c0  ldr x8, [x1]
+  0xfffffff0089cc5c4  cbz x8, #0xfffffff0089cc698
+  0xfffffff0089cc5c8  mov x19, x1
+  0xfffffff0089cc5cc  mov x22, x0
+  0xfffffff0089cc5d0  ldr w20, [x1, #0x14]
+  0xfffffff0089cc5d4  ldr x23, [x1, #0x18]
+  0xfffffff0089cc5d8  ldr x1, [x8, #0x1080]
+  0xfffffff0089cc5dc  stp xzr, xzr, [x29, #-0x68]
+  0xfffffff0089cc5e0  stp xzr, xzr, [x29, #-0x78]
+  0xfffffff0089cc5e4  stp xzr, xzr, [x29, #-0x88]
+  0xfffffff0089cc5e8  stur xzr, [x29, #-0x90]
+  0xfffffff0089cc5ec  ldr x0, [x0, #0x60]
+  0xfffffff0089cc5f0  sub x2, x29, #0x68
+  0xfffffff0089cc5f4  bl #0xfffffff0089b2758
+  0xfffffff0089cc5f8  tbz w0, #0, #0xfffffff0089cc6d4
+  0xfffffff0089cc5fc  ldr x8, [x19]
+  0xfffffff0089cc600  ldr x1, [x8, #0x1088]
+  0xfffffff0089cc604  sub x2, x29, #0x78
+  0xfffffff0089cc608  sub x3, x29, #0x88
+  0xfffffff0089cc60c  mov x0, x22
+  0xfffffff0089cc610  bl #0xfffffff0089c71d0
+  0xfffffff0089cc614  ldur x21, [x29, #-0x78]
+  0xfffffff0089cc618  cbz x21, #0xfffffff0089cc710
+  0xfffffff0089cc61c  ldur x24, [x29, #-0x88]
+  0xfffffff0089cc620  cbz x24, #0xfffffff0089cc710
+  0xfffffff0089cc624  ldr w28, [x21, #0x220]
+  0xfffffff0089cc628  ldr w27, [x24, #0xac]
+  0xfffffff0089cc62c  ldrb w10, [x24, #0x5e1]
+  0xfffffff0089cc630  ldr x9, [x19]
+  0xfffffff0089cc634  ldr w8, [x9, #0x1094]
+  0xfffffff0089cc638  mov x25, x8
+  0xfffffff0089cc63c  tbz w10, #0, #0xfffffff0089cc864
+  0xfffffff0089cc640  ldr w8, [x21, #0x1fb4]
+  0xfffffff0089cc644  cmp w25, w8
+  0xfffffff0089cc648  b.hs #0xfffffff0089cc8dc
+  0xfffffff0089cc64c  adrp x8, #0xfffffff00ae6b000
+  0xfffffff0089cc650  add x8, x8, #0x108
+  0xfffffff0089cc654  ldrb w8, [x8, #1]
+  0xfffffff0089cc658  tbz w8, #2, #0xfffffff0089ccb28
+  0xfffffff0089cc65c  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc660  add x8, x8, #0x860
+  0xfffffff0089cc664  ldr w8, [x8]
+  0xfffffff0089cc668  cmp w8, #3
+  0xfffffff0089cc66c  b.hi #0xfffffff0089cc9bc
+  0xfffffff0089cc670  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cc674  add x9, x9, #0xcc8
+  0xfffffff0089cc678  lsl x8, x8, #3
+  0xfffffff0089cc67c  cmp x8, w8, sxtw
+  0xfffffff0089cc680  add x10, x9, w8, sxtw
+  0xfffffff0089cc684  add x16, x9, x8
+  0xfffffff0089cc688  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc68c  csel x10, x10, x16, eq
+  0xfffffff0089cc690  ldr x8, [x10]
+  0xfffffff0089cc694  b #0xfffffff0089cc9c4
+  0xfffffff0089cc698  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc69c  add x8, x8, #0x860
+  0xfffffff0089cc6a0  ldr w8, [x8]
+  0xfffffff0089cc6a4  cmp w8, #3
+  0xfffffff0089cc6a8  b.hi #0xfffffff0089cc74c
+  0xfffffff0089cc6ac  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cc6b0  add x9, x9, #0xcc8
+  0xfffffff0089cc6b4  lsl x8, x8, #3
+  0xfffffff0089cc6b8  cmp x8, w8, sxtw
+  0xfffffff0089cc6bc  add x10, x9, w8, sxtw
+  0xfffffff0089cc6c0  add x16, x9, x8
+  0xfffffff0089cc6c4  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc6c8  csel x10, x10, x16, eq
+  0xfffffff0089cc6cc  ldr x8, [x10]
+  0xfffffff0089cc6d0  b #0xfffffff0089cc754
+  0xfffffff0089cc6d4  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc6d8  add x8, x8, #0x860
+  0xfffffff0089cc6dc  ldr w8, [x8]
+  0xfffffff0089cc6e0  cmp w8, #3
+  0xfffffff0089cc6e4  b.hi #0xfffffff0089cc78c
+  0xfffffff0089cc6e8  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cc6ec  add x9, x9, #0xcc8
+  0xfffffff0089cc6f0  lsl x8, x8, #3
+  0xfffffff0089cc6f4  cmp x8, w8, sxtw
+  0xfffffff0089cc6f8  add x10, x9, w8, sxtw
+  0xfffffff0089cc6fc  add x16, x9, x8
+  0xfffffff0089cc700  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc704  csel x10, x10, x16, eq
+  0xfffffff0089cc708  ldr x8, [x10]
+  0xfffffff0089cc70c  b #0xfffffff0089cc794
+  0xfffffff0089cc710  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc714  add x8, x8, #0x860
+  0xfffffff0089cc718  ldr w8, [x8]
+  0xfffffff0089cc71c  cmp w8, #3
+  0xfffffff0089cc720  b.hi #0xfffffff0089cc7d0
+  0xfffffff0089cc724  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cc728  add x9, x9, #0xcc8
+  0xfffffff0089cc72c  lsl x8, x8, #3
+  0xfffffff0089cc730  cmp x8, w8, sxtw
+  0xfffffff0089cc734  add x10, x9, w8, sxtw
+  0xfffffff0089cc738  add x16, x9, x8
+  0xfffffff0089cc73c  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc740  csel x10, x10, x16, eq
+  0xfffffff0089cc744  ldr x8, [x10]
+  0xfffffff0089cc748  b #0xfffffff0089cc7d8
+  0xfffffff0089cc74c  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc750  add x8, x8, #0xaec
+  0xfffffff0089cc754  mov w27, #0x2c2
+  0xfffffff0089cc758  movk w27, #0xe000, lsl #16
+  0xfffffff0089cc75c  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc760  add x9, x9, #0x48b
+  0xfffffff0089cc764  stp x8, x9, [sp]
+  0xfffffff0089cc768  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc76c  add x0, x0, #0x310
+  0xfffffff0089cc770  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc774  ldr x1, [x1, #0x540]
+  0xfffffff0089cc778  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc77c  add x3, x3, #0xd3d
+  0xfffffff0089cc780  mov w2, #0x10
+  0xfffffff0089cc784  bl #0xfffffff008a85008
+  0xfffffff0089cc788  b #0xfffffff0089cc840
+  0xfffffff0089cc78c  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc790  add x8, x8, #0xaec
+  0xfffffff0089cc794  ldr x9, [x19]
+  0xfffffff0089cc798  ldr x10, [x9, #0x1088]
+  0xfffffff0089cc79c  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc7a0  add x9, x9, #0x48b
+  0xfffffff0089cc7a4  stp x9, x10, [sp, #8]
+  0xfffffff0089cc7a8  str x8, [sp]
+  0xfffffff0089cc7ac  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc7b0  add x0, x0, #0x310
+  0xfffffff0089cc7b4  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc7b8  ldr x1, [x1, #0x540]
+  0xfffffff0089cc7bc  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc7c0  add x3, x3, #0xd66
+  0xfffffff0089cc7c4  mov w2, #0x10
+  0xfffffff0089cc7c8  bl #0xfffffff008a85008
+  0xfffffff0089cc7cc  b #0xfffffff0089cc810
+  0xfffffff0089cc7d0  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc7d4  add x8, x8, #0xaec
+  0xfffffff0089cc7d8  ldr x9, [x19]
+  0xfffffff0089cc7dc  ldr x10, [x9, #0x1088]
+  0xfffffff0089cc7e0  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc7e4  add x9, x9, #0x48b
+  0xfffffff0089cc7e8  stp x9, x10, [sp, #8]
+  0xfffffff0089cc7ec  str x8, [sp]
+  0xfffffff0089cc7f0  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc7f4  add x0, x0, #0x310
+  0xfffffff0089cc7f8  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc7fc  ldr x1, [x1, #0x540]
+  0xfffffff0089cc800  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc804  add x3, x3, #0xdbf
+  0xfffffff0089cc808  mov w2, #0x10
+  0xfffffff0089cc80c  bl #0xfffffff008a85008
+  0xfffffff0089cc810  mov w8, #0x2c2
+  0xfffffff0089cc814  movk w8, #0xe000, lsl #16
+  0xfffffff0089cc818  add w27, w8, #0x2e
+  0xfffffff0089cc81c  ldur x0, [x29, #-0x80]
+  0xfffffff0089cc820  cbz x0, #0xfffffff0089cc828
+  0xfffffff0089cc824  bl #0xfffffff0089c179c
+  0xfffffff0089cc828  ldur x0, [x29, #-0x70]
+  0xfffffff0089cc82c  cbz x0, #0xfffffff0089cc834
+  0xfffffff0089cc830  bl #0xfffffff0089c179c
+  0xfffffff0089cc834  ldur x0, [x29, #-0x60]
+  0xfffffff0089cc838  cbz x0, #0xfffffff0089cc840
+  0xfffffff0089cc83c  bl #0xfffffff0089c179c
+  0xfffffff0089cc840  mov x0, x27
+  0xfffffff0089cc844  ldp x29, x30, [sp, #0x190]
+  0xfffffff0089cc848  ldp x20, x19, [sp, #0x180]
+  0xfffffff0089cc84c  ldp x22, x21, [sp, #0x170]
+  0xfffffff0089cc850  ldp x24, x23, [sp, #0x160]
+  0xfffffff0089cc854  ldp x26, x25, [sp, #0x150]
+  0xfffffff0089cc858  ldp x28, x27, [sp, #0x140]
+  0xfffffff0089cc85c  add sp, sp, #0x1a0
+  0xfffffff0089cc860  retab 
+  0xfffffff0089cc864  ldr w10, [x24, #0x1a8]
+  0xfffffff0089cc868  cmp w8, w10
+  0xfffffff0089cc86c  b.hs #0xfffffff0089cc8fc
+  0xfffffff0089cc870  add x10, x24, #0x1d0
+  0xfffffff0089cc874  lsl x11, x8, #2
+  0xfffffff0089cc878  cmp x11, w11, sxtw
+  0xfffffff0089cc87c  add x12, x10, w11, sxtw
+  0xfffffff0089cc880  add x16, x10, x11
+  0xfffffff0089cc884  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc888  csel x12, x12, x16, eq
+  0xfffffff0089cc88c  ldr w25, [x12]
+  0xfffffff0089cc890  adrp x10, #0xfffffff00ae6b000
+  0xfffffff0089cc894  add x10, x10, #0x108
+  0xfffffff0089cc898  ldrb w10, [x10, #1]
+  0xfffffff0089cc89c  tbz w10, #2, #0xfffffff0089cc640
+  0xfffffff0089cc8a0  adrp x10, #0xfffffff00ae65000
+  0xfffffff0089cc8a4  add x10, x10, #0x860
+  0xfffffff0089cc8a8  ldr w10, [x10]
+  0xfffffff0089cc8ac  cmp w10, #3
+  0xfffffff0089cc8b0  b.hi #0xfffffff0089ccaa4
+  0xfffffff0089cc8b4  adrp x11, #0xfffffff007dca000
+  0xfffffff0089cc8b8  add x11, x11, #0xcc8
+  0xfffffff0089cc8bc  lsl x10, x10, #3
+  0xfffffff0089cc8c0  cmp x10, w10, sxtw
+  0xfffffff0089cc8c4  add x12, x11, w10, sxtw
+  0xfffffff0089cc8c8  add x16, x11, x10
+  0xfffffff0089cc8cc  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc8d0  csel x12, x12, x16, eq
+  0xfffffff0089cc8d4  ldr x10, [x12]
+  0xfffffff0089cc8d8  b #0xfffffff0089ccaac
+  0xfffffff0089cc8dc  cmp w8, #1
+  0xfffffff0089cc8e0  b.ne #0xfffffff0089cc938
+  0xfffffff0089cc8e4  adrp x8, #0xfffffff00ae6b000
+  0xfffffff0089cc8e8  add x8, x8, #0x108
+  0xfffffff0089cc8ec  ldrb w8, [x8, #1]
+  0xfffffff0089cc8f0  tbnz w8, #2, #0xfffffff0089cca18
+  0xfffffff0089cc8f4  mov w25, #0
+  0xfffffff0089cc8f8  b #0xfffffff0089ccb28
+  0xfffffff0089cc8fc  adrp x10, #0xfffffff00ae65000
+  0xfffffff0089cc900  add x10, x10, #0x860
+  0xfffffff0089cc904  ldr w10, [x10]
+  0xfffffff0089cc908  cmp w10, #3
+  0xfffffff0089cc90c  b.hi #0xfffffff0089cc974
+  0xfffffff0089cc910  adrp x11, #0xfffffff007dca000
+  0xfffffff0089cc914  add x11, x11, #0xcc8
+  0xfffffff0089cc918  lsl x10, x10, #3
+  0xfffffff0089cc91c  cmp x10, w10, sxtw
+  0xfffffff0089cc920  add x12, x11, w10, sxtw
+  0xfffffff0089cc924  add x16, x11, x10
+  0xfffffff0089cc928  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc92c  csel x12, x12, x16, eq
+  0xfffffff0089cc930  ldr x10, [x12]
+  0xfffffff0089cc934  b #0xfffffff0089cc97c
+  0xfffffff0089cc938  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cc93c  add x8, x8, #0x860
+  0xfffffff0089cc940  ldr w8, [x8]
+  0xfffffff0089cc944  cmp w8, #3
+  0xfffffff0089cc948  b.hi #0xfffffff0089cca54
+  0xfffffff0089cc94c  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cc950  add x9, x9, #0xcc8
+  0xfffffff0089cc954  lsl x8, x8, #3
+  0xfffffff0089cc958  cmp x8, w8, sxtw
+  0xfffffff0089cc95c  add x10, x9, w8, sxtw
+  0xfffffff0089cc960  add x16, x9, x8
+  0xfffffff0089cc964  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc968  csel x10, x10, x16, eq
+  0xfffffff0089cc96c  ldr x8, [x10]
+  0xfffffff0089cc970  b #0xfffffff0089cca5c
+  0xfffffff0089cc974  adrp x10, #0xfffffff007446000
+  0xfffffff0089cc978  add x10, x10, #0xaec
+  0xfffffff0089cc97c  mov w27, #0x2c2
+  0xfffffff0089cc980  movk w27, #0xe000, lsl #16
+  0xfffffff0089cc984  ldr x9, [x9, #0x1088]
+  0xfffffff0089cc988  stp x8, x9, [sp, #0x10]
+  0xfffffff0089cc98c  adrp x8, #0xfffffff00744c000
+  0xfffffff0089cc990  add x8, x8, #0x48b
+  0xfffffff0089cc994  stp x10, x8, [sp]
+  0xfffffff0089cc998  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc99c  add x0, x0, #0x310
+  0xfffffff0089cc9a0  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cc9a4  ldr x1, [x1, #0x540]
+  0xfffffff0089cc9a8  adrp x3, #0xfffffff007471000
+  0xfffffff0089cc9ac  add x3, x3, #0xe0e
+  0xfffffff0089cc9b0  mov w2, #0x10
+  0xfffffff0089cc9b4  bl #0xfffffff008a85008
+  0xfffffff0089cc9b8  b #0xfffffff0089cc81c
+  0xfffffff0089cc9bc  adrp x8, #0xfffffff007446000
+  0xfffffff0089cc9c0  add x8, x8, #0xaec
+  0xfffffff0089cc9c4  mov w9, #0xb40
+  0xfffffff0089cc9c8  umull x9, w25, w9
+  0xfffffff0089cc9cc  ldr x10, [x21, #0x1fb8]
+  0xfffffff0089cc9d0  cmp x9, w9, sxtw
+  0xfffffff0089cc9d4  add x11, x10, w9, sxtw
+  0xfffffff0089cc9d8  add x16, x10, x9
+  0xfffffff0089cc9dc  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cc9e0  csel x11, x11, x16, eq
+  0xfffffff0089cc9e4  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cc9e8  add x9, x9, #0x48b
+  0xfffffff0089cc9ec  stp x9, x11, [sp, #8]
+  0xfffffff0089cc9f0  str x8, [sp]
+  0xfffffff0089cc9f4  adrp x0, #0xfffffff007446000
+  0xfffffff0089cc9f8  add x0, x0, #0x310
+  0xfffffff0089cc9fc  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cca00  ldr x1, [x1, #0x540]
+  0xfffffff0089cca04  adrp x3, #0xfffffff007471000
+  0xfffffff0089cca08  add x3, x3, #0xf40
+  0xfffffff0089cca0c  mov w2, #0
+  0xfffffff0089cca10  bl #0xfffffff008a85008
+  0xfffffff0089cca14  b #0xfffffff0089ccb28
+  0xfffffff0089cca18  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cca1c  add x8, x8, #0x860
+  0xfffffff0089cca20  ldr w8, [x8]
+  0xfffffff0089cca24  cmp w8, #3
+  0xfffffff0089cca28  b.hi #0xfffffff0089ccae8
+  0xfffffff0089cca2c  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cca30  add x9, x9, #0xcc8
+  0xfffffff0089cca34  lsl x8, x8, #3
+  0xfffffff0089cca38  cmp x8, w8, sxtw
+  0xfffffff0089cca3c  add x10, x9, w8, sxtw
+  0xfffffff0089cca40  add x16, x9, x8
+  0xfffffff0089cca44  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cca48  csel x10, x10, x16, eq
+  0xfffffff0089cca4c  ldr x8, [x10]
+  0xfffffff0089cca50  b #0xfffffff0089ccaf0
+  0xfffffff0089cca54  adrp x8, #0xfffffff007446000
+  0xfffffff0089cca58  add x8, x8, #0xaec
+  0xfffffff0089cca5c  mov w27, #0x2c2
+  0xfffffff0089cca60  movk w27, #0xe000, lsl #16
+  0xfffffff0089cca64  ldr x9, [x19]
+  0xfffffff0089cca68  ldr x10, [x9, #0x1088]
+  0xfffffff0089cca6c  ldr w9, [x9, #0x1094]
+  0xfffffff0089cca70  stp x10, x9, [sp, #0x10]
+  0xfffffff0089cca74  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cca78  add x9, x9, #0x48b
+  0xfffffff0089cca7c  stp x8, x9, [sp]
+  0xfffffff0089cca80  adrp x0, #0xfffffff007446000
+  0xfffffff0089cca84  add x0, x0, #0x310
+  0xfffffff0089cca88  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cca8c  ldr x1, [x1, #0x540]
+  0xfffffff0089cca90  adrp x3, #0xfffffff007471000
+  0xfffffff0089cca94  add x3, x3, #0xefd
+  0xfffffff0089cca98  mov w2, #0x10
+  0xfffffff0089cca9c  bl #0xfffffff008a85008
+  0xfffffff0089ccaa0  b #0xfffffff0089cc81c
+  0xfffffff0089ccaa4  adrp x10, #0xfffffff007446000
+  0xfffffff0089ccaa8  add x10, x10, #0xaec
+  0xfffffff0089ccaac  ldr x9, [x9, #0x1088]
+  0xfffffff0089ccab0  stp x25, x9, [sp, #0x18]
+  0xfffffff0089ccab4  str x8, [sp, #0x10]
+  0xfffffff0089ccab8  adrp x8, #0xfffffff00744c000
+  0xfffffff0089ccabc  add x8, x8, #0x48b
+  0xfffffff0089ccac0  stp x10, x8, [sp]
+  0xfffffff0089ccac4  adrp x0, #0xfffffff007446000
+  0xfffffff0089ccac8  add x0, x0, #0x310
+  0xfffffff0089ccacc  adrp x1, #0xfffffff007de6000
+  0xfffffff0089ccad0  ldr x1, [x1, #0x540]
+  0xfffffff0089ccad4  adrp x3, #0xfffffff007471000
+  0xfffffff0089ccad8  add x3, x3, #0xe62
+  0xfffffff0089ccadc  mov w2, #0
+  0xfffffff0089ccae0  bl #0xfffffff008a85008
+  0xfffffff0089ccae4  b #0xfffffff0089cc640
+  0xfffffff0089ccae8  adrp x8, #0xfffffff007446000
+  0xfffffff0089ccaec  add x8, x8, #0xaec
+  0xfffffff0089ccaf0  ldr x10, [x21, #0x1fb8]
+  0xfffffff0089ccaf4  adrp x9, #0xfffffff00744c000
+  0xfffffff0089ccaf8  add x9, x9, #0x48b
+  0xfffffff0089ccafc  stp x9, x10, [sp, #8]
+  0xfffffff0089ccb00  str x8, [sp]
+  0xfffffff0089ccb04  adrp x0, #0xfffffff007446000
+  0xfffffff0089ccb08  add x0, x0, #0x310
+  0xfffffff0089ccb0c  adrp x1, #0xfffffff007de6000
+  0xfffffff0089ccb10  ldr x1, [x1, #0x540]
+  0xfffffff0089ccb14  adrp x3, #0xfffffff007471000
+  0xfffffff0089ccb18  add x3, x3, #0xebf
+  0xfffffff0089ccb1c  mov w2, #0
+  0xfffffff0089ccb20  bl #0xfffffff008a85008
+  0xfffffff0089ccb24  mov w25, #0
+  0xfffffff0089ccb28  ldp x8, x26, [x24, #0x98]
+  0xfffffff0089ccb2c  str x8, [sp, #0x68]
+  0xfffffff0089ccb30  cbz x26, #0xfffffff0089ccb3c
+  0xfffffff0089ccb34  mov x0, x26
+  0xfffffff0089ccb38  bl #0xfffffff0089c1774
+  0xfffffff0089ccb3c  mov w2, w25
+  0xfffffff0089ccb40  cmp w20, #2
+  0xfffffff0089ccb44  b.ne #0xfffffff0089ccbc0
+  0xfffffff0089ccb48  ldr x8, [x21, #0x1fb8]
+  0xfffffff0089ccb4c  mov w9, #0xb40
+  0xfffffff0089ccb50  umull x9, w25, w9
+  0xfffffff0089ccb54  add x9, x9, #0xa4c
+  0xfffffff0089ccb58  cmp x9, w9, sxtw
+  0xfffffff0089ccb5c  add x10, x8, w9, sxtw
+  0xfffffff0089ccb60  add x16, x8, x9
+  0xfffffff0089ccb64  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccb68  csel x10, x10, x16, eq
+  0xfffffff0089ccb6c  ldrb w10, [x10]
+  0xfffffff0089ccb70  adrp x9, #0xfffffff00ae6b000
+  0xfffffff0089ccb74  add x9, x9, #0x108
+  0xfffffff0089ccb78  ldr w9, [x9]
+  0xfffffff0089ccb7c  tbz w10, #0, #0xfffffff0089ccbd4
+  0xfffffff0089ccb80  tbz w9, #0xa, #0xfffffff0089ccf34
+  0xfffffff0089ccb84  adrp x9, #0xfffffff00ae65000
+  0xfffffff0089ccb88  add x9, x9, #0x860
+  0xfffffff0089ccb8c  ldr w9, [x9]
+  0xfffffff0089ccb90  cmp w9, #3
+  0xfffffff0089ccb94  b.hi #0xfffffff0089cd078
+  0xfffffff0089ccb98  adrp x10, #0xfffffff007dca000
+  0xfffffff0089ccb9c  add x10, x10, #0xcc8
+  0xfffffff0089ccba0  lsl x9, x9, #3
+  0xfffffff0089ccba4  cmp x9, w9, sxtw
+  0xfffffff0089ccba8  add x11, x10, w9, sxtw
+  0xfffffff0089ccbac  add x16, x10, x9
+  0xfffffff0089ccbb0  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccbb4  csel x11, x11, x16, eq
+  0xfffffff0089ccbb8  ldr x9, [x11]
+  0xfffffff0089ccbbc  b #0xfffffff0089cd080
+  0xfffffff0089ccbc0  ldr x8, [x23]
+  0xfffffff0089ccbc4  cbz x8, #0xfffffff0089ccc24
+  0xfffffff0089ccbc8  adrp x8, #0xfffffff00ae6b000
+  0xfffffff0089ccbcc  add x8, x8, #0x108
+  0xfffffff0089ccbd0  ldr w9, [x8]
+  0xfffffff0089ccbd4  str x2, [sp, #0x60]
+  0xfffffff0089ccbd8  stp x23, x26, [sp, #0x48]
+  0xfffffff0089ccbdc  tbz w9, #0xa, #0xfffffff0089cccc4
+  0xfffffff0089ccbe0  mov x26, x27
+  0xfffffff0089ccbe4  str x28, [sp, #0x58]
+  0xfffffff0089ccbe8  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089ccbec  add x8, x8, #0x860
+  0xfffffff0089ccbf0  ldr w8, [x8]
+  0xfffffff0089ccbf4  cmp w8, #3
+  0xfffffff0089ccbf8  b.hi #0xfffffff0089ccc60
+  0xfffffff0089ccbfc  adrp x9, #0xfffffff007dca000
+  0xfffffff0089ccc00  add x9, x9, #0xcc8
+  0xfffffff0089ccc04  lsl x8, x8, #3
+  0xfffffff0089ccc08  cmp x8, w8, sxtw
+  0xfffffff0089ccc0c  add x10, x9, w8, sxtw
+  0xfffffff0089ccc10  add x16, x9, x8
+  0xfffffff0089ccc14  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccc18  csel x10, x10, x16, eq
+  0xfffffff0089ccc1c  ldr x27, [x10]
+  0xfffffff0089ccc20  b #0xfffffff0089ccc68
+  0xfffffff0089ccc24  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089ccc28  add x8, x8, #0x860
+  0xfffffff0089ccc2c  ldr w8, [x8]
+  0xfffffff0089ccc30  cmp w8, #3
+  0xfffffff0089ccc34  b.hi #0xfffffff0089ccf78
+  0xfffffff0089ccc38  adrp x9, #0xfffffff007dca000
+  0xfffffff0089ccc3c  add x9, x9, #0xcc8
+  0xfffffff0089ccc40  lsl x8, x8, #3
+  0xfffffff0089ccc44  cmp x8, w8, sxtw
+  0xfffffff0089ccc48  add x10, x9, w8, sxtw
+  0xfffffff0089ccc4c  add x16, x9, x8
+  0xfffffff0089ccc50  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccc54  csel x10, x10, x16, eq
+  0xfffffff0089ccc58  ldr x8, [x10]
+  0xfffffff0089ccc5c  b #0xfffffff0089ccf80
+  0xfffffff0089ccc60  adrp x27, #0xfffffff007446000
+  0xfffffff0089ccc64  add x27, x27, #0xaec
+  0xfffffff0089ccc68  ldr x8, [x19]
+  0xfffffff0089ccc6c  ldr x28, [x8, #0x1088]
+  0xfffffff0089ccc70  ldr w23, [x8, #0x1090]
+  0xfffffff0089ccc74  ldr x0, [sp, #0x68]
+  0xfffffff0089ccc78  bl #0xfffffff00895242c
+  0xfffffff0089ccc7c  stp x23, x0, [sp, #0x30]
+  0xfffffff0089ccc80  mov x8, x25
+  0xfffffff0089ccc84  stp x26, x8, [sp, #0x20]
+  0xfffffff0089ccc88  ldr x8, [sp, #0x58]
+  0xfffffff0089ccc8c  stp x28, x8, [sp, #0x10]
+  0xfffffff0089ccc90  adrp x8, #0xfffffff00744c000
+  0xfffffff0089ccc94  add x8, x8, #0x48b
+  0xfffffff0089ccc98  stp x27, x8, [sp]
+  0xfffffff0089ccc9c  adrp x0, #0xfffffff007446000
+  0xfffffff0089ccca0  add x0, x0, #0x310
+  0xfffffff0089ccca4  adrp x1, #0xfffffff007de6000
+  0xfffffff0089ccca8  ldr x1, [x1, #0x540]
+  0xfffffff0089cccac  adrp x3, #0xfffffff007471000
+  0xfffffff0089cccb0  add x3, x3, #0xff1
+  0xfffffff0089cccb4  mov w2, #0
+  0xfffffff0089cccb8  bl #0xfffffff008a85008
+  0xfffffff0089cccbc  ldp x23, x26, [sp, #0x48]
+  0xfffffff0089cccc0  ldr x2, [sp, #0x60]
+  0xfffffff0089cccc4  ldr x8, [x19]
+  0xfffffff0089cccc8  ldr x1, [x8, #0x1088]
+  0xfffffff0089ccccc  mov w0, #0x105
+  0xfffffff0089cccd0  movk w0, #0x61b, lsl #16
+  0xfffffff0089cccd4  mov x3, #0
+  0xfffffff0089cccd8  mov x4, #0
+  0xfffffff0089cccdc  mov x5, #0
+  0xfffffff0089ccce0  bl #0xfffffff008a85198
+  0xfffffff0089ccce4  cmp w20, #2
+  0xfffffff0089ccce8  b.ne #0xfffffff0089cce1c
+  0xfffffff0089cccec  ldr x8, [x19]
+  0xfffffff0089cccf0  ldr w9, [x8, #0x1090]
+  0xfffffff0089cccf4  cbz w9, #0xfffffff0089ccf24
+  0xfffffff0089cccf8  mov x28, #0
+  0xfffffff0089cccfc  str wzr, [sp, #0x58]
+  0xfffffff0089ccd00  add x8, x8, #0x90
+  0xfffffff0089ccd04  add x23, x8, x28, lsl #4
+  0xfffffff0089ccd08  eor x16, x8, x23
+  0xfffffff0089ccd0c  tst x16, #-0x40000000000000
+  0xfffffff0089ccd10  b.eq #0xfffffff0089ccd18
+  0xfffffff0089ccd14  movk x23, #0xc8a2, lsl #48
+  0xfffffff0089ccd18  ldr w0, [x23, #0xc]
+  0xfffffff0089ccd1c  ldr w2, [x23, #4]
+  0xfffffff0089ccd20  cmp w0, #2
+  0xfffffff0089ccd24  b.eq #0xfffffff0089ccd40
+  0xfffffff0089ccd28  cmp w0, #1
+  0xfffffff0089ccd2c  b.ne #0xfffffff0089ccd4c
+  0xfffffff0089ccd30  ldr w8, [x21, #0x1f68]
+  0xfffffff0089ccd34  cmp w2, w8
+  0xfffffff0089ccd38  b.lo #0xfffffff0089ccd4c
+  0xfffffff0089ccd3c  b #0xfffffff0089cd3a8
+  0xfffffff0089ccd40  ldr w8, [x21, #0x1fb0]
+  0xfffffff0089ccd44  cmp w2, w8
+  0xfffffff0089ccd48  b.hs #0xfffffff0089cd36c
+  0xfffffff0089ccd4c  mov w8, #0x1f20
+  0xfffffff0089ccd50  add x1, x21, x8
+  0xfffffff0089ccd54  bl #0xfffffff008990ee4
+  0xfffffff0089ccd58  mov x3, x0
+  0xfffffff0089ccd5c  stp xzr, xzr, [sp, #0x70]
+  0xfffffff0089ccd60  ldp w1, w2, [x23]
+  0xfffffff0089ccd64  add x8, sp, #0x70
+  0xfffffff0089ccd68  ldr x0, [sp, #0x68]
+  0xfffffff0089ccd6c  bl #0xfffffff008a7dfac
+  0xfffffff0089ccd70  ldr x26, [sp, #0x70]
+  0xfffffff0089ccd74  cbz x26, #0xfffffff0089ccde8
+  0xfffffff0089ccd78  ldr x23, [sp, #0x78]
+  0xfffffff0089ccd7c  cbz x23, #0xfffffff0089ccd88
+  0xfffffff0089ccd80  mov x0, x23
+  0xfffffff0089ccd84  bl #0xfffffff0089c1774
+  0xfffffff0089ccd88  ldr x27, [x26, #0x170]
+  0xfffffff0089ccd8c  cbz x27, #0xfffffff0089ccd98
+  0xfffffff0089ccd90  mov x0, x27
+  0xfffffff0089ccd94  bl #0xfffffff008a84688
+  0xfffffff0089ccd98  mov w8, #2
+  0xfffffff0089ccd9c  str w8, [x26, #0x270]
+  0xfffffff0089ccda0  ldr x16, [x26]
+  0xfffffff0089ccda4  mov x17, x26
+  0xfffffff0089ccda8  movk x17, #0x1e9d, lsl #48
+  0xfffffff0089ccdac  autda x16, x17
+  0xfffffff0089ccdb0  ldr x8, [x16, #0x38]!
+  0xfffffff0089ccdb4  mov x0, x26
+  0xfffffff0089ccdb8  mov w1, #0x1388
+  0xfffffff0089ccdbc  movk x16, #0xcebd, lsl #48
+  0xfffffff0089ccdc0  blraa x8, x16
+  0xfffffff0089ccdc4  cbz x27, #0xfffffff0089ccdd0
+  0xfffffff0089ccdc8  mov x0, x27
+  0xfffffff0089ccdcc  bl #0xfffffff008a846c8
+  0xfffffff0089ccdd0  mov x0, x26
+  0xfffffff0089ccdd4  bl #0xfffffff0089cef1c
+  0xfffffff0089ccdd8  cbz x23, #0xfffffff0089ccdf0
+  0xfffffff0089ccddc  mov x0, x23
+  0xfffffff0089ccde0  bl #0xfffffff0089c179c
+  0xfffffff0089ccde4  b #0xfffffff0089ccdf0
+  0xfffffff0089ccde8  mov w8, #1
+  0xfffffff0089ccdec  str w8, [sp, #0x58]
+  0xfffffff0089ccdf0  ldr x0, [sp, #0x78]
+  0xfffffff0089ccdf4  cbz x0, #0xfffffff0089ccdfc
+  0xfffffff0089ccdf8  bl #0xfffffff0089c179c
+  0xfffffff0089ccdfc  add x28, x28, #1
+  0xfffffff0089cce00  ldr x8, [x19]
+  0xfffffff0089cce04  ldr w9, [x8, #0x1090]
+  0xfffffff0089cce08  cmp x28, x9
+  0xfffffff0089cce0c  b.lo #0xfffffff0089ccd00
+  0xfffffff0089cce10  ldp x23, x26, [sp, #0x48]
+  0xfffffff0089cce14  ldr w8, [sp, #0x58]
+  0xfffffff0089cce18  tbz w8, #0, #0xfffffff0089ccf24
+  0xfffffff0089cce1c  ldr x8, [x21, #0x1fb8]
+  0xfffffff0089cce20  mov w9, #0xb40
+  0xfffffff0089cce24  ldr x26, [sp, #0x60]
+  0xfffffff0089cce28  umull x9, w26, w9
+  0xfffffff0089cce2c  add x9, x9, #0x600
+  0xfffffff0089cce30  cmp x9, w9, sxtw
+  0xfffffff0089cce34  add x10, x8, w9, sxtw
+  0xfffffff0089cce38  add x16, x8, x9
+  0xfffffff0089cce3c  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cce40  csel x10, x10, x16, eq
+  0xfffffff0089cce44  ldr w8, [x10]
+  0xfffffff0089cce48  add x8, x8, x8, lsl #1
+  0xfffffff0089cce4c  lsl x1, x8, #0xa
+  0xfffffff0089cce50  adrp x0, #0xfffffff007de2000
+  0xfffffff0089cce54  add x0, x0, #0x3b8
+  0xfffffff0089cce58  bl #0xfffffff008a84638
+  0xfffffff0089cce5c  str x0, [sp, #0x58]
+  0xfffffff0089cce60  cbz x0, #0xfffffff0089ccf3c
+  0xfffffff0089cce64  ldr x8, [x21, #0x1fb8]
+  0xfffffff0089cce68  mov w9, #0xb40
+  0xfffffff0089cce6c  umull x9, w26, w9
+  0xfffffff0089cce70  add x9, x9, #0xa00
+  0xfffffff0089cce74  cmp x9, w9, sxtw
+  0xfffffff0089cce78  add x10, x8, w9, sxtw
+  0xfffffff0089cce7c  add x16, x8, x9
+  0xfffffff0089cce80  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cce84  csel x10, x10, x16, eq
+  0xfffffff0089cce88  ldr w8, [x10]
+  0xfffffff0089cce8c  add x8, x8, x8, lsl #1
+  0xfffffff0089cce90  lsl x1, x8, #0xa
+  0xfffffff0089cce94  adrp x0, #0xfffffff007de2000
+  0xfffffff0089cce98  add x0, x0, #0x408
+  0xfffffff0089cce9c  bl #0xfffffff008a84638
+  0xfffffff0089ccea0  cbz x0, #0xfffffff0089ccff4
+  0xfffffff0089ccea4  str x0, [sp, #0x40]
+  0xfffffff0089ccea8  ldr x26, [x19, #8]
+  0xfffffff0089cceac  ldr q0, [x19]
+  0xfffffff0089cceb0  stur q0, [x29, #-0xa0]
+  0xfffffff0089cceb4  cbz x26, #0xfffffff0089ccec0
+  0xfffffff0089cceb8  mov x0, x26
+  0xfffffff0089ccebc  bl #0xfffffff0089c1774
+  0xfffffff0089ccec0  ldr x23, [x24, #0xa0]
+  0xfffffff0089ccec4  ldur q0, [x24, #0x98]
+  0xfffffff0089ccec8  str q0, [sp, #0x70]
+  0xfffffff0089ccecc  cbz x23, #0xfffffff0089cced8
+  0xfffffff0089cced0  mov x0, x23
+  0xfffffff0089cced4  bl #0xfffffff0089c1774
+  0xfffffff0089cced8  ldur x28, [x29, #-0x70]
+  0xfffffff0089ccedc  stp x21, x28, [x29, #-0xb0]
+  0xfffffff0089ccee0  cbz x28, #0xfffffff0089cd0d4
+  0xfffffff0089ccee4  mov x0, x28
+  0xfffffff0089ccee8  bl #0xfffffff0089c1774
+  0xfffffff0089cceec  sub x1, x29, #0xa0
+  0xfffffff0089ccef0  add x2, sp, #0x70
+  0xfffffff0089ccef4  sub x3, x29, #0xb0
+  0xfffffff0089ccef8  mov w8, #0x1f20
+  0xfffffff0089ccefc  add x4, x21, x8
+  0xfffffff0089ccf00  sub x7, x29, #0x8c
+  0xfffffff0089ccf04  mov x0, x22
+  0xfffffff0089ccf08  mov x5, x25
+  0xfffffff0089ccf0c  ldr x6, [sp, #0x58]
+  0xfffffff0089ccf10  bl #0xfffffff0089cef88
+  0xfffffff0089ccf14  mov x27, x0
+  0xfffffff0089ccf18  mov x0, x28
+  0xfffffff0089ccf1c  bl #0xfffffff0089c179c
+  0xfffffff0089ccf20  b #0xfffffff0089cd100
+  0xfffffff0089ccf24  adrp x8, #0xfffffff00ae6b000
+  0xfffffff0089ccf28  add x8, x8, #0x108
+  0xfffffff0089ccf2c  ldrb w8, [x8, #1]
+  0xfffffff0089ccf30  tbnz w8, #2, #0xfffffff0089ccfb8
+  0xfffffff0089ccf34  mov w27, #0
+  0xfffffff0089ccf38  b #0xfffffff0089cd35c
+  0xfffffff0089ccf3c  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089ccf40  add x8, x8, #0x860
+  0xfffffff0089ccf44  ldr w8, [x8]
+  0xfffffff0089ccf48  cmp w8, #3
+  0xfffffff0089ccf4c  b.hi #0xfffffff0089cd030
+  0xfffffff0089ccf50  adrp x9, #0xfffffff007dca000
+  0xfffffff0089ccf54  add x9, x9, #0xcc8
+  0xfffffff0089ccf58  lsl x8, x8, #3
+  0xfffffff0089ccf5c  cmp x8, w8, sxtw
+  0xfffffff0089ccf60  add x10, x9, w8, sxtw
+  0xfffffff0089ccf64  add x16, x9, x8
+  0xfffffff0089ccf68  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccf6c  csel x10, x10, x16, eq
+  0xfffffff0089ccf70  ldr x8, [x10]
+  0xfffffff0089ccf74  b #0xfffffff0089cd038
+  0xfffffff0089ccf78  adrp x8, #0xfffffff007446000
+  0xfffffff0089ccf7c  add x8, x8, #0xaec
+  0xfffffff0089ccf80  mov w27, #0x2c2
+  0xfffffff0089ccf84  movk w27, #0xe000, lsl #16
+  0xfffffff0089ccf88  adrp x9, #0xfffffff00744c000
+  0xfffffff0089ccf8c  add x9, x9, #0x48b
+  0xfffffff0089ccf90  stp x8, x9, [sp]
+  0xfffffff0089ccf94  adrp x0, #0xfffffff007446000
+  0xfffffff0089ccf98  add x0, x0, #0x310
+  0xfffffff0089ccf9c  adrp x1, #0xfffffff007de6000
+  0xfffffff0089ccfa0  ldr x1, [x1, #0x540]
+  0xfffffff0089ccfa4  adrp x3, #0xfffffff007471000
+  0xfffffff0089ccfa8  add x3, x3, #0xfc2
+  0xfffffff0089ccfac  mov w2, #0x10
+  0xfffffff0089ccfb0  bl #0xfffffff008a85008
+  0xfffffff0089ccfb4  b #0xfffffff0089cd35c
+  0xfffffff0089ccfb8  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089ccfbc  add x8, x8, #0x860
+  0xfffffff0089ccfc0  ldr w8, [x8]
+  0xfffffff0089ccfc4  cmp w8, #3
+  0xfffffff0089ccfc8  b.hi #0xfffffff0089cd21c
+  0xfffffff0089ccfcc  adrp x9, #0xfffffff007dca000
+  0xfffffff0089ccfd0  add x9, x9, #0xcc8
+  0xfffffff0089ccfd4  lsl x8, x8, #3
+  0xfffffff0089ccfd8  cmp x8, w8, sxtw
+  0xfffffff0089ccfdc  add x10, x9, w8, sxtw
+  0xfffffff0089ccfe0  add x16, x9, x8
+  0xfffffff0089ccfe4  movk x16, #0x2bad, lsl #48
+  0xfffffff0089ccfe8  csel x10, x10, x16, eq
+  0xfffffff0089ccfec  ldr x8, [x10]
+  0xfffffff0089ccff0  b #0xfffffff0089cd224
+  0xfffffff0089ccff4  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089ccff8  add x8, x8, #0x860
+  0xfffffff0089ccffc  ldr w8, [x8]
+  0xfffffff0089cd000  cmp w8, #3
+  0xfffffff0089cd004  b.hi #0xfffffff0089cd258
+  0xfffffff0089cd008  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cd00c  add x9, x9, #0xcc8
+  0xfffffff0089cd010  lsl x8, x8, #3
+  0xfffffff0089cd014  cmp x8, w8, sxtw
+  0xfffffff0089cd018  add x10, x9, w8, sxtw
+  0xfffffff0089cd01c  add x16, x9, x8
+  0xfffffff0089cd020  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cd024  csel x10, x10, x16, eq
+  0xfffffff0089cd028  ldr x8, [x10]
+  0xfffffff0089cd02c  b #0xfffffff0089cd260
+  0xfffffff0089cd030  adrp x8, #0xfffffff007446000
+  0xfffffff0089cd034  add x8, x8, #0xaec
+  0xfffffff0089cd038  mov w22, #0x105
+  0xfffffff0089cd03c  movk w22, #0x61b, lsl #16
+  0xfffffff0089cd040  ldr x24, [sp, #0x58]
+  0xfffffff0089cd044  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cd048  add x9, x9, #0x48b
+  0xfffffff0089cd04c  stp x8, x9, [sp]
+  0xfffffff0089cd050  adrp x0, #0xfffffff007446000
+  0xfffffff0089cd054  add x0, x0, #0x310
+  0xfffffff0089cd058  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cd05c  ldr x1, [x1, #0x540]
+  0xfffffff0089cd060  adrp x3, #0xfffffff007472000
+  0xfffffff0089cd064  add x3, x3, #0x12b
+  0xfffffff0089cd068  mov w2, #0x10
+  0xfffffff0089cd06c  bl #0xfffffff008a85008
+  0xfffffff0089cd070  mov x26, #0
+  0xfffffff0089cd074  b #0xfffffff0089cd29c
+  0xfffffff0089cd078  adrp x9, #0xfffffff007446000
+  0xfffffff0089cd07c  add x9, x9, #0xaec
+  0xfffffff0089cd080  mov w10, #0xb40
+  0xfffffff0089cd084  umull x10, w2, w10
+  0xfffffff0089cd088  cmp x10, w10, sxtw
+  0xfffffff0089cd08c  add x11, x8, w10, sxtw
+  0xfffffff0089cd090  add x16, x8, x10
+  0xfffffff0089cd094  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cd098  csel x11, x11, x16, eq
+  0xfffffff0089cd09c  adrp x8, #0xfffffff00744c000
+  0xfffffff0089cd0a0  add x8, x8, #0x48b
+  0xfffffff0089cd0a4  stp x9, x8, [sp]
+  0xfffffff0089cd0a8  str x11, [sp, #0x10]
+  0xfffffff0089cd0ac  adrp x0, #0xfffffff007446000
+  0xfffffff0089cd0b0  add x0, x0, #0x310
+  0xfffffff0089cd0b4  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cd0b8  ldr x1, [x1, #0x540]
+  0xfffffff0089cd0bc  adrp x3, #0xfffffff007471000
+  0xfffffff0089cd0c0  add x3, x3, #0xf62
+  0xfffffff0089cd0c4  mov w2, #0
+  0xfffffff0089cd0c8  bl #0xfffffff008a85008
+  0xfffffff0089cd0cc  mov w27, #0
+  0xfffffff0089cd0d0  b #0xfffffff0089cd35c
+  0xfffffff0089cd0d4  sub x1, x29, #0xa0
+  0xfffffff0089cd0d8  add x2, sp, #0x70
+  0xfffffff0089cd0dc  sub x3, x29, #0xb0
+  0xfffffff0089cd0e0  mov w8, #0x1f20
+  0xfffffff0089cd0e4  add x4, x21, x8
+  0xfffffff0089cd0e8  sub x7, x29, #0x8c
+  0xfffffff0089cd0ec  mov x0, x22
+  0xfffffff0089cd0f0  mov x5, x25
+  0xfffffff0089cd0f4  ldr x6, [sp, #0x58]
+  0xfffffff0089cd0f8  bl #0xfffffff0089cef88
+  0xfffffff0089cd0fc  mov x27, x0
+  0xfffffff0089cd100  cbz x23, #0xfffffff0089cd10c
+  0xfffffff0089cd104  mov x0, x23
+  0xfffffff0089cd108  bl #0xfffffff0089c179c
+  0xfffffff0089cd10c  cbz x26, #0xfffffff0089cd118
+  0xfffffff0089cd110  mov x0, x26
+  0xfffffff0089cd114  bl #0xfffffff0089c179c
+  0xfffffff0089cd118  ldr x23, [sp, #0x48]
+  0xfffffff0089cd11c  cbz w27, #0xfffffff0089cd15c
+  0xfffffff0089cd120  adrp x8, #0xfffffff00ae65000
+  0xfffffff0089cd124  add x8, x8, #0x860
+  0xfffffff0089cd128  ldr w8, [x8]
+  0xfffffff0089cd12c  cmp w8, #3
+  0xfffffff0089cd130  b.hi #0xfffffff0089cd1d4
+  0xfffffff0089cd134  adrp x9, #0xfffffff007dca000
+  0xfffffff0089cd138  add x9, x9, #0xcc8
+  0xfffffff0089cd13c  lsl x8, x8, #3
+  0xfffffff0089cd140  cmp x8, w8, sxtw
+  0xfffffff0089cd144  add x10, x9, w8, sxtw
+  0xfffffff0089cd148  add x16, x9, x8
+  0xfffffff0089cd14c  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cd150  csel x10, x10, x16, eq
+  0xfffffff0089cd154  ldr x8, [x10]
+  0xfffffff0089cd158  b #0xfffffff0089cd1dc
+  0xfffffff0089cd15c  ldr x26, [x19, #8]
+  0xfffffff0089cd160  ldr q0, [x19]
+  0xfffffff0089cd164  stur q0, [x29, #-0xc0]
+  0xfffffff0089cd168  cbz x26, #0xfffffff0089cd174
+  0xfffffff0089cd16c  mov x0, x26
+  0xfffffff0089cd170  bl #0xfffffff0089c1774
+  0xfffffff0089cd174  ldr x23, [x24, #0xa0]
+  0xfffffff0089cd178  ldur q0, [x24, #0x98]
+  0xfffffff0089cd17c  str q0, [sp, #0x70]
+  0xfffffff0089cd180  cbz x23, #0xfffffff0089cd18c
+  0xfffffff0089cd184  mov x0, x23
+  0xfffffff0089cd188  bl #0xfffffff0089c1774
+  0xfffffff0089cd18c  stp x21, x28, [sp, #0xc0]
+  0xfffffff0089cd190  cbz x28, #0xfffffff0089cd3e4
+  0xfffffff0089cd194  mov x0, x28
+  0xfffffff0089cd198  bl #0xfffffff0089c1774
+  0xfffffff0089cd19c  sub x1, x29, #0xc0
+  0xfffffff0089cd1a0  add x2, sp, #0x70
+  0xfffffff0089cd1a4  add x3, sp, #0xc0
+  0xfffffff0089cd1a8  mov w8, #0x1f20
+  0xfffffff0089cd1ac  add x4, x21, x8
+  0xfffffff0089cd1b0  sub x7, x29, #0x90
+  0xfffffff0089cd1b4  mov x0, x22
+  0xfffffff0089cd1b8  mov x5, x25
+  0xfffffff0089cd1bc  ldr x6, [sp, #0x40]
+  0xfffffff0089cd1c0  bl #0xfffffff0089cf520
+  0xfffffff0089cd1c4  mov x27, x0
+  0xfffffff0089cd1c8  mov x0, x28
+  0xfffffff0089cd1cc  bl #0xfffffff0089c179c
+  0xfffffff0089cd1d0  b #0xfffffff0089cd410
+  0xfffffff0089cd1d4  adrp x8, #0xfffffff007446000
+  0xfffffff0089cd1d8  add x8, x8, #0xaec
+  0xfffffff0089cd1dc  mov w22, #0x105
+  0xfffffff0089cd1e0  movk w22, #0x61b, lsl #16
+  0xfffffff0089cd1e4  ldr x24, [sp, #0x58]
+  0xfffffff0089cd1e8  ldr x26, [sp, #0x40]
+  0xfffffff0089cd1ec  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cd1f0  add x9, x9, #0x48b
+  0xfffffff0089cd1f4  stp x8, x9, [sp]
+  0xfffffff0089cd1f8  adrp x0, #0xfffffff007446000
+  0xfffffff0089cd1fc  add x0, x0, #0x310
+  0xfffffff0089cd200  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cd204  ldr x1, [x1, #0x540]
+  0xfffffff0089cd208  adrp x3, #0xfffffff007472000
+  0xfffffff0089cd20c  add x3, x3, #0x1a4
+  0xfffffff0089cd210  mov w2, #0x10
+  0xfffffff0089cd214  bl #0xfffffff008a85008
+  0xfffffff0089cd218  b #0xfffffff0089cd2a8
+  0xfffffff0089cd21c  adrp x8, #0xfffffff007446000
+  0xfffffff0089cd220  add x8, x8, #0xaec
+  0xfffffff0089cd224  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cd228  add x9, x9, #0x48b
+  0xfffffff0089cd22c  stp x8, x9, [sp]
+  0xfffffff0089cd230  adrp x0, #0xfffffff007446000
+  0xfffffff0089cd234  add x0, x0, #0x310
+  0xfffffff0089cd238  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cd23c  ldr x1, [x1, #0x540]
+  0xfffffff0089cd240  adrp x3, #0xfffffff007472000
+  0xfffffff0089cd244  add x3, x3, #0x101
+  0xfffffff0089cd248  mov w2, #0
+  0xfffffff0089cd24c  bl #0xfffffff008a85008
+  0xfffffff0089cd250  mov w27, #0
+  0xfffffff0089cd254  b #0xfffffff0089cd35c
+  0xfffffff0089cd258  adrp x8, #0xfffffff007446000
+  0xfffffff0089cd25c  add x8, x8, #0xaec
+  0xfffffff0089cd260  mov w22, #0x105
+  0xfffffff0089cd264  movk w22, #0x61b, lsl #16
+  0xfffffff0089cd268  ldr x24, [sp, #0x58]
+  0xfffffff0089cd26c  adrp x9, #0xfffffff00744c000
+  0xfffffff0089cd270  add x9, x9, #0x48b
+  0xfffffff0089cd274  stp x8, x9, [sp]
+  0xfffffff0089cd278  adrp x0, #0xfffffff007446000
+  0xfffffff0089cd27c  add x0, x0, #0x310
+  0xfffffff0089cd280  adrp x1, #0xfffffff007de6000
+  0xfffffff0089cd284  ldr x1, [x1, #0x540]
+  0xfffffff0089cd288  adrp x3, #0xfffffff007472000
+  0xfffffff0089cd28c  add x3, x3, #0x167
+  0xfffffff0089cd290  mov w2, #0x10
+  0xfffffff0089cd294  bl #0xfffffff008a85008
+  0xfffffff0089cd298  mov x26, #0
+  0xfffffff0089cd29c  mov w8, #0x2c2
+  0xfffffff0089cd2a0  movk w8, #0xe000, lsl #16
+  0xfffffff0089cd2a4  sub w27, w8, #5
+  0xfffffff0089cd2a8  ldr x10, [sp, #0x60]
+  0xfffffff0089cd2ac  cmp w20, #1
+  0xfffffff0089cd2b0  b.ne #0xfffffff0089cd2c0
+  0xfffffff0089cd2b4  ldr x0, [x23]
+  0xfffffff0089cd2b8  bl #0xfffffff0089ce594
+  0xfffffff0089cd2bc  ldr x10, [sp, #0x60]
+  0xfffffff0089cd2c0  cbz x24, #0xfffffff0089cd2fc
+  0xfffffff0089cd2c4  ldur w25, [x29, #-0x8c]
+  0xfffffff0089cd2c8  ldr x8, [x21, #0x1fb8]
+  0xfffffff0089cd2cc  mov w9, #0xb40
+  0xfffffff0089cd2d0  umull x9, w10, w9
+  0xfffffff0089cd2d4  add x9, x9, #0x600
+  0xfffffff0089cd2d8  cmp x9, w9, sxtw
+  0xfffffff0089cd2dc  add x10, x8, w9, sxtw
+  0xfffffff0089cd2e0  add x16, x8, x9
+  0xfffffff0089cd2e4  movk x16, #0x2bad, lsl #48
+  0xfffffff0089cd2e8  csel x10, x10, x16, eq
+  0xfffffff0089cd2ec  ldr w3, [x10]
+  0xfffffff0089cd2f0  mov x1, x24
+  0xfffffff0089cd2f4  mov x2, x25
+  0xfffffff0089cd2f8  bl #0xfffffff0089d0f30
+  0xfffffff0089cd2fc  cbz x26, #0xfffffff0089cd338

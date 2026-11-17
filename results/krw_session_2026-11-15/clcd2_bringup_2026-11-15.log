@@ -1,0 +1,17 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+=== clcd2 bringup: sel 15 / sel 20 via bring-up sequence ===
+  conn=0xad07
+  sel  4 -> 0x00000000  out[0]=0x46a (token)
+  sel  7 -> 0x00000000
+  sel  8 -> 0x00000000  out[0]=0x2ee out[1]=0x536
+  sel  5 -> 0x00000000 (provider setup struct 0x6e0)
+  sel 18 -> 0x00000000  out[0]=0x1
+  sel 25 -> 0x00000000  out[0]=0x1
+  sel 16 -> 0xe00002c7
+  sel 19 -> 0x00000000
+  sel 24 -> 0xe00002c7
+  sel 27 -> 0xe00002c7 (struct out 3084 bytes)
+  sel 17 -> 0xe00002c7 (bring-up complete)
+  --- sel 15 / sel 20 post-bringup ---
+  sel 15 -> 0xe00002bc  out[0]=0x0
+  sel 20 -> 0xe00002bc

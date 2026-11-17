@@ -17,9 +17,13 @@ IOSurface kext in this kernelcache:
 
 Run: /usr/bin/python3 lab/kc/plane_region_consumers.py
 """
+import os
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 
@@ -65,7 +69,7 @@ def dests(op: str):
 def main() -> int:
     data = KC.read_bytes()
     md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
-    ins = list(md.disasm(data[LO - BASE:HI - BASE], LO))
+    ins = list(disasm_all(md, data[LO - BASE:HI - BASE], LO))
     print(f"__TEXT_EXEC {LO:#x}..{HI:#x} ({SIZE:#x} bytes) -> {len(ins)} instructions")
 
     hits = 0

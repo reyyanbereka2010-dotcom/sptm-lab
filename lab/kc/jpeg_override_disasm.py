@@ -2,7 +2,9 @@
 """Disassemble AppleJPEGDriverUserClient vtable overrides (esp. the
 externalMethod candidate at vtable slot 187 = 0xfffffff008c7b0b4) with
 capstone: annotate adrp+add cstring refs, bl targets, cmp/cbz targets."""
-import struct, bisect, json
+import struct, bisect, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all
 import capstone
 
 KC = "/Users/USER/sptm-lab/lab/kc/kernel-24A446.decompressed"
@@ -92,5 +94,5 @@ for name, lo, hi in FUNCS:
     fo = v2f(lo)
     code = f[fo:fo + (hi - lo)]
     REGVAL.clear()
-    for ins in md.disasm(code, lo):
+    for ins in disasm_all(md, code, lo):
         print("  %08x: %-8s %-40s %s" % (ins.address, ins.mnemonic, ins.op_str, annotate(ins)))

@@ -1,0 +1,37 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+necpfuzz v2 — confirmed opt=0x1120 reachability probe (§142.6)
+  target: necp_set_socket_resolver_signature_from_parameters @ 0xa51f4f4
+  dispatch: BTJ[0x11f] → 0xa7c470c → 0xa7c4798 → fn
+  TLV: 16 bytes at socket+0x1d0; byte9 bit0 = new(0)/update(1)
+  --- AF_INET (fd=108) ---
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=new_all_zero -> errno=22(Invalid argument)
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=update_all_zero -> errno=2(No such file or directory)
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=new_nonzero_key -> errno=2(No such file or directory)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=new_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=update_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=new_nonzero_key -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=new_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=update_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=new_nonzero_key -> errno=42(Protocol not available)
+  --- AF_INET6 (fd=108) ---
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=new_all_zero -> errno=22(Invalid argument)
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=update_all_zero -> errno=2(No such file or directory)
+    setsockopt level=SOL_SOCKET=0xffff opt=0x1120 blob=new_nonzero_key -> errno=2(No such file or directory)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=new_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=update_all_zero -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_TCP=6 opt=0x1120 blob=new_nonzero_key -> errno=42(Protocol not available)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=new_all_zero -> errno=22(Invalid argument)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=update_all_zero -> errno=22(Invalid argument)
+    setsockopt level=IPPROTO_IP=0 opt=0x1120 blob=new_nonzero_key -> errno=22(Invalid argument)
+  --- range scan 0x1001..0x1030 with SOL_SOCKET ---
+    OK opt=0x1005
+    OK opt=0x1006
+    OK opt=0x1022
+    OK opt=0x1023
+    OK opt=0x1025
+    OK opt=0x1027
+    unusual opt=0x1010 errno=102(Operation not supported on socket)
+    unusual opt=0x1026 errno=1(Operation not permitted)
+  PF_SYSTEM/SYSPROTO_CONTROL socket: opened ok
+    setsockopt opt=0x1120 -> errno=22(Invalid argument)
+  [O] BTJ dispatch pinned; reachability from uid=501 requires device run

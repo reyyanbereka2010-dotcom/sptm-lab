@@ -1,0 +1,138 @@
+ 87@
+!79T
+"@9q 
+%79)!
+%s(%s:%d) - fte(%p), new_type(%s), page_flags(%u), read_refcnt(%d) iommu_read_refcnt(%u)
+%s(%s:%d) - papt_start(%#llx), num_mappings(%u), flags(%#x)
+%s: %s: iommu_read_refcnt (0x%hhx) > read_refcnt(0x%x) for FTE %p
+%s: (range %s): no primary range found for requested alias at phys %p, size %u
+%s: (range %s): reserved VA range must not have a physical address
+%s: Failed to verify TLBI
+%s: The GMMU TLBI verification register should be 8B-aligned
+%s: UAT Dekker gate acquisition timed out after %llu ns (spun for %llu cycles)
+%s: UAT Dekker lock acquisition timed out after %llu ns (spun for %llu cycles)
+%s: dart %p (%s:%u): Inconsistent unganged clock protection configuration
+%s: dart %p (%s:%u): relaxed_rw_protections and allow_pte_remap are not supported together
+%s: gmmu-tlbi-verification-bit (%llu) is unset or out of range [0, 63]
+%s: unexpected size %u for property '%s'
+%s: verify-gmmu-tlbis-at-sync is enabled but gmmu-tlbi-verification-reg is not set
+'87@
+(%@6
+(&dart_gapf_ungang_map[state->gapf_ungang_map_index].lock)
+()79d
+(M@8(.
+(k!l
+)Qiy*
+)Qiyi
+)w9H
+*!Y9
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/boot/hib/hibernate_restore.c
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/core/sptm_hibentry.c
+/Library/Caches/com.apple.xbs/0BB8184F-FCFF-4AB5-BDF3-6B30F4979E40/TemporaryDirectory.oUxaIk/Sources/SPTM/sptm/iommu/dart/t8110dart.c
+/chosen/manifest-properties
+0x4B1D000000000003ULL
+1@9i
+4h+p9
+5h:@
+5u*@
+6h"p9
+6hBp9H"
+6hS@
+6hVp9h
+7`>@
+8kA3
+8nn@
+8nv@
+8n~@
+9ikB
+9jV@
+=h*@
+=hZ@
+=hf@
+=iR@
+=lj@
+=lr@
+=lz@
+?1@q
+@9H(
+@9H2
+@9i&
+@9i0
+@x)*
+@yi-
+AB9(%
+D)`$
+D@9H
+G9ub
+H!Y9
+H+@6
+H@6S
+JAB9j%
+JQiy+
+Jki8
+K!Y9
+L@9h
+QiyI
+R)k(8;
+RJkh8
+Rh{s
+SPTM-820.60.12|2026-10-24:01:08:56.464194|
+SPTM_FUNCTIONID_REMAP_REGION_RNX
+T #C
+T(G@
+T({w
+T*)w9
+T-E@9-
+TH)@)
+TIE@9
+TIE@9I
+TNE@9.
+T_y,
+Th"p9(
+Th#p9H
+Th7@
+Th:p9
+ThBp9
+ThBp9h
+ThNp9(r
+Thn@
+Tt*@
+Tv*@
+U@6(
+VIOLATION_NVME_ILLEGAL_HIBERNATION_QUEUE_LATCH
+VIOLATION_T8110_DART_UNGANG_GAPF_RACE
+X6I)A
+`z5x
+eR9c
+enforce_no_hib_latch
+gmmu-tlbi-verification-bit
+gmmu-tlbi-verification-reg
+h'T)
+hBp9(
+hBp9h
+hib_header_copy->handoffPageCount < HIB_HANDOFF_PAGECOUNT_LIMIT
+iZp9)
+internal-use-only-unit
+iuos
+jZp9J
+kAB9
+kZp9k
+kh.@
+ki2@
+k|:@
+o9(n
+o9h%
+p9h1
+sptm_allow_vm_isa_internal_guests
+sptm_is_iuou_or_iuos_device
+sptm_prepare_region_for_remapping
+sptm_remap_region_rnx
+sptm_t8110dart_skip_disable_clock_protection_write
+target_papt.num_mappings
+target_papt.start
+uat_dekker_gate_lock
+uat_dekkerlock_lock
+uat_sync_outer_tlb_sapt_flush
+verify-gmmu-tlbis-at-sync
+y6x(A%
+~A6H

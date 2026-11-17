@@ -1,0 +1,12 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+ipcfuzz — ipc_port request-table notify stress (112507 / Site-2)
+  host pin: kernel fn 0xfffffff00a215050 (discarded-bounds str) [O]
+  ops=20000 threads=6 — bounded, not a write PoC
+  sequential DEAD_NAME: live=256/256
+  replace-storm rounds=1152 on 24 ports
+  race: joined (90s cap)
+  kern_return histogram (11439 calls):
+    kr=0 (KERN_SUCCESS) count=11439
+  KERN_SUCCESS=11439/11439
+  survived=yes  (process still here — no kernel abort observed)
+  note: a hit would be a kernel panic/abort, not a userspace kr [I]

@@ -22,8 +22,11 @@ import sys
 import capstone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import uc_paths  # noqa: E402
+from kext_names import KextNameError, resolve_kext_name  # noqa: E402
+from arm64_sweep import disasm_all  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
@@ -48,16 +51,25 @@ def _regions(data):
 
 
 def kext_sections(data, name):
-    """(n, sections, all_regions) for kext `name`.
+    """(resolved_bundle_id, sections, all_regions) for kext `name`.
+
+    `name` may be a short unique component (e.g. AppleJPEGDriver). Resolution
+    is shared via lab/kext_names.py so a short name never silently scans the
+    wrong id and report zero tables/handlers.
 
     `sections` is a list of (kext, segname, sectname, file_off, file_end, va)
     tuples. Raises KextNotFound (a SystemExit subclass, matching what callers
-    already guard for) when the kext is absent from this build.
+    already guard for) when the kext is absent or the name is ambiguous.
     """
     regs = _regions(data)
+    known = {kn for _f0, _f1, _va, kn, _sn in regs}
+    try:
+        resolved = resolve_kext_name(name, known)
+    except KextNameError as exc:
+        raise KextNotFound(str(exc)) from exc
     secs = []
     for f0, f1, va, kn, sn in regs:
-        if kn == name:
+        if kn == resolved:
             # uc_paths does not expose the segment name separately; the
             # __text/__cstring/... strings it returns ARE section names, and the
             # callers only ever key on the section. Keep segname None so
@@ -65,7 +77,7 @@ def kext_sections(data, name):
             secs.append((kn, None, sn, f0, f1, va))
     if not secs:
         raise KextNotFound(f"kext not found: {name}")
-    return len(secs), secs, regs
+    return resolved, secs, regs
 
 
 def get_section(data, sections, segname, sectname):
@@ -115,7 +127,7 @@ def canon_insns(body, base, sections):
     semdiff.py applies a stricter, address-blind normalisation of its own.
     """
     out = []
-    for ins in MD.disasm(body, base):
+    for ins in disasm_all(MD, body, base):
         parts = []
         for o in ins.operands:
             if o.type == capstone.arm64.ARM64_OP_REG:

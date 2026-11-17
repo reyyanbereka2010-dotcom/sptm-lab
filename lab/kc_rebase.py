@@ -33,14 +33,11 @@ Observed fixups metadata for this kernelcache:
 import struct
 import sys
 
-KC_PATH = "lab/kc/kernel.decompressed"
-IODART_FAMILY_TEXT_EXEC = (0xFFFFFFF009936A90, 0x14424)
-# IODARTFamily __mod_init_func: fileoff 0xfeec80, size 0x38 (7 entries)
-MOD_INIT = (0xFEEC80, 0x38)
-# IODARTClient metaclass vtable region observed at this vmaddr
-METACLASS_VTABLE = 0xFFFFFFF007FF4078
-# __const of IODARTFamily: vmaddr 0xfffffff007ff2cf0, fileoff 0xfeecf0
-CONST_OFF, CONST_VM = 0xFEECF0, 0xFFFFFFF007FF2CF0
+KC_PATH = "lab/kc/kernel-24A446.decompressed"
+IODART_FAMILY_TEXT_EXEC = (0xFFFFFFF0098F50A0, 0x13FA8)
+MOD_INIT = (0xFDD5B0, 0x38)
+METACLASS_VTABLE = 0xFFFFFFF007FE29A8
+CONST_OFF, CONST_VM = 0xFDD620, 0xFFFFFFF007FE1620
 
 LC_SEGMENT_64 = 0x19
 LC_DYLD_CHAINED_FIXUPS = 0x80000034

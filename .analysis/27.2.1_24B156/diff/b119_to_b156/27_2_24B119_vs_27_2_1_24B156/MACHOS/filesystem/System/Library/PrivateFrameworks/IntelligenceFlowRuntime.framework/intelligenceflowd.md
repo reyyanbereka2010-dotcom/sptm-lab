@@ -1,0 +1,17 @@
+## intelligenceflowd
+
+> `/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/intelligenceflowd`
+
+### Sections with Same Size but Changed Content
+
+- `__TEXT.__const`
+- `__TEXT.__info_plist`
+
+```diff
+
+-3605.22.501.11.0
++3605.22.501.13.0
+   __TEXT.__text: 0x94
+   __TEXT.__auth_stubs: 0x30
+   __TEXT.__const: 0x52
+```

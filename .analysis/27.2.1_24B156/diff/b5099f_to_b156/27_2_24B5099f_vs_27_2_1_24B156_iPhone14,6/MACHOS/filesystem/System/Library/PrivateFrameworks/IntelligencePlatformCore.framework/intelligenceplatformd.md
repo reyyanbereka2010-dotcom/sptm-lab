@@ -1,0 +1,19 @@
+## intelligenceplatformd
+
+> `/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/intelligenceplatformd`
+
+### Sections with Same Size but Changed Content
+
+- `__DATA.__objc_selrefs`
+
+```diff
+
+   __TEXT.__swift5_fieldmd: 0x10
+   __TEXT.__swift5_proto: 0x4
+   __TEXT.__swift5_types: 0x4
+-  __TEXT.__info_plist: 0x585
++  __TEXT.__info_plist: 0x583
+   __TEXT.__objc_methname: 0x18
+   __TEXT.__unwind_info: 0x70
+   __DATA_CONST.__const: 0xd8
+```

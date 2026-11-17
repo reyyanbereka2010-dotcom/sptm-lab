@@ -1,0 +1,5 @@
+[*] offsets: loaded offsets_27.0.1.json
+[*] target : iPhone14,6 (A15 Bionic (t8110))
+[!] could not talk to the device over usbmuxd: No module named 'pymobiledevice3'
+[!] if it was just plugged in: unlock the iPhone and tap 'Trust' on the
+[!] 'Trust This Computer?' prompt, then re-run

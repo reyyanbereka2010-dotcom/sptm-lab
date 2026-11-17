@@ -1,0 +1,4 @@
+clang -o bics_probe bics_probe.c
+# run as any normal (uid501, unentitled) user:
+./bics_probe GetMigrationState    # returns privileged migration state -> proves no authorization
+./bics_probe StartMigration       # accepted (no auth); mutating effect depends on system migration state

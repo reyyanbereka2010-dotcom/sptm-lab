@@ -1,0 +1,136 @@
+1793549200.962 === FUZZ x264_s16: seed=4294861412 iterations=30 ===
+1793549200.968 oracle baseline: 15 report(s)
+1793549201.003 #0 first_mb=64@slice#16: status=-12909 frames=0
+1793549201.012 #1 byte-set@slice#11+36: status=-12909 frames=0
+1793549201.020 #2 truncate@slice#7->660B: status=-12909 frames=0
+1793549201.028 #3 truncate@slice#3->1154B: status=-12909 frames=0
+1793549201.034 #4 sps-mutate@+10: status=0 frames=1
+1793549201.040 #5 avcc-len+29@slice#6: status=-12909 frames=0
+1793549201.045 #6 truncate@slice#9->108B: status=-12909 frames=0
+1793549201.050 #7 avcc-len+59@slice#4: status=-12909 frames=0
+1793549201.055 #8 truncate@slice#11->222B: status=-12909 frames=0
+1793549201.059 #9 byte-set@slice#11+0: status=0 frames=1
+1793549201.066 #10 truncate@slice#12->166B: status=-12909 frames=0
+1793549201.071 #11 truncate@slice#10->252B: status=-12909 frames=0
+1793549201.077 #12 truncate@slice#18->161B: status=-12909 frames=0
+1793549201.081 #13 avcc-len+69@slice#8: status=-12909 frames=0
+1793549201.085 #14 avcc-len+93@slice#9: status=-12909 frames=0
+1793549201.091 #15 truncate@slice#16->239B: status=-12909 frames=0
+1793549201.096 #16 sps-mutate@+3: status=0 frames=1
+1793549201.102 #17 sps-mutate@+8: status=0 frames=1
+1793549201.107 #18 garbage-nal(type 10): status=0 frames=1
+1793549201.112 #19 dup-slice#17: status=-12909 frames=0
+1793549201.114 #20 sps-mutate@+5: format failed -12710
+1793549201.118 #21 truncate@slice#10->329B: status=-12909 frames=0
+1793549201.122 #22 truncate@slice#4->341B: status=-12909 frames=0
+1793549201.128 #23 dup-slice#7: status=-12909 frames=0
+1793549201.134 #24 byte-set@slice#12+20: status=-12909 frames=0
+1793549201.139 #25 byte-set@slice#9+58: status=-12909 frames=0
+1793549201.143 #26 bitflip@slice#10: status=-12909 frames=0
+1793549201.147 #27 avcc-len+26@slice#12: status=-12909 frames=0
+1793549201.152 #28 sps-mutate@+19: status=0 frames=1
+1793549201.153 #29 sps-mutate@+18: format failed -12710
+1793549201.153 FUZZ SUMMARY x264_s16: decoded=28 timeouts=0 hits=0 statuses=[-12909:22 0:6]
+1793549201.153 VERDICT: no hits — decoder rejected all mutants (seed 4294861412)
+1793549201.153 === FUZZ x264_s2: seed=957882663 iterations=30 ===
+1793549201.154 oracle baseline: 15 report(s)
+1793549201.159 #0 byte-set@slice#3+33: status=-12909 frames=0
+1793549201.164 #1 bitflip@slice#4: status=-12909 frames=0
+1793549201.169 #2 truncate@slice#3->2171B: status=-12909 frames=0
+1793549201.175 #3 bitflip@slice#4: status=-12909 frames=0
+1793549201.181 #4 avcc-len=max@slice#3: status=0 frames=1
+1793549201.186 #5 truncate@slice#3->3625B: status=-12909 frames=0
+1793549201.191 #6 first_mb=64@slice#3: status=-12909 frames=0
+1793549201.196 #7 sps-mutate@+17: status=0 frames=1
+1793549201.200 #8 byte-set@slice#4+19: status=-12909 frames=0
+1793549201.205 #9 byte-set@slice#4+51: status=-12909 frames=0
+1793549201.209 #10 truncate@slice#4->1061B: status=-12909 frames=0
+1793549201.214 #11 truncate@slice#4->521B: status=-12909 frames=0
+1793549201.220 #12 garbage-nal(type 6): status=0 frames=1
+1793549201.224 #13 dup-slice#3: status=-12909 frames=0
+1793549201.229 #14 dup-slice#4: status=-12909 frames=0
+1793549201.234 #15 byte-set@slice#4+12: status=-12909 frames=0
+1793549201.238 #16 garbage-nal(type 4): status=0 frames=1
+1793549201.242 #17 first_mb=65535@slice#3: status=-12909 frames=0
+1793549201.246 #18 first_mb=65535@slice#3: status=-12909 frames=0
+1793549201.251 #19 truncate@slice#4->773B: status=-12909 frames=0
+1793549201.256 #20 byte-set@slice#4+27: status=-12909 frames=0
+1793549201.261 #21 sps-mutate@+7: status=0 frames=1
+1793549201.266 #22 first_mb=256@slice#4: status=-12909 frames=0
+1793549201.271 #23 avcc-len+45@slice#4: status=0 frames=1
+1793549201.275 #24 dup-slice#4: status=-12909 frames=0
+1793549201.280 #25 sps-mutate@+14: status=0 frames=1
+1793549201.286 #26 avcc-len=max@slice#3: status=0 frames=1
+1793549201.290 #27 dup-slice#4: status=-12909 frames=0
+1793549201.294 #28 dup-slice#3: status=-12909 frames=0
+1793549201.300 #29 first_mb=64@slice#4: status=-12909 frames=0
+1793549201.300 FUZZ SUMMARY x264_s2: decoded=30 timeouts=0 hits=0 statuses=[-12909:22 0:8]
+1793549201.301 VERDICT: no hits — decoder rejected all mutants (seed 957882663)
+1793549201.301 === FUZZ x264_s4: seed=924327425 iterations=30 ===
+1793549201.302 oracle baseline: 15 report(s)
+1793549201.306 #0 truncate@slice#3->802B: status=-12909 frames=0
+1793549201.311 #1 garbage-nal(type 10): status=0 frames=1
+1793549201.316 #2 dup-slice#5: status=-12909 frames=0
+1793549201.320 #3 sps-mutate@+14: status=0 frames=1
+1793549201.327 #4 garbage-nal(type 18): status=0 frames=1
+1793549201.331 #5 dup-slice#5: status=-12909 frames=0
+1793549201.336 #6 avcc-len+81@slice#6: status=0 frames=1
+1793549201.341 #7 avcc-len+81@slice#6: status=0 frames=1
+1793549201.346 #8 bitflip@slice#4: status=-12909 frames=0
+1793549201.347 #9 sps-mutate@+7: format failed -12710
+1793549201.351 #10 first_mb=256@slice#6: status=-12909 frames=0
+1793549201.355 #11 first_mb=64@slice#6: status=-12909 frames=0
+1793549201.360 #12 bitflip@slice#6: status=-12909 frames=0
+1793549201.365 #13 byte-set@slice#5+5: status=-12909 frames=0
+1793549201.369 #14 first_mb=4096@slice#6: status=-12909 frames=0
+1793549201.374 #15 truncate@slice#3->2647B: status=-12909 frames=0
+1793549201.378 #16 garbage-nal(type 15): status=0 frames=1
+1793549201.383 #17 sps-mutate@+15: status=0 frames=1
+1793549201.388 #18 sps-mutate@+5: status=-12909 frames=0
+1793549201.393 #19 bitflip@slice#3: status=-12909 frames=0
+1793549201.399 #20 avcc-len=max@slice#4: status=0 frames=1
+1793549201.403 #21 truncate@slice#4->388B: status=-12909 frames=0
+1793549201.408 #22 garbage-nal(type 18): status=0 frames=1
+1793549201.412 #23 first_mb=65535@slice#6: status=-12909 frames=0
+1793549201.417 #24 dup-slice#3: status=-12909 frames=0
+1793549201.421 #25 truncate@slice#4->1469B: status=-12909 frames=0
+1793549201.426 #26 bitflip@slice#5: status=-12909 frames=0
+1793549201.431 #27 first_mb=64@slice#5: status=-12909 frames=0
+1793549201.436 #28 dup-slice#4: status=-12909 frames=0
+1793549201.440 #29 first_mb=256@slice#6: status=-12909 frames=0
+1793549201.441 FUZZ SUMMARY x264_s4: decoded=29 timeouts=0 hits=0 statuses=[-12909:20 0:9]
+1793549201.441 VERDICT: no hits — decoder rejected all mutants (seed 924327425)
+1793549201.442 === FUZZ x264_s8: seed=857216949 iterations=30 ===
+1793549201.443 oracle baseline: 15 report(s)
+1793549201.448 #0 byte-set@slice#8+49: status=-12909 frames=0
+1793549201.453 #1 garbage-nal(type 16): status=0 frames=1
+1793549201.457 #2 first_mb=65535@slice#6: status=-12909 frames=0
+1793549201.462 #3 sps-mutate@+12: status=0 frames=1
+1793549201.467 #4 garbage-nal(type 14): status=0 frames=1
+1793549201.471 #5 garbage-nal(type 5): status=-12909 frames=0
+1793549201.475 #6 avcc-len=max@slice#6: status=-12909 frames=0
+1793549201.479 #7 dup-slice#5: status=-12909 frames=0
+1793549201.484 #8 byte-set@slice#8+34: status=-12909 frames=0
+1793549201.489 #9 first_mb=256@slice#8: status=-12909 frames=0
+1793549201.495 #10 byte-set@slice#5+57: status=0 frames=1
+1793549201.499 #11 byte-set@slice#4+1: status=-12909 frames=0
+1793549201.503 #12 first_mb=65535@slice#5: status=-12909 frames=0
+1793549201.508 #13 garbage-nal(type 10): status=0 frames=1
+1793549201.513 #14 truncate@slice#9->619B: status=-12909 frames=0
+1793549201.518 #15 sps-mutate@+16: status=0 frames=1
+1793549201.523 #16 sps-mutate@+19: status=0 frames=1
+1793549201.528 #17 byte-set@slice#7+18: status=-12909 frames=0
+1793549201.533 #18 truncate@slice#4->79B: status=-12909 frames=0
+1793549201.538 #19 dup-slice#4: status=-12909 frames=0
+1793549201.543 #20 garbage-nal(type 19): status=0 frames=1
+1793549201.548 #21 dup-slice#10: status=-12909 frames=0
+1793549201.552 #22 first_mb=256@slice#9: status=-12909 frames=0
+1793549201.558 #23 sps-mutate@+9: status=0 frames=1
+1793549201.563 #24 byte-set@slice#9+16: status=-12909 frames=0
+1793549201.574 #25 sps-mutate@+6: status=-8969 frames=0
+1793549201.579 #26 dup-slice#5: status=-12909 frames=0
+1793549201.583 #27 dup-slice#7: status=-12909 frames=0
+1793549201.588 #28 byte-set@slice#7+31: status=-12909 frames=0
+1793549201.593 #29 sps-mutate@+19: status=0 frames=1
+1793549201.594 FUZZ SUMMARY x264_s8: decoded=30 timeouts=0 hits=0 statuses=[-12909:19 -8969:1 0:10]
+1793549201.595 VERDICT: no hits — decoder rejected all mutants (seed 857216949)

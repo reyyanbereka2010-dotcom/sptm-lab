@@ -47,7 +47,7 @@ print("image base", hex(BASE))
 def decode(word):
     """Decode a data word as a pointer. 0 -> NULL. Data is not rebased:
     chained-fixup rebase entries carry the target as image-relative offset
-    in the low 36 bits."""
+    in the low 32 bits."""
     if word == 0:
         return 0
     t = word & 0xFFFFFFFF

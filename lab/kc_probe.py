@@ -59,8 +59,8 @@ print("\n=== __mod_init_func raw entries (IODARTFamily @ fileoff 0xfeec80) ===")
 mif_off, mif_sz = 0xfeec80, 0x38
 for i in range(0, mif_sz, 8):
     v = u64(mif_off + i)
-    target = v & ((1 << 43) - 1)
-    print(f"  +{i:#04x}: {v:#018x}  target43={target:#x}")
+    target = v & 0xFFFFFFFF
+    print(f"  +{i:#04x}: {v:#018x}  target32={target:#x}")
 
 # Hypotheses for entry 0: target=0x2935d9c (fill in real)
 # --- Hypothesis testing for entry 0 (EXPLORATORY ONLY) ---
@@ -69,7 +69,7 @@ for i in range(0, mif_sz, 8):
 # H1/H2 below are earlier hypotheses kept for the record; H2 (OR high bits)
 # is what the validated decode generalizes.
 v = u64(mif_off)
-target = v & ((1 << 43) - 1)
+target = v & 0xFFFFFFFF
 print(f"\nentry0 target = {target:#x}")
 for segname, vmaddr, vmsize, fileoff, filesize in kext_segs + top_segs:
     if vmaddr <= target < vmaddr + vmsize:

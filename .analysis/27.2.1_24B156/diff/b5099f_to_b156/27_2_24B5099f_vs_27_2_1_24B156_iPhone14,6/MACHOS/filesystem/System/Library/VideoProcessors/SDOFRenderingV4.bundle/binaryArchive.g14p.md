@@ -1,0 +1,8 @@
+## binaryArchive.g14p
+
+> `/System/Library/VideoProcessors/SDOFRenderingV4.bundle/binaryArchive.g14p`
+
+### Sections with Same Size but Changed Content
+
+- `__TEXT.__metallib`
+- `__TEXT.__compute`

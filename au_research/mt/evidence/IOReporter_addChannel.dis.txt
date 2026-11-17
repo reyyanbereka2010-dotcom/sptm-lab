@@ -1,0 +1,81 @@
+0xfffffe000c3ad5c0:  7f 23 03 d5   pacibsp
+0xfffffe000c3ad5c4:  ff 03 02 d1   sub	sp, sp, #0x80
+0xfffffe000c3ad5c8:  fc 6f 02 a9   stp	x28, x27, [sp, #0x20]
+0xfffffe000c3ad5cc:  fa 67 03 a9   stp	x26, x25, [sp, #0x30]
+0xfffffe000c3ad5d0:  f8 5f 04 a9   stp	x24, x23, [sp, #0x40]
+0xfffffe000c3ad5d4:  f6 57 05 a9   stp	x22, x21, [sp, #0x50]
+0xfffffe000c3ad5d8:  f4 4f 06 a9   stp	x20, x19, [sp, #0x60]
+0xfffffe000c3ad5dc:  fd 7b 07 a9   stp	fp, lr, [sp, #0x70]
+0xfffffe000c3ad5e0:  fd c3 01 91   add	fp, sp, #0x70
+0xfffffe000c3ad5e4:  f5 03 02 aa   mov	x21, x2
+0xfffffe000c3ad5e8:  f4 03 00 aa   mov	x20, x0
+0xfffffe000c3ad5ec:  02 00 80 d2   mov	x2, #0
+0xfffffe000c3ad5f0:  00 38 40 f9   ldr	x0, [x0, #0x70]
+0xfffffe000c3ad5f4:  93 d0 38 d5   mrs	x19, tpidr_el1
+0xfffffe000c3ad5f8:  68 0a 45 b9   ldr	w8, [x19, #0x508]
+0xfffffe000c3ad5fc:  79 2c 00 b0   adrp	x25, 0xfffffe000c93a000
+0xfffffe000c3ad600:  29 e3 45 b9   ldr	w9, [x25, #0x5e0]
+0xfffffe000c3ad604:  0a 20 00 91   add	x10, x0, #0x8
+0xfffffe000c3ad608:  48 7d e2 c8   casa	x2, x8, [x10]
+0xfffffe000c3ad60c:  48 00 09 aa   orr	x8, x2, x9
+0xfffffe000c3ad610:  08 12 00 b5   cbnz	x8, 0xfffffe000c3ad850
+0xfffffe000c3ad614:  b7 57 80 52   mov	w23, #0x2bd
+0xfffffe000c3ad618:  17 00 bc 72   movk	w23, #0xe000, lsl #0x10
+0xfffffe000c3ad61c:  28 00 80 52   mov	w8, #0x1
+0xfffffe000c3ad620:  88 26 01 39   strb	w8, [x20, #0x49]
+0xfffffe000c3ad624:  9a 3a 40 b9   ldr	w26, [x20, #0x38]
+0xfffffe000c3ad628:  e8 77 1f 32   mov	w8, #0x7ffffffe
+0xfffffe000c3ad62c:  5f 03 08 6b   cmp	w26, w8
+0xfffffe000c3ad630:  a9 00 00 54   b.ls	0xfffffe000c3ad644
+0xfffffe000c3ad634:  15 00 80 d2   mov	x21, #0
+0xfffffe000c3ad638:  16 00 80 52   mov	w22, #0
+0xfffffe000c3ad63c:  f7 ae 00 11   add	w23, w23, #0x2b
+0xfffffe000c3ad640:  59 00 00 14   b	0xfffffe000c3ad7a4
+0xfffffe000c3ad644:  f8 03 01 aa   mov	x24, x1
+0xfffffe000c3ad648:  56 07 00 11   add	w22, w26, #0x1
+0xfffffe000c3ad64c:  80 22 40 f9   ldr	x0, [x20, #0x40]
+0xfffffe000c3ad650:  10 00 40 f9   ldr	x16, [x0]
+0xfffffe000c3ad654:  f1 03 00 aa   mov	x17, x0
+0xfffffe000c3ad658:  31 b4 f9 f2   movk	x17, #0xcda1, lsl #0x30
+0xfffffe000c3ad65c:  30 1a c1 da   autda	x16, x17
+0xfffffe000c3ad660:  11 2e 80 d2   mov	x17, #0x170
+0xfffffe000c3ad664:  10 02 11 8b   add	x16, x16, x17
+0xfffffe000c3ad668:  08 02 40 f9   ldr	x8, [x16]
+0xfffffe000c3ad66c:  e1 03 16 aa   mov	x1, x22
+0xfffffe000c3ad670:  50 38 e3 f2   movk	x16, #0x19c2, lsl #0x30
+0xfffffe000c3ad674:  10 09 3f d7   blraa	x8, x16
+0xfffffe000c3ad678:  1f 00 1a 6b   cmp	w0, w26
+0xfffffe000c3ad67c:  e9 00 00 54   b.ls	0xfffffe000c3ad698
+0xfffffe000c3ad680:  15 01 00 b4   cbz	x21, 0xfffffe000c3ad6a0
+0xfffffe000c3ad684:  e0 03 15 aa   mov	x0, x21
+0xfffffe000c3ad688:  42 09 fc 97   bl	0xfffffe000c2afb90
+0xfffffe000c3ad68c:  f5 03 00 aa   mov	x21, x0
+0xfffffe000c3ad690:  e0 01 00 b5   cbnz	x0, 0xfffffe000c3ad6cc
+0xfffffe000c3ad694:  44 00 00 14   b	0xfffffe000c3ad7a4
+0xfffffe000c3ad698:  15 00 80 d2   mov	x21, #0
+0xfffffe000c3ad69c:  42 00 00 14   b	0xfffffe000c3ad7a4
+0xfffffe000c3ad6a0:  28 31 00 b0   adrp	x8, 0xfffffe000c9d2000
+0xfffffe000c3ad6a4:  15 99 46 f9   ldr	x21, [x8, #0xd30]
+0xfffffe000c3ad6a8:  35 01 00 b4   cbz	x21, 0xfffffe000c3ad6cc
+0xfffffe000c3ad6ac:  b0 02 40 f9   ldr	x16, [x21]
+0xfffffe000c3ad6b0:  f1 03 15 aa   mov	x17, x21
+0xfffffe000c3ad6b4:  31 b4 f9 f2   movk	x17, #0xcda1, lsl #0x30
+0xfffffe000c3ad6b8:  30 1a c1 da   autda	x16, x17
+0xfffffe000c3ad6bc:  08 0e 42 f8   ldr	x8, [x16, #0x20]!
+0xfffffe000c3ad6c0:  e0 03 15 aa   mov	x0, x21
+0xfffffe000c3ad6c4:  50 c9 e5 f2   movk	x16, #0x2e4a, lsl #0x30
+0xfffffe000c3ad6c8:  10 09 3f d7   blraa	x8, x16
+0xfffffe000c3ad6cc:  90 02 40 f9   ldr	x16, [x20]
+0xfffffe000c3ad6d0:  f1 03 14 aa   mov	x17, x20
+0xfffffe000c3ad6d4:  31 b4 f9 f2   movk	x17, #0xcda1, lsl #0x30
+0xfffffe000c3ad6d8:  30 1a c1 da   autda	x16, x17
+0xfffffe000c3ad6dc:  11 28 80 d2   mov	x17, #0x140
+0xfffffe000c3ad6e0:  10 02 11 8b   add	x16, x16, x17
+0xfffffe000c3ad6e4:  08 02 40 f9   ldr	x8, [x16]
+0xfffffe000c3ad6e8:  e0 03 14 aa   mov	x0, x20
+0xfffffe000c3ad6ec:  e1 03 16 aa   mov	x1, x22
+0xfffffe000c3ad6f0:  b0 43 f1 f2   movk	x16, #0x8a1d, lsl #0x30
+0xfffffe000c3ad6f4:  10 09 3f d7   blraa	x8, x16
+0xfffffe000c3ad6f8:  60 00 00 34   cbz	w0, 0xfffffe000c3ad704
+0xfffffe000c3ad6fc:  f7 03 00 aa   mov	x23, x0
+

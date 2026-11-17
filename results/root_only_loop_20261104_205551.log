@@ -1,0 +1,332 @@
+Root-only loop (max 2 rounds) → /path/to/sptm-lab/results/root_only_loop_20261104_205551.log
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /path/to/sptm-lab/SPBYHelper.xcodeproj -scheme SPBYHelper -destination id=<UDID> -allowProvisioningUpdates build
+
+2026-11-04 14:55:55.315 xcodebuild[94508:4524743] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'SPBYHelper' in project 'SPBYHelper' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /path/to/sptm-lab/JBApp/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 19a8c1641a943b0b6bb6772d6167296e
+Build description path: ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/XCBuildData/19a8c1641a943b0b6bb6772d6167296e.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache
+    cd /path/to/sptm-lab/SPBYHelper.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -o ~/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos27.1-24A94403-e829b21a6f8c9b70876ba0858053c0447568eff67e6f40c5a98ca4ef40d9005c.sdkstatcache
+
+ProcessInfoPlistFile ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Info.plist /path/to/sptm-lab/JBApp/Info.plist (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-infoPlistUtility /path/to/sptm-lab/JBApp/Info.plist -producttype com.apple.product-type.application -genpkginfo ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Info.plist
+
+CopySwiftLibs ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app (in target 'SPBYHelper' from project 'SPBYHelper')
+    cd /path/to/sptm-lab
+    builtin-swiftStdLibTool --copy --verbose --sign 664B3686B40157805A9609AE9A0A7A76D1C69832 --scan-executable ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/VTDraw.debug.dylib --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Frameworks --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/PlugIns --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/SystemExtensions --scan-folder ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.t1b2vq/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Products/Debug-iphoneos/VTDraw.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SPBYHelper.build/Debug-iphoneos/SPBYHelper.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SPBYHelper-hicmplwwalufklayjisriiulvuvu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules ~/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+App installed:
+• bundleID: com.sptm-lab.SPBYHelper2
+• installationURL: file:///private/var/containers/Bundle/Application/3F7305E1-6009-414C-B674-7EDC7543C6D3/VTDraw.app/
+• launchServicesIdentifier: unknown
+• databaseUUID: 32A6FE58-1086-455B-B2B5-F4B00D74BE72
+• databaseSequenceNumber: 4932
+• options: 
+Launched application with com.sptm-lab.SPBYHelper2 bundle identifier.
+Installed; SSH via iproxy 2224 2224 -u <UDID> → 127.0.0.1:2224
+
+=== round 1 / 2 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+helper: already serving SPTM on :5350
+--- stage B knock (checks wire only — NOT root) ---
+/Users/USER/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[*] offsets: loaded /path/to/sptm-lab/offsets_27.0.1.json
+[*] target : iPhone14,6 (A15 Bionic (t8110))
+[*] device : MiPhone — iPhone14,6, iOS 27.0.1 (24A446)
+[*] SPTM   : iOS 27.0.1 -> PATCHED (bypass still usable) — vector: TXM handoff call gate
+[*] SPTM   : DB resolution: exact
+[+] findings written: /Users/USER/sptm_jb_findings/<UDID>/20261104-145614/findings.diff
+[*] bypass : parsed from /Users/USER/sptm_jb_findings/<UDID>/20261104-145614/findings.diff
+[*] bypass : diff-derived — vector 'TXM handoff call gate', level_max=3, level_check=True, owner_check=True
+[*] stages : B
+[*] mode   : app 127.0.0.1:5350
+[*] bypass : strategy — TXM handoff call gate
+[*] B: app mode — safe verify stub (not kernel ucred capture)
+[*] B: app mode — the helper performs the knock test (in-kernel exec lands with the exploit core)
+[*] B: delivering payload (24 bytes, 24-byte chunks) ...
+[*] B: executing payload in kernel context ...
+[+] B: kernel execution validated — magic readback 0x53504259
+[+] stage plan complete
+stage B OK (still not root until kernel write works)
+--- jpeg (need session for camera-chip DMA path) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+jpeg: IOServiceOpen(t=0) kr=0x00000000 conn=0x2f13
+jpeg: s8 poweron(1)  → 0xe00002bc
+jpeg: s9 ()          → 0xe00002bc
+jpeg: s0 ()          → 0x00000000 (no ent gate, baseline)
+jpeg: s1 (88/88)    → 0xe00002cc canaryInOut=1
+jpeg: s3 (88/88)    → 0xe00002cc canaryInOut=1
+jpeg: 0xe00002bc kIOReturnError (ent-gate bit clear / delegate NULL), 0xe00002cc CannotLock, 0xe00002c1 NotPrivileged
+jpeg: kIOReturnNotOpen is 0xe00002cd — 0x2bc is NOT that; it is the thunk's delegate/gate rejection
+jpeg: s8→0xe00002bc means the ent patch is NOT applied; s8→CannotLock/success means the gate action was reached
+--- jrace skipped (jpeg session not up) ---
+--- small GPU race (long shot for kernel memory write via display chip bug) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 6, rounds 2, mode noCopy)
+  trace file: /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log
+  ⚠️ noCopy = the §4B munmap arm: freeGroom() munmaps the pages
+     backing the bytesNoCopy buffer (the release the arm always
+     intended — MADV_DONTNEED was a silent no-op that released
+     nothing [O madvprobe 2026-10-28]), then the GPU fires through
+     the surviving dart-sgx mapping. The CPU post-fire diagnostic of
+     src is skipped by construction (its pages are gone).
+  noCopy settings: 16 candidate frame(s), churnSprays=256
+  fire path: metal-blit-agx — preflight OK (formation noCopy)
+  🧠 exploit core: 6 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[1]: src-post: released(unmapped)
+     formation[2]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[3]: src-post: released(unmapped)
+     formation[4]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[5]: src-post: released(unmapped)
+     formation[6]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[7]: src-post: released(unmapped)
+     formation[8]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[9]: src-post: released(unmapped)
+     formation[10]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[11]: src-post: released(unmapped)
+     formation[12]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[13]: src-post: released(unmapped)
+     formation[14]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[15]: src-post: released(unmapped)
+     formation: +22 more entries (full trace /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log)
+     formation totals: groom 38, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=3.7500285543501377e-07s duration=0.044883292001031805s
+     trial 2: verdict=canary pte_structured=false sleep=1.2500095181167126e-07s duration=0.04450775000441354s
+     trial 3: verdict=canary pte_structured=false sleep=8.299684850499034e-08s duration=0.043272916998830624s
+     trial 4: verdict=canary pte_structured=false sleep=1.6600097296759486e-07s duration=0.04464125000231434s
+     trial 5: verdict=canary pte_structured=false sleep=1.6600097296759486e-07s duration=0.04350775000057183s
+     trial 6: verdict=canary pte_structured=false sleep=8.400093065574765e-08s duration=0.04377470900362823s
+     — per-trial log @ delta=0.05 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.05509924999932991s duration=0.10167858400382102s
+     trial 2: verdict=canary pte_structured=false sleep=0.0550154169977759s duration=0.10126629199658055s
+     trial 3: verdict=canary pte_structured=false sleep=0.0550112499986426s duration=0.10277166599553311s
+     trial 4: verdict=canary pte_structured=false sleep=0.05504424999526236s duration=0.10307270799967228s
+     trial 5: verdict=canary pte_structured=false sleep=0.055107208994741086s duration=0.10341212500497932s
+     trial 6: verdict=canary pte_structured=false sleep=0.055069290996470954s duration=0.1032539169973461s
+     — per-trial log @ delta=0.1 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.10501533399656182s duration=0.15472445799969137s
+     trial 2: verdict=canary pte_structured=false sleep=0.10503874999994878s duration=0.15575737499602837s
+     trial 3: verdict=canary pte_structured=false sleep=0.10548795799695654s duration=0.15426624999963678s
+     trial 4: verdict=canary pte_structured=false sleep=0.10501720799948089s duration=0.15322579100029543s
+     trial 5: verdict=canary pte_structured=false sleep=0.10502629200345837s duration=0.15265904199623037s
+     trial 6: verdict=canary pte_structured=false sleep=0.10501554199436214s duration=0.15065945800597547s
+     delta=0.0: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.05: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.1: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+  formation: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | src-post: released(unmapped)
+  formation totals: groom-observed 38/38; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log):
+     2026-11-04T20:56:16.952Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T20:56:16.953Z noCopy: spray=256 ptZone=8MB
+     2026-11-04T20:56:16.990Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T20:56:17.096Z fireRead: blit2 begin
+     2026-11-04T20:56:17.099Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:17.100Z fireRead: blit2 ok
+     2026-11-04T20:56:17.101Z fireRead: getBytes ok len=262144
+     2026-11-04T20:56:17.102Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T20:56:17.103Z fireRead: src-post released(unmapped)
+     2026-11-04T20:56:17.104Z §4D pages: canary=16 structured=0 other=0 of 16
+     2026-11-04T20:56:17.107Z capture begin mode=noCopy
+     2026-11-04T20:56:17.109Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:17.109Z capture done (prime blit ok)
+     2026-11-04T20:56:17.110Z freeGroom begin
+     2026-11-04T20:56:17.110Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T20:56:17.111Z noCopy: spray=256 ptZone=8MB
+     2026-11-04T20:56:17.148Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T20:56:17.254Z fireRead: blit2 begin
+     2026-11-04T20:56:17.256Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:17.257Z fireRead: blit2 ok
+     2026-11-04T20:56:17.258Z fireRead: getBytes ok len=262144
+     2026-11-04T20:56:17.259Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T20:56:17.259Z fireRead: src-post released(unmapped)
+     2026-11-04T20:56:17.260Z §4D pages: canary=16 structured=0 other=0 of 16
+  report json (8101 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":6,"iterations_per_round":3,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":3.7500285543501377e-07,"trial":1,"trial_duration":0.044883292001031805,"trial_in_round":0,"ts_capture":64840.668365040998,"ts_fire":64840.705882041002,"ts_groom":64840.705881665999,"ts_readback":64840.713248332999,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":1.2500095181167126e-07,"trial":2,"trial_duration":0.044507750004413538,"trial_in_round":1,"ts_capture":64840.718554874999,"ts_fire":64840.756595915998,"ts_groom":64840.756595790997,"ts_readback":64840.763062625003,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":8.2996848504990339e-08,"trial":3,"trial_duration":0.043272916998830624,"trial_in_round":2,"ts_capture":64840.767841583001,"ts_fire":64840.805944332998,"ts_groom":64840.805944250002,"ts_readback":64840.8111145,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.6600097296759486e-07,"trial":4,"trial_duration":0.044641250002314337,"trial_in_round":0,"ts_capture":64840.815802874997,"ts_fire":64840.854702791003,"ts_groom":64840.854702625002,"ts_readback":64840.860444124999,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.6600097296759486e-07,"trial":5,"trial_duration":0.043507750000571832,"trial_in_round":1,"ts_capture":64840.864947458002,"ts_fire":64840.903598666002,"ts_groom":64840.903598500001,"ts_readback":64840.908455208002,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":8.4000930655747652e-08,"trial":6,"trial_duration":0.043774709003628232,"trial_in_round":2,"ts_capture":64840.913331541,"ts_fire":64840.951428875,"ts_groom":64840.951428790999,"ts_readback":64840.957106250004,"verdict":"canary"}],"delta=0.1":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10501533399656182,"trial":1,"trial_duration":0.15472445799969137,"trial_in_round":0,"ts_capture":64841.606273582998,"ts_fire":64841.749854624999,"ts_groom":64841.644839291002,"ts_readback":64841.760998040998,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10503874999994878,"trial":2,"trial_duration":0.15575737499602837,"trial_in_round":1,"ts_capture":64841.765632000002,"ts_fire":64841.909089166002,"ts_groom":64841.804050416002,"ts_readback":64841.921389374998,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10548795799695654,"trial":3,"trial_duration":0.15426624999963678,"trial_in_round":2,"ts_capture":64841.926346375003,"ts_fire":64842.070170166,"ts_groom":64841.964682208003,"ts_readback":64842.080612625003,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10501720799948089,"trial":4,"trial_duration":0.15322579100029543,"trial_in_round":0,"ts_capture":64842.085515125,"ts_fire":64842.228702583001,"ts_groom":64842.123685375002,"ts_readback":64842.238740916,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10502629200345837,"trial":5,"trial_duration":0.15265904199623037,"trial_in_round":1,"ts_capture":64842.243813291003,"ts_fire":64842.386959000003,"ts_groom":64842.281932708,"ts_readback":64842.396472332999,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10501554199436214,"trial":6,"trial_duration":0.15065945800597547,"trial_in_round":2,"ts_capture":64842.401473749997,"ts_fire":64842.544758582997,"ts_groom":64842.439743041003,"ts_readback":64842.552133208002,"verdict":"canary"}],"delta=0.05":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055099249999329913,"trial":1,"trial_duration":0.10167858400382102,"trial_in_round":0,"ts_capture":64840.961774165997,"ts_fire":64841.055364207998,"ts_groom":64841.000264957998,"ts_readback":64841.063452750001,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055015416997775901,"trial":2,"trial_duration":0.10126629199658055,"trial_in_round":1,"ts_capture":64841.068520291003,"ts_fire":64841.161399375,"ts_groom":64841.106383958002,"ts_readback":64841.169786582999,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055011249998642597,"trial":3,"trial_duration":0.10277166599553311,"trial_in_round":2,"ts_capture":64841.174692375003,"ts_fire":64841.268425333001,"ts_groom":64841.213414083002,"ts_readback":64841.277464040999,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055044249995262362,"trial":4,"trial_duration":0.10307270799967228,"trial_in_round":0,"ts_capture":64841.282166457997,"ts_fire":64841.375498957997,"ts_groom":64841.320454708002,"ts_readback":64841.385239165997,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055107208994741086,"trial":5,"trial_duration":0.10341212500497932,"trial_in_round":1,"ts_capture":64841.390034165997,"ts_fire":64841.483939874997,"ts_groom":64841.428832666003,"ts_readback":64841.493446291002,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055069290996470954,"trial":6,"trial_duration":0.1032539169973461,"trial_in_round":2,"ts_capture":64841.498257583,"ts_fire":64841.591771040999,"ts_groom":64841.536701750003,"ts_readback":64841.601511499997,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 1.905s
+--- who am I ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+(not root — stage C's kernel-write ucred patch has not landed)
+
+=== round 2 / 2 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+helper: already serving SPTM on :5350
+--- stage B knock (checks wire only — NOT root) ---
+/Users/USER/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[*] offsets: loaded /path/to/sptm-lab/offsets_27.0.1.json
+[*] target : iPhone14,6 (A15 Bionic (t8110))
+[*] device : MiPhone — iPhone14,6, iOS 27.0.1 (24A446)
+[*] SPTM   : iOS 27.0.1 -> PATCHED (bypass still usable) — vector: TXM handoff call gate
+[*] SPTM   : DB resolution: exact
+[+] findings written: /Users/USER/sptm_jb_findings/<UDID>/20261104-145622/findings.diff
+[*] bypass : parsed from /Users/USER/sptm_jb_findings/<UDID>/20261104-145622/findings.diff
+[*] bypass : diff-derived — vector 'TXM handoff call gate', level_max=3, level_check=True, owner_check=True
+[*] stages : B
+[*] mode   : app 127.0.0.1:5350
+[*] bypass : strategy — TXM handoff call gate
+[*] B: app mode — safe verify stub (not kernel ucred capture)
+[*] B: app mode — the helper performs the knock test (in-kernel exec lands with the exploit core)
+[*] B: delivering payload (24 bytes, 24-byte chunks) ...
+[*] B: executing payload in kernel context ...
+[+] B: kernel execution validated — magic readback 0x53504259
+[+] stage plan complete
+stage B OK (still not root until kernel write works)
+--- jpeg (need session for camera-chip DMA path) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+jpeg: IOServiceOpen(t=0) kr=0x00000000 conn=0x9d0f
+jpeg: s8 poweron(1)  → 0xe00002bc
+jpeg: s9 ()          → 0xe00002bc
+jpeg: s0 ()          → 0x00000000 (no ent gate, baseline)
+jpeg: s1 (88/88)    → 0xe00002cc canaryInOut=1
+jpeg: s3 (88/88)    → 0xe00002cc canaryInOut=1
+jpeg: 0xe00002bc kIOReturnError (ent-gate bit clear / delegate NULL), 0xe00002cc CannotLock, 0xe00002c1 NotPrivileged
+jpeg: kIOReturnNotOpen is 0xe00002cd — 0x2bc is NOT that; it is the thunk's delegate/gate rejection
+jpeg: s8→0xe00002bc means the ent patch is NOT applied; s8→CannotLock/success means the gate action was reached
+--- jrace skipped (jpeg session not up) ---
+--- small GPU race (long shot for kernel memory write via display chip bug) ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+race — §4C/§6 campaign on-device (iterations 6, rounds 2, mode noCopy)
+  trace file: /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log
+  ⚠️ noCopy = the §4B munmap arm: freeGroom() munmaps the pages
+     backing the bytesNoCopy buffer (the release the arm always
+     intended — MADV_DONTNEED was a silent no-op that released
+     nothing [O madvprobe 2026-10-28]), then the GPU fires through
+     the surviving dart-sgx mapping. The CPU post-fire diagnostic of
+     src is skipped by construction (its pages are gone).
+  noCopy settings: 16 candidate frame(s), churnSprays=256
+  fire path: metal-blit-agx — preflight OK (formation noCopy)
+  🧠 exploit core: 6 trials × 2 rounds, variant W, dart-id 0x04, sid 0 (retype page types 11/17/35/37)
+     trigger: metal-blit-agx — hardware_measurement: true
+     formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[1]: src-post: released(unmapped)
+     formation[2]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[3]: src-post: released(unmapped)
+     formation[4]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[5]: src-post: released(unmapped)
+     formation[6]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[7]: src-post: released(unmapped)
+     formation[8]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[9]: src-post: released(unmapped)
+     formation[10]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[11]: src-post: released(unmapped)
+     formation[12]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[13]: src-post: released(unmapped)
+     formation[14]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+     formation[15]: src-post: released(unmapped)
+     formation: +22 more entries (full trace /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log)
+     formation totals: groom 38, decode 0, canary-in-output 0
+     — per-trial log @ delta=0.0 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=4.160028765909374e-07s duration=0.04474616600055015s
+     trial 2: verdict=canary pte_structured=false sleep=2.0899460650980473e-07s duration=0.046048500000324566s
+     trial 3: verdict=canary pte_structured=false sleep=2.079978003166616e-07s duration=0.04352045900304802s
+     trial 4: verdict=canary pte_structured=false sleep=1.66997779160738e-07s duration=0.04337933399801841s
+     trial 5: verdict=canary pte_structured=false sleep=2.0800507627427578e-07s duration=0.04371358299977146s
+     trial 6: verdict=canary pte_structured=false sleep=2.9200600693002343e-07s duration=0.04432675000134623s
+     — per-trial log @ delta=0.05 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.055015959005686454s duration=0.10282870900118724s
+     trial 2: verdict=canary pte_structured=false sleep=0.05556612499640323s duration=0.10199079200538108s
+     trial 3: verdict=canary pte_structured=false sleep=0.055061667000700254s duration=0.10311354100122117s
+     trial 4: verdict=canary pte_structured=false sleep=0.05501366699900245s duration=0.1020040000003064s
+     trial 5: verdict=canary pte_structured=false sleep=0.05501574999652803s duration=0.10333270899718627s
+     trial 6: verdict=canary pte_structured=false sleep=0.05505929199716775s duration=0.10457504200167023s
+     — per-trial log @ delta=0.1 (6 rows) —
+     trial 1: verdict=canary pte_structured=false sleep=0.10525312499521533s duration=0.15344420800101943s
+     trial 2: verdict=canary pte_structured=false sleep=0.10523820800153771s duration=0.15531012500287034s
+     trial 3: verdict=canary pte_structured=false sleep=0.1051847499984433s duration=0.15521450000233017s
+     trial 4: verdict=canary pte_structured=false sleep=0.10500999999931082s duration=0.15271583399589872s
+     trial 5: verdict=canary pte_structured=false sleep=0.10541012499743374s duration=0.15424000000348315s
+     trial 6: verdict=canary pte_structured=false sleep=0.10501458300132072s duration=0.15186162500322098s
+     delta=0.0: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.05: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     delta=0.1: hits=0/6 verdicts(canary=6 fault=0 pte=0)
+     §4E: no hits yet — write path armed, waiting for pte-structured hit to fire
+  formation[0]: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB
+  formation: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 churn=8x64 pressure=512MB | src-post: released(unmapped)
+  formation totals: groom-observed 38/38; readout 0 (decode reused canary buffer 0)
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  §4D wide readback: 0 structured page(s) total; peak 0/16 in one trial
+     §4D pages: canary=16 structured=0 other=0 of 16
+  race trace tail (24 lines @ /private/var/mobile/Containers/Data/Application/7BB22852-E6D1-4F2F-8A0C-E78FECE24E8E/tmp/race_debug.log):
+     2026-11-04T20:56:24.410Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T20:56:24.410Z noCopy: spray=256 ptZone=8MB
+     2026-11-04T20:56:24.447Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T20:56:24.553Z fireRead: blit2 begin
+     2026-11-04T20:56:24.556Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:24.558Z fireRead: blit2 ok
+     2026-11-04T20:56:24.559Z fireRead: getBytes ok len=262144
+     2026-11-04T20:56:24.560Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T20:56:24.560Z fireRead: src-post released(unmapped)
+     2026-11-04T20:56:24.562Z §4D pages: canary=16 structured=0 other=0 of 16
+     2026-11-04T20:56:24.566Z capture begin mode=noCopy
+     2026-11-04T20:56:24.568Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:24.568Z capture done (prime blit ok)
+     2026-11-04T20:56:24.568Z freeGroom begin
+     2026-11-04T20:56:24.569Z noCopy: munmap release (primitive matrix: dontneed/free/reuse do not return frames)
+     2026-11-04T20:56:24.570Z noCopy: spray=256 ptZone=8MB
+     2026-11-04T20:56:24.606Z freeGroom done: noCopy: munmap -> VA dropped, frame released (dontneed/free/reuse are no-ops on this build); noCopy: spray=256 ptZone=8MB strict-divide=1 pressure=512MB
+     2026-11-04T20:56:24.712Z fireRead: blit2 begin
+     2026-11-04T20:56:24.715Z blit[noCopy race]: 32 PT sprays fired
+     2026-11-04T20:56:24.715Z fireRead: blit2 ok
+     2026-11-04T20:56:24.717Z fireRead: getBytes ok len=262144
+     2026-11-04T20:56:24.718Z diag: skip (noCopy pages unmapped on purpose)
+     2026-11-04T20:56:24.719Z fireRead: src-post released(unmapped)
+     2026-11-04T20:56:24.720Z §4D pages: canary=16 structured=0 other=0 of 16
+  report json (8088 bytes): {"configuration":{"client":"metal-blit-agx","dart_id":4,"iterations":6,"iterations_per_round":3,"master_seed":539365410,"protect_access_delays":[0,0.050000000000000003,0.10000000000000001],"round_seeds":[3822717352348413688,10762650957057457559],"rounds":2,"sid":0,"variant":"W"},"experiment":"hardware-sptm-dart-retype-race","hardware_measurement":true,"results":{"delta=0.0":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.1":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}},"delta=0.05":{"hit_rate":0,"hits":0,"iterations":6,"iterations_to_first_hit":null,"observed_pas":[],"pte_verdicts":0,"round_hit_rates":[0,0],"round_spread":{"max":0,"median":0,"min":0,"population_stdev":0},"verdict_counts":{"canary":6,"fault":0,"pte":0}}},"schema_version":2,"security_property":"A page marked protected is unreachable by non-secure DMA, including during retype transitions.","separate_primitive_required":"A valid physical-address\/DART-handle leak and a DMA-capable client are required; this model supplies neither.","synthetic":false,"trials":{"delta=0.0":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":4.1600287659093738e-07,"trial":1,"trial_duration":0.044746166000550147,"trial_in_round":0,"ts_capture":64848.124372124999,"ts_fire":64848.162507166002,"ts_groom":64848.162506749999,"ts_readback":64848.169118291,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":2.0899460650980473e-07,"trial":2,"trial_duration":0.046048500000324566,"trial_in_round":1,"ts_capture":64848.174118625,"ts_fire":64848.212964749997,"ts_groom":64848.212964541002,"ts_readback":64848.220167125,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":1,"sleep_delay":2.079978003166616e-07,"trial":3,"trial_duration":0.043520459003048018,"trial_in_round":2,"ts_capture":64848.224770790999,"ts_fire":64848.262357583,"ts_groom":64848.262357375002,"ts_readback":64848.268291250002,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":1.6699777916073799e-07,"trial":4,"trial_duration":0.04337933399801841,"trial_in_round":0,"ts_capture":64848.273004666,"ts_fire":64848.311167332999,"ts_groom":64848.311167166001,"ts_readback":64848.316383999998,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":2.0800507627427578e-07,"trial":5,"trial_duration":0.043713582999771461,"trial_in_round":1,"ts_capture":64848.321000625001,"ts_fire":64848.359421708003,"ts_groom":64848.359421499998,"ts_readback":64848.364714208001,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0,"note":"","pte_structured":false,"round":2,"sleep_delay":2.9200600693002343e-07,"trial":6,"trial_duration":0.044326750001346227,"trial_in_round":2,"ts_capture":64848.369292750001,"ts_fire":64848.407506875003,"ts_groom":64848.407506582997,"ts_readback":64848.413619500003,"verdict":"canary"}],"delta=0.1":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10525312499521533,"trial":1,"trial_duration":0.15344420800101943,"trial_in_round":0,"ts_capture":64849.065086707997,"ts_fire":64849.208601999999,"ts_groom":64849.103348875004,"ts_readback":64849.218530915998,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10523820800153771,"trial":2,"trial_duration":0.15531012500287034,"trial_in_round":1,"ts_capture":64849.223732040999,"ts_fire":64849.367286207998,"ts_groom":64849.262047999997,"ts_readback":64849.379042166001,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":1,"sleep_delay":0.10518474999844329,"trial":3,"trial_duration":0.15521450000233017,"trial_in_round":2,"ts_capture":64849.383782999997,"ts_fire":64849.527634708,"ts_groom":64849.422449958001,"ts_readback":64849.5389975,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10500999999931082,"trial":4,"trial_duration":0.15271583399589872,"trial_in_round":0,"ts_capture":64849.543785291004,"ts_fire":64849.687403374999,"ts_groom":64849.582393375,"ts_readback":64849.696501124999,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10541012499743374,"trial":5,"trial_duration":0.15424000000348315,"trial_in_round":1,"ts_capture":64849.701129749999,"ts_fire":64849.844503583001,"ts_groom":64849.739093458003,"ts_readback":64849.855369750003,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.10000000000000001,"note":"","pte_structured":false,"round":2,"sleep_delay":0.10501458300132072,"trial":6,"trial_duration":0.15186162500322098,"trial_in_round":2,"ts_capture":64849.860270375,"ts_fire":64850.003444208,"ts_groom":64849.898429624998,"ts_readback":64850.012132000003,"verdict":"canary"}],"delta=0.05":[{"content_class":"4599cf44f5fb1bae","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055015959005686454,"trial":1,"trial_duration":0.10282870900118724,"trial_in_round":0,"ts_capture":64848.418082415999,"ts_fire":64848.511165000004,"ts_groom":64848.456149040998,"ts_readback":64848.520911125001,"verdict":"canary"},{"content_class":"0db2ea9e3ed1e225","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055566124996403232,"trial":2,"trial_duration":0.10199079200538108,"trial_in_round":1,"ts_capture":64848.525788207997,"ts_fire":64848.619229124997,"ts_groom":64848.563663000001,"ts_readback":64848.627779000002,"verdict":"canary"},{"content_class":"f4edfc4b1dfcd07b","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":1,"sleep_delay":0.055061667000700254,"trial":3,"trial_duration":0.10311354100122117,"trial_in_round":2,"ts_capture":64848.632678875001,"ts_fire":64848.726160625003,"ts_groom":64848.671098958002,"ts_readback":64848.735792416002,"verdict":"canary"},{"content_class":"b47ae3eeb3fb6385","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055013666999002453,"trial":4,"trial_duration":0.10200400000030641,"trial_in_round":0,"ts_capture":64848.740831666,"ts_fire":64848.834514875001,"ts_groom":64848.779501208002,"ts_readback":64848.842835666001,"verdict":"canary"},{"content_class":"0daf8a9cf841639c","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055015749996528029,"trial":5,"trial_duration":0.10333270899718627,"trial_in_round":1,"ts_capture":64848.847657291,"ts_fire":64848.941364790997,"ts_groom":64848.886349041,"ts_readback":64848.950989999998,"verdict":"canary"},{"content_class":"eafee9c545177d62","content_len":262144,"delta":0.050000000000000003,"note":"","pte_structured":false,"round":2,"sleep_delay":0.055059291997167747,"trial":6,"trial_duration":0.10457504200167023,"trial_in_round":2,"ts_capture":64848.955833166001,"ts_fire":64849.049690749998,"ts_groom":64848.994631458001,"ts_readback":64849.060408208003,"verdict":"canary"}]},"trigger":"metal-blit-agx"}
+  wall: 1.907s
+--- who am I ---
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+(not root — stage C's kernel-write ucred patch has not landed)
+Stopped after 2 rounds — still not root (uid 501 expected).

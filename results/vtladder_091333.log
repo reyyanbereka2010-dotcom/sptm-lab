@@ -1,0 +1,23 @@
+1793545791.031 === x264_s16: expecting 16 distinct slices ===
+1793545791.034 NALs: sps=1 pps=1 slices=16
+1793545791.035 first_mb_in_slice: [0, 1, 1, 17, 1, 17, 33, 49, 1, 17, 33, 49, 65, 81, 97, 113]
+1793545791.035 VERDICT: INVALID VECTOR — first_mb not monotonic, do not trust results
+1793545791.035 === x264_s2: expecting 2 distinct slices ===
+1793545791.036 NALs: sps=1 pps=1 slices=2
+1793545791.036 first_mb_in_slice: [0, 1]
+1793545791.039 oracle baseline: 15 crash report(s) visible
+1793545791.040 dimensions 256x256 (cropped display size)
+1793545791.045 sample: 2 slice NAL(s), 7879 B
+1793545791.048 VTDecompressionSessionDecodeFrame -> 0
+1793545791.048   decode status=0 frames=1
+1793545791.064 images 696 -> 696; added 0
+1793545793.076 oracle after: 15 report(s), 0 NEW
+1793545793.077 VERDICT: clean decode, out-of-process, no casualties at 2 slices
+1793545793.079 === x264_s4: expecting 4 distinct slices ===
+1793545793.083 NALs: sps=1 pps=1 slices=4
+1793545793.085 first_mb_in_slice: [0, 1, 1, 65]
+1793545793.086 VERDICT: INVALID VECTOR — first_mb not monotonic, do not trust results
+1793545793.087 === x264_s8: expecting 8 distinct slices ===
+1793545793.089 NALs: sps=1 pps=1 slices=8
+1793545793.091 first_mb_in_slice: [0, 1, 1, 33, 1, 33, 65, 97]
+1793545793.092 VERDICT: INVALID VECTOR — first_mb not monotonic, do not trust results

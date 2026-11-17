@@ -1,0 +1,206 @@
+panic(cpu 3 caller 0xfffffe0053d37c30): Kernel data abort. at pc 0xfffffe0053c79608, lr 0x0ca4fe00513251b8 (saved state: 0xfffffe6e8344b310)
+	  x0:  0x0000000000000000 x1:  0x6d745f7265706f72  x2:  0x0000000000000000  x3:  0xfffffe6e8344b710
+	  x4:  0x000000000000000c x5:  0x0000000000000000  x6:  0x726f7065725f746d  x7:  0xfffffe004f766bd0
+	  x8:  0x00000000000e568b x9:  0x0000000000000000  x10: 0x0000000000000008  x11: 0x0000000000000072
+	  x12: 0x6d745f7200000000 x13: 0xfffffe15e3fe7f00  x14: 0x0000000000000010  x15: 0xfffffe004f68e000
+	  x16: 0x6fdcfe0053c795c0 x17: 0xfffffe004fac83f8  x18: 0x0000000000000000  x19: 0xfffffe2412b44d30
+	  x20: 0xfffffe1985323d80 x21: 0xfffffe1e4929e33c  x22: 0x000000010000e983  x23: 0x000000000041dfc7
+	  x24: 0x0000000000000001 x25: 0xfffffe0054206000  x26: 0x0000000000000000  x27: 0xfffffe6e8344ba7c
+	  x28: 0xfffffe198910519c fp:  0xfffffe6e8344b6d0  lr:  0x0ca4fe00513251b8  sp:  0xfffffe6e8344b660
+	  pc:  0xfffffe0053c79608 cpsr: 0x60401208         esr: 0x0000000096000006  far: 0x0000000000000008
+
+Debugger message: panic
+Memory ID: 0x6
+OS release type: User
+OS version: 26A5421a
+Kernel version: Darwin Kernel Version 27.0.0: Tue Aug 11 22:18:52 PDT 2026; root:xnu-13432.1.9~3/RELEASE_ARM64_T6000
+Fileset Kernelcache UUID: 9FA843C5948F7C7D7B099EEA0972B1A5
+Kernel UUID: 85577EC6-EB92-3DB5-A35D-4390B55B6536
+Boot session UUID: 46BA033F-2A66-48C3-96C7-96210C74AC63
+iBoot Stage 1 version: mBoot-20457.1.29
+iBoot version: mBoot-20457.1.29
+secure boot?: YES
+roots installed: 0
+Paniclog version: 16
+Debug Header address: 0xfffffe002e9dd000
+Debug Header entry count: 3
+TXM load address: 0xfffffe003e8d0000
+TXM UUID: F4DD9915-FCA3-3A44-8A82-C61760283085
+Debug Header kernelcache load address: 0xfffffe004e8d0000
+Debug Header kernelcache UUID: 9FA843C5-948F-7C7D-7B09-9EEA0972B1A5
+SPTM version: SPTM-820.0.22|2026-08-10:00:18:14.298301|
+SPTM load address: 0xfffffe002e8d0000
+SPTM UUID: DB434460-B69D-39E3-8BCE-9478E1D08BF3
+KernelCache slide: 0x00000000478cc000
+KernelCache base:  0xfffffe004e8d0000
+Kernel slide:      0x00000000478d4000
+Kernel text base:  0xfffffe004e8d8000
+Kernel text exec slide: 0x000000004c384000
+Kernel text exec base:  0xfffffe0053388000
+mach_absolute_time: 0x117460df524
+Epoch Time:        sec       usec
+  Boot    : 0x6a9288f8 0x00022d6c
+  Sleep   : 0x00000000 0x00000000
+  Wake    : 0x00000000 0x00000000
+  Calendar: 0x6a934c28 0x000c37f6
+
+Zone info:
+  Zone map: 0xfffffe1118000000 - 0xfffffe3718000000
+  . VM    : 0xfffffe1118000000 - 0xfffffe16e4000000
+  . RO    : 0xfffffe16e4000000 - 0xfffffe197e000000
+  . GEN0  : 0xfffffe197e000000 - 0xfffffe1f4a000000
+  . GEN1  : 0xfffffe1f4a000000 - 0xfffffe2516000000
+  . GEN2  : 0xfffffe2516000000 - 0xfffffe2ae2000000
+  . GEN3  : 0xfffffe2ae2000000 - 0xfffffe30ae000000
+  . DATA  : 0xfffffe30ae000000 - 0xfffffe3718000000
+  Metadata: 0xfffffe3a3e010000 - 0xfffffe3a47810000
+  Bitmaps : 0xfffffe3a47810000 - 0xfffffe3a534b0000
+  Extra   : 0 - 0
+
+TPIDRx_ELy = {1: 0xfffffe2412b44d30  0: 0x0000000000001003  0ro: 0x000000016bc8b0e0 }
+CORE 0: PC=0xfffffe0053d5c538, LR=0xfffffe00535d4930, FP=0xfffffec1103f3d90
+CORE 1: PC=0xfffffe005338c1b4, LR=0xfffffe005338c1b4, FP=0x0000000000000000
+CORE 2: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e8390bee0
+CORE 3 is the one that panicked. Check the full backtrace for details.
+CORE 4: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e845bbee0
+CORE 5: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e82afbee0
+CORE 6: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e8330bee0
+CORE 7: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e8388bee0
+CORE 8: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe4a4194bee0
+CORE 9: PC=0xfffffe0053422024, LR=0xfffffe0053422024, FP=0xfffffe6e8450bee0
+Compressor Info: 0% of compressed pages limit (OK) and 0% of segments limit (OK) with 0 swapfiles and OK swap space
+Panicked task 0xfffffe198bb78e00: 345 pages, 2 threads: pid 88316: mt_reporter_toggle
+Panicked thread: 0xfffffe2412b44d30, backtrace: 0xfffffe6e8344a8e0, tid: 4317127
+		  lr: 0xfffffe00533defe0  fp: 0xfffffe6e8344a980
+		  lr: 0xfffffe0053572cb8  fp: 0xfffffe6e8344a9f0
+		  lr: 0xfffffe0053570a98  fp: 0xfffffe6e8344aab0
+		  lr: 0xfffffe005338b478  fp: 0xfffffe6e8344aac0
+		  lr: 0xfffffe00533df300  fp: 0xfffffe6e8344afe0
+		  lr: 0xfffffe0053d27ca8  fp: 0xfffffe6e8344b000
+		  lr: 0xfffffe0053d37c30  fp: 0xfffffe6e8344b180
+		  lr: 0xfffffe0053572afc  fp: 0xfffffe6e8344b230
+		  lr: 0xfffffe0053570adc  fp: 0xfffffe6e8344b2f0
+		  lr: 0xfffffe005338b478  fp: 0xfffffe6e8344b300
+		  lr: 0xfffffe0053c79608  fp: 0xfffffe6e8344b6d0
+		  lr: 0xfffffe00513251b8  fp: 0xfffffe6e8344b750
+		  lr: 0xfffffe0053c5ee5c  fp: 0xfffffe6e8344b810
+		  lr: 0xfffffe0053c5ce8c  fp: 0xfffffe6e8344b870
+		  lr: 0xfffffe0053c6ae60  fp: 0xfffffe6e8344b8a0
+		  lr: 0xfffffe0053c6b164  fp: 0xfffffe6e8344ba30
+		  lr: 0xfffffe005352cb88  fp: 0xfffffe6e8344bb50
+		  lr: 0xfffffe00533e6dac  fp: 0xfffffe6e8344bbf0
+		  lr: 0xfffffe00533b7ccc  fp: 0xfffffe6e8344bc50
+		  lr: 0xfffffe00533cf3c8  fp: 0xfffffe6e8344bca0
+		  lr: 0xfffffe00533cf958  fp: 0xfffffe6e8344bda0
+		  lr: 0xfffffe005356aa74  fp: 0xfffffe6e8344be50
+		  lr: 0xfffffe0053571110  fp: 0xfffffe6e8344bf10
+		  lr: 0xfffffe005338b478  fp: 0xfffffe6e8344bf20
+		  lr: 0x0000000183838c20  fp: 0x0000000000000000
+      Kernel Extensions in backtrace:
+         com.apple.driver.AppleMultitouchDriver(1000.44)[25E04389-76FA-37DC-B417-F8BC111F1FD3]@0xfffffe0051319a30->0xfffffe005133491f
+            dependency: com.apple.driver.AppleInputDeviceSupport(1000.41)[F1B058CA-F03A-3B49-8637-D7617BE772A9]@0xfffffe005106f640->0xfffffe005108c253
+            dependency: com.apple.iokit.IOHIDFamily(2.0.0)[17214270-E16A-33F4-B5E6-4AAA90765325]@0xfffffe00524f45f0->0xfffffe005259706b
+            dependency: com.apple.iokit.IOReportFamily(47)[F09B8948-5128-3326-805C-325698A5095C]@0xfffffe0052749770->0xfffffe005274cb6b
+
+
+last started kext at 490240365343: com.apple.driver.usb.cdc.ecm	5.0.0 (addr 0xfffffe004f103890, size 2508)
+Post-boot loaded kexts:
+com.apple.filesystems.autofs [loaded at 0x6a928900]
+com.apple.driver.usb.cdc.ecm [loaded at 0x6a92d8b9]
+com.apple.driver.usb.cdc.acm [loaded at 0x6a92d8b9]
+com.apple.driver.usb.serial [loaded at 0x6a92d8b9]
+com.apple.driver.usb.IOUSBHostHIDDevice [loaded at 0x6a92d8b9]
+com.apple.driver.usb.cdc [loaded at 0x6a92d8b9]
+com.apple.driver.AppleUSBAudio [loaded at 0x6a92d8b9]
+com.apple.iokit.IOAudioFamily [loaded at 0x6a92d8b9]
+com.apple.driver.driverkit.serial [loaded at 0x6a928900]
+
+
+** Stackshot Succeeded ** Bytes Traced 610551 (Uncompressed 1458608) **
+Writing local cores...
+
+Beginning dump of panic region of size 0x96e37
+100..
+100..Recorded panic region in corefile at offset 0x9000, compressed to 540949 bytes
+
+Beginning coredump of kernel
+10..
+24..
+34..
+44..
+54..
+64..
+74..
+84..
+94..
+100..Done
+Coredump complete of kernel, dumped 61480 segments (3434250240 bytes), 10 threads (2880 bytes) overall uncompressed file length 3438690564 bytes.
+Core dump took 52344965311 cycles
+ Compressed file length is 930767891 bytes
+
+Beginning coredump of PMP-cp
+15..
+42..
+85..
+98..
+100..Done
+Coredump complete of PMP-cp, dumped 10 segments (2438288 bytes), 1 threads (288 bytes) overall uncompressed file length 2454980 bytes.
+Core dump took 5388296728 cycles
+ Compressed file length is 398143 bytes
+
+Beginning coredump of DCPEXT1-cp
+Errors: Skipped DCPEXT1 coredump because ...
+            ... IOP was not running.
+            ... coredump segment information was not received.
+coredump_init returned KERN_NODE_DOWN, skipping this core
+
+Beginning coredump of DCP-cp
+Errors: Skipped DCP coredump because ...
+            ... IOP was not running.
+            ... coredump segment information was not received.
+coredump_init returned KERN_NODE_DOWN, skipping this core
+
+Beginning coredump of DCPEXT0-cp
+28..
+39..
+95..
+100..Done
+Coredump complete of DCPEXT0-cp, dumped 21 segments (29541568 bytes), 1 threads (288 bytes) overall uncompressed file length 29558260 bytes.
+Core dump took 5032607629 cycles
+ Compressed file length is 5803422 bytes
+
+Beginning coredump of GFX-cp
+11..
+21..
+32..
+42..
+52..
+62..
+73..
+84..
+94..
+100..Done
+Coredump complete of GFX-cp, dumped 5 segments (1261236 bytes), 1 threads (288 bytes) overall uncompressed file length 1277928 bytes.
+Core dump took 9224542015 cycles
+ Compressed file length is 285292 bytes
+
+Beginning coredump of ACIO0-cp
+Errors: Skipped ACIO0 coredump because ...
+            ... crashlog endpoint was not found.
+            ... IOP was not running.
+            ... coredump segment information was not received.
+coredump_init returned KERN_NODE_DOWN, skipping this core
+
+Beginning coredump of ACIO1-cp
+Errors: Skipped ACIO1 coredump because ...
+            ... crashlog endpoint was not found.
+            ... IOP was not running.
+            ... coredump segment information was not received.
+coredump_init returned KERN_NODE_DOWN, skipping this core
+
+Beginning coredump of ACIO2-cp
+Errors: Skipped ACIO2 coredump because ...
+            ... crashlog endpoint was not found.
+            ... IOP was not running.
+            ... coredump segment information was not received.
+coredump_init returned KERN_NODE_DOWN, skipping this core

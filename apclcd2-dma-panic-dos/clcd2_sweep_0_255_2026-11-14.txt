@@ -1,0 +1,62 @@
+=== clcd2 sweep: sel 0..255  (14 input/output shapes tried per selector) ===
+Device: iPhone14,6 iOS 27.0.1 (24A446), uid 501
+
+Run 1 (sel 0..127):
+  sel 4    si=0 so=1 sos=0  sc[0]=0x115b6
+  sel 7    si=0 so=1 sos=0  sc[0]=0x0
+  sel 8    si=0 so=2 sos=0  sc[0]=0x2ee  sc[1]=0x536
+  sel 14   si=2 so=1 sos=0  sc[0]=0x0
+  sel 18   si=0 so=1 sos=0  sc[0]=0x1
+  sel 25   si=0 so=1 sos=0  sc[0]=0x1
+  sel 26   si=0 so=0 sos=0
+  sel 28   si=0 so=1 sos=0  sc[0]=0x146
+  sel 29   si=0 so=0 sos=8  st[+0]=0x40133d404082f1dd
+  sel 49   si=1 so=1 sos=0  sc[0]=0x1
+  sel 57   si=0 so=1 sos=0  sc[0]=0x1
+  sel 77   si=0 so=1 sos=0  sc[0]=0x400784cc17   ← run 1 value
+  sel 80   si=0 so=1 sos=0  sc[0]=0xfffffffffffffffe [kernel-data/other? — classify false-positive; -2 as int64]
+  sel 82   si=0 so=1 sos=0  sc[0]=0x7
+  sel 90   si=0 so=1 sos=0  sc[0]=0x146
+  sel 91   si=0 so=1 sos=0  sc[0]=0x115b4
+  sel 92   si=0 so=1 sos=0  sc[0]=0x115b4
+  sel 98   si=0 so=1 sos=0  sc[0]=0x0
+
+Run 2 (sel 0..255):
+  (identical selectors found; sel 128..255 all kr≠0 — no additional selectors)
+  sel 77   sc[0]=0x404c88e497   ← run 2 value (changed: timer/uptime counter)
+  (all other selectors same value or negligible variation)
+
+Analysis:
+  sel 4:   0x115b6 / 0x115b9 (71094 / 71097) — varies slightly, pixel-clock / refresh count
+  sel 7:   0x0 — VBLANK state or similar (zero)
+  sel 8:   0x2ee (750), 0x536 (1334) — framebuffer pixel dimensions (iPhone SE 3rd gen)
+  sel 14:  0x0 (si=2 needed; zero result)
+  sel 18:  0x1 — boolean/status
+  sel 25:  0x1 — boolean/status
+  sel 26:  void (si=so=sos=0); no output
+  sel 28:  0x146 (326) — display PPI
+  sel 29:  0x40133d404082f1dd — IEEE 754 double ≈ 4.80 (display scale factor?)
+  sel 49:  0x1 (si=1 needed)
+  sel 57:  0x1 — boolean/status
+  sel 77:  0x400784cc17 → 0x404c88e497 — TIMER (Δ=207,585,408 ÷ 24MHz ≈ 8.6s = inter-run gap;
+           absolute value ≈ 11,466s ≈ 3.19h uptime → mach_absolute_time or display VSS counter);
+           NOT a PA (exceeds classify PA upper bound 0x1000000000=68.7 GB)
+  sel 80:  0xFFFFFFFFFFFFFFFE = -2 as int64. FLAGGED by classify() as [kernel-data/other?]
+           but kernel VAs on t8110 are 0xFFFFFFFXxxxxxxxx (slide ≤ a few MB from base);
+           0xFFFFFFFFFFFFFFFE would require a ~4TB slide — definitively NOT a valid pointer.
+           Likely -2 = "not supported" / "feature unavailable" status return.
+  sel 82:  0x7 — small integer (layer count? pixel format?)
+  sel 90:  0x146 (326) — PPI (same as sel 28)
+  sel 91:  0x115b4 (71092) — close to sel 4; display timing unit
+  sel 92:  0x115b4 (71092) — same as sel 91
+  sel 98:  0x0 — zero
+
+KPTR scan (>=0xfffffff000000000): 0 TRUE HITS
+  sel 80 is a false positive: 0xFFFFFFFFFFFFFFFE = -2 as int64, not a pointer
+
+PA scan (0x200000000..0xFFFFFFFFF): 0 hits
+  sel 77 exceeds upper bound (0x400784cc17 > 0x1000000000)
+
+VERDICT: AppleCLCD2 sel 0..255 exhaustively swept.
+18 accessible selectors found. ZERO pointer-class outputs from uid 501.
+Surface CLOSED [O].

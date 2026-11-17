@@ -30,9 +30,13 @@ import json
 import struct
 import sys
 
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, _HERE)
 import ioctl_audit as IA
 from ioctl_audit import Img, fixup, valid_ptr, build_graph, reach, indexed_stores
+from arm64_sweep import disasm_all  # noqa: E402
 
 # CTLTYPE / CTLFLAG (bsd/sys/sysctl.h)
 CTLTYPE = 0x0f
@@ -129,7 +133,7 @@ def main():
 
     indirect = 0
     for s in seen:
-        for ins in IA.MD.disasm(img.rd(s, img.end_of(s) - s), s):
+        for ins in disasm_all(IA.MD, img.rd(s, img.end_of(s) - s), s):
             if ins.mnemonic in ("blr", "braa", "blraa", "braaz", "blraaz", "br"):
                 indirect += 1
     print("indirect (unfollowed) sites: %d" % indirect)

@@ -1,0 +1,39 @@
++-o AppleUSBACMData  <class AppleUSBACMData, id 0x100000e14, registered, matched, active, busy 0 (4 ms), retain 7>
+  | {
+  |   "IOClass" = "AppleUSBACMData"
+  |   "CFBundleIdentifier" = "com.apple.driver.usb.cdc.acm"
+  |   "IOProviderClass" = "IOUSBHostInterface"
+  |   "IOTTYBaseName" = "usbmodem"
+  |   "idProduct" = 39481
+  |   "IOProbeScore" = 49998
+  |   "bInterfaceSubClass" = 0
+  |   "IOMatchedAtBoot" = Yes
+  |   "IOMatchCategory" = "IODefaultMatchCategory"
+  |   "IOMatchDefer" = Yes
+  |   "IOPersonalityPublisher" = "com.apple.driver.usb.cdc.acm"
+  |   "idVendor" = 1086
+  |   "CFBundleIdentifierKernel" = "com.apple.driver.usb.cdc.acm"
+  |   "IOTTYSuffix" = "009INVM4V4552"
+  |   "bInterfaceClass" = 10
+  | }
+  | 
+  +-o IOSerialBSDClient  <class IOSerialBSDClient, id 0x100000e65, registered, matched, active, busy 0 (0 ms), retain 5>
+      {
+        "IOClass" = "IOSerialBSDClient"
+        "CFBundleIdentifier" = "com.apple.iokit.IOSerialFamily"
+        "IOProviderClass" = "IOSerialStreamSync"
+        "IOTTYBaseName" = "usbmodem"
+        "IOSerialBSDClientType" = "IOSerialStream"
+        "IOProbeScore" = 1000
+        "IOResourceMatch" = "IOBSD"
+        "IOMatchedAtBoot" = Yes
+        "IOMatchCategory" = "IODefaultMatchCategory"
+        "IOTTYDevice" = "usbmodem009INVM4V4552"
+        "IOCalloutDevice" = "/dev/cu.usbmodem009INVM4V4552"
+        "IODialinDevice" = "/dev/tty.usbmodem009INVM4V4552"
+        "IOPersonalityPublisher" = "com.apple.iokit.IOSerialFamily"
+        "CFBundleIdentifierKernel" = "com.apple.iokit.IOSerialFamily"
+        "IOTTYSuffix" = "009INVM4V4552"
+      }
+      
+

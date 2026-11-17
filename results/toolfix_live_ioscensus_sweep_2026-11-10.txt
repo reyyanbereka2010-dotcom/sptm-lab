@@ -1,0 +1,159 @@
+ioscensus: walk all IOService instances; IOServiceOpen t0..t3; then sweep openable selectors
+  scanned 1081 IOService instances
+  openable (class,type) pairs: 32
+    AGXAcceleratorG14P  open types: 1
+    AHSTemperatureReporter  open types: 2
+    AppleARMPMUPowerSensor  open types: 2
+    AppleARMPMUTempSensor  open types: 2
+    AppleCLCD2  open types: 0,1,2,3
+    AppleEmbeddedNVMeTemperatureSensor  open types: 2
+    AppleICA60  open types: 2
+    AppleJPEGDriver  open types: 0,1,2,3
+    AppleKeyStore  open types: 0,1,2,3
+    AppleM2ScalerCSCDriver  open types: 0,1,2,3
+    AppleM68Buttons  open types: 2
+    AppleMesaShim  open types: 2
+    AppleProxHIDEventDriver  open types: 2
+    AppleSPUButtonDriver  open types: 2
+    AppleSPUCT709  open types: 2
+    AppleSPUHIDDriver  open types: 2
+    AppleSPUMesaDriver  open types: 2
+    H1xANELoadBalancer  open types: 1
+    IOHIDEventDriver  open types: 2
+    IOSurfaceRoot  open types: 0
+  --- selector sweep on 20 openable class(es) ---
+    AGXAcceleratorG14P: 4 non-BadArgument
+       sel 22  si=0  st=0   -> 0xe00002c7
+       sel 32  si=2  st=0   -> 0xe00002c1
+       sel 33  si=2  st=0   -> 0xe00002c1
+       sel 41  si=1  st=0   -> 0x00000000
+    AHSTemperatureReporter: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleARMPMUPowerSensor: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleARMPMUTempSensor: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleCLCD2: 29 non-BadArgument
+       sel 1   si=0  st=0   -> 0xe00002c7
+       sel 2   si=0  st=0   -> 0xe00002c7
+       sel 9   si=2  st=0   -> 0xe00002c7
+       sel 10  si=1  st=0   -> 0xe00002c7
+       sel 11  si=2  st=0   -> 0xe00002c7
+       sel 12  si=1  st=0   -> 0x00000000
+       sel 13  si=1  st=0   -> 0x00000000
+       sel 16  si=1  st=0   -> 0xe00002c7
+       sel 19  si=1  st=0   -> 0x00000000
+       sel 20  si=2  st=0   -> 0xe00002bc
+       sel 21  si=2  st=0   -> 0xe00002c7
+       sel 22  si=1  st=0   -> 0xe00002c7
+       sel 23  si=2  st=0   -> 0xe00002c1
+       sel 26  si=0  st=0   -> 0x00000000
+       sel 30  si=1  st=0   -> 0xe00002c7
+       sel 31  si=1  st=0   -> 0x00000000
+       sel 32  si=2  st=0   -> 0xe00002c7
+       sel 33  si=1  st=0   -> 0x00000000
+       sel 34  si=1  st=0   -> 0xe00002c7
+       sel 35  si=1  st=0   -> 0xe00002c7
+    AppleEmbeddedNVMeTemperatureSensor: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleICA60: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleJPEGDriver: 3 non-BadArgument
+       sel 0   si=0  st=0   -> 0x00000000
+       sel 2   si=0  st=0   -> 0x00000000
+       sel 9   si=0  st=0   -> 0xe00002bc
+    AppleKeyStore: 169 non-BadArgument
+       sel 0   si=0  st=0   -> 0x00000000
+       sel 0   si=1  st=0   -> 0x00000000
+       sel 0   si=2  st=0   -> 0x00000000
+       sel 0   si=4  st=0   -> 0x00000000
+       sel 0   si=0  st=8   -> 0x00000000
+       sel 0   si=0  st=16  -> 0x00000000
+       sel 0   si=0  st=24  -> 0x00000000
+       sel 0   si=0  st=64  -> 0x00000000
+       sel 1   si=0  st=0   -> 0x00000000
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 1   si=2  st=0   -> 0x00000000
+       sel 1   si=4  st=0   -> 0x00000000
+       sel 1   si=0  st=8   -> 0x00000000
+       sel 1   si=0  st=16  -> 0x00000000
+       sel 1   si=0  st=24  -> 0x00000000
+       sel 1   si=0  st=64  -> 0x00000000
+       sel 3   si=1  st=0   -> 0xe00002c1
+       sel 4   si=1  st=0   -> 0xe00002c1
+       sel 5   si=0  st=0   -> 0xe00002c1
+       sel 5   si=1  st=0   -> 0xe00002c1
+    AppleM2ScalerCSCDriver: 314 non-BadArgument
+       sel 0   si=0  st=0   -> 0xe00002c7
+       sel 0   si=1  st=0   -> 0xe00002c7
+       sel 0   si=2  st=0   -> 0xe00002c7
+       sel 0   si=4  st=0   -> 0xe00002c7
+       sel 0   si=0  st=8   -> 0xe00002c7
+       sel 0   si=0  st=16  -> 0xe00002c7
+       sel 0   si=0  st=24  -> 0xe00002c7
+       sel 0   si=0  st=64  -> 0xe00002c7
+       sel 2   si=0  st=0   -> 0xe00002c7
+       sel 2   si=0  st=8   -> 0xe00002c7
+       sel 2   si=0  st=16  -> 0xe00002c7
+       sel 2   si=0  st=24  -> 0xe00002c7
+       sel 2   si=0  st=64  -> 0xe00002c7
+       sel 3   si=0  st=0   -> 0xe00002c7
+       sel 3   si=0  st=8   -> 0xe00002c7
+       sel 3   si=0  st=16  -> 0xe00002c7
+       sel 3   si=0  st=24  -> 0xe00002c7
+       sel 3   si=0  st=64  -> 0xe00002c7
+       sel 7   si=0  st=8   -> 0x00000001
+       sel 9   si=0  st=16  -> 0xe00002bd
+    AppleM68Buttons: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleMesaShim: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleProxHIDEventDriver: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleSPUButtonDriver: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleSPUCT709: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleSPUHIDDriver: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    AppleSPUMesaDriver: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    H1xANELoadBalancer: 2 non-BadArgument
+       sel 1   si=0  st=0   -> 0x00000000
+       sel 10  si=1  st=0   -> 0x00000000
+    IOHIDEventDriver: 3 non-BadArgument
+       sel 0   si=1  st=0   -> 0xe00002c5
+       sel 1   si=1  st=0   -> 0x00000000
+       sel 2   si=2  st=0   -> 0xe00002cd
+    IOSurfaceRoot: 6 non-BadArgument
+       sel 19  si=0  st=8   -> 0x00000000
+       sel 19  si=0  st=16  -> 0x00000000
+       sel 19  si=0  st=24  -> 0x00000000
+       sel 19  si=0  st=64  -> 0x00000000
+       sel 30  si=1  st=0   -> 0xe00002c1
+       sel 37  si=2  st=0   -> 0xe00002bf
+  total sweep calls: 7680

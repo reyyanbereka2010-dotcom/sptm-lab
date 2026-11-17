@@ -1,0 +1,11 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+iosclirace: 2 churner(s), 2 stormer(s), 12s, sel17=24 insert storm
+  churn open/close cycles: 135465  (IOServiceOpen errors 0)
+  racing double-close cycles: 0, successful closes: 0  (> churns ⇒ both closes took the same client)
+  sel17 async inserts: 2412061 calls, ok=1669338 dup=0 err=742723
+    rc histogram: badArg(0xe00002c2)=24614 notReady(0xe00002d8)=0 notOpen(0xe00002bc)=0 other=718109
+    other return codes: 0x10000003=710101 0xfffffecc=8008
+  surface create+drop: 71680
+  lookups: 4307125  (misses 3972513)
+  survived: no panic. The race did not fire in this window;
+  it proves nothing either way, and is safe to repeat.

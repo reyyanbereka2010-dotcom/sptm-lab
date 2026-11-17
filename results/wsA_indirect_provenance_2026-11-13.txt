@@ -1,0 +1,501 @@
+EXT target sink functions 332 sink rows 2256
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175578 score=4.00 base=ld(ld(arg:in:x0+0x10)+0x4a8) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175a34 score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175aac score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175af0 score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175af4 score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175afc score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175b34 score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175b38 score=4.00 base=ld(arg:in:x1+0x468) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008175cb8 score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff0081760fc score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff00817610c score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008176154 score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff008176158 score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff0081761c4 score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff00817553c com.apple.AGXG14P ptr_store 0xfffffff0081761f8 score=4.00 base=ld(arg:in:x1+0x480) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff0081769b0 com.apple.AGXG14P idx_store 0xfffffff0081769f4 score=4.00 base=arg:in:x0+0x358 idx=unk:mov x20, #0 val=arg:in:xzr calls=29
+  sites: 0xfffffff008176cc4 0xfffffff008176d30 0xfffffff008176dc8 0xfffffff008176dec
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193460 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff00819346c score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193470 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193474 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193478 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff00819347c score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193484 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff008193488 score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193390 com.apple.AGXG14P ptr_store 0xfffffff00819348c score=4.00 base=ld(arg:in:x0+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff008175e24 0xfffffff0081f4c38
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff008193f04 score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:wzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff0081941b8 score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:xzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff0081941bc score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:xzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff0081941c0 score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:wzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff0081941cc score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:xzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008193d84 com.apple.AGXG14P ptr_store 0xfffffff00819422c score=4.00 base=ld(arg:in:x0+0x10) idx=None val=arg:in:xzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff008194cec com.apple.AGXG14P ptr_store 0xfffffff008194db4 score=4.00 base=ld(ld(arg:in:x2+0x148)+0x68) idx=None val=arg:in:xzr calls=3
+  sites: 0xfffffff0081fa8d4 0xfffffff008200468 0xfffffff00820fd58
+0xfffffff008194cec com.apple.AGXG14P ptr_store 0xfffffff008194db8 score=4.00 base=ld(ld(arg:in:x2+0x148)+0x68) idx=None val=arg:in:xzr calls=3
+  sites: 0xfffffff0081fa8d4 0xfffffff008200468 0xfffffff00820fd58
+0xfffffff008197770 com.apple.AGXG14P ptr_store 0xfffffff0081977b4 score=4.00 base=ld(ld(arg:in:x0+0x10)+0x4a8) idx=None val=arg:in:xzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff008197770 com.apple.AGXG14P ptr_store 0xfffffff008197a48 score=4.00 base=ld(arg:in:x1+0x490) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff008197770 com.apple.AGXG14P ptr_store 0xfffffff008197ad4 score=4.00 base=ld(arg:in:x1+0x490) idx=None val=arg:in:wzr calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff008197fc8 com.apple.AGXG14P idx_store 0xfffffff008198004 score=4.00 base=arg:in:x0+0x360 idx=unk:mov x20, #0 val=arg:in:xzr calls=29
+  sites: 0xfffffff008176cc4 0xfffffff008176d30 0xfffffff008176dc8 0xfffffff008176dec
+0xfffffff008198380 com.apple.AGXG14P ptr_store 0xfffffff0081986fc score=4.00 base=ld(arg:in:sp+0xffffffffffffff80+0x60) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081fbe48 0xfffffff0081bc2a0
+0xfffffff0081a0030 com.apple.AGXG14P idx_store 0xfffffff0081a027c score=4.00 base=ld(ld(arg:in:x0+0x488)+0x178) idx=arg:in:x25 val=arg:in:wzr calls=3
+  sites: 0xfffffff0081fb0d4 0xfffffff0081fb150 0xfffffff0081fdaf4
+0xfffffff0081a0cc0 com.apple.AGXG14P ptr_store 0xfffffff0081a13fc score=4.00 base=ld(arg:in:sp+0xffffffffffffff00+0xe0) idx=None val=arg:in:wzr calls=5
+  sites: 0xfffffff0081fb1e4 0xfffffff00819e698 0xfffffff008200698 0xfffffff0082075f8
+0xfffffff0081aa75c com.apple.AGXG14P idx_store 0xfffffff0081aaa40 score=4.00 base=ld(ld(arg:in:x0+0x18)+0x900) idx=unk:mov x8, #0 val=arg:in:wzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081aa75c com.apple.AGXG14P ptr_store 0xfffffff0081aaf30 score=4.00 base=ld(ld(arg:in:sp+0xffffffffffffff80+0x60)+0xc8) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b7fc4 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:w0 calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b7ffc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:d1 calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b8000 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b802c score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b8090 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b8098 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b80e8 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:w0 calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b82dc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b8370 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b7f40 com.apple.AGXG14P ptr_store 0xfffffff0081b85e0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:xzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d44 score=4.00 base=ld(arg:in:x0+0x5a8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d48 score=4.00 base=ld(arg:in:x0+0x5a8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d50 score=4.00 base=ld(arg:in:x0+0x5d8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d54 score=4.00 base=ld(arg:in:x0+0x5d8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d5c score=4.00 base=ld(arg:in:x0+0x608) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d60 score=4.00 base=ld(arg:in:x0+0x608) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d68 score=4.00 base=ld(arg:in:x0+0x638) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d6c score=4.00 base=ld(arg:in:x0+0x638) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d74 score=4.00 base=ld(arg:in:x0+0x668) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d78 score=4.00 base=ld(arg:in:x0+0x668) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d80 score=4.00 base=ld(arg:in:x0+0x698) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d84 score=4.00 base=ld(arg:in:x0+0x698) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d8c score=4.00 base=ld(arg:in:x0+0x6c8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d90 score=4.00 base=ld(arg:in:x0+0x6c8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d98 score=4.00 base=ld(arg:in:x0+0x6f8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8d9c score=4.00 base=ld(arg:in:x0+0x6f8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8da4 score=4.00 base=ld(arg:in:x0+0x728) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8da8 score=4.00 base=ld(arg:in:x0+0x728) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8db0 score=4.00 base=ld(arg:in:x0+0x7b8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8db4 score=4.00 base=ld(arg:in:x0+0x7b8) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8dbc score=4.00 base=ld(arg:in:x0+0x758) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8dc0 score=4.00 base=ld(arg:in:x0+0x758) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8dc8 score=4.00 base=ld(arg:in:x0+0x788) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b8dcc score=4.00 base=ld(arg:in:x0+0x788) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b92d0 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b931c score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9368 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b93b4 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9400 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b944c score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9498 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b94e4 score=4.00 base=ld(arg:in:x0+0x818) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9500 score=4.00 base=ld(arg:in:x0+0x2c8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9504 score=4.00 base=ld(arg:in:x0+0x2c8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9508 score=4.00 base=ld(arg:in:x0+0x2c8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9510 score=4.00 base=ld(arg:in:x0+0x2d8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9514 score=4.00 base=ld(arg:in:x0+0x2d8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9518 score=4.00 base=ld(arg:in:x0+0x2d8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b951c score=4.00 base=ld(arg:in:x0+0x2d8) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9520 score=4.00 base=ld(arg:in:x0+0x2d8) idx=None val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b95f4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9658 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:q0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P idx_store 0xfffffff0081b9834 score=4.00 base=ld(arg:in:x0+0x2a0)+0x640 idx=alu(lsl,?)+0x8 val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081b8b28 com.apple.AGXG14P ptr_store 0xfffffff0081b9a04 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081cef28 com.apple.AGXG14P ptr_store 0xfffffff0081cefb8 score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:x0 calls=1
+  sites: 0xfffffff0081b9a50
+0xfffffff0081cef28 com.apple.AGXG14P ptr_store 0xfffffff0081cf00c score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:x0 calls=1
+  sites: 0xfffffff0081b9a50
+0xfffffff0081cef28 com.apple.AGXG14P ptr_store 0xfffffff0081cf05c score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:x0 calls=1
+  sites: 0xfffffff0081b9a50
+0xfffffff0081cef28 com.apple.AGXG14P ptr_store 0xfffffff0081cf0b0 score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff0081b9a50
+0xfffffff0081cef28 com.apple.AGXG14P ptr_store 0xfffffff0081cf0c4 score=4.00 base=ld(arg:in:x0+0x910) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff0081b9a50
+0xfffffff0081d23c4 com.apple.AGXG14P ptr_store 0xfffffff0081d23cc score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081ddc10
+0xfffffff0081d261c com.apple.AGXG14P ptr_store 0xfffffff0081d2624 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de3e0
+0xfffffff0081d263c com.apple.AGXG14P ptr_store 0xfffffff0081d2644 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de2f8
+0xfffffff0081d264c com.apple.AGXG14P ptr_store 0xfffffff0081d2654 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de2bc
+0xfffffff0081d265c com.apple.AGXG14P ptr_store 0xfffffff0081d2664 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de248
+0xfffffff0081d267c com.apple.AGXG14P ptr_store 0xfffffff0081d2684 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de36c
+0xfffffff0081d269c com.apple.AGXG14P ptr_store 0xfffffff0081d26a4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081de1d4
+0xfffffff0081d3ce4 com.apple.AGXG14P ptr_store 0xfffffff0081d3cec score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=1
+  sites: 0xfffffff0081b9abc
+0xfffffff0081da58c com.apple.AGXG14P ptr_store 0xfffffff0081da594 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:w1 calls=2
+  sites: 0xfffffff0081de4c4 0xfffffff008197b74
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081db4dc score=4.00 base=ld(arg:in:x0+0x918) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db56c score=4.00 base=? idx=alu(lsl,unk:mov x8, #0) val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db574 score=4.00 base=? idx=unk:bfi x16, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db588 score=4.00 base=? idx=unk:bfi x0, x8,  val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db59c score=4.00 base=? idx=unk:bfi x15, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db5c0 score=4.00 base=? idx=unk:bfi x14, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db5f0 score=4.00 base=? idx=unk:bfi x14, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db600 score=4.00 base=? idx=unk:bfi x14, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db624 score=4.00 base=? idx=unk:bfi x15, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db654 score=4.00 base=? idx=unk:bfi x13, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db668 score=4.00 base=? idx=unk:bfi x15, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db678 score=4.00 base=? idx=unk:bfi x13, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db68c score=4.00 base=? idx=unk:bfi x15, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db69c score=4.00 base=? idx=unk:bfi x13, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P idx_store 0xfffffff0081db6b8 score=4.00 base=? idx=unk:bfi x14, x8, val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc214 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc340 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc3d8 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc574 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc5b0 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc688 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc724 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc728 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dc744 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dca54 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dca98 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcab8 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcabc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc34 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:xzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc4c score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc50 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc54 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc5c score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc60 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc70 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc94 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc98 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:xzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcc9c score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcca0 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcccc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcda4 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcdb0 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dce4c score=4.00 base=ld(arg:in:x0+0x918) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcfcc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dcfe4 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd060 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd064 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd0d0 score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd10c score=4.00 base=ld(arg:in:x0+0x918) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd5ac score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd5bc score=4.00 base=ld(arg:in:x0+0x2c0) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd6c4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081db45c com.apple.AGXG14P ptr_store 0xfffffff0081dd6c8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=3
+  sites: 0xfffffff0081b9ad4 0xfffffff008200438 0xfffffff0082075a0
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd824 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd82c score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:d0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd840 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd850 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:d0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd89c score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:w0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd8a0 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd8a4 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd8a8 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd8bc score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dd9e4 score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dda6c score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dda80 score=4.00 base=ld(arg:in:x0+0x808) idx=None val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081dda98 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddb30 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddb38 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:d0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddb54 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddbc4 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddbc8 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddbcc score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddbd4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddc18 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddc48 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddc4c score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:wzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddecc score=4.00 base=ld(arg:in:x0+0x1468) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P idx_store 0xfffffff0081ddfb4 score=4.00 base=ld(arg:in:x0+0x2a0)+0x640 idx=alu(madd,unk:mov x22, #0) val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081ddff4 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:xzr calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P idx_store 0xfffffff0081de06c score=4.00 base=ld(arg:in:x0+0x2a0)+0x640 idx=alu(madd,unk:mov x22, #0+0x1) val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081de0c4 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:x0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081dd7c4 com.apple.AGXG14P ptr_store 0xfffffff0081de0f8 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:w0 calls=7
+  sites: 0xfffffff0081916a0 0xfffffff00819173c 0xfffffff00818d730 0xfffffff00819e6d8
+0xfffffff0081de580 com.apple.AGXG14P idx_store 0xfffffff0081de6d8 score=4.00 base=? idx=unk:mov x20, #0 val=arg:in:xzr calls=5
+  sites: 0xfffffff0081fb1e4 0xfffffff00819e698 0xfffffff008200698 0xfffffff0082075f8
+0xfffffff0081de778 com.apple.AGXG14P idx_store 0xfffffff0081df1e4 score=4.00 base=? idx=ld(?+0x0)+0x1 val=arg:in:x0 calls=29
+  sites: 0xfffffff008176cc4 0xfffffff008176d30 0xfffffff008176dc8 0xfffffff008176dec
+0xfffffff0081df38c com.apple.AGXG14P ptr_store 0xfffffff0081df758 score=4.00 base=ld(arg:in:x0+0x918) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081fbe48 0xfffffff0081bc2a0
+0xfffffff0081df38c com.apple.AGXG14P ptr_store 0xfffffff0081e01e8 score=4.00 base=ld(arg:in:x0+0x2a0) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081fbe48 0xfffffff0081bc2a0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e1008 score=4.00 base=ld(arg:in:x0+0x910) idx=None val=arg:in:x0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e1050 score=4.00 base=ld(arg:in:x0+0x910) idx=None val=arg:in:x0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e1058 score=4.00 base=ld(arg:in:x0+0x14b0) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e105c score=4.00 base=ld(arg:in:x0+0x14b0) idx=None val=arg:in:wzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e1068 score=4.00 base=ld(arg:in:x0+0x910) idx=None val=arg:in:xzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e1098 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e109c score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10a0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10a4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10a8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10ac score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10b0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10b4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10b8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10bc score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10c0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10c4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10c8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10cc score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10d0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10d4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10d8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10dc score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10e0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10e4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10e8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10ec score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10f0 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10f4 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:q0 calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e0f10 com.apple.AGXG14P ptr_store 0xfffffff0081e10f8 score=4.00 base=ld(arg:in:x0+0x348) idx=None val=arg:in:xzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081e31a4 com.apple.AGXG14P ptr_store 0xfffffff0081e3308 score=4.00 base=ld(arg:in:sp+0xffffffffffffff90+0x60+0x10) idx=None val=arg:in:x3 calls=1
+  sites: 0xfffffff0081ddc10
+0xfffffff0081e31a4 com.apple.AGXG14P ptr_store 0xfffffff0081e338c score=4.00 base=ld(arg:in:sp+0xffffffffffffff90+0x40) idx=None val=arg:in:xzr calls=1
+  sites: 0xfffffff0081ddc10
+0xfffffff0081e44e8 com.apple.AGXG14P ptr_store 0xfffffff0081e4608 score=4.00 base=ld(ld(unk:str x0, [x28+0x0)+0x68) idx=None val=arg:in:w24 calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081e44e8 com.apple.AGXG14P ptr_store 0xfffffff0081e4924 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081e44e8 com.apple.AGXG14P ptr_store 0xfffffff0081e4928 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081e44e8 com.apple.AGXG14P ptr_store 0xfffffff0081e49a0 score=4.00 base=ld(ld(ld(unk:stp x28, x27+0xfffffffffffffe50+0x1b0+0x0)+0x0)+0x68) idx=None val=arg:in:w24 calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081e9164 com.apple.AGXG14P ptr_store 0xfffffff0081e9520 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff008197bc0
+0xfffffff0081e9164 com.apple.AGXG14P ptr_store 0xfffffff0081e9550 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff008197bc0
+0xfffffff0081e9164 com.apple.AGXG14P ptr_store 0xfffffff0081e9554 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff008197bc0
+0xfffffff0081e9164 com.apple.AGXG14P ptr_store 0xfffffff0081e95d0 score=4.00 base=ld(ld(ld(unk:stp x28, x27+0xfffffffffffffe60+0x1a0+0x0+0x8)+0x0)+0x68) idx=None val=arg:in:w24 calls=1
+  sites: 0xfffffff008197bc0
+0xfffffff0081e9164 com.apple.AGXG14P ptr_store 0xfffffff0081e9608 score=4.00 base=ld(ld(ld(unk:stp x28, x27+0xfffffffffffffe60+0x1a0+0x0+0x8)+0x0)+0x68) idx=None val=arg:in:w24 calls=1
+  sites: 0xfffffff008197bc0
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb480 score=4.00 base=ld(ld(unk:str x0, [x28+0x0)+0x68) idx=None val=arg:in:w25 calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb484 score=4.00 base=ld(ld(unk:str x0, [x28+0x0)+0x68) idx=None val=arg:in:x3 calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb7fc score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:xzr calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb808 score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb80c score=4.00 base=ld(ld(arg:in:x0+0xc0)+0x68) idx=None val=arg:in:wzr calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081eb37c com.apple.AGXG14P ptr_store 0xfffffff0081eb880 score=4.00 base=ld(ld(ld(unk:stp x28, x27+0xfffffffffffffe20+0x1e0+0x0)+0x0)+0x68) idx=None val=arg:in:w25 calls=1
+  sites: 0xfffffff00821b6d4
+0xfffffff0081f1988 com.apple.AGXG14P ptr_store 0xfffffff0081f19c4 score=4.00 base=ld(arg:in:x0+0x10+0x58) idx=None val=arg:in:x1 calls=15
+  sites: 0xfffffff008209f84 0xfffffff00820b97c 0xfffffff008176ca4 0xfffffff0081921c0
+0xfffffff0081f533c com.apple.AGXG14P ptr_store 0xfffffff0081f59ec score=4.00 base=ld(arg:in:x0+0x1388) idx=None val=arg:in:xzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081f533c com.apple.AGXG14P ptr_store 0xfffffff0081f59fc score=4.00 base=ld(arg:in:x0+0x1388) idx=None val=arg:in:xzr calls=2
+  sites: 0xfffffff0081920f0 0xfffffff0081eaff0
+0xfffffff0081fa284 com.apple.AGXG14P ptr_store 0xfffffff0081fa35c score=4.00 base=ld(arg:in:x0+0x20) idx=None val=arg:in:wzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff0081fa284 com.apple.AGXG14P ptr_store 0xfffffff0081fa360 score=4.00 base=ld(arg:in:x0+0x20) idx=None val=arg:in:xzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff0081fa284 com.apple.AGXG14P ptr_store 0xfffffff0081fa364 score=4.00 base=ld(arg:in:x0+0x20) idx=None val=arg:in:wzr calls=8
+  sites: 0xfffffff0081de57c 0xfffffff00819705c 0xfffffff0081977dc 0xfffffff0081a5228
+0xfffffff0081fa4dc com.apple.AGXG14P ptr_store 0xfffffff0081fa504 score=4.00 base=ld(arg:in:x0+0x70) idx=None val=arg:in:wzr calls=5
+  sites: 0xfffffff0081eb06c 0xfffffff0081eb164 0xfffffff008200450 0xfffffff008202264

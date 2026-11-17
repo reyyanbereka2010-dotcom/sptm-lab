@@ -5,14 +5,17 @@ import re
 import struct
 import sys
 
-sys.path.insert(0, "/path/to/sptm-lab/lab/kc")
+import os
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(os.path.dirname(_HERE))
+sys.path.insert(0, _HERE)
 from syscall_surface import MachO, BSD_TABLE
 
-KC = "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed"
+KC = os.path.join(_HERE, 'kernel-24A446.decompressed')
 m = MachO(KC)
 
 # parse generated header
-hdr = open("/path/to/sptm-lab/JBApp/KFuzzSyscalls.h").read()
+hdr = open(os.path.join(_REPO, 'JBApp', 'KFuzzSyscalls.h')).read()
 rows = {}
 for mm in re.finditer(r'\{\s*"([^"]+)",\s*(\d+),\s*\{([^}]*)\},\s*(\d+)\s*\}', hdr):
     name, narg, ks, fl = mm.group(1), int(mm.group(2)), mm.group(3), int(mm.group(4))

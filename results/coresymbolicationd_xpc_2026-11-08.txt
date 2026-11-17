@@ -1,0 +1,56 @@
+CoreSymbolication XPC root-service triage — 2026-11-08
+
+Target
+------
+Device: iPhone14,6 / t8110 / iOS 27.0.1 / build 24A446
+App: VTDraw / com.sptm-lab.SPBYHelper2
+Transport: repo SSH helper via 127.0.0.1:2224
+Exact service binary: CoreSymbolication.framework/coresymbolicationd from the 24A446 IPSW
+
+Sender changes
+--------------
+JBApp/ExploitCore.swift rawSend now supports:
+- mix:<uuid:32hex,u64:value,...> arrays
+- nested:<mixed-array>|<mixed-array> arrays
+- data:<hex> XPC data blobs
+The app rebuilt, signed, installed, and launched successfully after each change.
+
+Static findings
+---------------
+coresymbolicationd's peer handler dispatches cmd values 1 through 10.
+The archive-entry parser at 0x1000044e8 requires at least six array elements:
+UUID, four uint64-derived fields, and a fifth uint64-derived field. Counts eight
+and nine add two 16-bit fields and a boolean. The validator at 0x100003120
+rejects null UUIDs, missing/non-aligned archive offsets, zero sizes, and the
+invalid uint32 sentinel.
+
+The cmd=5 archive path checks the XPC data length and several 32-bit offset/count
+relationships before calling the archive writer. A 0xc0-byte typed XPC data blob
+reached this path and returned without a daemon fault.
+
+Live probes
+-----------
+1. cmd=4 with a nine-field entry recovered from the daemon's cmd=2 result:
+   reply: empty dictionary; service accepted the message.
+2. cmd=7 with the same entry:
+   reply: is_valid=2.
+3. cmd=7 with truncated, unaligned, max-value, and uint32-sentinel variants:
+   reply: is_valid=2 for each; no crash or state change.
+4. cmd=2/cmd=3 with nested filters containing the recovered entry:
+   reply: results array, count 0; no crash or state change.
+5. cmd=5 with a typed 0xc0-byte archive blob:
+   reply: empty dictionary; no crash or state change.
+
+Post-probe oracle
+-----------------
+coresymbolicationd remained PID 1142.
+pkd remained PID 969 during the earlier root-service probes.
+The app remained alive.
+
+Privilege result
+---------------
+The authoritative in-device command still returns:
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+
+No UID 0, kernel read/write primitive, ucred overwrite, daemon restart, or
+other privilege transition was demonstrated by this path.

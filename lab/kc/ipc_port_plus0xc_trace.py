@@ -6,12 +6,15 @@ Helps answer whether index is ever user-sourced vs kernel-only.
 from __future__ import annotations
 
 import bisect
+import os
 import sys
 from pathlib import Path
 
 from capstone import CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN, Cs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arm64_sweep import disasm_all  # noqa: E402
 from bl_callers import load as bl_load
 from kext_func_diff import get_section, kext_sections
 import funcstarts
@@ -32,7 +35,7 @@ def fn_insns(text, text_va, starts, va):
     fn = starts[i]
     nxt = starts[i + 1] if i + 1 < len(starts) else text_va + len(text)
     md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
-    return fn, list(md.disasm(text[fn - text_va : nxt - text_va], fn))
+    return fn, list(disasm_all(md, text[fn - text_va : nxt - text_va], fn))
 
 
 def main() -> int:

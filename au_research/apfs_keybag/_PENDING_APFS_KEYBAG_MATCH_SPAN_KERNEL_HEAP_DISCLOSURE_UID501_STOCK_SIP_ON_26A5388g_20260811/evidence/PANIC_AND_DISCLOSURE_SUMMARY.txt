@@ -1,0 +1,38 @@
+Build: macOS 27.0 beta 4, 26A5388g
+APFS: 3283.0.13, UUID 1074E10D-0746-39D5-B212-9508F7FEBC82
+
+STOCK SIP-ON DISCLOSURE
+  image SHA256  82c49ab74e3b4f1e8ec2033f2fb974850da4219fcf00d4457ff3ec0f6e6e90c1
+  output SHA256 3759ed27ea5bf8b86603518b6a40c662244ece281c61faa67935271283765695
+  output length  0x200
+  known boundary 0x88
+  leaked length  0x178
+  leaked string  com.apple.DADaemonSubCal
+
+STOCK SIP-ON CONTROL
+  image SHA256  b6fdff9bec790b5f89945364f85c091f14ff7353cf0e2750539a5b9d83529df1
+  output SHA256 08d6ad24becf0d0230cd039b21685e390c615eaf04b8668e9a8fa6585a29e9d9
+  output length  0x88
+  final bytes    CODXBOUNDARY
+
+PANIC 1
+  file panic-full-2026-08-11-053331.0002.panic
+  SHA256 c39064678ed0c683dcc5f015cf3d804eba2a2f8fb357308fa369c98fd23e3672
+  ESR 0x96000007, read translation fault
+  x25 target record 0xfffffe2fb059ff60
+  x26 allocation end 0xfffffe2fb05a0000
+  far                0xfffffe2fb05a0000
+  x2 remaining       0x170
+  panicked task      apfs_get_record
+
+PANIC 2
+  file panic-full-2026-08-11-053455.0002.panic
+  SHA256 b31ffd277f348aea54a0cea27f82379e72e0e3304f97145db9ce53f8f1037ad7
+  PGZ classification out-of-bounds, high confidence
+  panicked task      apfs_get_record
+
+THREE SUCCESSFUL DIAGNOSTIC RUNS
+  identical prefix length 0x88
+  distinct leak tails      3 of 3
+  run1 string com.apple.callverificationd
+  run2 string com.apple.SystemProfiler.SPThunderboltReporter

@@ -1,0 +1,121 @@
+{
+  "configuration": {
+    "dapf_pass_rate": 1.0,
+    "iterations": 2000,
+    "iterations_per_round": 400,
+    "master_seed": 539365410,
+    "protect_access_delays": [
+      null
+    ],
+    "round_seeds": [
+      8140732451379596640,
+      2121101666537710507,
+      8704551872228122886,
+      4517090564962777346,
+      3619468914772550015
+    ],
+    "rounds": 5
+  },
+  "example_timelines": {
+    "fixed-reference": {
+      "delta=None": []
+    },
+    "vulnerable": {
+      "delta=None": [
+        {
+          "access": 0.46343336847343286,
+          "canary_observed": false,
+          "capture": 0.0,
+          "drain_done": 0.5528115380185199,
+          "protect": 0.4315795394170771,
+          "reason": "dma_access_after_protect_before_drain_complete",
+          "request": 0.4292068705534443,
+          "verdict": "pte",
+          "violation": true
+        },
+        {
+          "access": 0.9563305833947864,
+          "canary_observed": false,
+          "capture": 0.0,
+          "drain_done": 1.0170027792376992,
+          "protect": 0.7996899541856827,
+          "reason": "dma_access_after_protect_before_drain_complete",
+          "request": 0.791386375264193,
+          "verdict": "pte",
+          "violation": true
+        },
+        {
+          "access": 0.26712527270348396,
+          "canary_observed": false,
+          "capture": 0.0,
+          "drain_done": 0.3387337807664428,
+          "protect": 0.09500719852174404,
+          "reason": "dma_access_after_protect_before_drain_complete",
+          "request": 0.08956970259483288,
+          "verdict": "pte",
+          "violation": true
+        }
+      ]
+    }
+  },
+  "experiment": "synthetic-sptm-dart-retype-race",
+  "hardware_measurement": false,
+  "models": {
+    "fixed-reference": {
+      "delta=None": {
+        "hit_rate": 0.0,
+        "hits": 0,
+        "iterations": 2000,
+        "iterations_to_first_hit": null,
+        "round_hit_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "round_spread": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "population_stdev": 0.0
+        },
+        "verdict_counts": {
+          "canary": 2000,
+          "fault": 0,
+          "pte": 0
+        }
+      }
+    },
+    "vulnerable": {
+      "delta=None": {
+        "hit_rate": 0.146,
+        "hits": 292,
+        "iterations": 2000,
+        "iterations_to_first_hit": 10,
+        "round_hit_rates": [
+          0.135,
+          0.1375,
+          0.145,
+          0.155,
+          0.1575
+        ],
+        "round_spread": {
+          "max": 0.1575,
+          "median": 0.145,
+          "min": 0.135,
+          "population_stdev": 0.00902773504263389
+        },
+        "verdict_counts": {
+          "canary": 1040,
+          "fault": 668,
+          "pte": 292
+        }
+      }
+    }
+  },
+  "schema_version": 2,
+  "security_property": "A page marked protected is unreachable by non-secure DMA, including during retype transitions.",
+  "separate_primitive_required": "A valid physical-address/DART-handle leak and a DMA-capable client are required; this model supplies neither.",
+  "synthetic": true
+}

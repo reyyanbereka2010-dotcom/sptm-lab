@@ -1,0 +1,164 @@
+Syscall-surface A<->B delta audit (iOS 27.0.1/24A446 vs 27.2/24B119)
+=====================================================================
+Static only; capstone over lab/kc/kernel-24A446.decompressed and
+kernel-24B119.decompressed.  No device run; no root/kernel R/W.
+
+TOOLING
+  lab/kc/syscall_surface.py     bsd_syscall_table + mach_trap_table parse,
+                                call-graph reach, changed-function intersection
+  lab/kc/fn_band_diff.py        banded Needleman-Wunsch per-function diff,
+                                indexed-store / guard->store classification
+
+1. ENTRY-POINT ENUMERATION (validated)
+    bsd_syscall_table  @ 0xfffffff007c252d0  -> 558 entries (idx 0..557)
+      struct sysent, 24 B:  +0x00 sy_call (arm64e auth-rebase fixup)
+                            +0x08 sy_arg_munge
+                            +0x10 (arg_bytes<<32)|(narg<<48)|flags
+      100% of sy_call values land exactly on decoded LC_FUNCTION_STARTS
+      entries of com.apple.kernel.  Cross-check of stable numbers matches:
+        SYS_read=3 narg=3, SYS_write=4 narg=3, SYS_open=5 narg=3,
+        SYS_close=6 narg=1, SYS_wait4=7 narg=4, SYS_link=9 narg=2,
+        SYS_getpid=20 narg=0, SYS_sysctl=202 narg=6, SYS_getattrlist=220 narg=5
+    mach_trap_table    @ 0xfffffff007bf4018  -> 128 entries (fn at +0x08)
+
+2. CHANGED-FUNCTION SETS  (A funcs 20878, B funcs 20903)
+    mnemonic multiset                        : only_a  606
+    mnemonic + callee-content signature      : only_a 1109
+      (the second closes the blind spot where a fix only redirects a `bl` to a
+       new validated helper and leaves the opcode multiset identical)
+
+3. REACHABILITY FROM ENTRY POINTS
+    transitive closure over bl + b (tail-call) edges, 70743 edges
+    reachable from the 558 BSD syscalls                 : 5932 funcs
+    reachable from BSD + 128 mach traps                 : 6100 funcs
+
+4. INTERSECTION  changed AND reachable
+    mnemonic method        : 146
+    callee-signature method: 341   (extra ones are callers of a changed callee:
+                                    downstream propagation, not new fixes)
+
+5. WRITE-PRIMITIVE SHAPE SCAN (the actual question)
+    For every reachable changed function, pair A->B (aligned replace pairs from
+    kernel_func_align + bigram-Jaccard similarity match for rewrites) and run the
+    banded NW diff.  Look for an inserted hunk containing a register-indexed
+    store -- str/stur/st1 Xt,[Xn,Xm(,shift)] or stp Xa,Xb,[Xn,Xm(,shift)] -- or an
+    inserted guard immediately dominating one.
+
+      aligned replace pairs                : 113   indexed stores found: 0
+      similarity-matched rewrites (reach)  :  90   indexed stores found: 0
+      --------------------------------------------------------------
+      TOTAL register-indexed stores in inserted hunks : 0
+
+    Inserted hunks do contain new guards, but they dominate:
+      - stack spills / struct-field stores at fixed offsets,
+      - refcount atomics (ldadd/casa/casl) and proc/task lock acquisition,
+      - calls (validation helpers, e.g. rusage/"pacing" style pre-checks),
+    i.e. the 27.2 core-BSD delta is additive validation + locking + refcount,
+    not an index/bound fix on an app-reachable store.
+
+6. SILENT BOUND-CONSTANT (closed via kernel_bound_const.py)
+    4 shared-key functions differ only in a comparison immediate:
+      0xfffffff00a5869f0 -> 0xfffffff00a5c89ac   (0x11c/0x239 vs 0x102/0x205)
+      0xfffffff00a892468 -> 0xfffffff00a8d61c0   (0x448 vs 0x440)
+      0xfffffff00a892ec0 -> 0xfffffff00a8d6c18   (0x448 vs 0x440)
+      0xfffffff00a6a69e4 -> 0xfffffff00a71c64c   (0xe08 removed)
+    All four are struct-offset/field-displacement shaped (0x448/0x440 = adjacent
+    fields, 0xe08 = a member offset) and NONE is syscall-reachable
+    (nx_netif_flow_add/remove are skywalk; the others unreachable).
+
+7. DIRECT (depth-0) CHANGED SYSCALL IMPLEMENTATIONS
+    8 changed in their own body (mnemonic):
+      SYS_sigaction(46) SYS_posix_spawn(244) SYS___mac_execve(380)
+      SYS_abort_with_payload(521) SYS_os_fault_with_payload(529)
+      SYS___nexus_open(503) SYS___channel_open(510) SYS___channel_sync(512)
+    17 further direct impls changed only in a callee's content (redirect/propag):
+      fchdir(13) acct(51) execve(59) rename(128) csops(169)
+      csops_audittoken(170) sigreturn(184) ffsctl(245) vm_pressure_monitor(296)
+      __pthread_fchdir(349) memorystatus_control(440) vfs_purge(455)
+      necp_match_policy(460) renameat(465) renameatx_np(488)
+      mremap_encrypted(489) necp_client_action(502)
+    None of the 25 added an attacker-indexed store guard (section 5).
+
+8. MACH-TRAP GRAPH (same instruction-level lens)
+    Adding the 128 mach-trap entry points to the root set:
+      reachable from 686 entry points          : 6100 funcs
+      changed AND reachable (callee-sig)       : 365   (vs 341 BSD-only)
+      newly reachable via mach traps alone     :  24
+        depth 0: 1   (mach trap idx 47 -> 0xfffffff00a225370)
+        depth 1: 6   depth 2: 12   depth>=3: 5
+    Shape scan of all 24 new functions (aligned pair where available, else
+    bigram-Jaccard match to B) : 0 register-indexed stores.
+    19 of the 24 have a byte-identical body (band-diff ins=0): they are changed
+    only through a callee's content, i.e. downstream propagation.  The remaining
+    5 (trap 47, 0xa20b788, 0xa204664, 0xa214eac, 0xa21475c, plus the three
+    rewritten 0xa203c5c/0xa21b840/0xa2fe098) are validation/serialization edits
+    with no indexed store.  Trap 47 (0xfffffff00a225370) is a 424-insn
+    task/thread-port function (tpidr_el1, task struct, autda'd port descriptor),
+    byte-identical body between builds.
+
+INTERIM VERDICT (BSD + mach-trap graphs -- refined by sections 9-10)
+    The app-callable entry-point surface -- the full BSD syscall graph AND the
+    mach-trap graph -- contains NO 27.2 fix that adds a bound on a
+    register-indexed store.  Across 365 changed+reachable functions the 27.2
+    delta is validation/locking/refcount only; all four silent bound-constant
+    diffs are non-reachable struct-offset edits.
+    A kernel write primitive reachable from the uid-501 entry-point surface is
+    therefore either (a) a same-version 0-day (present in both 24A446 and
+    24B119, hence invisible to any A<->B delta), or (b) outside both graphs
+    (kext/driver ioctl -- IOKit surface audited clean in STATUS 150).
+
+
+9. REACHABILITY-FILTER GAP CLOSED: full own-body-changed scan
+    The sections above filter by *static* reachability (bl + b edges).  That
+    misses function-pointer dispatch (sysctl_oid handlers, vnop/protosw/fileop
+    tables, mach-port message handlers) -- a changed function whose address is
+    only ever stored in a data table is never reached by a bl edge from a
+    syscall impl.  To remove that dependency, the shape scan was re-run over the
+    ENTIRE own-body-changed set with no reachability filter.
+
+      own-body-changed (mnemonic only_a)              : 607
+        of which paired to a B counterpart (jac>=.30): 598
+        of which the B match dominated by big funcs   :   9   (paired
+                                                             size-restricted;
+                                                             all clean, 1 fixed-
+                                                             offset gs, 0 idx)
+        unpaired / errors                             :   0
+      register-indexed store inside an inserted hunk  :   1
+      guard -> indexed-store (K=8 lookahead)          :   2  (both the same
+                                                             function; both a
+                                                             mid-function `retab`
+                                                             misalignment)
+
+    The single indexed store is a codegen artifact, not a fix:
+      A 0xfffffff00a995b0c -> B 0xfffffff00a9d9c00 (639->641 insns)
+        A : add x8,x28,x22,lsl#3 ... stp w20,w9,[x8]
+        B : sbfiz x8,x22,#3,#0x20 ; str w20,[x28,x8]   (NEW)
+            add x8,x28,x22,lsl#3 ... str w9,[x8,#4]
+      x22 is a loop counter running [0, w21) (init 0, `add x22,x22,#1`, exit on
+      `cmp x21,x22`), so 64-bit `add` and 32-bit-signed `sbfiz` produce the same
+      address for every iteration; the store exists in BOTH builds.  The
+      surrounding `eor/tst #-0x40000000000000 ; movk #0xc8a2` is XNU's
+      kalloc_type tag-boundary poison, present identically in both -- an OOB
+      index would fault, not write.  Not a primitive.
+
+    The two guard->indexed-store "hits" (A 0xfffffff00a7a4984 -> B
+    0xfffffff00a7e8424) are a band-alignment artifact around a mid-function
+    `retab`: A *also* contains the `cmp w8,#0xff / cmp w8,#0xfe / b.ne` guard at
+    0xa7a4aa4-0xa7a4aac, and the store index x8 is a fixed constant (0x38 or
+    0x70) selected by a byte-validated enum -- not an attacker index.  The
+    genuine A->B change in that function is a NULL-check + pointer-tag hardening
+    on a PAC-protected list link (A `cbz x20` added, A stores PAC(x19) vs B
+    PAC([x19])), a defensive edit, not a write bound.
+
+    So even with the reachability filter removed entirely, the core kernel
+    carries exactly one inserted register-indexed store and it is benign.
+
+10. Altogether
+    - BSD syscall graph (558 entry points)         : negative
+    - mach-trap graph (128 entry points)           : negative
+    - full own-body-changed set (607 functions)    : negative (1 benign codegen
+                                                     artifact, 2 misalignment
+                                                     false positives)
+    - silent bound-constant diffs (4)              : negative (non-reachable
+                                                     struct-offset edits)
+    The 27.0.1->27.2 delta does not expose an app-reachable kernel write.

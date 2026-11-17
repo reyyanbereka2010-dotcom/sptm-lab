@@ -1,0 +1,3 @@
+%s(%s:%d) - papt_start(%#llx), num_mappings(%u), flags(%#x)
+%s: (range %s): no primary range found for requested alias at phys %p, size %u
+%s: (range %s): reserved VA range must not have a physical address
