@@ -19864,3 +19864,68 @@ present unchanged.
 
 **Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. DoS unpatched through
 27.3; pure kernel panic DoS, no corruption primitive. Count → 684.
+
+## STATUS 397: B3/B4 DSC diff confirmed; ipsw DSC extraction unblocked — 2026-11-17
+
+### DSC extraction — previously blocked path now open [O]
+
+**Tool:** `ipsw` v3.1.739 (`/opt/homebrew/bin/ipsw`).  
+**Command:** `ipsw extract --dyld --dyld-arch arm64e -o <dir> <IPSW>`.  
+Both `vuln-27.0.1.ipsw` (24A446) and `iPhone14,6_27.2_24B119_Restore.ipsw`
+produced `dyld_shared_cache_arm64e` split-caches (20 sub-files each) despite
+the AEA-encrypted system DMG. `ipsw dyld extract <dsc> <dylib> --slide`
+extracts individual dylibs with DSC slide info applied.
+
+Symbol counts after extraction: ImageIO 30542 (A) / 30644 (B); libarchive
+2231 / 2231.
+
+### B3 — `_APPx::writeToStream` OOB read **CONFIRMED [O]**
+
+`__ZN5_APPx13writeToStreamEP15__CFWriteStream` changed **85/128 bytes**
+(18→41 insns) between 24A446 and 24B119. 23 other changed `writeToStream`
+functions are address-relocation-only.
+
+**Vulnerable path in A (24A446):**
+
+```
+ldrh  w8, [x0, #0x38]   ; marker type
+... bit-mask validity check ...
+ldr   x9, [x0, #0x28]   ; data buffer pointer
+ldr   x10,[x0, #0x10]   ; base offset
+add   x8, x9, x10        ; effective src
+ldr   w2, [x0, #0x3c]   ; declared size — no bound check
+b     CFWriteStreamWrite  ; writes w2 bytes from src
+```
+
+If `[this+0x3c]` > (`[this+0x30]` − `[this+0x10]`), the stream write reads
+past the end of the JPEG marker's buffer, leaking heap content into the JPEG
+bytestream.
+
+**27.2 fix:** inserts `cmp x12, x11; csel x2, x12, x11, lt` to clamp the
+write size to `min(remaining, declared)` before the CFWriteStreamWrite call.
+
+**Classification:** Userspace OOB read during JPEG write. Any process writing a
+JPEG via ImageIO whose `_APPx` marker has a declared size > actual buffer is
+affected. No kernel boundary crossing. **Not KRW.**
+
+Evidence: `results/b3_b4_dsc_diff_2026-11-17.md`.
+
+### B4 — libarchive RockRidge unpatched **CONFIRMED [O]**
+
+`_parse_rockridge` and `_parse_rockridge_SL1` in `libarchive.2.dylib`:
+
+| Function | A insns | B insns | Logic diffs |
+|---|---|---|---|
+| `_parse_rockridge` | 150 | 150 | **0** |
+| `_parse_rockridge_SL1` | 100 | 100 | **0** (5 bytes = adrp+branch relocs) |
+
+**Apple did not take the upstream libarchive RockRidge fix in iOS 27.2.** The
+parser logic is bit-for-bit identical between 24A446 and 24B119.
+
+Practical impact: crafted ISO-9660 image with a RockRidge symlink component
+can DoS any iOS process calling `libarchive` (e.g., `Archive.framework`,
+zip extraction). Strictly userspace DoS. **Not KRW.**
+
+**Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. B3/B4 upgraded from
+`[E]→[O]` in `results/unresolved_delta_review_27_0_1_vs_27_2_2026-11-16.md`.
+Count → 685.
