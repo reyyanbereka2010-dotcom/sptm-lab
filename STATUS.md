@@ -19798,3 +19798,69 @@ was never produced.
 
 **Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. Both strsweep and
 bringup paths exhausted for this session. No new primitives. Count → 683.
+
+## §326 — DCPUtils map_memory_dart: error-cleanup analysis + iOS 27.3 diff — 2026-11-16 [O/I]
+
+Three-track investigation of the DCP `genIOVMSegments` kpanic DoS.
+
+### Track 1: `map_memory_dart` disassembly — error-cleanup analysis [O]
+
+Function located at unslid `0xfffffff009acdacc` in 24A446 kernelcache
+(`lab/kc/kernel-24A446.decompressed`, file offset `0x2AC9ACC`).  
+Signature: `IOReturn map_memory_dart(IOMapper*, IOMemoryDescriptor*, IODirection, IODMACommand**, dva_t*)`.
+
+**All four error paths are fatal panics — no cleanup, no return:**
+
+| Step | Failure path | Line | Panic? |
+|------|-------------|------|--------|
+| `IOMemoryDescriptor::prepare()` | `0x9acdc84` | 26 | YES |
+| `IODMACommand::setMemoryDescriptor()` | `0x9acdcac` | 42 | YES |
+| `IODMACommand::prepare()` | `0x9acdcd4` | 49 | YES |
+| `IODMACommand::genIOVMSegments()` | `0x9acdcfc` | 57 | YES |
+
+Each error block **falls through** to the next, then all four terminate at
+`bl 0xfffffff009ae3560` (panic-with-format, LR=`0xfffffff009acdd24`) →
+the LR value is what the panic log reports as "cpu5 caller 0xfffffff009acdd24".
+
+**Conclusion [O]:** `map_memory_dart` cannot return an error; any failure is
+immediately fatal. There is **no error cleanup path** and therefore **no UAF
+or corruption potential** in this function. The DCP kpanic DoS is DoS-only.
+
+### Track 2: strsweep_va findings [O]
+
+Full sel 0–127 sweep with valid userspace VA (64K page-aligned, canary-filled)
+in every struct shape produced **zero kr=0 hits**. All selectors return non-zero
+error codes. Strsweep_va did not trigger any kpanic (confirmed: no new panic
+files in `results/`). The absence of success is consistent with the DMA path
+requiring a wired `IOMemoryDescriptor` (an IOKit object pointer), not a raw VA
+embedded in a struct byte array.
+
+### Track 3: iOS 27.3 (24C5037i) diff — `map_memory_dart` UNPATCHED [O]
+
+Extracted and decompressed `iPhone14,6_27.3_24C5037i_Restore.ipsw` →
+`kernelcache.release.iphone14c` (21 MB im4p) → 68,681,728 B decompressed.
+KC base: `0xfffffff007004000` (same as 24A446).
+
+Found `map_memory_dart` at unslid `0xfffffff009bd40d0` in the 27.3 KC.
+Structure is **byte-for-byte equivalent** in control flow:
+
+| | 24A446 | 27.3 (24C5037i) |
+|---|---|---|
+| Function VA | `0x9acdacc` | `0x9bd40d0` |
+| prepare() fail → panic | ✓ line 26 | ✓ line 26 |
+| setMemDesc() fail → panic | ✓ line 42 | ✓ line 42 |
+| DMA prepare() fail → panic | ✓ line 49 | ✓ line 49 |
+| genIOVMSegments() fail → panic | ✓ line 57 | ✓ line 57 |
+| Panic-format callee | `0x9ae3560` | `0x9be9b78` |
+| Panic LR in crash log | `0x9acdd24` | `0x9bd4328` |
+
+One notable structural difference: the containing object field holding the
+`IODMACommand*` changed offset from `+0xc10` (24A446) to `+0xdd8` (27.3),
+indicating the DCP/CLCD2 class added ~0x1c8 bytes of new fields.
+
+**The DCPUtils.cpp panic DoS is not patched in iOS 27.3.** The same
+`map_memory_dart` function with the same unconditional panic behavior is
+present unchanged.
+
+**Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. DoS unpatched through
+27.3; pure kernel panic DoS, no corruption primitive. Count → 684.
