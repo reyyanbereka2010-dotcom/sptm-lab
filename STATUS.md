@@ -19929,3 +19929,56 @@ zip extraction). Strictly userspace DoS. **Not KRW.**
 **Standing:** `kread: NONE`, `kwrite: NONE`, `uid: 501`. B3/B4 upgraded from
 `[E]→[O]` in `results/unresolved_delta_review_27_0_1_vs_27_2_2026-11-16.md`.
 Count → 685.
+
+---
+
+## STATUS 398 — 24A446→27.3 kext delta A-side store scan: NEGATIVE **[O]** 2026-11-17
+
+### Method
+
+Built `lab/kc/kext_delta_scan_24C5037i.py` output (`kext_delta_24A_vs_24C.json`,
+255 kexts) + new `scratchpad/scan_a_stores.py` (A-side register-indexed store
+finder with 25-instruction bidirectional bounds window).
+
+Scanned all uid-501-reachable focus kexts for A-side register-indexed stores
+(`str[bh]? wX, [rN, rM]`) lacking a bounds check on the index register within
+±25 instructions.
+
+### Positive findings from scan
+
+**214 "unguarded" stores** found — all resolved to false positives on manual
+inspection:
+
+| Pattern | Examples |
+|---|---|
+| Bottom-tested loop counter | IMF-DCP `0x9aa7c74` (x21 → `cmp x21,#4; b.ne` at loop tail, 20+ insns after stores) |
+| Bounds at function/loop entry, outside window | AVE2 `0x84f48cc` (x17 bounded by `cmp x17,#0x3f; b.hi` at `0x84f4ab8`, 43 insns before stores) |
+| Constant struct-slot unrolled writes | AGXG14P `0x8183818` (10× `str w16,[x9,x0]` where x0 = `x8*64 &#124; constant_field`) |
+| APFS B-tree via crafted filesystem image only | apfs `0x9ff25bc`, `0xa0de638` (halfword from on-disk node; not uid-501-reachable without crafted APFS) |
+| Stack-relative (inherently bounded) | many candidates where x11=sp+offset |
+
+**Sandbox kext: 0 unguarded stores** — clean across all 29 delta candidates.
+
+### Negative finding [O]
+
+The 24A446→27.3 kext delta scan reveals **no new uid-501-reachable kernel memory
+corruption bugs** beyond those already documented in CLAUDE.md. The scanner's
+false-positive rate is ~100% for the focus kext set — every flagged candidate has
+bounds enforced either outside the ±25-instruction window or structurally (loop
+tail, function entry, constant index).
+
+### Reachability note (apfs)
+
+APFS B-tree offset fields (`ldrh w10, [x23]` shifted ×4 or ×8 as a byte offset)
+are interesting structurally but require a crafted APFS volume to reach — not
+achievable from uid-501 without an unmount/mount path. Filed for macOS context.
+
+### Standing (unchanged)
+
+`kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`
+
+Best open leads: **A5 wdqrace** (device probe, operator go-ahead needed) and
+**B1 IOHIDFamily producer question** (enumerate non-entitlement-gated descriptor
+constructor paths).
+
+Count → 686.
