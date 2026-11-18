@@ -127,24 +127,105 @@ Consequence for w9 control: driving the count slot depends on what the
 `+0xe8` action-invoker does with `x2..x5` — an open static question, but only
 for a client that can pass gate 1+2.
 
-## 6. uid-501 reachability — REFUTED [O + I — 2026-11-17]
+## 6. uid-501 reachability — REFUTED [O + S + I — 2026-11-17/18]
+
+**The open failure is the entitlement gate itself, not a type mismatch.**
+(This corrects the interim note that called `0xe00002c2` "a type mismatch,
+not a permission wall" — the per-type sweep below shows the type is never
+consulted, and the gate is an entitlement lookup.)
 
 - The session-2 claim "ASIOKit is app-openable, receipts
   `results/svcscan_openable_24A446.txt:41`" was a **misread**: line 41 sits
   under `all classes (392)` — the full census — not under `OPENABLE (21)`
   (which ends at IOSurfaceRoot, line 24). Same for
   `campaign_20261116/row01_svcscan_all.txt:37`.
-- On-device `selsweep svc=ASIOKit secs=8` this session: **"ASIOKit: cannot open
-  (t0..t7)"** — IOServiceOpen fails for every type 0–7 from uid 501.
-- Without a user client there is no `this`, `[this+0xd8]` is never populated,
-  and no external method (including sel3) can be dispatched. The loop function
-  is therefore **unreachable from the app sandbox** on 24A446 by every path
-  found: no direct callers (code xref = none), no vtable entry except as a
-  thunk-passed callback, and the only chain to that thunk runs through an
-  external method of a service the app cannot open.
-- Remaining open (needs the device reconnected): the exact per-type IOReturn
-  error code from `probe ASIOKit` (0xe00002d9 = privilege gate at
-  user-client start vs 0xe00002c7 = no user client for type), and the
-  gate-2 arg semantics (what string/entitlement arg1 must name). Neither can
-  change the verdict for uid 501 unless the app is granted a privilege it does
-  not have.
+- On-device `probe ASIOKit` (reconnected this session): `svc=0x53cb
+  open=0xe00002c2(BadArgument)` at type 0, and **every** type tried gives the
+  same code: `0..9, 16, 44, 45, 0x2c, 0x100, 0x1000, 0xdead, 0x100002c,
+  0x4153494f, 0x4f495341, 0x4153494b`. `selsweep svc=ASIOKit`: "cannot open
+  (t0..t7)".
+- Tool-validity controls (same `probe`, same container): `AppleKeyStore` →
+  `0x0(success)`, `IOSurfaceRoot` → `0x0(success)`,
+  `AFKLocalMemoryDescriptorManager` → `0xe00002c7(Unsupported)` (the generic
+  "no user client" code), `AUC` → `0xe00002e2`. So `probe` is sound and
+  `0xc2` is ASIOKit-specific, not a harness artifact.
+
+### Mechanism (static): `initWithTask` refuses the task
+
+`ASIOKitUserClient::initWithTask` is `0x822fc2c` (55 insns; the class
+allocators install the user-client vtable `0x7cb3e50`, service vtable
+`0x7cb44e8`):
+
+```
+0x822fc48  x21=x3, x22=x2, x20=x1(task), x19=x0(this)
+0x822fc58  x1 = "com.apple.private.asiokit.allow"
+0x822fc64  bl 0x82632b0   ; __auth_got 0x7cb6490 -> kernel 0xa9c6a80
+0x822fc68  cbz x0, fail   ; NULL entitlement value -> return 0
+0x822fc6c  x23 = value; compare against the kernel's expected object
+0x822fca4  mov w0,#0; b fail          ; value mismatch -> return 0
+0x822fcac  super::initWithTask(this, task, type, properties)
+0x822fcdc  mov w0,#0
+0x822fce0  cbz x20, fail              ; task==0 -> 0
+0x822fce4  cbz w8, fail               ; super returned false -> 0
+0x822fce8  stp xzr, x20, [x19,#0xd8]  ; +0xd8=0, +0xe0=task
+0x822fcec  mov w0,#1
+0x822fcf0  strb wzr, [x19,#0xe8]
+```
+
+`0xa9c6a80` is the entitlement-value lookup (`IOTaskHasEntitlement`-family):
+`x0`=task (0 ⇒ current via `tpidr_el1` + `0xa2bf6f4`), skips `kernel_task`
+(`0x7c6b0f10`), then `vtable[+0x1e8](task, entitlement, &out)`; returns the
+entitlement value object or NULL. A NULL result is exactly the `cbz x0, fail`
+above.
+
+The generic kernel open path (`IOService::newUserClient`, `0xa9cc758`)
+computes its error from `w25 = 0xe00002bc`: `+6` ⇒ `0xe00002c2` (BadArgument)
+on `initWithTask` failure / task mismatch, `+5` ⇒ `0xe00002c1` on the related
+`IOUserClientEntitlements`-property branch (which logs
+`"IOUC %s missing IOUserClientEntitlements property"`, string
+`0x70b501c`). The device sees the `+6` value: **the entitlement check fails,
+`initWithTask` returns 0, the open returns BadArgument.**
+
+The type is never inspected on this path — hence the identical `0xc2` for
+every type. No direct branch into the class allocators
+(`0x822ea80`/`0x822ebc4`) exists anywhere in the kext (all branch kinds
+scanned); the generic metaclass path allocates the user client at runtime.
+
+### Consequence
+
+No user client ⇒ no `this` ⇒ `[this+0xd8]` never populated ⇒ sel3
+(`+0x5d8` → wrapper `0x822f8c4`) is undispatchable ⇒ **the loop function
+`0x82305cc` is unreachable from the uid-501 app sandbox on 24A446**. The
+`w9`-control question is moot from uid 501: you cannot drive a count slot
+through an open that the entitlement gate refuses.
+
+## 7. Gate-2 semantics — what the wrapper's permission helper wants [S]
+
+Wrapper gate 2 (`bl 0x8263400` → `__auth_got 0x7cb6538` → `0xa94d848`)
+dispatches `this->vtable[+0x298]` → `0xa92b13c`:
+
+```
+0xa92b13c  x0=this, x1=sel_arg1, x2=sel_arg2
+0xa92b15c  bl 0xa8f44f8        ; fetch/resolve x1 as a user-side object
+0xa92b160  cbz x0, return 0    ; unresolved -> gate fails
+0xa92b178  vtable[+0x228](this, resolved, sel_arg2)
+           vtable[...] on the resolved object
+           return bool (w0 & 1)
+```
+
+`0xa8f44f8` caps the user value at `0x3fffe`, calls `0xa1f54a0`
+(copyin/strnlen-style), bounds-checks, then looks the value up in a global
+table (`0xadff008`) via `0xa8f3464`. So `sel_arg1` must name an object/string
+the kernel can resolve and that passes `vtable[+0x228]`; arbitrary user
+values fail gate 2. This is a second, independent lock behind the open gate,
+and it is only reachable by a client that already holds
+`com.apple.private.asiokit.allow`.
+
+### Open items that remain (none change the verdict)
+
+- Exact object/string `sel_arg1` must name at gate 2 (a kernel-side
+  identifier, not an entitlement).
+- Whether `+0x60 == 0x2c` in the per-selector dispatcher `0x822f014` is an
+  `IOExternalMethodArguments` size field (`structureOutputSize`) or another
+  argument-derived value; `0x822f014` is an external-method handler, not the
+  open path, and returns `0xc2` only after a client exists.

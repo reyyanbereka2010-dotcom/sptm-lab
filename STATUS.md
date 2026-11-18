@@ -20024,3 +20024,41 @@ characterizes the gate), gate-2 arg semantics.
 
 Standing (unchanged): `kread: NONE` · `kwrite: NONE` · `uid: 501` ·
 `target: CLOSED`. Count → 687.
+
+## ASIOKit — open failure is the entitlement gate; 0xc2 explained [O+S — 2026-11-18]
+
+Follow-up to `results/asio_loop_oob_proof_2026-11-17.md` (§6–7 updated). The
+interim note "0xe00002c2 = type mismatch, not a permission wall" was **wrong**.
+
+**Device [O].** `probe ASIOKit` → `open=0xe00002c2(BadArgument)` for every type
+tried (`0..9,16,44,45,0x2c,0x100,0x1000,0xdead,0x100002c,0x4153494f,
+0x4f495341,0x4153494b`). Controls on the same container: `AppleKeyStore` and
+`IOSurfaceRoot` open `0x0`; `AFKLocalMemoryDescriptorManager` →
+`0xe00002c7(Unsupported)` (generic no-user-client); `AUC` → `0xe00002e2`. So
+`0xc2` is ASIOKit-specific and the type is never consulted.
+
+**Mechanism [S].** `ASIOKitUserClient::initWithTask` = `0x822fc2c`:
+`bl 0x82632b0` → `__auth_got 0x7cb6490` → kernel `0xa9c6a80(task,
+"com.apple.private.asiokit.allow")`; `cbz x0 → return 0`; then
+`super::initWithTask`; on success `stp xzr,x20,[this,#0xd8]` (sets the slot
+sel3 needs) and returns 1. `0xa9c6a80` is the entitlement-value lookup
+(`IOTaskHasEntitlement`-family: task or current via `tpidr_el1`, skip
+kernel_task, `vtable[+0x1e8](task, entitlement, &out)`, return value or NULL).
+
+The generic kernel open path (`IOService::newUserClient`, `0xa9cc758`) maps
+`initWithTask` failure to `0xe00002bc+6 = 0xe00002c2`; the sibling branch
+`+5 = 0xe00002c1` logs `"IOUC %s missing IOUserClientEntitlements property"`.
+Device sees `+6`: **entitlement refusal, not type mismatch.** No direct branch
+into the class allocators `0x822ea80`/`0x822ebc4` exists anywhere in the kext.
+
+**Gate 2 [S].** `0x822f8c4` → `0xa94d848` → `this->vtable[+0x298]` →
+`0xa92b13c`: `0xa8f44f8(sel_arg1)` caps at `0x3fffe`, copyin/strnlen
+(`0xa1f54a0`), then looks the value up in global table `0xadff008`
+(`0xa8f3464`) and calls `vtable[+0x228]`; returns `w0&1`. So `sel_arg1` must
+name a kernel-resolvable object — a second lock, only reachable with the
+entitlement.
+
+**Verdict unchanged:** uid 501 has no path to an ASIOKit user client ⇒ no
+`this` ⇒ no sel3 ⇒ loop fn `0x82305cc` unreachable; `w9` control moot.
+Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
+Count → 688.
