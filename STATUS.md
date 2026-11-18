@@ -20153,12 +20153,22 @@ B `processData 0x1878d9d50`: `sub x11,x24,#4; cmp x11,w9; b.lo 0x1878da318`
 (log + return). C is instruction-identical (`0x187b8f548`, `0x1879cca40`,
 `0x1879ccb10 → 0x1879cd008`). No marker is constructed, so nothing is written.
 
-**Device probe built, run pending.** `appxtest` in `JBApp/DuperLeadsProbe.swift`
-drives `CGImageWriteEXIFJPEGToPath` via `dlsym` with `FF D8 FF EE FF FF` over a
-4 KB `CFData` inside a 256 KB `0xAB` mapping; expected 65539-byte output with
-first `0xAB` at 4096 (61443-byte over-read), plus a declared-0x10 control and a
-6-byte `len−10`-underflow case. `xcodebuild` EXIT=0. The phone was `unavailable`
-in devicectl all session and absent from the LAN, so the `[D]` row is still open.
+**Device probe — CONFIRMED `[D]` 2026-11-18.** `appxtest` in
+`JBApp/DuperLeadsProbe.swift` drives `CGImageWriteEXIFJPEGToPath` via `dlsym`
+with `FF D8 FF EE <L>` over an `N`-byte `CFData` inside a 256 KB `0xAB` mapping.
+Measured on MiPhone (27.0.1, USB via `iproxy`), `rc=0` on all three calls:
+
+| case | N | L | file | first `0xAB` | `0xAB` bytes |
+|---|---|---|---|---|---|
+| A | 4096 | `0xffff` | 65731 | 4288 | **61443** = `L+4−N` |
+| B | 4096 | `0x0010` | 212 | none | **0** |
+| C | 6 | `0xffff` | 65731 | 198 | **65533** = `L+4−N` |
+
+Every predicted byte was read past the CFData end and written to the output. The
+194-byte `SOI + EXIF APP1` prefix explains the offset: `first0xAB = 194 + N − 2`
+and file size `L + 198`. Case C proves the `len − 10` underflow is live, not just
+the missing clamp. Silent with a mapped tail; the SIGSEGV mode needs the over-read
+to cross an unmapped page.
 
 **Impact:** same-process read of up to 64 KB past the source buffer into a
 caller-named file; SIGSEGV if the span crosses an unmapped page. No kernel
@@ -20166,4 +20176,4 @@ memory, no boundary crossing. `_CGImageCopyFileWithParameters` (source path in,
 destination path out) is the one shape worth a caller audit [I].
 
 Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
-Count → 690.
+Count → 691.

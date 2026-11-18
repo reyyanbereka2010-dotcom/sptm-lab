@@ -34,8 +34,10 @@ never construct the marker that `writeToStream` later emits.
 27.2 and 27.3 close both halves `[O]`: the parser bails, and the writer clamps to
 `min(length − offset, declared)`.
 
-Device confirmation is **pending** — the phone was offline for the whole session
-(see §6). The probe is built and wired; one SSH command produces the `[D]` row.
+Device confirmation **holds on 24A446** `[D]` (2026-11-18, MiPhone over USB):
+both over-read cases emit exactly the predicted `L + 4 − N` bytes of adjacent
+mapping into the output file, the declared-0x10 control emits zero, and all three
+calls return 0. See §5.
 
 ---
 
@@ -258,18 +260,24 @@ Write starts at `data + 2` and covers `declared + 2` bytes. With an `N`-byte
 bytes written from data+2   = L + 2
 bytes in bounds from data+2 = N - 2
 over-read                   = L + 4 - N        (positive only)
-output file                 = 2 + L + 2 = L + 4 bytes
+segment in output file      = 2 + L + 2 = L + 4 bytes
 ```
 
 `L` is a 16-bit field, max `0xffff` ⇒ ceiling `65539 − N`.
 
-Probe cases (source = `FF D8 FF EE <L>` over a 256 KB mapping with a `0xAB` tail):
+The output file also carries a 194-byte prefix before the copied segment:
+SOI (2) + one EXIF APP1 block (`FF E1`, length `0x00be`, `Exif\0\0`, 188 payload
+bytes) that this SPI writes unconditionally. So the file size is `L + 198`, and
+the first out-of-bounds byte lands at `194 + (N − 2)`.
 
-| case | N | L | output | first `0xAB` | over-read | 27.2/27.3 |
+Probe cases (source = `FF D8 FF EE <L>` over a 256 KB mapping with a `0xAB` tail),
+**measured on device**:
+
+| case | N | L | file size | first `0xAB` | `0xAB` bytes = over-read | 27.2/27.3 |
 |---|---|---|---|---|---|---|
-| A | 4096 | `0xffff` | 65539 | 4096 | 61443 | parser bails → 2-byte output |
-| B (control) | 4096 | `0x0010` | 20 | — | 0 | same |
-| C | 6 | `0xffff` | 65539 | 6 | 65533 | parser bails |
+| A | 4096 | `0xffff` | 65731 | 4288 | **61443** | parser bails → 2-byte output |
+| B (control) | 4096 | `0x0010` | 212 | none | **0** | same |
+| C | 6 | `0xffff` | 65731 | 198 | **65533** | parser bails |
 
 Case C also exercises the `len − 10` underflow: `6 − 10` wraps, so the 27.0.1 fit
 test accepts a segment that cannot possibly fit.
@@ -296,23 +304,70 @@ show heap contents instead. The same probe on 27.2/27.3 should print a 2-byte fi
 Build: `xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper
 -destination generic/platform=iOS build` → **EXIT=0** (2026-11-18).
 
-Run: `python3 lab/spby_remote.py run appxtest` — **not executed**: the device was
-`unavailable` in `devicectl` for the entire session (last connection
-2026-11-16 23:18) and `spby_remote.py discover` found no SSH endpoint. Results to
-be appended when the phone is back.
+### 5.1 Device run — 2026-11-18 `[D]`
+
+MiPhone reconnected over USB; installed with `bash lab/install_spby.sh`
+(`BUILD SUCCEEDED`, devicectl install + launch OK), reached through
+`iproxy 2224 2224 -u …` and `spby_remote.py run --host 127.0.0.1 appxtest`.
+The LAN was not usable, so the USB forward replaced discovery.
+
+```
+appxtest — ImageIO _APPx::writeToStream OOB (24A446)
+
+  --- A declared=0xffff srcLen=4096 ---
+    src CFData len=4096 map=262144 tail=0xab
+    CGImageWriteEXIFJPEGToPath rc=0
+    out size=65731 0xab=61443 first0xab=4288
+    head ff d8 ff e1 00 be 45 78 69 66 00 00
+    bytes at/after CFData end = 61443
+
+  --- B declared=0x0010 srcLen=4096 (control) ---
+    out size=212 0xab=0 first0xab=none
+
+  --- C declared=0xffff srcLen=6 (size-10 underflow) ---
+    out size=65731 0xab=65533 first0xab=198
+    bytes at/after CFData end = 65533
+```
+
+Reading the numbers against §4:
+
+- **A** — `0xab=61443` is exactly `0xffff + 4 − 4096`. Every byte the arithmetic
+  predicts was read past the CFData end and written to the file. `first0xab=4288`
+  is `194 + (4096 − 2)`, which fixes the offset of the CFData end inside the
+  output and confirms the 194-byte `SOI + APP1` prefix.
+- **C** — `0xab=65533` is exactly `0xffff + 4 − 6`; `first0xab=198` is
+  `194 + (6 − 2)`. The `len − 10` underflow case is therefore also live: the
+  parser accepted a segment larger than the entire 6-byte source and the writer
+  emitted 64 KB of adjacent mapping.
+- **B** — zero `0xab` bytes and a 212-byte file (`0x10 + 198`). Declared length
+  alone drives the behaviour; the mapping tail is never touched when the segment
+  fits.
+- `rc=0` in all three. The over-read stayed inside the 256 KB mapping, so this is
+  a silent leak, not a fault. An `N`-byte CFData in a tight heap allocation would
+  instead land in the SIGSEGV case of §6.
+
+`head` is `ff d8 ff e1 00 be 45 78 69 66` in every case: SOI, then the writer's
+own EXIF APP1, before the caller's APP14. That prefix is why the report's earlier
+"expected 65539-byte output" was 192 bytes short — the *segment* is 65539 bytes,
+the *file* is `L + 198`.
+
+Not run on B/C: only a 27.0.1 device is on hand. The B/C behaviour in §3 is
+static and predicts a 2-byte file (parser returns before marker construction).
 
 ---
 
 ## 6. Impact
 
 - **Class:** userspace out-of-bounds read (write-side over-read) of up to
-  `65539 − N` bytes, copied into a file the caller names.
+  `65539 − N` bytes, copied into a file the caller names. Confirmed on device at
+  the full `61443` / `65533` byte counts (`[D]`, §5.1).
 - **Boundary:** same-process only. The bytes disclosed are ones the calling
   process can already read; there is no kernel memory, no sandbox escape, and no
   privilege change.
 - **Failure mode:** if the over-read crosses an unmapped page, the caller takes a
   `SIGSEGV` inside `CFWriteStreamWrite` — a reliable crash primitive for a
-  process that parses untrusted JPEG bytes with this SPI.
+  process that parses untrusted JPEG bytes with this SPI. With a mapped tail it
+  is silent: `rc=0` and the bytes land in the file `[D]`.
 - **Latent cross-process shape `[I]`:** `_CGImageCopyFileWithParameters` accepts a
   source path and a destination path. Any service that exposes that operation on
   attacker-supplied files would write the over-read tail into the destination.
@@ -337,5 +392,10 @@ python3 lab/kc/appx_audit.py imgio_b/ImageIO fn 0x187a9bfe0 0xa4
 
 # device (27.0.1)
 bash lab/install_spby.sh            # builds + installs SPBYHelper
-python3 lab/spby_remote.py run appxtest
+iproxy 2224 2224 -u <DEVICE_UDID_14_6> &   # USB forward
+python3 lab/spby_remote.py run --host 127.0.0.1 appxtest
 ```
+
+`spby_remote.py` deliberately excludes loopback from LAN discovery (a local
+`iproxy` would otherwise look like a device), so when the phone is on USB the
+`--host 127.0.0.1` form above is the working invocation.
