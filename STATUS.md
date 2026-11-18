@@ -20045,10 +20045,12 @@ sel3 needs) and returns 1. `0xa9c6a80` is the entitlement-value lookup
 (`IOTaskHasEntitlement`-family: task or current via `tpidr_el1`, skip
 kernel_task, `vtable[+0x1e8](task, entitlement, &out)`, return value or NULL).
 
-The generic kernel open path (`IOService::newUserClient`, `0xa9cc758`) maps
-`initWithTask` failure to `0xe00002bc+6 = 0xe00002c2`; the sibling branch
-`+5 = 0xe00002c1` logs `"IOUC %s missing IOUserClientEntitlements property"`.
-Device sees `+6`: **entitlement refusal, not type mismatch.** No direct branch
+The generic kernel open path (`0xa9cc758`) computes errors from
+`0xe00002bc`: `+6 = 0xe00002c2`, `+5 = 0xe00002c1` (the latter on the branch
+that logs `"IOUC %s missing IOUserClientEntitlements property"`). Device sees
+`+6`, consistent with `initWithTask` returning 0 at the entitlement check
+(branch not traced instruction-by-instruction). **Entitlement refusal, not
+type mismatch.** No direct branch
 into the class allocators `0x822ea80`/`0x822ebc4` exists anywhere in the kext.
 
 **Gate 2 [S].** `0x822f8c4` → `0xa94d848` → `this->vtable[+0x298]` →

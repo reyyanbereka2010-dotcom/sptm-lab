@@ -178,13 +178,15 @@ allocators install the user-client vtable `0x7cb3e50`, service vtable
 entitlement value object or NULL. A NULL result is exactly the `cbz x0, fail`
 above.
 
-The generic kernel open path (`IOService::newUserClient`, `0xa9cc758`)
-computes its error from `w25 = 0xe00002bc`: `+6` ⇒ `0xe00002c2` (BadArgument)
-on `initWithTask` failure / task mismatch, `+5` ⇒ `0xe00002c1` on the related
-`IOUserClientEntitlements`-property branch (which logs
+The generic kernel open path (`0xa9cc758`) computes its error from
+`w25 = 0xe00002bc`: `+6` ⇒ `0xe00002c2` (BadArgument), `+5` ⇒
+`0xe00002c1` (NotPrivileged, on the branch that logs
 `"IOUC %s missing IOUserClientEntitlements property"`, string
-`0x70b501c`). The device sees the `+6` value: **the entitlement check fails,
-`initWithTask` returns 0, the open returns BadArgument.**
+`0x70b501c`). The device sees the `+6` value. I have not traced the exact
+branch to the `initWithTask` return instruction-by-instruction, but the only
+gate the kext applies on this path is the entitlement lookup, and the `+6`
+result is consistent with `initWithTask` returning 0 there: **the entitlement
+check fails, the open returns BadArgument.**
 
 The type is never inspected on this path — hence the identical `0xc2` for
 every type. No direct branch into the class allocators
