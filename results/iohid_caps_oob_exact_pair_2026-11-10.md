@@ -1,5 +1,15 @@
 # IOHID caps-table exact pair — A446 to B119
 
+> **Corrected 2026-11-18 — see
+> `iohid_caps_false_positive_check_2026-11-18.md`.** Three statements below are
+> superseded: (1) the index is not an arbitrary descriptor value but a
+> monotonic caps-range watermark written only by the Feature appender
+> `0x9a17154`; (2) the 27.2 fix is `cmp index, [x20,#0x40] ; b.ge` (a
+> `index < caps_count` bail), not count+null+zero; (3) the family has **8**
+> reader sites, not 6, and the residual boundary is `index == count`, not an
+> arbitrary overrun. The `0x9a0cd14`/`0x9a0cc28` mechanism description here
+> should be read as superseded by the corrected record.
+
 ## Scope
 
 This is a static, non-destructive follow-up to the IOHIDFamily candidate

@@ -1,5 +1,16 @@
 # IOHIDFamily caps-table sibling sweep — 4/6 sites still unguarded in 27.2
 
+> **Corrected 2026-11-18 — see
+> `iohid_caps_false_positive_check_2026-11-18.md`.** Denominator is **8**, not
+> 6: `0x9a0cc28`/`0x9a0cd14` were missed because the `mov w?,#0x14` constant is
+> hoisted above this scanner's 6-instruction window (A-side re-pins:
+> `0x9a14aa0` @ site `0x9a14c68`, `0x9a14e98` @ site `0x9a1506c`). The
+> headline is also inverted in meaning: the four sites still WRAP-ONLY in
+> 27.2/27.3 are the four that already bound `w2` against the record count, so
+> "unguarded" here does not mean "vulnerable". Only the two fixed-offset
+> `record[1]` readers were genuinely defective pre-27.2, and those are the two
+> this sweep already counted as fixed.
+
 **Re-pin of** `defensive_unpatched_audit_27.2_2026-11-14.md` §6 item 1 (audit
 §2.1, the duper-cves [E] claim: "IOHID 4/6 caps-table lookup sites still
 unchecked in both 24A435 and 24B115"). Read-only host disassembly of the local

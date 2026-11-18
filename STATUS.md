@@ -20064,3 +20064,53 @@ entitlement.
 `this` ⇒ no sel3 ⇒ loop fn `0x82305cc` unreachable; `w9` control moot.
 Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
 Count → 688.
+
+## IOHID caps OOB — mechanism refuted, 8 sites not 6, two real record[1] defects [S — 2026-11-18]
+
+Lead #1 false-positive check. Full record:
+`results/iohid_caps_false_positive_check_2026-11-18.md`.
+
+**Denominator corrected: 8 readers, not 6.** `0x9a0cc28`/`0x9a0cd14` were
+missed because `mov w14,#0x14` is hoisted 16 instructions above the `smull`;
+the legacy scanner's 6-instruction constant window cannot see it. New
+enumerator `lab/kc/iohid_caps_enum_v2.py` (whole-function const
+propagation + register-precise guard test) finds 9 `×0x14` multiplies per
+build — 8 readers + the allocator's size arithmetic (`0x9a3c474`).
+
+**The claimed mechanism is refuted.** The index is not descriptor-controlled.
+`record+8` has exactly one writer — the Feature appender `0x9a17154`
+(`B 0x9a54060`, `C 0x9b1bed0`) — and it stores `item+0x50`, a watermark that is
+written by that instruction only, zeroed at init, and never fed from descriptor
+data. `record+0xc = caps_count − watermark`. Caps count at `+0x40` is
+append-only (init 0, three increments in `0x9a1b474`). Feature records live at
+`+0x08`/`+0x10`; Input/Output/Collection records go to `+0x18` (stride `0x68`)
+with the descriptor Usage Page at `+8`, and never reach these readers.
+Therefore index ≤ caps count, always: the "arbitrary 32-bit index" story is a
+false positive.
+
+**Two sites are still genuinely defective in A** — the fixed-offset
+`record[1]` readers `0x9a078ec`/`0x9a07b50`. They load `records+0x2c/0x30` with
+no record-count check. (a) `index == count` (Feature item with no Usage items)
+→ 4-byte read 8 bytes past the caps array into the `+0x48` array. (b) fewer
+than two Feature records → `record[1]` lands on the `+0x18` array's first
+entry, so the "index" is a descriptor-derived field of an I/O record, not a
+caps index; 16-bit usage ⇒ `0xffff*0x14+8` = 1,310,708 B past the caps base,
+4-byte payload ⇒ up to `2^32−1`. The word read is copied into the caller's
+output struct (`ldr w8,[x11]` → `stp w8,w9,[x19]`), so it is a disclosure
+shape. B/C close both with `cmp index, [x20,#0x40] ; b.ge bail`.
+
+**The other six are not vulnerabilities.** Rows 1/2/7/8 bound `w2` against
+`[container+0x10]` (records count) before use — that check is present in A.
+Rows 5/6 consume watermark ranges that tile `[0,count)` exactly; their B/C
+guard can never fire (hardening, not a fix). So the old "4/6 unguarded" reading
+was inverted: the four still WRAP-ONLY in 27.2/27.3 are the four that were
+already safe.
+
+**Patch status:** A 0 bound / 8; B 4 / 4; C 4 / 4. B↔C similarity 1.000 on all
+eight bodies — 27.3 neither regressed nor extended the fix.
+
+**Reachability unchanged.** All readers take a `"hid "` container from
+`_HIDOpenReportDescriptor 0x9a16f10`; descriptor delivery stays hardware- or
+entitlement-gated (B1). uid 501 gains nothing.
+Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
+Count → 689.
