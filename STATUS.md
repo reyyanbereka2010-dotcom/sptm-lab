@@ -19982,3 +19982,45 @@ Best open leads: **A5 wdqrace** (device probe, operator go-ahead needed) and
 constructor paths).
 
 Count → 686.
+
+## ASIOKit loop — dispatch chain resolved, uid-501 reachability refuted [S+O — 2026-11-17]
+
+Follow-up to `results/asio_loop_oob_proof_2026-11-17.md` (§1–4: loop is NOT OOB,
+count bounded ≤3 both builds). This session closed the two open items from
+commit 15d96bf5 ("uid-501 reachability and w9/loop-count control not yet
+established"):
+
+**Tooling fix [O].** The kernelcache stores data pointers as dyld chained
+fixups (auth: `target = 0xfffffff007004000 + bits[31:0]`, `next` =
+bits[62:51]×4B). Plain 8-byte VA search finds nothing; every "zero data xref"
+from earlier passes was a scanner bug. Sanity: sel0 fn `0x822ed48` decodes from
+raw `0x8030bcad0122ad48` @ `0x7cb3ec8` exactly. (`asio_chainxref.py`, temp dir.)
+
+**Dispatch chain [S].** `0x82305cc` (the loop fn) has no `bl`/`b` caller and no
+vtable entry anywhere in 256 images. It is passed as a PAC-signed callback:
+
+```
+sel3 (scalarIn=11) → per-connection vtable +0x5d8 → wrapper 0x822f8c4
+  gate1 [this+0xd8]!=0 (set only by sel0 connect after IOServiceOpen)
+  gate2 kernel: stub 0x8263400 → 0xa94d848 → vtable[+0x298] → 0xa92b13c
+        → 0xa8f44f8(sel_arg1 as user ptr, cap 0x3fffe) → vtable[+0x228] → w0&1
+  thunk 0x8230578: obj2=[[this+0xd8]+0x88]
+        obj2->vtable[+0xe8](action=pacia(0x82305cc), x2..x5=sel scalars)
+```
+
+Slot map: sel1=+0x5e0(0x822f958) sel2=+0x5e8(0x822f860) **sel3=+0x5d8
+(0x822f8c4)** sel4=+0x5f0(0x822f9ec) sel5=+0x5f8(0x822fa50) sel6=+0x600
+(0x822fac8). Correction: sel3 does not `bl` obfuscated helper 0x823302c (695
+insns, opaque keys 0xc05bf4a5/0x8b762fe5 over table 0x7cb6140); earlier
+attribution wrong. w9 control is moot without a client.
+
+**Reachability [O+I].** The "ASIOKit app-openable" receipts were a misread —
+`svcscan_openable_24A446.txt:41` and `row01_svcscan_all.txt:37` sit under
+`all classes (392)`, not `OPENABLE (21)`. This session's on-device
+`selsweep svc=ASIOKit`: **cannot open t0..t7**. No user client ⇒ no `this` ⇒
+sel3 undispatchable ⇒ loop fn unreachable from uid 501. Open (device
+reconnect needed): per-type IOReturn code from `probe ASIOKit` (0x2d9 vs 0x2c7
+characterizes the gate), gate-2 arg semantics.
+
+Standing (unchanged): `kread: NONE` · `kwrite: NONE` · `uid: 501` ·
+`target: CLOSED`. Count → 687.
