@@ -20114,3 +20114,56 @@ eight bodies — 27.3 neither regressed nor extended the fix.
 entitlement-gated (B1). uid 501 gains nothing.
 Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
 Count → 689.
+
+## ImageIO `_APPx::writeToStream` — defect holds, public surface refuted [S+O — 2026-11-18]
+
+Lead #2. Report: `results/appx_writetostream_check_2026-11-18.md`; DSC tooling
+promoted to `lab/kc/appx_audit.py`.
+
+**The write is unclamped in 24A446.** `_APPx::writeToStream 0x187b2a488` hands
+`[this+0x3c]` straight to `CFWriteStreamWrite` with no clamp against the CFData
+length at `+0x30`. The parser builds `+0x3c = declared + 2` and `+0x10 = 2` for
+the first marker, so the write covers `declared + 2` bytes from `data + 2`:
+over-read `= declared + 4 − N` on an `N`-byte CFData, ceiling `65539 − N`.
+
+**The parser is complicit.** `_JPEGFile::processData 0x18796a824` tests
+`len − 10 > declared` (`sub x8,x8,#0xa`); failure only calls the log stub
+`0x187965b34` and falls through to marker construction, and `len < 10` makes the
+subtraction wrap so the test passes. The marker is still emitted because
+`_JPEGFile::writeToStream` ignores the parser's error byte.
+
+**The surface in the 2026-11-17 report was wrong.** Public `CGImageDestination`
+JPEG finalize goes `IIO_Writer_AppleJPEG::write → writeAll →
+writeJpegWithHardwareEncoding → _CGImageWriteEXIFJPEGWithMetadata` with the
+*encoder's own* `CreateJPEGDataFromImage` output; `writeOneImage`/`writeOne`
+never construct `_JPEGWriter`. Reaching `processData` with caller bytes needs an
+exported private SPI: `CGImageWriteEXIFJPEGToPath 0x18797de08` (one call:
+image, srcData, thumb, path, props), `_CGImageCreateEXIFJPEGData 0x18797f440`,
+`_CGImageWriteEXIFJPEGWithMetadata 0x18796a648`,
+`_CGImageCopyFileWithParameters 0x187b25a74`. Private but exported and
+entitlement-free.
+
+**Writable types are APP1/APP2/APP10/APP14** (`(1<<(type−0xffe1)) & 0x2203`); the
+plain `_APPx` body is reached by APP10/APP14 — APP1/APP2/APP13 have their own
+writers.
+
+**27.2/27.3 close both halves.** B `writeToStream 0x187a9bfe0`:
+`remaining = [+0x30] − [+0x10]; x2 = min(remaining, declared); if x2 ≤ 0 log`.
+B `processData 0x1878d9d50`: `sub x11,x24,#4; cmp x11,w9; b.lo 0x1878da318`
+(log + return). C is instruction-identical (`0x187b8f548`, `0x1879cca40`,
+`0x1879ccb10 → 0x1879cd008`). No marker is constructed, so nothing is written.
+
+**Device probe built, run pending.** `appxtest` in `JBApp/DuperLeadsProbe.swift`
+drives `CGImageWriteEXIFJPEGToPath` via `dlsym` with `FF D8 FF EE FF FF` over a
+4 KB `CFData` inside a 256 KB `0xAB` mapping; expected 65539-byte output with
+first `0xAB` at 4096 (61443-byte over-read), plus a declared-0x10 control and a
+6-byte `len−10`-underflow case. `xcodebuild` EXIT=0. The phone was `unavailable`
+in devicectl all session and absent from the LAN, so the `[D]` row is still open.
+
+**Impact:** same-process read of up to 64 KB past the source buffer into a
+caller-named file; SIGSEGV if the span crosses an unmapped page. No kernel
+memory, no boundary crossing. `_CGImageCopyFileWithParameters` (source path in,
+destination path out) is the one shape worth a caller audit [I].
+
+Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
+Count → 690.
