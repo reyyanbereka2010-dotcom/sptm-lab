@@ -1,0 +1,9 @@
+# Optional live-device tooling. NOT installed by setup.sh.
+#
+# sptm_jb.py imports pymobiledevice3 lazily inside the lockdown helpers, so the
+# offline analysis and the test suite run without it. Install this only when a
+# workspace needs to talk to a paired iPhone:
+#
+#   ./venv/bin/python -m pip install -r .paradev/requirements-device.txt
+#
+pymobiledevice3>=4

@@ -1,0 +1,11 @@
+# Core analysis dependencies for the SPTM/DART lab.
+#
+# capstone is pinned: every scanner in lab/kc/ decodes instructions with it, and
+# a decoder version bump can shift instruction boundaries and change findings.
+# The recorded baseline in STATUS.md is capstone 5.0.7, so keep it exact.
+capstone==5.0.7
+
+# Supporting libraries. Ranges are enough — none of these affect disassembly.
+numpy>=1.24
+pillow>=10
+fonttools>=4.40

@@ -1,0 +1,4 @@
+{
+  "setup": ["./.paradev/setup.sh"],
+  "teardown": ["./.paradev/teardown.sh"]
+}
