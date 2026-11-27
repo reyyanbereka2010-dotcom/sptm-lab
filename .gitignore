@@ -31,3 +31,16 @@ lab/tmp_work/
 
 # Editor/tool backup files
 *.bak
+
+# Xcode build output. Every `xcodebuild` run drops a fresh DerivedData tree
+# (~145 MB each); these are intermediate object files, indexes and module
+# caches, regenerated on demand and useless for reproducing a result.
+#
+# The signed deliverables are whitelisted because docs and evidence records
+# cite them by path, and the .xcarchive carries the dSYM needed to symbolicate
+# crash logs. Those are the only parts of build/ worth keeping in git.
+build/*/
+!build/SPBYHelper-probes-20261109-payload/
+!build/SPBYHelper-probes-20261109.xcarchive/
+!build/SPBYHelper-27-helper-20261109-payload/
+!build/SPBYHelper-27-helper-20261109.xcarchive/
