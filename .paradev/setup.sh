@@ -71,13 +71,42 @@ ok = all(compileall.compile_dir(t, quiet=2) if t == "lab" else compileall.compil
 sys.exit(0 if ok else 1)
 PY
 
+# Decompressed kernelcaches and symbol dumps are gitignored (67 MB each), so a
+# fresh worktree has none of them and eight scanner regressions cannot run. The
+# main checkout normally already has them — often as symlinks into an external
+# resources directory — so link rather than copy: one 67 MB file per workspace
+# would be pure waste.
+if [ -n "${SUPERSET_ROOT_PATH:-}" ]; then
+  ROOT="$SUPERSET_ROOT_PATH"
+else
+  common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  ROOT="${common%/.git}"
+  [ -n "$ROOT" ] && [ "$ROOT" != "$common" ] || ROOT="$PWD"
+fi
+
+if [ -d "$ROOT/lab/kc" ] && [ "$(cd "$ROOT" 2>/dev/null && pwd -P)" != "$(pwd -P)" ]; then
+  linked=0
+  for src in "$ROOT"/lab/kc/kernel*; do
+    [ -e "$src" ] || continue
+    [ -d "$src" ] && continue
+    case "$(basename "$src")" in
+      *.py|*.pyc) continue ;;
+    esac
+    dst="lab/kc/$(basename "$src")"
+    [ -e "$dst" ] || [ -L "$dst" ] && continue
+    ln -s "$src" "$dst"
+    linked=$((linked + 1))
+  done
+  if [ "$linked" -gt 0 ]; then
+    echo "setup: linked $linked kernelcache artifact(s) from $ROOT/lab/kc"
+  fi
+fi
+
 echo "setup: ready — use ./venv/bin/python (regressions: ./venv/bin/python test_scanner_tooling.py)"
 
-# Large derived artifacts are gitignored, so every fresh worktree starts without
-# them. Nothing here can fetch an ~11 GB IPSW, but a one-line notice beats a
-# FileNotFoundError halfway through an analysis run.
+# Still missing? Say which ones, and how to produce them.
 missing=""
-for f in lab/kc/kernel-24A446.decompressed lab/kc/kernel.decompressed; do
+for f in lab/kc/kernel-24A446.decompressed lab/kc/kernel-24B119.decompressed; do
   [ -f "$f" ] || missing="$missing $f"
 done
 if [ -n "$missing" ]; then
