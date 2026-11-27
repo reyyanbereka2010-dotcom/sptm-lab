@@ -102,7 +102,12 @@ def main(argv=None):
         if len(insA) < 6:
             continue
         cands = []
-        for dl in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 8, -8, 12, -12):
+        # Scale the length tolerance with function size: a validation prologue
+        # can add dozens of instructions, and a fixed +-12 window misses exactly
+        # those fixes (verified on apfs +0xb4660, twin grew 15 insns). Capped,
+        # because a proportional window is quadratic on the core kernel.
+        _w = min(max(24, len(insA) // 8), 64)
+        for dl in range(-_w, _w + 1):
             cands.extend(fb_by_len.get(len(insA) + dl, []))
         best = None
         for offB, bodyB, insB in cands:
