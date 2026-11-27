@@ -1,0 +1,20 @@
+#ifndef APFSREP_H
+#define APFSREP_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include <sys/types.h>
+
+/// libproc's csops(2) is not exported through the Swift Darwin overlay.
+int csops(pid_t pid, unsigned int ops, void *useraddr, unsigned int usersize);
+
+/// fcntl(2) is variadic and unusable from Swift; fixed-arity wrapper.
+int spby_fcntl(int fd, int cmd, void *arg);
+
+/// Issue the APFS spec_telemetry ioctl (0xc0f84a7e) against `path` after
+/// writing a forged residency reason into the spec_telemetry xattr.
+/// Returns the ioctl result; formats a short report into `out`.
+int apfsrep_run(const char *path, uint16_t reason, int32_t sub,
+                char *out, size_t outlen);
+
+#endif /* APFSREP_H */

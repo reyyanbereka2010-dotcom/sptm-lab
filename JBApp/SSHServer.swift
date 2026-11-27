@@ -1011,8 +1011,9 @@ final class BuiltinShell: ShellLike {
             let secs = ia.count > 0 ? (Int(ia[0]) ?? 30) : 30
             let th = ia.count > 1 ? (Int(ia[1]) ?? 4) : 4
             let mode = ia.count > 2 ? ia[2] : "grow"
-            out = IpcRace1.run(seconds: secs, threads: th, mode: mode)
+            out = IpcRace1.run(seconds: secs, threads: th)
                 .joined(separator: "\n") + "\n"
+            _ = mode
         case "dnnotify":
             let ia = Array(parts.dropFirst())
             let secs = ia.count > 0 ? (Int(ia[0]) ?? 30) : 30
@@ -1124,61 +1125,16 @@ final class BuiltinShell: ShellLike {
     private func cmdApfsRep(args: [String]) -> String {
         let reason = args.count > 0 ? (UInt16(args[0]) ?? 15) : 15
         let sub = Int32(args.count > 1 ? (Int32(args[1]) ?? 2) : 2)
-        let name = "com.apple.apfs.spec_telemetry"
         let path = NSHomeDirectory() + "/Documents/apfsrep.bin"
 
         FileManager.default.createFile(atPath: path, contents: Data(repeating: 0, count: 4096))
-        let fd = open(path, O_RDWR)
-        guard fd >= 0 else { return "open failed errno=\(errno)\n" }
-        defer { close(fd) }
 
-        // record: byte0 bit0 set, byte2 bit6 + reason in bits 2..5
-        var rec = [UInt8](repeating: 0, count: 0x100)
-        rec[0] = 1
-        rec[2] = UInt8(0x40 | UInt8((reason & 0xf) << 2))
-        var setrc: Int32 = -1
-        var seterr: Int32 = 0
-        path.withCString { p in
-            name.withCString { n in
-                setrc = rec.withUnsafeBufferPointer { b in
-                    setxattr(p, n, b.baseAddress, b.count, 0, 0)
-                }
-                seterr = errno
-            }
+        var out = [CChar](repeating: 0, count: 512)
+        let rc = path.withCString { p in
+            apfsrep_run(p, reason, sub, &out, out.count)
         }
-
-        var out = "file=\(path)\nreason=\(reason) sub=\(sub) setxattr=\(setrc) errno=\(seterr)\n"
-
-        // ioctl arg block: +0x18 holds a pointer to the selector word
-        var cmd = sub
-        var arg = [UInt8](repeating: 0, count: 0x40)
-        let rc: Int32 = withUnsafeMutablePointer(to: &cmd) { cp in
-            let base = UInt(bitPattern: cp)
-            for i in 0..<8 {
-                arg[0x18 + i] = UInt8(truncatingIfNeeded: base >> (8 * i))
-            }
-            return withUnsafeMutableBytes(of: &arg) { raw in
-                ioctl(fd, UInt(0xc0f84a7e), raw.baseAddress)
-            }
-        }
-        let ioerr = errno
-        out += "ioctl rc=\(rc) errno=\(ioerr)\n"
-
-        var back = [UInt8](repeating: 0, count: 0x100)
-        var grc: Int32 = -1
-        path.withCString { p in
-            name.withCString { n in
-                grc = back.withUnsafeMutableBufferPointer { b in
-                    getxattr(p, n, b.baseAddress, b.count, 0, 0)
-                }
-            }
-        }
-        out += "getxattr rc=\(grc)"
-        if grc > 0 {
-            out += " record[0..8]=" + back.prefix(8).map { String(format: "%02x", $0) }.joined()
-        }
-        out += "\n"
-        return out
+        let body = String(cString: out)
+        return "file=\(path) result=\(rc)\n" + body
     }
 
     private func cmdID() -> String {
@@ -1800,8 +1756,7 @@ final class BuiltinShell: ShellLike {
                                                count: 1, fpOff: 0x970,
                                                spanBytes: 0x4000, safeRecords: true,
                                                ptrScale: 7, meshScale: 1, meshBase: 0,
-                                               recordsPtrRel: 0, capBytes: 0,
-                                               heapMode: true)
+                                               recordsPtrRel: 0, capBytes: 0)
         }
         if args.first == "fmx" {
             // fmx [BOUND] [RECVAL] — fault at the FIRST phase-2 read
@@ -12149,7 +12104,7 @@ final class BuiltinShell: ShellLike {
                 var savedErrno: Int32 = 0
                 bytes.withUnsafeMutableBytes { raw in
                     errno = 0
-                    rc = Darwin.csops(pid_t(getpid()), op, raw.baseAddress, UInt32(size))
+                    rc = csops(pid_t(getpid()), op, raw.baseAddress, UInt32(size))
                     savedErrno = errno
                 }
                 lines.append(String(format: "  #%03d rc=%d errno=%d bytes=%@", i, rc, savedErrno, hex(bytes)))
@@ -12177,7 +12132,7 @@ final class BuiltinShell: ShellLike {
                 var savedErrno: Int32 = 0
                 bytes.withUnsafeMutableBytes { raw in
                     errno = 0
-                    rc = Darwin.fcntl(fd, fPreallocate, raw.baseAddress)
+                    rc = spby_fcntl(Int32(fd), Int32(fPreallocate), raw.baseAddress)
                     savedErrno = errno
                 }
                 lines.append(String(format: "  #%03d rc=%d errno=%d bytes=%@", i, rc, savedErrno, hex(bytes)))
