@@ -17,6 +17,11 @@ int spby_fcntl(int fd, int cmd, void *arg);
 int apfsrep_run(const char *path, uint16_t reason, int32_t sub,
                 char *out, size_t outlen);
 
+/// CVE-2026-113910: forge an LZBITMAP decmpfs stream whose copy period is 0,
+/// force a decode, and report how much uninitialised kernel memory came back.
+/// Returns the total nonzero-byte count across loops.
+int lzleak_run(int loops, char *out, size_t outlen);
+
 #endif /* APFSREP_H */
 
 int apfsuc_run(uint16_t reason, char *out, size_t outlen);

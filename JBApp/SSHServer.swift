@@ -852,6 +852,8 @@ final class BuiltinShell: ShellLike {
         case "rtgw": out = cmdRtGw(args: Array(parts.dropFirst()))
         case "krwprep": out = cmdKRWPrep(args: Array(parts.dropFirst()))
         case "whoami": out = pwName(getuid()) + "\n"
+        case "xpcprobe": out = cmdXpcProbe(args: Array(parts.dropFirst()))
+        case "lzleak": out = cmdLzLeak(args: Array(parts.dropFirst()))
         case "spawnprobe": out = cmdSpawnProbe(args: Array(parts.dropFirst()))
         case "taskinfoprobe": out = cmdTaskInfoProbe(args: Array(parts.dropFirst()))
         case "uid0": out = cmdUID0()
@@ -1356,7 +1358,79 @@ final class BuiltinShell: ShellLike {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    /// Bounded posix_spawn lifecycle probe using this app's own signed image.
+    /// Mach-lookup probe. `aned` is the only process holding the ANE IOKit
+    /// entitlement, so before building anything else it matters whether the
+    /// sandbox lets this app look its service up at all. A successful connect
+    /// returns the peer pid; a refusal surfaces as CONNECTION_INVALID.
+    ///
+    /// Swift marks the XPC C API unavailable on iOS, so the four calls are
+    /// bound out of libxpc by name. A peer pid above zero means launchd
+    /// accepted the lookup and a daemon answered.
+    private func cmdLzLeak(args: [String]) -> String {
+        let loops = min(max(Int(args.first ?? "4") ?? 4, 1), 64)
+        var buf = [CChar](repeating: 0, count: 4096)
+        let nz = lzleak_run(Int32(loops), &buf, buf.count)
+        return String(cString: buf) + "lzleak: total nonzero \(nz)\n"
+    }
+
+    private func cmdXpcProbe(args: [String]) -> String {
+        var names = [
+            "com.apple.appleneuralengine.private",
+            "com.apple.appleneuralengine",
+            "com.apple.aned",
+        ]
+        if !args.isEmpty { names = args }
+
+        typealias CreateFn = @convention(c) (UnsafePointer<CChar>, DispatchQueue?, UInt64) -> UnsafeMutableRawPointer?
+        typealias ResumeFn = @convention(c) (UnsafeMutableRawPointer?) -> Void
+        typealias CancelFn = @convention(c) (UnsafeMutableRawPointer?) -> Void
+        typealias GetPidFn = @convention(c) (UnsafeMutableRawPointer?) -> Int32
+        typealias SendFn = @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
+        typealias DictFn = @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<UnsafeRawPointer?>?, Int) -> UnsafeMutableRawPointer?
+        typealias DescFn = @convention(c) (UnsafeMutableRawPointer?) -> UnsafeMutablePointer<CChar>?
+        typealias HandlerFn = @convention(c) (UnsafeMutableRawPointer?, @escaping @convention(block) (UnsafeMutableRawPointer?) -> Void) -> Void
+
+        guard let h = dlopen("/usr/lib/system/libxpc.dylib", RTLD_NOW) else {
+            return "xpcprobe: libxpc not loadable\n"
+        }
+        func bind<T>(_ name: String, _ type: T.Type) -> T? {
+            guard let s = dlsym(h, name) else { return nil }
+            return unsafeBitCast(s, to: T.self)
+        }
+        guard let create = bind("xpc_connection_create_mach_service", CreateFn.self),
+              let resume = bind("xpc_connection_resume", ResumeFn.self),
+              let cancel = bind("xpc_connection_cancel", CancelFn.self),
+              let getpid = bind("xpc_connection_get_pid", GetPidFn.self),
+              let sendSync = bind("xpc_connection_send_message_with_reply_sync", SendFn.self),
+              let dictCreate = bind("xpc_dictionary_create", DictFn.self),
+              let setHandler = bind("xpc_connection_set_event_handler", HandlerFn.self),
+              let describe = bind("xpc_copy_description", DescFn.self) else {
+            return "xpcprobe: libxpc symbols missing\n"
+        }
+
+        var out = "xpc mach-lookup probe (uid \(getuid()))\n"
+        for n in names {
+            guard let conn = n.withCString({ create($0, nil, 0) }) else {
+                out += "  \(n): create failed\n"
+                continue
+            }
+            let noop: @convention(block) (UnsafeMutableRawPointer?) -> Void = { _ in }
+            setHandler(conn, noop)
+            resume(conn)
+            let empty = dictCreate(nil, nil, 0)
+            let reply = sendSync(conn, empty)
+            let pid = getpid(conn)
+            var note = "no reply"
+            if let r = reply, let c = describe(r) {
+                note = String(cString: c)
+                free(c)
+            }
+            out += "  \(n): pid=\(pid) reply=\(note)\n"
+            cancel(conn)
+        }
+        return out
+    }
+
     /// The child exits in JBAppApp.init before constructing any UI or helper
     /// service; this exercises an app-bundle child rather than the sandbox-
     /// denied /bin/sh path used by SSH exec requests.
