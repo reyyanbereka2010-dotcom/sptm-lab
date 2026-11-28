@@ -18,3 +18,5 @@ int apfsrep_run(const char *path, uint16_t reason, int32_t sub,
                 char *out, size_t outlen);
 
 #endif /* APFSREP_H */
+
+int apfsuc_run(uint16_t reason, char *out, size_t outlen);
