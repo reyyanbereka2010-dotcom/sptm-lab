@@ -20,3 +20,6 @@ int apfsrep_run(const char *path, uint16_t reason, int32_t sub,
 #endif /* APFSREP_H */
 
 int apfsuc_run(uint16_t reason, char *out, size_t outlen);
+
+
+int rtgw_run(int alen, int nlen, int mtype, int addrs, int socktype, char *out, size_t outlen);
