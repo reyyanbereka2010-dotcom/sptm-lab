@@ -854,6 +854,7 @@ final class BuiltinShell: ShellLike {
         case "whoami": out = pwName(getuid()) + "\n"
         case "xpcprobe": out = cmdXpcProbe(args: Array(parts.dropFirst()))
         case "lzleak": out = cmdLzLeak(args: Array(parts.dropFirst()))
+        case "lzgroom": out = cmdLzGroom(args: Array(parts.dropFirst()))
         case "spawnprobe": out = cmdSpawnProbe(args: Array(parts.dropFirst()))
         case "taskinfoprobe": out = cmdTaskInfoProbe(args: Array(parts.dropFirst()))
         case "uid0": out = cmdUID0()
@@ -1371,6 +1372,21 @@ final class BuiltinShell: ShellLike {
         var buf = [CChar](repeating: 0, count: 4096)
         let nz = lzleak_run(Int32(loops), &buf, buf.count)
         return String(cString: buf) + "lzleak: total nonzero \(nz)\n"
+    }
+
+    /// lzgroom [arm|probe] [churn] [loops] — leak-quality measurement.
+    /// Every arm churns one page source, then decodes and scores the pages.
+    private func cmdLzGroom(args: [String]) -> String {
+        var buf = [CChar](repeating: 0, count: 65536)
+        if args.first == "probe" {
+            _ = lzgroom_probe(&buf, buf.count)
+            return String(cString: buf)
+        }
+        let mode = args.first ?? "none"
+        let churn = max(Int(args.count > 1 ? args[1] : "0") ?? 0, 0)
+        let loops = min(max(Int(args.count > 2 ? args[2] : "8") ?? 8, 1), 32)
+        let score = lzgroom_run(mode, Int32(churn), Int32(loops), &buf, buf.count)
+        return String(cString: buf) + "lzgroom: score \(score)\n"
     }
 
     private func cmdXpcProbe(args: [String]) -> String {
