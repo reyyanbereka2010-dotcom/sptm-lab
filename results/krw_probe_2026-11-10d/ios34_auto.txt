@@ -1,5 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-ios34 — IOSurfaceRoot sel 34 [O fn 0xfffffff009c60130]
-  official surface ID (IOSurfaceGetID)=16
-  prime(sel6 create)=0x00000000
-  scalar=0x0000000000000010  kr=0xe00002bf  outSz=3176 scalarOut=0(as u32: 0x00000000)

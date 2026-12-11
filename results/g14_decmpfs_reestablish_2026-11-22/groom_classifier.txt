@@ -1,4 +1,0 @@
-runs: 1   buffer length: 131072 bytes
-  results/g14_decmpfs_reestablish_2026-11-22/groom_ports_r6.bin: {'zero': 14315, 'small-int': 2, 'other': 2067}   kernel-range qwords=0
-
-wrote results/g14_decmpfs_reestablish_2026-11-22/groom_verdict.json

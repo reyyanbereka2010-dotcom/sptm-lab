@@ -1,2 +1,0 @@
-Executable=/path/to/sptm-lab/results/iosurface_lockdeg_miphone_2026-11-18/run-20261118-092448/Payload/IOSurfaceLockdeg.app/IOSurfaceLockdeg
-warning: Specifying ':' in the path is deprecated and will not work in a future release

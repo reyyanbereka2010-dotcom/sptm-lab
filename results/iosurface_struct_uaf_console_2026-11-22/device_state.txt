@@ -1,6 +1,0 @@
-Name      Hostname   Identifier                         State         Model                                     Reality 
--------   --------   --------------------------------   -----------   ---------------------------------------   --------
-Ab. B                <DEVICE_UDID_ALT> (UDID)   unavailable   iPhone SE (3rd generation) (iPhone14,6)   physical
-Cherry               0000FE01-29BBA10A1F0F0427 (UDID)   unavailable   iPhone14,6                                virtual 
-MiPhone              <DEVICE_UDID_14_6> (UDID)   connected     iPhone SE (3rd generation) (iPhone14,6)   physical
-iPhone               0000FE01-456A57260A17A4FB (UDID)   unavailable   iPhone99,11                                       

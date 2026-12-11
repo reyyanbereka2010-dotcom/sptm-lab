@@ -1,2 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-probe -surfoext: mmapSentinel=0xbeefcafe surfSentinel=0x00000000 madv_rc=0 mmapReadBack=0xbeefcafe surfReadBack=0x00000000 wiring=WIRED(madvise-noop) mmapSz=65536

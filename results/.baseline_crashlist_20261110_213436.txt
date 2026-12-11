@@ -1,2 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-ls: /private/var/mobile/Library/Logs/CrashReporter: Operation not permitted

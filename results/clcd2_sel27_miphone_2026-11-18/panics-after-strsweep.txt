@@ -1,4 +1,0 @@
-1 file:
-Name                                            URL Resources        Size     Modification date
----------------------------------------------   ------------------   ------   -----------------
-Retired/panic-full-2026-11-17-072702.0002.ips   Writable, Readable   1.5 MB   11/17/26, 7:27 AM

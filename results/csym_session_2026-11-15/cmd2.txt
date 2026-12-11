@@ -1,5 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-xpcsend com.apple.coresymbolicationd (1 key(s))
-result: type=dictionary
-  desc: <dictionary: 0x11f0ca000> { count = 1, transaction: 0, voucher = 0x0, contents = 	"results" => <array: 0x1204265b0> { count = 0, capacity = 0, contents = 	} }
-  <<< SERVICE ACCEPTED THE MESSAGE

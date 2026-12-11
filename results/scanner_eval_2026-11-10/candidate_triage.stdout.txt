@@ -1,8 +1,0 @@
-fixed-reference keys: 19634 names
-rows: 425
-verdicts: plausible=2  unresolved=151  deprioritized=125  eliminated=147
-classes:  lifetime=54  behavioral=82  bounds=85  codegen=117  unknown=87
-plausible shortlist:
-  fffffff00aa064c4 __ZN10IOSKMapper4freeEv                          iokit     sim=0.89 refcount-shaped (+cbz+3,bl+3,mov+2,ldr+2 / -stp; atomics: re
-  fffffff00a215e24 _ipc_port_dnnotify                               mach-ipc  sim=0.71 named Mach-port function rewritten (+mov+2,ldr,cbz,b / -cmp+
-[written results/scanner_eval_2026-11-10/candidate_triage.json, results/scanner_eval_2026-11-10/candidate_triage.csv, results/scanner_eval_2026-11-10/candidate_triage.md]

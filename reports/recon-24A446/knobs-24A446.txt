@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/USER/sptm-lab/lab/parse_devicetree.py", line 120, in <module>
-    sys.exit(main())
-  File "/Users/USER/sptm-lab/lab/parse_devicetree.py", line 94, in main
-    root, end = parse_node(buf, 0, "")
-  File "/Users/USER/sptm-lab/lab/parse_devicetree.py", line 63, in parse_node
-    (length,) = struct.unpack_from("<I", buf, off)
-struct.error: unpack_from requires a buffer of at least 2147483748 bytes for unpacking 4 bytes at offset 2147483744 (actual buffer size is 243868)

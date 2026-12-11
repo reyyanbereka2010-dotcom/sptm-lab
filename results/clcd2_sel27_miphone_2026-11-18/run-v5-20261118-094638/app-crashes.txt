@@ -1,7 +1,0 @@
-4 files:
-Name                                URL Resources        Size    Modification date
----------------------------------   ------------------   -----   -----------------
-CLCD2Replay-2026-11-18-093809.ips   Writable, Readable   20 KB   11/18/26, 9:38 AM
-CLCD2Replay-2026-11-18-093832.ips   Writable, Readable   17 KB   11/18/26, 9:38 AM
-CLCD2Replay-2026-11-18-093904.ips   Writable, Readable   21 KB   11/18/26, 9:39 AM
-CLCD2Replay-2026-11-18-093953.ips   Writable, Readable   17 KB   11/18/26, 9:39 AM

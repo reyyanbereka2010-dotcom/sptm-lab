@@ -1,2 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-taskinfoprobe: call=proc_info(336) flavor=PROC_PIDTASKINFO(4) pid=self(2149) bytes=96 iterations=1 full=1 short=0 errors=[:] uid=501

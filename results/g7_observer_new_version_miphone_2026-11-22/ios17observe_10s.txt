@@ -1,5 +1,0 @@
-ios17observe-mini: surfaces=256 wait=10000ms uid=501
-selector17 async=0x00000000 close=0x00000000
-surfaces created=256 post-close messages=0
-callOK=true closeOK=true
-no kernel address/value interpretation performed

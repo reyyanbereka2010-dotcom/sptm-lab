@@ -1,9 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-iosnotify: private IOSurface notify probe rounds=64 spray=48 workers=2 uid=501
-  round=0 sid=0xa first=0x00000000 stale-set=0x00000000 stale-remove=0x00000000
-  round=16 sid=0xa first=0x00000000 stale-set=0x00000000 stale-remove=0x00000000
-  round=32 sid=0xa first=0x00000000 stale-set=0x00000000 stale-remove=0x00000000
-  round=48 sid=0xa first=0x00000000 stale-set=0x00000000 stale-remove=0x00000000
-  set ok=128 err=0 remove ok=64 err=0
-  stale set-success=64 stale remove-success=64 id-reuse=0
-  completed without an observed process fault; uid=501

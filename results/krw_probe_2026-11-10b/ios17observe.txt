@@ -1,6 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-ios17observe: surfaces=64 wait=100ms uid=501
-  selector17 async=0x00000000 close=0x00000000
-  surfaces created+dropped=64 post-close messages=0
-  oracle: INCONCLUSIVE_NO_POST_CLOSE_MESSAGE (bounded wait is not a negative)
-  no kernel address/value interpretation performed
