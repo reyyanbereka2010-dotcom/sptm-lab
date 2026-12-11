@@ -1338,5 +1338,57 @@ class ClassifierHitPathTests(unittest.TestCase):
         self.assertEqual(rec["verdict"], "unparseable")
 
 
+class StoreShapeTaggingTests(unittest.TestCase):
+    """Pins the three store-scan defect fixes (B8/B9/B10).
+
+    * B8: a comparison's operands must count as reads (capstone marks cmp's
+      first operand WRITE because it is a subs alias), otherwise no bound is
+      ever seen on the index register.
+    * B9: a callee only receives taint through the parameters it actually
+      reads, otherwise a stale x2 (the ioctl data pointer) in a caller makes
+      every `bl` result tainted.
+    * B10: `ldr x1,[sp,#imm]` is a stack slot, not an object pointer; the MEM
+      class must split by the load's base register.
+    """
+
+    def test_cmp_operand_is_a_read(self):
+        h = _load("handler_scan")
+        ins = next(h.MD.disasm(bytes.fromhex("1f0500f1"), 0x1000))  # cmp x8,#1
+        self.assertIn(8, h._reads(ins))
+
+    def test_mem_base_split_obj_vs_stack(self):
+        c = _load("copyin_dst")
+        md = c.Cs(c.CS_ARCH_ARM64, c.CS_MODE_LITTLE_ENDIAN)
+        md.detail = True
+        self.assertEqual(c._mem_base(next(md.disasm(
+            bytes.fromhex("e10b40f9"), 0x1000))), "sp")        # ldr x1,[sp,#0x10]
+        self.assertEqual(c._mem_base(next(md.disasm(
+            bytes.fromhex("010940f9"), 0x1000))), "x8")        # ldr x1,[x8,#0x10]
+
+    def test_param_mask_ignores_unread_registers(self):
+        a = _load("ioctl_audit")
+        md = a.MD
+        insns = list(md.disasm(bytes.fromhex("e00301aa"), 0x1000))  # mov x0,x1
+        self.assertEqual(a.param_mask(insns), 0x2)
+        # mov w0,#1 ; bl #-4 ; ret  -> x0 written before use, no parameter read
+        insns = list(md.disasm(bytes.fromhex("2000805200000094"),
+                               0x1000))
+        self.assertEqual(a.param_mask(insns), 0x0)
+
+    def test_cfg_dominance_not_linear_order(self):
+        c = _load("arm64_cfg")
+        md = c.capstone.Cs(c.capstone.CS_ARCH_ARM64,
+                           c.capstone.CS_MODE_LITTLE_ENDIAN)
+        md.detail = True
+        # cbnz w0,+8 ; nop ; ret : 0x1004 must not dominate 0x1008
+        insns = list(md.disasm(bytes.fromhex("400000351f2003d5c0035fd6"),
+                               0x1000))
+        order, blocks = c.build(insns, 0x1000, 0x100C)
+        dom = c.dominators(order, blocks)
+        idx = {a: i for i, a in enumerate(order)}
+        self.assertTrue(c.dominates(dom, idx, 0x1000, 0x1008))
+        self.assertFalse(c.dominates(dom, idx, 0x1004, 0x1008))
+
+
 if __name__ == "__main__":
     unittest.main()

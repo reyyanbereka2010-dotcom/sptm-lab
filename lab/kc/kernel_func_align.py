@@ -44,6 +44,11 @@ BRANCHISH += tuple("b." + c for c in (
     "ge", "lt", "gt", "le", "al"))
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fileset_entry(data, name):
     off = 32
     for _ in range(U32(data, 16)):
@@ -122,6 +127,8 @@ def main():
     ap.add_argument("--min-bound", type=int, default=1)
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a, args.b)
 
     A = load(args.a)
     B = load(args.b)

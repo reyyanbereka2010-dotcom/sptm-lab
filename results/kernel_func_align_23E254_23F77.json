@@ -1,0 +1,5638 @@
+[
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005170250472,
+  "a_insns": 0,
+  "b_insns": 351,
+  "bound_gain": 68,
+  "added": {
+   "pacibsp": 1,
+   "stp": 11,
+   "add": 36,
+   "sub": 13,
+   "mov": 79,
+   "adrp": 15,
+   "ldr": 33,
+   "stur": 1,
+   "cbz": 24,
+   "str": 17,
+   "cbnz": 6,
+   "b": 14,
+   "cmn": 1,
+   "b.lo": 3,
+   "bl": 31,
+   "cmp": 16,
+   "b.eq": 4,
+   "tbz": 2,
+   "sxtw": 1,
+   "csel": 4,
+   "b.hs": 5,
+   "ldur": 1,
+   "b.ne": 3,
+   "ldp": 7,
+   "retab": 1,
+   "tbnz": 3,
+   "mrs": 1,
+   "blraa": 1,
+   "ldrsw": 1,
+   "eor": 2,
+   "ldrb": 3,
+   "ands": 1,
+   "tst": 2,
+   "ldrh": 1,
+   "lsl": 1,
+   "mvn": 2,
+   "bic": 1,
+   "movk": 2,
+   "and": 1
+  },
+  "strings": [
+   "%s%c%c%s",
+   "com.apple.private.read-environment-variables",
+   "executable_path=",
+   "copyio.h",
+   "__copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005171068588,
+  "a_insns": 0,
+  "b_insns": 309,
+  "bound_gain": 40,
+  "added": {
+   "pacibsp": 1,
+   "sub": 5,
+   "stp": 15,
+   "add": 29,
+   "ldrb": 3,
+   "tbnz": 5,
+   "mov": 49,
+   "mrs": 1,
+   "ldr": 36,
+   "casa": 1,
+   "cmp": 8,
+   "b.ne": 7,
+   "lsr": 3,
+   "lsl": 2,
+   "and": 2,
+   "ldp": 14,
+   "eor": 5,
+   "tst": 2,
+   "b.eq": 2,
+   "movk": 8,
+   "ccmp": 1,
+   "b.hi": 1,
+   "cbz": 11,
+   "str": 10,
+   "b": 14,
+   "bl": 23,
+   "adrp": 21,
+   "tbz": 2,
+   "ldrh": 4,
+   "sbfx": 7,
+   "bfxil": 7,
+   "brk": 3,
+   "cbnz": 1,
+   "mul": 2,
+   "umull": 1,
+   "casl": 1,
+   "retab": 1,
+   "autibsp": 1
+  },
+  "strings": [
+   "!(skr->skr_mode & SKR_MODE_GUARD)",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_region.c",
+   "skmem_region_free",
+   "SK[%u]: %-30s skr %p sg %p\n",
+   "SK[%u]: %-30s   [%u] [%p-%p)\n",
+   "SK[%u]: %-30s sg %p waking up %u waiters\n",
+   "SK[%u]: %-30s   [%u] [%p-%p) mirrored\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168415504,
+  "b": 18446744005168454728,
+  "a_insns": 781,
+  "b_insns": 926,
+  "bound_gain": 35,
+  "added": {
+   "add": 31,
+   "mov": 12,
+   "ldr": 4,
+   "cbz": 3,
+   "adrp": 15,
+   "cmp": 16,
+   "bl": 12,
+   "b.hs": 7,
+   "b.lo": 6,
+   "str": 13,
+   "ldrsw": 5,
+   "xpaci": 1,
+   "negs": 5,
+   "and": 10,
+   "csneg": 5,
+   "b.ne": 3,
+   "ldaddl": 2,
+   "cas": 1,
+   "ldapr": 2
+  },
+  "strings": [
+   "cfil_sock_udp_handle_data",
+   "%s:%d CFIL: UDP failed to get control unit\n",
+   "%s:%d CFIL: UDP no active filter\n",
+   "%s:%d CFIL: <so %llx> NULL soflow_hash_entry\n",
+   "%s:%d CFIL: <so %llx> NULL soflow_hash_entry db\n",
+   "%s:%d CFIL: UDP user space only\n",
+   "CFIL: filter state changed (0x%x -> 0x%x), re-evaluate flow",
+   "cfil_sock_udp_get_info",
+   "%s:%d CFIL: <so %llx> UDP (outgoing %d) - debug flow with port %d\n",
+   "%s:%d CFIL: <so %llx> UDP so_gencnt %llx entry flowhash %x cfil %p sockID %llu <%llx>\n",
+   "%s:%d CFIL: UDP <so %llx> filter_control_unit %u sockID %llu <%llx> attached\n",
+   "CFIL: ADDED",
+   "%s:%d CFIL: <so %llx> UDP cfil_info_attach_unit(%u) failed\n",
+   "%s:%d CFIL: UDP <so %llx> cfil_dispatch_attach_event failed <error %d>\n",
+   "%s:%d CFIL: UDP(%s) <so %llx> - filter state changed, but policies did not. Update state 0x%x -> 0x%x and preserve\n",
+   "CFIL: Got flow",
+   "CFIL: UDP DROP",
+   "%s:%d so %llx MSG_OOB\n",
+   "%s:%d CFIL: UDP(%s) <so %llx> - filter state changed from 0x%x to 0x%x, but existing connections are to be preserved\n"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166477492,
+  "a_insns": 0,
+  "b_insns": 203,
+  "bound_gain": 32,
+  "added": {
+   "pacibsp": 1,
+   "stp": 4,
+   "add": 10,
+   "mov": 45,
+   "bl": 16,
+   "mrs": 1,
+   "ldr": 24,
+   "adrp": 20,
+   "casa": 4,
+   "cmp": 16,
+   "b.ne": 8,
+   "casl": 4,
+   "b.hi": 4,
+   "b.hs": 4,
+   "sub": 4,
+   "lsr": 4,
+   "movk": 4,
+   "madd": 4,
+   "b": 12,
+   "ubfiz": 4,
+   "str": 5,
+   "ldp": 4,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005169056120,
+  "a_insns": 0,
+  "b_insns": 126,
+  "bound_gain": 30,
+  "added": {
+   "pacibsp": 1,
+   "sub": 2,
+   "stp": 7,
+   "add": 10,
+   "mov": 22,
+   "ldr": 21,
+   "strb": 3,
+   "cmp": 9,
+   "b.ne": 1,
+   "cbz": 9,
+   "adrp": 5,
+   "b.eq": 2,
+   "cbnz": 1,
+   "bl": 4,
+   "str": 5,
+   "b": 4,
+   "lsr": 1,
+   "tbz": 1,
+   "ccmp": 1,
+   "b.hs": 1,
+   "ldadd": 1,
+   "b.hi": 4,
+   "b.ge": 1,
+   "lsl": 1,
+   "bic": 1,
+   "ldp": 6,
+   "retab": 1,
+   "brk": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165880780,
+  "b": 18446744005165916108,
+  "a_insns": 35,
+  "b_insns": 111,
+  "bound_gain": 27,
+  "added": {
+   "stp": 1,
+   "add": 10,
+   "mov": 8,
+   "lsr": 2,
+   "and": 6,
+   "orr": 3,
+   "ldr": 6,
+   "tbnz": 4,
+   "cbz": 7,
+   "movk": 3,
+   "cmp": 6,
+   "b.eq": 2,
+   "cset": 1,
+   "b": 3,
+   "tbz": 2,
+   "ldrsw": 1,
+   "lsl": 3,
+   "ldrb": 2,
+   "ubfiz": 1,
+   "b.hi": 2,
+   "b.ne": 1,
+   "ldrh": 1,
+   "b.lo": 1,
+   "cbnz": 2,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165899156,
+  "b": 18446744005165935000,
+  "a_insns": 172,
+  "b_insns": 233,
+  "bound_gain": 25,
+  "added": {
+   "sub": 4,
+   "add": 7,
+   "mov": 1,
+   "ldr": 7,
+   "tbnz": 7,
+   "lsr": 3,
+   "cmp": 9,
+   "csel": 3,
+   "adrp": 3,
+   "cset": 2,
+   "tbz": 5,
+   "b.ne": 2,
+   "b": 4,
+   "ldrb": 1,
+   "b.eq": 2,
+   "str": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005169056624,
+  "a_insns": 0,
+  "b_insns": 154,
+  "bound_gain": 25,
+  "added": {
+   "pacibsp": 1,
+   "sub": 2,
+   "stp": 8,
+   "add": 27,
+   "mov": 20,
+   "adrp": 27,
+   "bl": 9,
+   "ldr": 17,
+   "cbz": 12,
+   "lsr": 1,
+   "cmp": 5,
+   "b.ls": 1,
+   "b.hi": 1,
+   "ccmp": 1,
+   "b.hs": 1,
+   "cbnz": 2,
+   "b": 8,
+   "str": 3,
+   "b.eq": 1,
+   "b.ne": 1,
+   "ldadd": 1,
+   "ldp": 3,
+   "retab": 1,
+   "brk": 1
+  },
+  "strings": [
+   "(%u): Group for control unit %u is NULL, flow divert cannot be used for this socket\n",
+   "(%u): No active groups, flow divert cannot be used for this socket\n",
+   "(%u): Cannot lookup group with invalid control unit (%u)\n",
+   "(%u): Group for control unit %u not found, flow divert cannot be used for this socket\n",
+   "(%u): No active non-in-process groups, flow divert cannot be used for this socket\n",
+   "(%u): No active in-process groups, flow divert cannot be used for this socket\n",
+   "(%u): Cannot access group for control unit %u, mismatched PID (%u != %u)\n"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165339848,
+  "a_insns": 0,
+  "b_insns": 169,
+  "bound_gain": 22,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 17,
+   "add": 25,
+   "mov": 12,
+   "ldr": 36,
+   "adrp": 8,
+   "bl": 6,
+   "cmp": 6,
+   "ccmp": 1,
+   "b.eq": 4,
+   "str": 14,
+   "cbz": 7,
+   "movi": 1,
+   "b": 3,
+   "ldrh": 1,
+   "tbnz": 1,
+   "mrs": 2,
+   "tbz": 1,
+   "and": 1,
+   "msr": 1,
+   "cset": 1,
+   "ldxr": 1,
+   "cbnz": 1,
+   "casa": 1,
+   "b.ne": 1,
+   "ldp": 7,
+   "wfe": 1,
+   "ldur": 4,
+   "ext": 2,
+   "retab": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165151668,
+  "a_insns": 0,
+  "b_insns": 108,
+  "bound_gain": 21,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 9,
+   "add": 17,
+   "mov": 9,
+   "ldr": 7,
+   "cbz": 2,
+   "cmp": 5,
+   "b.eq": 4,
+   "b.ne": 3,
+   "adrp": 4,
+   "cbnz": 2,
+   "b": 4,
+   "ldp": 8,
+   "retab": 1,
+   "csel": 1,
+   "lsl": 1,
+   "eor": 2,
+   "tst": 2,
+   "movk": 2,
+   "str": 4,
+   "mul": 1,
+   "ldapr": 1,
+   "tbnz": 2,
+   "ldur": 5,
+   "ldapur": 1,
+   "mrs": 1,
+   "bl": 4,
+   "dmb": 1,
+   "subs": 1,
+   "ldrb": 1,
+   "tbz": 1
+  },
+  "strings": [
+   "recount.c",
+   "recount: invalid topography %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165898680,
+  "b": 18446744005165934312,
+  "a_insns": 119,
+  "b_insns": 172,
+  "bound_gain": 20,
+  "added": {
+   "add": 7,
+   "mov": 1,
+   "ldr": 7,
+   "tbnz": 6,
+   "lsr": 3,
+   "cmp": 8,
+   "csel": 3,
+   "adrp": 3,
+   "cset": 2,
+   "tbz": 3,
+   "b.ne": 2,
+   "b": 3,
+   "ldrb": 1,
+   "b.eq": 1,
+   "sub": 2,
+   "str": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168980964,
+  "b": 18446744005169020984,
+  "a_insns": 16,
+  "b_insns": 74,
+  "bound_gain": 20,
+  "added": {
+   "sub": 1,
+   "stp": 1,
+   "add": 2,
+   "mov": 10,
+   "ldr": 12,
+   "cbz": 1,
+   "cbnz": 7,
+   "ldrb": 1,
+   "tbnz": 1,
+   "movk": 1,
+   "cmp": 5,
+   "b.eq": 4,
+   "b.ne": 1,
+   "b": 1,
+   "str": 2,
+   "adrp": 2,
+   "and": 3,
+   "ccmp": 1,
+   "bl": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "udp_proto_process_lpw_packet"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169661976,
+  "b": 18446744005169703028,
+  "a_insns": 16,
+  "b_insns": 74,
+  "bound_gain": 20,
+  "added": {
+   "sub": 1,
+   "stp": 1,
+   "add": 2,
+   "mov": 10,
+   "ldr": 12,
+   "cbz": 1,
+   "cbnz": 7,
+   "ldrb": 1,
+   "tbnz": 1,
+   "movk": 1,
+   "cmp": 5,
+   "b.eq": 4,
+   "b.ne": 1,
+   "b": 1,
+   "str": 2,
+   "adrp": 2,
+   "and": 3,
+   "ccmp": 1,
+   "bl": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "udp6_proto_process_lpw_packet"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005170140880,
+  "a_insns": 0,
+  "b_insns": 64,
+  "bound_gain": 20,
+  "added": {
+   "pacibsp": 1,
+   "stp": 1,
+   "mov": 8,
+   "cbz": 1,
+   "ldr": 6,
+   "adrp": 3,
+   "add": 3,
+   "ldp": 3,
+   "cmp": 9,
+   "ccmp": 1,
+   "b.ls": 1,
+   "and": 3,
+   "sub": 1,
+   "mul": 1,
+   "b.hs": 1,
+   "lsr": 2,
+   "ldrh": 1,
+   "b.ne": 3,
+   "b.hi": 1,
+   "lsl": 1,
+   "tst": 1,
+   "b.eq": 2,
+   "movk": 2,
+   "orr": 1,
+   "cset": 1,
+   "retab": 2,
+   "b": 2,
+   "bl": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170793760,
+  "b": 18446744005170836300,
+  "a_insns": 298,
+  "b_insns": 325,
+  "bound_gain": 20,
+  "added": {
+   "add": 3,
+   "adrp": 1,
+   "ldr": 1,
+   "cmp": 4,
+   "tst": 1,
+   "b.eq": 3,
+   "tbz": 3,
+   "csel": 1,
+   "tbnz": 9,
+   "csinc": 2
+  },
+  "strings": [
+   "copyio.h",
+   "__copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d",
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d",
+   "sys_recount.c",
+   "recount: unexpected thread_selfcounts kind: %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165830984,
+  "a_insns": 0,
+  "b_insns": 81,
+  "bound_gain": 18,
+  "added": {
+   "pacibsp": 1,
+   "stp": 4,
+   "add": 6,
+   "mov": 15,
+   "mrs": 1,
+   "ldr": 10,
+   "adrp": 5,
+   "casa": 1,
+   "cmp": 6,
+   "b.ne": 2,
+   "b.eq": 3,
+   "b": 5,
+   "bl": 4,
+   "ldrb": 1,
+   "tbz": 1,
+   "cbz": 4,
+   "movk": 2,
+   "autda": 2,
+   "b.le": 1,
+   "cbnz": 1,
+   "casl": 1,
+   "ldp": 4,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005170136324,
+  "a_insns": 0,
+  "b_insns": 59,
+  "bound_gain": 18,
+  "added": {
+   "pacibsp": 1,
+   "stp": 1,
+   "mov": 8,
+   "adrp": 3,
+   "ldr": 4,
+   "adds": 1,
+   "b.hs": 2,
+   "add": 6,
+   "ldp": 3,
+   "cmp": 6,
+   "ccmp": 2,
+   "b.hi": 1,
+   "lsr": 1,
+   "and": 3,
+   "ldrh": 1,
+   "b.ne": 3,
+   "b.lo": 1,
+   "cbnz": 1,
+   "cas": 1,
+   "mrs": 1,
+   "str": 1,
+   "tst": 2,
+   "retab": 2,
+   "bl": 2,
+   "csel": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170794952,
+  "b": 18446744005170837600,
+  "a_insns": 115,
+  "b_insns": 145,
+  "bound_gain": 18,
+  "added": {
+   "stp": 2,
+   "add": 4,
+   "mov": 6,
+   "adrp": 4,
+   "tbz": 3,
+   "cbz": 1,
+   "bl": 1,
+   "cmp": 6,
+   "b.hs": 4,
+   "strh": 1,
+   "fmov": 4,
+   "cnt": 2,
+   "addv": 2,
+   "b": 5,
+   "tbnz": 3,
+   "b.eq": 1,
+   "umull": 1
+  },
+  "strings": [
+   "copyio.h",
+   "__copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005171068112,
+  "a_insns": 0,
+  "b_insns": 119,
+  "bound_gain": 17,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 11,
+   "add": 11,
+   "mov": 14,
+   "ldr": 20,
+   "cmp": 4,
+   "b.eq": 2,
+   "cbz": 4,
+   "blraa": 2,
+   "str": 13,
+   "bl": 7,
+   "b.ne": 2,
+   "and": 2,
+   "cbnz": 3,
+   "tbnz": 1,
+   "movk": 2,
+   "autda": 1,
+   "adrp": 7,
+   "stur": 1,
+   "b": 3,
+   "b.mi": 1,
+   "orr": 2,
+   "ldp": 3,
+   "retab": 1
+  },
+  "strings": [
+   "sg->sg_md == md",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_region.c",
+   "skmem_region.c",
+   "Fail to unwire md %p, err %d @%s:%d",
+   "Fail to discard md %p, err %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164969972,
+  "b": 18446744005165004292,
+  "a_insns": 150,
+  "b_insns": 228,
+  "bound_gain": 16,
+  "added": {
+   "sub": 1,
+   "stp": 8,
+   "add": 7,
+   "mov": 4,
+   "adrp": 7,
+   "ldr": 9,
+   "cmp": 3,
+   "ldrb": 3,
+   "tbnz": 2,
+   "tbz": 2,
+   "mrs": 3,
+   "bl": 7,
+   "cbz": 5,
+   "movk": 2,
+   "autda": 2,
+   "b": 6,
+   "csel": 1,
+   "b.hs": 3,
+   "cbnz": 1,
+   "str": 3,
+   "movi": 1,
+   "ldp": 2,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166345696,
+  "a_insns": 0,
+  "b_insns": 85,
+  "bound_gain": 16,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 5,
+   "add": 12,
+   "ldr": 12,
+   "adrp": 8,
+   "cmp": 6,
+   "b.eq": 2,
+   "mov": 9,
+   "ldp": 4,
+   "autibsp": 1,
+   "b": 4,
+   "cbz": 1,
+   "ldadd": 1,
+   "b.hs": 1,
+   "bl": 3,
+   "cbnz": 1,
+   "mrs": 1,
+   "casa": 1,
+   "b.ne": 3,
+   "b.ls": 1,
+   "umull": 1,
+   "eor": 1,
+   "tst": 1,
+   "movk": 1,
+   "str": 2,
+   "casl": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166375592,
+  "b": 18446744005166412112,
+  "a_insns": 95,
+  "b_insns": 207,
+  "bound_gain": 16,
+  "added": {
+   "stp": 6,
+   "add": 15,
+   "mov": 12,
+   "cmp": 1,
+   "tbnz": 1,
+   "tbz": 1,
+   "b.ne": 1,
+   "adrp": 6,
+   "ldr": 11,
+   "subs": 2,
+   "b.hs": 1,
+   "lsr": 1,
+   "eor": 3,
+   "tst": 4,
+   "b.eq": 3,
+   "movk": 5,
+   "b": 3,
+   "str": 7,
+   "mrs": 2,
+   "cbz": 3,
+   "ldp": 8,
+   "mvn": 1,
+   "cset": 1,
+   "pacda": 2,
+   "pacia": 1,
+   "strb": 1,
+   "lsl": 1,
+   "bl": 7,
+   "b.lo": 1,
+   "ldrb": 1
+  },
+  "strings": [
+   "pmap.c",
+   "phys_attribute_clear(%#010x,%#010x,%#010x,%p,%p): invalid options @%s:%d",
+   "phys_attribute_clear(%#010x,%#010x,%#010x,%p,%p): should not clear 'modified' without flushing TLBs @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165156548,
+  "a_insns": 0,
+  "b_insns": 154,
+  "bound_gain": 15,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 16,
+   "add": 32,
+   "adrp": 8,
+   "ldr": 12,
+   "stur": 1,
+   "mov": 23,
+   "bl": 6,
+   "cbz": 2,
+   "mrs": 1,
+   "tbz": 1,
+   "and": 1,
+   "cmp": 4,
+   "b.eq": 2,
+   "msr": 1,
+   "cset": 1,
+   "str": 3,
+   "movi": 1,
+   "ldp": 23,
+   "subs": 1,
+   "b.ne": 4,
+   "b": 2,
+   "tst": 2,
+   "ldur": 2,
+   "retab": 1,
+   "movk": 1,
+   "autibsp": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165153704,
+  "a_insns": 0,
+  "b_insns": 85,
+  "bound_gain": 14,
+  "added": {
+   "pacibsp": 1,
+   "stp": 8,
+   "add": 12,
+   "adrp": 1,
+   "ldr": 6,
+   "cbz": 2,
+   "mov": 8,
+   "b": 3,
+   "lsl": 1,
+   "eor": 2,
+   "tst": 2,
+   "b.eq": 3,
+   "movk": 2,
+   "ldp": 8,
+   "str": 3,
+   "cmp": 2,
+   "mul": 1,
+   "ldapr": 1,
+   "tbnz": 2,
+   "ldur": 5,
+   "ldapur": 1,
+   "b.ne": 2,
+   "mrs": 1,
+   "bl": 3,
+   "dmb": 1,
+   "subs": 1,
+   "ldrb": 1,
+   "tbz": 1,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169018140,
+  "b": 18446744005169058712,
+  "a_insns": 119,
+  "b_insns": 157,
+  "bound_gain": 14,
+  "added": {
+   "sub": 1,
+   "add": 5,
+   "adrp": 7,
+   "ldr": 7,
+   "bl": 2,
+   "cbz": 4,
+   "lsr": 1,
+   "cmp": 4,
+   "b.lo": 1,
+   "b.hi": 1,
+   "ccmp": 1,
+   "b.hs": 1,
+   "ldadd": 1,
+   "cbnz": 1,
+   "b.eq": 1
+  },
+  "strings": [
+   "(%u): HMAC in token does not match computed HMAC\n",
+   "(%u): Failed to lookup group for control unit %u\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169022312,
+  "b": 18446744005169063036,
+  "a_insns": 203,
+  "b_insns": 241,
+  "bound_gain": 14,
+  "added": {
+   "sub": 1,
+   "add": 5,
+   "adrp": 7,
+   "bl": 1,
+   "ldr": 7,
+   "cbz": 4,
+   "lsr": 1,
+   "cmp": 4,
+   "b.lo": 1,
+   "b.hi": 1,
+   "ccmp": 1,
+   "b.hs": 1,
+   "ldadd": 1,
+   "cbnz": 1,
+   "b": 1,
+   "b.eq": 1
+  },
+  "strings": [
+   "(%u): trying ctl_enqueuembuf again\n",
+   "(%u): flow_divert_kctl_rcvd: ctl_enqueuembuf returned an error: %d\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169023124,
+  "b": 18446744005169064000,
+  "a_insns": 339,
+  "b_insns": 384,
+  "bound_gain": 14,
+  "added": {
+   "sub": 1,
+   "stp": 1,
+   "add": 5,
+   "mov": 5,
+   "adrp": 7,
+   "bl": 2,
+   "ldr": 7,
+   "cbz": 4,
+   "lsr": 1,
+   "cmp": 4,
+   "b.lo": 1,
+   "b.hi": 1,
+   "ccmp": 1,
+   "b.hs": 1,
+   "ldadd": 1,
+   "b.eq": 1,
+   "cbnz": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "(%u): got a bad packet, length (%lu) < sizeof hdr (%lu)\n",
+   "(%u): mbuf_copydata failed for the header: %d\n",
+   "unknown",
+   "(%u): flow_divert_input(): Got a %s (%d) message from group %d for a conn_id: %u\n",
+   "(%u): got a %s message from group %d for an unknown pcb: %u\n",
+   "(%u): got an unknown message type: %d\n",
+   "(%u): flow_divert_input(): Skipping FLOW_DIVERT_PKT_CLOSE for Guard Proxy (with ctl_unit: %u).\n"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005173281744,
+  "a_insns": 0,
+  "b_insns": 96,
+  "bound_gain": 14,
+  "added": {
+   "pacibsp": 1,
+   "stp": 5,
+   "add": 10,
+   "mov": 18,
+   "ldr": 15,
+   "adrp": 7,
+   "bl": 6,
+   "cmp": 4,
+   "b.eq": 1,
+   "cbz": 6,
+   "b": 5,
+   "b.hs": 1,
+   "blraa": 2,
+   "ldur": 1,
+   "b.ls": 1,
+   "ldp": 10,
+   "autibsp": 1,
+   "retab": 1,
+   "b.hi": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165156148,
+  "a_insns": 0,
+  "b_insns": 100,
+  "bound_gain": 13,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 10,
+   "add": 18,
+   "adrp": 2,
+   "ldr": 9,
+   "cbz": 3,
+   "mov": 8,
+   "b": 4,
+   "ldp": 10,
+   "str": 5,
+   "ldrb": 2,
+   "cmp": 2,
+   "b.eq": 2,
+   "mul": 1,
+   "eor": 1,
+   "tst": 1,
+   "movk": 1,
+   "ldapr": 1,
+   "tbnz": 2,
+   "ldur": 5,
+   "ldapur": 1,
+   "b.ne": 2,
+   "mrs": 1,
+   "bl": 3,
+   "dmb": 1,
+   "subs": 1,
+   "tbz": 1,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165157164,
+  "a_insns": 0,
+  "b_insns": 142,
+  "bound_gain": 13,
+  "added": {
+   "bti": 1,
+   "adrp": 3,
+   "ldr": 24,
+   "cbz": 2,
+   "and": 2,
+   "cmp": 2,
+   "b.hs": 1,
+   "mov": 3,
+   "cbnz": 6,
+   "b": 5,
+   "neg": 2,
+   "add": 38,
+   "sub": 1,
+   "b.eq": 2,
+   "ldur": 14,
+   "str": 20,
+   "ldrb": 5,
+   "ldp": 8,
+   "madd": 1,
+   "subs": 1,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168382224,
+  "b": 18446744005168420884,
+  "a_insns": 182,
+  "b_insns": 204,
+  "bound_gain": 12,
+  "added": {
+   "stp": 1,
+   "add": 5,
+   "cbz": 3,
+   "ldr": 1,
+   "mov": 3,
+   "cas": 1,
+   "b.ne": 8,
+   "b.hs": 1,
+   "b": 7,
+   "bl": 4,
+   "ldaddl": 2,
+   "ldapr": 2
+  },
+  "strings": [
+   "CFIL: UDP PER-FLOW WAIT FOR FLOW TO FINISH",
+   "cfil_filters_udp_attached_per_flow",
+   "CFIL: UDP PER-FLOW WAIT FOR FLOW DONE",
+   "CFIL: UDP PER-FLOW WAIT FOR FLOW TIMED OUT, FORCE DETACH"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166478304,
+  "a_insns": 0,
+  "b_insns": 87,
+  "bound_gain": 11,
+  "added": {
+   "pacibsp": 1,
+   "stp": 4,
+   "add": 11,
+   "mrs": 1,
+   "ldr": 7,
+   "cbnz": 3,
+   "str": 7,
+   "adrp": 9,
+   "ldxr": 2,
+   "casa": 2,
+   "cmp": 3,
+   "b.ne": 2,
+   "cbz": 1,
+   "mov": 13,
+   "sub": 1,
+   "bl": 5,
+   "cmn": 1,
+   "b.eq": 1,
+   "and": 1,
+   "movk": 1,
+   "orr": 1,
+   "b.lo": 1,
+   "ldp": 4,
+   "retab": 1,
+   "wfe": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168407376,
+  "b": 18446744005168446312,
+  "a_insns": 144,
+  "b_insns": 192,
+  "bound_gain": 11,
+  "added": {
+   "stp": 4,
+   "add": 7,
+   "mov": 8,
+   "adrp": 4,
+   "bl": 2,
+   "ldrsw": 1,
+   "cmp": 5,
+   "b.lo": 1,
+   "str": 2,
+   "negs": 1,
+   "and": 2,
+   "csneg": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "b.hs": 3,
+   "b.ne": 1,
+   "b": 2,
+   "ldp": 1
+  },
+  "strings": [
+   "cfil_sock_udp_unlink_flow",
+   "%s:%d CFIL <%s>: <so %llx> - use count %d\n",
+   "so->so_usecount > 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/content_filter.c",
+   "lock_rw_old.c",
+   "lck_rw_unlock_exclusive(): lock %p held in mode: %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165717804,
+  "b": 18446744005165753096,
+  "a_insns": 3738,
+  "b_insns": 3753,
+  "bound_gain": 10,
+  "added": {
+   "stp": 1,
+   "add": 10,
+   "sub": 4,
+   "stur": 13,
+   "ldrb": 3,
+   "mov": 1,
+   "ldrh": 1,
+   "cmp": 3,
+   "adrp": 5,
+   "b": 2,
+   "ldp": 5,
+   "b.hs": 1,
+   "bl": 4,
+   "b.ne": 1,
+   "cbz": 1,
+   "tbz": 3,
+   "strh": 1,
+   "b.hi": 1,
+   "lsr": 1,
+   "movk": 1,
+   "madd": 1,
+   "ldur": 55
+  },
+  "strings": [
+   "vm_fault.c",
+   "Write fault on compressor map, va: %p type: %u bounds: %p->%p @%s:%d",
+   "vm_object_internal.h",
+   "vm_object_paging_begin(%p): overflow\n @%s:%d",
+   "vm_object_paging_end(%p): underflow\n @%s:%d",
+   "vm_fault_internal",
+   "%s:%d should not zero-fill page at offset 0x%llx in external object %p @%s:%d",
+   "%s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x m%p obj %p copyobj %p @%s:%d",
+   "%s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166345508,
+  "a_insns": 0,
+  "b_insns": 47,
+  "bound_gain": 10,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 3,
+   "add": 5,
+   "ldr": 9,
+   "cbz": 2,
+   "adrp": 3,
+   "cmp": 4,
+   "b.ne": 2,
+   "cbnz": 1,
+   "mov": 6,
+   "ldp": 2,
+   "retab": 1,
+   "mrs": 1,
+   "bl": 2,
+   "csel": 1,
+   "str": 1,
+   "ldadd": 1,
+   "b.hi": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166830732,
+  "b": 18446744005166869296,
+  "a_insns": 1542,
+  "b_insns": 1546,
+  "bound_gain": 10,
+  "added": {
+   "stp": 2,
+   "str": 1,
+   "tbnz": 4,
+   "cmp": 3,
+   "orr": 1,
+   "ccmp": 1,
+   "cset": 3,
+   "cbnz": 1,
+   "csel": 1,
+   "ldrsw": 1,
+   "csinc": 1,
+   "ldur": 3,
+   "bic": 1,
+   "b.gt": 1,
+   "ldp": 5
+  },
+  "strings": [
+   "vnode",
+   "%s: table is full\n",
+   "%d desired, %ld numvnodes, %ld free, %ld dead, %ld async, %d rage\n",
+   "vfs_subr.c",
+   "new_vnode: vp (%p) on RAGE list not marked VLIST_RAGE @%s:%d",
+   "vnode_hold",
+   "%s: vp %p holdcount overflow from : %d v_tag = %d, v_type = %d, v_flag = %x. @%s:%d",
+   "insmntque: vp on the free list @%s:%d",
+   "checkalias with VT_NON vp that shouldn't: %p @%s:%d",
+   "vnode table is full @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165107036,
+  "b": 18446744005165141716,
+  "a_insns": 138,
+  "b_insns": 173,
+  "bound_gain": 9,
+  "added": {
+   "sub": 1,
+   "add": 2,
+   "mov": 4,
+   "ldr": 4,
+   "lsl": 1,
+   "tst": 1,
+   "b.eq": 2,
+   "str": 5,
+   "cbz": 1,
+   "clz": 1,
+   "b": 1,
+   "orr": 1,
+   "cmp": 3,
+   "csel": 1,
+   "b.ne": 1,
+   "strb": 2,
+   "and": 1,
+   "bl": 1,
+   "cbnz": 1,
+   "ldrb": 1
+  },
+  "strings": [
+   "processor.c",
+   "Unexpected cluster type %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165155180,
+  "a_insns": 0,
+  "b_insns": 93,
+  "bound_gain": 9,
+  "added": {
+   "bti": 1,
+   "stp": 1,
+   "adrp": 2,
+   "ldr": 14,
+   "cbz": 1,
+   "mrs": 3,
+   "cmp": 3,
+   "b.hs": 1,
+   "mov": 15,
+   "b": 2,
+   "and": 1,
+   "add": 30,
+   "ldur": 7,
+   "subs": 2,
+   "b.ne": 3,
+   "b.eq": 1,
+   "sub": 2,
+   "umaddl": 1,
+   "ldp": 2,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165155552,
+  "a_insns": 0,
+  "b_insns": 93,
+  "bound_gain": 9,
+  "added": {
+   "bti": 1,
+   "stp": 1,
+   "adrp": 2,
+   "ldr": 14,
+   "cbz": 1,
+   "mrs": 3,
+   "cmp": 3,
+   "b.hs": 1,
+   "mov": 16,
+   "b": 2,
+   "and": 1,
+   "add": 29,
+   "ldur": 7,
+   "subs": 2,
+   "b.ne": 3,
+   "b.eq": 1,
+   "sub": 2,
+   "umaddl": 1,
+   "ldp": 2,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168377236,
+  "b": 18446744005168415932,
+  "a_insns": 264,
+  "b_insns": 255,
+  "bound_gain": 9,
+  "added": {
+   "stp": 2,
+   "cbz": 2,
+   "ldr": 7,
+   "cbnz": 7
+  },
+  "strings": [
+   "cfil_info_stats_toggle",
+   "%s:%d CFIL: VERDICT RECEIVED - STATS FLOW DELETED: <so %llx sockID %llu <%llx>> stats frequency reset\n",
+   "%s:%d CFIL: VERDICT RECEIVED - STATS FLOW INSERTED: <so %llx sockID %llu <%llx>> stats frequency %d msecs\n"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165152100,
+  "a_insns": 0,
+  "b_insns": 71,
+  "bound_gain": 8,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 2,
+   "add": 18,
+   "ldr": 9,
+   "cbz": 1,
+   "cmp": 2,
+   "b.eq": 1,
+   "b.ne": 2,
+   "adrp": 4,
+   "cbnz": 2,
+   "b": 2,
+   "mov": 2,
+   "ldp": 6,
+   "ldur": 4,
+   "str": 11,
+   "subs": 1,
+   "retab": 1,
+   "bl": 1
+  },
+  "strings": [
+   "recount.c",
+   "recount: invalid topography %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165770328,
+  "b": 18446744005165805604,
+  "a_insns": 390,
+  "b_insns": 434,
+  "bound_gain": 8,
+  "added": {
+   "add": 3,
+   "mov": 9,
+   "str": 6,
+   "and": 2,
+   "cbnz": 1,
+   "ldr": 6,
+   "csel": 1,
+   "b": 3,
+   "tst": 3,
+   "cset": 2,
+   "orr": 1,
+   "tbz": 1,
+   "bl": 2,
+   "cbz": 3,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168396964,
+  "b": 18446744005168435712,
+  "a_insns": 27,
+  "b_insns": 59,
+  "bound_gain": 8,
+  "added": {
+   "pacibsp": 1,
+   "stp": 1,
+   "mov": 7,
+   "cbz": 2,
+   "ldr": 3,
+   "add": 5,
+   "cas": 1,
+   "cmp": 3,
+   "b.ne": 1,
+   "b.hs": 1,
+   "csel": 1,
+   "ldaddl": 1,
+   "b.eq": 1,
+   "retab": 1,
+   "bl": 3,
+   "ldapr": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168398896,
+  "b": 18446744005168437772,
+  "a_insns": 160,
+  "b_insns": 183,
+  "bound_gain": 8,
+  "added": {
+   "add": 5,
+   "cbz": 2,
+   "ldr": 1,
+   "mov": 4,
+   "cas": 1,
+   "cmp": 3,
+   "b.ne": 1,
+   "b.hs": 1,
+   "b.eq": 1,
+   "b": 1,
+   "bl": 3,
+   "ldaddl": 1,
+   "retab": 1,
+   "ldapr": 1
+  },
+  "strings": [
+   "CFIL: UDP PER-FLOW NOTIFY_SHUTDOWN"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168425232,
+  "b": 18446744005168465068,
+  "a_insns": 72,
+  "b_insns": 106,
+  "bound_gain": 8,
+  "added": {
+   "add": 5,
+   "ldr": 1,
+   "cbz": 2,
+   "mov": 13,
+   "cas": 1,
+   "cmp": 3,
+   "b.ne": 1,
+   "b.hs": 1,
+   "bl": 3,
+   "ldaddl": 1,
+   "b.eq": 1,
+   "ldapr": 1,
+   "b": 1
+  },
+  "strings": [
+   "CFIL: UDP PER-FLOW IS_CLOSED"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168428044,
+  "b": 18446744005168468016,
+  "a_insns": 97,
+  "b_insns": 120,
+  "bound_gain": 8,
+  "added": {
+   "add": 5,
+   "cbz": 2,
+   "ldr": 1,
+   "mov": 4,
+   "cas": 1,
+   "cmp": 3,
+   "b.ne": 1,
+   "b.hs": 1,
+   "b": 1,
+   "bl": 3,
+   "ldaddl": 1,
+   "b.eq": 1,
+   "retab": 1,
+   "ldapr": 1
+  },
+  "strings": [
+   "cfil_sock_udp_buf_update_per_flow",
+   "%s:%d so %llx outgoing %d\n"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005170251876,
+  "a_insns": 0,
+  "b_insns": 55,
+  "bound_gain": 8,
+  "added": {
+   "pacibsp": 1,
+   "stp": 3,
+   "add": 5,
+   "mrs": 1,
+   "ldr": 11,
+   "str": 3,
+   "adrp": 2,
+   "ldrh": 3,
+   "dmb": 1,
+   "bl": 4,
+   "stlr": 1,
+   "cbz": 3,
+   "subs": 1,
+   "b.ne": 1,
+   "ldrb": 1,
+   "tbnz": 1,
+   "cmp": 1,
+   "b.eq": 1,
+   "mov": 2,
+   "b": 2,
+   "cbnz": 1,
+   "orr": 1,
+   "strh": 1,
+   "ldp": 3,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165154392,
+  "a_insns": 0,
+  "b_insns": 45,
+  "bound_gain": 7,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 5,
+   "cbz": 1,
+   "mrs": 1,
+   "cmp": 2,
+   "b.hi": 1,
+   "mov": 9,
+   "b": 1,
+   "ret": 2,
+   "and": 1,
+   "add": 11,
+   "ldur": 2,
+   "subs": 2,
+   "b.ne": 2,
+   "b.eq": 1,
+   "sub": 1,
+   "umaddl": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165154572,
+  "a_insns": 0,
+  "b_insns": 76,
+  "bound_gain": 7,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 10,
+   "cbz": 1,
+   "stp": 1,
+   "cmp": 2,
+   "b.hi": 1,
+   "mov": 15,
+   "b": 1,
+   "ret": 2,
+   "and": 1,
+   "add": 25,
+   "ldur": 7,
+   "subs": 2,
+   "b.ne": 2,
+   "b.eq": 1,
+   "sub": 1,
+   "umaddl": 1,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165154876,
+  "a_insns": 0,
+  "b_insns": 76,
+  "bound_gain": 7,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 10,
+   "cbz": 1,
+   "stp": 1,
+   "cmp": 2,
+   "b.hs": 1,
+   "mov": 14,
+   "b": 1,
+   "ret": 2,
+   "and": 1,
+   "add": 26,
+   "ldur": 7,
+   "subs": 2,
+   "b.ne": 2,
+   "b.eq": 1,
+   "sub": 1,
+   "umaddl": 1,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165157912,
+  "a_insns": 0,
+  "b_insns": 76,
+  "bound_gain": 7,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 10,
+   "cbz": 1,
+   "stp": 1,
+   "cmp": 2,
+   "b.hi": 1,
+   "mov": 15,
+   "b": 1,
+   "ret": 2,
+   "and": 1,
+   "add": 25,
+   "ldur": 7,
+   "subs": 2,
+   "b.ne": 2,
+   "b.eq": 1,
+   "sub": 1,
+   "umaddl": 1,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166478652,
+  "a_insns": 0,
+  "b_insns": 73,
+  "bound_gain": 7,
+  "added": {
+   "pacibsp": 1,
+   "sub": 2,
+   "stp": 4,
+   "add": 12,
+   "mrs": 2,
+   "tbz": 1,
+   "and": 1,
+   "cmp": 3,
+   "b.eq": 1,
+   "msr": 1,
+   "ldr": 5,
+   "str": 5,
+   "mov": 8,
+   "bl": 5,
+   "adrp": 10,
+   "ldxr": 1,
+   "cbnz": 1,
+   "casa": 1,
+   "b.ne": 1,
+   "cset": 1,
+   "ldp": 3,
+   "autibsp": 1,
+   "b": 2,
+   "wfe": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005164552088,
+  "a_insns": 0,
+  "b_insns": 151,
+  "bound_gain": 6,
+  "added": {
+   "str": 11,
+   "ldp": 31,
+   "sub": 3,
+   "stp": 33,
+   "mrs": 8,
+   "mov": 37,
+   "bl": 3,
+   "cbz": 2,
+   "ldr": 10,
+   "cmp": 2,
+   "b.lt": 1,
+   "b.ge": 1,
+   "msr": 7,
+   "add": 1,
+   "braa": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164565988,
+  "b": 18446744005164599464,
+  "a_insns": 1407,
+  "b_insns": 1403,
+  "bound_gain": 6,
+  "added": {
+   "stp": 6,
+   "add": 7,
+   "adrp": 11,
+   "movk": 2,
+   "str": 3,
+   "cbz": 5,
+   "cmp": 1,
+   "bl": 2,
+   "csel": 1,
+   "autda": 2,
+   "ldp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164617788,
+  "b": 18446744005164651388,
+  "a_insns": 106,
+  "b_insns": 109,
+  "bound_gain": 6,
+  "added": {
+   "add": 2,
+   "ldr": 4,
+   "cbz": 4,
+   "cmp": 1,
+   "b.eq": 1,
+   "movk": 2,
+   "autda": 2
+  },
+  "strings": [
+   "locks_arm.c",
+   "panic: spinlock acquired check done outside of kernel debugger @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165331228,
+  "b": 18446744005165367176,
+  "a_insns": 400,
+  "b_insns": 421,
+  "bound_gain": 6,
+  "added": {
+   "add": 3,
+   "mov": 1,
+   "str": 1,
+   "cbz": 6,
+   "ldr": 5,
+   "b": 2,
+   "ldp": 1,
+   "movk": 3,
+   "autda": 3
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005166110736,
+  "a_insns": 0,
+  "b_insns": 46,
+  "bound_gain": 6,
+  "added": {
+   "bti": 1,
+   "ldr": 7,
+   "adrp": 2,
+   "tbnz": 1,
+   "mov": 4,
+   "movk": 2,
+   "add": 3,
+   "cmp": 3,
+   "csel": 3,
+   "b": 1,
+   "and": 1,
+   "umaddl": 1,
+   "lsr": 4,
+   "sub": 2,
+   "mul": 2,
+   "orr": 2,
+   "ccmp": 2,
+   "str": 4,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166349088,
+  "b": 18446744005166385532,
+  "a_insns": 1230,
+  "b_insns": 1244,
+  "bound_gain": 6,
+  "added": {
+   "stp": 2,
+   "stur": 1,
+   "adrp": 2,
+   "subs": 1,
+   "b.hs": 1,
+   "cmp": 1,
+   "and": 1,
+   "lsr": 1,
+   "movk": 1,
+   "tbnz": 1,
+   "b": 2,
+   "tbz": 1,
+   "b.lo": 1,
+   "ldrh": 1,
+   "orr": 1,
+   "b.ne": 1
+  },
+  "strings": [
+   "pmap_data.h",
+   "pa_get_ptd",
+   "%s: invalid PV head 0x%llx for PA 0x%llx @%s:%d",
+   "pmap.c",
+   "pmap_page_protect_options_with_flush_range",
+   "%s: bad PVE pte_p=%p pmap=%p prot=%d options=%u, pvh=%p, pveh_p=%p, pve_p=%p, pte=0x%llx, va=0x%llx ppnum: 0x%x @%s:%d",
+   "%s: attempt to compress ppnum 0x%x owned by iommu driver %u (token: %#x), pve_p=%p @%s:%d",
+   "sptm.h",
+   "sptm_get_frame_type",
+   "%s: sptm_get_paddr_type returned failure for paddr 0x%llx @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166947760,
+  "b": 18446744005166986372,
+  "a_insns": 1255,
+  "b_insns": 1231,
+  "bound_gain": 6,
+  "added": {
+   "stp": 3,
+   "b.ne": 1,
+   "tbnz": 2,
+   "cbnz": 1,
+   "cmp": 1,
+   "tbz": 1,
+   "cset": 1
+  },
+  "strings": [
+   "vfs_syscalls.c",
+   "EKEEPLOOKING without NAMEI_CONTLOOKUP on either ndp? @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168410168,
+  "b": 18446744005168449320,
+  "a_insns": 143,
+  "b_insns": 161,
+  "bound_gain": 6,
+  "added": {
+   "add": 4,
+   "mov": 2,
+   "adrp": 2,
+   "bl": 1,
+   "ldrsw": 1,
+   "cmp": 3,
+   "b.lo": 1,
+   "str": 1,
+   "b.hs": 1,
+   "b.ne": 1,
+   "b": 1
+  },
+  "strings": [
+   "cfil_info_buffer_threshold_exceeded",
+   "%s:%d CFIL: queue threshold exceeded:mbuf max < count: %d bytes: %d > tail drop count < OUT: %d IN: %d > \n",
+   "CFIL: queue threshold exceeded",
+   "CFIL: UDP PER-FLOW GC NEEDED",
+   "lock_rw_old.c",
+   "lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170023860,
+  "b": 18446744005170065240,
+  "a_insns": 515,
+  "b_insns": 533,
+  "bound_gain": 6,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "b": 2,
+   "str": 2,
+   "adrp": 1,
+   "ldr": 3,
+   "cmp": 1,
+   "and": 2,
+   "orr": 1,
+   "movk": 1,
+   "autda": 1,
+   "tst": 1,
+   "b.ne": 1,
+   "tbz": 1,
+   "b.eq": 1,
+   "ldrh": 1,
+   "ubfx": 1
+  },
+  "strings": [
+   "com.apple.developer.memory.ios13extended_footprint",
+   "com.apple.developer.kernel.increased-debugging-memory-limit",
+   "com.apple.developer.kernel.increased-memory-limit",
+   "com.apple.private.internal-jetsam-range",
+   "task.c",
+   "Task bank init called with non null bank context for task: %p and bank_context: %p @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170641300,
+  "b": 18446744005170683744,
+  "a_insns": 71,
+  "b_insns": 85,
+  "bound_gain": 6,
+  "added": {
+   "sub": 2,
+   "stp": 1,
+   "add": 1,
+   "mov": 1,
+   "cmp": 3,
+   "str": 1,
+   "bl": 1,
+   "ldr": 1,
+   "b.hi": 3,
+   "ldp": 1
+  },
+  "strings": [
+   "IS_P2ALIGNED(cp, sizeof(u_int32_t))",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/kern/uipc_socket2.c"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164800060,
+  "b": 18446744005164833908,
+  "a_insns": 1098,
+  "b_insns": 1110,
+  "bound_gain": 5,
+  "added": {
+   "stp": 1,
+   "add": 3,
+   "ldr": 6,
+   "ldp": 3,
+   "cbz": 5,
+   "movk": 3,
+   "autda": 3
+  },
+  "strings": [
+   "com.apple.private.exclaves.indicator_min_on_time",
+   "com.apple.private.exclaves.kernel-domain",
+   "com.apple.private.exclaves.boot",
+   "com.apple.darwin",
+   "com.apple.kernel"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165118980,
+  "b": 18446744005165152728,
+  "a_insns": 98,
+  "b_insns": 83,
+  "bound_gain": 5,
+  "added": {
+   "adrp": 1,
+   "lsl": 1,
+   "eor": 2,
+   "tst": 2,
+   "b.eq": 3,
+   "movk": 2,
+   "mul": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165155924,
+  "a_insns": 0,
+  "b_insns": 56,
+  "bound_gain": 5,
+  "added": {
+   "pacibsp": 1,
+   "sub": 1,
+   "stp": 7,
+   "add": 13,
+   "mov": 4,
+   "bl": 5,
+   "cbz": 1,
+   "mrs": 1,
+   "movi": 1,
+   "adrp": 1,
+   "ldr": 4,
+   "tst": 2,
+   "b.ne": 1,
+   "ldp": 10,
+   "retab": 1,
+   "b.eq": 1,
+   "movk": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166375972,
+  "b": 18446744005166412940,
+  "a_insns": 1083,
+  "b_insns": 1097,
+  "bound_gain": 5,
+  "added": {
+   "mov": 25,
+   "ldr": 3,
+   "stur": 3,
+   "lsl": 1,
+   "tbz": 2,
+   "cmp": 1,
+   "b.ne": 2,
+   "ldur": 1
+  },
+  "strings": [
+   "pmap.c",
+   "compressed PTE %p 0x%llx has extra bits 0x%llx: corrupted? @%s:%d",
+   "pmap_data.h",
+   "pa_get_ptd",
+   "%s: invalid PV head 0x%llx for PA 0x%llx @%s:%d",
+   "arm_force_fast_fault_with_flush_range",
+   "pte is COMPRESSED: pte_p=%p ppnum=0x%x @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168657900,
+  "b": 18446744005168697896,
+  "a_insns": 264,
+  "b_insns": 265,
+  "bound_gain": 5,
+  "added": {
+   "ldr": 2,
+   "cmp": 1,
+   "b.le": 2,
+   "b.hi": 1,
+   "tbnz": 1,
+   "umaddl": 1
+  },
+  "strings": [
+   "node >= 0 && heap->size > node",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet/ip_dummynet.c",
+   "heap->offset + sizeof(int) <= ent->obj_size",
+   "heap->offset + sizeof(int) <= obj_size",
+   "dummynet: dn_heap_get_node_offset from middle not supported on this heap!!!",
+   "ip_dummynet.c",
+   "dummynet: heap_extract @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005168717440,
+  "a_insns": 0,
+  "b_insns": 40,
+  "bound_gain": 5,
+  "added": {
+   "pacibsp": 1,
+   "stp": 2,
+   "add": 4,
+   "mov": 9,
+   "ldrh": 1,
+   "tbnz": 1,
+   "adrp": 3,
+   "b": 2,
+   "ldr": 1,
+   "cmp": 3,
+   "csel": 3,
+   "lsl": 1,
+   "orr": 1,
+   "bl": 1,
+   "str": 3,
+   "cbz": 1,
+   "ldp": 2,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169989240,
+  "b": 18446744005170030500,
+  "a_insns": 1036,
+  "b_insns": 1067,
+  "bound_gain": 5,
+  "added": {
+   "add": 5,
+   "mov": 7,
+   "adrp": 3,
+   "ldr": 3,
+   "cbz": 3,
+   "b.eq": 1,
+   "bl": 3,
+   "str": 1,
+   "movk": 2,
+   "eor": 1,
+   "tst": 1,
+   "autda": 1
+  },
+  "strings": [
+   "com.apple.pac.shared_region_id",
+   "com.apple.private.no-read-procargs",
+   "executable_path=",
+   "Camera",
+   "mediaserverd",
+   "cameracaptured",
+   "com.apple.private.enable-coredump-on-panic",
+   "%.9s-%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005172991680,
+  "a_insns": 0,
+  "b_insns": 43,
+  "bound_gain": 5,
+  "added": {
+   "pacibsp": 1,
+   "stp": 2,
+   "add": 2,
+   "cbz": 2,
+   "mov": 10,
+   "ldr": 6,
+   "movk": 5,
+   "autda": 2,
+   "blraa": 1,
+   "adrp": 1,
+   "cmp": 1,
+   "b.eq": 1,
+   "cbnz": 1,
+   "b": 1,
+   "ldp": 4,
+   "autibsp": 1,
+   "braa": 1,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164677648,
+  "b": 18446744005164711324,
+  "a_insns": 186,
+  "b_insns": 202,
+  "bound_gain": 4,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "mov": 2,
+   "bl": 3,
+   "cbz": 4,
+   "movk": 1,
+   "autda": 1,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164804656,
+  "b": 18446744005164838552,
+  "a_insns": 90,
+  "b_insns": 93,
+  "bound_gain": 4,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "cset": 1,
+   "b": 1,
+   "tbnz": 2
+  },
+  "strings": [
+   "com.apple.private.exclaves.kernel-domain",
+   "com.apple.private.exclaves.indicator_min_on_time",
+   "com.apple.private.exclaves.conclave-spawn",
+   "com.apple.private.exclaves.boot",
+   "exclaves.c",
+   "bad exclaves privilege (%u) @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165153308,
+  "a_insns": 0,
+  "b_insns": 99,
+  "bound_gain": 4,
+  "added": {
+   "bti": 1,
+   "mrs": 4,
+   "ldr": 22,
+   "isb": 1,
+   "mov": 2,
+   "cmp": 1,
+   "b.ne": 2,
+   "subs": 3,
+   "csel": 2,
+   "add": 24,
+   "str": 10,
+   "adrp": 3,
+   "cbz": 1,
+   "ldur": 4,
+   "ldp": 6,
+   "stur": 5,
+   "sub": 3,
+   "ldrsw": 1,
+   "ldrb": 1,
+   "umaddl": 1,
+   "stp": 1,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165154044,
+  "a_insns": 0,
+  "b_insns": 87,
+  "bound_gain": 4,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 17,
+   "cbz": 1,
+   "mov": 1,
+   "add": 23,
+   "b": 2,
+   "cmp": 1,
+   "b.eq": 1,
+   "ldur": 8,
+   "str": 20,
+   "ldp": 9,
+   "cbnz": 1,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165158216,
+  "a_insns": 0,
+  "b_insns": 31,
+  "bound_gain": 4,
+  "added": {
+   "pacibsp": 1,
+   "stp": 3,
+   "add": 3,
+   "adrp": 1,
+   "ldr": 1,
+   "cbz": 1,
+   "mov": 9,
+   "bl": 3,
+   "cmp": 1,
+   "b.eq": 1,
+   "sub": 1,
+   "subs": 1,
+   "b.ne": 1,
+   "ldp": 3,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165297584,
+  "b": 18446744005165333776,
+  "a_insns": 1448,
+  "b_insns": 1442,
+  "bound_gain": 4,
+  "added": {
+   "cbz": 4,
+   "mov": 4,
+   "adrp": 1,
+   "movk": 1,
+   "autda": 1,
+   "b": 2,
+   "udiv": 4,
+   "msub": 2
+  },
+  "strings": [
+   "%s[%d] task_info: possibly invalid task_info_count %d > TASK_VM_INFO_COUNT=%d on platform %d sdk %d.%d.%d - please use TASK_VM_INFO_COUNT"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165322980,
+  "b": 18446744005165358740,
+  "a_insns": 90,
+  "b_insns": 102,
+  "bound_gain": 4,
+  "added": {
+   "add": 2,
+   "ldr": 4,
+   "b": 2,
+   "movk": 2,
+   "cbz": 4,
+   "autda": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165324132,
+  "b": 18446744005165359940,
+  "a_insns": 44,
+  "b_insns": 58,
+  "bound_gain": 4,
+  "added": {
+   "add": 2,
+   "cbz": 4,
+   "ldr": 4,
+   "movk": 2,
+   "autda": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165574100,
+  "b": 18446744005165609456,
+  "a_insns": 366,
+  "b_insns": 371,
+  "bound_gain": 4,
+  "added": {
+   "stp": 1,
+   "add": 1,
+   "mov": 3,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1,
+   "cbnz": 2,
+   "ldp": 4
+  },
+  "strings": [
+   "corpse for pid %d disabled via SPI\n",
+   "Failed to generate corpse for %s[%d]: \t\t\ttask_create_internal returned %#x\n",
+   "Failed to generate corpse: proc_find returned \t\t\tNULL for task pid %d\n",
+   "Failed to generate corpse for %s[%d]: \t\t\ttask_duplicate_map_and_threads returned %#x\n",
+   "Failed to generate corpse for %s[%d]: \t\t\ttask_collect_crash_info returned %#x\n",
+   "Failed to generate corpse for %s[%d]: \t\t\ttask_start_halt returned %#x\n",
+   "Corpse released, count at %d\n",
+   "corpse.c",
+   "corpse in flight count over-release @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166047580,
+  "b": 18446744005166083704,
+  "a_insns": 324,
+  "b_insns": 340,
+  "bound_gain": 4,
+  "added": {
+   "add": 4,
+   "cbz": 4,
+   "ldr": 8,
+   "movk": 4,
+   "autda": 4
+  },
+  "strings": [
+   "vm_reclaim: failed to initialize deferred reclamation buffer - vm_reclaim is disabled\n",
+   "vm_reclaim: denying request to allocate ringbuffer of size %llu KiB (max %llu KiB)\n",
+   "vm_reclaim: %s [%d] failed to allocate VA for reclaim buffer (%d)\n",
+   "vm_reclaim: tried to overwrite existing reclaim buffer for %s [%d]",
+   "vm_reclaim: indices were not zero-initialized\n",
+   "vm_reclaim: failed to initialize buffer on dying task %s [%d]"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166070800,
+  "b": 18446744005166107008,
+  "a_insns": 264,
+  "b_insns": 210,
+  "bound_gain": 4,
+  "added": {
+   "b.eq": 2,
+   "ldrb": 1,
+   "tbnz": 1,
+   "ldp": 5,
+   "autibsp": 1,
+   "bl": 2,
+   "b.ge": 1
+  },
+  "strings": [
+   "vm_resident.c",
+   "vm_page_check_pageable_safe: trying to add pagefrom a kernel object to pageable queue @%s:%d",
+   "vm_page_check_pageable_safe: trying to add pagefrom compressor object (%p) to pageable queue @%s:%d"
+  ]
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005167067780,
+  "a_insns": 0,
+  "b_insns": 48,
+  "bound_gain": 4,
+  "added": {
+   "pacibsp": 1,
+   "stp": 3,
+   "add": 4,
+   "mov": 11,
+   "mrs": 1,
+   "ldr": 4,
+   "casa": 1,
+   "cmp": 2,
+   "b.ne": 2,
+   "movk": 2,
+   "and": 2,
+   "str": 2,
+   "orr": 1,
+   "casl": 1,
+   "ldp": 6,
+   "retab": 1,
+   "bl": 1,
+   "b": 2,
+   "autibsp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169294932,
+  "b": 18446744005169335800,
+  "a_insns": 496,
+  "b_insns": 518,
+  "bound_gain": 4,
+  "added": {
+   "add": 2,
+   "ldr": 4,
+   "cmp": 2,
+   "b.eq": 1,
+   "adrp": 1,
+   "b": 1,
+   "mov": 5,
+   "bl": 2,
+   "b.ne": 1,
+   "mrs": 1,
+   "casl": 1,
+   "casa": 1
+  },
+  "strings": [
+   "ICMP6 redirect sent from %s rejected; hlim=%d (must be 255)\n",
+   "ICMP6 redirect sent from %s rejected; must be from linklocal\n",
+   "ICMP6 redirect rejected; neither router case nor onlink case: %s\n",
+   "ICMP6 redirect rejected; no route with inet6 gateway found for redirect dst: %s\n",
+   "ICMP6 redirect rejected; no route found for redirect dst: %s\n",
+   "ICMP6 redirect rejected; not equal to gw-for-src=%s (must be same): %s\n",
+   "ICMP6 redirect rejected; redirect dst must be unicast: %s\n",
+   "icmp6_redirect_input: lladdrlen mismatch for %s (if %d, icmp6 packet %d): %s\n",
+   "icmp6_redirect_input: invalid ND option, rejected: %s\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170275576,
+  "b": 18446744005170317964,
+  "a_insns": 77,
+  "b_insns": 87,
+  "bound_gain": 4,
+  "added": {
+   "sub": 1,
+   "add": 1,
+   "ldr": 4,
+   "cbz": 4,
+   "movk": 1,
+   "autda": 2,
+   "b": 2
+  },
+  "strings": [
+   "memorystatus disallowed vm_map_fork %lld  %lld\n",
+   "memorystatus_allowed_vm_map_fork: corpse for pid %d blocked by jetsam).\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170603988,
+  "b": 18446744005170646412,
+  "a_insns": 1170,
+  "b_insns": 1175,
+  "bound_gain": 4,
+  "added": {
+   "ldr": 1,
+   "cmp": 2,
+   "b.eq": 1,
+   "b.ne": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170641584,
+  "b": 18446744005170684084,
+  "a_insns": 80,
+  "b_insns": 90,
+  "bound_gain": 4,
+  "added": {
+   "stp": 2,
+   "cmp": 2,
+   "bl": 1,
+   "b.hi": 2,
+   "sub": 1,
+   "ldp": 2
+  },
+  "strings": [
+   "IS_P2ALIGNED(cp, sizeof(u_int32_t))",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/kern/uipc_socket2.c"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173382372,
+  "b": 18446744005173425404,
+  "a_insns": 102,
+  "b_insns": 135,
+  "bound_gain": 4,
+  "added": {
+   "stp": 2,
+   "add": 4,
+   "adrp": 4,
+   "ldr": 2,
+   "mov": 4,
+   "cmp": 1,
+   "b.eq": 1,
+   "b.ne": 2,
+   "b": 2,
+   "subs": 1,
+   "ldrb": 1,
+   "lsl": 2,
+   "orr": 1,
+   "fmov": 1,
+   "cnt": 1,
+   "addv": 1,
+   "str": 2,
+   "bl": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "recount.c",
+   "recount: cannot map cluster type %d to CPU kind @%s:%d",
+   "recount: invalid topography %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164515636,
+  "b": 18446744005164548404,
+  "a_insns": 34,
+  "b_insns": 48,
+  "bound_gain": 3,
+  "added": {
+   "stp": 1,
+   "mrs": 2,
+   "b": 1,
+   "ldp": 1,
+   "sub": 1,
+   "eor": 1,
+   "tst": 1,
+   "b.eq": 1,
+   "ldr": 1,
+   "cbnz": 1,
+   "adr": 1,
+   "pacia": 1,
+   "bti": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164515772,
+  "b": 18446744005164548596,
+  "a_insns": 34,
+  "b_insns": 48,
+  "bound_gain": 3,
+  "added": {
+   "stp": 1,
+   "mrs": 2,
+   "b": 1,
+   "ldp": 1,
+   "sub": 1,
+   "eor": 1,
+   "tst": 1,
+   "b.eq": 1,
+   "ldr": 1,
+   "cbnz": 1,
+   "adr": 1,
+   "pacia": 1,
+   "bti": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164605024,
+  "b": 18446744005164638552,
+  "a_insns": 103,
+  "b_insns": 111,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "ldr": 3,
+   "cbz": 2,
+   "cbnz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "Importance for ",
+   "pid %d",
+   "linked",
+   " (%d of %d boosts) %s from ",
+   "donated"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164667760,
+  "b": 18446744005164701424,
+  "a_insns": 313,
+  "b_insns": 329,
+  "bound_gain": 3,
+  "added": {
+   "stp": 1,
+   "add": 1,
+   "mov": 3,
+   "ldr": 2,
+   "b": 3,
+   "cbz": 3,
+   "ldp": 3,
+   "bl": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165358084,
+  "b": 18446744005165393416,
+  "a_insns": 153,
+  "b_insns": 189,
+  "bound_gain": 3,
+  "added": {
+   "stp": 4,
+   "add": 5,
+   "adrp": 4,
+   "str": 1,
+   "cbz": 1,
+   "cmp": 1,
+   "mov": 6,
+   "bl": 4,
+   "ldrb": 2,
+   "tbnz": 1,
+   "ubfx": 1,
+   "csel": 1,
+   "ldp": 5
+  },
+  "strings": [
+   "ERROR: [%s:%d] EXC_GUARD AST: type=0x%x flavor=0x%x target=0x%x code=0x%llx subcode=0x%llx\n",
+   "thread.c",
+   "guard_exc_info %llx %llx @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165454212,
+  "b": 18446744005165489696,
+  "a_insns": 266,
+  "b_insns": 277,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "mov": 2,
+   "ldr": 2,
+   "bl": 1,
+   "cbz": 3,
+   "b": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "WI%lld (pid %d)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165498776,
+  "b": 18446744005165534304,
+  "a_insns": 114,
+  "b_insns": 116,
+  "bound_gain": 3,
+  "added": {
+   "ldr": 2,
+   "mrs": 1,
+   "csel": 1,
+   "ccmp": 2,
+   "b.ls": 1
+  },
+  "strings": [
+   "amcc_rorgn_common.c",
+   "overflow in rorgn_contains: %p + %zu @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165661264,
+  "b": 18446744005165696644,
+  "a_insns": 382,
+  "b_insns": 402,
+  "bound_gain": 3,
+  "added": {
+   "stp": 1,
+   "add": 4,
+   "ldr": 2,
+   "adrp": 8,
+   "b": 1,
+   "bl": 2,
+   "ldrb": 3,
+   "tbnz": 3
+  },
+  "strings": [
+   "vm: swapin for segment %d failed with error %d\n",
+   "vm_param.h",
+   "overflow detected @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166045896,
+  "b": 18446744005166081984,
+  "a_insns": 239,
+  "b_insns": 248,
+  "bound_gain": 3,
+  "added": {
+   "add": 3,
+   "ldr": 6,
+   "cbz": 3,
+   "movk": 3,
+   "autda": 3
+  },
+  "strings": [
+   "vm_reclaim: Skipping non fatal guard exception for %s [%d]\n",
+   "vm_reclaim: Unable to deliver guard exception because task [%d] is already dead.\n",
+   "vm_reclaim: Unable to deliver guard exception because proc is gone & pid rolled over.\n",
+   "vm_reclaim: Force-exiting %s [%d]\n",
+   "vm_reclaim: Unable to deliver guard exception to %p: %d\n",
+   "vm_reclaim: Unable to deliver guard exception because task does not have a proc.\n",
+   "vm_reclaim.c",
+   "About to kill %p due to %d with subcode %lld\n @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166127724,
+  "b": 18446744005166163884,
+  "a_insns": 121,
+  "b_insns": 130,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "mov": 2,
+   "ldr": 2,
+   "b": 1,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": [
+   "vm_shared_region.c",
+   "shared_region: sr_cache_header.imagesTextCount >= UINT32_MAX @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166496392,
+  "b": 18446744005166534872,
+  "a_insns": 1345,
+  "b_insns": 1344,
+  "bound_gain": 3,
+  "added": {
+   "add": 20,
+   "adrp": 1,
+   "ldr": 1,
+   "b.eq": 1,
+   "str": 3,
+   "b": 1,
+   "ldrb": 1,
+   "b.hi": 1,
+   "ccmp": 1,
+   "strb": 6
+  },
+  "strings": [
+   "Debugger message: %.1200s\n",
+   "Not set yet",
+   "Device: %s\n",
+   "Hardware Model: %s\n",
+   "ECID: %02X%02X%02X%02X%02X%02X%02X%02X\n",
+   "AppleHWAccess Thread: 0x%llx\n",
+   "write",
+   "read",
+   "AppleHWAccess last access: %s of size %u at address 0x%llx\n",
+   "AppleHWAccess last access: no access data, this is unexpected.\n",
+   "Boot args: %s\n",
+   "Memory ID: 0x%x\n",
+   "OS release type: %.256s\n",
+   "OS version: %.256s\n",
+   "Darwin Kernel Version 25.5.0: Thu Apr 23 20:39:55 PDT 2026; root:xnu-12377.122.4~1/RELEASE_ARM64_T8140",
+   "Kernel version: %.512s\n",
+   "KernelCache UUID: ",
+   "Fileset Kernelcache UUID: ",
+   "%02X",
+   "Kernel UUID: %s\n",
+   "Boot session UUID: %s\n",
+   "Boot session UUID not yet initialized\n",
+   "iBoot version: %.128s\n",
+   "iBoot Stage 2 version: %.128s\n",
+   "secure boot?: %s\n",
+   "roots installed: %lld\n",
+   "%s data: ",
+   "Paniclog version: %d\n",
+   "%cACC%d",
+   "CORE %u [%s] recently retired instr at 0x%016llx\n",
+   "CORE %u [%s] is offline, skipping\n",
+   "TPIDRx_ELy = {1: 0x%016llx  0: 0x%016llx  0ro: 0x%016llx }\n",
+   "CORE %u is the one that panicked. Check the full backtrace for details.\n",
+   "CORE %u: PC=0x%016llx, LR=0x%016llx, FP=0x%016llx\n",
+   "ECC Corrections:%u\n",
+   "thread",
+   " should not have been invoked. @%s:%d",
+   "Total cpu_usage: %d\n",
+   "Thread task pri cpu_usage\n",
+   "%p %s %d %d\n",
+   "task->map",
+   "task->map->pmap",
+   "Panicked task %p: %d threads: ",
+   "Panicked task %p: %lld pages, %d threads: ",
+   "unknown task",
+   "pid %d: %s",
+   "Could not print panicked thread backtrace:frame pointer outside kernel vm.\n",
+   "Panicked thread: %p, backtrace: 0x%llx, tid: %llu\n",
+   "%.14s (%.14s)",
+   "!! debugger synchronization failed, no stackshot !!\n",
+   "!! panicked during stackshot, skipping panic stackshot !!\n",
+   "\n!! Stackshot Failed !!\nkcdata_memory_static_init returned %d",
+   "\n!! Stackshot Failed !! Bytes Traced %d, err %d\n",
+   "\n** Stackshot Incomplete ** Bytes Filled %llu, err %d **\n",
+   "\n** Stackshot Succeeded ** Bytes Traced %d **\n",
+   "\n** Stackshot Succeeded ** Bytes Traced %d (Uncompressed %d) **\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168656732,
+  "b": 18446744005168696724,
+  "a_insns": 292,
+  "b_insns": 293,
+  "bound_gain": 3,
+  "added": {
+   "ldr": 2,
+   "umaddl": 1,
+   "b.le": 2,
+   "tbnz": 1
+  },
+  "strings": [
+   "node >= 0 && heap->size > node",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet/ip_dummynet.c",
+   "heap->offset + sizeof(int) <= ent->obj_size",
+   "key1 < INT_MAX"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168975396,
+  "b": 18446744005169015344,
+  "a_insns": 1392,
+  "b_insns": 1410,
+  "bound_gain": 3,
+  "added": {
+   "add": 2,
+   "adrp": 2,
+   "ldr": 4,
+   "mov": 2,
+   "bl": 2,
+   "tbnz": 1,
+   "b": 1,
+   "cbz": 1,
+   "cbnz": 1,
+   "ldrb": 1,
+   "eor": 1
+  },
+  "strings": [
+   "NECP",
+   "Connection attempt to UDP %s:%d from %s:%d\n",
+   "Stealth Mode connection attempt to UDP %s:%d from %s:%d\n",
+   "LPW UDP magic packet",
+   "LPW UDP unicast",
+   "udp_usrreq.c",
+   "udp_input",
+   "%s: bad so back ptr inp=%p @%s:%d",
+   "m->m_flags & M_PKTHDR",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/kern/uipc_mbuf.c",
+   "udp_lock",
+   "%s: so=%p NO PCB! lr=%p lrh= %s @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168999076,
+  "b": 18446744005169039328,
+  "a_insns": 118,
+  "b_insns": 122,
+  "bound_gain": 3,
+  "added": {
+   "adrp": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "ccmp": 1,
+   "b.ne": 1
+  },
+  "strings": [
+   "PASS",
+   "DROP",
+   "(%u): flow_divert_handle_cfil_verdict received %s verdict for (so %p)\n",
+   "(%u): flow_divert_handle_close_from_cfil()\n",
+   "(%u): flow_divert_handle_pass_from_cfil()\n",
+   "(%u): flow_divert_handle_pass_from_cfil(). nil_pcb, exiting...\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169012164,
+  "b": 18446744005169052432,
+  "a_insns": 376,
+  "b_insns": 325,
+  "bound_gain": 3,
+  "added": {
+   "add": 3,
+   "adrp": 6,
+   "ldrb": 1,
+   "bl": 1,
+   "ldadd": 1,
+   "b.hs": 1,
+   "ccmp": 1,
+   "ldp": 2,
+   "tst": 1
+  },
+  "strings": [
+   "(%u): Failed to create a unique hash\n",
+   "(%u): pcb insert failed: %d\n",
+   "(%u): No valid group is available, cannot init flow divert\n",
+   "(%u): Created\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169656088,
+  "b": 18446744005169697068,
+  "a_insns": 1472,
+  "b_insns": 1490,
+  "bound_gain": 3,
+  "added": {
+   "add": 2,
+   "mov": 2,
+   "adrp": 2,
+   "ldr": 4,
+   "cbz": 1,
+   "bl": 2,
+   "tbnz": 1,
+   "cbnz": 1,
+   "b": 1,
+   "ldrb": 1,
+   "eor": 1
+  },
+  "strings": [
+   "NECP",
+   "Connection attempt to UDP %s:%d from %s:%d\n",
+   "udp6_input",
+   "ip_savecontrol error %d",
+   "sbappendaddr full receive socket buffer",
+   "LPW UDP magic packet",
+   "m->m_flags & M_PKTHDR",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet6/ip6_input.c",
+   "LPW UDP unicast"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170070968,
+  "b": 18446744005170112576,
+  "a_insns": 757,
+  "b_insns": 762,
+  "bound_gain": 3,
+  "added": {
+   "cbz": 1,
+   "ldrh": 1,
+   "b": 1,
+   "mov": 6,
+   "cmp": 1,
+   "tbnz": 1
+  },
+  "strings": [
+   "com.apple.private.verified-jit"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173170084,
+  "b": 18446744005173212464,
+  "a_insns": 172,
+  "b_insns": 180,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173283560,
+  "b": 18446744005173326356,
+  "a_insns": 165,
+  "b_insns": 174,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173284220,
+  "b": 18446744005173327052,
+  "a_insns": 172,
+  "b_insns": 182,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "b": 2,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173286488,
+  "b": 18446744005173329360,
+  "a_insns": 173,
+  "b_insns": 183,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "b": 2,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173287180,
+  "b": 18446744005173330092,
+  "a_insns": 174,
+  "b_insns": 184,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173287876,
+  "b": 18446744005173330828,
+  "a_insns": 186,
+  "b_insns": 196,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173288620,
+  "b": 18446744005173331612,
+  "a_insns": 186,
+  "b_insns": 196,
+  "bound_gain": 3,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cbnz": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164572152,
+  "b": 18446744005164605612,
+  "a_insns": 311,
+  "b_insns": 320,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "bl": 1,
+   "cbz": 2,
+   "b": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164573396,
+  "b": 18446744005164606892,
+  "a_insns": 80,
+  "b_insns": 89,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "bl": 1,
+   "cbz": 2,
+   "b": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164608756,
+  "b": 18446744005164642348,
+  "a_insns": 61,
+  "b_insns": 63,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 1,
+   "cbz": 2,
+   "b": 1,
+   "movk": 1,
+   "autda": 1,
+   "lsr": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164673204,
+  "b": 18446744005164706932,
+  "a_insns": 126,
+  "b_insns": 113,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "cbz": 2,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164719296,
+  "b": 18446744005164753036,
+  "a_insns": 203,
+  "b_insns": 211,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "mov": 1,
+   "cbz": 2,
+   "ldr": 2,
+   "b": 1,
+   "autda": 1,
+   "movk": 1
+  },
+  "strings": [
+   "%d,%llu,%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164742516,
+  "b": 18446744005164776292,
+  "a_insns": 120,
+  "b_insns": 122,
+  "bound_gain": 2,
+  "added": {
+   "cmp": 1,
+   "b.eq": 1,
+   "str": 1,
+   "movi": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164780812,
+  "b": 18446744005164814620,
+  "a_insns": 84,
+  "b_insns": 91,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "movk": 1,
+   "b": 1,
+   "cbz": 2,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165011492,
+  "b": 18446744005165046136,
+  "a_insns": 141,
+  "b_insns": 146,
+  "bound_gain": 2,
+  "added": {
+   "tst": 1,
+   "mov": 1,
+   "and": 2,
+   "cbnz": 1,
+   "csel": 1
+  },
+  "strings": [
+   "com.apple.private.set-exception-port",
+   "com.apple.security.only-one-exception-port"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165012056,
+  "b": 18446744005165046720,
+  "a_insns": 240,
+  "b_insns": 243,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cmp": 1,
+   "cset": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165013664,
+  "b": 18446744005165048340,
+  "a_insns": 238,
+  "b_insns": 244,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cmp": 1,
+   "cset": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165014616,
+  "b": 18446744005165049316,
+  "a_insns": 288,
+  "b_insns": 294,
+  "bound_gain": 2,
+  "added": {
+   "stp": 2,
+   "add": 1,
+   "mov": 6,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cmp": 1,
+   "cset": 1,
+   "ldp": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165015768,
+  "b": 18446744005165050492,
+  "a_insns": 279,
+  "b_insns": 286,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "cmp": 1,
+   "cset": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165157732,
+  "a_insns": 0,
+  "b_insns": 45,
+  "bound_gain": 2,
+  "added": {
+   "bti": 1,
+   "adrp": 1,
+   "ldr": 7,
+   "cbz": 1,
+   "ldp": 5,
+   "add": 12,
+   "ldur": 5,
+   "str": 10,
+   "subs": 1,
+   "b.ne": 1,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165122092,
+  "b": 18446744005165158968,
+  "a_insns": 160,
+  "b_insns": 147,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 1,
+   "cbz": 1,
+   "ldrsw": 1,
+   "cbnz": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165123120,
+  "b": 18446744005165159944,
+  "a_insns": 157,
+  "b_insns": 144,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 1,
+   "cbz": 1,
+   "ldrsw": 1,
+   "cbnz": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165123748,
+  "b": 18446744005165160520,
+  "a_insns": 158,
+  "b_insns": 145,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 1,
+   "cbz": 1,
+   "ldrsw": 1,
+   "cbnz": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165124380,
+  "b": 18446744005165161100,
+  "a_insns": 181,
+  "b_insns": 168,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 1,
+   "cbz": 1,
+   "ldrsw": 1,
+   "cbnz": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165125104,
+  "b": 18446744005165161772,
+  "a_insns": 182,
+  "b_insns": 169,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 1,
+   "cbz": 1,
+   "ldrsw": 1,
+   "cbnz": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165196656,
+  "b": 18446744005165233296,
+  "a_insns": 184,
+  "b_insns": 194,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "mov": 2,
+   "movk": 2,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": [
+   "unknown",
+   "realtime",
+   "fixed",
+   "scheduler: thread %s [%llx] in process %s [%d] triggered fail-safe by spinning for at least %dus at %s priority\n",
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165210708,
+  "b": 18446744005165247388,
+  "a_insns": 154,
+  "b_insns": 158,
+  "bound_gain": 2,
+  "added": {
+   "adrp": 2,
+   "ldr": 1,
+   "b": 1,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165253032,
+  "b": 18446744005165289728,
+  "a_insns": 79,
+  "b_insns": 89,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "mov": 1,
+   "bl": 1,
+   "cbz": 2,
+   "b": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165272184,
+  "b": 18446744005165308812,
+  "a_insns": 872,
+  "b_insns": 884,
+  "bound_gain": 2,
+  "added": {
+   "stp": 2,
+   "add": 5,
+   "mov": 3,
+   "ldr": 3,
+   "adrp": 3,
+   "bl": 1,
+   "cbz": 2,
+   "movk": 2,
+   "autda": 1,
+   "pacda": 1,
+   "ldur": 1
+  },
+  "strings": [
+   "task.c",
+   "created task is not a member of a resource coalition @%s:%d",
+   "coalition.c",
+   "failed to adopt task %p into corpse coalition: %d @%s:%d",
+   "failed to adopt task %p into default coalition: %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165297180,
+  "b": 18446744005165333432,
+  "a_insns": 101,
+  "b_insns": 86,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "str": 5,
+   "cbz": 1,
+   "ldr": 4,
+   "movk": 1,
+   "autda": 1,
+   "bfi": 1,
+   "extr": 1,
+   "ldp": 2,
+   "cbnz": 1,
+   "autibsp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165319384,
+  "b": 18446744005165355084,
+  "a_insns": 64,
+  "b_insns": 67,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "cbz": 2,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "com.apple.private.exclaves.conclave-spawn"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165319768,
+  "b": 18446744005165355480,
+  "a_insns": 66,
+  "b_insns": 70,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "mov": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "com.apple.private.exclaves.conclave-spawn"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165322228,
+  "b": 18446744005165357956,
+  "a_insns": 188,
+  "b_insns": 196,
+  "bound_gain": 2,
+  "added": {
+   "add": 2,
+   "mov": 3,
+   "cbz": 2,
+   "ldr": 1,
+   "movk": 2,
+   "autda": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165324308,
+  "b": 18446744005165360172,
+  "a_insns": 294,
+  "b_insns": 296,
+  "bound_gain": 2,
+  "added": {
+   "mov": 3,
+   "cbz": 2,
+   "ldr": 3,
+   "movk": 1,
+   "autda": 1,
+   "b": 1,
+   "str": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165330284,
+  "b": 18446744005165366200,
+  "a_insns": 128,
+  "b_insns": 136,
+  "bound_gain": 2,
+  "added": {
+   "add": 2,
+   "ldr": 4,
+   "cbz": 2,
+   "movk": 2,
+   "autda": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165401332,
+  "b": 18446744005165436792,
+  "a_insns": 35,
+  "b_insns": 43,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "mov": 1,
+   "cbz": 2,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165515256,
+  "b": 18446744005165550616,
+  "a_insns": 394,
+  "b_insns": 387,
+  "bound_gain": 2,
+  "added": {
+   "mov": 2,
+   "cbz": 1,
+   "cbnz": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165573012,
+  "b": 18446744005165608340,
+  "a_insns": 77,
+  "b_insns": 84,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "b": 1,
+   "movk": 1,
+   "autda": 1,
+   "cbz": 2
+  },
+  "strings": [
+   "Memory pressure corpse purge for pid %d.\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165818372,
+  "b": 18446744005165853728,
+  "a_insns": 443,
+  "b_insns": 455,
+  "bound_gain": 2,
+  "added": {
+   "add": 2,
+   "and": 2,
+   "mov": 1,
+   "orr": 4,
+   "tst": 2,
+   "csel": 2
+  },
+  "strings": [
+   "vm_map.c",
+   "vm_map_copyout: wiring %p @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165831764,
+  "b": 18446744005165867168,
+  "a_insns": 581,
+  "b_insns": 576,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldrh": 1,
+   "b.ne": 1,
+   "cbnz": 1
+  },
+  "strings": [
+   "WindowServer"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166230520,
+  "b": 18446744005166266716,
+  "a_insns": 51,
+  "b_insns": 59,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "mov": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166233080,
+  "b": 18446744005166269316,
+  "a_insns": 81,
+  "b_insns": 88,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "mov": 2,
+   "b": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166240040,
+  "b": 18446744005166276336,
+  "a_insns": 49,
+  "b_insns": 56,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "mov": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166240796,
+  "b": 18446744005166277120,
+  "a_insns": 445,
+  "b_insns": 456,
+  "bound_gain": 2,
+  "added": {
+   "add": 3,
+   "mov": 1,
+   "adrp": 4,
+   "cbz": 2,
+   "b": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166244252,
+  "b": 18446744005166280588,
+  "a_insns": 75,
+  "b_insns": 86,
+  "bound_gain": 2,
+  "added": {
+   "stp": 1,
+   "add": 6,
+   "adrp": 1,
+   "ldr": 2,
+   "b.ne": 1,
+   "movi": 5,
+   "cbz": 1,
+   "ldp": 2,
+   "subs": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166247140,
+  "b": 18446744005166283484,
+  "a_insns": 46,
+  "b_insns": 53,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166252656,
+  "b": 18446744005166289028,
+  "a_insns": 80,
+  "b_insns": 77,
+  "bound_gain": 2,
+  "added": {
+   "mov": 1,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166253060,
+  "b": 18446744005166289420,
+  "a_insns": 83,
+  "b_insns": 81,
+  "bound_gain": 2,
+  "added": {
+   "mov": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166257820,
+  "b": 18446744005166294172,
+  "a_insns": 44,
+  "b_insns": 51,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "movk": 1,
+   "autda": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166483596,
+  "b": 18446744005166522060,
+  "a_insns": 821,
+  "b_insns": 825,
+  "bound_gain": 2,
+  "added": {
+   "mov": 1,
+   "cmp": 1,
+   "b": 1,
+   "b.eq": 1
+  },
+  "strings": [
+   "cpus",
+   "cpumask",
+   "/cpus",
+   "state",
+   "running",
+   "die-id",
+   "l2-cache-size",
+   "l2-cache-id",
+   "l3-cache-size",
+   "l3-cache-id",
+   "cpu-uttdbg-reg",
+   "cpu-impl-reg",
+   "coresight-reg",
+   "cluster-type",
+   "cluster-power-down",
+   "acc-impl-reg",
+   "cpm-impl-reg",
+   "die-cluster-id",
+   "cluster-core-id",
+   "name",
+   "arm-io",
+   "chip-revision",
+   "enable_skstb",
+   "enable_skstsct",
+   "cluster_power",
+   "machine_routines.c",
+   "unable to retrieve state for cpu @%s:%d",
+   "Wrong property size for %s @%s:%d",
+   "CPU property '%s' has bad size %u @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166507180,
+  "b": 18446744005166545660,
+  "a_insns": 76,
+  "b_insns": 82,
+  "bound_gain": 2,
+  "added": {
+   "mov": 1,
+   "ldr": 2,
+   "cbz": 2,
+   "bl": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166512616,
+  "b": 18446744005166551132,
+  "a_insns": 57,
+  "b_insns": 70,
+  "bound_gain": 2,
+  "added": {
+   "stp": 2,
+   "cbz": 2,
+   "mov": 4,
+   "ldr": 2,
+   "bl": 2,
+   "b": 1,
+   "autda": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "pcb.c",
+   "stack handoff with PAN disabled @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005167077284,
+  "b": 18446744005167116008,
+  "a_insns": 213,
+  "b_insns": 207,
+  "bound_gain": 2,
+  "added": {
+   "cbz": 1,
+   "and": 2,
+   "ccmp": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168462384,
+  "b": 18446744005168502408,
+  "a_insns": 180,
+  "b_insns": 170,
+  "bound_gain": 2,
+  "added": {
+   "stp": 1,
+   "cmp": 1,
+   "b.hs": 1,
+   "ldp": 1
+  },
+  "strings": [
+   "fq_if_purge_flow",
+   "pkt.pktsched_ptype == QP_INVALID",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/pktsched/pktsched_fq_codel.c",
+   "(fq->fq_flags & (FQF_NEW_FLOW | FQF_OLD_FLOW | FQF_EMPTY_FLOW))"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168656276,
+  "b": 18446744005168696296,
+  "a_insns": 114,
+  "b_insns": 107,
+  "bound_gain": 2,
+  "added": {
+   "mov": 1,
+   "b": 2,
+   "ldrsw": 3,
+   "smull": 1,
+   "b.le": 1,
+   "cbnz": 1,
+   "sdiv": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168735588,
+  "b": 18446744005168775512,
+  "a_insns": 25,
+  "b_insns": 31,
+  "bound_gain": 2,
+  "added": {
+   "mov": 2,
+   "ldr": 2,
+   "cbz": 2,
+   "b": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169390524,
+  "b": 18446744005169431476,
+  "a_insns": 305,
+  "b_insns": 311,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "mov": 5,
+   "cmp": 1,
+   "b.hi": 1
+  },
+  "strings": [
+   "NULL != mptr",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet6/ip6_output.c"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169401888,
+  "b": 18446744005169442864,
+  "a_insns": 80,
+  "b_insns": 81,
+  "bound_gain": 2,
+  "added": {
+   "tst": 1,
+   "b.eq": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169812148,
+  "b": 18446744005169853424,
+  "a_insns": 123,
+  "b_insns": 122,
+  "bound_gain": 2,
+  "added": {
+   "mov": 1,
+   "ldr": 1,
+   "b": 2,
+   "sub": 1,
+   "b.le": 1,
+   "b.hi": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170053940,
+  "b": 18446744005170095416,
+  "a_insns": 69,
+  "b_insns": 89,
+  "bound_gain": 2,
+  "added": {
+   "stp": 3,
+   "add": 5,
+   "mov": 1,
+   "adrp": 4,
+   "stur": 1,
+   "ldrb": 2,
+   "bl": 2,
+   "tbnz": 1,
+   "cmp": 1,
+   "csel": 1,
+   "ldur": 1
+  },
+  "strings": [
+   "ERROR: [%s:%d] FATAL exception: type=0x%x reason=0x%x code=0x%llx subcode=0x%llx\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170064972,
+  "b": 18446744005170106528,
+  "a_insns": 613,
+  "b_insns": 620,
+  "bound_gain": 2,
+  "added": {
+   "stp": 2,
+   "add": 2,
+   "mov": 3,
+   "str": 1,
+   "adrp": 1,
+   "ldr": 1,
+   "bl": 2,
+   "tbz": 1,
+   "cbz": 1
+  },
+  "strings": [
+   "kern_fork.c",
+   "Unable to allocate a new pid @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171530480,
+  "b": 18446744005171572652,
+  "a_insns": 104,
+  "b_insns": 101,
+  "bound_gain": 2,
+  "added": {
+   "add": 1,
+   "ldaddl": 1,
+   "ccmp": 1,
+   "b.eq": 1
+  },
+  "strings": [
+   "old != 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h",
+   "pp_buflet_metadata_dtor",
+   "SK[%u]: %-30s pp %p buf %p usecnt %u\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173382780,
+  "b": 18446744005173425944,
+  "a_insns": 254,
+  "b_insns": 254,
+  "bound_gain": 2,
+  "added": {
+   "add": 2,
+   "adrp": 1,
+   "b.ne": 1,
+   "cmp": 1
+  },
+  "strings": [
+   "sched_pri_decay_limit",
+   "kern.sched_pri_decay_limit",
+   "sched_debug",
+   "edge",
+   "direct_handoff"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164544288,
+  "b": 18446744005164577760,
+  "a_insns": 290,
+  "b_insns": 290,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "csel": 1,
+   "tst": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164556432,
+  "b": 18446744005164589904,
+  "a_insns": 112,
+  "b_insns": 113,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "csel": 1,
+   "tst": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164607996,
+  "b": 18446744005164641556,
+  "a_insns": 54,
+  "b_insns": 58,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164608212,
+  "b": 18446744005164641788,
+  "a_insns": 80,
+  "b_insns": 84,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164626540,
+  "b": 18446744005164660152,
+  "a_insns": 76,
+  "b_insns": 87,
+  "bound_gain": 1,
+  "added": {
+   "stp": 3,
+   "add": 1,
+   "cbz": 1,
+   "str": 4,
+   "ldr": 6,
+   "movk": 1,
+   "autda": 1,
+   "lsr": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164655588,
+  "b": 18446744005164689244,
+  "a_insns": 406,
+  "b_insns": 408,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "cbz": 1
+  },
+  "strings": [
+   "unknown (alloc failed)",
+   "0x%lx\n",
+   "0x%llx",
+   "ipc_policy.c",
+   "Programming error: enum case not handled. @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164744648,
+  "b": 18446744005164778432,
+  "a_insns": 256,
+  "b_insns": 260,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "bl": 1,
+   "ldr": 1,
+   "cbz": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d",
+   "ast.c",
+   "rwlock_count is %d for thread %p, possibly it still holds a rwlock @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164746444,
+  "b": 18446744005164780244,
+  "a_insns": 132,
+  "b_insns": 136,
+  "bound_gain": 1,
+  "added": {
+   "sub": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": [
+   "backtrace.c",
+   "backtrace: unknown packing format %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164779764,
+  "b": 18446744005164813556,
+  "a_insns": 262,
+  "b_insns": 266,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 1,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164798120,
+  "b": 18446744005164831956,
+  "a_insns": 133,
+  "b_insns": 136,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "bl": 1,
+   "cbz": 1
+  },
+  "strings": [
+   "maybe_unrecoverable_exception_triage",
+   "%s: process %s[%d] hit an unrecoverable exception\n",
+   "exception.c",
+   "DEBUG4K thread %p task %p map %p exception %d codes 0x%llx 0x%llx @%s:%d",
+   "pac_exception_triage",
+   "%s: process %s[%d] hit a pac violation\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164970904,
+  "b": 18446744005165005536,
+  "a_insns": 178,
+  "b_insns": 181,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164996224,
+  "b": 18446744005165030868,
+  "a_insns": 215,
+  "b_insns": 214,
+  "bound_gain": 1,
+  "added": {
+   "stp": 1,
+   "ldr": 1,
+   "cbnz": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005164997168,
+  "b": 18446744005165031808,
+  "a_insns": 300,
+  "b_insns": 301,
+  "bound_gain": 1,
+  "added": {
+   "ldr": 1,
+   "cbnz": 1,
+   "movi": 1,
+   "str": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165104852,
+  "b": 18446744005165139560,
+  "a_insns": 185,
+  "b_insns": 178,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "bl": 1,
+   "ldrb": 1,
+   "ldp": 2,
+   "tbnz": 1,
+   "retab": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165126124,
+  "b": 18446744005165162740,
+  "a_insns": 78,
+  "b_insns": 84,
+  "bound_gain": 1,
+  "added": {
+   "add": 2,
+   "adrp": 1,
+   "csel": 1,
+   "cbz": 1,
+   "mov": 3
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165177704,
+  "b": 18446744005165214368,
+  "a_insns": 691,
+  "b_insns": 685,
+  "bound_gain": 1,
+  "added": {
+   "mov": 2,
+   "cbz": 1,
+   "bl": 2,
+   "movi": 1
+  },
+  "strings": [
+   "sched_prim.c",
+   "Non-monotonic time: dispatch at 0x%llx, runnable at 0x%llx @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165261488,
+  "b": 18446744005165298224,
+  "a_insns": 71,
+  "b_insns": 77,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "b": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165264936,
+  "b": 18446744005165301536,
+  "a_insns": 68,
+  "b_insns": 72,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165280916,
+  "b": 18446744005165317304,
+  "a_insns": 391,
+  "b_insns": 402,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "mov": 2,
+   "ldr": 1,
+   "b": 1,
+   "adrp": 1,
+   "str": 1,
+   "bl": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "task.c",
+   "task_deallocate(%p): volatile_objects=%d nonvolatile_objects=%d owned=%d\n @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165283148,
+  "b": 18446744005165319580,
+  "a_insns": 124,
+  "b_insns": 97,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165289352,
+  "b": 18446744005165325676,
+  "a_insns": 211,
+  "b_insns": 215,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165290196,
+  "b": 18446744005165326536,
+  "a_insns": 252,
+  "b_insns": 230,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "insert",
+  "a": null,
+  "b": 18446744005165339764,
+  "a_insns": 0,
+  "b_insns": 21,
+  "bound_gain": 1,
+  "added": {
+   "bti": 1,
+   "ldr": 7,
+   "cbz": 1,
+   "add": 1,
+   "movk": 1,
+   "autda": 1,
+   "stp": 2,
+   "lsr": 2,
+   "str": 4,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165311636,
+  "b": 18446744005165347552,
+  "a_insns": 49,
+  "b_insns": 23,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165315492,
+  "b": 18446744005165351304,
+  "a_insns": 65,
+  "b_insns": 37,
+  "bound_gain": 1,
+  "added": {
+   "bti": 1,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1,
+   "ret": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165325672,
+  "b": 18446744005165361544,
+  "a_insns": 526,
+  "b_insns": 531,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "b": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "task_policy.c",
+   "Attempting to set task policy on kernel_task @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165328108,
+  "b": 18446744005165364000,
+  "a_insns": 314,
+  "b_insns": 320,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "mov": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165339264,
+  "b": 18446744005165375300,
+  "a_insns": 155,
+  "b_insns": 156,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "<unknown>"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165342028,
+  "b": 18446744005165378076,
+  "a_insns": 283,
+  "b_insns": 287,
+  "bound_gain": 1,
+  "added": {
+   "stp": 1,
+   "add": 1,
+   "mov": 2,
+   "ldr": 1,
+   "cbz": 1,
+   "bl": 1,
+   "b": 1
+  },
+  "strings": [
+   "thread.c",
+   "thread_deallocate: thread not properly terminated @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165369476,
+  "b": 18446744005165404976,
+  "a_insns": 309,
+  "b_insns": 299,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "add": 1,
+   "ldr": 5,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "com.apple.private.thread-set-state"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165409432,
+  "b": 18446744005165444888,
+  "a_insns": 342,
+  "b_insns": 349,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "mov": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165669364,
+  "b": 18446744005165704824,
+  "a_insns": 703,
+  "b_insns": 694,
+  "bound_gain": 1,
+  "added": {
+   "b.hi": 1
+  },
+  "strings": [
+   "vm_compressor.c",
+   "c_decompress_page: c_segno %d >= c_segments_available %d, slot_ptr(%p), slot_data(%x) @%s:%d",
+   "c_decompress_page: c_segno %d is free, slot_ptr(%p), slot_data(%x) @%s:%d",
+   "c_decompress_page: c_indx %d >= c_nextslot %d, c_seg(%p), slot_ptr(%p), slot_data(%x) @%s:%d",
+   "c_decompress_page: c_size == 0, c_seg(%p), slot_ptr(%p), slot_data(%x) @%s:%d",
+   "vm_param.h",
+   "overflow detected @%s:%d",
+   "C_KDP passed to decompress page from outside of debugger context @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165682932,
+  "b": 18446744005165718356,
+  "a_insns": 75,
+  "b_insns": 76,
+  "bound_gain": 1,
+  "added": {
+   "cmp": 1,
+   "cset": 1
+  },
+  "strings": [
+   "vm_compressor_pager.c",
+   "vm_compressor_pager_state_clr",
+   "%s: offset 0x%llx overflow @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165711108,
+  "b": 18446744005165746536,
+  "a_insns": 1018,
+  "b_insns": 984,
+  "bound_gain": 1,
+  "added": {
+   "b": 1,
+   "tbnz": 1
+  },
+  "strings": [
+   "vm_object_internal.h",
+   "vm_object_paging_begin(%p): overflow\n @%s:%d",
+   "memory_object.c",
+   "vm_object_update: unexpected error 0x%x from vm_fault_page()\n @%s:%d",
+   "vm_object_paging_end(%p): underflow\n @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165736184,
+  "b": 18446744005165771536,
+  "a_insns": 921,
+  "b_insns": 902,
+  "bound_gain": 1,
+  "added": {
+   "tst": 1,
+   "and": 1,
+   "str": 1,
+   "cinc": 1
+  },
+  "strings": [
+   "vm_fault.c",
+   "vm_fault_enter_prepare",
+   "%s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x !cs_bypass @%s:%d",
+   "%s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x @%s:%d",
+   "<nil>",
+   "/.../"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165797152,
+  "b": 18446744005165832532,
+  "a_insns": 1173,
+  "b_insns": 1167,
+  "bound_gain": 1,
+  "added": {
+   "tbz": 1
+  },
+  "strings": [
+   "vm_map.c",
+   "Constant submap being entered was not properly setup. @%s:%d",
+   "entries modified while locked @%s:%d",
+   "Transparent submaps should be permanent. @%s:%d",
+   "couldn't remove what we just made in %p @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005165880032,
+  "b": 18446744005165915380,
+  "a_insns": 50,
+  "b_insns": 45,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "mov": 2
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166052608,
+  "b": 18446744005166088796,
+  "a_insns": 238,
+  "b_insns": 243,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": [
+   "vm_reclaim.c",
+   "Unexpected value for VM pressure level %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166230776,
+  "b": 18446744005166267004,
+  "a_insns": 34,
+  "b_insns": 36,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "cbz": 1,
+   "ldr": 2,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166233404,
+  "b": 18446744005166269668,
+  "a_insns": 61,
+  "b_insns": 65,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166236608,
+  "b": 18446744005166272888,
+  "a_insns": 417,
+  "b_insns": 421,
+  "bound_gain": 1,
+  "added": {
+   "sub": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166303352,
+  "b": 18446744005166339704,
+  "a_insns": 599,
+  "b_insns": 592,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "mov": 1,
+   "bl": 1
+  },
+  "strings": [
+   "machine_routines_common.c",
+   "ml_set_interrupts_enabled_with_debug",
+   "%s: debug exceptions enabled in kernel mode @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166480684,
+  "b": 18446744005166519132,
+  "a_insns": 14,
+  "b_insns": 18,
+  "bound_gain": 1,
+  "added": {
+   "sub": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166536212,
+  "b": 18446744005166574780,
+  "a_insns": 232,
+  "b_insns": 235,
+  "bound_gain": 1,
+  "added": {
+   "mov": 2,
+   "cbz": 1,
+   "b": 1,
+   "movk": 1,
+   "autda": 1,
+   "ldrb": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166627356,
+  "b": 18446744005166665936,
+  "a_insns": 537,
+  "b_insns": 535,
+  "bound_gain": 1,
+  "added": {
+   "ldr": 1,
+   "b": 1,
+   "b.hi": 1
+  },
+  "strings": [
+   "(LLC correctable overflow) ",
+   "(LLC uncorrectable overflow) ",
+   "peh.c",
+   "double-bit cache ECC",
+   "Unhandled recoverable LLC %s error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way=%#llx syndrome=%#llx cmd=%#llx(%s) %serr_sts: (%s) @%s:%d",
+   "way predictor",
+   "LLC %s multi-hit error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way_mask=%#llx %serr_sts: (%s) @%s:%d",
+   "LLC dup tag multi-hit error by CPU %#llx: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way_mask=%#llx %serr_sts: (%s) @%s:%d",
+   " (Slave error)",
+   "snoop from AF missed in LLC tags",
+   "L2 RAM addr out of range",
+   "LLC %s error: FAR=%#lx %serr_sts: (%s) @%s:%d",
+   "single-bit ECC counter overflow",
+   "LLC %s error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way=%#llx syndrome=%#llx %serr_sts: (%s) @%s:%d",
+   "LLC %s error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way=0x%llx syndrome=%#llx cmd=%#llx(%s) %serr_sts: (%s) @%s:%d",
+   " (Unavailable)",
+   "<< UNKNOWN OR INVALID CORE TYPE >>",
+   "Unhandled %s error %serr_sts: (%s) @%s:%d",
+   "Uncontained LLC AMX %s error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way=%#llx syndrome=%#llx cmd=%#llx(%s) %serr_sts: (%s) @%s:%d",
+   " (Normal completion)",
+   " (Bus error)",
+   " (UNKNOWN)",
+   " (Decode error)",
+   " (AMX Uncorrectable)",
+   " (Recoverable Uncorrectable)",
+   " (Non-recoverable Uncorrectable)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166629504,
+  "b": 18446744005166668076,
+  "a_insns": 109,
+  "b_insns": 107,
+  "bound_gain": 1,
+  "added": {
+   "ldr": 1,
+   "b.hi": 1,
+   "b": 1
+  },
+  "strings": [
+   "<< UNKNOWN OR INVALID CORE TYPE >>",
+   "(LLC correctable overflow) ",
+   "(LLC uncorrectable overflow) ",
+   "peh.c",
+   "%s error (%s) %son %s: FAR=%#lx %s_ERR_STS=%#llx %serr_sts: (%s) @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005166882276,
+  "b": 18446744005166920856,
+  "a_insns": 1381,
+  "b_insns": 1389,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "movk": 1,
+   "and": 3,
+   "orr": 1,
+   "tst": 1,
+   "csel": 1
+  },
+  "strings": [
+   "webdav",
+   "vfs_syscalls.c",
+   "mount_common(): mount of %s filesystem failed with %d, but vnode list is not empty. @%s:%d",
+   "Volume mounted on a device with invalid major number. @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005167165280,
+  "b": 18446744005167203980,
+  "a_insns": 339,
+  "b_insns": 352,
+  "bound_gain": 1,
+  "added": {
+   "stp": 1,
+   "add": 3,
+   "adrp": 3,
+   "ldr": 1,
+   "cbz": 1,
+   "mov": 2,
+   "b": 1,
+   "bl": 1
+  },
+  "strings": [
+   "bpf_setup",
+   "%s: uuids not found error %d",
+   "%s: processes not matching error %d",
+   "%s: d_to is closing error %d",
+   "%s: d_from is closing error %d",
+   "%s: d_from buffers not allocated error %d",
+   "%s: bufsizes not matching error %d",
+   "%s: bpf_setif() failed error %d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005167295924,
+  "b": 18446744005167334676,
+  "a_insns": 2436,
+  "b_insns": 2438,
+  "bound_gain": 1,
+  "added": {
+   "b.eq": 1,
+   "ldrb": 1,
+   "strh": 1
+  },
+  "strings": [
+   "SIOCSIFESTTHROUGHPUT %s%s up: %u, down: %u",
+   "com.apple.private.network.wake_pkt.control",
+   "ifioctl_ifreq",
+   "%s: %s SIOCSIFMEDIA ignore IFM_OTHER",
+   "com.apple.private.network.management.control",
+   "ifioctl_req: cmd SIOCSIFMANAGEMENT on %s not allowed for %s:%u\n",
+   "ifioctl_req: SIOCSATTACHPROTONULL ifnet_attach_protocol(%s) failed, %d",
+   "SIOCSIFNOTRAFFICSHAPING %s %d",
+   "ifioctl_req: cmd SIOCSIFMANAGEMENT 0 not allowed on %s with subfamily management",
+   " changed",
+   "SIOCSIFRADIODETAILS %s%s technology: %u, channel: %u",
+   "ifioctl_req: SIOCSATTACHPROTONULL ifnet_detach_protocol(%s) failed, %d",
+   "so->so_proto != NULL",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/if.c",
+   "if.c",
+   "if_clone_create",
+   "%s: interface name too long @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005167338800,
+  "b": 18446744005167377560,
+  "a_insns": 1508,
+  "b_insns": 1519,
+  "bound_gain": 1,
+  "added": {
+   "add": 3,
+   "ldr": 1,
+   "adrp": 1,
+   "str": 2,
+   "cbz": 1,
+   "bl": 3
+  },
+  "strings": [
+   "ifnet_ioref_wait",
+   "if_flt_monitor",
+   "ifnet_poll_thread_exit",
+   "ifnet_start_thread_exit",
+   "%s detached",
+   "TAILQ_FIRST(&ifnet_detaching_head) != NULL",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/dlil.c",
+   "ifnet_detaching_cnt != 0 || ifp == NULL",
+   "dlil.c",
+   "ifnet_detach_final",
+   "%s: flags mismatch (detaching not set) ifp=%p @%s:%d",
+   "ifp->if_suspend == 0",
+   "LIST_EMPTY(&ifp->if_netns_tokens)",
+   "ifp->if_detaching_link.tqe_next == NULL",
+   "ifp->if_link.tqe_prev == NULL",
+   "ifp->if_link.tqe_next == NULL",
+   "ifp->if_ordered_link.tqe_next == NULL",
+   "ifp->if_detaching_link.tqe_prev == NULL",
+   "ifindex2ifnet[ifp->if_index] == NULL",
+   "ifp->if_ordered_link.tqe_prev == NULL",
+   "TAILQ_EMPTY(&ifp->if_addrhead)",
+   "ifp->if_delegated.ifp == NULL",
+   "ifp->if_desc.ifd_maxlen == IF_DESCSIZE",
+   "ifp->if_delegated.type == 0",
+   "ifp->if_desc.ifd_desc != NULL",
+   "ifp->if_delegated.family == 0",
+   "ifp->if_delegated.expensive == 0",
+   "ifp->if_delegated.subfamily == 0",
+   "ifp->if_na == NULL",
+   "ifp->if_delegated.ultra_constrained == 0",
+   "ifp->if_na_ops == NULL",
+   "ifp->if_delegated.constrained == 0",
+   "ifp->if_flt_waiters == 0",
+   "TAILQ_EMPTY(&ifp->if_flt_head)",
+   "ifp->if_flt_non_os_count == 0",
+   "ifp->if_flt_busy == 0",
+   "ifp->if_flt_no_tso_count == 0",
+   "!thread_call_isactive(ifp->if_dt_tcall)",
+   "ifp->if_dt_tcall != NULL",
+   "ifnet_addrs[ifp->if_index - 1] == ifa",
+   "!(ifp->if_eflags & IFEF_SKYWALK_NATIVE)",
+   "inp != dlil_main_input_thread",
+   "ifp->if_poll_thread == THREAD_NULL",
+   "ifp->if_eflags & IFEF_RXPOLL",
+   "ifp->if_xflags & IFXF_LEGACY"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168017684,
+  "b": 18446744005168056360,
+  "a_insns": 1617,
+  "b_insns": 1622,
+  "bound_gain": 1,
+  "added": {
+   "add": 2,
+   "ldr": 2,
+   "bl": 2,
+   "b.ne": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168408252,
+  "b": 18446744005168447388,
+  "a_insns": 479,
+  "b_insns": 483,
+  "bound_gain": 1,
+  "added": {
+   "str": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": [
+   "cfil_dispatch_closed_event",
+   "%s:%d so %llx kcunit %d\n",
+   "cfil_dispatch_closed_event_sign",
+   "%s:%d CFIL: Failed to sign closed msg <sockID %llu <%llx>>\n",
+   "CFIL: SENDING CLOSED UP",
+   "%s:%d ctl_enqueuedata() failed: %d\n",
+   "lock_rw_old.c",
+   "lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d",
+   "lck_rw_unlock_exclusive(): lock %p held in mode: %d @%s:%d"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168652008,
+  "b": 18446744005168692032,
+  "a_insns": 1067,
+  "b_insns": 1066,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "smull": 1,
+   "ldrsw": 3,
+   "sdiv": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168658956,
+  "b": 18446744005168698956,
+  "a_insns": 300,
+  "b_insns": 301,
+  "bound_gain": 1,
+  "added": {
+   "mov": 1,
+   "ldrsw": 1,
+   "cbz": 1,
+   "b": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005168662492,
+  "b": 18446744005168702496,
+  "a_insns": 2622,
+  "b_insns": 2602,
+  "bound_gain": 1,
+  "added": {
+   "tbnz": 1,
+   "ldrsw": 5,
+   "lsr": 2,
+   "smull": 1,
+   "movk": 2,
+   "smulh": 1
+  },
+  "strings": [
+   "dn_copy_set_32",
+   "ip_dn_debug %s:%d : Asked to copy set_32: available=%ld, required=%lu\n",
+   "ip_dn_debug %s:%d : Advancing bp_inner old=0x%llx new=0x%llx end=0x%llx available=%lu\n",
+   "dummynet_get",
+   "ip_dn_debug %s:%d : advancing bp: old=0x%llx new=0x%llx end=0x%llx\n",
+   "Stoping flow set copy after %d elements to avoid overflow; mem: available=%lu, required=%lu",
+   "ip_dn_debug %s:%d : Overflow detected old=0x%llx end=0x%llx\n",
+   "cp_pipe_to_64_user",
+   "ip_dn_debug %s:%d : Would overflow: available=%ld\n",
+   "ip_dn_debug %s:%d : Insufficient space to copy: available=%ld, required=%lu\n",
+   "ip_dn_debug %s:%d : Overflow detected old=0x%llx end=0x%llx available=%lu required=%lu\n",
+   "DUMMYNET_PIPE_CONFIG",
+   "dummynet_event_enqueue_nwk_wq_entry",
+   "%s: eventhandler enqueuing event of type=dummynet_event event_code=%s"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005169033888,
+  "b": 18446744005169074944,
+  "a_insns": 173,
+  "b_insns": 126,
+  "bound_gain": 1,
+  "added": {
+   "ldrb": 1,
+   "tst": 1
+  },
+  "strings": [
+   "(%u): Group for control unit %u does not exist\n",
+   "(%u): Moving from %u to %u\n",
+   "(%u): Next control unit is the same as the current control unit, disabling flow divert\n",
+   "(%u): No more valid control units, disabling flow divert\n",
+   "(%u): Failed to send the connect packet to %u, disabling flow divert\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170089532,
+  "b": 18446744005170131160,
+  "a_insns": 59,
+  "b_insns": 61,
+  "bound_gain": 1,
+  "added": {
+   "cmp": 1,
+   "cset": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005170131040,
+  "b": 18446744005170173120,
+  "a_insns": 83,
+  "b_insns": 87,
+  "bound_gain": 1,
+  "added": {
+   "add": 1,
+   "ldr": 2,
+   "cbz": 1,
+   "movk": 1,
+   "autda": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171365880,
+  "b": 18446744005171408184,
+  "a_insns": 92,
+  "b_insns": 78,
+  "bound_gain": 1,
+  "added": {
+   "b": 1,
+   "bl": 1,
+   "b.hs": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171515880,
+  "b": 18446744005171558128,
+  "a_insns": 289,
+  "b_insns": 283,
+  "bound_gain": 1,
+  "added": {
+   "b.ne": 1,
+   "ldadd": 1,
+   "cmn": 1
+  },
+  "strings": [
+   "new != 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h",
+   "251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h",
+   "bsd/skywalk/mem/skmem_cache_var.h",
+   "p1->pkt_bufs_cnt == 1",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/packet/packet_kern.c"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171529800,
+  "b": 18446744005171571996,
+  "a_insns": 86,
+  "b_insns": 80,
+  "bound_gain": 1,
+  "added": {
+   "ldadd": 1,
+   "cmn": 1,
+   "b.eq": 1
+  },
+  "strings": [
+   "new != 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171531368,
+  "b": 18446744005171573528,
+  "a_insns": 592,
+  "b_insns": 582,
+  "bound_gain": 1,
+  "added": {
+   "add": 3,
+   "ldrh": 1,
+   "ldadd": 1,
+   "cmn": 1,
+   "b.lo": 1,
+   "ldaddl": 1,
+   "ldar": 2
+  },
+  "strings": [
+   "new != 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h",
+   "pp_metadata_construct",
+   "SK[%u]: %-30s pp %p pkt %p bufcnt %d buf %p\n",
+   "old != 0",
+   "SK[%u]: %-30s failed to get buflet, pp %p\n",
+   "pp_free_buflet_common",
+   "SK[%u]: %-30s pp %p buf %p usecnt %u\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005171533736,
+  "b": 18446744005171575856,
+  "a_insns": 299,
+  "b_insns": 295,
+  "bound_gain": 1,
+  "added": {
+   "add": 3,
+   "ldrh": 1,
+   "ldaddl": 1,
+   "ldar": 2,
+   "ccmp": 1
+  },
+  "strings": [
+   "old != 0",
+   "/Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h",
+   "pp_free_buflet_common",
+   "SK[%u]: %-30s pp %p buf %p usecnt %u\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005172006336,
+  "b": 18446744005172048408,
+  "a_insns": 14,
+  "b_insns": 18,
+  "bound_gain": 1,
+  "added": {
+   "sub": 1,
+   "ldr": 1,
+   "cmp": 1,
+   "csel": 1
+  },
+  "strings": []
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005172840948,
+  "b": 18446744005172883020,
+  "a_insns": 39,
+  "b_insns": 50,
+  "bound_gain": 1,
+  "added": {
+   "cbz": 1,
+   "mov": 7,
+   "bl": 3
+  },
+  "strings": [
+   "DK: %s-0x%qx::kill(%s)\n"
+  ]
+ },
+ {
+  "kind": "replace",
+  "a": 18446744005173397528,
+  "b": 18446744005173440688,
+  "a_insns": 64,
+  "b_insns": 85,
+  "bound_gain": 1,
+  "added": {
+   "stp": 6,
+   "add": 2,
+   "mov": 2,
+   "mrs": 1,
+   "ldr": 4,
+   "adrp": 4,
+   "ldp": 1,
+   "cbnz": 1,
+   "bl": 1,
+   "b": 1
+  },
+  "strings": [
+   "zalloc.c",
+   "zalloc_ro_mut failed: source (%p, phys %p) not from RO zone map (%p - %p), current stack (%p - %p) or const memory (phys %p - %p) @%s:%d",
+   "zalloc_ro_mut failed: source (%p) not from same zone as dst (%p) (expected: %s, actual: %s @%s:%d",
+   "zalloc_ro_mut failed: source (%p, phys %p) not from RO zone map (%p - %p), current stack (%p - %p), redzone (%p - %p) or const memory (phys %p - %p) @%s:%d"
+  ]
+ }
+]

@@ -49,6 +49,11 @@ OLD_NO_WRITE = {"str", "strb", "strh", "stp", "stur", "sturb", "sturh", "stlr",
 COMPARE = {"cmp", "cmn", "tst", "ccmp", "ccmn"}
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def old_first_is_src(m):
     return m in OLD_NO_WRITE
 
@@ -67,6 +72,8 @@ def regnum(ins, op):
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else KERNEL
+    if kcimage is not None:
+        kcimage.guard(path)
     data = open(path, "rb").read()
 
     old_drop = new_drop = recovered = 0

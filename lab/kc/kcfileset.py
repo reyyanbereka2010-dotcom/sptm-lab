@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Minimal fileset-aware Mach-O reader for the decompressed kernelcache.
 
+[INPUT]: a decompressed fileset kernelcache path or its bytes; no device access.
+[OUTPUT]: fileset_entries(data); the Kext VA<->offset map; load_kernel(path)
+           -> (data, {name: Kext}).
+[POS]: the fileset/segment access layer every other lab/kc tool builds on.
+       load_kernel is the single path-aware entry to the kext map, so it now
+       prints the image identity once and refuses a `$KC_EXPECT` mismatch via
+       kcimage.guard_once; every consumer of the kext map is therefore guarded.
+
 Why this exists. Both kernel-24A446.decompressed and kernel-24B119.decompressed
 are kext COLLECTIONS (LC_FILESET_ENTRY), not a single Mach-O image. Every kext
 carries its own LC_SEGMENT_64/LC_SECTION_64 layout with its own vmaddr. An
@@ -109,7 +117,26 @@ class Kext:
         return self.data[o:o + n]
 
 
+def _guard(path):
+    """Print the image identity once and refuse a `$KC_EXPECT` mismatch.
+
+    The import is deferred so a bare copy of this file still runs and so
+    kcimage's own top-level `import kcfileset` does not cycle.
+    """
+    try:
+        import kcimage
+    except ImportError:
+        return
+    try:
+        kcimage.guard_once(path)
+    except SystemExit:
+        raise
+    except Exception:
+        pass
+
+
 def load_kernel(path):
+    _guard(path)
     data = open(path, "rb").read()
     kexts = [Kext(data, fo, vm, nm) for fo, vm, nm in fileset_entries(data)]
     return data, {k.name: k for k in kexts}

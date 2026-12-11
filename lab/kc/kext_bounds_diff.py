@@ -30,6 +30,11 @@ B_PATH = "kernel-24B119.decompressed"
 GUARD = re.compile(r"\b(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz|tbz|tbnz)\b")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def load(path):
     return open(path, "rb").read()
 
@@ -83,6 +88,8 @@ def main(argv=None):
     ap.add_argument("--show", type=int, default=3,
                     help="dump this many changed functions' added insns")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
 
     dA = load(A_PATH)
     dB = load(B_PATH)

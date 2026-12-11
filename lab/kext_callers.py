@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Find every caller of a VA in a decompressed kernelcache.
 
+[INPUT]: consumes a decompressed fileset kernelcache and its per-section
+         file-offset/VA regions; decodes arm64 `b`/`bl` words and chained
+         pointer words without device access.
+[OUTPUT]: exports `kext_regions`, `va_of`, `pointer_refs`, `build_scan`, and
+          the CLI caller/reference report.
+[POS]: host-side reachability support for stripped kexts; direct branches and
+      data-table references are reported separately, never treated as proof
+      that a function is app-reachable.
+
 Why this exists. The kexts in this kernelcache are STRIPPED (the IOSurface
 fileset entry reports nsyms 0), so there is no symbol path from a patched
 function to the user-facing operation that reaches it. The way through is
@@ -34,10 +43,20 @@ B_OPC = 0x14000000       # b  (tail / sibling calls — LLVM emits these for
                          #     same-object calls it can prove are tail calls,
                          #     so scanning only `bl` misses callers)
 B_MASK = 0xFC000000
+EXECUTABLE_SECTIONS = frozenset({
+    "__auth_stubs",
+    "__auth_stubs_helper",
+    "__stubs",
+    "__stub_helper",
+})
 
 
 def build_scan(data):
-    """Return (index, base) where index maps target_va -> [caller_va, ...]."""
+    """Return the legacy flat-file target -> caller branch index.
+
+    Callers that need kernel VAs must use `kext_regions`/`va_of`; the CLI does
+    that section-aware mapping before it compares a branch target.
+    """
     n = len(data) // 4
     words = struct.unpack_from(f"<{n}I", data, 0)
     index = {}
@@ -99,6 +118,36 @@ def va_of(regions, fo):
         if f0 <= fo < f1:
             return va + (fo - f0), kn, sn
     return None, None, None
+
+
+def is_executable_section(section_name):
+    """Return whether a section contains instructions, not table data."""
+    return ((section_name or "").endswith("__text")
+            or section_name in EXECUTABLE_SECTIONS)
+
+
+def pointer_refs(data, regions, target, base):
+    """Return chained-pointer references to *target* in mapped data sections.
+
+    `__auth_stubs` and sibling stub sections are executable even though their
+    names do not end in `__text`. Scanning their instruction bytes as qwords
+    can manufacture a table reference, which is a false app-reachability edge.
+    """
+    want = (target - base) & 0xFFFFFFFF
+    hits = []
+    for region_f0, region_f1, va, kn, sn in regions:
+        if is_executable_section(sn):
+            continue
+        f0 = max(0, region_f0)
+        f1 = min(len(data), region_f1)
+        if f1 - f0 < 8:
+            continue
+        for fo in range(f0, f1 - 7, 8):
+            word = u64(data, fo)
+            if (word & 0xFFFFFFFF) != want:
+                continue
+            hits.append((fo, va + (fo - region_f0), kn, sn, word >> 32))
+    return hits
 
 
 def function_start(data, regions, fo, limit=0x8000):
@@ -165,20 +214,9 @@ def main(argv=None):
         print(f"      function   {fs}{mark}")
 
     if args.refs:
-        import numpy as np
         print(f"\npointer references to 0x{target:x} (chained-fixup decode, "
               f"base {args.base:#x}):")
-        want = np.uint64((target - args.base) & 0xFFFFFFFF)
-        mask = np.uint64(0xFFFFFFFF)
-        hits = []
-        for f0, f1, va, kn, sn in regions:
-            if sn.endswith("__text") or f1 - f0 < 8:
-                continue
-            cnt = (f1 - f0) // 8
-            w = np.frombuffer(data, dtype="<u8", offset=f0, count=cnt)
-            m = np.nonzero((w & mask) == want)[0]
-            for i in m.tolist():
-                hits.append((f0 + i * 8, va + i * 8, kn, sn, int(w[i]) >> 32))
+        hits = pointer_refs(data, regions, target, args.base)
         print(f"  {len(hits)} reference(s)")
         for fo, rva, kn, sn, hi in hits[:args.max]:
             print(f"  {kn}  {sn}")

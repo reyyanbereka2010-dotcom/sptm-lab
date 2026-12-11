@@ -1,5 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-jrace — §4B/§4E JPEG campaign (iterations 6, rounds 2, mode unmap)
-  preflight failed: Fault(reason: "JPEG session start refused (s8 0xe00002bc kIOReturnError (delegate NULL / ent-gate bit clear)) — stage C\'s entitlement patch has not landed, so [uc+0x108] is 0")
-  → JPEG session blocked (ent gate). Needs kernel write + stage C patch
-    (not available from app alone — docs/OPERATIONAL_TRUTH.md). No campaign run.

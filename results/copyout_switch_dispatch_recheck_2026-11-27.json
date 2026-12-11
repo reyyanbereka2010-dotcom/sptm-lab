@@ -1,0 +1,614 @@
+{
+  "artifacts": [
+    {
+      "build": "24A446",
+      "candidate_count": 0,
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "copyout_site": "0xfffffff00a7551b0",
+      "destination_provenance": "x1 = [x19 + 8]; not adjudicated here",
+      "function_start": "0xfffffff00a754e5c",
+      "jump_table": {
+        "address": "0xfffffff00a7551e8",
+        "entry_count": 16,
+        "signed_words": [
+          "0xc",
+          "0x190",
+          "0xf8",
+          "0x140",
+          "0x88",
+          "0x1b4",
+          "0x20c",
+          "0x16c",
+          "0x254",
+          "0xd4",
+          "0x230",
+          "0x60",
+          "0xac",
+          "0x1d8",
+          "0x3c",
+          "0x11c"
+        ],
+        "targets": [
+          {
+            "active_block_count": 5,
+            "augmented_active_block_count": 5,
+            "control_flow": "direct-branch-reachable",
+            "index": 0,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754efc"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 1,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a755080"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 2,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754fe8"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 3,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a755030"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 4,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754f78"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 5,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7550a4"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 6,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7550fc"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 7,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a75505c"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 8,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a755144"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 9,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754fc4"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 10,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a755120"
+          },
+          {
+            "active_block_count": 8,
+            "augmented_active_block_count": 8,
+            "control_flow": "direct-branch-reachable",
+            "index": 11,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754f50"
+          },
+          {
+            "active_block_count": 8,
+            "augmented_active_block_count": 8,
+            "control_flow": "direct-branch-reachable",
+            "index": 12,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754f9c"
+          },
+          {
+            "active_block_count": 6,
+            "augmented_active_block_count": 6,
+            "control_flow": "direct-branch-reachable",
+            "index": 13,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7550c8"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 14,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a754f2c"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 15,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a75500c"
+          }
+        ]
+      },
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "length": 12,
+      "row_verdict": "OPEN_BROADER_R_W_SCOPE",
+      "runtime_dispatch": {
+        "handler_instruction_boundaries_verified": true,
+        "indirect_transfer_family": "arm64_cfg.is_indirect_branch",
+        "indirect_transfers_after_dispatch": [],
+        "initializer_dominates_source_and_call": true,
+        "selector_bound_verified": true,
+        "selector_source": "ldr w16, [sp, #4]",
+        "selector_upper_bound": 15,
+        "stack_changes_after_initializer_before_source": [],
+        "switch_edges_added_to_augmented_cfg": 16,
+        "table_address_reconstructed": "0xfffffff00a7551e8",
+        "table_address_verified": true
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "selected_instructions": {
+        "copyout": {
+          "address": "0xfffffff00a7551b0",
+          "mnemonic": "bl",
+          "op_str": "#0xfffffff00a3ada3c"
+        },
+        "final_destination": {
+          "address": "0xfffffff00a7551a4",
+          "mnemonic": "ldr",
+          "op_str": "x1, [x19, #8]"
+        },
+        "final_guard_compare": {
+          "address": "0xfffffff00a75519c",
+          "mnemonic": "cmp",
+          "op_str": "w8, #1"
+        },
+        "final_guard_load": {
+          "address": "0xfffffff00a755198",
+          "mnemonic": "ldr",
+          "op_str": "w8, [x19]"
+        },
+        "final_length": {
+          "address": "0xfffffff00a7551ac",
+          "mnemonic": "mov",
+          "op_str": "w2, #0xc"
+        },
+        "final_source": {
+          "address": "0xfffffff00a7551a8",
+          "mnemonic": "mov",
+          "op_str": "x0, sp"
+        },
+        "initializer_full": {
+          "address": "0xfffffff00a754e80",
+          "mnemonic": "str",
+          "op_str": "wzr, [sp, #8]"
+        },
+        "initializer_tail": {
+          "address": "0xfffffff00a754e84",
+          "mnemonic": "str",
+          "op_str": "xzr, [sp]"
+        },
+        "selector_compare": {
+          "address": "0xfffffff00a754ed4",
+          "mnemonic": "cmp",
+          "op_str": "w16, #0xf"
+        },
+        "selector_compare64": {
+          "address": "0xfffffff00a754edc",
+          "mnemonic": "cmp",
+          "op_str": "x16, #0xf"
+        },
+        "selector_csel": {
+          "address": "0xfffffff00a754ee0",
+          "mnemonic": "csel",
+          "op_str": "x16, x16, xzr, ls"
+        },
+        "selector_guard": {
+          "address": "0xfffffff00a754ed8",
+          "mnemonic": "b.hi",
+          "op_str": "#0xfffffff00a7551e0"
+        },
+        "selector_load": {
+          "address": "0xfffffff00a754ed0",
+          "mnemonic": "ldr",
+          "op_str": "w16, [sp, #4]"
+        },
+        "switch_anchor": {
+          "address": "0xfffffff00a754ef0",
+          "mnemonic": "adr",
+          "op_str": "x17, #0xfffffff00a754ef0"
+        },
+        "switch_branch": {
+          "address": "0xfffffff00a754ef8",
+          "mnemonic": "br",
+          "op_str": "x16"
+        },
+        "table_add": {
+          "address": "0xfffffff00a754ee8",
+          "mnemonic": "add",
+          "op_str": "x17, x17, #0x1e8"
+        },
+        "table_adrp": {
+          "address": "0xfffffff00a754ee4",
+          "mnemonic": "adrp",
+          "op_str": "x17, #0xfffffff00a755000"
+        },
+        "table_load": {
+          "address": "0xfffffff00a754eec",
+          "mnemonic": "ldrsw",
+          "op_str": "x16, [x17, x16, lsl #2]"
+        }
+      },
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+      "source_range": "[sp, sp+0xc)"
+    },
+    {
+      "build": "24B156",
+      "candidate_count": 0,
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "copyout_site": "0xfffffff00a798800",
+      "destination_provenance": "x1 = [x19 + 8]; not adjudicated here",
+      "function_start": "0xfffffff00a7984ac",
+      "jump_table": {
+        "address": "0xfffffff00a798838",
+        "entry_count": 16,
+        "signed_words": [
+          "0xc",
+          "0x190",
+          "0xf8",
+          "0x140",
+          "0x88",
+          "0x1b4",
+          "0x20c",
+          "0x16c",
+          "0x254",
+          "0xd4",
+          "0x230",
+          "0x60",
+          "0xac",
+          "0x1d8",
+          "0x3c",
+          "0x11c"
+        ],
+        "targets": [
+          {
+            "active_block_count": 5,
+            "augmented_active_block_count": 5,
+            "control_flow": "direct-branch-reachable",
+            "index": 0,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a79854c"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 1,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7986d0"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 2,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798638"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 3,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798680"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 4,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7985c8"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 5,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7986f4"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 6,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a79874c"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 7,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7986ac"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 8,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798794"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 9,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798614"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 10,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798770"
+          },
+          {
+            "active_block_count": 8,
+            "augmented_active_block_count": 8,
+            "control_flow": "direct-branch-reachable",
+            "index": 11,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7985a0"
+          },
+          {
+            "active_block_count": 8,
+            "augmented_active_block_count": 8,
+            "control_flow": "direct-branch-reachable",
+            "index": 12,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a7985ec"
+          },
+          {
+            "active_block_count": 6,
+            "augmented_active_block_count": 6,
+            "control_flow": "direct-branch-reachable",
+            "index": 13,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a798718"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 14,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a79857c"
+          },
+          {
+            "active_block_count": 4,
+            "augmented_active_block_count": 4,
+            "control_flow": "direct-branch-reachable",
+            "index": 15,
+            "indirect_transfers": [],
+            "initializer_dominates_handler": true,
+            "instruction_boundary": true,
+            "target": "0xfffffff00a79865c"
+          }
+        ]
+      },
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "length": 12,
+      "row_verdict": "OPEN_BROADER_R_W_SCOPE",
+      "runtime_dispatch": {
+        "handler_instruction_boundaries_verified": true,
+        "indirect_transfer_family": "arm64_cfg.is_indirect_branch",
+        "indirect_transfers_after_dispatch": [],
+        "initializer_dominates_source_and_call": true,
+        "selector_bound_verified": true,
+        "selector_source": "ldr w16, [sp, #4]",
+        "selector_upper_bound": 15,
+        "stack_changes_after_initializer_before_source": [],
+        "switch_edges_added_to_augmented_cfg": 16,
+        "table_address_reconstructed": "0xfffffff00a798838",
+        "table_address_verified": true
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "selected_instructions": {
+        "copyout": {
+          "address": "0xfffffff00a798800",
+          "mnemonic": "bl",
+          "op_str": "#0xfffffff00a3ee690"
+        },
+        "final_destination": {
+          "address": "0xfffffff00a7987f4",
+          "mnemonic": "ldr",
+          "op_str": "x1, [x19, #8]"
+        },
+        "final_guard_compare": {
+          "address": "0xfffffff00a7987ec",
+          "mnemonic": "cmp",
+          "op_str": "w8, #1"
+        },
+        "final_guard_load": {
+          "address": "0xfffffff00a7987e8",
+          "mnemonic": "ldr",
+          "op_str": "w8, [x19]"
+        },
+        "final_length": {
+          "address": "0xfffffff00a7987fc",
+          "mnemonic": "mov",
+          "op_str": "w2, #0xc"
+        },
+        "final_source": {
+          "address": "0xfffffff00a7987f8",
+          "mnemonic": "mov",
+          "op_str": "x0, sp"
+        },
+        "initializer_full": {
+          "address": "0xfffffff00a7984d0",
+          "mnemonic": "str",
+          "op_str": "wzr, [sp, #8]"
+        },
+        "initializer_tail": {
+          "address": "0xfffffff00a7984d4",
+          "mnemonic": "str",
+          "op_str": "xzr, [sp]"
+        },
+        "selector_compare": {
+          "address": "0xfffffff00a798524",
+          "mnemonic": "cmp",
+          "op_str": "w16, #0xf"
+        },
+        "selector_compare64": {
+          "address": "0xfffffff00a79852c",
+          "mnemonic": "cmp",
+          "op_str": "x16, #0xf"
+        },
+        "selector_csel": {
+          "address": "0xfffffff00a798530",
+          "mnemonic": "csel",
+          "op_str": "x16, x16, xzr, ls"
+        },
+        "selector_guard": {
+          "address": "0xfffffff00a798528",
+          "mnemonic": "b.hi",
+          "op_str": "#0xfffffff00a798830"
+        },
+        "selector_load": {
+          "address": "0xfffffff00a798520",
+          "mnemonic": "ldr",
+          "op_str": "w16, [sp, #4]"
+        },
+        "switch_anchor": {
+          "address": "0xfffffff00a798540",
+          "mnemonic": "adr",
+          "op_str": "x17, #0xfffffff00a798540"
+        },
+        "switch_branch": {
+          "address": "0xfffffff00a798548",
+          "mnemonic": "br",
+          "op_str": "x16"
+        },
+        "table_add": {
+          "address": "0xfffffff00a798538",
+          "mnemonic": "add",
+          "op_str": "x17, x17, #0x838"
+        },
+        "table_adrp": {
+          "address": "0xfffffff00a798534",
+          "mnemonic": "adrp",
+          "op_str": "x17, #0xfffffff00a798000"
+        },
+        "table_load": {
+          "address": "0xfffffff00a79853c",
+          "mnemonic": "ldrsw",
+          "op_str": "x16, [x17, x16, lsl #2]"
+        }
+      },
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4",
+      "source_range": "[sp, sp+0xc)"
+    }
+  ],
+  "device_operation": "none",
+  "mode": "host-only",
+  "schema_version": "copyout-switch-dispatch-recheck-v1",
+  "tool": "/path/to/sptm-lab/kern rw/copyout_switch_dispatch_recheck.py"
+}

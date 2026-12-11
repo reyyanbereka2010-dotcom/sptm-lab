@@ -1,0 +1,31 @@
+image	string	state	va	function_start	function
+/tmp/jscMac26B131/JavaScriptCore	&arg >= &inst.args()[0]	present	0x1a2908f54	0x1a1759104,0x1a175b408	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc,__ZN3WTF22ScopedLambdaRefFunctorIFvRN3JSC2B33Air3ArgENS4_4RoleENS2_4BankENS1_5WidthEEZNS3_12_GLOBAL__N_19Validater3runEvEUlS5_S6_S7_S8_E_E12implFunctionEPvS5_S6_S7_S8_
+/tmp/jscMac26B131/JavaScriptCore	&arg <= &inst.args().back()	present	0x1a2908f6c	0x1a1759104,0x1a175b408	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc,__ZN3WTF22ScopedLambdaRefFunctorIFvRN3JSC2B33Air3ArgENS4_4RoleENS2_4BankENS1_5WidthEEZNS3_12_GLOBAL__N_19Validater3runEvEUlS5_S6_S7_S8_E_E12implFunctionEPvS5_S6_S7_S8_
+/tmp/jscMac26B131/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) >= 2	present	0x1a2908df3	0x1a1759104	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jscMac26B131/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) <= 8	present	0x1a2908dbe	0x1a1759104	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jscMac26B131/JavaScriptCore	inst.args()[2].isImm()	present	0x1a2908e28	0x1a1759104	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jscMac26B131/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 64	present	0x1a2908e3f	0x1a1759104	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jscMac26B131/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 32	present	0x1a2908e6c	0x1a1759104	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jscMac26B131/JavaScriptCore	node->tupleOffset() + node->tupleSize() <= m_graph.m_tupleData.size()	present	0x1a29432f6	0x1a26f3308	__ZN3JSC3DFG12_GLOBAL__N_18Validate8validateEv
+/tmp/jscMac26B131/JavaScriptCore	!tupleOwners[node->tupleOffset() + j]	present	0x1a294333c	0x1a26f3308	__ZN3JSC3DFG12_GLOBAL__N_18Validate8validateEv
+/tmp/jscMac26B131/JavaScriptCore	bool WTF::Vector<JSC::DFG::Graph::TupleData>::growImpl(size_t) [T = JSC::DFG::Graph::TupleData, inlineCapacity = 0, OverflowHandler = WTF::CrashOnOverflow, minCapacity = 16, Malloc = WTF::FastMalloc]	present	0x1a291d723	0x1a19626b8	__ZN3JSC3DFG5Graph18allocateTupleSlotsEPNS0_4NodeEPKS2_
+/tmp/jsc24A446/JavaScriptCore	&arg >= &inst.args()[0]	absent			
+/tmp/jsc24A446/JavaScriptCore	&arg <= &inst.args().back()	absent			
+/tmp/jsc24A446/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) >= 2	absent			
+/tmp/jsc24A446/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) <= 8	absent			
+/tmp/jsc24A446/JavaScriptCore	inst.args()[2].isImm()	absent			
+/tmp/jsc24A446/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 64	absent			
+/tmp/jsc24A446/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 32	absent			
+/tmp/jsc24A446/JavaScriptCore	node->tupleOffset() + node->tupleSize() <= m_graph.m_tupleData.size()	absent			
+/tmp/jsc24A446/JavaScriptCore	!tupleOwners[node->tupleOffset() + j]	absent			
+/tmp/jsc24A446/JavaScriptCore	bool WTF::Vector<JSC::DFG::Graph::TupleData>::growImpl(size_t) [T = JSC::DFG::Graph::TupleData, inlineCapacity = 0, OverflowHandler = WTF::CrashOnOverflow, minCapacity = 16, Malloc = WTF::FastMalloc]	absent			
+/tmp/jsc24B156/JavaScriptCore	&arg >= &inst.args()[0]	present	0x19cacd685	0x19ba46968,0x19ba48c6c	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc,__ZN3WTF22ScopedLambdaRefFunctorIFvRN3JSC2B33Air3ArgENS4_4RoleENS2_4BankENS1_5WidthEEZNS3_12_GLOBAL__N_19Validater3runEvEUlS5_S6_S7_S8_E_E12implFunctionEPvS5_S6_S7_S8_
+/tmp/jsc24B156/JavaScriptCore	&arg <= &inst.args().back()	present	0x19cacd69d	0x19ba46968,0x19ba48c6c	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc,__ZN3WTF22ScopedLambdaRefFunctorIFvRN3JSC2B33Air3ArgENS4_4RoleENS2_4BankENS1_5WidthEEZNS3_12_GLOBAL__N_19Validater3runEvEUlS5_S6_S7_S8_E_E12implFunctionEPvS5_S6_S7_S8_
+/tmp/jsc24B156/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) >= 2	present	0x19cacd524	0x19ba46968	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jsc24B156/JavaScriptCore	elementByteSize(inst.args()[0].simdInfo().lane) <= 8	present	0x19cacd4ef	0x19ba46968	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jsc24B156/JavaScriptCore	inst.args()[2].isImm()	present	0x19cacd559	0x19ba46968	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jsc24B156/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 64	present	0x19cacd570	0x19ba46968	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jsc24B156/JavaScriptCore	inst.args()[2].asTrustedImm32().m_value < 32	present	0x19cacd59d	0x19ba46968	__ZN3JSC2B33Air8validateERNS1_4CodeEPKc
+/tmp/jsc24B156/JavaScriptCore	node->tupleOffset() + node->tupleSize() <= m_graph.m_tupleData.size()	present	0x19cb05650	0x19c8c4328	__ZN3JSC3DFG12_GLOBAL__N_18Validate8validateEv
+/tmp/jsc24B156/JavaScriptCore	!tupleOwners[node->tupleOffset() + j]	present	0x19cb05696	0x19c8c4328	__ZN3JSC3DFG12_GLOBAL__N_18Validate8validateEv
+/tmp/jsc24B156/JavaScriptCore	bool WTF::Vector<JSC::DFG::Graph::TupleData>::growImpl(size_t) [T = JSC::DFG::Graph::TupleData, inlineCapacity = 0, OverflowHandler = WTF::CrashOnOverflow, minCapacity = 16, Malloc = WTF::FastMalloc]	present	0x19cae1648	0x19bb6d5dc	__ZN3JSC3DFG5Graph18allocateTupleSlotsEPNS0_4NodeEPKS2_

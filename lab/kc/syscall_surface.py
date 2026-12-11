@@ -51,6 +51,11 @@ BSD_TABLE = 0xfffffff007c252d0
 MACH_TABLE = 0xfffffff007bf4018
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 class MachO:
     """Top-level container of the (kext-collection) decompressed kernel."""
 
@@ -89,6 +94,8 @@ def fixup(w):
 
 
 def parse_bsd(path=A_PATH):
+    if kcimage is not None:
+        kcimage.guard(path)
     m = MachO(path)
     _, _, starts = funcstarts.decode(m.data, "com.apple.kernel")
     sset = set(starts)
@@ -107,6 +114,8 @@ def parse_bsd(path=A_PATH):
 
 
 def parse_mach(path=A_PATH):
+    if kcimage is not None:
+        kcimage.guard(path)
     m = MachO(path)
     _, _, starts = funcstarts.decode(m.data, "com.apple.kernel")
     sset = set(starts)

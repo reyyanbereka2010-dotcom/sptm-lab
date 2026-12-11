@@ -1,0 +1,348 @@
+{
+  "image": "/path/to/sptm-lab/.analysis/glyph_host/CoreGraphics",
+  "text": {
+    "vmaddr": "0x181eda000",
+    "size": "0x7bc000"
+  },
+  "verdict": "PATCHED",
+  "pairs": [],
+  "alloca_gates": [
+    "0x181f315cc",
+    "0x181f316a0",
+    "0x181f8c7e4",
+    "0x182296574",
+    "0x1822965e4"
+  ],
+  "frames": [
+    {
+      "function_start": "0x181f31264",
+      "gate": "0x181f315cc",
+      "frame_size": "0x60",
+      "locals_size": "0xd0",
+      "alloca": {
+        "addr": "0x181f315fc",
+        "source_reg": "x24"
+      },
+      "saves": [
+        {
+          "offset_from_buffer_end": "0xd0",
+          "regs": [
+            "x28",
+            "x27"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xe0",
+          "regs": [
+            "x26",
+            "x25"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xf0",
+          "regs": [
+            "x24",
+            "x23"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x100",
+          "regs": [
+            "x22",
+            "x21"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x110",
+          "regs": [
+            "x20",
+            "x19"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x120",
+          "regs": [
+            "x29",
+            "x30"
+          ],
+          "pac_signed": true,
+          "note": "return address (PAC) \u2014 corruption faults at retab"
+        }
+      ]
+    },
+    {
+      "function_start": "0x181f31264",
+      "gate": "0x181f316a0",
+      "frame_size": "0x60",
+      "locals_size": "0xd0",
+      "alloca": {
+        "addr": "0x181f315fc",
+        "source_reg": "x24"
+      },
+      "saves": [
+        {
+          "offset_from_buffer_end": "0xd0",
+          "regs": [
+            "x28",
+            "x27"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xe0",
+          "regs": [
+            "x26",
+            "x25"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xf0",
+          "regs": [
+            "x24",
+            "x23"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x100",
+          "regs": [
+            "x22",
+            "x21"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x110",
+          "regs": [
+            "x20",
+            "x19"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x120",
+          "regs": [
+            "x29",
+            "x30"
+          ],
+          "pac_signed": true,
+          "note": "return address (PAC) \u2014 corruption faults at retab"
+        }
+      ]
+    },
+    {
+      "function_start": "0x181f8c594",
+      "gate": "0x181f8c7e4",
+      "frame_size": "0x60",
+      "locals_size": "0x90",
+      "alloca": {
+        "addr": "0x181f8c814",
+        "source_reg": "x25"
+      },
+      "saves": [
+        {
+          "offset_from_buffer_end": "0x90",
+          "regs": [
+            "x28",
+            "x27"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xa0",
+          "regs": [
+            "x26",
+            "x25"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xb0",
+          "regs": [
+            "x24",
+            "x23"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xc0",
+          "regs": [
+            "x22",
+            "x21"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xd0",
+          "regs": [
+            "x20",
+            "x19"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xe0",
+          "regs": [
+            "x29",
+            "x30"
+          ],
+          "pac_signed": true,
+          "note": "return address (PAC) \u2014 corruption faults at retab"
+        }
+      ]
+    },
+    {
+      "function_start": "0x1822964bc",
+      "gate": "0x182296574",
+      "frame_size": "0x60",
+      "locals_size": "0x60",
+      "alloca": {
+        "addr": "0x1822965a4",
+        "source_reg": "x24"
+      },
+      "saves": [
+        {
+          "offset_from_buffer_end": "0x60",
+          "regs": [
+            "x28",
+            "x27"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x70",
+          "regs": [
+            "x26",
+            "x25"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x80",
+          "regs": [
+            "x24",
+            "x23"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x90",
+          "regs": [
+            "x22",
+            "x21"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xa0",
+          "regs": [
+            "x20",
+            "x19"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xb0",
+          "regs": [
+            "x29",
+            "x30"
+          ],
+          "pac_signed": true,
+          "note": "return address (PAC) \u2014 corruption faults at retab"
+        }
+      ]
+    },
+    {
+      "function_start": "0x1822964bc",
+      "gate": "0x1822965e4",
+      "frame_size": "0x60",
+      "locals_size": "0x60",
+      "alloca": {
+        "addr": "0x1822965a4",
+        "source_reg": "x24"
+      },
+      "saves": [
+        {
+          "offset_from_buffer_end": "0x60",
+          "regs": [
+            "x28",
+            "x27"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x70",
+          "regs": [
+            "x26",
+            "x25"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x80",
+          "regs": [
+            "x24",
+            "x23"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0x90",
+          "regs": [
+            "x22",
+            "x21"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xa0",
+          "regs": [
+            "x20",
+            "x19"
+          ],
+          "pac_signed": false,
+          "note": "callee-saved data register (unsigned)"
+        },
+        {
+          "offset_from_buffer_end": "0xb0",
+          "regs": [
+            "x29",
+            "x30"
+          ],
+          "pac_signed": true,
+          "note": "return address (PAC) \u2014 corruption faults at retab"
+        }
+      ]
+    }
+  ]
+}

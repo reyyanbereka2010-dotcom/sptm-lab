@@ -1,0 +1,102 @@
+com.apple.iokit.IOMobileGraphicsFamily: funcs 1135 -> 1135, __text 0x21568 -> 0x21568 (+0x0)
+sequence-changed functions: 5 paired, 0 removed, 0 added
+  0xfffffff009d556e4 -> 0xfffffff009d667a4  ins 17 -> 17 (+0)  cmp 0
+    [replace] old#8:9 new#8:9
+     O     4 ldr x8, [x2, #N]
+     O     5 ldr x8, [x8]
+     O     6 str w8, [x0, #N]
+     O     7 adrp x9, #N
+     O>    8 add x9, x9, #9
+     O     9 stp x9, x8, [sp]
+     O    10 adrp x0, #N
+     O    11 add x0, x0, #N
+     O    12 bl #N
+     N     4 ldr x8, [x2, #N]
+     N     5 ldr x8, [x8]
+     N     6 str w8, [x0, #N]
+     N     7 adrp x9, #N
+     N>    8 add x9, x9, #N
+     N     9 stp x9, x8, [sp]
+     N    10 adrp x0, #N
+     N    11 add x0, x0, #N
+     N    12 bl #N
+  0xfffffff009d56494 -> 0xfffffff009d67554  ins 1162 -> 1162 (+0)  cmp 13
+    [replace] old#661:662 new#661:662
+     O   657 add x0, x0, #N
+     O   658 b #N
+     O   659 bti j
+     O   660 adrp x0, #N
+     O>  661 add x0, x0, #0
+     O   662 b #N
+     O   663 bti j
+     O   664 adrp x0, #N
+     O   665 add x0, x0, #N
+     N   657 add x0, x0, #N
+     N   658 b #N
+     N   659 bti j
+     N   660 adrp x0, #N
+     N>  661 add x0, x0, #N
+     N   662 b #N
+     N   663 bti j
+     N   664 adrp x0, #N
+     N   665 add x0, x0, #N
+  0xfffffff009d5b784 -> 0xfffffff009d6c844  ins 40 -> 40 (+0)  cmp 0
+    [replace] old#21:22 new#21:22
+     O    17 adrp x8, #N
+     O    18 add x8, x8, #N
+     O    19 str x8, [sp]
+     O    20 adrp x0, #N
+     O>   21 add x0, x0, #N
+     O    22 bl #N
+     O    23 mov x19, #0
+     O    24 b #N
+     O    25 movi v0.2d, #0000000000000000
+     N    17 adrp x8, #N
+     N    18 add x8, x8, #N
+     N    19 str x8, [sp]
+     N    20 adrp x0, #N
+     N>   21 add x0, x0, #1
+     N    22 bl #N
+     N    23 mov x19, #0
+     N    24 b #N
+     N    25 movi v0.2d, #0000000000000000
+  0xfffffff009d5b8e8 -> 0xfffffff009d6c9a8  ins 38 -> 38 (+0)  cmp 0
+    [replace] old#30:31 new#30:31
+     O    26 cbnz x8, #N
+     O    27 b #N
+     O    28 ldr w8, [x8]
+     O    29 adrp x9, #N
+     O>   30 add x9, x9, #5
+     O    31 stp x9, x8, [sp]
+     O    32 adrp x0, #N
+     O    33 add x0, x0, #N
+     O    34 bl #N
+     N    26 cbnz x8, #N
+     N    27 b #N
+     N    28 ldr w8, [x8]
+     N    29 adrp x9, #N
+     N>   30 add x9, x9, #N
+     N    31 stp x9, x8, [sp]
+     N    32 adrp x0, #N
+     N    33 add x0, x0, #N
+     N    34 bl #N
+  0xfffffff009d5ded8 -> 0xfffffff009d6ef98  ins 34 -> 34 (+0)  cmp 0
+    [replace] old#6:7 new#6:7
+     O     2 stp x29, x30, [sp, #N]
+     O     3 add x29, sp, #N
+     O     4 mov x19, x0
+     O     5 adrp x0, #N
+     O>    6 add x0, x0, #N
+     O     7 mov x1, x0
+     O     8 bl #N
+     O     9 cbz w0, #N
+     O    10 ldr x16, [x19]
+     N     2 stp x29, x30, [sp, #N]
+     N     3 add x29, sp, #N
+     N     4 mov x19, x0
+     N     5 adrp x0, #N
+     N>    6 add x0, x0, #0
+     N     7 mov x1, x0
+     N     8 bl #N
+     N     9 cbz w0, #N
+     N    10 ldr x16, [x19]

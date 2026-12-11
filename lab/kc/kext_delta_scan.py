@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
-"""Global 24A446 -> 24B119 kext guard-diff: find functions where the *fixed*
-build (24B119) gained a bounds-style guard that 24A446 lacks.
+"""
+[INPUT]: depends on kcfileset (fileset kext map), funcstarts (function starts),
+         arm64_sweep.disasm_all (linear decode) and capstone; reads two
+         kernelcache fileset images, named by --a (vulnerable) and --b (fixed).
+[OUTPUT]: a per-kext guard-diff report: functions whose fixed-build form gained
+          a bounds-style branch (b.hi/lo/hs/ls/cs/cc, cbz/cbnz, tbz/tbnz, brk) or
+          a state-flag store that the vulnerable build lacks; --json writes the
+          full report, stdout prints a ranked aggregate.
+[POS]: the A/B build-diff engine of lab/kc. It localises fixes; it does not
+       prove reachability, so its output is a candidate list to triage. Defaults
+       are the iPhone14,6 (256-kext) pair; pass --a/--b to diff another device's
+       pair (iPhone17,5 = the 16e, 300 kexts).
 
-Generalises ane_fix_diff.py (which did only AppleH11ANEInterface) to every
-kext in the fileset. Both kernels are the same kext set (256 entries) but were
-relinked, so raw bytes differ everywhere; the diff is on address-folded
-mnemonic+operand signatures with an order-preserving alignment.
+Global 24A446 -> 24B119 kext guard-diff: find functions where the *fixed*
+build gained a bounds-style guard that the vulnerable build lacks.
 
-The signal we want: 24B119 added `cmp wX, wY` + `b.hs/lo/hi/ls/cs/cc`
+Generalises ane_fix_diff.py (which did only AppleH11ANEInterface) to every kext
+in the fileset. Builds are relinked, so raw bytes differ everywhere; the diff is
+on address-folded mnemonic+operand signatures with an order-preserving
+alignment.
+
+The signal we want: the fixed build (B) added `cmp wX, wY` + `b.hs/lo/hi/ls/cs/cc`
 (an unsigned bound) around an indexed memory access, or a `cbz/cbnz`/`brk`
 that A lacks. That is the ANE-fix shape.
 
 Usage:
-  kext_delta_scan.py [--kext NAME] [--top N] [--min-added N] [--json OUT]
+  kext_delta_scan.py [--a PATH] [--b PATH] [--kext NAME] [--top N]
+                     [--min-added N] [--json OUT]
 """
 __import__('sys').path.append(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
 from arm64_sweep import disasm_all  # noqa: E402
@@ -28,6 +42,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import capstone  # noqa: E402
 import kcfileset as KF  # noqa: E402
 import funcstarts  # noqa: E402
+try:
+    import kcimage  # noqa: E402
+except ImportError:  # noqa: E402
+    kcimage = None
 
 A_PATH = "lab/kc/kernel-24A446.decompressed"
 B_PATH = "lab/kc/kernel-24B119.decompressed"
@@ -187,17 +205,40 @@ def diff_one(fa, fb, min_added):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--a", default=A_PATH, help="vulnerable kernelcache fileset")
+    ap.add_argument("--b", default=B_PATH, help="fixed kernelcache fileset")
     ap.add_argument("--kext", default=None)
     ap.add_argument("--top", type=int, default=60)
     ap.add_argument("--min-added", type=int, default=1)
     ap.add_argument("--min-ratio", type=float, default=0.6)
     ap.add_argument("--exclude", default="com.apple.kernel")
     ap.add_argument("--json", default=None)
+    ap.add_argument("--expect", default=None,
+                    help="require both filesets to be this device "
+                         "(t8140|iPhone17,5|16e or t8110|iPhone14,6|se3)")
     args = ap.parse_args(argv)
 
     t0 = time.time()
-    A = kext_map(A_PATH)
-    B = kext_map(B_PATH)
+    print(f"A (vulnerable) = {args.a}\nB (fixed)      = {args.b}", flush=True)
+
+    # Device guard. A/B must be the same device model, or the diff is between
+    # unrelated objects and every candidate is noise (the campaign target is
+    # iPhone17,5/T8140, but the default A_PATH/B_PATH are the iPhone14,6 pair).
+    if kcimage is not None:
+        ia = kcimage.identify(args.a)
+        ib = kcimage.identify(args.b)
+        print(f"# device A: {ia}\n# device B: {ib}", file=sys.stderr, flush=True)
+        if ia.soc not in ("unknown",) and ib.soc not in ("unknown",) \
+                and ia.soc != ib.soc:
+            raise SystemExit(
+                f"kext_delta_scan: A and B are different devices "
+                f"({ia.soc} vs {ib.soc}); a guard diff across device models is "
+                f"meaningless. Pass same-device filesets with --a/--b.")
+        if args.expect:
+            kcimage.assert_device(args.a, args.expect)
+            kcimage.assert_device(args.b, args.expect)
+    A = kext_map(args.a)
+    B = kext_map(args.b)
     common = sorted(set(A) & set(B))
     if args.exclude:
         common = [n for n in common if n != args.exclude]

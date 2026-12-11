@@ -47,6 +47,11 @@ BIGHEX = re.compile(r"0x[0-9a-fA-F]{4,}")
 _KCACHE = {}
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def _kload(path, name="com.apple.kernel"):
     key = (str(path), name)
     if key in _KCACHE:
@@ -166,6 +171,8 @@ def main(argv=None):
     ap.add_argument("--kernel-b", default=str(KC / "kernel-24B119.decompressed"))
     ap.add_argument("--top", type=int, default=40)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(args.kernel_a, args.kernel_b)
 
     rep = json.load(open(args.json))
     rows = []

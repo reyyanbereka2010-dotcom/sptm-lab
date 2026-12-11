@@ -1,0 +1,647 @@
+# AKS 23E254 selector table: base 0xfffffff0091c0224 table 0xfffffff0091c8508  distinct 127/163
+# --- shared handlers ---
+#   0xfffffff0091c7a40 shared by [25, 28, 29, 47, 59, 60, 61, 62, 102, 103, 134, 136]
+#   0xfffffff0091c0230 shared by [45, 46, 48, 52, 56, 64, 109, 116, 148, 161]
+#   0xfffffff0091c037c shared by [74, 75, 76, 77, 78, 79, 84, 85, 99]
+#   0xfffffff0091c4f6c shared by [26, 27, 100, 101]
+#   0xfffffff0091c0430 shared by [21, 22]
+#   0xfffffff0091c0494 shared by [69, 140]
+#   0xfffffff0091c0628 shared by [92, 157]
+#   0xfffffff0091c03d8 shared by [106, 156]
+#   0xfffffff0091c0558 shared by [123, 154]
+
+# --- per-selector census ---
+sel   1 handler 0xfffffff0091c1b68 ext[0xfffffff0091c1b68,0xfffffff0091c1be8) fields[] ncalls=3 memmove=False idxstore=0
+sel   2 handler 0xfffffff0091c1b24 ext[0xfffffff0091c1b24,0xfffffff0091c1b68) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel   3 handler 0xfffffff0091c184c ext[0xfffffff0091c184c,0xfffffff0091c1890) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel   4 handler 0xfffffff0091c1abc ext[0xfffffff0091c1abc,0xfffffff0091c1b24) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel   5 handler 0xfffffff0091c1890 ext[0xfffffff0091c1890,0xfffffff0091c18d4) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel   6 handler 0xfffffff0091c1d44 ext[0xfffffff0091c1d44,0xfffffff0091c1e48) fields[scalarInputCountx1 scalarOutputx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel   7 handler 0xfffffff0091c1f24 ext[0xfffffff0091c1f24,0xfffffff0091c1fc8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel   8 handler 0xfffffff0091c1604 ext[0xfffffff0091c1604,0xfffffff0091c162c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel   9 handler 0xfffffff0091c1d0c ext[0xfffffff0091c1d0c,0xfffffff0091c1d44) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  10 handler 0xfffffff0091c1958 ext[0xfffffff0091c1958,0xfffffff0091c1a50) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  11 handler 0xfffffff0091c1be8 ext[0xfffffff0091c1be8,0xfffffff0091c1d0c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=4 memmove=False idxstore=0
+sel  12 handler 0xfffffff0091c2284 ext[0xfffffff0091c2284,0xfffffff0091c22b8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  13 handler 0xfffffff0091c2160 ext[0xfffffff0091c2160,0xfffffff0091c21e8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  14 handler 0xfffffff0091c1a50 ext[0xfffffff0091c1a50,0xfffffff0091c1a78) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  15 handler 0xfffffff0091c26b0 ext[0xfffffff0091c26b0,0xfffffff0091c26e0) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  16 handler 0xfffffff0091c26e0 ext[0xfffffff0091c26e0,0xfffffff0091c26f8) fields[] ncalls=1 memmove=False idxstore=0
+sel  17 handler 0xfffffff0091c25b0 ext[0xfffffff0091c25b0,0xfffffff0091c25e0) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  18 handler 0xfffffff0091c28d8 ext[0xfffffff0091c28d8,0xfffffff0091c290c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  19 handler 0xfffffff0091c17c0 ext[0xfffffff0091c17c0,0xfffffff0091c17e8) fields[] ncalls=2 memmove=False idxstore=0
+sel  20 handler 0xfffffff0091c1fc8 ext[0xfffffff0091c1fc8,0xfffffff0091c2080) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  21 handler 0xfffffff0091c0430 ext[0xfffffff0091c0430,0xfffffff0091c0494) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel  22 handler 0xfffffff0091c0430 ext[0xfffffff0091c0430,0xfffffff0091c0494) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel  23 handler 0xfffffff0091c27bc ext[0xfffffff0091c27bc,0xfffffff0091c2890) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=7 memmove=False idxstore=0
+sel  24 handler 0xfffffff0091c22b8 ext[0xfffffff0091c22b8,0xfffffff0091c2378) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  25 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  26 handler 0xfffffff0091c4f6c ext[0xfffffff0091c4f6c,0xfffffff0091c5f6c) fields[scalarInputx28 scalarOutputx2 scalarOutputCountx11 structureOutputSizex1] ncalls=95 memmove=False idxstore=0
+sel  27 handler 0xfffffff0091c4f6c ext[0xfffffff0091c4f6c,0xfffffff0091c5f6c) fields[scalarInputx28 scalarOutputx2 scalarOutputCountx11 structureOutputSizex1] ncalls=95 memmove=False idxstore=0
+sel  28 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  29 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  30 handler 0xfffffff0091c3140 ext[0xfffffff0091c3140,0xfffffff0091c324c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel  31 handler 0xfffffff0091c18d4 ext[0xfffffff0091c18d4,0xfffffff0091c1958) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  32 handler 0xfffffff0091c15fc ext[0xfffffff0091c15fc,0xfffffff0091c1604) fields[] ncalls=0 memmove=False idxstore=0
+sel  33 handler 0xfffffff0091c25e0 ext[0xfffffff0091c25e0,0xfffffff0091c26b0) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  34 handler 0xfffffff0091c3388 ext[0xfffffff0091c3388,0xfffffff0091c3410) fields[scalarInputx2 scalarInputCountx1 scalarOutputx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  35 handler 0xfffffff0091c25a8 ext[0xfffffff0091c25a8,0xfffffff0091c25b0) fields[] ncalls=0 memmove=False idxstore=0
+sel  36 handler 0xfffffff0091c2de4 ext[0xfffffff0091c2de4,0xfffffff0091c2e3c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  37 handler 0xfffffff0091c331c ext[0xfffffff0091c331c,0xfffffff0091c3388) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  38 handler 0xfffffff0091c2cc0 ext[0xfffffff0091c2cc0,0xfffffff0091c2d68) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  39 handler 0xfffffff0091c324c ext[0xfffffff0091c324c,0xfffffff0091c331c) fields[scalarInputx2 scalarInputCountx1 scalarOutputx1 scalarOutputCountx2] ncalls=5 memmove=False idxstore=0
+sel  40 handler 0xfffffff0091c21e8 ext[0xfffffff0091c21e8,0xfffffff0091c2284) fields[scalarInputx1 scalarInputCountx1 scalarOutputx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  41 handler 0xfffffff0091c2a0c ext[0xfffffff0091c2a0c,0xfffffff0091c2a98) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  42 handler 0xfffffff0091c1694 ext[0xfffffff0091c1694,0xfffffff0091c16d0) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  43 handler 0xfffffff0091c3044 ext[0xfffffff0091c3044,0xfffffff0091c3140) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=4 memmove=False idxstore=0
+sel  44 handler 0xfffffff0091c2080 ext[0xfffffff0091c2080,0xfffffff0091c2160) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=7 memmove=False idxstore=0
+sel  45 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  46 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  47 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  48 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  49 handler 0xfffffff0091c1e48 ext[0xfffffff0091c1e48,0xfffffff0091c1f24) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  50 handler 0xfffffff0091c1290 ext[0xfffffff0091c1290,0xfffffff0091c1498) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=10 memmove=False idxstore=0
+sel  51 handler 0xfffffff0091c3894 ext[0xfffffff0091c3894,0xfffffff0091c3904) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  52 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  53 handler 0xfffffff0091c2454 ext[0xfffffff0091c2454,0xfffffff0091c24cc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  54 handler 0xfffffff0091c3700 ext[0xfffffff0091c3700,0xfffffff0091c37e0) fields[scalarInputx3 scalarInputCountx1 scalarOutputCountx1] ncalls=4 memmove=False idxstore=0
+sel  55 handler 0xfffffff0091c15a8 ext[0xfffffff0091c15a8,0xfffffff0091c15fc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  56 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  57 handler 0xfffffff0091c2eb8 ext[0xfffffff0091c2eb8,0xfffffff0091c2f54) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  58 handler 0xfffffff0091c0d20 ext[0xfffffff0091c0d20,0xfffffff0091c0e2c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  59 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  60 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  61 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  62 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel  63 handler 0xfffffff0091c0e2c ext[0xfffffff0091c0e2c,0xfffffff0091c0ef0) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  64 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  65 handler 0xfffffff0091c344c ext[0xfffffff0091c344c,0xfffffff0091c3494) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel  66 handler 0xfffffff0091c35d8 ext[0xfffffff0091c35d8,0xfffffff0091c3668) fields[] ncalls=3 memmove=False idxstore=0
+sel  67 handler 0xfffffff0091c350c ext[0xfffffff0091c350c,0xfffffff0091c35d8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  68 handler 0xfffffff0091c2ad8 ext[0xfffffff0091c2ad8,0xfffffff0091c2cc0) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=12 memmove=False idxstore=0
+sel  69 handler 0xfffffff0091c0494 ext[0xfffffff0091c0494,0xfffffff0091c0558) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  70 handler 0xfffffff0091c3494 ext[0xfffffff0091c3494,0xfffffff0091c34d0) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  71 handler 0xfffffff0091c0ccc ext[0xfffffff0091c0ccc,0xfffffff0091c0d20) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  72 handler 0xfffffff0091c3c20 ext[0xfffffff0091c3c20,0xfffffff0091c3c54) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  73 handler 0xfffffff0091c0c7c ext[0xfffffff0091c0c7c,0xfffffff0091c0ccc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel  74 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  75 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  76 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  77 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  78 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  79 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  80 handler 0xfffffff0091c24cc ext[0xfffffff0091c24cc,0xfffffff0091c25a8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=8 memmove=False idxstore=0
+sel  81 handler 0xfffffff0091c2378 ext[0xfffffff0091c2378,0xfffffff0091c2454) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=8 memmove=False idxstore=0
+sel  82 handler 0xfffffff0091c2d68 ext[0xfffffff0091c2d68,0xfffffff0091c2de4) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  83 handler 0xfffffff0091c3da4 ext[0xfffffff0091c3da4,0xfffffff0091c3e00) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel  84 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  85 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel  86 handler 0xfffffff0091c3904 ext[0xfffffff0091c3904,0xfffffff0091c394c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  87 handler 0xfffffff0091c290c ext[0xfffffff0091c290c,0xfffffff0091c298c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  88 handler 0xfffffff0091c39d8 ext[0xfffffff0091c39d8,0xfffffff0091c3a90) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  89 handler 0xfffffff0091c3830 ext[0xfffffff0091c3830,0xfffffff0091c3894) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  90 handler 0xfffffff0091c17e8 ext[0xfffffff0091c17e8,0xfffffff0091c184c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  91 handler 0xfffffff0091c37e0 ext[0xfffffff0091c37e0,0xfffffff0091c3830) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  92 handler 0xfffffff0091c0628 ext[0xfffffff0091c0628,0xfffffff0091c0698) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel  93 handler 0xfffffff0091c0ef0 ext[0xfffffff0091c0ef0,0xfffffff0091c0f98) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  94 handler 0xfffffff0091c3e00 ext[0xfffffff0091c3e00,0xfffffff0091c3e60) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  95 handler 0xfffffff0091c077c ext[0xfffffff0091c077c,0xfffffff0091c07c8) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  96 handler 0xfffffff0091c394c ext[0xfffffff0091c394c,0xfffffff0091c39d8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel  97 handler 0xfffffff0091c2e3c ext[0xfffffff0091c2e3c,0xfffffff0091c2eb8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel  98 handler 0xfffffff0091c0984 ext[0xfffffff0091c0984,0xfffffff0091c0a60) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel  99 handler 0xfffffff0091c037c ext[0xfffffff0091c037c,0xfffffff0091c03d8) fields[] ncalls=0 memmove=False idxstore=0
+sel 100 handler 0xfffffff0091c4f6c ext[0xfffffff0091c4f6c,0xfffffff0091c5f6c) fields[scalarInputx28 scalarOutputx2 scalarOutputCountx11 structureOutputSizex1] ncalls=95 memmove=False idxstore=0
+sel 101 handler 0xfffffff0091c4f6c ext[0xfffffff0091c4f6c,0xfffffff0091c5f6c) fields[scalarInputx28 scalarOutputx2 scalarOutputCountx11 structureOutputSizex1] ncalls=95 memmove=False idxstore=0
+sel 102 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel 103 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel 104 handler 0xfffffff0091c3e60 ext[0xfffffff0091c3e60,0xfffffff0091c3f54) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel 105 handler 0xfffffff0091c3410 ext[0xfffffff0091c3410,0xfffffff0091c344c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 106 handler 0xfffffff0091c03d8 ext[0xfffffff0091c03d8,0xfffffff0091c0430) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 107 handler 0xfffffff0091c2f54 ext[0xfffffff0091c2f54,0xfffffff0091c2fb4) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 108 handler 0xfffffff0091c3af4 ext[0xfffffff0091c3af4,0xfffffff0091c3b80) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 109 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 110 handler 0xfffffff0091c2890 ext[0xfffffff0091c2890,0xfffffff0091c28d8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 111 handler 0xfffffff0091c4104 ext[0xfffffff0091c4104,0xfffffff0091c4150) fields[] ncalls=2 memmove=False idxstore=0
+sel 112 handler 0xfffffff0091c2a98 ext[0xfffffff0091c2a98,0xfffffff0091c2ad8) fields[] ncalls=2 memmove=False idxstore=0
+sel 113 handler 0xfffffff0091c116c ext[0xfffffff0091c116c,0xfffffff0091c1220) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 114 handler 0xfffffff0091c08ac ext[0xfffffff0091c08ac,0xfffffff0091c092c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 115 handler 0xfffffff0091c42ec ext[0xfffffff0091c42ec,0xfffffff0091c4354) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 116 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 117 handler 0xfffffff0091c1498 ext[0xfffffff0091c1498,0xfffffff0091c15a8) fields[scalarInputx3 scalarInputCountx1 scalarOutputCountx1] ncalls=7 memmove=False idxstore=0
+sel 118 handler 0xfffffff0091c1a78 ext[0xfffffff0091c1a78,0xfffffff0091c1abc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 119 handler 0xfffffff0091c3cbc ext[0xfffffff0091c3cbc,0xfffffff0091c3d08) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 120 handler 0xfffffff0091c07c8 ext[0xfffffff0091c07c8,0xfffffff0091c0884) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 121 handler 0xfffffff0091c162c ext[0xfffffff0091c162c,0xfffffff0091c1694) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 122 handler 0xfffffff0091c1220 ext[0xfffffff0091c1220,0xfffffff0091c1290) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 123 handler 0xfffffff0091c0558 ext[0xfffffff0091c0558,0xfffffff0091c0628) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel 124 handler 0xfffffff0091c16d0 ext[0xfffffff0091c16d0,0xfffffff0091c1714) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 125 handler 0xfffffff0091c0b34 ext[0xfffffff0091c0b34,0xfffffff0091c0b90) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 126 handler 0xfffffff0091c43c0 ext[0xfffffff0091c43c0,0xfffffff0091c43fc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 127 handler 0xfffffff0091c3b80 ext[0xfffffff0091c3b80,0xfffffff0091c3c20) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 128 handler 0xfffffff0091c3f54 ext[0xfffffff0091c3f54,0xfffffff0091c4048) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel 129 handler 0xfffffff0091c26f8 ext[0xfffffff0091c26f8,0xfffffff0091c27bc) fields[] ncalls=3 memmove=False idxstore=0
+sel 130 handler 0xfffffff0091c0c04 ext[0xfffffff0091c0c04,0xfffffff0091c0c7c) fields[] ncalls=2 memmove=False idxstore=0
+sel 131 handler 0xfffffff0091c10f8 ext[0xfffffff0091c10f8,0xfffffff0091c116c) fields[] ncalls=2 memmove=False idxstore=0
+sel 132 handler 0xfffffff0091c424c ext[0xfffffff0091c424c,0xfffffff0091c42ec) fields[] ncalls=3 memmove=False idxstore=0
+sel 133 handler 0xfffffff0091c4048 ext[0xfffffff0091c4048,0xfffffff0091c4104) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 134 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel 135 handler 0xfffffff0091c4150 ext[0xfffffff0091c4150,0xfffffff0091c424c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel 136 handler 0xfffffff0091c7a40 ext[0xfffffff0091c7a40,0xfffffff0091c8794) fields[scalarInputx1 scalarOutputx2] ncalls=58 memmove=False idxstore=0
+sel 137 handler 0xfffffff0091c092c ext[0xfffffff0091c092c,0xfffffff0091c0984) fields[] ncalls=0 memmove=False idxstore=0
+sel 138 handler 0xfffffff0091c3a90 ext[0xfffffff0091c3a90,0xfffffff0091c3af4) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 139 handler 0xfffffff0091c3d08 ext[0xfffffff0091c3d08,0xfffffff0091c3da4) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 140 handler 0xfffffff0091c0494 ext[0xfffffff0091c0494,0xfffffff0091c0558) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 141 handler 0xfffffff0091c0710 ext[0xfffffff0091c0710,0xfffffff0091c077c) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=1 memmove=False idxstore=0
+sel 142 handler 0xfffffff0091c0698 ext[0xfffffff0091c0698,0xfffffff0091c0710) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 143 handler 0xfffffff0091c0f98 ext[0xfffffff0091c0f98,0xfffffff0091c1078) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=4 memmove=False idxstore=0
+sel 144 handler 0xfffffff0091c298c ext[0xfffffff0091c298c,0xfffffff0091c2a0c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 145 handler 0xfffffff0091c4354 ext[0xfffffff0091c4354,0xfffffff0091c43c0) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 146 handler 0xfffffff0091c3c54 ext[0xfffffff0091c3c54,0xfffffff0091c3cbc) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 147 handler 0xfffffff0091c2fb4 ext[0xfffffff0091c2fb4,0xfffffff0091c2fe8) fields[scalarOutputx1] ncalls=1 memmove=False idxstore=0
+sel 148 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 149 handler 0xfffffff0091c43fc ext[0xfffffff0091c43fc,0xfffffff0091c4464) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 150 handler 0xfffffff0091c34d0 ext[0xfffffff0091c34d0,0xfffffff0091c350c) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 151 handler 0xfffffff0091c0b90 ext[0xfffffff0091c0b90,0xfffffff0091c0c04) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 152 handler 0xfffffff0091c3690 ext[0xfffffff0091c3690,0xfffffff0091c3700) fields[] ncalls=5 memmove=False idxstore=0
+sel 153 handler 0xfffffff0091c1714 ext[0xfffffff0091c1714,0xfffffff0091c17c0) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 154 handler 0xfffffff0091c0558 ext[0xfffffff0091c0558,0xfffffff0091c0628) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=6 memmove=False idxstore=0
+sel 155 handler 0xfffffff0091c0a60 ext[0xfffffff0091c0a60,0xfffffff0091c0b34) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 156 handler 0xfffffff0091c03d8 ext[0xfffffff0091c03d8,0xfffffff0091c0430) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=2 memmove=False idxstore=0
+sel 157 handler 0xfffffff0091c0628 ext[0xfffffff0091c0628,0xfffffff0091c0698) fields[scalarInputCountx1 scalarOutputCountx1] ncalls=0 memmove=False idxstore=0
+sel 158 handler 0xfffffff0091c3668 ext[0xfffffff0091c3668,0xfffffff0091c3690) fields[] ncalls=1 memmove=False idxstore=0
+sel 159 handler 0xfffffff0091c4464 ext[0xfffffff0091c4464,0xfffffff0091c4f6c) fields[scalarInputx22 scalarInputCountx5 scalarOutputCountx16 structureOutputDescriptorx1 structureOutputDescriptorSizex1] ncalls=67 memmove=False idxstore=0
+sel 160 handler 0xfffffff0091c2fe8 ext[0xfffffff0091c2fe8,0xfffffff0091c3044) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 161 handler 0xfffffff0091c0230 ext[0xfffffff0091c0230,0xfffffff0091c037c) fields[scalarInputx2 scalarInputCountx1 scalarOutputCountx1] ncalls=5 memmove=False idxstore=0
+sel 162 handler 0xfffffff0091c1078 ext[0xfffffff0091c1078,0xfffffff0091c10f8) fields[scalarInputx1 scalarInputCountx1 scalarOutputCountx1] ncalls=3 memmove=False idxstore=0
+sel 163 handler 0xfffffff0091c0884 ext[0xfffffff0091c0884,0xfffffff0091c08ac) fields[] ncalls=1 memmove=False idxstore=0
+
+# --- every arg-field touch site in AKS __text ---
+  0xfffffff0091baf6c ldrsb   x3, [x19, #0x30]               structureInput
+  0xfffffff0091bb148 ldr     w1, [x19, #0x20]               scalarInput
+  0xfffffff0091bb270 ldr     w22, [x19, #0x20]              scalarInput
+  0xfffffff0091bb5c8 ldrsb   x3, [x19, #0x30]               structureInput
+  0xfffffff0091bc184 ldr     x1, [x19, #0x28]               scalarInputCount
+  0xfffffff0091bc1cc ldr     x0, [x19, #0x20]               scalarInput
+  0xfffffff0091c0234 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0240 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0280 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c02b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c03e4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c03f0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c03f8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0454 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0468 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0470 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c04a0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c04ac ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c04b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c04d8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0564 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0570 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0580 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0634 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c063c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c06b8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c06c4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c06cc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c071c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0728 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0730 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0788 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0790 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c07d4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c07e0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c07f0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c08b8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c08c0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0990 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c099c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c09b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0a6c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0a78 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0a80 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0aa4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0b40 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0b48 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0b9c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0ba8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0bb0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0c88 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0c94 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0c9c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0cd8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0ce4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0cec ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0d24 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0d30 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0d78 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0e40 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0e4c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0e5c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0e8c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0f04 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0f10 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0f18 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c0fac ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c0fb8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c0fc4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1034 ldr     x10, [x19, #0x20]              scalarInput
+  0xfffffff0091c10b4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c10c0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c10c8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1190 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c119c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c122c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1238 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1248 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1294 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c12a0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c12e0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c14a4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c14b0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c14c8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c154c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c155c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c15ac ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c15b8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c15c8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c160c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c161c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1638 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1644 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1654 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1698 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c16b4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c16bc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c16e4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c16f8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1700 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1728 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1734 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c17f4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1800 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1808 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c185c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1868 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c18a4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c18b8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c18c0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c18d8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c18e4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c18f4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c197c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1988 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c19b0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1a54 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1a64 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1a90 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1aa4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1ab0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1ac0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1acc ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1adc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1b30 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1b44 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1b50 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1bfc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1c08 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1c2c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1d14 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1d28 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1d30 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1d50 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1d58 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1e3c ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c1e4c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1e58 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1ea0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1f44 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1f50 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1f64 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c1fdc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c1fe8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c1ff8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2014 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2084 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2090 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c20d4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2164 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2170 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2180 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c21ec ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c21f8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2210 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2278 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c2288 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c229c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c22a4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c22dc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c22e8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2300 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2390 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c239c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c23a4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c246c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2478 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2488 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c24e4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c24f0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c24f8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c25c0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c25d0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c25f4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2608 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2610 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c26a4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c26b4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c26c8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c26d4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c27c0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c27cc ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c27dc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c28a8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c28bc ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c28c4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c28dc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c28f0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c28f8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2918 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2920 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2998 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c29a0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2a24 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2a2c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2adc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2ae8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2af8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2cd8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2ce4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2cf4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2d14 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2d6c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2d78 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2d84 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2df0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2dfc ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2e0c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2e4c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2e58 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2e70 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2ec4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2ed0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2f18 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c2f64 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c2f6c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c2fdc ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c3000 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c300c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3014 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3048 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3054 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3064 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3144 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3150 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3160 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3180 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3264 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3270 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3284 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c32a4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3304 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3310 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c3328 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3330 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3394 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c33a0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c33b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c33d0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3404 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c341c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3430 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3438 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3460 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c346c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3474 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c348c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c34a0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c34b4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c34bc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c34e8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c34f0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c35a0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c35b4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c35c4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c370c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3718 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3720 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3768 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3790 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c37ec ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c37f8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3800 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c383c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3848 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3850 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c38a0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c38ac ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c38bc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c391c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3928 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3958 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3964 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c397c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c39e4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c39f0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c39f8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3ab0 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3abc ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3ac4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3b00 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3b0c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3b14 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3b8c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3b94 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3c2c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3c48 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3c60 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3c6c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3c74 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3cc8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3cd0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3d28 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3d34 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3d3c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3dc4 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3dd0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3dd8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3e0c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3e18 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3e20 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3e78 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3e84 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3e8c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c3f6c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c3f78 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c3f80 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4054 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4060 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4068 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c408c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4168 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4174 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c417c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c42f8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4300 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4368 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4374 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c437c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c43cc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c43e0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c43e8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4408 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4410 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c447c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4488 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4490 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c44b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4568 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4570 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c45d0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c45d8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c463c ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4648 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4650 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4748 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4754 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4760 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c47b8 ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c47c4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c47cc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c48fc ldr     w8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091c4908 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4910 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4950 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4964 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4a28 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4a34 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4a88 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4a98 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4ac4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4b04 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4b10 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4b48 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4b94 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4ba0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4be0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4c64 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4c74 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4cc8 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4cd4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4d14 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4e04 ldr     x8, [x19, #0x68]               structureOutputDescriptor
+  0xfffffff0091c4e0c str     wzr, [x19, #0x70]              structureOutputDescriptorSize
+  0xfffffff0091c4e14 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4e20 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4e34 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c4e44 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4e90 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c4fd4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5094 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5120 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c512c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5158 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c51f0 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c522c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c523c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c52b0 ldr     x10, [x19, #0x20]              scalarInput
+  0xfffffff0091c5374 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5384 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c53b0 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5408 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5468 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5474 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5498 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5514 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5520 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5544 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c55e4 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c55f8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c562c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5680 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c568c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c56b4 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c56d8 str     wzr, [x19, #0x60]              structureOutputSize
+  0xfffffff0091c570c ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5714 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5738 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c5740 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5768 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c57ac ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c57bc ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5808 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c5888 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5a50 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5a80 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5c2c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5c3c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5c4c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5c5c ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c5e8c ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c6118 ldr     w8, [x19, #0x50]               scalarOutputCount
+  0xfffffff0091c6124 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c6394 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c6404 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c68d8 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c6cc8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c6cd8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c71d8 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c7244 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c7af0 ldr     x9, [x19, #0x48]               scalarOutput
+  0xfffffff0091c80e8 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091c83a4 ldr     x8, [x19, #0x48]               scalarOutput
+  0xfffffff0091da4f4 str     x0, [x19, #0x48]               scalarOutput
+  0xfffffff0091dc730 ldr     x0, [x19, #0x30]               structureInput
+  0xfffffff0091dc738 ldr     x20, [x19, #0x38]              structureInputSize
+  0xfffffff0091dc740 ldr     x0, [x19, #0x30]               structureInput
+  0xfffffff0091dc74c ldr     x0, [x19, #0x40]               structureInputDescriptor
+  0xfffffff0091dc754 ldr     x20, [x19, #0x48]              scalarOutput
+  0xfffffff0091dc75c ldr     x0, [x19, #0x40]               structureInputDescriptor
+  0xfffffff0091dcbb8 str     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091e382c ldr     x1, [x19, #0x30]               structureInput
+  0xfffffff0091e393c ldr     x8, [x19, #0x28]               scalarInputCount
+  0xfffffff0091e3958 ldr     x8, [x19, #0x20]               scalarInput
+  0xfffffff0091e396c ldr     x9, [x19, #0x28]               scalarInputCount
+  0xfffffff0091ecdc8 str     w0, [x19, #0x28]               scalarInputCount
+  0xfffffff0091ecde0 str     w0, [x19, #0x30]               structureInput
+  0xfffffff0091ece04 str     w0, [x19, #0x38]               structureInputSize
+  0xfffffff0091ece60 str     x0, [x19, #0x48]               scalarOutput
+  0xfffffff0091ece80 str     w8, [x19, #0x50]               scalarOutputCount
+
+# --- all memmove call sites in AKS __text ---
+  memmove at 0xfffffff0091b13a0
+  memmove at 0xfffffff0091b189c
+  memmove at 0xfffffff0091b3194
+  memmove at 0xfffffff0091b3694
+  memmove at 0xfffffff0091bc538
+  memmove at 0xfffffff0091ca5f0
+  memmove at 0xfffffff0091ca670
+  memmove at 0xfffffff0091ca6f8
+  memmove at 0xfffffff0091da84c
+  memmove at 0xfffffff0091daa4c
+  memmove at 0xfffffff0091dabe0
+  memmove at 0xfffffff0091db680
+  memmove at 0xfffffff0091db878
+  memmove at 0xfffffff0091dcb84
+  memmove at 0xfffffff0091dd828
+  memmove at 0xfffffff0091de014
+  memmove at 0xfffffff0091de094
+  memmove at 0xfffffff0091de10c
+  memmove at 0xfffffff0091de160
+  memmove at 0xfffffff0091e02ac
+  memmove at 0xfffffff0091e4068
+  memmove at 0xfffffff0091eb2a4
+  memmove at 0xfffffff0091eb328
+  memmove at 0xfffffff0091ebc10
+  memmove at 0xfffffff0091ec1a4
+  memmove at 0xfffffff0091ec728
+  memmove at 0xfffffff0091ec7f4

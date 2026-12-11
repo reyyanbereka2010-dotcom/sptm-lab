@@ -1,0 +1,98 @@
+{
+  "artifacts": [
+    {
+      "active_stack_changes_after_fill": [],
+      "broader_review_status": "OPEN",
+      "build": "24A446",
+      "candidate_rows": 0,
+      "constant_source": {
+        "address": "0xfffffff0070119b8",
+        "bytes_hex": "6567617001000000000000000000000000000000000000000000000000000000",
+        "length": 32,
+        "region": [
+          "com.apple.kernel",
+          "__const"
+        ]
+      },
+      "copyout": "0xfffffff00a38bef4",
+      "copyout_cfg_block": "0xfffffff00a38bee8",
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "fill": {
+        "cfg_block": "0xfffffff00a38be10",
+        "dominates_copyout": true,
+        "load_address": "0xfffffff00a38be38",
+        "load_instruction": "ldp q0, q1, [x8]",
+        "source_range": [
+          0,
+          32
+        ],
+        "store_address": "0xfffffff00a38be3c",
+        "store_instruction": "stp q0, q1, [sp]"
+      },
+      "function_start": "0xfffffff00a38be04",
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "length": {
+        "address": "0xfffffff00a38bef0",
+        "instruction": "mov w2, #0x20",
+        "value": 32
+      },
+      "missing_intervals": [],
+      "scope_verdict": "CLEAN_NEGATIVE_STATIC_CONSTANT_SOURCE",
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+      "source": {
+        "address": "0xfffffff00a38bee8",
+        "instruction": "mov x0, sp",
+        "source_offset": 0
+      }
+    },
+    {
+      "active_stack_changes_after_fill": [],
+      "broader_review_status": "OPEN",
+      "build": "24B156",
+      "candidate_rows": 0,
+      "constant_source": {
+        "address": "0xfffffff0070119c8",
+        "bytes_hex": "6567617001000000000000000000000000000000000000000000000000000000",
+        "length": 32,
+        "region": [
+          "com.apple.kernel",
+          "__const"
+        ]
+      },
+      "copyout": "0xfffffff00a3ccab8",
+      "copyout_cfg_block": "0xfffffff00a3ccaac",
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "fill": {
+        "cfg_block": "0xfffffff00a3cc9d4",
+        "dominates_copyout": true,
+        "load_address": "0xfffffff00a3cc9fc",
+        "load_instruction": "ldp q0, q1, [x8]",
+        "source_range": [
+          0,
+          32
+        ],
+        "store_address": "0xfffffff00a3cca00",
+        "store_instruction": "stp q0, q1, [sp]"
+      },
+      "function_start": "0xfffffff00a3cc9c8",
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "length": {
+        "address": "0xfffffff00a3ccab4",
+        "instruction": "mov w2, #0x20",
+        "value": 32
+      },
+      "missing_intervals": [],
+      "scope_verdict": "CLEAN_NEGATIVE_STATIC_CONSTANT_SOURCE",
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4",
+      "source": {
+        "address": "0xfffffff00a3ccaac",
+        "instruction": "mov x0, sp",
+        "source_offset": 0
+      }
+    }
+  ],
+  "candidate_rows": 0,
+  "claim_boundary": "scoped fixed-constant source initialization only; no kernel leak or kernel R/W conclusion",
+  "coverage_status": "OPEN",
+  "schema_version": "copyout-const-fill-recheck-v1"
+}

@@ -1,8 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-selsweep: 1 service(s), 4 pattern(s), budget 20s
-journal: /var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/selsweep_journal.log
-  IOMobileFramebuffer: type 0 client=?-536870206, 85 shapes, 4 calls, 1 reached
-     sel 23 
-       si=2  st=0 so=0  sos=0 -> 0xe00002c1 (4p)
-  total calls: 4
-digest: /var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/selsweep.txt

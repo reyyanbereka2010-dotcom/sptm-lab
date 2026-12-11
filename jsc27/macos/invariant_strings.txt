@@ -1,0 +1,16 @@
+# The seven C strings that are new in iOS 27.2.1 (24B156) JavaScriptCore and are
+# invariant assertions rather than build paths or template names. Five resolve
+# into JSC::B3::Air::validate, two into JSC::DFG::Validate::validate; the last
+# line is the WTF::Vector<TupleData>::growImpl template name, kept as a control
+# because it is a mangled-symbol spill, not an assertion. Source list:
+# jsc27/out/strings_added.tsv, cross-checked in jsc27/macos/README.md.
+&arg >= &inst.args()[0]
+&arg <= &inst.args().back()
+elementByteSize(inst.args()[0].simdInfo().lane) >= 2
+elementByteSize(inst.args()[0].simdInfo().lane) <= 8
+inst.args()[2].isImm()
+inst.args()[2].asTrustedImm32().m_value < 64
+inst.args()[2].asTrustedImm32().m_value < 32
+node->tupleOffset() + node->tupleSize() <= m_graph.m_tupleData.size()
+!tupleOwners[node->tupleOffset() + j]
+bool WTF::Vector<JSC::DFG::Graph::TupleData>::growImpl(size_t) [T = JSC::DFG::Graph::TupleData, inlineCapacity = 0, OverflowHandler = WTF::CrashOnOverflow, minCapacity = 16, Malloc = WTF::FastMalloc]

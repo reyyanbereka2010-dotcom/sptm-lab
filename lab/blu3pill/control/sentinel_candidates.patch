@@ -1,0 +1,16 @@
+# Control experiment: replace the 8 "kernel pointer" candidates with sentinels.
+# If a hit reports a sentinel, the readback is echoing the fake struct we wrote.
+--- a/Sources/Blu3PillXscap3.swift
++++ b/Sources/Blu3PillXscap3.swift
+@@
+-        0xfffffe003a354000, 0xfffffe0050098000,
+-        0xfffffe0037a28000, 0xfffffe0046628000,
+-        0xfffffe00491b8000, 0xfffffe00381ec000,
+-        0xfffffe00430fc000, 0xfffffe0047c5f000
++        0x4142434400000001, 0x4142434400000002,
++        0x4142434400000003, 0x4142434400000004,
++        0x4142434400000005, 0x4142434400000006,
++        0x4142434400000007, 0x4142434400000008
+@@
+-                            log.ok("★★★ KERNEL LEAK: 0x\(String(v, radix:16)) ★★★")
++                            log.ok("★★★ KERNEL LEAK: 0x\(String(v, radix:16)) at rb offset 0x\(String(j, radix:16)) ★★★")

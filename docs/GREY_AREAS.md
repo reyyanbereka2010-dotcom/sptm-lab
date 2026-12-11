@@ -13,7 +13,7 @@ Resolution policy: no claim may remain between OPEN and CLOSED. A grey item
 that cannot be decided this session stays here with its decisive test named —
 it is never silently promoted to a fact.
 
-## G1 — Kernel read/write primitive (master fork) — CLOSED (documented negative) [O]
+## G1 — Kernel read/write primitive (master fork) — INCONCLUSIVE; residuals reopened [O]
 
 **Anchor:** `docs/OPERATIONAL_TRUTH.md` ("Path to uid 0"),
 `results/SPTM_PATH_REQUIRES_KERN_RW.md`, `results/kernel_read/README.md`.
@@ -30,9 +30,13 @@ outcome of those tests forks everything downstream.
 **Decisive tests (now executed):** §323 `clcd2 strsweep` / `clcd2 bringup` and
 the binary lock-discipline verification of `ipc_entry_grow_table` on 24A446 —
 both have run (see §325/§326 and G2 below); neither flips G1.
-**Status today:** resolved **CLOSED** `[O]` (see the resolution paragraph below);
-the body here is the evidence trail. No structured PTE reads, kread backend
-`NONE`. Both §323 device tests have now run: `clcd2 bringup` closed negative
+**Status today:** the earlier **CLOSED** label is superseded. The bounded CLCD2
+and IPC tests remain negative, but G7's observer/lifetime branch and G14's
+device disclosure complement still have named continuation tests. The helper's
+`kread backend: NONE` / `kwrite backend: NONE` fields are bookkeeping, not
+proof that no kernel primitive exists. No structured PTE read, arbitrary kernel
+read, or arbitrary kernel write has yet been independently demonstrated. Both
+§323 device tests have now run: `clcd2 bringup` closed negative
 (§325.1) and `clcd2 strsweep` resolves to a **DoS invariant, not a primitive**
 — the panic is the deliberate `panic()` in `map_memory_dart`, reached only by
 AppleCLCD2/IOMobileFramebuffer UC selector 27 with a 16-byte struct input
@@ -50,19 +54,121 @@ fire across **120 fresh grow windows** (`portcount` 68266/143, no panic),
 `krwprep leak 3` → `stable-same-offset=0` (kread gate still CLOSED), and the
 KASLR-leak surface is exhausted (§320).
 
-**Resolved 2026-11-15 — CLOSED (documented negative) [O].** G1 is pinned
-**CLOSED**, not CLOSED-leaning: every decisive test has now run and every one is
-negative, and the app-reachable surfaces that could carry a primitive are
-exhausted — §324 (ipc lock discipline), §325/§326 (`clcd2` strsweep → a DoS
-invariant, not a primitive), §328/§330/§331 (AGXG14P off-by-one latent, nothing
-constructs the class), §332 (ipc producer 0/120 fresh grow windows), §320
-(KASLR leak dead), and §333 (coresymbolicationd reachable but uniformly
-validated). The **only** remaining delivered surface is the G4 `pkd`/`amfid`
-branch, which stays **grey in G4** (read-only / entitlement-gated; its named
-structure-aware fuzz is low-prospect and unrun) — it is the single item that
-could re-open this fork, and nothing else remains. The package therefore stands
-as a negative result: `target proof: CLOSED`, kread backend `NONE`, kwrite
-backend `NONE`, uid 501.
+**Historical resolution 2026-11-15 — superseded [O].** The former CLOSED
+paragraph recorded the then-current CLCD2, IPC, AGX, KASLR, and parser results.
+Subsequent G7/G14 work reopened residual device tests, so that paragraph is
+retained as history and is not the current master-fork verdict. The current
+package remains inconclusive for G1: uid 501, no demonstrated arbitrary kread
+or kwrite, and open continuation tests. Do not convert the bookkeeping fields
+into an absence proof.
+
+**Selector-27 escalation recheck 2026-11-22 [O].** A corrected disposable
+probe ran the documented bring-up on AppleCLCD2 client types 0–3, then tested
+anonymous and IOSurface-backed caller ranges. All returned `0xe00002c2`; no
+output or canary changed and the device stayed booted. This is a clean bounded
+negative for the valid caller-range escalation branch. It does not reclassify
+the historical zero-range assertion DoS, and it does not close privileged or
+non-app DCP callers. Receipt:
+`results/clcd2_valid_caller_range_recheck_2026-11-22.md`.
+
+The follow-up 24A446 and 24C5037i caller scan found the same four-reference
+DCP veneer topology and the same four fatal `map_memory_dart` error branches.
+It found no alternate ordinary-app task source or error-return path. The
+privileged or non-app task branch remains open. Receipt:
+`results/clcd2_map_helper_caller_scan_2026-11-22.md`.
+
+**Independent R/W grading and selector-17 reclaim follow-up 2026-11-22 [O].**
+The readiness fields were not treated as an absence proof. A direct
+`decmpfs repeat 20 chunked-produce0-one` run returned twenty 131072-byte
+buffers. Raw buffers pulled from the device contain kernel-shaped qwords at
+changing offsets, confirming the existing bounded kernel-heap disclosure on
+24A446. The disclosure is read-only and does not select an arbitrary kernel
+address, so it does not flip G1 to arbitrary-kread OPEN.
+
+The selector-17 reclaimer produced two independent null-UAF panics. The
+no-spray staged baseline and a 144-live-client same-type spray both reported
+`x0=0`, `far=8` at the IOSurface/IOGPU/AGX site. A 992-client run exhausted
+the connection path and wedged the process, so it remains inconclusive. The
+same-zone replacement branch stays open as a schedule/allocator question;
+the two bounded null results do not close it. Receipt:
+`results/iosurface_krw_independent_recheck_2026-11-22.md`.
+
+**Saturated same-zone falsifier 2026-11-22 [O].** A bounded 512-client
+`IOSurfaceRootUserClient` ring completed 55 staged fills. The first live walk
+and all 54 walks after draining the prior 512-client set returned `st=4`; the
+process reached its summary and exit marker without a panic or wedge. This is
+a clean negative for the saturated ring schedule and removes the earlier
+client-cap confound. It does not prove that every allocator schedule fails,
+so the broader same-zone branch remains a named schedule question rather than
+an arbitrary R/W result. Receipt:
+`results/iosurface_samezone_512_ring_release_2026-11-22.md`.
+
+**32-client in-flight same-zone ring 2026-11-23 [O].** The installed v16
+harness kept selector-17 workers in flight while it opened a 32-client
+`IOSurfaceRootUserClient` ring. It completed 130 victim rounds with
+`got=32,pool=32` on every fill, 130 controlled walks, and 129 ring-release
+walks. All 259 status values were `st=4`; the process reached its summary and
+exit marker, and no new panic appeared. This is a clean negative for the
+32-client, 20-ms-gap, 1,000-unit-pre-gap schedule. It does not close the
+broader in-flight allocator question or establish arbitrary kernel R/W.
+Receipt: `results/iosurface_ios32_inflight_ring_recheck_2026-11-23.md`.
+
+**IPC1 full-arm device recheck 2026-11-23 [O].** The exact
+`ipc1race 45 4` arm did not emit its kernel-oracle receipt. The installed
+helper was killed by iOS's CPU resource limit after 48 seconds of CPU time in
+58 seconds; CoreDevice copied a `VTDraw.cpu_resource_fatal` report, not a new
+`panic-full` kernel report. The helper was relaunched without reinstalling or
+changing iOS. This is inconclusive for IPC1 reachability and remains listed
+for a lower-duty later run; it is not a clean IPC1 negative and does not
+demonstrate arbitrary kernel R/W. Receipt:
+`results/ipc1race_resource_fatal_recheck_2026-11-23.md`.
+
+The lower-duty continuation then ran `ipc1race 10 1` and `dnnotify 10 1`.
+IPC1 completed 60 table-growth rounds and 7,052,444 notify calls with normal
+`kr=0`; dnnotify completed 2,739,392 owner loops and 8,218,176 registrations
+with only its expected `kr=0`/`kr=0xf` results. Both survived without a panic
+or reboot. These are clean negatives for the exact one-thread cells only; the
+broader IPC reachability question remains open. Receipt:
+`results/ipc_lifetime_low_duty_recheck_2026-11-23.md`.
+
+The same lower-duty shape ran the H2 `iokmap 10 1` arm. It survived, but all
+362,179 mapping attempts failed (`map ok=0`, `unmap=0`, `head_reachable=0`),
+so the `IOSKMapper::free` teardown path was not exercised. This is
+inconclusive for H2, not a clean negative. Receipt:
+`results/iokmap_low_duty_recheck_2026-11-23.md`.
+
+**AUC replacement candidate recheck 2026-11-23 [O].** The AUC service matched
+on MiPhone but `IOServiceOpen` failed with `0xe00002e2` for every client type
+0–7. This is a clean negative for AUC as an app-driven same-zone reclaimer in
+the selector-17 replacement branch. It does not close the broader in-flight
+allocator question. Receipt:
+`results/iosurface_auc_reachability_recheck_2026-11-23.md`.
+
+**Remaining 24B156 DCP delta audit 2026-11-23 [O].** The nine changed
+`IOMobileGraphicsFamily-DCP` bodies and the new `AppleDCP` response and
+telemetry paths were re-decompiled from the shipped 24A446 and 24B156 kexts.
+The delta adds bounded response-size checks, fixed-size copies to fixed
+expert-object fields, a twelve-entry notification-list bound, a `0xbc`
+argument guard before one unresolved virtual slot, and fixed 20-entry
+telemetry arrays. No direct arbitrary destination, arbitrary value,
+unbounded copy length, or copyout path was observed. This is a clean negative
+for direct arbitrary R/W in this delta. The unresolved virtual implementations,
+EPI transport provenance, and privileged/non-app caller branch remain later
+investigation. Receipt:
+`results/dcp_remaining_delta_audit_2026-11-23.md`.
+
+**27.3 beta DCP delta audit 2026-11-23 [O].** The host-only three-way
+comparison of 24A446, 24B119, and 24C5037i produced 23 27.3-only DCP
+candidate bodies. The new `_task_lock` path is initialization. The PBL/SCL
+capture property is capped at 1,000 before bounded internal allocations, the
+SCL worker uses fixed internal tables, and the async-remap path logs a fixed
+status after an internal callback. The sole explicit new index guard tightens
+an internal table access. No reviewed body has a caller-selected destination,
+caller-selected value, unbounded copy, direct copyout, or user-data-as-address
+operation. This is a clean static negative for direct arbitrary R/W in the
+reviewed beta delta. Indirect virtual providers, privileged/non-app callers,
+and the known CLCD2 DoS remain open. Receipt:
+`results/dcp_27_3_beta_delta_audit_2026-11-23.md`.
 
 **Git branches:** `kern-read-open` and `kern-read-closed` carry the per-branch
 decision docs (`docs/paths/`).
@@ -180,6 +286,38 @@ path took **6 000** mutations with 0 unusual outcomes (§199). Stays grey (the
 decisive test is named, not silently promoted) — but it is a low-prospect
 target, not a hidden win.
 
+**Typed matrix update 2026-11-21 [O].** An isolated uid-501 iOS probe sent 36
+messages with real UUIDs, UUID arrays, nested dictionaries, large arrays, data,
+wrong types, and protocol-version variants across all nine recovered request
+names. Every case returned a normal request-specific reply. This is a clean
+negative for the exercised typed shapes only. Receipt:
+`results/g4_pkd_typed_matrix_2026-11-21.md`.
+
+**Exact annotation matrix update 2026-11-21 [O].** The 24A446 framework and
+device exports resolved the exact keys: `annotations`, `election`, `bootuuid`,
+`timestamp`, and `extension`. A corrected probe sent four protocol-v3 schema
+variants to both `annotate` and `bulk-annotate`, with the required single
+request UUID array and an unknown UUID in the bulk map. All eight calls
+returned synchronously. The normal empty or unknown-plugin replies, a live
+pkd process, zero pkd crash reports, and the unchanged helper identity/R-W
+oracle are a **clean negative for this exact-schema, unknown-UUID matrix**.
+Receipt: `results/g4_pkd_exact_annotation_matrix_2026-11-21.md`.
+
+**Real plug-in UUID callback recheck 2026-11-22 [O].** A separate uid-501
+probe repeated the exact `annotate` and `bulk-annotate` shapes with the
+recovered `AlchemistInferenceProvider` UUID
+`B0A3B2D5-92C6-51CC-A486-2AC341D34B62`. Three corrected launches produced a
+reply callback for both requests, with no timeout, `pkd` crash, device panic,
+or privilege change. This is a clean bounded negative for exact real-UUID
+request/reply liveness. The probe did not decode reply semantics, so it does
+not prove a successful annotation mutation or close G4. Receipt:
+`results/g4_pkd_real_plugin_annotation_recheck_2026-11-22.md`.
+
+G4 remains later investigation. The run did not exercise a successful
+annotation mutation on an existing plug-in. Several empty replies do not prove
+semantic consumption of every field. The `add` path remains entitlement-gated
+before payload parsing.
+
 **coresymbolicationd branch — CLOSED [O] (2026-11-15).** The second delivered
 surface under G4 is now resolved. The daemon binary was extracted from the
 24A446 IPSW (`ipsw extract --files --pattern '.*coresymbolicationd.*'`), its
@@ -271,6 +409,26 @@ grey.
 
 **Decisive test:** instrumented capture of post-`close` messages on the
 observer port during a foreground/background toggle.
+
+The current-source observer harness was retried with a 10-second receive
+window. Its first UIKit entry variant produced no result, and its explicit
+`UIApplicationMain` variant terminated with signal 5 before emitting selector,
+close, or message data. This is a harness failure, not a kernel result.
+G7 remains later investigation until a stable observer produces a definitive
+clean negative or clean positive. Receipt:
+`results/g7_current_observer_harness_recheck_2026-11-21.md`.
+
+**Independent lifetime recheck 2026-11-22 [O].** The refreshed helper ran the
+private-notify matrix (`iosnotify rounds=256 spray=128 workers=4 spraynotify`)
+and completed with 512 stale-set successes, 256 stale-remove successes, and
+zero ID reuse or process fault. The public `iosrace 8 30` matrix completed
+861,689 create/drop operations and 10,431,768 lookups without a panic. A
+current `ios17observe surfaces=256 wait=1000` run saw zero post-close messages,
+but correctly stayed `INCONCLUSIVE_NO_POST_CLOSE_MESSAGE`. These are bounded
+matrix results. They do not prove absence of the UAF, because the spray does
+not expose a verified same-zone replacement of the freed client and the
+observer window is bounded. Receipt:
+`results/iosurface_krw_independent_recheck_2026-11-22.md`.
 
 ## G8 — METHODOLOGY prerequisites (the two additional primitives)
 
@@ -548,7 +706,7 @@ fixed-offset / validated-slot). The residual therefore **closes negative** —
 the whole selector-map family inherits the "app-openable surface is clean"
 result. STATUS §343, `results/selmap_vcall_24A446_2026-11-15.md`.
 
-## G12 — Device-harness readiness & census-map coverage — buildability RESOLVED [O]; coverage OPEN
+## G12 — Device-harness readiness & census-map coverage — buildability RESOLVED [O]; coverage CLOSED (clean negative) [O]
 
 **Anchor:** `results/device_test_plan_2026-11-15.md`, `STATUS.md` §344,
 `lab/kc/device_surface_matrix.py`, `lab/kc/verify_app_build.sh`,
@@ -566,7 +724,7 @@ references `DnnotifyRace`/`PtmxKqueueRace`/`IokMapperProbe` and newer
 missing sources; the dirty paths were left untouched. So the buildable harness =
 **HEAD + the one-line fix**.
 
-**Coverage — OPEN.** `device_surface_matrix.py` maps the 14 census selector maps
+**Coverage — CLOSED (clean negative) [O] (2026-11-21).** `device_surface_matrix.py` maps the 14 census selector maps
 to the on-device dispatch (106 commands): **6/14 covered, 8/14 gaps** —
 `FairPlayIOKit` (21 sels), `IOAudio2Family` ×2, `IOStreamFamily` ×2,
 `AppleMultitouchDriver`, `AppleActuatorDriver`, `AppleSMC`. The IOGPU maps are
@@ -599,9 +757,19 @@ reached only indirectly (Metal/AGX).
   app-openable census) — one command, already in the harness. (No numeric
   argument: a bare integer is parsed as the node cap, §10.1.)
 
-**Device blocker:** both A15 units are `unavailable` in
-`xcrun devicectl list devices`, so the decisive test is queued, not run. No
-device claim is made.
+**Historical device blocker (superseded 2026-11-21):** the original
+2026-11-16 entry was written while both A15 units were unavailable. The
+uncapped decisive run now has a device receipt and is graded below.
+
+**Resolution 2026-11-21 [O].** The decisive, uncapped `svcscan all` run on
+MiPhone scanned 1,081 nodes and 312 classes. It found 20 openable classes and
+zero openable members of the six G12 gap families: FairPlayIOKit,
+IOAudio2Family, IOStreamFamily, AppleMultitouchDriver, AppleActuatorDriver,
+and AppleSMC. The helper remained responsive; the post-run identity was
+uid/euid/gid 501/501/501 and `krwprep status` reported kread NONE and kwrite
+NONE. This is a clean negative for G12 openability only. It does not establish
+or close a kernel read/write primitive. Full receipt:
+`results/g12_svcscan_negative_2026-11-21.md`.
 
 ## G13 — kernel→user copy (`copyout`) undersized-source / over-read — CLOSED (negative-with-caveat) [O]
 
@@ -632,10 +800,10 @@ the size to `ldr`/opaque. Result: **CLOSED — negative-with-caveat.** Residual:
 recall is 6.7%, so the negative is *sampled*, not a proof over all 550 sites.
 **Not covered:** `copyout(stack_buf, user, len)` uninitialised-stack leaks (a
 write-tracking analysis, not an allocation-size one) — now analysed as **G14**
-(CLOSED negative-with-caveat). Detail:
+(static-subset negative; dynamic complement later investigation). Detail:
 `results/copyout_undersize_2026-11-15/README.md`, STATUS §349.
 
-## G14 — `copyout` uninitialised-stack leak (read class) — CLOSED (negative-with-caveat) [O]
+## G14 — `copyout` uninitialised-stack leak (read class) — two bounded positives; static 75-site subset resolved; dynamic complement LATER INVESTIGATION [O]
 
 **Anchor:** the class G13 explicitly does *not* cover
 (`results/copyout_undersize_2026-11-15/README.md` §4). `docs/GREY_AREAS.md` G1
@@ -667,16 +835,90 @@ stores, **17** filled by a helper call, **0 candidates**. **No uninitialised-sta
 `copyout` leak in the decidable set.** One initial candidate (`0x…a725df0`) was a
 tool bug — an `stp q0,q0` vector pair was modelled as 16 B not 32 B; fixed, and
 the frame is fully zero-initialised. Spot checks (4 sites) confirm the written
-intervals tightly cover each buffer. Result: **CLOSED — negative-with-caveat.**
-Residual: **41** sites have a non-constant length (need symbolic-range or dynamic
-analysis), **75** are skipped (`sp` modified before the site), and the 17
-call-covered sites rest on an over-approximation. Detail:
-`results/g14_stack_leak_2026-11-15/README.md`, STATUS §351. **Device-side
-confirmation** (read-leak oracle on returned buffers) remains the dynamic
-complement and is queued, not run (device blocked). Oracle tool:
-**`lab/kc/leak_classify.py`** (host classification of device read-backs; unit test
-`lab/test_leak_classify.py`); procedure in
-`results/device_test_plan_2026-11-15.md` §9.1.
+intervals tightly cover each buffer. Result: **DECIDABLE SUBSET NEGATIVE ONLY.**
+The follow-up static review reclassified **all 41** non-constant-length
+sites as clean negatives: **35** by direct stores, **5** by exact helper
+semantics, and **1** by a guarded-path proof.
+The final site at `0xfffffff00aa46ba4` is also a clean negative.
+Its callback output slots are zeroed, and the only later `copyout` branch is
+guarded by a fresh staging-object bit that the allocator clears. Five fresh
+MiPhone launches of the eligible `F_ADDFILESIGS_FOR_DYLD_SIM` caller returned
+success with the initialized canary tail unchanged.
+
+The SP-aware affine follow-up reached all **75** previously skipped sites. Its
+final accounting is **41** path-sensitive direct-store clean negatives, **1**
+path-length false candidate that is a clean negative, **7** manually resolved
+CFG or jump-table clean negatives, **21** manually resolved helper or callback
+clean negatives, **2** direct clean negatives, **1** `F_PREALLOCATE` clean
+negative, and **2** clean positives. The two clean positives are:
+
+* `csops` at `0xfffffff00a74bd7c`, operation 5: a fixed 0x14 copyout reads
+  from `sp+0x90`, which the case does not initialize. Five MiPhone runs
+  returned `rc=0` with deterministic non-canary bytes.
+* `csops` at `0xfffffff00a74c010`, operation 0x12: a fixed 0x42 copyout
+  follows a variable-length memcpy from `sp+0x90`. Five MiPhone runs returned
+  `rc=0` with deterministic non-canary bytes.
+
+The seven remaining CFG or jump-table cases are clean negatives. The 21
+helper-only sites are also clean negatives after exact disassembly. The full
+table, source ranges, and device receipt are in
+`results/g14_jump_table_followup_2026-11-21.md`.
+
+Do not promote G14 to CLOSED. The two `csops` results are clean positives for
+bounded kernel stack-copyout disclosure behavior, not controlled arbitrary
+kread. The broader dynamic complement remains later investigation. Standing remains
+`kread: NONE` and `kwrite: NONE`.
+
+Detail: `results/g14_nonconstant_length_followup_2026-11-21.md`,
+`results/g14_sp_aware_followup_2026-11-21.md`,
+`results/g14_jump_table_followup_2026-11-21.md`, STATUS §§351, 700–701.
+The earlier filesystem-gate result remains a separate later-investigation
+residual: `lab/kc/leak_classify.py` did not receive a buffer to classify.
+
+A fresh MiPhone `ksysfuzz all 557 0 20261121` campaign is a separate clean
+negative for the bounded write-direction oracle: 30,965 calls completed with
+zero OOB, weak-overrun, or userfault hits. It does not classify all returned
+bytes, so it does not close the G14 stack-read complement. Receipt:
+`results/ksysfuzz_dynamic_battery_2026-11-21.md`.
+
+The 2026-11-23 follow-up split the dynamic surface into four bounded modes:
+`sysctl` 240 calls, `getattrlist` 384, `proc_info` 384, and fd `ioctl` 384.
+All 1,392 journal records had `wrote=0`; OOB, weak-overrun, and userfault
+counters stayed at zero. The separate Mach pointer API sweep reported zero
+kernel-range hits, and IOSurface selector 6 returned 3,176 bytes with 12
+non-zero qwords but zero kernel-range pointers. These are clean negatives for
+the measured cells only. G14 remains open because the journals do not classify
+all returned bytes and the bounded decmpfs/`csops` disclosure positives remain
+separate. Receipt: `results/g14_kernel_surface_recheck_2026-11-23.md`.
+
+A host-only recurrence pass then checked 30 archived decmpfs buffers for a
+repeated high-half qword at moving offsets. It found 2,184 broad high-half
+qwords and 19 values occurring in at least two files, but zero values inside
+the exact 24A446 kernelcache image range. The repeated values are sentinel or
+structured-data patterns, not a build-resolved kernel pointer. This is a clean
+negative for that pointer-escalation step; the bounded disclosure remains a
+read-side positive and G14 stays open. Receipt:
+`results/g14_decmpfs_value_recurrence_recheck_2026-11-23.md`.
+
+The path-only explanation for the decmpfs zero-byte result was also tested.
+A disposable signed helper changed only the `repeatSweep` temporary root to
+`Documents/decmpfs_alt`. Three fresh `chunked-produce0-one` repeats still
+returned `stat=0 read=0B`. A subsequent default repeat exercised the six
+loaded hostile vectors, and every vector also returned `stat=0 read=0B`. This
+is a clean negative for the temporary-root hypothesis across that vector set,
+not for the broader decmpfs read class: no buffer reached the leak classifier,
+and the remaining state, grooming, and filesystem conditions stay later
+investigation. Receipt:
+`results/g14_decmpfs_alt_root_recheck_2026-11-21.md`.
+
+The disclosure-to-R/W escalation was then rechecked against the A446/B119
+AppleFSCompressionTypeZlib diff. B119 adds a bounded chunk-coverage check and
+zero-fill before the later decode path. No direct arbitrary R/W sink appears
+in the changed path. The full A446 and B119 kernelcaches resolve the `x3`
+caller provenance to stack-local or internal allocation/state pointers for
+the seven direct helper calls in each image. Keep this clean bounded negative
+separate from the broader disclosure lead. Receipt:
+`results/decmpfs_rw_escalation_recheck_2026-11-22.md`.
 
 ## G15 — `copyin` into a kernel stack buffer (write class) — CLOSED (negative-with-caveat) [O]
 
@@ -925,6 +1167,6 @@ addresses. Detail: `results/copy_family_enumeration_2026-11-15.md`, STATUS §352
 
 ## Where this leaves the tree
 
-* `main` — the analysis + negative-result record (G1 CLOSED, documented negative).
+* `main` — the analysis + unresolved-result record (G1 inconclusive, documented evidence).
 * `kern-read-open` — continuation plan if G1/G2 flip OPEN.
 * `kern-read-closed` — continuation plan if G1/G2 stay CLOSED.

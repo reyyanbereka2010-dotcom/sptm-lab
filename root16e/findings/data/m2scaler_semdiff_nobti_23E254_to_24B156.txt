@@ -1,0 +1,2984 @@
+com.apple.driver.AppleM2ScalerCSCDriver: funcs 8549 -> 10276, __text 0xf41dc -> 0x140e30 (+0x4cc54)
+sequence-changed (bti-stripped): 1093 paired, 81 removed, 1808 added
+  0xfffffff008d6bc68 -> 0xfffffff00908d478  ins 100 -> 166 (+66)  cmp 16
+  0xfffffff008d6bdf8 -> 0xfffffff00908d714  ins 994 -> 1970 (+976)  cmp 217
+  0xfffffff008d6cd80 -> 0xfffffff00908f5e0  ins 219 -> 224 (+5)  cmp 29
+  0xfffffff008d6d0ec -> 0xfffffff00908f964  ins 239 -> 253 (+14)  cmp 16
+  0xfffffff008d6d4a8 -> 0xfffffff00908fd5c  ins 169 -> 177 (+8)  cmp 16
+  0xfffffff008d6d74c -> 0xfffffff009090024  ins 456 -> 737 (+281)  cmp 71
+  0xfffffff008d6de6c -> 0xfffffff009090bac  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008d6dfa0 -> 0xfffffff009090cf0  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008d6e27c -> 0xfffffff009090fe4  ins 16 -> 15 (-1)  cmp 1
+  0xfffffff008d6e310 -> 0xfffffff009091078  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008d6eae4 -> 0xfffffff00909187c  ins 248 -> 257 (+9)  cmp 24
+  0xfffffff008d6eec4 -> 0xfffffff009091c84  ins 91 -> 104 (+13)  cmp 1
+  0xfffffff008d6f030 -> 0xfffffff009091e28  ins 54 -> 61 (+7)  cmp 1
+  0xfffffff008d6f108 -> 0xfffffff009091f20  ins 48 -> 52 (+4)  cmp 2
+  0xfffffff008d6f1c8 -> 0xfffffff009091ff4  ins 54 -> 61 (+7)  cmp 1
+  0xfffffff008d6f2a0 -> 0xfffffff0090920ec  ins 38 -> 48 (+10)  cmp 2
+  0xfffffff008d6f4bc -> 0xfffffff009092338  ins 269 -> 355 (+86)  cmp 26
+  0xfffffff008d6f8f4 -> 0xfffffff0090928c8  ins 279 -> 290 (+11)  cmp 16
+  0xfffffff008d6fd54 -> 0xfffffff009092d54  ins 479 -> 575 (+96)  cmp 48
+  0xfffffff008d704d0 -> 0xfffffff009093654  ins 499 -> 527 (+28)  cmp 38
+  0xfffffff008d70c9c -> 0xfffffff009093e94  ins 551 -> 538 (-13)  cmp 21
+  0xfffffff008d7153c -> 0xfffffff009094700  ins 461 -> 516 (+55)  cmp 39
+  0xfffffff008d71c70 -> 0xfffffff009094f14  ins 493 -> 521 (+28)  cmp 22
+  0xfffffff008d72424 -> 0xfffffff00909573c  ins 152 -> 165 (+13)  cmp 14
+  0xfffffff008d72efc -> 0xfffffff009096298  ins 13 -> 25 (+12)  cmp 0
+  0xfffffff008d72f34 -> 0xfffffff009096300  ins 223 -> 253 (+30)  cmp 6
+  0xfffffff008d732b0 -> 0xfffffff0090966f8  ins 180 -> 182 (+2)  cmp 10
+  ADDED    0xfffffff0090969dc  len 0x8
+  ADDED    0xfffffff0090969e4  len 0x8
+  ADDED    0xfffffff0090969ec  len 0xc
+  ADDED    0xfffffff0090969f8  len 0xc
+  ADDED    0xfffffff009096a04  len 0x8
+  ADDED    0xfffffff009096a0c  len 0x10
+  ADDED    0xfffffff009096a5c  len 0x8
+  ADDED    0xfffffff009096a64  len 0x8
+  ADDED    0xfffffff009096a6c  len 0xc
+  ADDED    0xfffffff009096a78  len 0x8
+  ADDED    0xfffffff009096a80  len 0xc
+  ADDED    0xfffffff009096a8c  len 0xc
+  ADDED    0xfffffff009096a98  len 0xc
+  ADDED    0xfffffff009096aa4  len 0xc
+  ADDED    0xfffffff009096ab0  len 0x8
+  ADDED    0xfffffff009096ab8  len 0x8
+  ADDED    0xfffffff009096ac0  len 0xc
+  ADDED    0xfffffff009096acc  len 0xc
+  0xfffffff008d73704 -> 0xfffffff009096c18  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff009096c64  len 0x8
+  ADDED    0xfffffff009096c6c  len 0x38
+  ADDED    0xfffffff009096ca4  len 0x38
+  ADDED    0xfffffff009096cdc  len 0x8
+  ADDED    0xfffffff009096ce4  len 0x8
+  ADDED    0xfffffff009096cec  len 0x48
+  ADDED    0xfffffff009096d34  len 0x18
+  ADDED    0xfffffff009096d4c  len 0x10
+  ADDED    0xfffffff009096d5c  len 0x4c
+  ADDED    0xfffffff009096da8  len 0x6c
+  ADDED    0xfffffff009096e14  len 0x14
+  ADDED    0xfffffff009096e28  len 0x5c
+  ADDED    0xfffffff009096e84  len 0x5c
+  ADDED    0xfffffff009096ee0  len 0x5c
+  ADDED    0xfffffff009096f3c  len 0x1b8
+  ADDED    0xfffffff0090970f4  len 0xac
+  ADDED    0xfffffff0090971a0  len 0xbc
+  ADDED    0xfffffff00909725c  len 0x88
+  ADDED    0xfffffff0090972e4  len 0x124
+  ADDED    0xfffffff009097408  len 0x8
+  ADDED    0xfffffff009097410  len 0xc
+  ADDED    0xfffffff00909741c  len 0xb8
+  ADDED    0xfffffff0090974d4  len 0x10
+  ADDED    0xfffffff0090974e4  len 0x10
+  ADDED    0xfffffff0090974f4  len 0x10
+  0xfffffff008d74034 -> 0xfffffff009097e10  ins 96 -> 92 (-4)  cmp 4
+  0xfffffff008d741b4 -> 0xfffffff009097f84  ins 38 -> 48 (+10)  cmp 1
+  0xfffffff008d7424c -> 0xfffffff009098048  ins 406 -> 407 (+1)  cmp 9
+  0xfffffff008d74e18 -> 0xfffffff009098c4c  ins 37 -> 43 (+6)  cmp 1
+  0xfffffff008d74eac -> 0xfffffff009098cfc  ins 45 -> 15 (-30)  cmp 0
+  0xfffffff008d74f60 -> 0xfffffff009098d3c  ins 45 -> 15 (-30)  cmp 0
+  0xfffffff008d75030 -> 0xfffffff009098d98  ins 6 -> 6 (+0)  cmp 0
+  0xfffffff008d7504c -> 0xfffffff009098db4  ins 19 -> 37 (+18)  cmp 0
+  0xfffffff008d7509c -> 0xfffffff009098e4c  ins 20 -> 39 (+19)  cmp 0
+  0xfffffff008d750f0 -> 0xfffffff009098eec  ins 19 -> 37 (+18)  cmp 0
+  0xfffffff008d75140 -> 0xfffffff009098f84  ins 20 -> 39 (+19)  cmp 0
+  0xfffffff008d751a0 -> 0xfffffff009099030  ins 22 -> 7 (-15)  cmp 0
+  0xfffffff008d751f8 -> 0xfffffff009099050  ins 22 -> 7 (-15)  cmp 0
+  0xfffffff008d75250 -> 0xfffffff009099070  ins 45 -> 15 (-30)  cmp 0
+  0xfffffff008d75304 -> 0xfffffff0090990b0  ins 45 -> 15 (-30)  cmp 0
+  0xfffffff008d753b8 -> 0xfffffff0090990f0  ins 22 -> 7 (-15)  cmp 0
+  0xfffffff008d75410 -> 0xfffffff009099110  ins 22 -> 7 (-15)  cmp 0
+  0xfffffff008d75468 -> 0xfffffff009099130  ins 67 -> 94 (+27)  cmp 0
+  0xfffffff008d75574 -> 0xfffffff0090992ac  ins 67 -> 94 (+27)  cmp 0
+  0xfffffff008d75680 -> 0xfffffff009099428  ins 3 -> 23 (+20)  cmp 0
+  ADDED    0xfffffff009099488  len 0x38
+  0xfffffff008d75dec -> 0xfffffff009099c34  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008d75e30 -> 0xfffffff009099c7c  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008d75ea0 -> 0xfffffff009099cf0  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008d75f08 -> 0xfffffff009099d5c  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008d760c8 -> 0xfffffff009099f28  ins 151 -> 154 (+3)  cmp 3
+  0xfffffff008d76a60 -> 0xfffffff00909a918  ins 79 -> 81 (+2)  cmp 0
+  0xfffffff008d76ba0 -> 0xfffffff00909aa60  ins 70 -> 72 (+2)  cmp 1
+  0xfffffff008d770e8 -> 0xfffffff00909afdc  ins 71 -> 73 (+2)  cmp 7
+  ADDED    0xfffffff00909b4ec  len 0x8
+  0xfffffff008d7794c -> 0xfffffff00909b88c  ins 94 -> 94 (+0)  cmp 0
+  0xfffffff008d77ac8 -> 0xfffffff00909ba08  ins 97 -> 99 (+2)  cmp 1
+  0xfffffff008d78610 -> 0xfffffff00909c5ac  ins 53 -> 54 (+1)  cmp 1
+  ADDED    0xfffffff00909c74c  len 0x8
+  ADDED    0xfffffff00909c754  len 0x10
+  ADDED    0xfffffff00909c778  len 0x174
+  ADDED    0xfffffff00909c8f8  len 0x8
+  ADDED    0xfffffff00909c900  len 0x8
+  0xfffffff008d78c5c -> 0xfffffff00909cdc4  ins 120 -> 119 (-1)  cmp 7
+  0xfffffff008d78f08 -> 0xfffffff00909d074  ins 99 -> 98 (-1)  cmp 1
+  0xfffffff008d79094 -> 0xfffffff00909d200  ins 69 -> 77 (+8)  cmp 5
+  0xfffffff008d791a8 -> 0xfffffff00909d338  ins 62 -> 66 (+4)  cmp 1
+  0xfffffff008d79340 -> 0xfffffff00909d4e4  ins 95 -> 112 (+17)  cmp 0
+  0xfffffff008d7952c -> 0xfffffff00909d718  ins 119 -> 133 (+14)  cmp 4
+  0xfffffff008d79708 -> 0xfffffff00909d930  ins 88 -> 97 (+9)  cmp 4
+  0xfffffff008d79868 -> 0xfffffff00909dab8  ins 69 -> 79 (+10)  cmp 4
+  0xfffffff008d7997c -> 0xfffffff00909dbf8  ins 206 -> 236 (+30)  cmp 8
+  0xfffffff008d79cb4 -> 0xfffffff00909dfac  ins 152 -> 170 (+18)  cmp 4
+  0xfffffff008d7a1e0 -> 0xfffffff00909e528  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008d7ae8c -> 0xfffffff00909f248  ins 332 -> 325 (-7)  cmp 6
+  0xfffffff008d7b920 -> 0xfffffff00909fcf0  ins 169 -> 176 (+7)  cmp 8
+  0xfffffff008d7c108 -> 0xfffffff0090a0520  ins 81 -> 86 (+5)  cmp 4
+  ADDED    0xfffffff0090a0860  len 0x8
+  ADDED    0xfffffff0090a1248  len 0x8
+  ADDED    0xfffffff0090a1250  len 0x10
+  ADDED    0xfffffff0090a1274  len 0x174
+  ADDED    0xfffffff0090a13f4  len 0x8
+  ADDED    0xfffffff0090a13fc  len 0x8
+  0xfffffff008d7d3f0 -> 0xfffffff0090a1a2c  ins 56 -> 81 (+25)  cmp 2
+  0xfffffff008d7d4d0 -> 0xfffffff0090a1b74  ins 38 -> 48 (+10)  cmp 0
+  0xfffffff008d7d568 -> 0xfffffff0090a1c38  ins 151 -> 170 (+19)  cmp 10
+  0xfffffff008d7df80 -> 0xfffffff0090a26c8  ins 58 -> 59 (+1)  cmp 0
+  ADDED    0xfffffff0090a2888  len 0x8
+  ADDED    0xfffffff0090a2890  len 0x10
+  ADDED    0xfffffff0090a28b4  len 0x174
+  ADDED    0xfffffff0090a2a34  len 0x8
+  ADDED    0xfffffff0090a2a3c  len 0x8
+  0xfffffff008d7edbc -> 0xfffffff0090a3704  ins 117 -> 117 (+0)  cmp 10
+  0xfffffff008d7ef90 -> 0xfffffff0090a38dc  ins 6 -> 6 (+0)  cmp 1
+  0xfffffff008d7efd4 -> 0xfffffff0090a3920  ins 242 -> 242 (+0)  cmp 7
+  0xfffffff008d7f580 -> 0xfffffff0090a3ed4  ins 101 -> 106 (+5)  cmp 5
+  0xfffffff008d7f7a4 -> 0xfffffff0090a4110  ins 34 -> 38 (+4)  cmp 2
+  0xfffffff008d7f82c -> 0xfffffff0090a41ac  ins 25 -> 29 (+4)  cmp 3
+  0xfffffff008d7fc6c -> 0xfffffff0090a4628  ins 71 -> 73 (+2)  cmp 7
+  ADDED    0xfffffff0090a4c0c  len 0x8
+  0xfffffff008d802f4 -> 0xfffffff0090a4cdc  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff0090a4d28  len 0x8
+  ADDED    0xfffffff0090a4d30  len 0x38
+  ADDED    0xfffffff0090a4d68  len 0x38
+  ADDED    0xfffffff0090a4da0  len 0x8
+  ADDED    0xfffffff0090a4da8  len 0x8
+  ADDED    0xfffffff0090a4db0  len 0x48
+  ADDED    0xfffffff0090a4df8  len 0x18
+  ADDED    0xfffffff0090a4e10  len 0x10
+  ADDED    0xfffffff0090a4e20  len 0x4c
+  ADDED    0xfffffff0090a4e6c  len 0x6c
+  ADDED    0xfffffff0090a4ed8  len 0x14
+  ADDED    0xfffffff0090a4eec  len 0x5c
+  ADDED    0xfffffff0090a4f48  len 0x5c
+  ADDED    0xfffffff0090a4fa4  len 0x14
+  ADDED    0xfffffff0090a4fb8  len 0x8
+  ADDED    0xfffffff0090a4fc0  len 0x8
+  ADDED    0xfffffff0090a4fc8  len 0x8
+  ADDED    0xfffffff0090a4fd0  len 0xc
+  ADDED    0xfffffff0090a4fdc  len 0xc
+  ADDED    0xfffffff0090a4fe8  len 0x8
+  ADDED    0xfffffff0090a4ff0  len 0x10
+  ADDED    0xfffffff0090a5000  len 0x8
+  ADDED    0xfffffff0090a5008  len 0x8
+  ADDED    0xfffffff0090a5010  len 0xc
+  ADDED    0xfffffff0090a501c  len 0xb8
+  ADDED    0xfffffff0090a50d4  len 0x10
+  0xfffffff008d80dc4 -> 0xfffffff0090a5b70  ins 140 -> 146 (+6)  cmp 13
+  0xfffffff008d80ff4 -> 0xfffffff0090a5dbc  ins 57 -> 57 (+0)  cmp 1
+  REMOVED  0xfffffff008d811a4  len 0x78
+  0xfffffff008d818e8 -> 0xfffffff0090a6678  ins 141 -> 145 (+4)  cmp 3
+  0xfffffff008d81b3c -> 0xfffffff0090a68e0  ins 15 -> 18 (+3)  cmp 0
+  0xfffffff008d81b7c -> 0xfffffff0090a692c  ins 21 -> 23 (+2)  cmp 2
+  0xfffffff008d81bd4 -> 0xfffffff0090a698c  ins 27 -> 32 (+5)  cmp 0
+  0xfffffff008d81c40 -> 0xfffffff0090a6a10  ins 15 -> 20 (+5)  cmp 0
+  0xfffffff008d81d18 -> 0xfffffff0090a6b04  ins 62 -> 174 (+112)  cmp 6
+  0xfffffff008d81e10 -> 0xfffffff0090a6dc0  ins 48 -> 7 (-41)  cmp 0
+  ADDED    0xfffffff0090a6de0  len 0xc8
+  0xfffffff008d81f78 -> 0xfffffff0090a6f54  ins 102 -> 101 (-1)  cmp 1
+  0xfffffff008d82110 -> 0xfffffff0090a70ec  ins 95 -> 95 (+0)  cmp 5
+  0xfffffff008d8228c -> 0xfffffff0090a726c  ins 86 -> 98 (+12)  cmp 5
+  0xfffffff008d823e4 -> 0xfffffff0090a73f8  ins 116 -> 116 (+0)  cmp 3
+  0xfffffff008d825e0 -> 0xfffffff0090a75f8  ins 7 -> 79 (+72)  cmp 4
+  REMOVED  0xfffffff008d82600  len 0x13c
+  0xfffffff008d82768 -> 0xfffffff0090a7764  ins 153 -> 156 (+3)  cmp 4
+  0xfffffff008d82a84 -> 0xfffffff0090a7a90  ins 24 -> 26 (+2)  cmp 0
+  0xfffffff008d82ae8 -> 0xfffffff0090a7afc  ins 45 -> 45 (+0)  cmp 1
+  0xfffffff008d82b9c -> 0xfffffff0090a7bb4  ins 175 -> 179 (+4)  cmp 9
+  0xfffffff008d82e58 -> 0xfffffff0090a7e84  ins 89 -> 90 (+1)  cmp 6
+  0xfffffff008d835d8 -> 0xfffffff0090a861c  ins 47 -> 54 (+7)  cmp 2
+  0xfffffff008d83c0c -> 0xfffffff0090a8c9c  ins 136 -> 136 (+0)  cmp 4
+  0xfffffff008d83e2c -> 0xfffffff0090a8ec0  ins 93 -> 92 (-1)  cmp 4
+  0xfffffff008d83fa0 -> 0xfffffff0090a9034  ins 72 -> 73 (+1)  cmp 4
+  0xfffffff008d847f4 -> 0xfffffff0090a98bc  ins 91 -> 98 (+7)  cmp 2
+  0xfffffff008d84960 -> 0xfffffff0090a9a48  ins 204 -> 224 (+20)  cmp 6
+  0xfffffff008d84c90 -> 0xfffffff0090a9dcc  ins 107 -> 112 (+5)  cmp 10
+  0xfffffff008d84e3c -> 0xfffffff0090a9f90  ins 251 -> 278 (+27)  cmp 26
+  0xfffffff008d8529c -> 0xfffffff0090aa464  ins 44 -> 51 (+7)  cmp 1
+  0xfffffff008d85358 -> 0xfffffff0090aa540  ins 16 -> 15 (-1)  cmp 1
+  0xfffffff008d85468 -> 0xfffffff0090aa654  ins 11 -> 6 (-5)  cmp 0
+  0xfffffff008d85494 -> 0xfffffff0090aa66c  ins 4 -> 12 (+8)  cmp 0
+  0xfffffff008d854b4 -> 0xfffffff0090aa6ac  ins 18 -> 4 (-14)  cmp 0
+  ADDED    0xfffffff0090aa6bc  len 0x4c
+  0xfffffff008d855e8 -> 0xfffffff0090aa800  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008d85c9c -> 0xfffffff0090aaed4  ins 33 -> 41 (+8)  cmp 1
+  0xfffffff008d8606c -> 0xfffffff0090ab2d8  ins 337 -> 411 (+74)  cmp 27
+  0xfffffff008d865b0 -> 0xfffffff0090ab948  ins 433 -> 487 (+54)  cmp 28
+  0xfffffff008d86c74 -> 0xfffffff0090ac0e8  ins 71 -> 76 (+5)  cmp 4
+  0xfffffff008d86df0 -> 0xfffffff0090ac27c  ins 257 -> 269 (+12)  cmp 16
+  0xfffffff008d871f4 -> 0xfffffff0090ac6b4  ins 33 -> 96 (+63)  cmp 4
+  0xfffffff008d87ca8 -> 0xfffffff0090ad294  ins 193 -> 191 (-2)  cmp 8
+  0xfffffff008d8807c -> 0xfffffff0090ad668  ins 60 -> 60 (+0)  cmp 0
+  0xfffffff008d8851c -> 0xfffffff0090adb30  ins 136 -> 136 (+0)  cmp 4
+  0xfffffff008d8873c -> 0xfffffff0090add54  ins 93 -> 92 (-1)  cmp 4
+  0xfffffff008d888b0 -> 0xfffffff0090adec8  ins 72 -> 73 (+1)  cmp 4
+  REMOVED  0xfffffff008d89194  len 0x78
+  0xfffffff008d894b4 -> 0xfffffff0090aeaac  ins 116 -> 22 (-94)  cmp 0
+  0xfffffff008d89688 -> 0xfffffff0090aeb08  ins 151 -> 42 (-109)  cmp 2
+  ADDED    0xfffffff0090aebb4  len 0x138
+  ADDED    0xfffffff0090aecec  len 0xa8
+  ADDED    0xfffffff0090aed94  len 0x1d8
+  ADDED    0xfffffff0090aef6c  len 0x8
+  ADDED    0xfffffff0090aef74  len 0xc
+  ADDED    0xfffffff0090aef80  len 0xb8
+  ADDED    0xfffffff0090af038  len 0x10
+  ADDED    0xfffffff0090af048  len 0x4c
+  ADDED    0xfffffff0090af094  len 0x8
+  ADDED    0xfffffff0090af09c  len 0x38
+  ADDED    0xfffffff0090af0d4  len 0x38
+  ADDED    0xfffffff0090af10c  len 0x8
+  ADDED    0xfffffff0090af114  len 0x8
+  ADDED    0xfffffff0090af11c  len 0x48
+  ADDED    0xfffffff0090af164  len 0x18
+  ADDED    0xfffffff0090af17c  len 0x10
+  ADDED    0xfffffff0090af18c  len 0x4c
+  ADDED    0xfffffff0090af1d8  len 0x6c
+  ADDED    0xfffffff0090af244  len 0x14
+  ADDED    0xfffffff0090af258  len 0x5c
+  ADDED    0xfffffff0090af2b4  len 0x5c
+  ADDED    0xfffffff0090af310  len 0x1d4
+  ADDED    0xfffffff0090af4e4  len 0x26c
+  0xfffffff008d89e50 -> 0xfffffff0090afce4  ins 222 -> 222 (+0)  cmp 13
+  0xfffffff008d8a274 -> 0xfffffff0090b010c  ins 127 -> 127 (+0)  cmp 2
+  0xfffffff008d8a540 -> 0xfffffff0090b03e0  ins 146 -> 144 (-2)  cmp 8
+  0xfffffff008d8a788 -> 0xfffffff0090b0624  ins 134 -> 140 (+6)  cmp 1
+  0xfffffff008d8a9a0 -> 0xfffffff0090b0858  ins 129 -> 145 (+16)  cmp 6
+  0xfffffff008d8adc4 -> 0xfffffff0090b0cc4  ins 56 -> 56 (+0)  cmp 1
+  0xfffffff008d8afa0 -> 0xfffffff0090b0ea8  ins 83 -> 82 (-1)  cmp 2
+  0xfffffff008d8b0ec -> 0xfffffff0090b0ff4  ins 28 -> 28 (+0)  cmp 1
+  0xfffffff008d8b15c -> 0xfffffff0090b1068  ins 34 -> 33 (-1)  cmp 0
+  0xfffffff008d8b1e4 -> 0xfffffff0090b10f0  ins 475 -> 473 (-2)  cmp 39
+  0xfffffff008d8b950 -> 0xfffffff0090b1858  ins 99 -> 101 (+2)  cmp 10
+  0xfffffff008d8bae8 -> 0xfffffff0090b19f8  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008d8bc1c -> 0xfffffff0090b1b3c  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008d8c2d8 -> 0xfffffff0090b221c  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008d8c39c -> 0xfffffff0090b22e4  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff0090b2330  len 0x8
+  ADDED    0xfffffff0090b2338  len 0x38
+  ADDED    0xfffffff0090b2370  len 0x38
+  ADDED    0xfffffff0090b23a8  len 0x8
+  ADDED    0xfffffff0090b23b0  len 0x8
+  ADDED    0xfffffff0090b23b8  len 0x48
+  ADDED    0xfffffff0090b2400  len 0x18
+  ADDED    0xfffffff0090b2418  len 0x10
+  ADDED    0xfffffff0090b2428  len 0x4c
+  ADDED    0xfffffff0090b2474  len 0x6c
+  ADDED    0xfffffff0090b24e0  len 0x14
+  ADDED    0xfffffff0090b24f4  len 0x5c
+  ADDED    0xfffffff0090b2550  len 0x5c
+  ADDED    0xfffffff0090b25ac  len 0x14
+  ADDED    0xfffffff0090b25c0  len 0xc
+  ADDED    0xfffffff0090b25cc  len 0xc
+  ADDED    0xfffffff0090b25d8  len 0xc
+  ADDED    0xfffffff0090b25e4  len 0x14
+  ADDED    0xfffffff0090b25f8  len 0x18
+  ADDED    0xfffffff0090b2610  len 0x10
+  ADDED    0xfffffff0090b2620  len 0x18
+  ADDED    0xfffffff0090b2638  len 0x250
+  ADDED    0xfffffff0090b2888  len 0x10
+  ADDED    0xfffffff0090b2898  len 0x2c
+  ADDED    0xfffffff0090b28c4  len 0x140
+  ADDED    0xfffffff0090b2a04  len 0x58
+  ADDED    0xfffffff0090b2a5c  len 0x274
+  ADDED    0xfffffff0090b2cd0  len 0x3c
+  ADDED    0xfffffff0090b2d0c  len 0x28
+  ADDED    0xfffffff0090b2d34  len 0x154
+  ADDED    0xfffffff0090b2e88  len 0x3c
+  ADDED    0xfffffff0090b2ec4  len 0x9c
+  ADDED    0xfffffff0090b2f60  len 0x60
+  ADDED    0xfffffff0090b2fc0  len 0x8
+  ADDED    0xfffffff0090b2fc8  len 0xc
+  ADDED    0xfffffff0090b2fd4  len 0x14
+  ADDED    0xfffffff0090b2fe8  len 0x174
+  ADDED    0xfffffff0090b315c  len 0xc
+  ADDED    0xfffffff0090b3168  len 0x8
+  ADDED    0xfffffff0090b3170  len 0xc
+  ADDED    0xfffffff0090b317c  len 0xc
+  ADDED    0xfffffff0090b3188  len 0x18
+  ADDED    0xfffffff0090b31a0  len 0x24
+  ADDED    0xfffffff0090b31c4  len 0x8
+  ADDED    0xfffffff0090b31cc  len 0xc
+  ADDED    0xfffffff0090b31d8  len 0xc
+  ADDED    0xfffffff0090b31e4  len 0xc
+  ADDED    0xfffffff0090b31f0  len 0xc
+  ADDED    0xfffffff0090b31fc  len 0xc
+  ADDED    0xfffffff0090b3208  len 0xe0
+  ADDED    0xfffffff0090b32e8  len 0xb8
+  ADDED    0xfffffff0090b33a0  len 0x10
+  0xfffffff008d8ce70 -> 0xfffffff0090b3e74  ins 304 -> 336 (+32)  cmp 20
+  0xfffffff008d8d330 -> 0xfffffff0090b43b8  ins 22 -> 24 (+2)  cmp 1
+  0xfffffff008d8e0d0 -> 0xfffffff0090b51d8  ins 23 -> 29 (+6)  cmp 6
+  0xfffffff008d8e130 -> 0xfffffff0090b5250  ins 83 -> 85 (+2)  cmp 1
+  0xfffffff008d8f404 -> 0xfffffff0090b6534  ins 53 -> 91 (+38)  cmp 7
+  0xfffffff008d8fcb4 -> 0xfffffff0090b6eb4  ins 206 -> 205 (-1)  cmp 9
+  0xfffffff008d900c0 -> 0xfffffff0090b72c0  ins 61 -> 55 (-6)  cmp 1
+  0xfffffff008d901b4 -> 0xfffffff0090b73a0  ins 45 -> 51 (+6)  cmp 0
+  0xfffffff008d90d80 -> 0xfffffff0090b7f8c  ins 1422 -> 1639 (+217)  cmp 63
+  0xfffffff008d923b8 -> 0xfffffff0090b992c  ins 95 -> 96 (+1)  cmp 10
+  0xfffffff008d92bb4 -> 0xfffffff0090ba13c  ins 179 -> 183 (+4)  cmp 4
+  0xfffffff008d932d4 -> 0xfffffff0090ba884  ins 105 -> 109 (+4)  cmp 4
+  0xfffffff008d93504 -> 0xfffffff0090baacc  ins 137 -> 143 (+6)  cmp 1
+  0xfffffff008d93728 -> 0xfffffff0090bad0c  ins 283 -> 288 (+5)  cmp 24
+  0xfffffff008d93b94 -> 0xfffffff0090bb190  ins 213 -> 223 (+10)  cmp 5
+  0xfffffff008d93ee8 -> 0xfffffff0090bb510  ins 133 -> 137 (+4)  cmp 4
+  0xfffffff008d94358 -> 0xfffffff0090bb998  ins 145 -> 143 (-2)  cmp 8
+  0xfffffff008d9459c -> 0xfffffff0090bbbd8  ins 84 -> 82 (-2)  cmp 4
+  0xfffffff008d946ec -> 0xfffffff0090bbd24  ins 151 -> 157 (+6)  cmp 3
+  0xfffffff008d94948 -> 0xfffffff0090bbf9c  ins 177 -> 179 (+2)  cmp 5
+  0xfffffff008d94c0c -> 0xfffffff0090bc26c  ins 49 -> 54 (+5)  cmp 4
+  0xfffffff008d94cd0 -> 0xfffffff0090bc348  ins 50 -> 55 (+5)  cmp 3
+  0xfffffff008d957dc -> 0xfffffff0090bcea0  ins 140 -> 130 (-10)  cmp 21
+  0xfffffff008d95a20 -> 0xfffffff0090bd0c0  ins 34 -> 36 (+2)  cmp 1
+  0xfffffff008d95bc8 -> 0xfffffff0090bd278  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff0090bd2c4  len 0x8
+  ADDED    0xfffffff0090bd2cc  len 0x38
+  ADDED    0xfffffff0090bd304  len 0x38
+  ADDED    0xfffffff0090bd33c  len 0x8
+  ADDED    0xfffffff0090bd344  len 0x8
+  ADDED    0xfffffff0090bd34c  len 0x48
+  ADDED    0xfffffff0090bd394  len 0x18
+  ADDED    0xfffffff0090bd3ac  len 0x10
+  ADDED    0xfffffff0090bd3bc  len 0x4c
+  ADDED    0xfffffff0090bd408  len 0x6c
+  ADDED    0xfffffff0090bd474  len 0x14
+  ADDED    0xfffffff0090bd488  len 0x5c
+  ADDED    0xfffffff0090bd4e4  len 0x5c
+  ADDED    0xfffffff0090bd540  len 0xc
+  ADDED    0xfffffff0090bd54c  len 0x8
+  ADDED    0xfffffff0090bd554  len 0x8
+  ADDED    0xfffffff0090bd55c  len 0x8
+  ADDED    0xfffffff0090bd564  len 0x28
+  ADDED    0xfffffff0090bd58c  len 0xb8
+  ADDED    0xfffffff0090bd644  len 0x10
+  ADDED    0xfffffff0090bd654  len 0x4c
+  ADDED    0xfffffff0090bd6a0  len 0x8
+  ADDED    0xfffffff0090bd6a8  len 0x38
+  ADDED    0xfffffff0090bd6e0  len 0x38
+  ADDED    0xfffffff0090bd718  len 0x8
+  ADDED    0xfffffff0090bd720  len 0x8
+  ADDED    0xfffffff0090bd728  len 0x48
+  ADDED    0xfffffff0090bd770  len 0x18
+  ADDED    0xfffffff0090bd788  len 0x10
+  ADDED    0xfffffff0090bd798  len 0x4c
+  ADDED    0xfffffff0090bd7e4  len 0x6c
+  ADDED    0xfffffff0090bd850  len 0x14
+  ADDED    0xfffffff0090bd864  len 0x5c
+  ADDED    0xfffffff0090bd8c0  len 0x5c
+  ADDED    0xfffffff0090bd91c  len 0x54
+  ADDED    0xfffffff0090bd970  len 0xc0
+  ADDED    0xfffffff0090bda30  len 0x128
+  ADDED    0xfffffff0090bdb58  len 0xc4
+  ADDED    0xfffffff0090bdc1c  len 0xc0
+  ADDED    0xfffffff0090bdcdc  len 0xc0
+  ADDED    0xfffffff0090bdd9c  len 0x8
+  ADDED    0xfffffff0090bdda4  len 0x8
+  ADDED    0xfffffff0090bddac  len 0x8
+  ADDED    0xfffffff0090bddb4  len 0x8
+  ADDED    0xfffffff0090bddbc  len 0x8
+  ADDED    0xfffffff0090bddc4  len 0x8
+  ADDED    0xfffffff0090bddcc  len 0x8
+  ADDED    0xfffffff0090bddd4  len 0x8
+  ADDED    0xfffffff0090bdddc  len 0x8
+  ADDED    0xfffffff0090bdde4  len 0xb8
+  ADDED    0xfffffff0090bde9c  len 0x10
+  0xfffffff008d963a4 -> 0xfffffff0090be63c  ins 337 -> 411 (+74)  cmp 27
+  0xfffffff008d968e8 -> 0xfffffff0090becac  ins 440 -> 495 (+55)  cmp 29
+  0xfffffff008d96fc8 -> 0xfffffff0090bf46c  ins 71 -> 76 (+5)  cmp 4
+  ADDED    0xfffffff0090bf744  len 0x4c
+  ADDED    0xfffffff0090bf790  len 0x8
+  ADDED    0xfffffff0090bf798  len 0x38
+  ADDED    0xfffffff0090bf7d0  len 0x38
+  ADDED    0xfffffff0090bf808  len 0x8
+  ADDED    0xfffffff0090bf810  len 0x8
+  ADDED    0xfffffff0090bf818  len 0x48
+  ADDED    0xfffffff0090bf860  len 0x18
+  ADDED    0xfffffff0090bf878  len 0x10
+  ADDED    0xfffffff0090bf888  len 0x4c
+  ADDED    0xfffffff0090bf8d4  len 0x6c
+  ADDED    0xfffffff0090bf940  len 0x14
+  ADDED    0xfffffff0090bf954  len 0x5c
+  ADDED    0xfffffff0090bf9b0  len 0x5c
+  ADDED    0xfffffff0090bfa0c  len 0x160
+  ADDED    0xfffffff0090bfb6c  len 0x164
+  ADDED    0xfffffff0090bfcd0  len 0x8
+  ADDED    0xfffffff0090bfcd8  len 0xb8
+  ADDED    0xfffffff0090bfd90  len 0x10
+  0xfffffff008d98eac -> 0xfffffff0090c1a40  ins 294 -> 291 (-3)  cmp 9
+  0xfffffff008d99e84 -> 0xfffffff0090c2a60  ins 235 -> 237 (+2)  cmp 6
+  ADDED    0xfffffff0090c2e38  len 0xc
+  ADDED    0xfffffff0090c2e44  len 0x8
+  ADDED    0xfffffff0090c2e4c  len 0x8
+  0xfffffff008d9a6f0 -> 0xfffffff0090c331c  ins 29 -> 24 (-5)  cmp 2
+  0xfffffff008d9a764 -> 0xfffffff0090c3380  ins 29 -> 24 (-5)  cmp 2
+  0xfffffff008d9a7f8 -> 0xfffffff0090c3404  ins 11 -> 12 (+1)  cmp 1
+  0xfffffff008d9a828 -> 0xfffffff0090c3438  ins 28 -> 23 (-5)  cmp 2
+  0xfffffff008d9b0cc -> 0xfffffff0090c3d18  ins 14 -> 17 (+3)  cmp 0
+  0xfffffff008d9b104 -> 0xfffffff0090c3d60  ins 14 -> 17 (+3)  cmp 0
+  0xfffffff008d9b200 -> 0xfffffff0090c3e74  ins 27 -> 13 (-14)  cmp 0
+  0xfffffff008d9b280 -> 0xfffffff0090c3ec0  ins 23 -> 1 (-22)  cmp 0
+  0xfffffff008d9b2dc -> 0xfffffff0090c3ec8  ins 23 -> 26 (+3)  cmp 0
+  0xfffffff008d9b338 -> 0xfffffff0090c3f34  ins 67 -> 135 (+68)  cmp 2
+  0xfffffff008d9b444 -> 0xfffffff0090c4154  ins 41 -> 49 (+8)  cmp 1
+  0xfffffff008d9b4e8 -> 0xfffffff0090c421c  ins 58 -> 58 (+0)  cmp 0
+  0xfffffff008d9b5d0 -> 0xfffffff0090c4308  ins 15 -> 17 (+2)  cmp 0
+  0xfffffff008d9b60c -> 0xfffffff0090c4350  ins 20 -> 20 (+0)  cmp 0
+  0xfffffff008d9b694 -> 0xfffffff0090c43dc  ins 54 -> 48 (-6)  cmp 0
+  0xfffffff008d9b76c -> 0xfffffff0090c44a0  ins 52 -> 46 (-6)  cmp 0
+  0xfffffff008d9b83c -> 0xfffffff0090c455c  ins 54 -> 56 (+2)  cmp 0
+  0xfffffff008d9b914 -> 0xfffffff0090c4640  ins 52 -> 46 (-6)  cmp 0
+  ADDED    0xfffffff0090c46fc  len 0x7c
+  ADDED    0xfffffff0090c4778  len 0x74
+  0xfffffff008d9ba98 -> 0xfffffff0090c48a0  ins 54 -> 48 (-6)  cmp 0
+  0xfffffff008d9bb70 -> 0xfffffff0090c4964  ins 52 -> 46 (-6)  cmp 0
+  0xfffffff008d9bc40 -> 0xfffffff0090c4a20  ins 54 -> 48 (-6)  cmp 0
+  0xfffffff008d9bd18 -> 0xfffffff0090c4ae4  ins 52 -> 46 (-6)  cmp 0
+  0xfffffff008d9bde8 -> 0xfffffff0090c4ba0  ins 14 -> 30 (+16)  cmp 0
+  0xfffffff008d9be24 -> 0xfffffff0090c4c1c  ins 14 -> 30 (+16)  cmp 0
+  0xfffffff008d9be60 -> 0xfffffff0090c4c98  ins 13 -> 28 (+15)  cmp 0
+  0xfffffff008d9be98 -> 0xfffffff0090c4d0c  ins 13 -> 28 (+15)  cmp 0
+  0xfffffff008d9bed0 -> 0xfffffff0090c4d80  ins 249 -> 337 (+88)  cmp 10
+  0xfffffff008d9c2b4 -> 0xfffffff0090c52c8  ins 24 -> 120 (+96)  cmp 3
+  0xfffffff008d9c318 -> 0xfffffff0090c54ac  ins 50 -> 32 (-18)  cmp 1
+  0xfffffff008d9c3e0 -> 0xfffffff0090c5530  ins 14 -> 58 (+44)  cmp 1
+  ADDED    0xfffffff0090c561c  len 0x174
+  ADDED    0xfffffff0090c5790  len 0x34
+  ADDED    0xfffffff0090c57c4  len 0x74
+  ADDED    0xfffffff0090c5838  len 0x84
+  0xfffffff008d9c5dc -> 0xfffffff0090c5a84  ins 41 -> 43 (+2)  cmp 1
+  0xfffffff008d9c680 -> 0xfffffff0090c5b34  ins 45 -> 44 (-1)  cmp 1
+  0xfffffff008d9c734 -> 0xfffffff0090c5be8  ins 128 -> 132 (+4)  cmp 1
+  REMOVED  0xfffffff008d9c934  len 0x30
+  0xfffffff008d9c970 -> 0xfffffff0090c5e08  ins 13 -> 29 (+16)  cmp 0
+  0xfffffff008d9c9a8 -> 0xfffffff0090c5e80  ins 124 -> 128 (+4)  cmp 0
+  0xfffffff008d9cb9c -> 0xfffffff0090c6084  ins 99 -> 103 (+4)  cmp 1
+  0xfffffff008d9cd2c -> 0xfffffff0090c6224  ins 197 -> 245 (+48)  cmp 7
+  0xfffffff008d9d040 -> 0xfffffff0090c65fc  ins 88 -> 158 (+70)  cmp 3
+  ADDED    0xfffffff0090c68ac  len 0x8
+  ADDED    0xfffffff0090c68b4  len 0xc
+  ADDED    0xfffffff0090c6954  len 0x8
+  ADDED    0xfffffff0090c695c  len 0x8
+  ADDED    0xfffffff0090c6964  len 0xc
+  ADDED    0xfffffff0090c6970  len 0xc
+  ADDED    0xfffffff0090c697c  len 0x8
+  ADDED    0xfffffff0090c69cc  len 0x10
+  ADDED    0xfffffff0090c6a40  len 0x8
+  ADDED    0xfffffff0090c6a48  len 0x8
+  ADDED    0xfffffff0090c6a50  len 0xc
+  ADDED    0xfffffff0090c6a5c  len 0x8
+  ADDED    0xfffffff0090c6a64  len 0xc
+  ADDED    0xfffffff0090c6a70  len 0xc
+  ADDED    0xfffffff0090c6a7c  len 0xc
+  ADDED    0xfffffff0090c6a88  len 0xc
+  ADDED    0xfffffff0090c6a94  len 0x8
+  ADDED    0xfffffff0090c6ac8  len 0xc
+  ADDED    0xfffffff0090c6ad4  len 0x8
+  ADDED    0xfffffff0090c6adc  len 0xc
+  0xfffffff008d9d4bc -> 0xfffffff0090c6c6c  ins 6 -> 3 (-3)  cmp 0
+  REMOVED  0xfffffff008d9d4d4  len 0x10
+  0xfffffff008d9dba0 -> 0xfffffff0090c7358  ins 201 -> 200 (-1)  cmp 13
+  0xfffffff008d9df70 -> 0xfffffff0090c772c  ins 30 -> 31 (+1)  cmp 0
+  0xfffffff008d9e068 -> 0xfffffff0090c782c  ins 101 -> 84 (-17)  cmp 1
+  ADDED    0xfffffff0090c7980  len 0x88
+  0xfffffff008d9e514 -> 0xfffffff0090c7d28  ins 111 -> 133 (+22)  cmp 6
+  ADDED    0xfffffff0090c8004  len 0x8
+  ADDED    0xfffffff0090c800c  len 0x10
+  ADDED    0xfffffff0090c8030  len 0x40
+  ADDED    0xfffffff0090c807c  len 0x8
+  ADDED    0xfffffff0090c8084  len 0x8
+  0xfffffff008d9e918 -> 0xfffffff0090c81f4  ins 57 -> 57 (+0)  cmp 0
+  0xfffffff008d9f538 -> 0xfffffff0090c8e44  ins 38 -> 38 (+0)  cmp 2
+  0xfffffff008d9f5d0 -> 0xfffffff0090c8ee0  ins 548 -> 530 (-18)  cmp 53
+  0xfffffff008d9fef8 -> 0xfffffff0090c97c8  ins 95 -> 94 (-1)  cmp 6
+  0xfffffff008da05f8 -> 0xfffffff0090c9ed8  ins 51 -> 52 (+1)  cmp 0
+  ADDED    0xfffffff0090ca070  len 0x8
+  ADDED    0xfffffff0090ca078  len 0x10
+  ADDED    0xfffffff0090ca09c  len 0x174
+  ADDED    0xfffffff0090ca21c  len 0x8
+  ADDED    0xfffffff0090ca224  len 0x8
+  0xfffffff008da1138 -> 0xfffffff0090cac0c  ins 342 -> 336 (-6)  cmp 6
+  0xfffffff008da2074 -> 0xfffffff0090cbb80  ins 349 -> 350 (+1)  cmp 22
+  0xfffffff008da25e8 -> 0xfffffff0090cc0fc  ins 195 -> 194 (-1)  cmp 17
+  0xfffffff008da28f4 -> 0xfffffff0090cc408  ins 437 -> 441 (+4)  cmp 19
+  0xfffffff008da2fc8 -> 0xfffffff0090ccaf0  ins 193 -> 191 (-2)  cmp 16
+  0xfffffff008da34b8 -> 0xfffffff0090ccfec  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008da34fc -> 0xfffffff0090cd034  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008da356c -> 0xfffffff0090cd0a8  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008da35d4 -> 0xfffffff0090cd114  ins 4 -> 4 (+0)  cmp 0
+  ADDED    0xfffffff0090cd3b4  len 0x8
+  ADDED    0xfffffff0090cd3bc  len 0x10
+  ADDED    0xfffffff0090cd3e0  len 0x174
+  ADDED    0xfffffff0090cd560  len 0x8
+  ADDED    0xfffffff0090cd568  len 0x8
+  0xfffffff008da3dcc -> 0xfffffff0090cdadc  ins 137 -> 136 (-1)  cmp 19
+  0xfffffff008da3ff0 -> 0xfffffff0090cdd00  ins 119 -> 117 (-2)  cmp 5
+  0xfffffff008da41cc -> 0xfffffff0090cded8  ins 120 -> 119 (-1)  cmp 8
+  0xfffffff008da43ac -> 0xfffffff0090ce0b8  ins 75 -> 79 (+4)  cmp 4
+  0xfffffff008da4874 -> 0xfffffff0090ce5a0  ins 92 -> 89 (-3)  cmp 6
+  0xfffffff008da4be4 -> 0xfffffff0090ce910  ins 145 -> 144 (-1)  cmp 5
+  REMOVED  0xfffffff008da4fb0  len 0x78
+  0xfffffff008da52d0 -> 0xfffffff0090cefac  ins 62 -> 148 (+86)  cmp 1
+  ADDED    0xfffffff0090cf200  len 0x1c
+  ADDED    0xfffffff0090cf21c  len 0xc
+  ADDED    0xfffffff0090cf228  len 0xd8
+  ADDED    0xfffffff0090cf300  len 0xe0
+  ADDED    0xfffffff0090cf3e0  len 0xd4
+  ADDED    0xfffffff0090cf4b4  len 0xd0
+  ADDED    0xfffffff0090cf584  len 0x274
+  ADDED    0xfffffff0090cf7f8  len 0x270
+  ADDED    0xfffffff0090cfa68  len 0x60
+  ADDED    0xfffffff0090cfac8  len 0x80
+  ADDED    0xfffffff0090cfb48  len 0x80
+  ADDED    0xfffffff0090cfbc8  len 0x80
+  ADDED    0xfffffff0090cfc48  len 0xe0
+  ADDED    0xfffffff0090cfd28  len 0x5c
+  0xfffffff008da54e8 -> 0xfffffff0090cfea8  ins 46 -> 13 (-33)  cmp 0
+  ADDED    0xfffffff0090cfee0  len 0x38
+  ADDED    0xfffffff0090cff18  len 0x8
+  ADDED    0xfffffff0090cff20  len 0x8
+  ADDED    0xfffffff0090cff28  len 0x48
+  ADDED    0xfffffff0090cff70  len 0x18
+  ADDED    0xfffffff0090cff88  len 0x10
+  ADDED    0xfffffff0090cff98  len 0x4c
+  ADDED    0xfffffff0090cffe4  len 0x6c
+  ADDED    0xfffffff0090d0050  len 0x14
+  ADDED    0xfffffff0090d0064  len 0x5c
+  ADDED    0xfffffff0090d00c0  len 0x5c
+  ADDED    0xfffffff0090d011c  len 0x118
+  ADDED    0xfffffff0090d0234  len 0x8
+  ADDED    0xfffffff0090d023c  len 0xb8
+  ADDED    0xfffffff0090d02f4  len 0x10
+  ADDED    0xfffffff0090d0304  len 0x4c
+  ADDED    0xfffffff0090d0350  len 0x8
+  ADDED    0xfffffff0090d0358  len 0xe4
+  0xfffffff008da56cc -> 0xfffffff0090d0574  ins 252 -> 288 (+36)  cmp 10
+  REMOVED  0xfffffff008da5abc  len 0x84
+  0xfffffff008da5c64 -> 0xfffffff0090d0b1c  ins 65 -> 68 (+3)  cmp 3
+  0xfffffff008da5d68 -> 0xfffffff0090d0c30  ins 47 -> 48 (+1)  cmp 1
+  0xfffffff008da5e24 -> 0xfffffff0090d0cf4  ins 86 -> 84 (-2)  cmp 6
+  0xfffffff008da6084 -> 0xfffffff0090d0f58  ins 141 -> 180 (+39)  cmp 9
+  0xfffffff008da62b8 -> 0xfffffff0090d122c  ins 135 -> 136 (+1)  cmp 6
+  0xfffffff008da6628 -> 0xfffffff0090d15ac  ins 61 -> 61 (+0)  cmp 1
+  0xfffffff008da671c -> 0xfffffff0090d16a4  ins 23 -> 51 (+28)  cmp 9
+  0xfffffff008da69b0 -> 0xfffffff0090d19b4  ins 64 -> 65 (+1)  cmp 1
+  0xfffffff008da6bc8 -> 0xfffffff0090d1be0  ins 65 -> 73 (+8)  cmp 9
+  0xfffffff008da6ccc -> 0xfffffff0090d1d08  ins 103 -> 109 (+6)  cmp 8
+  0xfffffff008da6ecc -> 0xfffffff0090d1f28  ins 40 -> 49 (+9)  cmp 4
+  ADDED    0xfffffff0090d2a54  len 0x250
+  ADDED    0xfffffff0090d2ca4  len 0x20
+  ADDED    0xfffffff0090d2cc4  len 0x38
+  ADDED    0xfffffff0090d2cfc  len 0x20
+  ADDED    0xfffffff0090d2d1c  len 0x10
+  ADDED    0xfffffff0090d2d2c  len 0x6c
+  ADDED    0xfffffff0090d2d98  len 0x14c
+  0xfffffff008da7c34 -> 0xfffffff0090d31ac  ins 51 -> 53 (+2)  cmp 3
+  0xfffffff008da7d00 -> 0xfffffff0090d3284  ins 91 -> 92 (+1)  cmp 0
+  0xfffffff008da7e6c -> 0xfffffff0090d33f8  ins 56 -> 57 (+1)  cmp 0
+  0xfffffff008da8494 -> 0xfffffff0090d3a58  ins 65 -> 84 (+19)  cmp 5
+  0xfffffff008da8598 -> 0xfffffff0090d3bac  ins 59 -> 83 (+24)  cmp 1
+  0xfffffff008da8684 -> 0xfffffff0090d3cfc  ins 55 -> 84 (+29)  cmp 2
+  0xfffffff008da8764 -> 0xfffffff0090d3e50  ins 56 -> 87 (+31)  cmp 1
+  ADDED    0xfffffff0090d3fb0  len 0x164
+  0xfffffff008da8960 -> 0xfffffff0090d4230  ins 4 -> 7 (+3)  cmp 0
+  0xfffffff008da8970 -> 0xfffffff0090d424c  ins 4 -> 4 (+0)  cmp 0
+  ADDED    0xfffffff0090d4268  len 0xc
+  ADDED    0xfffffff0090d4280  len 0xc
+  ADDED    0xfffffff0090d428c  len 0x20
+  ADDED    0xfffffff0090d42ac  len 0x18
+  ADDED    0xfffffff0090d42d8  len 0x18
+  0xfffffff008da8b20 -> 0xfffffff0090d4464  ins 25 -> 25 (+0)  cmp 3
+  ADDED    0xfffffff0090d4670  len 0x34
+  ADDED    0xfffffff0090d46a4  len 0x4c
+  ADDED    0xfffffff0090d471c  len 0x38
+  0xfffffff008da8d74 -> 0xfffffff0090d4770  ins 37 -> 40 (+3)  cmp 1
+  0xfffffff008da98f8 -> 0xfffffff0090d5350  ins 61 -> 55 (-6)  cmp 1
+  0xfffffff008da9a14 -> 0xfffffff0090d5458  ins 185 -> 184 (-1)  cmp 8
+  0xfffffff008daa3e8 -> 0xfffffff0090d5e38  ins 151 -> 155 (+4)  cmp 8
+  0xfffffff008daa644 -> 0xfffffff0090d60a8  ins 120 -> 119 (-1)  cmp 2
+  0xfffffff008daa940 -> 0xfffffff0090d63a8  ins 366 -> 379 (+13)  cmp 10
+  0xfffffff008daaef8 -> 0xfffffff0090d6998  ins 44 -> 47 (+3)  cmp 7
+  ADDED    0xfffffff0090d7164  len 0x8
+  ADDED    0xfffffff0090d716c  len 0x10
+  ADDED    0xfffffff0090d7190  len 0x174
+  ADDED    0xfffffff0090d731c  len 0x8
+  ADDED    0xfffffff0090d7324  len 0x8
+  0xfffffff008dab8a8 -> 0xfffffff0090d7520  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008dab96c -> 0xfffffff0090d75e8  ins 257 -> 249 (-8)  cmp 5
+  0xfffffff008dabd70 -> 0xfffffff0090d79d0  ins 78 -> 83 (+5)  cmp 0
+  0xfffffff008dabea8 -> 0xfffffff0090d7b20  ins 162 -> 179 (+17)  cmp 6
+  0xfffffff008dac790 -> 0xfffffff0090d8460  ins 453 -> 446 (-7)  cmp 15
+  ADDED    0xfffffff0090d8c9c  len 0x238c
+  ADDED    0xfffffff0090db028  len 0x354
+  ADDED    0xfffffff0090db37c  len 0x350
+  ADDED    0xfffffff0090db6cc  len 0x1268
+  ADDED    0xfffffff0090dc934  len 0x458
+  ADDED    0xfffffff0090dcd8c  len 0x174
+  ADDED    0xfffffff0090dcf00  len 0x188c
+  ADDED    0xfffffff0090de78c  len 0x38
+  ADDED    0xfffffff0090de7c4  len 0x114
+  ADDED    0xfffffff0090de8d8  len 0x158
+  ADDED    0xfffffff0090dea30  len 0x120
+  ADDED    0xfffffff0090deb50  len 0x300
+  ADDED    0xfffffff0090dee50  len 0x2f8
+  ADDED    0xfffffff0090df148  len 0x76c
+  ADDED    0xfffffff0090df8b4  len 0x74
+  ADDED    0xfffffff0090df928  len 0x4ac
+  0xfffffff008dada78 -> 0xfffffff0090e08a0  ins 203 -> 202 (-1)  cmp 19
+  0xfffffff008dadf18 -> 0xfffffff0090e0d44  ins 282 -> 282 (+0)  cmp 9
+  0xfffffff008dae380 -> 0xfffffff0090e11b0  ins 46 -> 46 (+0)  cmp 2
+  0xfffffff008dae474 -> 0xfffffff0090e12a8  ins 58 -> 62 (+4)  cmp 0
+  0xfffffff008dae568 -> 0xfffffff0090e13b0  ins 52 -> 54 (+2)  cmp 0
+  ADDED    0xfffffff0090e1550  len 0x8
+  ADDED    0xfffffff0090e1558  len 0x10
+  ADDED    0xfffffff0090e157c  len 0x174
+  ADDED    0xfffffff0090e16fc  len 0x8
+  ADDED    0xfffffff0090e1704  len 0x8
+  0xfffffff008daec68 -> 0xfffffff0090e1c80  ins 65 -> 66 (+1)  cmp 0
+  0xfffffff008daefb0 -> 0xfffffff0090e1fdc  ins 46 -> 46 (+0)  cmp 1
+  0xfffffff008daf0a8 -> 0xfffffff0090e20d8  ins 67 -> 66 (-1)  cmp 1
+  0xfffffff008daf570 -> 0xfffffff0090e25b8  ins 7 -> 29 (+22)  cmp 0
+  0xfffffff008daf590 -> 0xfffffff0090e2630  ins 71 -> 69 (-2)  cmp 1
+  0xfffffff008daf6ac -> 0xfffffff0090e2748  ins 104 -> 117 (+13)  cmp 0
+  0xfffffff008daf858 -> 0xfffffff0090e292c  ins 34 -> 46 (+12)  cmp 0
+  0xfffffff008daf8e0 -> 0xfffffff0090e29e8  ins 51 -> 52 (+1)  cmp 2
+  0xfffffff008dafbcc -> 0xfffffff0090e2ce8  ins 203 -> 228 (+25)  cmp 6
+  0xfffffff008db00c8 -> 0xfffffff0090e3258  ins 37 -> 36 (-1)  cmp 1
+  0xfffffff008db04f8 -> 0xfffffff0090e3690  ins 26 -> 39 (+13)  cmp 2
+  0xfffffff008db0560 -> 0xfffffff0090e3730  ins 31 -> 25 (-6)  cmp 1
+  REMOVED  0xfffffff008db06f4  len 0x30
+  0xfffffff008db11c8 -> 0xfffffff0090e4384  ins 48 -> 53 (+5)  cmp 2
+  0xfffffff008db1288 -> 0xfffffff0090e445c  ins 58 -> 65 (+7)  cmp 1
+  0xfffffff008db164c -> 0xfffffff0090e484c  ins 188 -> 204 (+16)  cmp 10
+  0xfffffff008db1940 -> 0xfffffff0090e4b80  ins 62 -> 72 (+10)  cmp 1
+  0xfffffff008db1aa0 -> 0xfffffff0090e4d0c  ins 251 -> 270 (+19)  cmp 8
+  0xfffffff008db1f8c -> 0xfffffff0090e5248  ins 61 -> 55 (-6)  cmp 1
+  0xfffffff008db2080 -> 0xfffffff0090e5328  ins 45 -> 51 (+6)  cmp 0
+  0xfffffff008db21fc -> 0xfffffff0090e54c8  ins 127 -> 140 (+13)  cmp 2
+  0xfffffff008db2424 -> 0xfffffff0090e5728  ins 93 -> 98 (+5)  cmp 1
+  0xfffffff008db259c -> 0xfffffff0090e58b4  ins 174 -> 185 (+11)  cmp 14
+  0xfffffff008db2898 -> 0xfffffff0090e5be0  ins 16 -> 36 (+20)  cmp 0
+  0xfffffff008db28dc -> 0xfffffff0090e5c74  ins 145 -> 177 (+32)  cmp 0
+  0xfffffff008db2b20 -> 0xfffffff0090e5f3c  ins 1216 -> 1674 (+458)  cmp 35
+  0xfffffff008db3e4c -> 0xfffffff0090e7994  ins 193 -> 208 (+15)  cmp 6
+  0xfffffff008db4150 -> 0xfffffff0090e7cd8  ins 159 -> 163 (+4)  cmp 8
+  0xfffffff008db43cc -> 0xfffffff0090e7f68  ins 121 -> 147 (+26)  cmp 2
+  0xfffffff008db45b4 -> 0xfffffff0090e81b8  ins 203 -> 189 (-14)  cmp 18
+  0xfffffff008db48f4 -> 0xfffffff0090e84c0  ins 155 -> 194 (+39)  cmp 3
+  0xfffffff008db4b60 -> 0xfffffff0090e87cc  ins 600 -> 766 (+166)  cmp 7
+  0xfffffff008db553c -> 0xfffffff0090e9444  ins 187 -> 218 (+31)  cmp 1
+  0xfffffff008db5a70 -> 0xfffffff0090e9a00  ins 932 -> 981 (+49)  cmp 19
+  0xfffffff008db6f60 -> 0xfffffff0090eafd8  ins 46 -> 46 (+0)  cmp 0
+  0xfffffff008db7018 -> 0xfffffff0090eb094  ins 32 -> 32 (+0)  cmp 0
+  0xfffffff008db7098 -> 0xfffffff0090eb118  ins 189 -> 192 (+3)  cmp 19
+  0xfffffff008db7e60 -> 0xfffffff0090ebf28  ins 107 -> 113 (+6)  cmp 2
+  0xfffffff008db8010 -> 0xfffffff0090ec0f0  ins 32 -> 34 (+2)  cmp 0
+  0xfffffff008db8338 -> 0xfffffff0090ec440  ins 148 -> 147 (-1)  cmp 9
+  0xfffffff008db958c -> 0xfffffff0090ed6f8  ins 103 -> 103 (+0)  cmp 2
+  0xfffffff008db99dc -> 0xfffffff0090edb50  ins 104 -> 104 (+0)  cmp 2
+  0xfffffff008db9b7c -> 0xfffffff0090edcf4  ins 298 -> 364 (+66)  cmp 22
+  ADDED    0xfffffff0090eecf4  len 0x8
+  ADDED    0xfffffff0090eecfc  len 0x10
+  ADDED    0xfffffff0090eed20  len 0x174
+  ADDED    0xfffffff0090eeea0  len 0x8
+  ADDED    0xfffffff0090eeea8  len 0x8
+  0xfffffff008dbafc0 -> 0xfffffff0090ef43c  ins 149 -> 149 (+0)  cmp 2
+  ADDED    0xfffffff0090ef69c  len 0xb8
+  ADDED    0xfffffff0090ef754  len 0x10
+  ADDED    0xfffffff0090ef764  len 0x4c
+  ADDED    0xfffffff0090ef7b0  len 0x8
+  ADDED    0xfffffff0090ef7b8  len 0x38
+  ADDED    0xfffffff0090ef7f0  len 0x38
+  ADDED    0xfffffff0090ef828  len 0x8
+  ADDED    0xfffffff0090ef830  len 0x8
+  ADDED    0xfffffff0090ef838  len 0x48
+  ADDED    0xfffffff0090ef880  len 0x18
+  ADDED    0xfffffff0090ef898  len 0x10
+  ADDED    0xfffffff0090ef8a8  len 0x4c
+  ADDED    0xfffffff0090ef8f4  len 0x6c
+  ADDED    0xfffffff0090ef960  len 0x14
+  ADDED    0xfffffff0090ef974  len 0x5c
+  ADDED    0xfffffff0090ef9d0  len 0x5c
+  ADDED    0xfffffff0090efa2c  len 0x14
+  ADDED    0xfffffff0090efa40  len 0x3c
+  ADDED    0xfffffff0090efa7c  len 0x44
+  ADDED    0xfffffff0090efac0  len 0x8
+  ADDED    0xfffffff0090efac8  len 0x8
+  ADDED    0xfffffff0090efad0  len 0x8
+  ADDED    0xfffffff0090efad8  len 0xc
+  ADDED    0xfffffff0090efae4  len 0xc
+  ADDED    0xfffffff0090efaf0  len 0x8
+  ADDED    0xfffffff0090efaf8  len 0x10
+  ADDED    0xfffffff0090efb08  len 0x8
+  ADDED    0xfffffff0090efb10  len 0x8
+  ADDED    0xfffffff0090efb18  len 0xc
+  ADDED    0xfffffff0090f0020  len 0x3c
+  ADDED    0xfffffff0090f005c  len 0x3c
+  ADDED    0xfffffff0090f0098  len 0x8
+  ADDED    0xfffffff0090f00a0  len 0x8
+  ADDED    0xfffffff0090f00a8  len 0x48
+  ADDED    0xfffffff0090f00f0  len 0x18
+  ADDED    0xfffffff0090f0108  len 0x10
+  ADDED    0xfffffff0090f0118  len 0x4c
+  ADDED    0xfffffff0090f0164  len 0x70
+  ADDED    0xfffffff0090f01d4  len 0x14
+  ADDED    0xfffffff0090f01e8  len 0x60
+  ADDED    0xfffffff0090f0248  len 0x60
+  ADDED    0xfffffff0090f02a8  len 0x14
+  ADDED    0xfffffff0090f02bc  len 0xc
+  ADDED    0xfffffff0090f02c8  len 0xc
+  ADDED    0xfffffff0090f02d4  len 0xc
+  ADDED    0xfffffff0090f02e0  len 0x14
+  ADDED    0xfffffff0090f02f4  len 0x18
+  ADDED    0xfffffff0090f030c  len 0x10
+  ADDED    0xfffffff0090f031c  len 0x18
+  ADDED    0xfffffff0090f0334  len 0x10
+  ADDED    0xfffffff0090f0344  len 0x10
+  ADDED    0xfffffff0090f0354  len 0x508
+  ADDED    0xfffffff0090f085c  len 0x34
+  ADDED    0xfffffff0090f0890  len 0x34
+  ADDED    0xfffffff0090f08c4  len 0x10c
+  ADDED    0xfffffff0090f09d0  len 0x34
+  ADDED    0xfffffff0090f0a04  len 0x34
+  ADDED    0xfffffff0090f0a38  len 0x94
+  ADDED    0xfffffff0090f0acc  len 0xc
+  ADDED    0xfffffff0090f0ad8  len 0x128
+  ADDED    0xfffffff0090f0c00  len 0xb4
+  ADDED    0xfffffff0090f0cb4  len 0x2c
+  ADDED    0xfffffff0090f0ce0  len 0x140
+  ADDED    0xfffffff0090f0e20  len 0x17c
+  ADDED    0xfffffff0090f0f9c  len 0x6c
+  ADDED    0xfffffff0090f1008  len 0x30c
+  ADDED    0xfffffff0090f1314  len 0xd8
+  ADDED    0xfffffff0090f13ec  len 0x154
+  ADDED    0xfffffff0090f1540  len 0x3c
+  ADDED    0xfffffff0090f157c  len 0x9c
+  ADDED    0xfffffff0090f1618  len 0x60
+  ADDED    0xfffffff0090f1678  len 0x8
+  ADDED    0xfffffff0090f1680  len 0xc
+  ADDED    0xfffffff0090f168c  len 0x14
+  ADDED    0xfffffff0090f16a0  len 0x40
+  ADDED    0xfffffff0090f16e0  len 0xc
+  ADDED    0xfffffff0090f16ec  len 0x8
+  ADDED    0xfffffff0090f16f4  len 0xc
+  ADDED    0xfffffff0090f1700  len 0xc
+  ADDED    0xfffffff0090f170c  len 0x18
+  ADDED    0xfffffff0090f1724  len 0x24
+  ADDED    0xfffffff0090f1748  len 0x8
+  ADDED    0xfffffff0090f1750  len 0xc
+  ADDED    0xfffffff0090f175c  len 0xc
+  ADDED    0xfffffff0090f1768  len 0x8
+  ADDED    0xfffffff0090f1770  len 0x8
+  ADDED    0xfffffff0090f1778  len 0xc
+  ADDED    0xfffffff0090f1784  len 0xc
+  ADDED    0xfffffff0090f1790  len 0x8
+  ADDED    0xfffffff0090f1798  len 0xc
+  ADDED    0xfffffff0090f17a4  len 0xc
+  ADDED    0xfffffff0090f17b0  len 0xdc
+  ADDED    0xfffffff0090f188c  len 0xb8
+  ADDED    0xfffffff0090f1944  len 0x10
+  ADDED    0xfffffff0090f1954  len 0x18
+  ADDED    0xfffffff0090f196c  len 0x10
+  ADDED    0xfffffff0090f197c  len 0x18
+  ADDED    0xfffffff0090f1994  len 0x4c
+  ADDED    0xfffffff0090f19e0  len 0x8
+  0xfffffff008dbb95c -> 0xfffffff0090f1c70  ins 15 -> 33 (+18)  cmp 1
+  ADDED    0xfffffff0090f1d00  len 0x8
+  ADDED    0xfffffff0090f1d08  len 0x8
+  ADDED    0xfffffff0090f1d10  len 0xc
+  ADDED    0xfffffff0090f1d1c  len 0xc
+  ADDED    0xfffffff0090f1d28  len 0x8
+  ADDED    0xfffffff0090f1d30  len 0x10
+  ADDED    0xfffffff0090f1d40  len 0x8
+  ADDED    0xfffffff0090f1d48  len 0x8
+  ADDED    0xfffffff0090f1d50  len 0xc
+  ADDED    0xfffffff0090f2298  len 0x5c
+  ADDED    0xfffffff0090f22f4  len 0x8
+  ADDED    0xfffffff0090f22fc  len 0x8
+  ADDED    0xfffffff0090f2304  len 0x8
+  ADDED    0xfffffff0090f230c  len 0x48
+  ADDED    0xfffffff0090f2354  len 0x18
+  ADDED    0xfffffff0090f236c  len 0x10
+  ADDED    0xfffffff0090f237c  len 0x4c
+  ADDED    0xfffffff0090f23c8  len 0x38
+  ADDED    0xfffffff0090f2400  len 0x14
+  ADDED    0xfffffff0090f2414  len 0x8
+  ADDED    0xfffffff0090f241c  len 0x80
+  ADDED    0xfffffff0090f249c  len 0x20
+  ADDED    0xfffffff0090f24bc  len 0x1c
+  ADDED    0xfffffff0090f24d8  len 0x5c
+  ADDED    0xfffffff0090f2534  len 0x5c
+  ADDED    0xfffffff0090f2590  len 0x5c
+  ADDED    0xfffffff0090f25ec  len 0x5c
+  ADDED    0xfffffff0090f2648  len 0x7c
+  ADDED    0xfffffff0090f26c4  len 0x140
+  ADDED    0xfffffff0090f2804  len 0xfc
+  ADDED    0xfffffff0090f2900  len 0x1c4
+  ADDED    0xfffffff0090f2ac4  len 0x190
+  ADDED    0xfffffff0090f2c54  len 0x158
+  ADDED    0xfffffff0090f2dac  len 0x58
+  ADDED    0xfffffff0090f2e04  len 0xd8
+  ADDED    0xfffffff0090f2edc  len 0x94
+  ADDED    0xfffffff0090f2f70  len 0x38
+  ADDED    0xfffffff0090f2fa8  len 0x3c
+  ADDED    0xfffffff0090f2fe4  len 0x98
+  ADDED    0xfffffff0090f307c  len 0x14
+  ADDED    0xfffffff0090f3090  len 0x20
+  ADDED    0xfffffff0090f30b0  len 0x88
+  ADDED    0xfffffff0090f3138  len 0x1088
+  ADDED    0xfffffff0090f41c0  len 0x38
+  ADDED    0xfffffff0090f41f8  len 0x38
+  ADDED    0xfffffff0090f4230  len 0x628
+  ADDED    0xfffffff0090f4858  len 0x670
+  ADDED    0xfffffff0090f4ec8  len 0x8
+  ADDED    0xfffffff0090f4ed0  len 0x30
+  ADDED    0xfffffff0090f4f00  len 0x30
+  ADDED    0xfffffff0090f4f30  len 0x34
+  ADDED    0xfffffff0090f4f64  len 0x30
+  ADDED    0xfffffff0090f4f94  len 0x30
+  ADDED    0xfffffff0090f4fc4  len 0x34
+  ADDED    0xfffffff0090f4ff8  len 0x34
+  ADDED    0xfffffff0090f502c  len 0x10
+  ADDED    0xfffffff0090f503c  len 0xb8
+  ADDED    0xfffffff0090f50f4  len 0x10
+  ADDED    0xfffffff0090f5104  len 0x60
+  ADDED    0xfffffff0090f5164  len 0x40
+  ADDED    0xfffffff0090f51a4  len 0x40
+  ADDED    0xfffffff0090f51e4  len 0x1c
+  ADDED    0xfffffff0090f5200  len 0x18
+  ADDED    0xfffffff0090f5218  len 0x30
+  ADDED    0xfffffff0090f5248  len 0x30
+  ADDED    0xfffffff0090f5278  len 0x14
+  ADDED    0xfffffff0090f528c  len 0x24
+  ADDED    0xfffffff0090f52b0  len 0x18
+  ADDED    0xfffffff0090f52c8  len 0x14
+  ADDED    0xfffffff0090f52dc  len 0x14
+  ADDED    0xfffffff0090f52f0  len 0x10
+  ADDED    0xfffffff0090f5300  len 0x10
+  ADDED    0xfffffff0090f5310  len 0x10
+  ADDED    0xfffffff0090f5320  len 0x18
+  ADDED    0xfffffff0090f5338  len 0x18
+  ADDED    0xfffffff0090f5350  len 0xc
+  ADDED    0xfffffff0090f535c  len 0x10
+  ADDED    0xfffffff0090f536c  len 0x18
+  ADDED    0xfffffff0090f5384  len 0x10
+  ADDED    0xfffffff0090f5394  len 0xc
+  ADDED    0xfffffff0090f53a0  len 0x1c
+  ADDED    0xfffffff0090f53bc  len 0xc
+  ADDED    0xfffffff0090f53c8  len 0xc
+  ADDED    0xfffffff0090f53d4  len 0x4c
+  ADDED    0xfffffff0090f5420  len 0x8
+  0xfffffff008dbbf74 -> 0xfffffff0090f54f0  ins 24 -> 24 (+0)  cmp 0
+  0xfffffff008dbbfd4 -> 0xfffffff0090f5554  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008dbc044 -> 0xfffffff0090f55c8  ins 28 -> 28 (+0)  cmp 0
+  0xfffffff008dbc0b4 -> 0xfffffff0090f563c  ins 4 -> 4 (+0)  cmp 0
+  ADDED    0xfffffff0090f5718  len 0x30
+  0xfffffff008dbc19c -> 0xfffffff0090f575c  ins 247 -> 76 (-171)  cmp 3
+  0xfffffff008dbc578 -> 0xfffffff0090f5890  ins 67 -> 196 (+129)  cmp 0
+  0xfffffff008dbc684 -> 0xfffffff0090f5ba4  ins 11 -> 83 (+72)  cmp 1
+  0xfffffff008dbc6b4 -> 0xfffffff0090f5cf4  ins 39 -> 55 (+16)  cmp 2
+  0xfffffff008dbc750 -> 0xfffffff0090f5dd4  ins 200 -> 40 (-160)  cmp 0
+  0xfffffff008dbca70 -> 0xfffffff0090f5e78  ins 26 -> 223 (+197)  cmp 1
+  0xfffffff008dbcadc -> 0xfffffff0090f61f8  ins 14 -> 26 (+12)  cmp 1
+  0xfffffff008dbcb18 -> 0xfffffff0090f6264  ins 190 -> 14 (-176)  cmp 1
+  0xfffffff008dbce10 -> 0xfffffff0090f62a0  ins 263 -> 211 (-52)  cmp 14
+  ADDED    0xfffffff0090f65f0  len 0x89c
+  0xfffffff008dbd384 -> 0xfffffff0090f6fe4  ins 119 -> 122 (+3)  cmp 0
+  0xfffffff008dbd560 -> 0xfffffff0090f71d0  ins 11 -> 90 (+79)  cmp 3
+  0xfffffff008dbd590 -> 0xfffffff0090f733c  ins 182 -> 27 (-155)  cmp 0
+  0xfffffff008dbd868 -> 0xfffffff0090f73ac  ins 132 -> 260 (+128)  cmp 2
+  0xfffffff008dbda78 -> 0xfffffff0090f77c0  ins 108 -> 142 (+34)  cmp 5
+  ADDED    0xfffffff0090f79fc  len 0x224
+  0xfffffff008dbdc40 -> 0xfffffff0090f7c38  ins 5 -> 2 (-3)  cmp 0
+  0xfffffff008dbdc58 -> 0xfffffff0090f7c44  ins 4 -> 2 (-2)  cmp 0
+  0xfffffff008dbdc6c -> 0xfffffff0090f7c50  ins 4 -> 2 (-2)  cmp 0
+  REMOVED  0xfffffff008dbdc80  len 0x14
+  REMOVED  0xfffffff008dbdc94  len 0x14
+  REMOVED  0xfffffff008dbdca8  len 0x50
+  REMOVED  0xfffffff008dbdcf8  len 0x14
+  REMOVED  0xfffffff008dbdd0c  len 0x14
+  REMOVED  0xfffffff008dbdd48  len 0x14
+  0xfffffff008dbde28 -> 0xfffffff0090f7d5c  ins 163 -> 175 (+12)  cmp 5
+  0xfffffff008dbe1bc -> 0xfffffff0090f8128  ins 199 -> 210 (+11)  cmp 2
+  0xfffffff008dbe4d8 -> 0xfffffff0090f8474  ins 133 -> 133 (+0)  cmp 1
+  0xfffffff008dbe6ec -> 0xfffffff0090f868c  ins 38 -> 42 (+4)  cmp 0
+  0xfffffff008dbe784 -> 0xfffffff0090f8738  ins 13 -> 25 (+12)  cmp 0
+  0xfffffff008dbe7bc -> 0xfffffff0090f87a0  ins 72 -> 90 (+18)  cmp 0
+  0xfffffff008dbea48 -> 0xfffffff0090f8a78  ins 191 -> 182 (-9)  cmp 9
+  0xfffffff008dbedb4 -> 0xfffffff0090f8dc4  ins 49 -> 57 (+8)  cmp 2
+  0xfffffff008dbeef8 -> 0xfffffff0090f8f30  ins 461 -> 10 (-451)  cmp 1
+  ADDED    0xfffffff0090f8f5c  len 0x72c
+  REMOVED  0xfffffff008dbf804  len 0x34
+  REMOVED  0xfffffff008dbf838  len 0x34
+  0xfffffff008dbf9f4 -> 0xfffffff0090f99f8  ins 63 -> 68 (+5)  cmp 1
+  0xfffffff008dbfaf0 -> 0xfffffff0090f9b0c  ins 151 -> 166 (+15)  cmp 5
+  0xfffffff008dbfd4c -> 0xfffffff0090f9da8  ins 102 -> 110 (+8)  cmp 2
+  0xfffffff008dbfef0 -> 0xfffffff0090f9f70  ins 82 -> 87 (+5)  cmp 3
+  0xfffffff008dc0060 -> 0xfffffff0090fa0f8  ins 12 -> 11 (-1)  cmp 2
+  0xfffffff008dc0094 -> 0xfffffff0090fa128  ins 28 -> 35 (+7)  cmp 0
+  0xfffffff008dc0104 -> 0xfffffff0090fa1b8  ins 51 -> 68 (+17)  cmp 2
+  0xfffffff008dc01d0 -> 0xfffffff0090fa2cc  ins 40 -> 46 (+6)  cmp 1
+  0xfffffff008dc0270 -> 0xfffffff0090fa388  ins 514 -> 643 (+129)  cmp 15
+  0xfffffff008dc0a78 -> 0xfffffff0090fad98  ins 161 -> 214 (+53)  cmp 4
+  0xfffffff008dc112c -> 0xfffffff0090fb52c  ins 132 -> 147 (+15)  cmp 4
+  0xfffffff008dc1380 -> 0xfffffff0090fb7c0  ins 76 -> 83 (+7)  cmp 2
+  0xfffffff008dc14b0 -> 0xfffffff0090fb910  ins 80 -> 87 (+7)  cmp 4
+  0xfffffff008dc1654 -> 0xfffffff0090fbad4  ins 89 -> 97 (+8)  cmp 2
+  0xfffffff008dc17bc -> 0xfffffff0090fbc5c  ins 308 -> 363 (+55)  cmp 9
+  0xfffffff008dc1c8c -> 0xfffffff0090fc20c  ins 52 -> 57 (+5)  cmp 1
+  0xfffffff008dc1dd4 -> 0xfffffff0090fc370  ins 105 -> 184 (+79)  cmp 5
+  0xfffffff008dc1f78 -> 0xfffffff0090fc654  ins 117 -> 156 (+39)  cmp 3
+  0xfffffff008dc214c -> 0xfffffff0090fc8c8  ins 80 -> 84 (+4)  cmp 4
+  0xfffffff008dc2298 -> 0xfffffff0090fca28  ins 2 -> 18 (+16)  cmp 0
+  0xfffffff008dc2300 -> 0xfffffff0090fcad4  ins 115 -> 135 (+20)  cmp 3
+  0xfffffff008dc24cc -> 0xfffffff0090fccf4  ins 72 -> 202 (+130)  cmp 6
+  ADDED    0xfffffff0090fd020  len 0x88
+  0xfffffff008dc262c -> 0xfffffff0090fd0ec  ins 147 -> 188 (+41)  cmp 7
+  0xfffffff008dc2878 -> 0xfffffff0090fd3e0  ins 129 -> 144 (+15)  cmp 1
+  0xfffffff008dc2a7c -> 0xfffffff0090fd624  ins 129 -> 136 (+7)  cmp 2
+  0xfffffff008dc2c84 -> 0xfffffff0090fd848  ins 43 -> 43 (+0)  cmp 2
+  0xfffffff008dc2d30 -> 0xfffffff0090fd8f8  ins 14 -> 59 (+45)  cmp 3
+  0xfffffff008dc2d6c -> 0xfffffff0090fd9e8  ins 13 -> 29 (+16)  cmp 0
+  0xfffffff008dc2db4 -> 0xfffffff0090fda70  ins 158 -> 157 (-1)  cmp 4
+  0xfffffff008dc302c -> 0xfffffff0090fdce8  ins 180 -> 188 (+8)  cmp 2
+  0xfffffff008dc32fc -> 0xfffffff0090fdfdc  ins 265 -> 298 (+33)  cmp 22
+  0xfffffff008dc3720 -> 0xfffffff0090fe488  ins 38 -> 42 (+4)  cmp 1
+  ADDED    0xfffffff0090fe534  len 0x3c
+  ADDED    0xfffffff0090fe570  len 0x3c
+  ADDED    0xfffffff0090fe5fc  len 0x24
+  ADDED    0xfffffff0090fe620  len 0x2c
+  ADDED    0xfffffff0090fe64c  len 0x3c
+  ADDED    0xfffffff0090fe688  len 0x3c
+  ADDED    0xfffffff0090fe6c4  len 0xc
+  ADDED    0xfffffff0090fe6d0  len 0x60
+  ADDED    0xfffffff0090fe730  len 0x4c
+  ADDED    0xfffffff0090fe77c  len 0xa4
+  0xfffffff008dc3a2c -> 0xfffffff0090fea4c  ins 23 -> 115 (+92)  cmp 1
+  ADDED    0xfffffff0090fec44  len 0x40
+  0xfffffff008dc3b54 -> 0xfffffff0090fed24  ins 3 -> 2 (-1)  cmp 0
+  ADDED    0xfffffff0090fed30  len 0x8
+  ADDED    0xfffffff0090fed38  len 0xc
+  0xfffffff008dc3b78 -> 0xfffffff0090fed58  ins 238 -> 1 (-237)  cmp 0
+  0xfffffff008dc3f30 -> 0xfffffff0090fed60  ins 52 -> 2 (-50)  cmp 0
+  ADDED    0xfffffff0090fed6c  len 0xc
+  ADDED    0xfffffff0090fed78  len 0x3f8
+  ADDED    0xfffffff0090ff170  len 0xdc
+  0xfffffff008dc4104 -> 0xfffffff0090ff350  ins 4 -> 15 (+11)  cmp 0
+  0xfffffff008dc4114 -> 0xfffffff0090ff38c  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008dc4124 -> 0xfffffff0090ff39c  ins 4 -> 4 (+0)  cmp 0
+  ADDED    0xfffffff0090ff3bc  len 0xc
+  ADDED    0xfffffff0090ff400  len 0x40
+  ADDED    0xfffffff0090ff440  len 0x10
+  ADDED    0xfffffff0090ff450  len 0x10
+  ADDED    0xfffffff0090ff470  len 0xc
+  ADDED    0xfffffff0090ff47c  len 0x18
+  ADDED    0xfffffff0090ff494  len 0x10
+  ADDED    0xfffffff0090ff4a4  len 0xc
+  ADDED    0xfffffff0090ff4b0  len 0x10
+  REMOVED  0xfffffff008dc41a8  len 0x10
+  REMOVED  0xfffffff008dc41b8  len 0xc
+  REMOVED  0xfffffff008dc41c4  len 0x10
+  ADDED    0xfffffff0090ff4f0  len 0x18
+  ADDED    0xfffffff0090ff520  len 0x1c
+  ADDED    0xfffffff0090ff53c  len 0x14
+  0xfffffff008dc420c -> 0xfffffff0090ff55c  ins 6 -> 3 (-3)  cmp 0
+  0xfffffff008dc53b8 -> 0xfffffff009100794  ins 9 -> 8 (-1)  cmp 0
+  0xfffffff008dc555c -> 0xfffffff009100934  ins 38 -> 65 (+27)  cmp 7
+  0xfffffff008dc55f4 -> 0xfffffff009100a3c  ins 78 -> 82 (+4)  cmp 6
+  0xfffffff008dc5ca4 -> 0xfffffff009101118  ins 87 -> 91 (+4)  cmp 7
+  0xfffffff008dc5f90 -> 0xfffffff00910141c  ins 57 -> 63 (+6)  cmp 1
+  0xfffffff008dc6074 -> 0xfffffff00910151c  ins 156 -> 87 (-69)  cmp 2
+  0xfffffff008dc62e4 -> 0xfffffff00910167c  ins 34 -> 97 (+63)  cmp 1
+  0xfffffff008dc636c -> 0xfffffff009101804  ins 276 -> 26 (-250)  cmp 0
+  0xfffffff008dc67bc -> 0xfffffff009101870  ins 225 -> 39 (-186)  cmp 0
+  ADDED    0xfffffff009101910  len 0x434
+  ADDED    0xfffffff009101d44  len 0x6c
+  ADDED    0xfffffff009101db0  len 0x124
+  ADDED    0xfffffff009101ed4  len 0x250
+  ADDED    0xfffffff009102124  len 0x158
+  ADDED    0xfffffff00910227c  len 0x44c
+  ADDED    0xfffffff0091026c8  len 0x410
+  ADDED    0xfffffff009102ad8  len 0x204
+  ADDED    0xfffffff009102cdc  len 0x4dc
+  ADDED    0xfffffff009103288  len 0x24
+  ADDED    0xfffffff0091032ac  len 0x24
+  ADDED    0xfffffff0091032e0  len 0x28
+  ADDED    0xfffffff009103308  len 0x10
+  0xfffffff008dc6c3c -> 0xfffffff009103338  ins 6 -> 7 (+1)  cmp 1
+  0xfffffff008dc6c54 -> 0xfffffff009103354  ins 30 -> 4 (-26)  cmp 0
+  ADDED    0xfffffff009103364  len 0xc
+  ADDED    0xfffffff009103370  len 0xc
+  ADDED    0xfffffff009103660  len 0x8
+  ADDED    0xfffffff009103668  len 0x8
+  ADDED    0xfffffff009103670  len 0xc
+  ADDED    0xfffffff00910367c  len 0xc
+  ADDED    0xfffffff009103688  len 0x8
+  ADDED    0xfffffff009103690  len 0x10
+  ADDED    0xfffffff0091036a0  len 0x8
+  ADDED    0xfffffff0091036a8  len 0x8
+  ADDED    0xfffffff0091036b0  len 0xc
+  0xfffffff008dc7364 -> 0xfffffff009103ab4  ins 233 -> 233 (+0)  cmp 12
+  0xfffffff008dc7708 -> 0xfffffff009103e5c  ins 152 -> 152 (+0)  cmp 5
+  0xfffffff008dc7968 -> 0xfffffff0091040c0  ins 38 -> 47 (+9)  cmp 0
+  0xfffffff008dc7a00 -> 0xfffffff009104180  ins 7 -> 8 (+1)  cmp 0
+  0xfffffff008dc7a20 -> 0xfffffff0091041a4  ins 7 -> 8 (+1)  cmp 0
+  0xfffffff008dc7a88 -> 0xfffffff009104214  ins 7 -> 8 (+1)  cmp 0
+  0xfffffff008dc7aa8 -> 0xfffffff009104238  ins 7 -> 8 (+1)  cmp 0
+  0xfffffff008dc7ac8 -> 0xfffffff00910425c  ins 28 -> 9 (-19)  cmp 0
+  0xfffffff008dc7b3c -> 0xfffffff009104284  ins 27 -> 11 (-16)  cmp 0
+  0xfffffff008dc7bac -> 0xfffffff0091042b4  ins 121 -> 29 (-92)  cmp 2
+  ADDED    0xfffffff00910432c  len 0x74
+  ADDED    0xfffffff0091043a0  len 0x1f4
+  0xfffffff008dc836c -> 0xfffffff009104b98  ins 13 -> 2 (-11)  cmp 0
+  0xfffffff008dc83a4 -> 0xfffffff009104ba4  ins 13 -> 2 (-11)  cmp 0
+  0xfffffff008dc83dc -> 0xfffffff009104bb0  ins 12 -> 2 (-10)  cmp 0
+  REMOVED  0xfffffff008dc8410  len 0x38
+  REMOVED  0xfffffff008dc8448  len 0x34
+  REMOVED  0xfffffff008dc847c  len 0x50
+  REMOVED  0xfffffff008dc84cc  len 0x34
+  REMOVED  0xfffffff008dc8500  len 0x38
+  REMOVED  0xfffffff008dc8538  len 0x34
+  0xfffffff008dc860c -> 0xfffffff009104c5c  ins 11 -> 21 (+10)  cmp 0
+  REMOVED  0xfffffff008dc863c  len 0x44
+  0xfffffff008dc8850 -> 0xfffffff009104e88  ins 103 -> 113 (+10)  cmp 4
+  0xfffffff008dc8a64 -> 0xfffffff0091050cc  ins 41 -> 41 (+0)  cmp 2
+  0xfffffff008dc8b08 -> 0xfffffff009105174  ins 44 -> 44 (+0)  cmp 3
+  0xfffffff008dc8bb8 -> 0xfffffff009105228  ins 41 -> 41 (+0)  cmp 2
+  0xfffffff008dc8c5c -> 0xfffffff0091052d0  ins 44 -> 44 (+0)  cmp 3
+  ADDED    0xfffffff0091053d4  len 0xa0
+  0xfffffff008dc8df8 -> 0xfffffff009105510  ins 3 -> 2 (-1)  cmp 0
+  0xfffffff008dc8e10 -> 0xfffffff009105524  ins 238 -> 2 (-236)  cmp 0
+  ADDED    0xfffffff009105530  len 0x8
+  ADDED    0xfffffff009105538  len 0x8
+  ADDED    0xfffffff009105540  len 0xc
+  ADDED    0xfffffff00910554c  len 0xc
+  ADDED    0xfffffff009105558  len 0x3f8
+  0xfffffff008dcc60c -> 0xfffffff009108e18  ins 5 -> 2 (-3)  cmp 0
+  0xfffffff008dcc624 -> 0xfffffff009108e24  ins 4 -> 2 (-2)  cmp 0
+  0xfffffff008dcc638 -> 0xfffffff009108e30  ins 4 -> 2 (-2)  cmp 0
+  REMOVED  0xfffffff008dcc64c  len 0x14
+  REMOVED  0xfffffff008dcc660  len 0x14
+  REMOVED  0xfffffff008dcc674  len 0x50
+  REMOVED  0xfffffff008dcc6c4  len 0x14
+  REMOVED  0xfffffff008dcc6d8  len 0x14
+  REMOVED  0xfffffff008dcc730  len 0x14
+  0xfffffff008dcc75c -> 0xfffffff009108e98  ins 222 -> 232 (+10)  cmp 12
+  0xfffffff008dccad4 -> 0xfffffff00910923c  ins 75 -> 74 (-1)  cmp 3
+  0xfffffff008dccc00 -> 0xfffffff009109368  ins 222 -> 220 (-2)  cmp 6
+  0xfffffff008dcd198 -> 0xfffffff009109904  ins 52 -> 109 (+57)  cmp 4
+  ADDED    0xfffffff009109abc  len 0x1a8
+  ADDED    0xfffffff009109c64  len 0x6c
+  REMOVED  0xfffffff008dcd278  len 0x64
+  ADDED    0xfffffff009109d04  len 0x174
+  0xfffffff008dcd38c -> 0xfffffff009109f00  ins 3 -> 2 (-1)  cmp 0
+  ADDED    0xfffffff009109f0c  len 0x8
+  ADDED    0xfffffff009109f14  len 0xc
+  ADDED    0xfffffff009109f34  len 0x8
+  ADDED    0xfffffff009109f3c  len 0xc
+  ADDED    0xfffffff009109f48  len 0xc
+  ADDED    0xfffffff00910a034  len 0x3c
+  ADDED    0xfffffff00910a070  len 0x34
+  0xfffffff008dcd4b0 -> 0xfffffff00910a0c8  ins 8 -> 3 (-5)  cmp 0
+  ADDED    0xfffffff00910a0d4  len 0xc
+  ADDED    0xfffffff00910a0fc  len 0xc
+  ADDED    0xfffffff00910a108  len 0x18
+  0xfffffff008dcd794 -> 0xfffffff00910a3e8  ins 94 -> 96 (+2)  cmp 1
+  0xfffffff008dcd944 -> 0xfffffff00910a5a4  ins 24 -> 30 (+6)  cmp 6
+  0xfffffff008dcdd1c -> 0xfffffff00910a9b8  ins 233 -> 227 (-6)  cmp 22
+  0xfffffff008dce18c -> 0xfffffff00910ae18  ins 7 -> 6 (-1)  cmp 1
+  ADDED    0xfffffff00910aff8  len 0x40
+  ADDED    0xfffffff00910b038  len 0x40
+  0xfffffff008dcec78 -> 0xfffffff00910b99c  ins 97 -> 103 (+6)  cmp 0
+  0xfffffff008dcedfc -> 0xfffffff00910bb3c  ins 109 -> 111 (+2)  cmp 1
+  0xfffffff008dcf210 -> 0xfffffff00910bf64  ins 95 -> 102 (+7)  cmp 1
+  0xfffffff008dcf3d8 -> 0xfffffff00910c14c  ins 85 -> 91 (+6)  cmp 3
+  0xfffffff008dcf584 -> 0xfffffff00910c318  ins 312 -> 371 (+59)  cmp 12
+  0xfffffff008dcfc3c -> 0xfffffff00910cac4  ins 52 -> 81 (+29)  cmp 2
+  0xfffffff008dcff1c -> 0xfffffff00910ce20  ins 95 -> 12 (-83)  cmp 0
+  0xfffffff008dd0098 -> 0xfffffff00910ce54  ins 85 -> 94 (+9)  cmp 4
+  ADDED    0xfffffff00910cfd0  len 0x150
+  0xfffffff008dd03fc -> 0xfffffff00910d334  ins 134 -> 149 (+15)  cmp 1
+  0xfffffff008dd0614 -> 0xfffffff00910d58c  ins 64 -> 65 (+1)  cmp 3
+  0xfffffff008dd07c0 -> 0xfffffff00910d748  ins 624 -> 732 (+108)  cmp 82
+  0xfffffff008dd13dc -> 0xfffffff00910e51c  ins 262 -> 339 (+77)  cmp 3
+  0xfffffff008dd18e4 -> 0xfffffff00910eb60  ins 11 -> 10 (-1)  cmp 1
+  0xfffffff008dd1c1c -> 0xfffffff00910eea0  ins 338 -> 18 (-320)  cmp 0
+  0xfffffff008dd2164 -> 0xfffffff00910eeec  ins 62 -> 354 (+292)  cmp 6
+  ADDED    0xfffffff00910f478  len 0x10c
+  0xfffffff008dd2268 -> 0xfffffff00910f590  ins 969 -> 982 (+13)  cmp 1
+  0xfffffff008dd32bc -> 0xfffffff009110620  ins 25 -> 23 (-2)  cmp 1
+  0xfffffff008dd3324 -> 0xfffffff009110680  ins 182 -> 181 (-1)  cmp 12
+  0xfffffff008dd36a4 -> 0xfffffff009110a04  ins 59 -> 66 (+7)  cmp 3
+  0xfffffff008dd3790 -> 0xfffffff009110b10  ins 168 -> 166 (-2)  cmp 6
+  0xfffffff008dd3a30 -> 0xfffffff009110dac  ins 63 -> 66 (+3)  cmp 4
+  0xfffffff008dd3c7c -> 0xfffffff009111008  ins 71 -> 75 (+4)  cmp 1
+  0xfffffff008dd3d98 -> 0xfffffff009111138  ins 84 -> 83 (-1)  cmp 2
+  0xfffffff008dd421c -> 0xfffffff0091115c4  ins 48 -> 57 (+9)  cmp 4
+  0xfffffff008dd42dc -> 0xfffffff0091116ac  ins 180 -> 182 (+2)  cmp 12
+  0xfffffff008dd45ac -> 0xfffffff009111988  ins 80 -> 80 (+0)  cmp 5
+  ADDED    0xfffffff009111acc  len 0x130
+  ADDED    0xfffffff009111d68  len 0x10
+  ADDED    0xfffffff009111d78  len 0x8
+  ADDED    0xfffffff009111d98  len 0xc
+  ADDED    0xfffffff009111da4  len 0xc
+  ADDED    0xfffffff009111ea8  len 0x8
+  ADDED    0xfffffff009111eb0  len 0x8
+  ADDED    0xfffffff009112174  len 0x20
+  ADDED    0xfffffff0091121cc  len 0x1c
+  ADDED    0xfffffff0091121e8  len 0x10
+  ADDED    0xfffffff009112208  len 0xc
+  ADDED    0xfffffff009112214  len 0x14
+  0xfffffff008dd4d28 -> 0xfffffff0091122fc  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008dd4d6c -> 0xfffffff009112344  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008dd4ddc -> 0xfffffff0091123b8  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008dd4e44 -> 0xfffffff009112424  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008dd4f08 -> 0xfffffff0091124f0  ins 186 -> 196 (+10)  cmp 5
+  0xfffffff008dd51f0 -> 0xfffffff009112804  ins 36 -> 41 (+5)  cmp 1
+  0xfffffff008dd5fa4 -> 0xfffffff009113604  ins 46 -> 47 (+1)  cmp 0
+  0xfffffff008dd605c -> 0xfffffff0091136c4  ins 38 -> 39 (+1)  cmp 1
+  0xfffffff008dd6630 -> 0xfffffff009113ca8  ins 66 -> 67 (+1)  cmp 2
+  0xfffffff008dd6738 -> 0xfffffff009113db8  ins 119 -> 138 (+19)  cmp 5
+  0xfffffff008dd6914 -> 0xfffffff009113fe4  ins 135 -> 136 (+1)  cmp 1
+  0xfffffff008dd6b30 -> 0xfffffff009114208  ins 39 -> 40 (+1)  cmp 0
+  0xfffffff008dd6e64 -> 0xfffffff00911454c  ins 157 -> 158 (+1)  cmp 0
+  ADDED    0xfffffff009114898  len 0x8
+  ADDED    0xfffffff0091148a0  len 0x10
+  ADDED    0xfffffff0091148c4  len 0x174
+  ADDED    0xfffffff009114a44  len 0x8
+  ADDED    0xfffffff009114a4c  len 0x8
+  0xfffffff008dd8184 -> 0xfffffff009115a6c  ins 379 -> 106 (-273)  cmp 7
+  0xfffffff008dd8770 -> 0xfffffff009115c18  ins 85 -> 370 (+285)  cmp 5
+  ADDED    0xfffffff009116524  len 0x94
+  ADDED    0xfffffff0091165b8  len 0x3c
+  0xfffffff008dd8c7c -> 0xfffffff009116678  ins 35 -> 36 (+1)  cmp 0
+  0xfffffff008dd8d08 -> 0xfffffff00911670c  ins 558 -> 1690 (+1132)  cmp 66
+  0xfffffff008dd95c0 -> 0xfffffff009118178  ins 30 -> 34 (+4)  cmp 0
+  0xfffffff008dd9638 -> 0xfffffff009118200  ins 139 -> 122 (-17)  cmp 0
+  ADDED    0xfffffff0091183e8  len 0x74c
+  ADDED    0xfffffff009118b34  len 0x6e4
+  ADDED    0xfffffff009119218  len 0x244
+  ADDED    0xfffffff00911945c  len 0x1a8
+  ADDED    0xfffffff009119604  len 0x20
+  ADDED    0xfffffff009119624  len 0x1c
+  ADDED    0xfffffff009119640  len 0x5c
+  ADDED    0xfffffff00911969c  len 0x98
+  ADDED    0xfffffff009119734  len 0x154
+  ADDED    0xfffffff009119888  len 0x30
+  ADDED    0xfffffff0091198b8  len 0x30
+  ADDED    0xfffffff0091198f0  len 0x8
+  ADDED    0xfffffff0091198f8  len 0x8
+  ADDED    0xfffffff009119900  len 0xc
+  ADDED    0xfffffff00911990c  len 0xc
+  ADDED    0xfffffff009119918  len 0x8
+  ADDED    0xfffffff009119920  len 0x10
+  ADDED    0xfffffff009119930  len 0x8
+  ADDED    0xfffffff009119938  len 0x8
+  ADDED    0xfffffff009119940  len 0xc
+  ADDED    0xfffffff009119a14  len 0x18
+  ADDED    0xfffffff009119a2c  len 0x10
+  0xfffffff008dd9970 -> 0xfffffff009119a7c  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008dd9994 -> 0xfffffff009119aa0  ins 3 -> 4 (+1)  cmp 0
+  0xfffffff008dd99b0 -> 0xfffffff009119ac0  ins 4 -> 5 (+1)  cmp 0
+  ADDED    0xfffffff009119ad4  len 0x10
+  ADDED    0xfffffff009119ae4  len 0xc
+  0xfffffff008dd99cc -> 0xfffffff009119afc  ins 6 -> 3 (-3)  cmp 0
+  ADDED    0xfffffff009119b08  len 0xc
+  ADDED    0xfffffff009119b14  len 0xc
+  ADDED    0xfffffff009119b20  len 0xc
+  ADDED    0xfffffff009119b2c  len 0x4c
+  ADDED    0xfffffff009119b78  len 0x8
+  ADDED    0xfffffff009119b80  len 0x3c
+  ADDED    0xfffffff009119bbc  len 0x3c
+  ADDED    0xfffffff009119bf8  len 0x8
+  ADDED    0xfffffff009119c00  len 0x8
+  ADDED    0xfffffff009119c08  len 0x48
+  ADDED    0xfffffff009119c50  len 0x18
+  ADDED    0xfffffff009119c68  len 0x10
+  ADDED    0xfffffff009119c78  len 0x4c
+  ADDED    0xfffffff009119cc4  len 0x70
+  ADDED    0xfffffff009119d34  len 0x14
+  ADDED    0xfffffff009119d48  len 0x60
+  ADDED    0xfffffff009119da8  len 0x60
+  ADDED    0xfffffff009119e08  len 0x20
+  ADDED    0xfffffff009119e28  len 0x14
+  ADDED    0xfffffff009119e3c  len 0x24c
+  ADDED    0xfffffff00911a088  len 0xc
+  ADDED    0xfffffff00911a094  len 0xc
+  ADDED    0xfffffff00911a0a0  len 0xc
+  ADDED    0xfffffff00911a0ac  len 0x34
+  ADDED    0xfffffff00911a0e0  len 0x10
+  ADDED    0xfffffff00911a0f0  len 0x10
+  ADDED    0xfffffff00911a100  len 0x18
+  ADDED    0xfffffff00911a118  len 0x30
+  ADDED    0xfffffff00911a148  len 0x154
+  ADDED    0xfffffff00911a29c  len 0x3c
+  ADDED    0xfffffff00911a2d8  len 0x9c
+  ADDED    0xfffffff00911a374  len 0x60
+  ADDED    0xfffffff00911a3d4  len 0x8
+  ADDED    0xfffffff00911a3dc  len 0xc
+  ADDED    0xfffffff00911a3e8  len 0x14
+  ADDED    0xfffffff00911a3fc  len 0x174
+  ADDED    0xfffffff00911a570  len 0xc
+  ADDED    0xfffffff00911a57c  len 0x8
+  ADDED    0xfffffff00911a584  len 0xc
+  ADDED    0xfffffff00911a590  len 0xc
+  ADDED    0xfffffff00911a59c  len 0x18
+  ADDED    0xfffffff00911a5b4  len 0x24
+  ADDED    0xfffffff00911a5d8  len 0x8
+  ADDED    0xfffffff00911a5e0  len 0xc
+  ADDED    0xfffffff00911a5ec  len 0xc
+  ADDED    0xfffffff00911a5f8  len 0x8
+  ADDED    0xfffffff00911a600  len 0x8
+  ADDED    0xfffffff00911a608  len 0xc
+  ADDED    0xfffffff00911a614  len 0xc
+  ADDED    0xfffffff00911a620  len 0x8
+  ADDED    0xfffffff00911a628  len 0xc
+  ADDED    0xfffffff00911a634  len 0xc
+  ADDED    0xfffffff00911a640  len 0xe0
+  ADDED    0xfffffff00911a720  len 0xb8
+  ADDED    0xfffffff00911a7d8  len 0x10
+  0xfffffff008dd9e00 -> 0xfffffff00911ac2c  ins 28 -> 23 (-5)  cmp 2
+  0xfffffff008dda254 -> 0xfffffff00911b094  ins 108 -> 138 (+30)  cmp 1
+  0xfffffff008dda404 -> 0xfffffff00911b2c0  ins 140 -> 189 (+49)  cmp 1
+  0xfffffff008dda634 -> 0xfffffff00911b5b8  ins 62 -> 111 (+49)  cmp 3
+  ADDED    0xfffffff00911b870  len 0x10
+  ADDED    0xfffffff00911b880  len 0x10
+  0xfffffff008ddb214 -> 0xfffffff00911c2dc  ins 68 -> 68 (+0)  cmp 3
+  0xfffffff008ddbe54 -> 0xfffffff00911cf64  ins 129 -> 128 (-1)  cmp 2
+  0xfffffff008ddc2dc -> 0xfffffff00911d3f8  ins 66 -> 73 (+7)  cmp 1
+  0xfffffff008ddc3e4 -> 0xfffffff00911d520  ins 34 -> 41 (+7)  cmp 1
+  0xfffffff008ddc474 -> 0xfffffff00911d5d0  ins 50 -> 31 (-19)  cmp 0
+  0xfffffff008ddc590 -> 0xfffffff00911d6a8  ins 50 -> 21 (-29)  cmp 2
+  ADDED    0xfffffff00911d700  len 0x80
+  0xfffffff008ddc75c -> 0xfffffff00911d890  ins 71 -> 78 (+7)  cmp 1
+  0xfffffff008ddcbac -> 0xfffffff00911dd04  ins 16 -> 24 (+8)  cmp 1
+  ADDED    0xfffffff00911de6c  len 0x32c
+  ADDED    0xfffffff00911e198  len 0x2d4
+  0xfffffff008ddcd70 -> 0xfffffff00911e4f4  ins 59 -> 60 (+1)  cmp 2
+  ADDED    0xfffffff00911e668  len 0x370
+  0xfffffff008ddcf40 -> 0xfffffff00911ea40  ins 14 -> 65 (+51)  cmp 2
+  ADDED    0xfffffff00911eb48  len 0x40
+  ADDED    0xfffffff00911eb88  len 0x458
+  0xfffffff008ddd3e0 -> 0xfffffff00911f450  ins 22 -> 22 (+0)  cmp 2
+  0xfffffff008ddd43c -> 0xfffffff00911f4ac  ins 24 -> 24 (+0)  cmp 2
+  0xfffffff008ddd4a0 -> 0xfffffff00911f510  ins 80 -> 80 (+0)  cmp 2
+  0xfffffff008ddd5e0 -> 0xfffffff00911f654  ins 1783 -> 181 (-1602)  cmp 3
+  0xfffffff008ddf1bc -> 0xfffffff00911f92c  ins 12 -> 1983 (+1971)  cmp 116
+  ADDED    0xfffffff00912182c  len 0x40
+  0xfffffff008ddf21c -> 0xfffffff009121898  ins 231 -> 229 (-2)  cmp 12
+  0xfffffff008ddf83c -> 0xfffffff009121ebc  ins 659 -> 694 (+35)  cmp 10
+  0xfffffff008de06f8 -> 0xfffffff009122e18  ins 200 -> 788 (+588)  cmp 70
+  0xfffffff008de0a18 -> 0xfffffff009123a6c  ins 722 -> 390 (-332)  cmp 15
+  REMOVED  0xfffffff008de1560  len 0x4f4
+  ADDED    0xfffffff009124424  len 0x210
+  0xfffffff008de1e3c -> 0xfffffff009124688  ins 208 -> 212 (+4)  cmp 9
+  0xfffffff008de217c -> 0xfffffff0091249dc  ins 14 -> 14 (+0)  cmp 0
+  0xfffffff008de22dc -> 0xfffffff009124b3c  ins 47 -> 48 (+1)  cmp 1
+  0xfffffff008de23f0 -> 0xfffffff009124c5c  ins 128 -> 134 (+6)  cmp 8
+  0xfffffff008de2628 -> 0xfffffff009124eb0  ins 37 -> 37 (+0)  cmp 2
+  0xfffffff008de26bc -> 0xfffffff009124f48  ins 90 -> 93 (+3)  cmp 0
+  0xfffffff008de282c -> 0xfffffff0091250c8  ins 400 -> 419 (+19)  cmp 7
+  0xfffffff008de2ed4 -> 0xfffffff0091257c4  ins 654 -> 648 (-6)  cmp 10
+  0xfffffff008de390c -> 0xfffffff0091261e8  ins 97 -> 26 (-71)  cmp 1
+  0xfffffff008de3a90 -> 0xfffffff009126254  ins 62 -> 83 (+21)  cmp 6
+  0xfffffff008de3b88 -> 0xfffffff0091263a4  ins 71 -> 197 (+126)  cmp 7
+  0xfffffff008de3ca4 -> 0xfffffff0091266bc  ins 416 -> 63 (-353)  cmp 1
+  ADDED    0xfffffff0091267bc  len 0x124
+  ADDED    0xfffffff0091268e0  len 0x6a8
+  0xfffffff008de4428 -> 0xfffffff009127090  ins 68 -> 71 (+3)  cmp 1
+  0xfffffff008de4538 -> 0xfffffff0091271b0  ins 119 -> 120 (+1)  cmp 3
+  0xfffffff008de4714 -> 0xfffffff009127394  ins 219 -> 222 (+3)  cmp 13
+  0xfffffff008de4a80 -> 0xfffffff009127710  ins 112 -> 118 (+6)  cmp 3
+  0xfffffff008de4cc0 -> 0xfffffff009127970  ins 117 -> 117 (+0)  cmp 2
+  0xfffffff008de4e94 -> 0xfffffff009127b48  ins 138 -> 137 (-1)  cmp 3
+  0xfffffff008de50bc -> 0xfffffff009127d70  ins 153 -> 184 (+31)  cmp 5
+  0xfffffff008de5320 -> 0xfffffff009128054  ins 142 -> 145 (+3)  cmp 1
+  0xfffffff008de5558 -> 0xfffffff00912829c  ins 55 -> 59 (+4)  cmp 3
+  0xfffffff008de56a8 -> 0xfffffff009128404  ins 87 -> 95 (+8)  cmp 6
+  0xfffffff008de5804 -> 0xfffffff009128584  ins 131 -> 131 (+0)  cmp 12
+  0xfffffff008de5a10 -> 0xfffffff009128794  ins 146 -> 146 (+0)  cmp 12
+  0xfffffff008de5c58 -> 0xfffffff0091289e0  ins 19 -> 20 (+1)  cmp 1
+  0xfffffff008de5ca8 -> 0xfffffff009128a34  ins 42 -> 43 (+1)  cmp 1
+  0xfffffff008de5d50 -> 0xfffffff009128ae4  ins 121 -> 143 (+22)  cmp 6
+  0xfffffff008de5f34 -> 0xfffffff009128d24  ins 32 -> 77 (+45)  cmp 2
+  0xfffffff008de5fb4 -> 0xfffffff009128e5c  ins 108 -> 319 (+211)  cmp 7
+  0xfffffff008de6164 -> 0xfffffff00912935c  ins 71 -> 34 (-37)  cmp 0
+  0xfffffff008de6280 -> 0xfffffff0091293e8  ins 137 -> 176 (+39)  cmp 5
+  0xfffffff008de64a8 -> 0xfffffff0091296ac  ins 95 -> 119 (+24)  cmp 2
+  0xfffffff008de6624 -> 0xfffffff00912988c  ins 44 -> 141 (+97)  cmp 6
+  0xfffffff008de66d4 -> 0xfffffff009129ac4  ins 259 -> 88 (-171)  cmp 1
+  0xfffffff008de6ae0 -> 0xfffffff009129c28  ins 601 -> 689 (+88)  cmp 7
+  0xfffffff008de7b74 -> 0xfffffff00912ae28  ins 79 -> 81 (+2)  cmp 1
+  0xfffffff008de7cb0 -> 0xfffffff00912af70  ins 20 -> 29 (+9)  cmp 0
+  0xfffffff008de7d04 -> 0xfffffff00912afe8  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008de7d18 -> 0xfffffff00912affc  ins 57 -> 29 (-28)  cmp 0
+  0xfffffff008de7dfc -> 0xfffffff00912b074  ins 98 -> 4 (-94)  cmp 0
+  ADDED    0xfffffff00912b088  len 0x128
+  ADDED    0xfffffff00912b1b0  len 0x1a8
+  0xfffffff008de7fe0 -> 0xfffffff00912b3b8  ins 24 -> 25 (+1)  cmp 0
+  0xfffffff008de83e0 -> 0xfffffff00912b7c4  ins 87 -> 97 (+10)  cmp 0
+  0xfffffff008de876c -> 0xfffffff00912bb84  ins 318 -> 328 (+10)  cmp 24
+  0xfffffff008de8c64 -> 0xfffffff00912c0a8  ins 39 -> 39 (+0)  cmp 1
+  0xfffffff008de8e3c -> 0xfffffff00912c284  ins 47 -> 45 (-2)  cmp 3
+  0xfffffff008de8ef8 -> 0xfffffff00912c33c  ins 16 -> 16 (+0)  cmp 2
+  0xfffffff008de8f3c -> 0xfffffff00912c380  ins 57 -> 66 (+9)  cmp 2
+  0xfffffff008de9020 -> 0xfffffff00912c48c  ins 457 -> 456 (-1)  cmp 6
+  0xfffffff008de9744 -> 0xfffffff00912cbb0  ins 48 -> 49 (+1)  cmp 1
+  0xfffffff008de9804 -> 0xfffffff00912cc78  ins 14 -> 13 (-1)  cmp 0
+  0xfffffff008de9840 -> 0xfffffff00912ccb0  ins 79 -> 87 (+8)  cmp 8
+  0xfffffff008de997c -> 0xfffffff00912ce10  ins 30 -> 33 (+3)  cmp 4
+  0xfffffff008de9b0c -> 0xfffffff00912cfb0  ins 30 -> 25 (-5)  cmp 1
+  ADDED    0xfffffff00912d018  len 0x1c
+  ADDED    0xfffffff00912d034  len 0x14
+  ADDED    0xfffffff00912d048  len 0x88
+  0xfffffff008de9b8c -> 0xfffffff00912d0d8  ins 99 -> 97 (-2)  cmp 6
+  0xfffffff008de9e40 -> 0xfffffff00912d394  ins 30 -> 31 (+1)  cmp 1
+  0xfffffff008de9eb8 -> 0xfffffff00912d414  ins 23 -> 73 (+50)  cmp 9
+  0xfffffff008de9f18 -> 0xfffffff00912d53c  ins 65 -> 97 (+32)  cmp 6
+  REMOVED  0xfffffff008dea01c  len 0x18c
+  0xfffffff008dea2a0 -> 0xfffffff00912d7c4  ins 103 -> 109 (+6)  cmp 8
+  0xfffffff008dea64c -> 0xfffffff00912db90  ins 50 -> 56 (+6)  cmp 6
+  0xfffffff008dea718 -> 0xfffffff00912dc74  ins 50 -> 56 (+6)  cmp 6
+  0xfffffff008dea7e4 -> 0xfffffff00912dd58  ins 65 -> 73 (+8)  cmp 9
+  0xfffffff008dea8e8 -> 0xfffffff00912de80  ins 41 -> 43 (+2)  cmp 0
+  0xfffffff008dea98c -> 0xfffffff00912df30  ins 103 -> 109 (+6)  cmp 8
+  ADDED    0xfffffff00912e450  len 0x1c
+  0xfffffff008deaf04 -> 0xfffffff00912e4f0  ins 7 -> 7 (+0)  cmp 0
+  ADDED    0xfffffff00912e52c  len 0x10
+  REMOVED  0xfffffff008deaf88  len 0x10
+  ADDED    0xfffffff00912e600  len 0x14
+  0xfffffff008deb030 -> 0xfffffff00912e630  ins 5 -> 4 (-1)  cmp 0
+  REMOVED  0xfffffff008deb05c  len 0x10
+  0xfffffff008deb07c -> 0xfffffff00912e668  ins 4 -> 4 (+0)  cmp 0
+  ADDED    0xfffffff00912e6a4  len 0x1c
+  0xfffffff008deb0c8 -> 0xfffffff00912e6d0  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008deb0d8 -> 0xfffffff00912e6e0  ins 7 -> 4 (-3)  cmp 0
+  REMOVED  0xfffffff008deb118  len 0xc
+  REMOVED  0xfffffff008deb124  len 0x10
+  ADDED    0xfffffff00912e754  len 0xc
+  ADDED    0xfffffff00912e76c  len 0x10
+  0xfffffff008deb18c -> 0xfffffff00912e788  ins 3 -> 3 (+0)  cmp 0
+  ADDED    0xfffffff00912e794  len 0xc
+  0xfffffff008deb1a4 -> 0xfffffff00912e7ac  ins 4 -> 3 (-1)  cmp 0
+  0xfffffff008deb1b4 -> 0xfffffff00912e7b8  ins 3 -> 7 (+4)  cmp 0
+  0xfffffff008deb1dc -> 0xfffffff00912e7f0  ins 4 -> 5 (+1)  cmp 0
+  0xfffffff008deb1ec -> 0xfffffff00912e804  ins 4 -> 9 (+5)  cmp 0
+  0xfffffff008deb1fc -> 0xfffffff00912e828  ins 3 -> 3 (+0)  cmp 0
+  ADDED    0xfffffff00912e834  len 0xc
+  ADDED    0xfffffff00912e840  len 0xc
+  ADDED    0xfffffff00912e84c  len 0xc
+  ADDED    0xfffffff00912e858  len 0xc
+  ADDED    0xfffffff00912e864  len 0xc
+  ADDED    0xfffffff00912e870  len 0xc
+  0xfffffff008deb214 -> 0xfffffff00912e888  ins 6 -> 5 (-1)  cmp 0
+  0xfffffff008deb22c -> 0xfffffff00912e89c  ins 5 -> 6 (+1)  cmp 0
+  0xfffffff008deb240 -> 0xfffffff00912e8b4  ins 3 -> 6 (+3)  cmp 0
+  0xfffffff008deb24c -> 0xfffffff00912e8cc  ins 5 -> 6 (+1)  cmp 0
+  REMOVED  0xfffffff008deb260  len 0xc
+  REMOVED  0xfffffff008deb26c  len 0x20
+  0xfffffff008deb874 -> 0xfffffff00912eef8  ins 200 -> 196 (-4)  cmp 1
+  0xfffffff008debd80 -> 0xfffffff00912f3fc  ins 423 -> 423 (+0)  cmp 1
+  0xfffffff008dec41c -> 0xfffffff00912fa9c  ins 213 -> 213 (+0)  cmp 1
+  0xfffffff008dec770 -> 0xfffffff00912fdf4  ins 817 -> 817 (+0)  cmp 1
+  0xfffffff008def14c -> 0xfffffff0091327f8  ins 338 -> 345 (+7)  cmp 3
+  0xfffffff008def694 -> 0xfffffff009132d60  ins 48 -> 53 (+5)  cmp 3
+  0xfffffff008defb6c -> 0xfffffff009133274  ins 372 -> 373 (+1)  cmp 13
+  ADDED    0xfffffff009133fc0  len 0x8
+  0xfffffff008df11a0 -> 0xfffffff009134924  ins 71 -> 71 (+0)  cmp 5
+  0xfffffff008df18f0 -> 0xfffffff009135088  ins 169 -> 177 (+8)  cmp 4
+  0xfffffff008df2b50 -> 0xfffffff009136340  ins 180 -> 183 (+3)  cmp 10
+  0xfffffff008df3240 -> 0xfffffff009136a70  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008df3284 -> 0xfffffff009136ab8  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008df32f4 -> 0xfffffff009136b2c  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008df335c -> 0xfffffff009136b98  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008df3440 -> 0xfffffff009136c84  ins 440 -> 446 (+6)  cmp 11
+  0xfffffff008df3b20 -> 0xfffffff009137380  ins 212 -> 228 (+16)  cmp 10
+  0xfffffff008df4468 -> 0xfffffff009137d38  ins 119 -> 120 (+1)  cmp 0
+  0xfffffff008df4648 -> 0xfffffff009137f1c  ins 151 -> 154 (+3)  cmp 3
+  0xfffffff008df4d24 -> 0xfffffff009138630  ins 53 -> 60 (+7)  cmp 14
+  0xfffffff008df5c70 -> 0xfffffff00913959c  ins 121 -> 125 (+4)  cmp 1
+  0xfffffff008df5e84 -> 0xfffffff0091397c4  ins 53 -> 91 (+38)  cmp 7
+  0xfffffff008df6200 -> 0xfffffff009139bfc  ins 355 -> 358 (+3)  cmp 6
+  0xfffffff008df6b78 -> 0xfffffff00913a5ac  ins 121 -> 120 (-1)  cmp 2
+  0xfffffff008df6f24 -> 0xfffffff00913a964  ins 34 -> 41 (+7)  cmp 1
+  0xfffffff008df723c -> 0xfffffff00913acb8  ins 74 -> 82 (+8)  cmp 0
+  0xfffffff008df7364 -> 0xfffffff00913ae04  ins 86 -> 84 (-2)  cmp 6
+  0xfffffff008df75f0 -> 0xfffffff00913b094  ins 69 -> 72 (+3)  cmp 1
+  0xfffffff008df7b20 -> 0xfffffff00913b5d8  ins 146 -> 147 (+1)  cmp 3
+  0xfffffff008df7d94 -> 0xfffffff00913b854  ins 262 -> 346 (+84)  cmp 5
+  0xfffffff008df81ac -> 0xfffffff00913bdc0  ins 4660 -> 16 (-4644)  cmp 0
+  ADDED    0xfffffff00913be00  len 0x48d8
+  0xfffffff008dfcbd0 -> 0xfffffff009140830  ins 239 -> 253 (+14)  cmp 14
+  0xfffffff008dfcf8c -> 0xfffffff009140c28  ins 145 -> 154 (+9)  cmp 9
+  0xfffffff008dfd1d0 -> 0xfffffff009140e94  ins 102 -> 109 (+7)  cmp 7
+  0xfffffff008dfd368 -> 0xfffffff00914104c  ins 500 -> 513 (+13)  cmp 20
+  0xfffffff008dfdb38 -> 0xfffffff009141854  ins 239 -> 237 (-2)  cmp 7
+  0xfffffff008dfe128 -> 0xfffffff009141e48  ins 263 -> 269 (+6)  cmp 4
+  0xfffffff008dfe558 -> 0xfffffff009142294  ins 49 -> 59 (+10)  cmp 1
+  0xfffffff008dfe61c -> 0xfffffff009142384  ins 122 -> 125 (+3)  cmp 0
+  0xfffffff008dfe804 -> 0xfffffff00914257c  ins 47 -> 48 (+1)  cmp 1
+  0xfffffff008dfe8c0 -> 0xfffffff009142640  ins 330 -> 361 (+31)  cmp 12
+  0xfffffff008dfef44 -> 0xfffffff009142d48  ins 40 -> 53 (+13)  cmp 0
+  0xfffffff008dff108 -> 0xfffffff009142f44  ins 118 -> 129 (+11)  cmp 6
+  0xfffffff008dff3d8 -> 0xfffffff009143244  ins 1728 -> 14 (-1714)  cmp 0
+  ADDED    0xfffffff009143280  len 0x1b08
+  0xfffffff008e00f08 -> 0xfffffff009144db8  ins 118 -> 126 (+8)  cmp 4
+  0xfffffff008e01224 -> 0xfffffff0091450fc  ins 51 -> 52 (+1)  cmp 0
+  0xfffffff008e01434 -> 0xfffffff00914531c  ins 127 -> 125 (-2)  cmp 6
+  0xfffffff008e01ad4 -> 0xfffffff0091459c8  ins 32 -> 32 (+0)  cmp 1
+  0xfffffff008e01c20 -> 0xfffffff009145b18  ins 90 -> 92 (+2)  cmp 8
+  0xfffffff008e01d8c -> 0xfffffff009145c8c  ins 96 -> 86 (-10)  cmp 7
+  0xfffffff008e02108 -> 0xfffffff009145ff4  ins 116 -> 120 (+4)  cmp 5
+  ADDED    0xfffffff009146210  len 0x154
+  ADDED    0xfffffff009146428  len 0x8
+  ADDED    0xfffffff009146430  len 0x10
+  ADDED    0xfffffff009146454  len 0x40
+  ADDED    0xfffffff0091464ac  len 0x8
+  ADDED    0xfffffff0091464b4  len 0x8
+  0xfffffff008e02694 -> 0xfffffff00914675c  ins 65 -> 73 (+8)  cmp 9
+  0xfffffff008e027ec -> 0xfffffff0091468d8  ins 103 -> 109 (+6)  cmp 8
+  ADDED    0xfffffff009146af8  len 0xc0
+  REMOVED  0xfffffff008e02bc0  len 0x28
+  0xfffffff008e02e9c -> 0xfffffff009147064  ins 150 -> 179 (+29)  cmp 5
+  0xfffffff008e03588 -> 0xfffffff0091477f0  ins 50 -> 57 (+7)  cmp 14
+  0xfffffff008e044c8 -> 0xfffffff009148750  ins 115 -> 135 (+20)  cmp 1
+  0xfffffff008e0495c -> 0xfffffff009148c58  ins 354 -> 357 (+3)  cmp 6
+  0xfffffff008e050d0 -> 0xfffffff0091493e0  ins 60 -> 60 (+0)  cmp 0
+  0xfffffff008e054bc -> 0xfffffff0091497f4  ins 72 -> 74 (+2)  cmp 1
+  0xfffffff008e06af4 -> 0xfffffff00914ae6c  ins 45 -> 52 (+7)  cmp 1
+  0xfffffff008e06c8c -> 0xfffffff00914b02c  ins 63 -> 70 (+7)  cmp 2
+  0xfffffff008e06f08 -> 0xfffffff00914b2cc  ins 86 -> 84 (-2)  cmp 6
+  0xfffffff008e07060 -> 0xfffffff00914b420  ins 73 -> 71 (-2)  cmp 0
+  0xfffffff008e0722c -> 0xfffffff00914b5f0  ins 129 -> 137 (+8)  cmp 1
+  0xfffffff008e07554 -> 0xfffffff00914b93c  ins 137 -> 149 (+12)  cmp 6
+  0xfffffff008e07814 -> 0xfffffff00914bc34  ins 47 -> 48 (+1)  cmp 1
+  0xfffffff008e078d0 -> 0xfffffff00914bcf8  ins 70 -> 83 (+13)  cmp 1
+  0xfffffff008e07b78 -> 0xfffffff00914bfdc  ins 81 -> 117 (+36)  cmp 1
+  ADDED    0xfffffff00914c1b4  len 0x68
+  0xfffffff008e07d14 -> 0xfffffff00914c278  ins 48 -> 50 (+2)  cmp 1
+  0xfffffff008e07dd4 -> 0xfffffff00914c344  ins 96 -> 63 (-33)  cmp 6
+  ADDED    0xfffffff00914c444  len 0x210
+  0xfffffff008e08018 -> 0xfffffff00914c720  ins 65 -> 73 (+8)  cmp 9
+  0xfffffff008e08170 -> 0xfffffff00914c89c  ins 103 -> 109 (+6)  cmp 8
+  0xfffffff008e08558 -> 0xfffffff00914ccb8  ins 3 -> 3 (+0)  cmp 0
+  0xfffffff008e085b0 -> 0xfffffff00914cd14  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008e0862c -> 0xfffffff00914cd94  ins 22 -> 22 (+0)  cmp 0
+  0xfffffff008e08684 -> 0xfffffff00914cdf0  ins 22 -> 22 (+0)  cmp 0
+  0xfffffff008e08a34 -> 0xfffffff00914d1ac  ins 74 -> 80 (+6)  cmp 4
+  ADDED    0xfffffff00914d3b4  len 0x8
+  ADDED    0xfffffff00914d3bc  len 0x10
+  ADDED    0xfffffff00914d3e0  len 0x174
+  ADDED    0xfffffff00914d560  len 0x8
+  ADDED    0xfffffff00914d568  len 0x8
+  0xfffffff008e08e30 -> 0xfffffff00914d764  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008e08ee4 -> 0xfffffff00914d81c  ins 3 -> 3 (+0)  cmp 0
+  0xfffffff008e09d68 -> 0xfffffff00914e6cc  ins 62 -> 69 (+7)  cmp 0
+  0xfffffff008e09e60 -> 0xfffffff00914e7e4  ins 279 -> 355 (+76)  cmp 4
+  0xfffffff008e0a2bc -> 0xfffffff00914ed74  ins 133 -> 147 (+14)  cmp 7
+  0xfffffff008e0a4d0 -> 0xfffffff00914efc4  ins 130 -> 142 (+12)  cmp 0
+  0xfffffff008e0a6d8 -> 0xfffffff00914f200  ins 129 -> 140 (+11)  cmp 0
+  0xfffffff008e0a8dc -> 0xfffffff00914f434  ins 38 -> 43 (+5)  cmp 1
+  0xfffffff008e0a98c -> 0xfffffff00914f4fc  ins 289 -> 300 (+11)  cmp 14
+  0xfffffff008e0ae10 -> 0xfffffff00914f9b0  ins 170 -> 86 (-84)  cmp 4
+  0xfffffff008e0b0b8 -> 0xfffffff00914fb0c  ins 164 -> 189 (+25)  cmp 3
+  0xfffffff008e0b348 -> 0xfffffff00914fe04  ins 199 -> 184 (-15)  cmp 3
+  ADDED    0xfffffff0091500e8  len 0x374
+  0xfffffff008e0b90c -> 0xfffffff009150724  ins 487 -> 478 (-9)  cmp 13
+  0xfffffff008e0c0a8 -> 0xfffffff009150ea0  ins 260 -> 388 (+128)  cmp 16
+  0xfffffff008e0c4b8 -> 0xfffffff0091514b4  ins 164 -> 197 (+33)  cmp 9
+  0xfffffff008e0c9f0 -> 0xfffffff009151a94  ins 179 -> 182 (+3)  cmp 10
+  0xfffffff008e0ccbc -> 0xfffffff009151d70  ins 122 -> 137 (+15)  cmp 10
+  ADDED    0xfffffff009152128  len 0x18
+  0xfffffff008e0d04c -> 0xfffffff009152160  ins 3 -> 4 (+1)  cmp 0
+  0xfffffff008e0d058 -> 0xfffffff009152170  ins 8 -> 3 (-5)  cmp 0
+  0xfffffff008e0d0ac -> 0xfffffff0091521b0  ins 3 -> 4 (+1)  cmp 0
+  ADDED    0xfffffff0091521c0  len 0x10
+  ADDED    0xfffffff0091521d0  len 0xc
+  0xfffffff008e0d4b4 -> 0xfffffff0091525fc  ins 28 -> 23 (-5)  cmp 2
+  0xfffffff008e0d564 -> 0xfffffff00915269c  ins 44 -> 51 (+7)  cmp 1
+  0xfffffff008e0d620 -> 0xfffffff009152778  ins 16 -> 15 (-1)  cmp 1
+  0xfffffff008e0d9ec -> 0xfffffff009152b68  ins 27 -> 33 (+6)  cmp 6
+  0xfffffff008e0db9c -> 0xfffffff009152d38  ins 35 -> 36 (+1)  cmp 0
+  0xfffffff008e0dc50 -> 0xfffffff009152df4  ins 57 -> 65 (+8)  cmp 0
+  0xfffffff008e0ddfc -> 0xfffffff009152fd0  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008e0de40 -> 0xfffffff009153018  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008e0deb0 -> 0xfffffff00915308c  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008e0df18 -> 0xfffffff0091530f8  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008e0e050 -> 0xfffffff00915323c  ins 76 -> 80 (+4)  cmp 3
+  0xfffffff008e0e180 -> 0xfffffff009153380  ins 41 -> 49 (+8)  cmp 6
+  0xfffffff008e0e4f8 -> 0xfffffff00915372c  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008e0e62c -> 0xfffffff009153870  ins 18 -> 18 (+0)  cmp 0
+  ADDED    0xfffffff009153d4c  len 0x8
+  ADDED    0xfffffff009153d54  len 0x10
+  ADDED    0xfffffff009153d78  len 0x174
+  ADDED    0xfffffff009153ef8  len 0x8
+  ADDED    0xfffffff009153f00  len 0x8
+  0xfffffff008e0ed04 -> 0xfffffff0091540fc  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008e0f08c -> 0xfffffff0091544a8  ins 13 -> 15 (+2)  cmp 1
+  0xfffffff008e100a8 -> 0xfffffff009155560  ins 13 -> 20 (+7)  cmp 2
+  0xfffffff008e105d8 -> 0xfffffff009155ad4  ins 76 -> 91 (+15)  cmp 0
+  0xfffffff008e10724 -> 0xfffffff009155c60  ins 67 -> 68 (+1)  cmp 2
+  0xfffffff008e10948 -> 0xfffffff009155e90  ins 254 -> 256 (+2)  cmp 5
+  ADDED    0xfffffff0091562b4  len 0xc
+  ADDED    0xfffffff0091562c0  len 0x8
+  ADDED    0xfffffff0091562c8  len 0x8
+  0xfffffff008e120dc -> 0xfffffff0091576a8  ins 520 -> 533 (+13)  cmp 9
+  0xfffffff008e128fc -> 0xfffffff009157f00  ins 78 -> 80 (+2)  cmp 5
+  ADDED    0xfffffff0091581a8  len 0x8
+  ADDED    0xfffffff0091581b0  len 0x8
+  ADDED    0xfffffff0091581b8  len 0x8
+  ADDED    0xfffffff0091581c0  len 0x8
+  ADDED    0xfffffff0091581c8  len 0x8
+  ADDED    0xfffffff0091581d0  len 0x8
+  ADDED    0xfffffff0091581d8  len 0x8
+  ADDED    0xfffffff0091581e0  len 0x8
+  ADDED    0xfffffff0091581e8  len 0x8
+  ADDED    0xfffffff0091581f0  len 0x8
+  ADDED    0xfffffff0091581f8  len 0x7c
+  ADDED    0xfffffff009158274  len 0x7c
+  ADDED    0xfffffff0091582f0  len 0x8c
+  ADDED    0xfffffff00915837c  len 0x208
+  ADDED    0xfffffff009158584  len 0x3c
+  ADDED    0xfffffff0091585c0  len 0x22f4
+  ADDED    0xfffffff00915a8b4  len 0x30
+  ADDED    0xfffffff00915a8e4  len 0x50
+  ADDED    0xfffffff00915a934  len 0x164
+  ADDED    0xfffffff00915aa98  len 0x16c
+  ADDED    0xfffffff00915ac04  len 0x50
+  ADDED    0xfffffff00915ac54  len 0xcf4
+  ADDED    0xfffffff00915b948  len 0x94
+  ADDED    0xfffffff00915b9dc  len 0x84
+  ADDED    0xfffffff00915ba60  len 0x6a0
+  ADDED    0xfffffff00915c100  len 0x968
+  ADDED    0xfffffff00915ca68  len 0x5b4
+  ADDED    0xfffffff00915d01c  len 0x8d0
+  ADDED    0xfffffff00915d8ec  len 0x3c
+  ADDED    0xfffffff00915d928  len 0x8c
+  ADDED    0xfffffff00915d9b4  len 0x10
+  ADDED    0xfffffff00915d9c4  len 0x28
+  ADDED    0xfffffff00915d9ec  len 0x24
+  ADDED    0xfffffff00915da10  len 0x10
+  ADDED    0xfffffff00915da20  len 0x40
+  ADDED    0xfffffff00915da60  len 0x2c
+  ADDED    0xfffffff00915da8c  len 0x10
+  ADDED    0xfffffff00915da9c  len 0x10
+  ADDED    0xfffffff00915daac  len 0x10
+  ADDED    0xfffffff00915dabc  len 0x10
+  ADDED    0xfffffff00915dacc  len 0x10
+  ADDED    0xfffffff00915dadc  len 0xc
+  ADDED    0xfffffff00915dae8  len 0xc
+  ADDED    0xfffffff00915daf4  len 0xc
+  ADDED    0xfffffff00915db00  len 0xc
+  ADDED    0xfffffff00915db0c  len 0x294
+  0xfffffff008e1366c -> 0xfffffff00915e8c8  ins 342 -> 343 (+1)  cmp 2
+  0xfffffff008e13bc4 -> 0xfffffff00915ee28  ins 233 -> 234 (+1)  cmp 9
+  0xfffffff008e13f68 -> 0xfffffff00915f1d4  ins 434 -> 441 (+7)  cmp 1
+  0xfffffff008e1479c -> 0xfffffff00915fa2c  ins 661 -> 710 (+49)  cmp 2
+  0xfffffff008e151f0 -> 0xfffffff009160548  ins 756 -> 822 (+66)  cmp 1
+  0xfffffff008e15ec8 -> 0xfffffff009161330  ins 722 -> 751 (+29)  cmp 5
+  0xfffffff008e16a10 -> 0xfffffff009161ef0  ins 399 -> 399 (+0)  cmp 0
+  0xfffffff008e1704c -> 0xfffffff009162530  ins 90 -> 81 (-9)  cmp 0
+  0xfffffff008e171b8 -> 0xfffffff009162678  ins 93 -> 98 (+5)  cmp 5
+  0xfffffff008e1732c -> 0xfffffff009162804  ins 48 -> 53 (+5)  cmp 3
+  0xfffffff008e173ec -> 0xfffffff0091628dc  ins 73 -> 86 (+13)  cmp 0
+  0xfffffff008e17510 -> 0xfffffff009162a38  ins 144 -> 149 (+5)  cmp 4
+  0xfffffff008e17758 -> 0xfffffff009162c98  ins 151 -> 139 (-12)  cmp 3
+  0xfffffff008e17f04 -> 0xfffffff009163458  ins 559 -> 562 (+3)  cmp 20
+  0xfffffff008e1883c -> 0xfffffff009163da4  ins 68 -> 72 (+4)  cmp 2
+  0xfffffff008e18a30 -> 0xfffffff009163fb0  ins 262 -> 255 (-7)  cmp 9
+  0xfffffff008e19280 -> 0xfffffff0091647f0  ins 115 -> 121 (+6)  cmp 2
+  0xfffffff008e1963c -> 0xfffffff009164bd0  ins 129 -> 131 (+2)  cmp 2
+  ADDED    0xfffffff009165018  len 0x8
+  0xfffffff008e1a460 -> 0xfffffff009165a5c  ins 170 -> 176 (+6)  cmp 16
+  0xfffffff008e1a708 -> 0xfffffff009165d20  ins 57 -> 57 (+0)  cmp 1
+  0xfffffff008e1ad20 -> 0xfffffff009166368  ins 101 -> 328 (+227)  cmp 4
+  0xfffffff008e1aeb4 -> 0xfffffff00916688c  ins 33 -> 299 (+266)  cmp 9
+  0xfffffff008e1af38 -> 0xfffffff009166d3c  ins 387 -> 402 (+15)  cmp 1
+  ADDED    0xfffffff009167388  len 0x140
+  ADDED    0xfffffff0091674c8  len 0xb40
+  ADDED    0xfffffff009168008  len 0x1414
+  ADDED    0xfffffff00916941c  len 0x10c
+  ADDED    0xfffffff009169528  len 0xa14
+  ADDED    0xfffffff009169f3c  len 0x8
+  ADDED    0xfffffff009169f44  len 0x470
+  ADDED    0xfffffff00916a3b4  len 0x280
+  ADDED    0xfffffff00916a634  len 0x8
+  ADDED    0xfffffff00916a63c  len 0x8
+  ADDED    0xfffffff00916a644  len 0xb8
+  ADDED    0xfffffff00916a6fc  len 0x10
+  ADDED    0xfffffff00916a70c  len 0x38
+  ADDED    0xfffffff00916a744  len 0x24
+  ADDED    0xfffffff00916a768  len 0x28
+  ADDED    0xfffffff00916a790  len 0x14
+  ADDED    0xfffffff00916a7a4  len 0x10
+  ADDED    0xfffffff00916a7b4  len 0x10
+  ADDED    0xfffffff00916a7c4  len 0x1c
+  ADDED    0xfffffff00916a7e0  len 0x10
+  ADDED    0xfffffff00916a7f0  len 0x10
+  ADDED    0xfffffff00916a800  len 0x30
+  ADDED    0xfffffff00916a830  len 0x14
+  ADDED    0xfffffff00916a844  len 0xc
+  ADDED    0xfffffff00916a850  len 0x4c
+  ADDED    0xfffffff00916a89c  len 0x8
+  ADDED    0xfffffff00916a8a4  len 0x38
+  ADDED    0xfffffff00916a8dc  len 0x38
+  ADDED    0xfffffff00916a914  len 0x8
+  ADDED    0xfffffff00916a91c  len 0x8
+  ADDED    0xfffffff00916a924  len 0x48
+  ADDED    0xfffffff00916a96c  len 0x18
+  ADDED    0xfffffff00916a984  len 0x10
+  ADDED    0xfffffff00916a994  len 0x4c
+  ADDED    0xfffffff00916a9e0  len 0x6c
+  ADDED    0xfffffff00916aa4c  len 0x14
+  ADDED    0xfffffff00916aa60  len 0x5c
+  ADDED    0xfffffff00916aabc  len 0x5c
+  ADDED    0xfffffff00916ab18  len 0x1b4
+  ADDED    0xfffffff00916accc  len 0xd8
+  ADDED    0xfffffff00916ada4  len 0x68c
+  0xfffffff008e1b9b4 -> 0xfffffff00916b8c8  ins 126 -> 126 (+0)  cmp 9
+  0xfffffff008e1c310 -> 0xfffffff00916c23c  ins 140 -> 139 (-1)  cmp 5
+  0xfffffff008e1c640 -> 0xfffffff00916c570  ins 148 -> 151 (+3)  cmp 4
+  0xfffffff008e1c898 -> 0xfffffff00916c7d8  ins 110 -> 92 (-18)  cmp 5
+  0xfffffff008e1ca64 -> 0xfffffff00916c960  ins 92 -> 99 (+7)  cmp 4
+  0xfffffff008e1cc74 -> 0xfffffff00916cb90  ins 203 -> 196 (-7)  cmp 11
+  0xfffffff008e1cfa0 -> 0xfffffff00916cea4  ins 6 -> 12 (+6)  cmp 1
+  0xfffffff008e1cfcc -> 0xfffffff00916cee8  ins 26 -> 23 (-3)  cmp 2
+  0xfffffff008e1d0d8 -> 0xfffffff00916cff0  ins 204 -> 215 (+11)  cmp 5
+  0xfffffff008e1d788 -> 0xfffffff00916d6f4  ins 82 -> 83 (+1)  cmp 2
+  0xfffffff008e1d8d0 -> 0xfffffff00916d844  ins 194 -> 194 (+0)  cmp 7
+  0xfffffff008e1dbd8 -> 0xfffffff00916db50  ins 261 -> 264 (+3)  cmp 12
+  0xfffffff008e1e414 -> 0xfffffff00916e3a0  ins 106 -> 108 (+2)  cmp 1
+  ADDED    0xfffffff00916e618  len 0x8
+  ADDED    0xfffffff00916e620  len 0x10
+  ADDED    0xfffffff00916e644  len 0x174
+  ADDED    0xfffffff00916e7c4  len 0x8
+  ADDED    0xfffffff00916e7cc  len 0x8
+  0xfffffff008e1ef14 -> 0xfffffff00916f078  ins 26 -> 21 (-5)  cmp 2
+  0xfffffff008e1efe8 -> 0xfffffff00916f13c  ins 92 -> 99 (+7)  cmp 4
+  0xfffffff008e1f158 -> 0xfffffff00916f2cc  ins 198 -> 262 (+64)  cmp 18
+  0xfffffff008e1f470 -> 0xfffffff00916f6e8  ins 109 -> 107 (-2)  cmp 9
+  0xfffffff008e1f74c -> 0xfffffff00916f9c8  ins 13 -> 24 (+11)  cmp 0
+  0xfffffff008e1f780 -> 0xfffffff00916fa2c  ins 13 -> 1 (-12)  cmp 0
+  0xfffffff008e1f878 -> 0xfffffff00916fb00  ins 26 -> 13 (-13)  cmp 0
+  0xfffffff008e1f8f4 -> 0xfffffff00916fb4c  ins 22 -> 1 (-21)  cmp 0
+  0xfffffff008e1f94c -> 0xfffffff00916fb54  ins 22 -> 33 (+11)  cmp 0
+  0xfffffff008e1fae8 -> 0xfffffff00916fd28  ins 20 -> 19 (-1)  cmp 2
+  0xfffffff008e1fcb0 -> 0xfffffff00916fef0  ins 252 -> 241 (-11)  cmp 9
+  ADDED    0xfffffff0091702b8  len 0x6c
+  ADDED    0xfffffff00917035c  len 0xc
+  ADDED    0xfffffff009170368  len 0x8
+  ADDED    0xfffffff009170370  len 0x8
+  0xfffffff008e20458 -> 0xfffffff00917071c  ins 127 -> 127 (+0)  cmp 2
+  0xfffffff008e20a1c -> 0xfffffff009170d08  ins 116 -> 116 (+0)  cmp 0
+  0xfffffff008e20f64 -> 0xfffffff009171274  ins 288 -> 288 (+0)  cmp 5
+  0xfffffff008e215cc -> 0xfffffff0091718f0  ins 63 -> 70 (+7)  cmp 2
+  ADDED    0xfffffff009171ec4  len 0x24
+  ADDED    0xfffffff009171fa8  len 0x10
+  ADDED    0xfffffff009171fb8  len 0x4c
+  ADDED    0xfffffff009172004  len 0x8
+  ADDED    0xfffffff00917200c  len 0x38
+  ADDED    0xfffffff009172044  len 0x38
+  ADDED    0xfffffff00917207c  len 0x8
+  ADDED    0xfffffff009172084  len 0x8
+  ADDED    0xfffffff00917208c  len 0x48
+  ADDED    0xfffffff0091720d4  len 0x18
+  ADDED    0xfffffff0091720ec  len 0x10
+  ADDED    0xfffffff0091720fc  len 0x4c
+  ADDED    0xfffffff009172148  len 0x6c
+  ADDED    0xfffffff0091721b4  len 0x14
+  ADDED    0xfffffff0091721c8  len 0x5c
+  ADDED    0xfffffff009172224  len 0x5c
+  ADDED    0xfffffff009172280  len 0x14
+  ADDED    0xfffffff009172294  len 0x10
+  ADDED    0xfffffff0091722a4  len 0x244
+  ADDED    0xfffffff0091724e8  len 0x190
+  ADDED    0xfffffff009172678  len 0x1ac
+  ADDED    0xfffffff009172824  len 0x8
+  ADDED    0xfffffff00917282c  len 0x30
+  ADDED    0xfffffff00917285c  len 0x30
+  ADDED    0xfffffff00917288c  len 0x34
+  ADDED    0xfffffff0091728c0  len 0x30
+  ADDED    0xfffffff0091728f0  len 0x30
+  ADDED    0xfffffff009172920  len 0x34
+  ADDED    0xfffffff009172954  len 0x34
+  ADDED    0xfffffff009172988  len 0x10
+  ADDED    0xfffffff009172998  len 0xb8
+  0xfffffff008e22398 -> 0xfffffff009173210  ins 119 -> 118 (-1)  cmp 7
+  0xfffffff008e22760 -> 0xfffffff0091735e0  ins 107 -> 107 (+0)  cmp 4
+  0xfffffff008e2290c -> 0xfffffff009173790  ins 92 -> 91 (-1)  cmp 4
+  0xfffffff008e22b48 -> 0xfffffff0091739d0  ins 72 -> 73 (+1)  cmp 4
+  0xfffffff008e22ef0 -> 0xfffffff009173d84  ins 171 -> 170 (-1)  cmp 5
+  REMOVED  0xfffffff008e23324  len 0x78
+  REMOVED  0xfffffff008e2339c  len 0x78
+  0xfffffff008e236bc -> 0xfffffff009174488  ins 79 -> 4 (-75)  cmp 0
+  0xfffffff008e237fc -> 0xfffffff00917449c  ins 21 -> 7 (-14)  cmp 0
+  ADDED    0xfffffff0091744bc  len 0x90
+  ADDED    0xfffffff00917454c  len 0x8
+  ADDED    0xfffffff009174554  len 0x8
+  ADDED    0xfffffff00917455c  len 0x8
+  ADDED    0xfffffff009174564  len 0xc
+  ADDED    0xfffffff009174570  len 0xc
+  ADDED    0xfffffff00917457c  len 0x8
+  ADDED    0xfffffff009174584  len 0x10
+  ADDED    0xfffffff009174594  len 0x8
+  ADDED    0xfffffff00917459c  len 0x8
+  ADDED    0xfffffff0091745a4  len 0xc
+  ADDED    0xfffffff0091745b0  len 0xb8
+  ADDED    0xfffffff009174668  len 0x10
+  ADDED    0xfffffff009174678  len 0x4c
+  ADDED    0xfffffff0091746c4  len 0x8
+  ADDED    0xfffffff0091746cc  len 0x38
+  ADDED    0xfffffff009174704  len 0x38
+  ADDED    0xfffffff00917473c  len 0x8
+  ADDED    0xfffffff009174744  len 0x8
+  ADDED    0xfffffff00917474c  len 0x48
+  ADDED    0xfffffff009174794  len 0x18
+  ADDED    0xfffffff0091747ac  len 0x10
+  ADDED    0xfffffff0091747bc  len 0x4c
+  ADDED    0xfffffff009174808  len 0x6c
+  ADDED    0xfffffff009174874  len 0x14
+  ADDED    0xfffffff009174888  len 0x5c
+  ADDED    0xfffffff0091748e4  len 0x5c
+  ADDED    0xfffffff009174940  len 0x54
+  ADDED    0xfffffff009174994  len 0xec
+  ADDED    0xfffffff009174a80  len 0x128
+  ADDED    0xfffffff009174ba8  len 0xf0
+  ADDED    0xfffffff009174c98  len 0xec
+  ADDED    0xfffffff009174d84  len 0xec
+  ADDED    0xfffffff009174e70  len 0x8
+  ADDED    0xfffffff009174e78  len 0x8
+  ADDED    0xfffffff009174e80  len 0x8
+  ADDED    0xfffffff009174e88  len 0x8
+  ADDED    0xfffffff009174e90  len 0x8
+  ADDED    0xfffffff009174e98  len 0xe4
+  ADDED    0xfffffff009174f7c  len 0x204
+  ADDED    0xfffffff009175180  len 0x8
+  ADDED    0xfffffff009175188  len 0x8
+  ADDED    0xfffffff009175190  len 0xb8
+  ADDED    0xfffffff009175248  len 0x10
+  ADDED    0xfffffff009175258  len 0x4c
+  ADDED    0xfffffff0091752a4  len 0x8
+  ADDED    0xfffffff0091752ac  len 0x38
+  ADDED    0xfffffff0091752e4  len 0x38
+  ADDED    0xfffffff00917531c  len 0x8
+  ADDED    0xfffffff009175324  len 0x8
+  ADDED    0xfffffff00917532c  len 0x48
+  ADDED    0xfffffff009175374  len 0x18
+  ADDED    0xfffffff00917538c  len 0x10
+  ADDED    0xfffffff00917539c  len 0x4c
+  ADDED    0xfffffff0091753e8  len 0x6c
+  ADDED    0xfffffff009175454  len 0x14
+  ADDED    0xfffffff009175468  len 0x5c
+  ADDED    0xfffffff0091754c4  len 0x5c
+  ADDED    0xfffffff009175520  len 0x138
+  ADDED    0xfffffff009175658  len 0x50
+  0xfffffff008e239d8 -> 0xfffffff009175834  ins 125 -> 126 (+1)  cmp 8
+  0xfffffff008e24390 -> 0xfffffff009176208  ins 86 -> 85 (-1)  cmp 7
+  0xfffffff008e24c58 -> 0xfffffff009176afc  ins 3 -> 11 (+8)  cmp 0
+  0xfffffff008e24cb8 -> 0xfffffff009176b80  ins 93 -> 98 (+5)  cmp 6
+  0xfffffff008e24e30 -> 0xfffffff009176d0c  ins 91 -> 100 (+9)  cmp 5
+  0xfffffff008e24fa0 -> 0xfffffff009176ea0  ins 48 -> 52 (+4)  cmp 3
+  0xfffffff008e25060 -> 0xfffffff009176f74  ins 71 -> 73 (+2)  cmp 7
+  0xfffffff008e2517c -> 0xfffffff00917709c  ins 49 -> 53 (+4)  cmp 3
+  0xfffffff008e25240 -> 0xfffffff009177174  ins 48 -> 52 (+4)  cmp 3
+  0xfffffff008e25300 -> 0xfffffff009177248  ins 48 -> 52 (+4)  cmp 3
+  0xfffffff008e253e0 -> 0xfffffff00917733c  ins 48 -> 52 (+4)  cmp 3
+  0xfffffff008e254a0 -> 0xfffffff009177410  ins 47 -> 51 (+4)  cmp 3
+  ADDED    0xfffffff0091774e8  len 0x8
+  0xfffffff008e2572c -> 0xfffffff0091776c8  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008e25770 -> 0xfffffff009177710  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008e257e0 -> 0xfffffff009177784  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008e25848 -> 0xfffffff0091777f0  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008e25b48 -> 0xfffffff009177b0c  ins 61 -> 68 (+7)  cmp 2
+  0xfffffff008e25f44 -> 0xfffffff009177f38  ins 35 -> 34 (-1)  cmp 1
+  ADDED    0xfffffff0091780b4  len 0x4c
+  ADDED    0xfffffff009178100  len 0x8
+  ADDED    0xfffffff009178108  len 0x40
+  ADDED    0xfffffff009178148  len 0x40
+  ADDED    0xfffffff009178188  len 0x8
+  ADDED    0xfffffff009178190  len 0x8
+  ADDED    0xfffffff009178198  len 0x48
+  ADDED    0xfffffff0091781e0  len 0x18
+  ADDED    0xfffffff0091781f8  len 0x10
+  ADDED    0xfffffff009178208  len 0x4c
+  ADDED    0xfffffff009178254  len 0x74
+  ADDED    0xfffffff0091782c8  len 0x14
+  ADDED    0xfffffff0091782dc  len 0x64
+  ADDED    0xfffffff009178340  len 0x64
+  ADDED    0xfffffff0091783a4  len 0xa4
+  ADDED    0xfffffff009178448  len 0x238
+  ADDED    0xfffffff009178680  len 0x1a0
+  ADDED    0xfffffff009178820  len 0x60
+  ADDED    0xfffffff009178880  len 0xc8
+  ADDED    0xfffffff009178948  len 0x8
+  ADDED    0xfffffff009178950  len 0x3d4
+  ADDED    0xfffffff009178d24  len 0x1d8
+  ADDED    0xfffffff009178efc  len 0x68
+  ADDED    0xfffffff009178f64  len 0x288
+  ADDED    0xfffffff0091791ec  len 0x8
+  ADDED    0xfffffff0091791f4  len 0xb8
+  ADDED    0xfffffff0091792ac  len 0x10
+  ADDED    0xfffffff0091792bc  len 0x10
+  ADDED    0xfffffff0091792cc  len 0x10
+  ADDED    0xfffffff0091792dc  len 0x18
+  ADDED    0xfffffff0091792f4  len 0x18
+  ADDED    0xfffffff00917930c  len 0xc
+  ADDED    0xfffffff009179318  len 0xc
+  ADDED    0xfffffff009179324  len 0xc
+  ADDED    0xfffffff009179330  len 0xc
+  0xfffffff008e26424 -> 0xfffffff0091796c4  ins 71 -> 73 (+2)  cmp 7
+  0xfffffff008e26798 -> 0xfffffff009179a50  ins 47 -> 84 (+37)  cmp 6
+  0xfffffff008e26854 -> 0xfffffff009179ba4  ins 46 -> 60 (+14)  cmp 3
+  ADDED    0xfffffff009179ca0  len 0x8
+  0xfffffff008e26d90 -> 0xfffffff00917a14c  ins 119 -> 145 (+26)  cmp 0
+  0xfffffff008e26f6c -> 0xfffffff00917a394  ins 62 -> 72 (+10)  cmp 2
+  0xfffffff008e2730c -> 0xfffffff00917a780  ins 366 -> 369 (+3)  cmp 14
+  0xfffffff008e27d34 -> 0xfffffff00917b1d0  ins 283 -> 302 (+19)  cmp 19
+  0xfffffff008e281a0 -> 0xfffffff00917b68c  ins 316 -> 336 (+20)  cmp 19
+  0xfffffff008e28690 -> 0xfffffff00917bbd0  ins 53 -> 56 (+3)  cmp 2
+  0xfffffff008e28cf4 -> 0xfffffff00917c270  ins 188 -> 186 (-2)  cmp 7
+  0xfffffff008e2929c -> 0xfffffff00917c834  ins 39 -> 46 (+7)  cmp 3
+  ADDED    0xfffffff00917ce80  len 0x54
+  ADDED    0xfffffff00917ced4  len 0xc0
+  ADDED    0xfffffff00917cf94  len 0x128
+  ADDED    0xfffffff00917d0bc  len 0xc4
+  ADDED    0xfffffff00917d180  len 0xc0
+  ADDED    0xfffffff00917d240  len 0xc0
+  ADDED    0xfffffff00917d300  len 0x8
+  ADDED    0xfffffff00917d308  len 0x8
+  ADDED    0xfffffff00917d310  len 0x8
+  ADDED    0xfffffff00917d318  len 0x8
+  ADDED    0xfffffff00917d320  len 0xc0
+  ADDED    0xfffffff00917d3e0  len 0x8
+  ADDED    0xfffffff00917d3e8  len 0x8
+  ADDED    0xfffffff00917d3f0  len 0x8
+  ADDED    0xfffffff00917d3f8  len 0x8
+  ADDED    0xfffffff00917d400  len 0xb8
+  ADDED    0xfffffff00917d4b8  len 0x10
+  ADDED    0xfffffff00917d4c8  len 0x4c
+  ADDED    0xfffffff00917d514  len 0x8
+  ADDED    0xfffffff00917d51c  len 0x38
+  ADDED    0xfffffff00917d554  len 0x38
+  ADDED    0xfffffff00917d58c  len 0x8
+  ADDED    0xfffffff00917d594  len 0x8
+  ADDED    0xfffffff00917d59c  len 0x48
+  ADDED    0xfffffff00917d5e4  len 0x18
+  ADDED    0xfffffff00917d5fc  len 0x10
+  ADDED    0xfffffff00917d60c  len 0x4c
+  ADDED    0xfffffff00917d658  len 0x6c
+  ADDED    0xfffffff00917d6c4  len 0x14
+  ADDED    0xfffffff00917d6d8  len 0x5c
+  ADDED    0xfffffff00917d734  len 0x5c
+  0xfffffff008e29b10 -> 0xfffffff00917da08  ins 130 -> 128 (-2)  cmp 7
+  0xfffffff008e2a0a8 -> 0xfffffff00917dfc0  ins 116 -> 116 (+0)  cmp 0
+  0xfffffff008e2a27c -> 0xfffffff00917e194  ins 151 -> 154 (+3)  cmp 3
+  0xfffffff008e2a5cc -> 0xfffffff00917e4f8  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff00917e544  len 0x8
+  ADDED    0xfffffff00917e54c  len 0x38
+  ADDED    0xfffffff00917e584  len 0x38
+  ADDED    0xfffffff00917e5bc  len 0x8
+  ADDED    0xfffffff00917e5c4  len 0x8
+  ADDED    0xfffffff00917e5cc  len 0x48
+  ADDED    0xfffffff00917e614  len 0x18
+  ADDED    0xfffffff00917e62c  len 0x10
+  ADDED    0xfffffff00917e63c  len 0x4c
+  ADDED    0xfffffff00917e688  len 0x6c
+  ADDED    0xfffffff00917e6f4  len 0x14
+  ADDED    0xfffffff00917e708  len 0x5c
+  ADDED    0xfffffff00917e764  len 0x5c
+  ADDED    0xfffffff00917e7c0  len 0x14
+  ADDED    0xfffffff00917e7d4  len 0xc
+  ADDED    0xfffffff00917e7e0  len 0xc
+  ADDED    0xfffffff00917e7ec  len 0xc
+  ADDED    0xfffffff00917e7f8  len 0x14
+  ADDED    0xfffffff00917e80c  len 0x14
+  ADDED    0xfffffff00917e820  len 0x10
+  ADDED    0xfffffff00917e830  len 0x18
+  ADDED    0xfffffff00917e848  len 0x26c
+  ADDED    0xfffffff00917eab4  len 0x10
+  ADDED    0xfffffff00917eac4  len 0x2c
+  ADDED    0xfffffff00917eaf0  len 0x13c
+  ADDED    0xfffffff00917ec2c  len 0x6c
+  ADDED    0xfffffff00917ec98  len 0x274
+  ADDED    0xfffffff00917ef0c  len 0x154
+  ADDED    0xfffffff00917f060  len 0x3c
+  ADDED    0xfffffff00917f09c  len 0x9c
+  ADDED    0xfffffff00917f138  len 0x60
+  ADDED    0xfffffff00917f198  len 0x8
+  ADDED    0xfffffff00917f1a0  len 0xc
+  ADDED    0xfffffff00917f1ac  len 0x14
+  ADDED    0xfffffff00917f1c0  len 0x40
+  ADDED    0xfffffff00917f200  len 0xc
+  ADDED    0xfffffff00917f20c  len 0x8
+  ADDED    0xfffffff00917f214  len 0xc
+  ADDED    0xfffffff00917f220  len 0xc
+  ADDED    0xfffffff00917f22c  len 0x18
+  ADDED    0xfffffff00917f244  len 0x24
+  ADDED    0xfffffff00917f268  len 0x8
+  ADDED    0xfffffff00917f270  len 0xc
+  ADDED    0xfffffff00917f27c  len 0xc
+  ADDED    0xfffffff00917f288  len 0x8
+  ADDED    0xfffffff00917f290  len 0xc
+  ADDED    0xfffffff00917f29c  len 0xc
+  ADDED    0xfffffff00917f2a8  len 0x8
+  ADDED    0xfffffff00917f2b0  len 0xc
+  ADDED    0xfffffff00917f2bc  len 0xc
+  ADDED    0xfffffff00917f2c8  len 0xdc
+  ADDED    0xfffffff00917f3a4  len 0xb8
+  ADDED    0xfffffff00917f45c  len 0x10
+  ADDED    0xfffffff00917f46c  len 0x18
+  0xfffffff008e2b838 -> 0xfffffff0091806e4  ins 77 -> 78 (+1)  cmp 5
+  0xfffffff008e2be28 -> 0xfffffff009180d00  ins 298 -> 304 (+6)  cmp 25
+  0xfffffff008e2c2d0 -> 0xfffffff0091811c4  ins 165 -> 166 (+1)  cmp 10
+  0xfffffff008e2c564 -> 0xfffffff009181460  ins 288 -> 296 (+8)  cmp 3
+  0xfffffff008e2ca0c -> 0xfffffff00918192c  ins 146 -> 144 (-2)  cmp 8
+  0xfffffff008e2dc1c -> 0xfffffff009182b40  ins 1467 -> 1697 (+230)  cmp 65
+  0xfffffff008e2fb7c -> 0xfffffff009184e74  ins 42 -> 43 (+1)  cmp 1
+  0xfffffff008e2fc24 -> 0xfffffff009184f24  ins 118 -> 121 (+3)  cmp 0
+  0xfffffff008e30824 -> 0xfffffff009185b80  ins 106 -> 108 (+2)  cmp 1
+  ADDED    0xfffffff009185e04  len 0x8
+  ADDED    0xfffffff009185e0c  len 0x10
+  ADDED    0xfffffff009185e30  len 0x174
+  ADDED    0xfffffff009185fb0  len 0x8
+  ADDED    0xfffffff009185fb8  len 0x8
+  0xfffffff008e30fd4 -> 0xfffffff0091864fc  ins 305 -> 289 (-16)  cmp 10
+  0xfffffff008e32128 -> 0xfffffff009187670  ins 66 -> 66 (+0)  cmp 0
+  0xfffffff008e32234 -> 0xfffffff00918777c  ins 67 -> 69 (+2)  cmp 1
+  0xfffffff008e32348 -> 0xfffffff00918789c  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008e326d0 -> 0xfffffff009187c48  ins 131 -> 134 (+3)  cmp 12
+  0xfffffff008e32d8c -> 0xfffffff00918833c  ins 30 -> 18 (-12)  cmp 0
+  ADDED    0xfffffff009188388  len 0x8
+  ADDED    0xfffffff009188390  len 0x38
+  ADDED    0xfffffff0091883c8  len 0x38
+  ADDED    0xfffffff009188400  len 0x8
+  ADDED    0xfffffff009188408  len 0x8
+  ADDED    0xfffffff009188410  len 0x48
+  ADDED    0xfffffff009188458  len 0x18
+  ADDED    0xfffffff009188470  len 0x10
+  ADDED    0xfffffff009188480  len 0x4c
+  ADDED    0xfffffff0091884cc  len 0x6c
+  ADDED    0xfffffff009188538  len 0x14
+  ADDED    0xfffffff00918854c  len 0x5c
+  ADDED    0xfffffff0091885a8  len 0x5c
+  ADDED    0xfffffff009188604  len 0x11c
+  ADDED    0xfffffff009188720  len 0x8
+  ADDED    0xfffffff009188728  len 0xb8
+  ADDED    0xfffffff0091887e0  len 0x10
+  0xfffffff008e33284 -> 0xfffffff009188c98  ins 40 -> 39 (-1)  cmp 2
+  0xfffffff008e33444 -> 0xfffffff009188e64  ins 27 -> 27 (+0)  cmp 2
+  0xfffffff008e334b0 -> 0xfffffff009188ed4  ins 93 -> 95 (+2)  cmp 8
+  0xfffffff008e33624 -> 0xfffffff009189054  ins 8 -> 10 (+2)  cmp 0
+  0xfffffff008e336c4 -> 0xfffffff009189100  ins 149 -> 156 (+7)  cmp 8
+  0xfffffff008e33a18 -> 0xfffffff009189478  ins 61 -> 65 (+4)  cmp 4
+  0xfffffff008e33b10 -> 0xfffffff009189580  ins 44 -> 72 (+28)  cmp 4
+  0xfffffff008e33bc4 -> 0xfffffff0091896a4  ins 79 -> 80 (+1)  cmp 4
+  0xfffffff008e33e74 -> 0xfffffff009189960  ins 35 -> 35 (+0)  cmp 6
+  0xfffffff008e34184 -> 0xfffffff009189c84  ins 61 -> 61 (+0)  cmp 6
+  0xfffffff008e34278 -> 0xfffffff009189d7c  ins 95 -> 94 (-1)  cmp 3
+  0xfffffff008e34600 -> 0xfffffff00918a10c  ins 26 -> 26 (+0)  cmp 2
+  0xfffffff008e34668 -> 0xfffffff00918a178  ins 23 -> 23 (+0)  cmp 3
+  0xfffffff008e346c4 -> 0xfffffff00918a1d8  ins 205 -> 290 (+85)  cmp 8
+  0xfffffff008e349f8 -> 0xfffffff00918a664  ins 22 -> 30 (+8)  cmp 0
+  0xfffffff008e34a50 -> 0xfffffff00918a6e0  ins 113 -> 275 (+162)  cmp 18
+  0xfffffff008e34c14 -> 0xfffffff00918ab30  ins 597 -> 681 (+84)  cmp 14
+  0xfffffff008e35568 -> 0xfffffff00918b5d8  ins 27 -> 27 (+0)  cmp 3
+  0xfffffff008e35b64 -> 0xfffffff00918bc18  ins 259 -> 252 (-7)  cmp 8
+  0xfffffff008e35ff8 -> 0xfffffff00918c094  ins 53 -> 54 (+1)  cmp 3
+  0xfffffff008e362c0 -> 0xfffffff00918c368  ins 4 -> 12 (+8)  cmp 1
+  ADDED    0xfffffff00918c39c  len 0x34
+  ADDED    0xfffffff00918c3d0  len 0x34
+  0xfffffff008e36368 -> 0xfffffff00918c498  ins 5 -> 14 (+9)  cmp 1
+  0xfffffff008e36380 -> 0xfffffff00918c4d4  ins 4 -> 12 (+8)  cmp 1
+  0xfffffff008e36394 -> 0xfffffff00918c508  ins 277 -> 270 (-7)  cmp 8
+  ADDED    0xfffffff00918cb40  len 0x18
+  ADDED    0xfffffff00918cb58  len 0x20
+  ADDED    0xfffffff00918cb78  len 0x10
+  0xfffffff008e36a0c -> 0xfffffff00918cbb8  ins 4 -> 3 (-1)  cmp 0
+  0xfffffff008e36a1c -> 0xfffffff00918cbc4  ins 8 -> 4 (-4)  cmp 0
+  0xfffffff008e36fcc -> 0xfffffff00918d198  ins 61 -> 55 (-6)  cmp 1
+  0xfffffff008e370e8 -> 0xfffffff00918d2a0  ins 120 -> 119 (-1)  cmp 2
+  0xfffffff008e372c8 -> 0xfffffff00918d480  ins 221 -> 229 (+8)  cmp 12
+  0xfffffff008e3763c -> 0xfffffff00918d818  ins 46 -> 49 (+3)  cmp 6
+  ADDED    0xfffffff00918da6c  len 0x24
+  ADDED    0xfffffff00918da90  len 0x24
+  ADDED    0xfffffff00918dab4  len 0x8
+  ADDED    0xfffffff00918dabc  len 0x8
+  ADDED    0xfffffff00918dac4  len 0x8
+  ADDED    0xfffffff00918dacc  len 0x8
+  ADDED    0xfffffff00918dad4  len 0x8
+  ADDED    0xfffffff00918dadc  len 0x8
+  ADDED    0xfffffff00918dae4  len 0x8
+  ADDED    0xfffffff00918daec  len 0x8
+  ADDED    0xfffffff00918daf4  len 0x8
+  ADDED    0xfffffff00918dafc  len 0x434
+  ADDED    0xfffffff00918df30  len 0x28
+  ADDED    0xfffffff00918df58  len 0xa0
+  ADDED    0xfffffff00918dff8  len 0x5b4
+  ADDED    0xfffffff00918e5ac  len 0xc0
+  ADDED    0xfffffff00918e66c  len 0x2c4
+  0xfffffff008e37ee8 -> 0xfffffff00918efdc  ins 52 -> 56 (+4)  cmp 2
+  ADDED    0xfffffff00918f0c0  len 0xd8
+  ADDED    0xfffffff00918f1a0  len 0x20
+  ADDED    0xfffffff00918f550  len 0xec
+  ADDED    0xfffffff00918f63c  len 0x8
+  ADDED    0xfffffff00918f644  len 0xb8
+  ADDED    0xfffffff00918f6fc  len 0x10
+  ADDED    0xfffffff00918f70c  len 0x4c
+  ADDED    0xfffffff00918f758  len 0x8
+  ADDED    0xfffffff00918f760  len 0x38
+  ADDED    0xfffffff00918f798  len 0x38
+  ADDED    0xfffffff00918f7d0  len 0x8
+  ADDED    0xfffffff00918f7d8  len 0x8
+  ADDED    0xfffffff00918f7e0  len 0x48
+  ADDED    0xfffffff00918f828  len 0x18
+  ADDED    0xfffffff00918f840  len 0x10
+  ADDED    0xfffffff00918f850  len 0x4c
+  ADDED    0xfffffff00918f89c  len 0x6c
+  ADDED    0xfffffff00918f908  len 0x14
+  ADDED    0xfffffff00918f91c  len 0x5c
+  ADDED    0xfffffff00918f978  len 0x5c
+  0xfffffff008e383d8 -> 0xfffffff00918fa80  ins 45 -> 45 (+0)  cmp 0
+  0xfffffff008e3848c -> 0xfffffff00918fb38  ins 3 -> 3 (+0)  cmp 0
+  0xfffffff008e38744 -> 0xfffffff00918fe10  ins 49 -> 55 (+6)  cmp 15
+  0xfffffff008e38cd0 -> 0xfffffff0091903e0  ins 104 -> 105 (+1)  cmp 0
+  0xfffffff008e38e70 -> 0xfffffff009190588  ins 99 -> 98 (-1)  cmp 1
+  0xfffffff008e391b4 -> 0xfffffff0091908dc  ins 17 -> 17 (+0)  cmp 0
+  0xfffffff008e391f8 -> 0xfffffff009190924  ins 5 -> 5 (+0)  cmp 0
+  0xfffffff008e39268 -> 0xfffffff009190998  ins 26 -> 26 (+0)  cmp 0
+  0xfffffff008e392d0 -> 0xfffffff009190a04  ins 4 -> 4 (+0)  cmp 0
+  0xfffffff008e396c4 -> 0xfffffff009190e0c  ins 387 -> 396 (+9)  cmp 4
+  0xfffffff008e39cd0 -> 0xfffffff009191440  ins 134 -> 134 (+0)  cmp 2
+  0xfffffff008e39ee8 -> 0xfffffff00919165c  ins 133 -> 134 (+1)  cmp 2
+  0xfffffff008e3a4fc -> 0xfffffff009191c9c  ins 38 -> 45 (+7)  cmp 2
+  ADDED    0xfffffff009191e94  len 0x10
+  ADDED    0xfffffff009191ea4  len 0x10
+  ADDED    0xfffffff009191eb4  len 0x10
+  0xfffffff008e3a974 -> 0xfffffff00919218c  ins 198 -> 198 (+0)  cmp 6
+  0xfffffff008e3b268 -> 0xfffffff009192a8c  ins 221 -> 207 (-14)  cmp 18
+  ADDED    0xfffffff009192f3c  len 0x4c
+  ADDED    0xfffffff009192f88  len 0x8
+  ADDED    0xfffffff009192f90  len 0x38
+  ADDED    0xfffffff009192fc8  len 0x38
+  ADDED    0xfffffff009193000  len 0x8
+  ADDED    0xfffffff009193008  len 0x8
+  ADDED    0xfffffff009193010  len 0x48
+  ADDED    0xfffffff009193058  len 0x18
+  ADDED    0xfffffff009193070  len 0x10
+  ADDED    0xfffffff009193080  len 0x4c
+  ADDED    0xfffffff0091930cc  len 0x6c
+  ADDED    0xfffffff009193138  len 0x14
+  ADDED    0xfffffff00919314c  len 0x5c
+  ADDED    0xfffffff0091931a8  len 0x5c
+  ADDED    0xfffffff009193204  len 0x14
+  ADDED    0xfffffff009193218  len 0xc
+  ADDED    0xfffffff009193224  len 0xc
+  ADDED    0xfffffff009193230  len 0xc
+  ADDED    0xfffffff00919323c  len 0x14
+  ADDED    0xfffffff009193250  len 0x10
+  ADDED    0xfffffff009193260  len 0x10
+  ADDED    0xfffffff009193270  len 0x18
+  ADDED    0xfffffff009193288  len 0xc
+  ADDED    0xfffffff009193294  len 0x10
+  ADDED    0xfffffff0091932a4  len 0x2c
+  ADDED    0xfffffff0091932d0  len 0x13c
+  ADDED    0xfffffff00919340c  len 0xa0
+  ADDED    0xfffffff0091934ac  len 0xf4
+  ADDED    0xfffffff0091935a0  len 0x3c
+  ADDED    0xfffffff0091935dc  len 0x9c
+  ADDED    0xfffffff009193678  len 0x60
+  ADDED    0xfffffff0091936d8  len 0x8
+  ADDED    0xfffffff0091936e0  len 0xc
+  ADDED    0xfffffff0091936ec  len 0x14
+  ADDED    0xfffffff009193700  len 0x174
+  ADDED    0xfffffff009193874  len 0xc
+  ADDED    0xfffffff009193880  len 0x8
+  ADDED    0xfffffff009193888  len 0xc
+  ADDED    0xfffffff009193894  len 0xc
+  ADDED    0xfffffff0091938a0  len 0x18
+  ADDED    0xfffffff0091938b8  len 0x24
+  ADDED    0xfffffff0091938dc  len 0x8
+  ADDED    0xfffffff0091938e4  len 0xc
+  ADDED    0xfffffff0091938f0  len 0xc
+  ADDED    0xfffffff0091938fc  len 0x8
+  ADDED    0xfffffff009193904  len 0xc
+  ADDED    0xfffffff009193910  len 0xc
+  ADDED    0xfffffff00919391c  len 0x8
+  ADDED    0xfffffff009193924  len 0x8
+  ADDED    0xfffffff00919392c  len 0xc
+  ADDED    0xfffffff009193938  len 0xc
+  ADDED    0xfffffff009193944  len 0xe0
+  ADDED    0xfffffff009193a24  len 0xb8
+  ADDED    0xfffffff009193adc  len 0x10
+  ADDED    0xfffffff009193aec  len 0x18
+  0xfffffff008e3c4c8 -> 0xfffffff0091948c0  ins 24 -> 25 (+1)  cmp 0
+  0xfffffff008e3c644 -> 0xfffffff009194a50  ins 33 -> 34 (+1)  cmp 0
+  0xfffffff008e3c6c8 -> 0xfffffff009194adc  ins 123 -> 137 (+14)  cmp 8
+  0xfffffff008e3cff4 -> 0xfffffff009195464  ins 171 -> 316 (+145)  cmp 15
+  0xfffffff008e3d388 -> 0xfffffff009195a44  ins 16 -> 15 (-1)  cmp 1
+  0xfffffff008e3d50c -> 0xfffffff009195bcc  ins 4 -> 3 (-1)  cmp 0
+  REMOVED  0xfffffff008e3d51c  len 0x10
+  ADDED    0xfffffff009196774  len 0x54
+  ADDED    0xfffffff0091967c8  len 0xc0
+  ADDED    0xfffffff009196888  len 0x128
+  ADDED    0xfffffff0091969b0  len 0xc4
+  ADDED    0xfffffff009196a74  len 0xc0
+  ADDED    0xfffffff009196b34  len 0xc0
+  ADDED    0xfffffff009196bf4  len 0x8
+  ADDED    0xfffffff009196bfc  len 0x8
+  ADDED    0xfffffff009196c04  len 0x8
+  ADDED    0xfffffff009196c0c  len 0x8
+  ADDED    0xfffffff009196c14  len 0x8
+  ADDED    0xfffffff009196c1c  len 0x8
+  ADDED    0xfffffff009196c24  len 0x8
+  ADDED    0xfffffff009196c2c  len 0x8
+  ADDED    0xfffffff009196c34  len 0x8
+  ADDED    0xfffffff009196c3c  len 0xb8
+  ADDED    0xfffffff009196cf4  len 0x10
+  ADDED    0xfffffff009196d04  len 0x4c
+  ADDED    0xfffffff009196d50  len 0x8
+  ADDED    0xfffffff009196d58  len 0x38
+  ADDED    0xfffffff009196d90  len 0x38
+  ADDED    0xfffffff009196dc8  len 0x8
+  ADDED    0xfffffff009196dd0  len 0x8
+  ADDED    0xfffffff009196dd8  len 0x48
+  ADDED    0xfffffff009196e20  len 0x18
+  ADDED    0xfffffff009196e38  len 0x10
+  ADDED    0xfffffff009196e48  len 0x4c
+  ADDED    0xfffffff009196e94  len 0x6c
+  ADDED    0xfffffff009196f00  len 0x14
+  ADDED    0xfffffff009196f14  len 0x5c
+  ADDED    0xfffffff009196f70  len 0x5c
+  0xfffffff008e3e0f4 -> 0xfffffff009197048  ins 139 -> 146 (+7)  cmp 1
+  0xfffffff008e3e7a8 -> 0xfffffff009197744  ins 35 -> 39 (+4)  cmp 0
+  0xfffffff008e3e834 -> 0xfffffff0091977e4  ins 41 -> 47 (+6)  cmp 1
+  0xfffffff008e3ee50 -> 0xfffffff009197e30  ins 92 -> 96 (+4)  cmp 5
+  0xfffffff008e3f274 -> 0xfffffff009198274  ins 147 -> 154 (+7)  cmp 8
+  0xfffffff008e3f4c0 -> 0xfffffff0091984e0  ins 82 -> 87 (+5)  cmp 4
+  REMOVED  0xfffffff008e3f7cc  len 0x18
+  0xfffffff008e3fc4c -> 0xfffffff009198c98  ins 211 -> 233 (+22)  cmp 16
+  0xfffffff008e3ff98 -> 0xfffffff009199040  ins 105 -> 119 (+14)  cmp 10
+  0xfffffff008e401a4 -> 0xfffffff009199288  ins 17 -> 19 (+2)  cmp 2
+  0xfffffff008e401ec -> 0xfffffff0091992d8  ins 16 -> 18 (+2)  cmp 2
+  0xfffffff008e40230 -> 0xfffffff009199324  ins 16 -> 18 (+2)  cmp 2
+  0xfffffff008e403dc -> 0xfffffff0091994dc  ins 122 -> 124 (+2)  cmp 8
+  0xfffffff008e405c4 -> 0xfffffff0091996d0  ins 176 -> 174 (-2)  cmp 2
+  0xfffffff008e40884 -> 0xfffffff00919998c  ins 177 -> 175 (-2)  cmp 2
+  0xfffffff008e40edc -> 0xfffffff009199fec  ins 92 -> 84 (-8)  cmp 2
+  REMOVED  0xfffffff008e4113c  len 0x10
+  0xfffffff008e4141c -> 0xfffffff00919a524  ins 68 -> 73 (+5)  cmp 1
+  0xfffffff008e41658 -> 0xfffffff00919a778  ins 125 -> 36 (-89)  cmp 2
+  ADDED    0xfffffff00919a80c  len 0x20c
+  0xfffffff008e4196c -> 0xfffffff00919ab38  ins 18 -> 15 (-3)  cmp 0
+  0xfffffff008e419b8 -> 0xfffffff00919ab78  ins 138 -> 49 (-89)  cmp 1
+  ADDED    0xfffffff00919ac40  len 0x54
+  ADDED    0xfffffff00919ac94  len 0x7c
+  ADDED    0xfffffff00919ad10  len 0x228
+  ADDED    0xfffffff00919af38  len 0x8
+  ADDED    0xfffffff00919af40  len 0xc
+  ADDED    0xfffffff00919af4c  len 0xb8
+  ADDED    0xfffffff00919b004  len 0x10
+  ADDED    0xfffffff00919b014  len 0xc
+  ADDED    0xfffffff00919b020  len 0xc
+  ADDED    0xfffffff00919b02c  len 0x4c
+  ADDED    0xfffffff00919b078  len 0x8
+  ADDED    0xfffffff00919b080  len 0x38
+  ADDED    0xfffffff00919b0b8  len 0x38
+  ADDED    0xfffffff00919b0f0  len 0x8
+  ADDED    0xfffffff00919b0f8  len 0x8
+  ADDED    0xfffffff00919b100  len 0x48
+  ADDED    0xfffffff00919b148  len 0x18
+  ADDED    0xfffffff00919b160  len 0x10
+  ADDED    0xfffffff00919b170  len 0x4c
+  ADDED    0xfffffff00919b1bc  len 0x6c
+  ADDED    0xfffffff00919b228  len 0x14
+  ADDED    0xfffffff00919b23c  len 0x5c
+  ADDED    0xfffffff00919b298  len 0x5c
+  ADDED    0xfffffff00919b2f4  len 0xd4
+  ADDED    0xfffffff00919b3c8  len 0x160
+  ADDED    0xfffffff00919b528  len 0x164
+  ADDED    0xfffffff00919b68c  len 0x16c
+  ADDED    0xfffffff00919b7f8  len 0x120
+  0xfffffff008e41cac -> 0xfffffff00919b9e8  ins 6 -> 7 (+1)  cmp 0
+  0xfffffff008e41cc4 -> 0xfffffff00919ba04  ins 3 -> 4 (+1)  cmp 0
+  ADDED    0xfffffff00919ba20  len 0xc
+  ADDED    0xfffffff00919ba2c  len 0xc
+  ADDED    0xfffffff00919ba38  len 0x18
+  0xfffffff008e41fc0 -> 0xfffffff00919bd54  ins 83 -> 101 (+18)  cmp 2
+  0xfffffff008e424b4 -> 0xfffffff00919c2b4  ins 56 -> 58 (+2)  cmp 1
+  ADDED    0xfffffff00919c47c  len 0x8
+  ADDED    0xfffffff00919c484  len 0x10
+  ADDED    0xfffffff00919c4a8  len 0x174
+  ADDED    0xfffffff00919c628  len 0x8
+  ADDED    0xfffffff00919c630  len 0x8
+  ADDED    0xfffffff00919cca4  len 0x8
+  ADDED    0xfffffff00919ccac  len 0x10
+  ADDED    0xfffffff00919ccd0  len 0x174
+  ADDED    0xfffffff00919ce50  len 0x8
+  ADDED    0xfffffff00919ce58  len 0x8
+  0xfffffff008e434f4 -> 0xfffffff00919d698  ins 6 -> 12 (+6)  cmp 1
+  0xfffffff008e43520 -> 0xfffffff00919d6dc  ins 26 -> 21 (-5)  cmp 2
+  0xfffffff008e435b8 -> 0xfffffff00919d760  ins 92 -> 99 (+7)  cmp 4
+  0xfffffff008e43b94 -> 0xfffffff00919dd88  ins 98 -> 99 (+1)  cmp 3
+  0xfffffff008e4456c -> 0xfffffff00919e7b4  ins 58 -> 65 (+7)  cmp 16
+  0xfffffff008e44e5c -> 0xfffffff00919f10c  ins 100 -> 100 (+0)  cmp 1
+  0xfffffff008e44fec -> 0xfffffff00919f2a0  ins 200 -> 196 (-4)  cmp 1
+  0xfffffff008e454fc -> 0xfffffff00919f7a8  ins 442 -> 442 (+0)  cmp 1
+  0xfffffff008e45be4 -> 0xfffffff00919fe94  ins 213 -> 213 (+0)  cmp 1
+  0xfffffff008e45f38 -> 0xfffffff0091a01ec  ins 1369 -> 1368 (-1)  cmp 3
+  0xfffffff008e4749c -> 0xfffffff0091a1750  ins 318 -> 318 (+0)  cmp 0
+  0xfffffff008e47994 -> 0xfffffff0091a1c4c  ins 77 -> 68 (-9)  cmp 0
+  0xfffffff008e47acc -> 0xfffffff0091a1d60  ins 64 -> 69 (+5)  cmp 3
+  ADDED    0xfffffff0091a1e80  len 0x8
+  0xfffffff008e47fa0 -> 0xfffffff0091a2278  ins 100 -> 20 (-80)  cmp 3
+  0xfffffff008e48134 -> 0xfffffff0091a22cc  ins 75 -> 47 (-28)  cmp 3
+  ADDED    0xfffffff0091a238c  len 0x128
+  ADDED    0xfffffff0091a24b4  len 0xc4
+  ADDED    0xfffffff0091a2578  len 0xc0
+  ADDED    0xfffffff0091a2638  len 0xc0
+  ADDED    0xfffffff0091a26f8  len 0x8
+  ADDED    0xfffffff0091a2700  len 0x8
+  ADDED    0xfffffff0091a2708  len 0x8
+  ADDED    0xfffffff0091a2710  len 0x8
+  ADDED    0xfffffff0091a2718  len 0x154
+  ADDED    0xfffffff0091a286c  len 0xf8
+  ADDED    0xfffffff0091a2964  len 0x8
+  ADDED    0xfffffff0091a296c  len 0x8
+  ADDED    0xfffffff0091a2974  len 0x8
+  ADDED    0xfffffff0091a297c  len 0xb8
+  ADDED    0xfffffff0091a2a34  len 0x10
+  ADDED    0xfffffff0091a2a44  len 0x4c
+  ADDED    0xfffffff0091a2a90  len 0x8
+  ADDED    0xfffffff0091a2a98  len 0x38
+  ADDED    0xfffffff0091a2ad0  len 0x38
+  ADDED    0xfffffff0091a2b08  len 0x8
+  ADDED    0xfffffff0091a2b10  len 0x8
+  ADDED    0xfffffff0091a2b18  len 0x48
+  ADDED    0xfffffff0091a2b60  len 0x18
+  ADDED    0xfffffff0091a2b78  len 0x10
+  ADDED    0xfffffff0091a2b88  len 0x4c
+  ADDED    0xfffffff0091a2bd4  len 0x6c
+  ADDED    0xfffffff0091a2c40  len 0x14
+  ADDED    0xfffffff0091a2c54  len 0x5c
+  ADDED    0xfffffff0091a2cb0  len 0x5c
+  ADDED    0xfffffff0091a2d0c  len 0x190
+  ADDED    0xfffffff0091a2e9c  len 0x138
+  0xfffffff008e48654 -> 0xfffffff0091a33ec  ins 122 -> 121 (-1)  cmp 3
+  ADDED    0xfffffff0091a3794  len 0x188
+  ADDED    0xfffffff0091a391c  len 0x44
+  ADDED    0xfffffff0091a3960  len 0x14
+  ADDED    0xfffffff0091a3974  len 0x3028
+  ADDED    0xfffffff0091a699c  len 0x3c
+  ADDED    0xfffffff0091a69d8  len 0x14
+  ADDED    0xfffffff0091a69ec  len 0x14
+  ADDED    0xfffffff0091a6a00  len 0x10
+  ADDED    0xfffffff0091a6a10  len 0xc0
+  ADDED    0xfffffff0091a6ad0  len 0x91c
+  ADDED    0xfffffff0091a73ec  len 0x714
+  ADDED    0xfffffff0091a7b00  len 0x11d8
+  ADDED    0xfffffff0091a8cd8  len 0xdc
+  ADDED    0xfffffff0091a8db4  len 0x160
+  ADDED    0xfffffff0091a8f14  len 0x338
+  ADDED    0xfffffff0091a924c  len 0x130
+  ADDED    0xfffffff0091a937c  len 0x140
+  ADDED    0xfffffff0091a94bc  len 0x374
+  ADDED    0xfffffff0091a9830  len 0x3b8
+  ADDED    0xfffffff0091a9be8  len 0xc
+  ADDED    0xfffffff0091a9bf4  len 0x424
+  ADDED    0xfffffff0091aa018  len 0xc
+  ADDED    0xfffffff0091aa024  len 0x24c
+  ADDED    0xfffffff0091aa270  len 0x98
+  ADDED    0xfffffff0091aa308  len 0x34
+  ADDED    0xfffffff0091aa33c  len 0x3c
+  ADDED    0xfffffff0091aa378  len 0xb4
+  ADDED    0xfffffff0091aa42c  len 0x70
+  ADDED    0xfffffff0091aa49c  len 0x18
+  ADDED    0xfffffff0091aa4b4  len 0x38
+  ADDED    0xfffffff0091aa4ec  len 0x2c
+  ADDED    0xfffffff0091aa518  len 0x30
+  ADDED    0xfffffff0091aa548  len 0x18
+  ADDED    0xfffffff0091aa560  len 0x28
+  ADDED    0xfffffff0091aa588  len 0x40
+  ADDED    0xfffffff0091aa5c8  len 0x1608
+  ADDED    0xfffffff0091abbd0  len 0xda8
+  ADDED    0xfffffff0091ac978  len 0x63c
+  0xfffffff008e48ac4 -> 0xfffffff0091ad088  ins 15 -> 16 (+1)  cmp 0
+  ADDED    0xfffffff0091ad32c  len 0x30
+  ADDED    0xfffffff0091ad35c  len 0x50
+  ADDED    0xfffffff0091ad3ac  len 0x50
+  ADDED    0xfffffff0091ad3fc  len 0x50
+  ADDED    0xfffffff0091ad44c  len 0x48
+  ADDED    0xfffffff0091ad494  len 0x4c
+  ADDED    0xfffffff0091ad4e0  len 0x48
+  0xfffffff008e49454 -> 0xfffffff0091adc8c  ins 28 -> 37 (+9)  cmp 1
+  0xfffffff008e496e0 -> 0xfffffff0091adf50  ins 17 -> 21 (+4)  cmp 0
+  ADDED    0xfffffff0091adfa8  len 0x4c
+  ADDED    0xfffffff0091adff4  len 0x54
+  ADDED    0xfffffff0091ae080  len 0x4c
+  0xfffffff008e499a0 -> 0xfffffff0091ae328  ins 15 -> 17 (+2)  cmp 0
+  0xfffffff008e49a0c -> 0xfffffff0091ae3a0  ins 17 -> 19 (+2)  cmp 0
+  0xfffffff008e49a88 -> 0xfffffff0091ae428  ins 11 -> 23 (+12)  cmp 0
+  ADDED    0xfffffff0091ae488  len 0x38
+  ADDED    0xfffffff0091ae5ec  len 0x38
+  0xfffffff008e49c18 -> 0xfffffff0091ae65c  ins 17 -> 13 (-4)  cmp 0
+  0xfffffff008e49c5c -> 0xfffffff0091ae694  ins 15 -> 13 (-2)  cmp 0
+  0xfffffff008e49c98 -> 0xfffffff0091ae6cc  ins 10 -> 21 (+11)  cmp 0
+  0xfffffff008e49cc0 -> 0xfffffff0091ae724  ins 10 -> 21 (+11)  cmp 0
+  0xfffffff008e4a2b4 -> 0xfffffff0091aed7c  ins 31 -> 21 (-10)  cmp 0
+  ADDED    0xfffffff0091aedd4  len 0x30
+  ADDED    0xfffffff0091aee04  len 0x50
+  ADDED    0xfffffff0091aee54  len 0x4c
+  ADDED    0xfffffff0091aeea0  len 0x50
+  ADDED    0xfffffff0091af060  len 0x174
+  ADDED    0xfffffff0091af1d4  len 0x74
+  ADDED    0xfffffff0091af248  len 0x70
+  ADDED    0xfffffff0091af2b8  len 0x30
+  ADDED    0xfffffff0091af2e8  len 0x30
+  ADDED    0xfffffff0091af318  len 0x5c
+  ADDED    0xfffffff0091af374  len 0x4c
+  ADDED    0xfffffff0091af3c0  len 0x38
+  0xfffffff008e4b2e8 -> 0xfffffff0091b02d8  ins 16 -> 16 (+0)  cmp 0
+  0xfffffff008e4b820 -> 0xfffffff0091b0858  ins 16 -> 18 (+2)  cmp 0
+  REMOVED  0xfffffff008e4b860  len 0x44
+  0xfffffff008e4b914 -> 0xfffffff0091b0914  ins 16 -> 18 (+2)  cmp 0
+  ADDED    0xfffffff0091b0960  len 0x38
+  ADDED    0xfffffff0091b0998  len 0x50
+  ADDED    0xfffffff0091b09e8  len 0x30
+  ADDED    0xfffffff0091b0a18  len 0x30
+  ADDED    0xfffffff0091b0a48  len 0x30
+  ADDED    0xfffffff0091b0a78  len 0x30
+  ADDED    0xfffffff0091b0aa8  len 0x58
+  ADDED    0xfffffff0091b0b00  len 0x50
+  ADDED    0xfffffff0091b0b50  len 0x50
+  0xfffffff008e4b9c4 -> 0xfffffff0091b0c10  ins 14 -> 23 (+9)  cmp 1
+  0xfffffff008e4ba94 -> 0xfffffff0091b0d14  ins 13 -> 11 (-2)  cmp 0
+  0xfffffff008e4bb98 -> 0xfffffff0091b0e18  ins 15 -> 15 (+0)  cmp 0
+  0xfffffff008e4bd28 -> 0xfffffff0091b0fb8  ins 15 -> 18 (+3)  cmp 0
+  0xfffffff008e4bd64 -> 0xfffffff0091b1004  ins 15 -> 18 (+3)  cmp 0
+  0xfffffff008e4bda0 -> 0xfffffff0091b1050  ins 16 -> 15 (-1)  cmp 0
+  0xfffffff008e4bde0 -> 0xfffffff0091b1090  ins 23 -> 29 (+6)  cmp 0
+  0xfffffff008e4be3c -> 0xfffffff0091b1108  ins 24 -> 25 (+1)  cmp 0
+  ADDED    0xfffffff0091b1170  len 0x5c
+  ADDED    0xfffffff0091b11cc  len 0x40
+  ADDED    0xfffffff0091b120c  len 0x30
+  0xfffffff008e4bedc -> 0xfffffff0091b1280  ins 11 -> 18 (+7)  cmp 0
+  ADDED    0xfffffff0091b12cc  len 0x54
+  ADDED    0xfffffff0091b2164  len 0x30
+  ADDED    0xfffffff0091b2194  len 0x54
+  ADDED    0xfffffff0091b21e8  len 0x50
+  ADDED    0xfffffff0091b2238  len 0x54
+  0xfffffff008e4cca4 -> 0xfffffff0091b229c  ins 94 -> 147 (+53)  cmp 5
+  ADDED    0xfffffff0091b24ec  len 0x204
+  0xfffffff008e4d198 -> 0xfffffff0091b2a94  ins 174 -> 619 (+445)  cmp 22
+  0xfffffff008e4d450 -> 0xfffffff0091b3444  ins 97 -> 122 (+25)  cmp 4
+  0xfffffff008e4d5d4 -> 0xfffffff0091b3630  ins 16 -> 17 (+1)  cmp 0
+  ADDED    0xfffffff0091b3678  len 0x4c
+  ADDED    0xfffffff0091b36c4  len 0x4c
+  REMOVED  0xfffffff008e4e808  len 0x1c
+  REMOVED  0xfffffff008e4e824  len 0x1c
+  0xfffffff008e4ec74 -> 0xfffffff0091b4e28  ins 19 -> 19 (+0)  cmp 0
+  ADDED    0xfffffff0091b56e4  len 0x4c
+  0xfffffff008e4f7f4 -> 0xfffffff0091b5a64  ins 172 -> 104 (-68)  cmp 5
+  0xfffffff008e4fadc -> 0xfffffff0091b5c40  ins 32 -> 11 (-21)  cmp 0
+  0xfffffff008e4fb5c -> 0xfffffff0091b5c70  ins 32 -> 13 (-19)  cmp 0
+  0xfffffff008e4fbdc -> 0xfffffff0091b5ca8  ins 14 -> 13 (-1)  cmp 0
+  0xfffffff008e4fc14 -> 0xfffffff0091b5ce0  ins 26 -> 13 (-13)  cmp 0
+  ADDED    0xfffffff0091b5d18  len 0x38
+  ADDED    0xfffffff0091b5d50  len 0x48
+  ADDED    0xfffffff0091b5d98  len 0x40
+  ADDED    0xfffffff0091b5dd8  len 0x40
+  ADDED    0xfffffff0091b5e18  len 0x4c
+  ADDED    0xfffffff0091b5e64  len 0x5c
+  ADDED    0xfffffff0091b5ec0  len 0x58
+  ADDED    0xfffffff0091b5f18  len 0x60
+  ADDED    0xfffffff0091b5f78  len 0x54
+  ADDED    0xfffffff0091b5fcc  len 0x30
+  ADDED    0xfffffff0091b5ffc  len 0x50
+  ADDED    0xfffffff0091b604c  len 0x40
+  ADDED    0xfffffff0091b608c  len 0x44
+  ADDED    0xfffffff0091b60d0  len 0x40
+  ADDED    0xfffffff0091b6110  len 0x40
+  ADDED    0xfffffff0091b6150  len 0x44
+  ADDED    0xfffffff0091b6194  len 0x44
+  ADDED    0xfffffff0091b61d8  len 0x48
+  ADDED    0xfffffff0091b6220  len 0x38
+  ADDED    0xfffffff0091b6258  len 0x38
+  ADDED    0xfffffff0091b6290  len 0x38
+  ADDED    0xfffffff0091b62c8  len 0x48
+  ADDED    0xfffffff0091b6310  len 0x3c
+  ADDED    0xfffffff0091b634c  len 0x3c
+  ADDED    0xfffffff0091b6388  len 0x48
+  ADDED    0xfffffff0091b63d0  len 0x30
+  ADDED    0xfffffff0091b6400  len 0x30
+  ADDED    0xfffffff0091b6430  len 0x44
+  ADDED    0xfffffff0091b6474  len 0xb0
+  ADDED    0xfffffff0091b6524  len 0x70
+  ADDED    0xfffffff0091b6594  len 0x58
+  ADDED    0xfffffff0091b65ec  len 0x98
+  ADDED    0xfffffff0091b6684  len 0x15c
+  ADDED    0xfffffff0091b67e0  len 0x30
+  ADDED    0xfffffff0091b6810  len 0xb4
+  ADDED    0xfffffff0091b68c4  len 0x30
+  ADDED    0xfffffff0091b68f4  len 0x70
+  ADDED    0xfffffff0091b6964  len 0x50
+  ADDED    0xfffffff0091b69b4  len 0x38
+  ADDED    0xfffffff0091b69ec  len 0x38
+  ADDED    0xfffffff0091b6a24  len 0x38
+  ADDED    0xfffffff0091b6a5c  len 0x38
+  ADDED    0xfffffff0091b6a94  len 0x38
+  ADDED    0xfffffff0091b6acc  len 0x38
+  ADDED    0xfffffff0091b6b04  len 0x40
+  ADDED    0xfffffff0091b6b44  len 0x38
+  ADDED    0xfffffff0091b6b7c  len 0x40
+  ADDED    0xfffffff0091b6bbc  len 0x38
+  ADDED    0xfffffff0091b6bf4  len 0x38
+  ADDED    0xfffffff0091b6c2c  len 0x38
+  ADDED    0xfffffff0091b6c64  len 0x38
+  ADDED    0xfffffff0091b6c9c  len 0x38
+  ADDED    0xfffffff0091b6cd4  len 0x40
+  ADDED    0xfffffff0091b6d14  len 0x38
+  ADDED    0xfffffff0091b6d4c  len 0x40
+  ADDED    0xfffffff0091b6d8c  len 0x38
+  ADDED    0xfffffff0091b6dc4  len 0x38
+  ADDED    0xfffffff0091b6dfc  len 0x38
+  ADDED    0xfffffff0091b6e34  len 0x38
+  ADDED    0xfffffff0091b6e6c  len 0x38
+  ADDED    0xfffffff0091b6ea4  len 0x38
+  ADDED    0xfffffff0091b6edc  len 0x38
+  ADDED    0xfffffff0091b6f14  len 0x40
+  ADDED    0xfffffff0091b6f54  len 0x38
+  ADDED    0xfffffff0091b6f8c  len 0x40
+  ADDED    0xfffffff0091b6fcc  len 0x38
+  ADDED    0xfffffff0091b7004  len 0x38
+  ADDED    0xfffffff0091b703c  len 0x38
+  ADDED    0xfffffff0091b7074  len 0x38
+  ADDED    0xfffffff0091b70ac  len 0x38
+  ADDED    0xfffffff0091b70e4  len 0x38
+  ADDED    0xfffffff0091b711c  len 0x38
+  ADDED    0xfffffff0091b7154  len 0x38
+  ADDED    0xfffffff0091b718c  len 0x38
+  ADDED    0xfffffff0091b71c4  len 0x38
+  ADDED    0xfffffff0091b71fc  len 0x38
+  ADDED    0xfffffff0091b7234  len 0x38
+  ADDED    0xfffffff0091b726c  len 0x38
+  ADDED    0xfffffff0091b72a4  len 0x38
+  ADDED    0xfffffff0091b72dc  len 0x38
+  ADDED    0xfffffff0091b7314  len 0x38
+  ADDED    0xfffffff0091b734c  len 0x38
+  ADDED    0xfffffff0091b7384  len 0x38
+  ADDED    0xfffffff0091b73bc  len 0x38
+  ADDED    0xfffffff0091b73f4  len 0x38
+  ADDED    0xfffffff0091b742c  len 0x38
+  ADDED    0xfffffff0091b7464  len 0x38
+  ADDED    0xfffffff0091b749c  len 0x38
+  ADDED    0xfffffff0091b74d4  len 0x38
+  ADDED    0xfffffff0091b750c  len 0x38
+  ADDED    0xfffffff0091b7544  len 0x48
+  ADDED    0xfffffff0091b758c  len 0x30
+  ADDED    0xfffffff0091b75bc  len 0x48
+  ADDED    0xfffffff0091b7604  len 0x48
+  ADDED    0xfffffff0091b764c  len 0x3c
+  ADDED    0xfffffff0091b7688  len 0x44
+  ADDED    0xfffffff0091b76cc  len 0x3c
+  ADDED    0xfffffff0091b7708  len 0x4c
+  ADDED    0xfffffff0091b7754  len 0x4c
+  ADDED    0xfffffff0091b77a0  len 0x44
+  ADDED    0xfffffff0091b77e4  len 0x3c
+  ADDED    0xfffffff0091b7820  len 0x40
+  ADDED    0xfffffff0091b7860  len 0x40
+  ADDED    0xfffffff0091b78a0  len 0x40
+  ADDED    0xfffffff0091b78e0  len 0x3c
+  ADDED    0xfffffff0091b791c  len 0x44
+  ADDED    0xfffffff0091b7960  len 0x3c
+  ADDED    0xfffffff0091b799c  len 0x44
+  ADDED    0xfffffff0091b79e0  len 0x3c
+  ADDED    0xfffffff0091b7a1c  len 0x54
+  ADDED    0xfffffff0091b7a70  len 0x44
+  ADDED    0xfffffff0091b7ab4  len 0x44
+  ADDED    0xfffffff0091b7af8  len 0x44
+  ADDED    0xfffffff0091b7b3c  len 0x44
+  ADDED    0xfffffff0091b7b80  len 0x44
+  ADDED    0xfffffff0091b7bc4  len 0x3c
+  ADDED    0xfffffff0091b7c00  len 0x50
+  ADDED    0xfffffff0091b7c50  len 0x3c
+  ADDED    0xfffffff0091b7c8c  len 0x3c
+  ADDED    0xfffffff0091b7cc8  len 0x78
+  ADDED    0xfffffff0091b7d40  len 0x44
+  ADDED    0xfffffff0091b7d84  len 0x4c
+  ADDED    0xfffffff0091b7dd0  len 0x3c
+  ADDED    0xfffffff0091b7e0c  len 0x50
+  ADDED    0xfffffff0091b7e5c  len 0x58
+  ADDED    0xfffffff0091b7eb4  len 0x3c
+  ADDED    0xfffffff0091b7ef0  len 0x4c
+  ADDED    0xfffffff0091b7f3c  len 0x74
+  ADDED    0xfffffff0091b7fb0  len 0x3c
+  ADDED    0xfffffff0091b7fec  len 0x4c
+  ADDED    0xfffffff0091b8038  len 0x3c
+  ADDED    0xfffffff0091b8074  len 0x54
+  ADDED    0xfffffff0091b80c8  len 0x4c
+  ADDED    0xfffffff0091b8114  len 0x40
+  ADDED    0xfffffff0091b8154  len 0x58
+  ADDED    0xfffffff0091b81ac  len 0x3c
+  ADDED    0xfffffff0091b81e8  len 0x40
+  ADDED    0xfffffff0091b8228  len 0x4c
+  ADDED    0xfffffff0091b8274  len 0x4c
+  ADDED    0xfffffff0091b82c0  len 0x48
+  ADDED    0xfffffff0091b8308  len 0x3c
+  ADDED    0xfffffff0091b8344  len 0xac
+  ADDED    0xfffffff0091b83f0  len 0x44
+  ADDED    0xfffffff0091b8434  len 0x44
+  ADDED    0xfffffff0091b8478  len 0x50
+  ADDED    0xfffffff0091b84c8  len 0x44
+  ADDED    0xfffffff0091b850c  len 0x44
+  ADDED    0xfffffff0091b8550  len 0x34
+  ADDED    0xfffffff0091b8584  len 0x34
+  ADDED    0xfffffff0091b85b8  len 0x34
+  ADDED    0xfffffff0091b85ec  len 0x34
+  ADDED    0xfffffff0091b8620  len 0x34
+  ADDED    0xfffffff0091b8654  len 0x34
+  ADDED    0xfffffff0091b8688  len 0x34
+  ADDED    0xfffffff0091b86bc  len 0x2bc
+  ADDED    0xfffffff0091b8978  len 0xb4
+  ADDED    0xfffffff0091b8a2c  len 0x4c
+  ADDED    0xfffffff0091b8a78  len 0x3c
+  ADDED    0xfffffff0091b8ab4  len 0x38
+  ADDED    0xfffffff0091b8aec  len 0x64
+  ADDED    0xfffffff0091b8b50  len 0x64
+  0xfffffff008e4fd78 -> 0xfffffff0091b8cbc  ins 17 -> 19 (+2)  cmp 0
+  0xfffffff008e4fe24 -> 0xfffffff0091b8d74  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e4fe60 -> 0xfffffff0091b8db0  ins 13 -> 16 (+3)  cmp 0
+  0xfffffff008e4fe98 -> 0xfffffff0091b8df0  ins 16 -> 15 (-1)  cmp 0
+  0xfffffff008e4fed8 -> 0xfffffff0091b8e30  ins 17 -> 11 (-6)  cmp 0
+  0xfffffff008e4ff1c -> 0xfffffff0091b8e60  ins 13 -> 20 (+7)  cmp 0
+  0xfffffff008e4ff54 -> 0xfffffff0091b8eb4  ins 18 -> 21 (+3)  cmp 0
+  0xfffffff008e4ff9c -> 0xfffffff0091b8f0c  ins 17 -> 21 (+4)  cmp 0
+  ADDED    0xfffffff0091b8f64  len 0x54
+  ADDED    0xfffffff0091b8fb8  len 0x58
+  ADDED    0xfffffff0091b9010  len 0x1c
+  ADDED    0xfffffff0091b902c  len 0x30
+  ADDED    0xfffffff0091b905c  len 0x80
+  ADDED    0xfffffff0091b90dc  len 0x1c
+  ADDED    0xfffffff0091b90f8  len 0x30
+  0xfffffff008e50158 -> 0xfffffff0091b92bc  ins 33 -> 32 (-1)  cmp 0
+  0xfffffff008e501dc -> 0xfffffff0091b9340  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e50218 -> 0xfffffff0091b937c  ins 13 -> 20 (+7)  cmp 0
+  ADDED    0xfffffff0091b93d0  len 0x54
+  ADDED    0xfffffff0091b954c  len 0x40
+  0xfffffff008e503a8 -> 0xfffffff0091b95d0  ins 42 -> 46 (+4)  cmp 0
+  0xfffffff008e50450 -> 0xfffffff0091b968c  ins 87 -> 96 (+9)  cmp 0
+  0xfffffff008e505ac -> 0xfffffff0091b9810  ins 84 -> 95 (+11)  cmp 0
+  0xfffffff008e506fc -> 0xfffffff0091b9990  ins 17 -> 19 (+2)  cmp 0
+  0xfffffff008e50740 -> 0xfffffff0091b99e0  ins 48 -> 47 (-1)  cmp 0
+  0xfffffff008e50970 -> 0xfffffff0091b9c28  ins 23 -> 28 (+5)  cmp 0
+  0xfffffff008e50cdc -> 0xfffffff0091b9fc8  ins 16 -> 17 (+1)  cmp 0
+  0xfffffff008e50d1c -> 0xfffffff0091ba010  ins 14 -> 15 (+1)  cmp 0
+  0xfffffff008e50d54 -> 0xfffffff0091ba050  ins 14 -> 15 (+1)  cmp 0
+  0xfffffff008e50dc4 -> 0xfffffff0091ba0c8  ins 34 -> 40 (+6)  cmp 0
+  0xfffffff008e50e4c -> 0xfffffff0091ba16c  ins 57 -> 66 (+9)  cmp 0
+  0xfffffff008e50f30 -> 0xfffffff0091ba278  ins 39 -> 43 (+4)  cmp 0
+  0xfffffff008e50fcc -> 0xfffffff0091ba328  ins 22 -> 25 (+3)  cmp 0
+  0xfffffff008e51584 -> 0xfffffff0091ba928  ins 14 -> 26 (+12)  cmp 0
+  0xfffffff008e515bc -> 0xfffffff0091ba994  ins 28 -> 16 (-12)  cmp 0
+  REMOVED  0xfffffff008e5162c  len 0x48
+  REMOVED  0xfffffff008e51674  len 0x2c
+  0xfffffff008e51778 -> 0xfffffff0091baabc  ins 37 -> 38 (+1)  cmp 1
+  0xfffffff008e51888 -> 0xfffffff0091babd4  ins 25 -> 24 (-1)  cmp 0
+  0xfffffff008e518ec -> 0xfffffff0091bac38  ins 27 -> 26 (-1)  cmp 0
+  ADDED    0xfffffff0091baca4  len 0x38
+  ADDED    0xfffffff0091bacdc  len 0x30
+  ADDED    0xfffffff0091bad0c  len 0x30
+  ADDED    0xfffffff0091bad3c  len 0x30
+  0xfffffff008e51990 -> 0xfffffff0091bada4  ins 11 -> 19 (+8)  cmp 0
+  0xfffffff008e519bc -> 0xfffffff0091badf4  ins 14 -> 20 (+6)  cmp 0
+  0xfffffff008e519f4 -> 0xfffffff0091bae48  ins 19 -> 17 (-2)  cmp 0
+  0xfffffff008e51b48 -> 0xfffffff0091bafa0  ins 21 -> 19 (-2)  cmp 0
+  ADDED    0xfffffff0091baff0  len 0x50
+  ADDED    0xfffffff0091bb040  len 0x48
+  0xfffffff008e51f30 -> 0xfffffff0091bb450  ins 16 -> 14 (-2)  cmp 0
+  0xfffffff008e51f70 -> 0xfffffff0091bb48c  ins 27 -> 21 (-6)  cmp 1
+  ADDED    0xfffffff0091bb4e4  len 0x38
+  ADDED    0xfffffff0091bb51c  len 0x40
+  ADDED    0xfffffff0091bb55c  len 0x38
+  ADDED    0xfffffff0091bb594  len 0x38
+  ADDED    0xfffffff0091bb5cc  len 0x5c
+  0xfffffff008e52004 -> 0xfffffff0091bb650  ins 17 -> 16 (-1)  cmp 0
+  0xfffffff008e52070 -> 0xfffffff0091bb6bc  ins 19 -> 18 (-1)  cmp 0
+  0xfffffff008e520e4 -> 0xfffffff0091bb730  ins 17 -> 15 (-2)  cmp 0
+  0xfffffff008e52150 -> 0xfffffff0091bb798  ins 24 -> 23 (-1)  cmp 0
+  0xfffffff008e521b0 -> 0xfffffff0091bb7f8  ins 11 -> 14 (+3)  cmp 0
+  ADDED    0xfffffff0091bb834  len 0x44
+  0xfffffff008e52270 -> 0xfffffff0091bb910  ins 14 -> 17 (+3)  cmp 0
+  0xfffffff008e522a8 -> 0xfffffff0091bb958  ins 14 -> 8 (-6)  cmp 0
+  0xfffffff008e522e0 -> 0xfffffff0091bb97c  ins 25 -> 8 (-17)  cmp 0
+  0xfffffff008e52344 -> 0xfffffff0091bb9a0  ins 11 -> 16 (+5)  cmp 0
+  0xfffffff008e52374 -> 0xfffffff0091bb9e4  ins 131 -> 23 (-108)  cmp 0
+  0xfffffff008e52580 -> 0xfffffff0091bba44  ins 67 -> 16 (-51)  cmp 0
+  ADDED    0xfffffff0091bba88  len 0x3c
+  ADDED    0xfffffff0091bbac4  len 0x44
+  ADDED    0xfffffff0091bbb08  len 0x30
+  ADDED    0xfffffff0091bbb38  len 0x30
+  ADDED    0xfffffff0091bbb68  len 0x30
+  ADDED    0xfffffff0091bbb98  len 0x30
+  ADDED    0xfffffff0091bbbc8  len 0x38
+  ADDED    0xfffffff0091bbc00  len 0x38
+  ADDED    0xfffffff0091bbc38  len 0x64
+  ADDED    0xfffffff0091bbc9c  len 0x3c
+  ADDED    0xfffffff0091bbcd8  len 0x3c
+  ADDED    0xfffffff0091bbd14  len 0x214
+  ADDED    0xfffffff0091bbf28  len 0x108
+  0xfffffff008e5293c -> 0xfffffff0091bc300  ins 18 -> 22 (+4)  cmp 0
+  0xfffffff008e52984 -> 0xfffffff0091bc35c  ins 18 -> 23 (+5)  cmp 0
+  0xfffffff008e529cc -> 0xfffffff0091bc3bc  ins 27 -> 25 (-2)  cmp 0
+  0xfffffff008e52a38 -> 0xfffffff0091bc424  ins 21 -> 19 (-2)  cmp 0
+  0xfffffff008e52b24 -> 0xfffffff0091bc514  ins 25 -> 30 (+5)  cmp 0
+  0xfffffff008e52b88 -> 0xfffffff0091bc590  ins 19 -> 18 (-1)  cmp 0
+  0xfffffff008e52bd4 -> 0xfffffff0091bc5dc  ins 13 -> 16 (+3)  cmp 0
+  0xfffffff008e52c0c -> 0xfffffff0091bc620  ins 13 -> 16 (+3)  cmp 0
+  0xfffffff008e52c44 -> 0xfffffff0091bc664  ins 18 -> 17 (-1)  cmp 0
+  0xfffffff008e52d58 -> 0xfffffff0091bc784  ins 13 -> 16 (+3)  cmp 0
+  0xfffffff008e52d90 -> 0xfffffff0091bc7c8  ins 29 -> 28 (-1)  cmp 0
+  0xfffffff008e52e04 -> 0xfffffff0091bc83c  ins 25 -> 24 (-1)  cmp 0
+  0xfffffff008e52e68 -> 0xfffffff0091bc8a0  ins 13 -> 17 (+4)  cmp 0
+  ADDED    0xfffffff0091bc8e8  len 0xbc
+  ADDED    0xfffffff0091bc9a4  len 0xbc
+  ADDED    0xfffffff0091bca60  len 0x4c
+  0xfffffff008e53058 -> 0xfffffff0091bcc78  ins 13 -> 13 (+0)  cmp 0
+  0xfffffff008e53134 -> 0xfffffff0091bcd58  ins 13 -> 14 (+1)  cmp 0
+  0xfffffff008e5316c -> 0xfffffff0091bcd90  ins 13 -> 14 (+1)  cmp 0
+  0xfffffff008e531a4 -> 0xfffffff0091bcdc8  ins 13 -> 14 (+1)  cmp 0
+  0xfffffff008e531dc -> 0xfffffff0091bce00  ins 13 -> 14 (+1)  cmp 0
+  0xfffffff008e53214 -> 0xfffffff0091bce38  ins 13 -> 14 (+1)  cmp 0
+  ADDED    0xfffffff0091bce70  len 0x38
+  0xfffffff008e532f4 -> 0xfffffff0091bcf5c  ins 18 -> 18 (+0)  cmp 0
+  0xfffffff008e53534 -> 0xfffffff0091bd1b8  ins 14 -> 11 (-3)  cmp 0
+  0xfffffff008e5356c -> 0xfffffff0091bd1e8  ins 14 -> 11 (-3)  cmp 0
+  ADDED    0xfffffff0091bd218  len 0x38
+  ADDED    0xfffffff0091bd250  len 0x30
+  ADDED    0xfffffff0091bd280  len 0x38
+  ADDED    0xfffffff0091bd2b8  len 0x30
+  ADDED    0xfffffff0091bd2e8  len 0x30
+  ADDED    0xfffffff0091bd318  len 0x30
+  ADDED    0xfffffff0091bd348  len 0x38
+  ADDED    0xfffffff0091bd380  len 0x30
+  REMOVED  0xfffffff008e53ae8  len 0x3c
+  0xfffffff008e53b60 -> 0xfffffff0091bd96c  ins 21 -> 21 (+0)  cmp 0
+  ADDED    0xfffffff0091bd9c4  len 0x5c
+  0xfffffff008e5409c -> 0xfffffff0091bdf4c  ins 19 -> 11 (-8)  cmp 0
+  ADDED    0xfffffff0091bdf7c  len 0x48
+  ADDED    0xfffffff0091be0d8  len 0x40
+  ADDED    0xfffffff0091be118  len 0x44
+  ADDED    0xfffffff0091be15c  len 0x40
+  ADDED    0xfffffff0091be19c  len 0x40
+  ADDED    0xfffffff0091be1dc  len 0x44
+  ADDED    0xfffffff0091be220  len 0x44
+  ADDED    0xfffffff0091be264  len 0x40
+  ADDED    0xfffffff0091be2a4  len 0x44
+  ADDED    0xfffffff0091be2e8  len 0x48
+  ADDED    0xfffffff0091be330  len 0x44
+  ADDED    0xfffffff0091be374  len 0x34
+  ADDED    0xfffffff0091be3a8  len 0x34
+  ADDED    0xfffffff0091be3dc  len 0x30
+  ADDED    0xfffffff0091be40c  len 0x30
+  ADDED    0xfffffff0091be43c  len 0x48
+  ADDED    0xfffffff0091be484  len 0x44
+  0xfffffff008e54250 -> 0xfffffff0091be538  ins 15 -> 12 (-3)  cmp 0
+  0xfffffff008e5428c -> 0xfffffff0091be56c  ins 13 -> 12 (-1)  cmp 0
+  ADDED    0xfffffff0091be5a0  len 0x34
+  ADDED    0xfffffff0091be5d4  len 0x34
+  ADDED    0xfffffff0091be608  len 0x3c
+  ADDED    0xfffffff0091be644  len 0x34
+  ADDED    0xfffffff0091be678  len 0x34
+  ADDED    0xfffffff0091be6ac  len 0x34
+  ADDED    0xfffffff0091be6e0  len 0x34
+  ADDED    0xfffffff0091be714  len 0x3c
+  ADDED    0xfffffff0091be750  len 0x68
+  ADDED    0xfffffff0091be7b8  len 0x3c
+  ADDED    0xfffffff0091be7f4  len 0x3c
+  ADDED    0xfffffff0091be830  len 0x3c
+  ADDED    0xfffffff0091be86c  len 0x48
+  ADDED    0xfffffff0091be8b4  len 0x3c
+  ADDED    0xfffffff0091be8f0  len 0xa4
+  ADDED    0xfffffff0091be994  len 0x54
+  ADDED    0xfffffff0091be9e8  len 0x134
+  ADDED    0xfffffff0091beb1c  len 0x44
+  ADDED    0xfffffff0091beb60  len 0x3c
+  ADDED    0xfffffff0091beb9c  len 0x34
+  ADDED    0xfffffff0091bebd0  len 0x4c
+  ADDED    0xfffffff0091bec1c  len 0x44
+  ADDED    0xfffffff0091bec60  len 0x44
+  ADDED    0xfffffff0091beca4  len 0x48
+  ADDED    0xfffffff0091becec  len 0x48
+  ADDED    0xfffffff0091bed34  len 0x4c
+  ADDED    0xfffffff0091bed80  len 0x4c
+  ADDED    0xfffffff0091bee4c  len 0x50
+  ADDED    0xfffffff0091bee9c  len 0x30
+  ADDED    0xfffffff0091beecc  len 0x48
+  ADDED    0xfffffff0091bef14  len 0x30
+  ADDED    0xfffffff0091bef44  len 0x48
+  ADDED    0xfffffff0091bef8c  len 0x1c
+  ADDED    0xfffffff0091befa8  len 0x1c
+  0xfffffff008e54374 -> 0xfffffff0091beffc  ins 16 -> 17 (+1)  cmp 0
+  REMOVED  0xfffffff008e543b4  len 0x40
+  REMOVED  0xfffffff008e543f4  len 0x3c
+  REMOVED  0xfffffff008e54430  len 0x48
+  REMOVED  0xfffffff008e54478  len 0x30
+  REMOVED  0xfffffff008e544a8  len 0x30
+  REMOVED  0xfffffff008e544d8  len 0x30
+  REMOVED  0xfffffff008e54508  len 0x2c
+  REMOVED  0xfffffff008e54534  len 0x3c
+  REMOVED  0xfffffff008e54570  len 0x48
+  REMOVED  0xfffffff008e545b8  len 0x40
+  REMOVED  0xfffffff008e545f8  len 0x30
+  REMOVED  0xfffffff008e54628  len 0x30
+  REMOVED  0xfffffff008e54674  len 0x30
+  REMOVED  0xfffffff008e546a4  len 0x54
+  0xfffffff008e54774 -> 0xfffffff0091bf0dc  ins 66 -> 66 (+0)  cmp 3
+  0xfffffff008e5487c -> 0xfffffff0091bf1e8  ins 248 -> 172 (-76)  cmp 7
+  0xfffffff008e54c5c -> 0xfffffff0091bf49c  ins 159 -> 318 (+159)  cmp 1
+  0xfffffff008e54ed8 -> 0xfffffff0091bf998  ins 312 -> 530 (+218)  cmp 10
+  0xfffffff008e553b8 -> 0xfffffff0091c01e4  ins 464 -> 61 (-403)  cmp 1
+  0xfffffff008e55af8 -> 0xfffffff0091c02dc  ins 152 -> 238 (+86)  cmp 11
+  0xfffffff008e55d58 -> 0xfffffff0091c0698  ins 196 -> 287 (+91)  cmp 20
+  REMOVED  0xfffffff008e56068  len 0x4a0
+  0xfffffff008e5656c -> 0xfffffff0091c0b7c  ins 121 -> 71 (-50)  cmp 4
+  0xfffffff008e56750 -> 0xfffffff0091c0c9c  ins 104 -> 350 (+246)  cmp 14
+  ADDED    0xfffffff0091c1218  len 0x1cc
+  ADDED    0xfffffff0091c13e4  len 0x188
+  ADDED    0xfffffff0091c1590  len 0xe0
+  ADDED    0xfffffff0091c16f0  len 0x44
+  ADDED    0xfffffff0091c1734  len 0x38
+  ADDED    0xfffffff0091c176c  len 0x144
+  ADDED    0xfffffff0091c18b0  len 0xa4
+  ADDED    0xfffffff0091c1954  len 0x24
+  ADDED    0xfffffff0091c1978  len 0x5c
+  ADDED    0xfffffff0091c19d4  len 0x90
+  0xfffffff008e56b84 -> 0xfffffff0091c1c7c  ins 15 -> 16 (+1)  cmp 0
+  0xfffffff008e56c18 -> 0xfffffff0091c1d20  ins 15 -> 11 (-4)  cmp 0
+  ADDED    0xfffffff0091c1d50  len 0x44
+  0xfffffff008e56dc0 -> 0xfffffff0091c1f08  ins 245 -> 265 (+20)  cmp 5
+  0xfffffff008e5721c -> 0xfffffff0091c23c0  ins 30 -> 31 (+1)  cmp 0
+  0xfffffff008e57294 -> 0xfffffff0091c2440  ins 16 -> 15 (-1)  cmp 0
+  ADDED    0xfffffff0091c2480  len 0x48
+  ADDED    0xfffffff0091c24c8  len 0x68
+  ADDED    0xfffffff0091c2530  len 0x48
+  ADDED    0xfffffff0091c2578  len 0xa8
+  ADDED    0xfffffff0091c272c  len 0x50
+  REMOVED  0xfffffff008e574e8  len 0x3c
+  0xfffffff008e57568 -> 0xfffffff0091c28d8  ins 20 -> 33 (+13)  cmp 0
+  ADDED    0xfffffff0091c2960  len 0x4c
+  ADDED    0xfffffff0091c29ac  len 0x48
+  0xfffffff008e57988 -> 0xfffffff0091c2dec  ins 35 -> 25 (-10)  cmp 0
+  ADDED    0xfffffff0091c2e54  len 0x44
+  ADDED    0xfffffff0091c2e98  len 0x44
+  ADDED    0xfffffff0091c2edc  len 0xa4
+  ADDED    0xfffffff0091c2f80  len 0x4c
+  ADDED    0xfffffff0091c2fcc  len 0x40
+  ADDED    0xfffffff0091c300c  len 0x44
+  0xfffffff008e57a50 -> 0xfffffff0091c3090  ins 24 -> 30 (+6)  cmp 0
+  0xfffffff008e57ab0 -> 0xfffffff0091c310c  ins 15 -> 30 (+15)  cmp 0
+  REMOVED  0xfffffff008e57aec  len 0x50
+  REMOVED  0xfffffff008e57b3c  len 0x44
+  REMOVED  0xfffffff008e57b80  len 0x38
+  REMOVED  0xfffffff008e57bb8  len 0x38
+  REMOVED  0xfffffff008e57bf0  len 0x3c
+  REMOVED  0xfffffff008e57c2c  len 0x78
+  REMOVED  0xfffffff008e57ca4  len 0x68
+  0xfffffff008e57d8c -> 0xfffffff0091c320c  ins 16 -> 16 (+0)  cmp 0
+  ADDED    0xfffffff0091c3250  len 0x40
+  ADDED    0xfffffff0091c3290  len 0x40
+  ADDED    0xfffffff0091c32d0  len 0x40
+  ADDED    0xfffffff0091c3310  len 0x124
+  ADDED    0xfffffff0091c3434  len 0x40
+  0xfffffff008e57efc -> 0xfffffff0091c35b0  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e57f38 -> 0xfffffff0091c35ec  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e57f74 -> 0xfffffff0091c3628  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e57fb0 -> 0xfffffff0091c3664  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58024 -> 0xfffffff0091c36dc  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58060 -> 0xfffffff0091c3718  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e5809c -> 0xfffffff0091c3754  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e580d8 -> 0xfffffff0091c3790  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58114 -> 0xfffffff0091c37cc  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58150 -> 0xfffffff0091c3808  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e5818c -> 0xfffffff0091c3844  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58238 -> 0xfffffff0091c38f8  ins 15 -> 14 (-1)  cmp 0
+  ADDED    0xfffffff0091c3970  len 0x3c
+  ADDED    0xfffffff0091c39ac  len 0x50
+  ADDED    0xfffffff0091c39fc  len 0x3c
+  ADDED    0xfffffff0091c3a38  len 0x44
+  0xfffffff008e5865c -> 0xfffffff0091c3e4c  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e586d0 -> 0xfffffff0091c3ec4  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58a1c -> 0xfffffff0091c4248  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58d84 -> 0xfffffff0091c45dc  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58dc0 -> 0xfffffff0091c4618  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58dfc -> 0xfffffff0091c4654  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58e38 -> 0xfffffff0091c4690  ins 15 -> 14 (-1)  cmp 0
+  0xfffffff008e58fb0 -> 0xfffffff0091c4810  ins 16 -> 16 (+0)  cmp 0
+  ADDED    0xfffffff0091c4854  len 0x44
+  ADDED    0xfffffff0091c4898  len 0x44
+  ADDED    0xfffffff0091c48dc  len 0x44
+  0xfffffff008e59118 -> 0xfffffff0091c4a50  ins 49 -> 48 (-1)  cmp 0
+  0xfffffff008e5a15c -> 0xfffffff0091c5b68  ins 23 -> 25 (+2)  cmp 0
+  ADDED    0xfffffff0091c65f0  len 0xbc
+  REMOVED  0xfffffff008e5b6f4  len 0x1c
+  0xfffffff008e5b748 -> 0xfffffff0091c72ec  ins 7 -> 13 (+6)  cmp 0
+  ADDED    0xfffffff0091c7324  len 0x38
+  0xfffffff008e5b9c4 -> 0xfffffff0091c75d0  ins 35 -> 37 (+2)  cmp 0
+  ADDED    0xfffffff0091c7668  len 0x68
+  ADDED    0xfffffff0091c7700  len 0x78
+  0xfffffff008e5be20 -> 0xfffffff0091c7b40  ins 17 -> 13 (-4)  cmp 0
+  0xfffffff008e5be64 -> 0xfffffff0091c7b78  ins 16 -> 13 (-3)  cmp 0
+  0xfffffff008e5bea4 -> 0xfffffff0091c7bb0  ins 14 -> 16 (+2)  cmp 0
+  0xfffffff008e5bee0 -> 0xfffffff0091c7bf4  ins 17 -> 15 (-2)  cmp 0
+  0xfffffff008e5bf24 -> 0xfffffff0091c7c34  ins 24 -> 13 (-11)  cmp 0
+  0xfffffff008e5bf84 -> 0xfffffff0091c7c6c  ins 17 -> 16 (-1)  cmp 0
+  0xfffffff008e5bfc8 -> 0xfffffff0091c7cb0  ins 16 -> 23 (+7)  cmp 0
+  0xfffffff008e5c008 -> 0xfffffff0091c7d10  ins 34 -> 15 (-19)  cmp 0
+  0xfffffff008e5c090 -> 0xfffffff0091c7d50  ins 15 -> 15 (+0)  cmp 0
+  0xfffffff008e5c0cc -> 0xfffffff0091c7d90  ins 36 -> 41 (+5)  cmp 1
+  0xfffffff008e5c15c -> 0xfffffff0091c7e38  ins 33 -> 13 (-20)  cmp 0
+  0xfffffff008e5c1e0 -> 0xfffffff0091c7e70  ins 11 -> 26 (+15)  cmp 0
+  ADDED    0xfffffff0091c7edc  len 0x58
+  ADDED    0xfffffff0091c7f34  len 0x6c
+  ADDED    0xfffffff0091c7fa0  len 0x58
+  ADDED    0xfffffff0091c7ff8  len 0xa0
+  ADDED    0xfffffff0091c8098  len 0xe0
+  ADDED    0xfffffff0091c8178  len 0x84
+  ADDED    0xfffffff0091c81fc  len 0x38
+  ADDED    0xfffffff0091c86cc  len 0x8
+  ADDED    0xfffffff0091c86d4  len 0x8
+  0xfffffff008e5ca6c -> 0xfffffff0091c8b00  ins 27 -> 29 (+2)  cmp 0
+  ADDED    0xfffffff0091c8bf0  len 0x1c
+  ADDED    0xfffffff0091c8c0c  len 0x1c
+  ADDED    0xfffffff0091c8c28  len 0x30
+  ADDED    0xfffffff0091c8c58  len 0x4c
+  ADDED    0xfffffff0091c8ca4  len 0x30
+  ADDED    0xfffffff0091c8cd4  len 0x38
+  ADDED    0xfffffff0091c8d0c  len 0x38
+  ADDED    0xfffffff0091c8d44  len 0x38
+  ADDED    0xfffffff0091c8d7c  len 0x30
+  ADDED    0xfffffff0091c8dac  len 0x38
+  ADDED    0xfffffff0091c8de4  len 0x38
+  ADDED    0xfffffff0091c8e1c  len 0x38
+  ADDED    0xfffffff0091c8e54  len 0x30
+  ADDED    0xfffffff0091c8e84  len 0x44
+  ADDED    0xfffffff0091c8ec8  len 0x38
+  ADDED    0xfffffff0091c8f00  len 0x38
+  ADDED    0xfffffff0091c8f38  len 0x44
+  ADDED    0xfffffff0091c8f7c  len 0x44
+  ADDED    0xfffffff0091c8fc0  len 0x44
+  ADDED    0xfffffff0091c9004  len 0x44
+  ADDED    0xfffffff0091c9048  len 0x30
+  ADDED    0xfffffff0091c9078  len 0x38
+  ADDED    0xfffffff0091c90b0  len 0x40
+  ADDED    0xfffffff0091c90f0  len 0x40
+  ADDED    0xfffffff0091c9130  len 0x40
+  ADDED    0xfffffff0091c9170  len 0x40
+  ADDED    0xfffffff0091c91b0  len 0x40
+  ADDED    0xfffffff0091c91f0  len 0x40
+  ADDED    0xfffffff0091c9230  len 0x38
+  ADDED    0xfffffff0091c9268  len 0x40
+  ADDED    0xfffffff0091c92a8  len 0x38
+  ADDED    0xfffffff0091c92e0  len 0x44
+  ADDED    0xfffffff0091c9324  len 0x38
+  ADDED    0xfffffff0091c935c  len 0x40
+  ADDED    0xfffffff0091c939c  len 0x38
+  ADDED    0xfffffff0091c9734  len 0x64
+  ADDED    0xfffffff0091c99a4  len 0x50
+  ADDED    0xfffffff0091c9a24  len 0x30
+  ADDED    0xfffffff0091c9c8c  len 0x44
+  ADDED    0xfffffff0091c9cd0  len 0x44
+  ADDED    0xfffffff0091c9d14  len 0x48
+  ADDED    0xfffffff0091c9d5c  len 0x3c
+  ADDED    0xfffffff0091c9d98  len 0x40
+  ADDED    0xfffffff0091c9dd8  len 0x44
+  ADDED    0xfffffff0091c9e1c  len 0x38
+  ADDED    0xfffffff0091c9e54  len 0x4c
+  ADDED    0xfffffff0091c9ea0  len 0x48
+  ADDED    0xfffffff0091c9ee8  len 0x44
+  ADDED    0xfffffff0091c9f2c  len 0x74
+  ADDED    0xfffffff0091c9fa0  len 0x70
+  ADDED    0xfffffff0091ca010  len 0x44
+  ADDED    0xfffffff0091ca054  len 0x48
+  ADDED    0xfffffff0091ca09c  len 0x38
+  ADDED    0xfffffff0091ca0d4  len 0x40
+  ADDED    0xfffffff0091ca114  len 0x40
+  ADDED    0xfffffff0091ca154  len 0x58
+  ADDED    0xfffffff0091ca1ac  len 0x44
+  ADDED    0xfffffff0091ca1f0  len 0x44
+  ADDED    0xfffffff0091ca234  len 0x60
+  ADDED    0xfffffff0091ca294  len 0x44
+  ADDED    0xfffffff0091ca2d8  len 0x40
+  ADDED    0xfffffff0091ca318  len 0x4c
+  ADDED    0xfffffff0091ca364  len 0x4c
+  0xfffffff008e5d5b4 -> 0xfffffff0091ca6a0  ins 17 -> 92 (+75)  cmp 4
+  0xfffffff008e5d5f8 -> 0xfffffff0091ca814  ins 39 -> 28 (-11)  cmp 1
+  0xfffffff008e5d694 -> 0xfffffff0091ca888  ins 38 -> 11 (-27)  cmp 0
+  ADDED    0xfffffff0091ca8b8  len 0x68
+  ADDED    0xfffffff0091ca920  len 0x60
+  ADDED    0xfffffff0091ca980  len 0x64
+  ADDED    0xfffffff0091ca9e4  len 0x30
+  ADDED    0xfffffff0091caa14  len 0x48
+  ADDED    0xfffffff0091caa5c  len 0xa0
+  ADDED    0xfffffff0091caafc  len 0x9c
+  0xfffffff008e5e2d8 -> 0xfffffff0091cb7dc  ins 106 -> 23 (-83)  cmp 0
+  ADDED    0xfffffff0091cb83c  len 0x30
+  ADDED    0xfffffff0091cb86c  len 0x54
+  ADDED    0xfffffff0091cb8c0  len 0x188
+  0xfffffff008e5e61c -> 0xfffffff0091cbbf8  ins 13 -> 16 (+3)  cmp 0
+  ADDED    0xfffffff0091cbc3c  len 0x44
+  ADDED    0xfffffff0091cbc80  len 0x48
+  ADDED    0xfffffff0091cbcc8  len 0x38
+  0xfffffff008e5e6c4 -> 0xfffffff0091cbd74  ins 9 -> 13 (+4)  cmp 0
+  REMOVED  0xfffffff008e5e6ec  len 0x28
+  0xfffffff008e5e7d0 -> 0xfffffff0091cbe70  ins 18 -> 24 (+6)  cmp 0
+  0xfffffff008e5e818 -> 0xfffffff0091cbed4  ins 25 -> 23 (-2)  cmp 0
+  0xfffffff008e5e87c -> 0xfffffff0091cbf34  ins 13 -> 27 (+14)  cmp 0
+  0xfffffff008e5e8b4 -> 0xfffffff0091cbfa4  ins 25 -> 20 (-5)  cmp 0
+  0xfffffff008e5e918 -> 0xfffffff0091cbff8  ins 13 -> 20 (+7)  cmp 0
+  0xfffffff008e5e950 -> 0xfffffff0091cc04c  ins 9 -> 18 (+9)  cmp 0
+  ADDED    0xfffffff0091cc098  len 0x64
+  ADDED    0xfffffff0091cc0fc  len 0x38
+  ADDED    0xfffffff0091cc134  len 0x50
+  ADDED    0xfffffff0091cc184  len 0x38
+  ADDED    0xfffffff0091cc1bc  len 0x38
+  ADDED    0xfffffff0091cc1f4  len 0x38
+  ADDED    0xfffffff0091cc22c  len 0x38
+  ADDED    0xfffffff0091cc264  len 0x38
+  ADDED    0xfffffff0091cc29c  len 0x38
+  ADDED    0xfffffff0091cc2d4  len 0x38
+  ADDED    0xfffffff0091cc30c  len 0x38
+  ADDED    0xfffffff0091cc344  len 0x38
+  ADDED    0xfffffff0091cc760  len 0x174
+  ADDED    0xfffffff0091cc8d4  len 0x68
+  ADDED    0xfffffff0091cc93c  len 0x60
+  ADDED    0xfffffff0091cc99c  len 0x64
+  ADDED    0xfffffff0091cca00  len 0x30
+  0xfffffff008e5ede0 -> 0xfffffff0091ccac8  ins 11 -> 14 (+3)  cmp 0
+  0xfffffff008e5ee10 -> 0xfffffff0091ccb04  ins 16 -> 15 (-1)  cmp 0
+  0xfffffff008e5ee50 -> 0xfffffff0091ccb44  ins 11 -> 14 (+3)  cmp 0
+  0xfffffff008e5ee80 -> 0xfffffff0091ccb80  ins 16 -> 15 (-1)  cmp 0
+  0xfffffff008e5eec0 -> 0xfffffff0091ccbc0  ins 21 -> 20 (-1)  cmp 0
+  0xfffffff008e5ef14 -> 0xfffffff0091ccc14  ins 16 -> 15 (-1)  cmp 0
+  0xfffffff008e5ef54 -> 0xfffffff0091ccc54  ins 17 -> 18 (+1)  cmp 0
+  0xfffffff008e5ef98 -> 0xfffffff0091ccca0  ins 28 -> 20 (-8)  cmp 0
+  0xfffffff008e5f008 -> 0xfffffff0091cccf4  ins 15 -> 18 (+3)  cmp 0
+  REMOVED  0xfffffff008e5f044  len 0x3c
+  REMOVED  0xfffffff008e5f080  len 0x38
+  REMOVED  0xfffffff008e5f0b8  len 0x30
+  0xfffffff008e5f120 -> 0xfffffff0091ccd7c  ins 11 -> 14 (+3)  cmp 0
+  0xfffffff008e5f4d0 -> 0xfffffff0091cd154  ins 13 -> 15 (+2)  cmp 0
+  0xfffffff008e5f504 -> 0xfffffff0091cd194  ins 13 -> 15 (+2)  cmp 0
+  ADDED    0xfffffff0091cd6bc  len 0x90
+  0xfffffff008e5fa4c -> 0xfffffff0091cd7ac  ins 24 -> 18 (-6)  cmp 0
+  0xfffffff008e5faf0 -> 0xfffffff0091cd840  ins 14 -> 17 (+3)  cmp 0
+  0xfffffff008e5fb28 -> 0xfffffff0091cd888  ins 14 -> 17 (+3)  cmp 0
+  ADDED    0xfffffff0091cd8d0  len 0x48
+  ADDED    0xfffffff0091cd918  len 0x614
+  ADDED    0xfffffff0091cdf2c  len 0x44
+  ADDED    0xfffffff0091cdf70  len 0x44

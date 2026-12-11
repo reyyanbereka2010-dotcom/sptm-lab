@@ -1,0 +1,337 @@
+{
+  "artifacts": [
+    {
+      "authenticated_callback": {
+        "callback_result_slot": "[sp,#0x40]",
+        "caller_callsite": "0xfffffff00a74bf50",
+        "caller_function_end": "0xfffffff00a74c534",
+        "caller_function_start": "0xfffffff00a74b788",
+        "caller_side_length_bound": false,
+        "caller_side_null_or_object_bound": false,
+        "length_expression": "byte_swap_32(*(uint32_t *)(callback_object + 4))",
+        "markers": {
+          "0xfffffff00a74bf10": {
+            "address": "0xfffffff00a74bf10",
+            "mnemonic": "str",
+            "op_str": "xzr, [sp, #0x40]"
+          },
+          "0xfffffff00a74bf20": {
+            "address": "0xfffffff00a74bf20",
+            "mnemonic": "add",
+            "op_str": "x1, sp, #0x40"
+          },
+          "0xfffffff00a74bf2c": {
+            "address": "0xfffffff00a74bf2c",
+            "mnemonic": "blraa",
+            "op_str": "x8, x17"
+          },
+          "0xfffffff00a74bf30": {
+            "address": "0xfffffff00a74bf30",
+            "mnemonic": "cbz",
+            "op_str": "w0, #0xfffffff00a74b984"
+          },
+          "0xfffffff00a74bf34": {
+            "address": "0xfffffff00a74bf34",
+            "mnemonic": "ldr",
+            "op_str": "x22, [sp, #0x40]"
+          },
+          "0xfffffff00a74bf38": {
+            "address": "0xfffffff00a74bf38",
+            "mnemonic": "ldr",
+            "op_str": "w8, [x22, #4]"
+          },
+          "0xfffffff00a74bf3c": {
+            "address": "0xfffffff00a74bf3c",
+            "mnemonic": "rev",
+            "op_str": "w23, w8"
+          },
+          "0xfffffff00a74bf40": {
+            "address": "0xfffffff00a74bf40",
+            "mnemonic": "mov",
+            "op_str": "x0, x22"
+          },
+          "0xfffffff00a74bf44": {
+            "address": "0xfffffff00a74bf44",
+            "mnemonic": "mov",
+            "op_str": "x1, x23"
+          },
+          "0xfffffff00a74bf48": {
+            "address": "0xfffffff00a74bf48",
+            "mnemonic": "mov",
+            "op_str": "x2, x21"
+          },
+          "0xfffffff00a74bf4c": {
+            "address": "0xfffffff00a74bf4c",
+            "mnemonic": "mov",
+            "op_str": "x3, x20"
+          }
+        },
+        "verdict": "OPEN_CALLBACK_OBJECT_AND_LENGTH_PROVENANCE"
+      },
+      "build": "24A446",
+      "candidate_count": 0,
+      "claim_boundary": "The receipt proves only exact internal dataflow markers. It does not prove object ownership, object lifetime, a length bound, a kernel disclosure, or arbitrary kernel R/W.",
+      "helpers": [
+        {
+          "function_end": "0xfffffff00a70dc3c",
+          "function_start": "0xfffffff00a70dbb8",
+          "length_upper_bound_proven": false,
+          "markers": {
+            "0xfffffff00a70dbbc": {
+              "address": "0xfffffff00a70dbbc",
+              "mnemonic": "str",
+              "op_str": "xzr, [x1]"
+            },
+            "0xfffffff00a70dbc0": {
+              "address": "0xfffffff00a70dbc0",
+              "mnemonic": "str",
+              "op_str": "xzr, [x2]"
+            },
+            "0xfffffff00a70dbc4": {
+              "address": "0xfffffff00a70dbc4",
+              "mnemonic": "ldr",
+              "op_str": "x16, [x0, #0x538]"
+            },
+            "0xfffffff00a70dc04": {
+              "address": "0xfffffff00a70dc04",
+              "mnemonic": "bl",
+              "op_str": "#0xfffffff00a7ab1dc"
+            },
+            "0xfffffff00a70dc14": {
+              "address": "0xfffffff00a70dc14",
+              "mnemonic": "ldr",
+              "op_str": "x9, [x8, #0x50]"
+            },
+            "0xfffffff00a70dc18": {
+              "address": "0xfffffff00a70dc18",
+              "mnemonic": "str",
+              "op_str": "x9, [x20]"
+            },
+            "0xfffffff00a70dc1c": {
+              "address": "0xfffffff00a70dc1c",
+              "mnemonic": "ldr",
+              "op_str": "x8, [x8, #0x40]"
+            },
+            "0xfffffff00a70dc20": {
+              "address": "0xfffffff00a70dc20",
+              "mnemonic": "str",
+              "op_str": "x8, [x19]"
+            }
+          },
+          "name": "internal-helper-0xa70dbb8",
+          "observed_contract": "returns x0+0x50 as source and x0+0x40 as length-related output",
+          "source_ownership_proven": false,
+          "verdict": "OPEN_HELPER_OBJECT_AND_LENGTH_PROVENANCE"
+        },
+        {
+          "function_end": "0xfffffff00a7a64a8",
+          "function_start": "0xfffffff00a7a62fc",
+          "length_upper_bound_proven": false,
+          "markers": {
+            "0xfffffff00a7a6328": {
+              "address": "0xfffffff00a7a6328",
+              "mnemonic": "str",
+              "op_str": "xzr, [x1]"
+            },
+            "0xfffffff00a7a632c": {
+              "address": "0xfffffff00a7a632c",
+              "mnemonic": "str",
+              "op_str": "xzr, [x2]"
+            },
+            "0xfffffff00a7a6388": {
+              "address": "0xfffffff00a7a6388",
+              "mnemonic": "ldr",
+              "op_str": "x19, [x0, #0xc8]"
+            },
+            "0xfffffff00a7a63e0": {
+              "address": "0xfffffff00a7a63e0",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7a63ec": {
+              "address": "0xfffffff00a7a63ec",
+              "mnemonic": "ldr",
+              "op_str": "w9, [x19, #4]"
+            },
+            "0xfffffff00a7a6400": {
+              "address": "0xfffffff00a7a6400",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7a6418": {
+              "address": "0xfffffff00a7a6418",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7a6434": {
+              "address": "0xfffffff00a7a6434",
+              "mnemonic": "str",
+              "op_str": "x19, [x22]"
+            },
+            "0xfffffff00a7a6438": {
+              "address": "0xfffffff00a7a6438",
+              "mnemonic": "ldr",
+              "op_str": "w8, [x19, #4]"
+            },
+            "0xfffffff00a7a6440": {
+              "address": "0xfffffff00a7a6440",
+              "mnemonic": "str",
+              "op_str": "x8, [x21]"
+            }
+          },
+          "name": "internal-helper-0xa7a62fc",
+          "observed_contract": "returns x19 as source and byte-swapped *(x19+4) as length-related output",
+          "source_ownership_proven": false,
+          "verdict": "OPEN_HELPER_OBJECT_AND_LENGTH_PROVENANCE"
+        }
+      ],
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "row_verdict": "OPEN",
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71"
+    },
+    {
+      "authenticated_callback": {
+        "callback_result_slot": "[sp,#0x50]",
+        "caller_callsite": "0xfffffff00a78f644",
+        "caller_function_end": "0xfffffff00a78fb84",
+        "caller_function_start": "0xfffffff00a78ed88",
+        "caller_side_length_bound": false,
+        "caller_side_null_or_object_bound": false,
+        "length_expression": "byte_swap_32(*(uint32_t *)(callback_object + 4))",
+        "markers": {
+          "0xfffffff00a78f604": {
+            "address": "0xfffffff00a78f604",
+            "mnemonic": "str",
+            "op_str": "xzr, [sp, #0x50]"
+          },
+          "0xfffffff00a78f614": {
+            "address": "0xfffffff00a78f614",
+            "mnemonic": "add",
+            "op_str": "x1, sp, #0x50"
+          },
+          "0xfffffff00a78f620": {
+            "address": "0xfffffff00a78f620",
+            "mnemonic": "blraa",
+            "op_str": "x8, x17"
+          },
+          "0xfffffff00a78f624": {
+            "address": "0xfffffff00a78f624",
+            "mnemonic": "cbz",
+            "op_str": "w0, #0xfffffff00a78fb14"
+          },
+          "0xfffffff00a78f628": {
+            "address": "0xfffffff00a78f628",
+            "mnemonic": "ldr",
+            "op_str": "x23, [sp, #0x50]"
+          },
+          "0xfffffff00a78f62c": {
+            "address": "0xfffffff00a78f62c",
+            "mnemonic": "ldr",
+            "op_str": "w8, [x23, #4]"
+          },
+          "0xfffffff00a78f630": {
+            "address": "0xfffffff00a78f630",
+            "mnemonic": "rev",
+            "op_str": "w24, w8"
+          },
+          "0xfffffff00a78f634": {
+            "address": "0xfffffff00a78f634",
+            "mnemonic": "mov",
+            "op_str": "x0, x23"
+          },
+          "0xfffffff00a78f638": {
+            "address": "0xfffffff00a78f638",
+            "mnemonic": "mov",
+            "op_str": "x1, x24"
+          },
+          "0xfffffff00a78f63c": {
+            "address": "0xfffffff00a78f63c",
+            "mnemonic": "mov",
+            "op_str": "x2, x22"
+          },
+          "0xfffffff00a78f640": {
+            "address": "0xfffffff00a78f640",
+            "mnemonic": "ldr",
+            "op_str": "x3, [sp, #8]"
+          }
+        },
+        "verdict": "OPEN_CALLBACK_OBJECT_AND_LENGTH_PROVENANCE"
+      },
+      "build": "24B156",
+      "candidate_count": 0,
+      "claim_boundary": "The receipt proves only exact internal dataflow markers. It does not prove object ownership, object lifetime, a length bound, a kernel disclosure, or arbitrary kernel R/W.",
+      "helpers": [
+        {
+          "function_end": "0xfffffff00a7e9f74",
+          "function_start": "0xfffffff00a7e9dc8",
+          "length_upper_bound_proven": false,
+          "markers": {
+            "0xfffffff00a7e9df4": {
+              "address": "0xfffffff00a7e9df4",
+              "mnemonic": "str",
+              "op_str": "xzr, [x1]"
+            },
+            "0xfffffff00a7e9df8": {
+              "address": "0xfffffff00a7e9df8",
+              "mnemonic": "str",
+              "op_str": "xzr, [x2]"
+            },
+            "0xfffffff00a7e9e54": {
+              "address": "0xfffffff00a7e9e54",
+              "mnemonic": "ldr",
+              "op_str": "x19, [x0, #0xc8]"
+            },
+            "0xfffffff00a7e9eac": {
+              "address": "0xfffffff00a7e9eac",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7e9eb8": {
+              "address": "0xfffffff00a7e9eb8",
+              "mnemonic": "ldr",
+              "op_str": "w9, [x19, #4]"
+            },
+            "0xfffffff00a7e9ecc": {
+              "address": "0xfffffff00a7e9ecc",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7e9ee4": {
+              "address": "0xfffffff00a7e9ee4",
+              "mnemonic": "blraa",
+              "op_str": "x8, x17"
+            },
+            "0xfffffff00a7e9f00": {
+              "address": "0xfffffff00a7e9f00",
+              "mnemonic": "str",
+              "op_str": "x19, [x22]"
+            },
+            "0xfffffff00a7e9f04": {
+              "address": "0xfffffff00a7e9f04",
+              "mnemonic": "ldr",
+              "op_str": "w8, [x19, #4]"
+            },
+            "0xfffffff00a7e9f0c": {
+              "address": "0xfffffff00a7e9f0c",
+              "mnemonic": "str",
+              "op_str": "x8, [x21]"
+            }
+          },
+          "name": "internal-helper-0xa7e9dc8",
+          "observed_contract": "returns x19 as source and byte-swapped *(x19+4) as length-related output",
+          "source_ownership_proven": false,
+          "verdict": "OPEN_HELPER_OBJECT_AND_LENGTH_PROVENANCE"
+        }
+      ],
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "row_verdict": "OPEN",
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4"
+    }
+  ],
+  "candidates": 0,
+  "device_operation": "none",
+  "mode": "host-only",
+  "row_verdict": "OPEN",
+  "schema_version": "copyout-mixed-contract-recheck-v1",
+  "tool": "/path/to/sptm-lab/kern rw/copyout_mixed_contract_recheck.py"
+}

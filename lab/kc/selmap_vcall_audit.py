@@ -59,7 +59,30 @@ INDIRECT = {"blr", "br", "braa", "blraa", "braaz", "blraaz", "brab", "blrab"}
 COPY_HINTS = ("copyin", "copyout", "memcpy", "memmove", "bcopy", "copy_",
               "ml_", "IODispatchCalloutFromTable")
 
-IDX_STORE_RE = re.compile(r"^\[x\d+, x\d+(, lsl #\d+)?\]")
+IDX_REG_RE = re.compile(r"^[wx]\d+$")
+W_EXTENDS = ("uxtw", "sxtw")
+
+
+def parse_idx_mem(op_str):
+    """Register-index part of a memory operand: (index_reg, extend) or
+    (None, None).
+
+    A w-register index is only a valid address with a widening extend
+    (`uxtw`/`sxtw`); the previous filter required the index register to start
+    with `x`, so every `w`-indexed access (e.g. `strb w6, [x22, w4, uxtw]` or
+    `str w8, [x9, w8, sxtw #2]`) was invisible.
+    """
+    if "[" not in op_str:
+        return None, None
+    inner = op_str[op_str.find("[") + 1:op_str.rfind("]")]
+    parts = [p.strip() for p in inner.split(",")]
+    if len(parts) < 2 or not IDX_REG_RE.match(parts[1]):
+        return None, None
+    ext = parts[2] if len(parts) >= 3 else None
+    if parts[1].startswith("w"):
+        if not ext or ext.split()[0] not in W_EXTENDS:
+            return None, None
+    return parts[1], ext
 
 
 def hx(v):
@@ -114,12 +137,38 @@ class Image:
         self.text = []                          # (lo, hi, fo, kext)
         self.stub = []                          # (lo, hi, kext)
         for fo0, fo1, va, kext, sn in self.regions:
-            if sn.endswith("__text"):
+            # the whole-image region map covers the core kernel too
+            # (com.apple.kernel has its own __text/__hib_text/__bootcode), so
+            # kernelcore code is enterable here, not just kext __text
+            if sn.endswith("__text") or sn in ("__text_exec", "__hib_text",
+                                               "__bootcode"):
                 self.text.append((va, va + (fo1 - fo0), fo0, kext))
             elif sn in ("__auth_stubs", "__stubs"):
                 self.stub.append((va, va + (fo1 - fo0), kext))
         self.text.sort()
         self._starts = {}
+
+    def classify(self, va):
+        """(kind, kext, section) of a VA over the whole-image region map.
+
+        kind is one of: 'text' (enterable code, incl. core kernel),
+        'stub' (__auth_stubs/__stubs), 'data', 'unmapped' (in-image gap) or
+        'out_of_image'.  Every resolved indirect target gets classified so
+        nothing is silently invisible.
+        """
+        for fo0, fo1, v0, kext, sn in self.regions:
+            if v0 <= va < v0 + (fo1 - fo0):
+                if sn.endswith("__text") or sn in ("__text_exec", "__hib_text",
+                                                   "__bootcode"):
+                    kind = "text"
+                elif sn in ("__auth_stubs", "__stubs"):
+                    kind = "stub"
+                else:
+                    kind = "data"
+                return kind, kext, sn
+        if 0 <= va - BASE < len(self.d):
+            return "unmapped", None, None
+        return "out_of_image", None, None
 
     def kext_of(self, va):
         for lo, hi, _fo, kext in self.text:
@@ -128,10 +177,14 @@ class Image:
         return None
 
     def text_range(self, kext):
-        for lo, hi, _fo, k in self.text:
-            if k == kext:
-                return lo, hi
-        return None
+        # merge ALL text regions of the kext (kernelcore has several)
+        lo = hi = None
+        for rlo, rhi, _fo, k in self.text:
+            if k != kext:
+                continue
+            lo = rlo if lo is None else min(lo, rlo)
+            hi = rhi if hi is None else max(hi, rhi)
+        return (lo, hi) if lo is not None else None
 
     def in_text(self, va):
         for lo, hi, _fo, _k in self.text:
@@ -193,6 +246,14 @@ def trace_reg_value(insns, j, reg, md):
     value is the VA of a data slot, 'slot' when the value is a pointer loaded
     from a data slot at that VA (so a subsequent `ldr xR,[xT]` is the real
     dereference).
+
+    The trace is DECISIVE on the first definition it recognises: if the
+    nearest `ldr`/`mov` definition does not itself trace to an address, the
+    result is 'unknown' -- it does NOT keep scanning backwards for an older,
+    unrelated definition of the same register.  Continuing (the old behaviour)
+    latched onto stale scratch uses of the register and produced false
+    "resolutions" into data sections (e.g. kernelcore __const/__common) for
+    every `ldr xR,[xObj,#off] ; blraa xR,xObj` vtable dispatch.
     """
     for k in range(j - 1, max(-1, j - 40), -1):
         ins = insns[k]
@@ -218,30 +279,37 @@ def trace_reg_value(insns, j, reg, md):
                 if sub and sub.get("kind") == "addr":
                     return {"kind": "slot",
                             "va": sub["va"] + (mem.mem.disp & 0xFFFFFFFFFFFFFFFF)}
+                return {"kind": "unknown"}   # nearest def is a load we can't trace
         if ins.mnemonic == "mov" and len(ins.operands) == 2 \
                 and ins.operands[0].type == capstone.arm64.ARM64_OP_REG \
                 and ins.operands[0].reg == reg:
             src = ins.operands[1]
             if src.type == capstone.arm64.ARM64_OP_REG:
-                return trace_reg_value(insns, k, src.reg, md)
+                sub = trace_reg_value(insns, k, src.reg, md)
+                return sub if sub else {"kind": "unknown"}
+            return {"kind": "unknown"}
     return {"kind": "unknown"}
 
 
 def resolve_indirect(im, insns, j, ins, md):
     """Resolve an indirect dispatch at index `j`.  Returns (target_va or None,
-    how)."""
+    how).  A decoded target outside the image is reported unresolved."""
     op = ins.operands[0]
     if op.type != capstone.arm64.ARM64_OP_REG:
         return None, "no-reg"
     reg = op.reg
     tv = trace_reg_value(insns, j, reg, md)
+
+    def accept(tgt, how):
+        if tgt is None or not (BASE <= tgt < BASE + len(im.d)):
+            return None, "unresolved"
+        return tgt, how
+
     if tv.get("kind") == "addr":
         # edgeless: plain `br xN` to a computed address we could not ld from
-        tgt = decode_fixup(im, tv["va"])
-        return tgt, f"addr-slot {hx(tv['va'])}"
+        return accept(decode_fixup(im, tv["va"]), f"addr-slot {hx(tv['va'])}")
     if tv.get("kind") == "slot":
-        tgt = decode_fixup(im, tv["va"])
-        return tgt, f"ldr-slot {hx(tv['va'])}"
+        return accept(decode_fixup(im, tv["va"]), f"ldr-slot {hx(tv['va'])}")
     return None, "unresolved"
 
 
@@ -307,6 +375,8 @@ def main():
     seen = set(all_roots)
     frontier = list(all_roots)
     indirect_sites = []      # (at, fn, ins, target, how)
+    resolved_unentered = []  # resolved targets that were not entered, classified
+    core_entries = 0         # indirect entries whose target is core-kernel code
     out_calls = {}           # fn -> [(at, target_va)]
     parent = {}              # child_va -> (from_fn_va, at_va, kind)
     for r in all_roots:
@@ -336,11 +406,30 @@ def main():
                 elif m in INDIRECT:
                     tgt, how = resolve_indirect(im, insns_of(kext, fn), j, ins, md)
                     indirect_sites.append((ins.address, fn, m, ins.op_str, tgt, how))
-                    if tgt is not None and im.in_text(tgt) \
-                            and im.is_func_start(tgt) and tgt not in seen:
-                        seen.add(tgt)
-                        parent[tgt] = (fn, ins.address, f"{m}:{how}")
-                        nxt.append(tgt)
+                    if tgt is None:
+                        continue
+                    # entry decision + classification over the whole-image
+                    # region map (kext __text AND core-kernel __text)
+                    kind, tkext, tsec = im.classify(tgt)
+                    if kind == "text" and im.is_func_start(tgt):
+                        if tgt not in seen:
+                            seen.add(tgt)
+                            parent[tgt] = (fn, ins.address, f"{m}:{how}")
+                            nxt.append(tgt)
+                            if tkext == "com.apple.kernel":
+                                core_entries += 1
+                    else:
+                        # resolved but not enterable: keep it classified so
+                        # nothing behind the edge is invisible
+                        cls = "text_nonstart" if kind == "text" else {
+                            "data": "data_section", "stub": "stub_section",
+                            "unmapped": "unmapped_region",
+                            "out_of_image": "out_of_image"}.get(kind, kind)
+                        resolved_unentered.append({
+                            "at": hx(ins.address), "from": hx(fn),
+                            "mnem": m, "op": ins.op_str, "target": hx(tgt),
+                            "how": how, "class": cls,
+                            "target_kext": tkext, "target_section": tsec})
         frontier = nxt
 
     # root handler -> (map id, selector index, kext)
@@ -371,9 +460,8 @@ def main():
         for ins in insns_of(kext, fn):
             if ins.mnemonic in STORES:
                 all_stores.add(ins.address)
-                inner = ins.op_str[ins.op_str.find("[") + 1:ins.op_str.rfind("]")]
-                parts = [p.strip() for p in inner.split(",")]
-                if len(parts) >= 2 and parts[1].startswith("x"):
+                ix, iext = parse_idx_mem(ins.op_str)
+                if ix is not None:
                     ch = path_of(fn)
                     root = ch[-1] if ch else None
                     rid = root_id.get(root)
@@ -381,6 +469,7 @@ def main():
                         "addr": hx(ins.address), "fn": hx(fn),
                         "fn_name": syms.get(fn, ""), "kext": kext,
                         "mnem": ins.mnemonic, "op": ins.op_str,
+                        "index": ix, "idx_extend": iext,
                         "root": hx(root) if root else None,
                         "root_name": syms.get(root, "") if root else "",
                         "selector": (f"{rid[0]} sel {rid[1]}" if rid else None),
@@ -416,6 +505,8 @@ def main():
                          for h in COPY_HINTS)]
     resolved_indirect = [s for s in indirect_sites if s[4] is not None]
     unresolved_indirect = [s for s in indirect_sites if s[4] is None]
+    from collections import Counter as _C
+    unentered_classes = dict(_C(r["class"] for r in resolved_unentered))
 
     # ---- report -----------------------------------------------------------
     print(f"kernel            : {a.kernel}")
@@ -426,6 +517,9 @@ def main():
     print(f"register-indexed  : {len(idx_stores)}")
     print(f"indirect sites    : {len(indirect_sites)}  "
           f"resolved {len(resolved_indirect)} / unresolved {len(unresolved_indirect)}")
+    print(f"kernelcore entries: {core_entries}")
+    print(f"resolved, unentered (classified): {len(resolved_unentered)} "
+          f"{unentered_classes if unentered_classes else ''}")
     print(f"out-of-closure calls: {len(out_calls)} sites, {len(imported)} targets")
     print(f"copy-shaped imports : {len(copy_sites)}")
     print()
@@ -456,6 +550,9 @@ def main():
             "indirect_sites": len(indirect_sites),
             "indirect_resolved": len(resolved_indirect),
             "indirect_unresolved": len(unresolved_indirect),
+            "kernelcore_entries": core_entries,
+            "resolved_unentered_classified": resolved_unentered,
+            "resolved_unentered_classes": unentered_classes,
             "imports": imported,
             "copy_sites": copy_sites,
         }, open(a.json, "w"), indent=1)

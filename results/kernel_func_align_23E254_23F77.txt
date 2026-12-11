@@ -1,0 +1,1126 @@
+pairs passing filter: 233
+
+insert       -> B 0xfffffff00abd42e8   0->351 insns   bound_gain 68
+   added: mov+79 add+36 ldr+33 bl+31 cbz+24 str+17 cmp+16 adrp+15
+   | %s%c%c%s
+   | com.apple.private.read-environment-variables
+   | executable_path=
+   | copyio.h
+   | __copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d
+
+insert       -> B 0xfffffff00ac9beac   0->309 insns   bound_gain 40
+   added: mov+49 ldr+36 add+29 bl+23 adrp+21 stp+15 ldp+14 b+14
+   | !(skr->skr_mode & SKR_MODE_GUARD)
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_reg
+   | skmem_region_free
+   | SK[%u]: %-30s skr %p sg %p 
+   | SK[%u]: %-30s   [%u] [%p-%p) 
+   | SK[%u]: %-30s sg %p waking up %u waiters 
+
+replace A 0xfffffff00aa14310 -> B 0xfffffff00aa1dc48   781->926 insns   bound_gain 35
+   added: add+31 cmp+16 adrp+15 str+13 mov+12 bl+12 and+10 b.hs+7
+   | cfil_sock_udp_handle_data
+   | %s:%d CFIL: UDP failed to get control unit 
+   | %s:%d CFIL: UDP no active filter 
+   | %s:%d CFIL: <so %llx> NULL soflow_hash_entry 
+   | %s:%d CFIL: <so %llx> NULL soflow_hash_entry db 
+   | %s:%d CFIL: UDP user space only 
+
+insert       -> B 0xfffffff00a83b0b4   0->203 insns   bound_gain 32
+   added: mov+45 ldr+24 adrp+20 bl+16 cmp+16 b+12 add+10 b.ne+8
+
+insert       -> B 0xfffffff00aab0978   0->126 insns   bound_gain 30
+   added: mov+22 ldr+21 add+10 cmp+9 cbz+9 stp+7 ldp+6 adrp+5
+
+replace A 0xfffffff00a7a95cc -> B 0xfffffff00a7b1fcc   35->111 insns   bound_gain 27
+   added: add+10 mov+8 cbz+7 and+6 ldr+6 cmp+6 tbnz+4 orr+3
+
+replace A 0xfffffff00a7add94 -> B 0xfffffff00a7b6998   172->233 insns   bound_gain 25
+   added: cmp+9 add+7 ldr+7 tbnz+7 tbz+5 sub+4 b+4 lsr+3
+
+insert       -> B 0xfffffff00aab0b70   0->154 insns   bound_gain 25
+   added: add+27 adrp+27 mov+20 ldr+17 cbz+12 bl+9 stp+8 b+8
+   | (%u): Group for control unit %u is NULL, flow divert cannot be used for this socket 
+   | (%u): No active groups, flow divert cannot be used for this socket 
+   | (%u): Cannot lookup group with invalid control unit (%u) 
+   | (%u): Group for control unit %u not found, flow divert cannot be used for this socket 
+   | (%u): No active non-in-process groups, flow divert cannot be used for this socket 
+   | (%u): No active in-process groups, flow divert cannot be used for this socket 
+
+insert       -> B 0xfffffff00a7254c8   0->169 insns   bound_gain 22
+   added: ldr+36 add+25 stp+17 str+14 mov+12 adrp+8 cbz+7 ldp+7
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+insert       -> B 0xfffffff00a6f75b4   0->108 insns   bound_gain 21
+   added: add+17 stp+9 mov+9 ldp+8 ldr+7 cmp+5 ldur+5 b.eq+4
+   | recount.c
+   | recount: invalid topography %d @%s:%d
+
+replace A 0xfffffff00a7adbb8 -> B 0xfffffff00a7b66e8   119->172 insns   bound_gain 20
+   added: cmp+8 add+7 ldr+7 tbnz+6 lsr+3 csel+3 adrp+3 tbz+3
+
+replace A 0xfffffff00aa9e3e4 -> B 0xfffffff00aaa8038   16->74 insns   bound_gain 20
+   added: ldr+12 mov+10 cbnz+7 cmp+5 b.eq+4 and+3 add+2 str+2
+   | udp_proto_process_lpw_packet
+
+replace A 0xfffffff00ab44818 -> B 0xfffffff00ab4e874   16->74 insns   bound_gain 20
+   added: ldr+12 mov+10 cbnz+7 cmp+5 b.eq+4 and+3 add+2 str+2
+   | udp6_proto_process_lpw_packet
+
+insert       -> B 0xfffffff00abb96d0   0->64 insns   bound_gain 20
+   added: cmp+9 mov+8 ldr+6 adrp+3 add+3 ldp+3 and+3 b.ne+3
+
+replace A 0xfffffff00ac58d20 -> B 0xfffffff00ac6334c   298->325 insns   bound_gain 20
+   added: tbnz+9 cmp+4 add+3 b.eq+3 tbz+3 csinc+2 adrp+1 ldr+1
+   | copyio.h
+   | __copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+   | sys_recount.c
+
+insert       -> B 0xfffffff00a79d348   0->81 insns   bound_gain 18
+   added: mov+15 ldr+10 add+6 cmp+6 adrp+5 b+5 stp+4 bl+4
+
+insert       -> B 0xfffffff00abb8504   0->59 insns   bound_gain 18
+   added: mov+8 add+6 cmp+6 ldr+4 adrp+3 ldp+3 and+3 b.ne+3
+
+replace A 0xfffffff00ac591c8 -> B 0xfffffff00ac63860   115->145 insns   bound_gain 18
+   added: mov+6 cmp+6 b+5 add+4 adrp+4 b.hs+4 fmov+4 tbz+3
+   | copyio.h
+   | __copyout_chk object size check failed: uaddr %p, kaddr %p, (%zu < %zu) @%s:%d
+
+insert       -> B 0xfffffff00ac9bcd0   0->119 insns   bound_gain 17
+   added: ldr+20 mov+14 str+13 stp+11 add+11 bl+7 adrp+7 cmp+4
+   | sg->sg_md == md
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_reg
+   | skmem_region.c
+   | Fail to unwire md %p, err %d @%s:%d
+   | Fail to discard md %p, err %d @%s:%d
+
+replace A 0xfffffff00a6caff4 -> B 0xfffffff00a6d3604   150->228 insns   bound_gain 16
+   added: ldr+9 stp+8 add+7 adrp+7 bl+7 b+6 cbz+5 mov+4
+
+insert       -> B 0xfffffff00a81ade0   0->85 insns   bound_gain 16
+   added: add+12 ldr+12 mov+9 adrp+8 cmp+6 stp+5 ldp+4 b+4
+
+replace A 0xfffffff00a8222a8 -> B 0xfffffff00a82b150   95->207 insns   bound_gain 16
+   added: add+15 mov+12 ldr+11 ldp+8 str+7 bl+7 stp+6 adrp+6
+   | pmap.c
+   | phys_attribute_clear(%#010x,%#010x,%#010x,%p,%p): invalid options @%s:%d
+   | phys_attribute_clear(%#010x,%#010x,%#010x,%p,%p): should not clear 'modified' without flushing TLBs @%s:%d
+
+insert       -> B 0xfffffff00a6f88c4   0->154 insns   bound_gain 15
+   added: add+32 mov+23 ldp+23 stp+16 ldr+12 adrp+8 bl+6 cmp+4
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+insert       -> B 0xfffffff00a6f7da8   0->85 insns   bound_gain 14
+   added: add+12 stp+8 mov+8 ldp+8 ldr+6 ldur+5 b+3 b.eq+3
+
+replace A 0xfffffff00aaa751c -> B 0xfffffff00aab1398   119->157 insns   bound_gain 14
+   added: adrp+7 ldr+7 add+5 cbz+4 cmp+4 bl+2 sub+1 lsr+1
+   | (%u): HMAC in token does not match computed HMAC 
+   | (%u): Failed to lookup group for control unit %u 
+
+replace A 0xfffffff00aaa8568 -> B 0xfffffff00aab247c   203->241 insns   bound_gain 14
+   added: adrp+7 ldr+7 add+5 cbz+4 cmp+4 sub+1 bl+1 lsr+1
+   | (%u): trying ctl_enqueuembuf again 
+   | (%u): flow_divert_kctl_rcvd: ctl_enqueuembuf returned an error: %d 
+
+replace A 0xfffffff00aaa8894 -> B 0xfffffff00aab2840   339->384 insns   bound_gain 14
+   added: adrp+7 ldr+7 add+5 mov+5 cbz+4 cmp+4 bl+2 sub+1
+   | (%u): got a bad packet, length (%lu) < sizeof hdr (%lu) 
+   | (%u): mbuf_copydata failed for the header: %d 
+   | unknown
+   | (%u): flow_divert_input(): Got a %s (%d) message from group %d for a conn_id: %u 
+   | (%u): got a %s message from group %d for an unknown pcb: %u 
+   | (%u): got an unknown message type: %d 
+
+insert       -> B 0xfffffff00aeb83d0   0->96 insns   bound_gain 14
+   added: mov+18 ldr+15 add+10 ldp+10 adrp+7 bl+6 cbz+6 stp+5
+
+insert       -> B 0xfffffff00a6f8734   0->100 insns   bound_gain 13
+   added: add+18 stp+10 ldp+10 ldr+9 mov+8 str+5 ldur+5 b+4
+
+insert       -> B 0xfffffff00a6f8b2c   0->142 insns   bound_gain 13
+   added: add+38 ldr+24 str+20 ldur+14 ldp+8 cbnz+6 b+5 ldrb+5
+
+replace A 0xfffffff00aa0c110 -> B 0xfffffff00aa15814   182->204 insns   bound_gain 12
+   added: b.ne+8 b+7 add+5 bl+4 cbz+3 mov+3 ldaddl+2 ldapr+2
+   | CFIL: UDP PER-FLOW WAIT FOR FLOW TO FINISH
+   | cfil_filters_udp_attached_per_flow
+   | CFIL: UDP PER-FLOW WAIT FOR FLOW DONE
+   | CFIL: UDP PER-FLOW WAIT FOR FLOW TIMED OUT, FORCE DETACH
+
+insert       -> B 0xfffffff00a83b3e0   0->87 insns   bound_gain 11
+   added: mov+13 add+11 adrp+9 ldr+7 str+7 bl+5 stp+4 ldp+4
+
+replace A 0xfffffff00aa12350 -> B 0xfffffff00aa1bb68   144->192 insns   bound_gain 11
+   added: mov+8 add+7 cmp+5 stp+4 adrp+4 b.hs+3 bl+2 str+2
+   | cfil_sock_udp_unlink_flow
+   | %s:%d CFIL <%s>: <so %llx> - use count %d 
+   | so->so_usecount > 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/content_filter.c
+   | lock_rw_old.c
+   | lck_rw_unlock_exclusive(): lock %p held in mode: %d @%s:%d
+
+replace A 0xfffffff00a78192c -> B 0xfffffff00a78a308   3738->3753 insns   bound_gain 10
+   added: ldur+55 stur+13 add+10 adrp+5 ldp+5 sub+4 bl+4 ldrb+3
+   | vm_fault.c
+   | Write fault on compressor map, va: %p type: %u bounds: %p->%p @%s:%d
+   | vm_object_internal.h
+   | vm_object_paging_begin(%p): overflow  @%s:%d
+   | vm_object_paging_end(%p): underflow  @%s:%d
+   | vm_fault_internal
+
+insert       -> B 0xfffffff00a81ad24   0->47 insns   bound_gain 10
+   added: ldr+9 mov+6 add+5 cmp+4 stp+3 adrp+3 cbz+2 b.ne+2
+
+replace A 0xfffffff00a89148c -> B 0xfffffff00a89ab30   1542->1546 insns   bound_gain 10
+   added: ldp+5 tbnz+4 cmp+3 cset+3 ldur+3 stp+2 str+1 orr+1
+   | vnode
+   | %s: table is full 
+   | %d desired, %ld numvnodes, %ld free, %ld dead, %ld async, %d rage 
+   | vfs_subr.c
+   | new_vnode: vp (%p) on RAGE list not marked VLIST_RAGE @%s:%d
+   | vnode_hold
+
+replace A 0xfffffff00a6ec75c -> B 0xfffffff00a6f4ed4   138->173 insns   bound_gain 9
+   added: str+5 mov+4 ldr+4 cmp+3 add+2 b.eq+2 strb+2 sub+1
+   | processor.c
+   | Unexpected cluster type %d @%s:%d
+
+insert       -> B 0xfffffff00a6f836c   0->93 insns   bound_gain 9
+   added: add+30 mov+15 ldr+14 ldur+7 mrs+3 cmp+3 b.ne+3 adrp+2
+
+insert       -> B 0xfffffff00a6f84e0   0->93 insns   bound_gain 9
+   added: add+29 mov+16 ldr+14 ldur+7 mrs+3 cmp+3 b.ne+3 adrp+2
+
+replace A 0xfffffff00aa0ad94 -> B 0xfffffff00aa144bc   264->255 insns   bound_gain 9
+   added: ldr+7 cbnz+7 stp+2 cbz+2
+   | cfil_info_stats_toggle
+   | %s:%d CFIL: VERDICT RECEIVED - STATS FLOW DELETED: <so %llx sockID %llu <%llx>> stats frequency reset 
+   | %s:%d CFIL: VERDICT RECEIVED - STATS FLOW INSERTED: <so %llx sockID %llu <%llx>> stats frequency %d msecs 
+
+insert       -> B 0xfffffff00a6f7764   0->71 insns   bound_gain 8
+   added: add+18 str+11 ldr+9 ldp+6 adrp+4 ldur+4 stp+2 cmp+2
+   | recount.c
+   | recount: invalid topography %d @%s:%d
+
+replace A 0xfffffff00a78e658 -> B 0xfffffff00a797024   390->434 insns   bound_gain 8
+   added: mov+9 str+6 ldr+6 add+3 b+3 tst+3 cbz+3 and+2
+
+replace A 0xfffffff00aa0faa4 -> B 0xfffffff00aa19200   27->59 insns   bound_gain 8
+   added: mov+7 add+5 ldr+3 cmp+3 bl+3 cbz+2 pacibsp+1 stp+1
+
+replace A 0xfffffff00aa10230 -> B 0xfffffff00aa19a0c   160->183 insns   bound_gain 8
+   added: add+5 mov+4 cmp+3 bl+3 cbz+2 ldr+1 cas+1 b.ne+1
+   | CFIL: UDP PER-FLOW NOTIFY_SHUTDOWN
+
+replace A 0xfffffff00aa16910 -> B 0xfffffff00aa204ac   72->106 insns   bound_gain 8
+   added: mov+13 add+5 cmp+3 bl+3 cbz+2 ldr+1 cas+1 b.ne+1
+   | CFIL: UDP PER-FLOW IS_CLOSED
+
+replace A 0xfffffff00aa1740c -> B 0xfffffff00aa21030   97->120 insns   bound_gain 8
+   added: add+5 mov+4 cmp+3 bl+3 cbz+2 ldr+1 cas+1 b.ne+1
+   | cfil_sock_udp_buf_update_per_flow
+   | %s:%d so %llx outgoing %d 
+
+insert       -> B 0xfffffff00abd4864   0->55 insns   bound_gain 8
+   added: ldr+11 add+5 bl+4 stp+3 str+3 ldrh+3 cbz+3 ldp+3
+
+insert       -> B 0xfffffff00a6f8058   0->45 insns   bound_gain 7
+   added: add+11 mov+9 ldr+5 cmp+2 ret+2 ldur+2 subs+2 b.ne+2
+
+insert       -> B 0xfffffff00a6f810c   0->76 insns   bound_gain 7
+   added: add+25 mov+15 ldr+10 ldur+7 cmp+2 ret+2 subs+2 b.ne+2
+
+insert       -> B 0xfffffff00a6f823c   0->76 insns   bound_gain 7
+   added: add+26 mov+14 ldr+10 ldur+7 cmp+2 ret+2 subs+2 b.ne+2
+
+insert       -> B 0xfffffff00a6f8e18   0->76 insns   bound_gain 7
+   added: add+25 mov+15 ldr+10 ldur+7 cmp+2 ret+2 subs+2 b.ne+2
+
+insert       -> B 0xfffffff00a83b53c   0->73 insns   bound_gain 7
+   added: add+12 adrp+10 mov+8 ldr+5 str+5 bl+5 stp+4 cmp+3
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+insert       -> B 0xfffffff00a664f98   0->151 insns   bound_gain 6
+   added: mov+37 stp+33 ldp+31 str+11 ldr+10 mrs+8 msr+7 sub+3
+
+replace A 0xfffffff00a6685e4 -> B 0xfffffff00a6708a8   1407->1403 insns   bound_gain 6
+   added: adrp+11 add+7 stp+6 cbz+5 str+3 movk+2 bl+2 autda+2
+
+replace A 0xfffffff00a67503c -> B 0xfffffff00a67d37c   106->109 insns   bound_gain 6
+   added: ldr+4 cbz+4 add+2 movk+2 autda+2 cmp+1 b.eq+1
+   | locks_arm.c
+   | panic: spinlock acquired check done outside of kernel debugger @%s:%d
+
+replace A 0xfffffff00a72331c -> B 0xfffffff00a72bf88   400->421 insns   bound_gain 6
+   added: cbz+6 ldr+5 add+3 movk+3 autda+3 b+2 mov+1 str+1
+
+insert       -> B 0xfffffff00a7e1810   0->46 insns   bound_gain 6
+   added: ldr+7 mov+4 lsr+4 str+4 add+3 cmp+3 csel+3 adrp+2
+
+replace A 0xfffffff00a81bb20 -> B 0xfffffff00a82497c   1230->1244 insns   bound_gain 6
+   added: stp+2 adrp+2 b+2 stur+1 subs+1 b.hs+1 cmp+1 and+1
+   | pmap_data.h
+   | pa_get_ptd
+   | %s: invalid PV head 0x%llx for PA 0x%llx @%s:%d
+   | pmap.c
+   | pmap_page_protect_options_with_flush_range
+   | %s: bad PVE pte_p=%p pmap=%p prot=%d options=%u, pvh=%p, pveh_p=%p, pve_p=%p, pte=0x%llx, va=0x%llx ppnum: 0x%x @%s:%d
+
+replace A 0xfffffff00a8addb0 -> B 0xfffffff00a8b7484   1255->1231 insns   bound_gain 6
+   added: stp+3 tbnz+2 b.ne+1 cbnz+1 cmp+1 tbz+1 cset+1
+   | vfs_syscalls.c
+   | EKEEPLOOKING without NAMEI_CONTLOOKUP on either ndp? @%s:%d
+
+replace A 0xfffffff00aa12e38 -> B 0xfffffff00aa1c728   143->161 insns   bound_gain 6
+   added: add+4 cmp+3 mov+2 adrp+2 bl+1 ldrsw+1 b.lo+1 str+1
+   | cfil_info_buffer_threshold_exceeded
+   | %s:%d CFIL: queue threshold exceeded:mbuf max < count: %d bytes: %d > tail drop count < OUT: %d IN: %d >  
+   | CFIL: queue threshold exceeded
+   | CFIL: UDP PER-FLOW GC NEEDED
+   | lock_rw_old.c
+   | lck_rw_unlock_shared(): lock %p held in mode: %d @%s:%d
+
+replace A 0xfffffff00ab9cdb4 -> B 0xfffffff00aba6f58   515->533 insns   bound_gain 6
+   added: ldr+3 b+2 str+2 and+2 add+1 cbz+1 adrp+1 cmp+1
+   | com.apple.developer.memory.ios13extended_footprint
+   | com.apple.developer.kernel.increased-debugging-memory-limit
+   | com.apple.developer.kernel.increased-memory-limit
+   | com.apple.private.internal-jetsam-range
+   | task.c
+   | Task bank init called with non null bank context for task: %p and bank_context: %p @%s:%d
+
+replace A 0xfffffff00ac33994 -> B 0xfffffff00ac3df60   71->85 insns   bound_gain 6
+   added: cmp+3 b.hi+3 sub+2 stp+1 add+1 mov+1 str+1 bl+1
+   | IS_P2ALIGNED(cp, sizeof(u_int32_t))
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/kern/uipc_socket2.c
+
+replace A 0xfffffff00a6a183c -> B 0xfffffff00a6a9c74   1098->1110 insns   bound_gain 5
+   added: ldr+6 cbz+5 add+3 ldp+3 movk+3 autda+3 stp+1
+   | com.apple.private.exclaves.indicator_min_on_time
+   | com.apple.private.exclaves.kernel-domain
+   | com.apple.private.exclaves.boot
+   | com.apple.darwin
+   | com.apple.kernel
+
+replace A 0xfffffff00a6ef604 -> B 0xfffffff00a6f79d8   98->83 insns   bound_gain 5
+   added: b.eq+3 eor+2 tst+2 movk+2 adrp+1 lsl+1 mul+1
+
+insert       -> B 0xfffffff00a6f8654   0->56 insns   bound_gain 5
+   added: add+13 ldp+10 stp+7 bl+5 mov+4 ldr+4 tst+2 pacibsp+1
+
+replace A 0xfffffff00a822424 -> B 0xfffffff00a82b48c   1083->1097 insns   bound_gain 5
+   added: mov+25 ldr+3 stur+3 tbz+2 b.ne+2 lsl+1 cmp+1 ldur+1
+   | pmap.c
+   | compressed PTE %p 0x%llx has extra bits 0x%llx: corrupted? @%s:%d
+   | pmap_data.h
+   | pa_get_ptd
+   | %s: invalid PV head 0x%llx for PA 0x%llx @%s:%d
+   | arm_force_fast_fault_with_flush_range
+
+replace A 0xfffffff00aa4f5ec -> B 0xfffffff00aa59228   264->265 insns   bound_gain 5
+   added: ldr+2 b.le+2 cmp+1 b.hi+1 tbnz+1 umaddl+1
+   | node >= 0 && heap->size > node
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet/ip_dummynet.c
+   | heap->offset + sizeof(int) <= ent->obj_size
+   | heap->offset + sizeof(int) <= obj_size
+   | dummynet: dn_heap_get_node_offset from middle not supported on this heap!!!
+   | ip_dummynet.c
+
+insert       -> B 0xfffffff00aa5de80   0->40 insns   bound_gain 5
+   added: mov+9 add+4 adrp+3 cmp+3 csel+3 str+3 stp+2 b+2
+
+replace A 0xfffffff00ab94678 -> B 0xfffffff00ab9e7a4   1036->1067 insns   bound_gain 5
+   added: mov+7 add+5 adrp+3 ldr+3 cbz+3 bl+3 movk+2 b.eq+1
+   | com.apple.pac.shared_region_id
+   | com.apple.private.no-read-procargs
+   | executable_path=
+   | Camera
+   | mediaserverd
+   | cameracaptured
+
+insert       -> B 0xfffffff00ae716c0   0->43 insns   bound_gain 5
+   added: mov+10 ldr+6 movk+5 ldp+4 stp+2 add+2 cbz+2 autda+2
+
+replace A 0xfffffff00a683a10 -> B 0xfffffff00a68bd9c   186->202 insns   bound_gain 4
+   added: cbz+4 bl+3 ldr+2 mov+2 b+2 add+1 movk+1 autda+1
+
+replace A 0xfffffff00a6a2a30 -> B 0xfffffff00a6aae98   90->93 insns   bound_gain 4
+   added: ldr+2 cbz+2 tbnz+2 add+1 movk+1 autda+1 cset+1 b+1
+   | com.apple.private.exclaves.kernel-domain
+   | com.apple.private.exclaves.indicator_min_on_time
+   | com.apple.private.exclaves.conclave-spawn
+   | com.apple.private.exclaves.boot
+   | exclaves.c
+   | bad exclaves privilege (%u) @%s:%d
+
+insert       -> B 0xfffffff00a6f7c1c   0->99 insns   bound_gain 4
+   added: add+24 ldr+22 str+10 ldp+6 stur+5 mrs+4 ldur+4 subs+3
+
+insert       -> B 0xfffffff00a6f7efc   0->87 insns   bound_gain 4
+   added: add+23 str+20 ldr+17 ldp+9 ldur+8 b+2 bti+1 adrp+1
+
+insert       -> B 0xfffffff00a6f8f48   0->31 insns   bound_gain 4
+   added: mov+9 stp+3 add+3 bl+3 ldp+3 pacibsp+1 adrp+1 ldr+1
+
+replace A 0xfffffff00a71afb0 -> B 0xfffffff00a723d10   1448->1442 insns   bound_gain 4
+   added: cbz+4 mov+4 udiv+4 b+2 msub+2 adrp+1 movk+1 autda+1
+   | %s[%d] task_info: possibly invalid task_info_count %d > TASK_VM_INFO_COUNT=%d on platform %d sdk %d.%d.%d - please use TASK_VM_INF
+
+replace A 0xfffffff00a7212e4 -> B 0xfffffff00a729e94   90->102 insns   bound_gain 4
+   added: ldr+4 cbz+4 add+2 b+2 movk+2 autda+2
+
+replace A 0xfffffff00a721764 -> B 0xfffffff00a72a344   44->58 insns   bound_gain 4
+   added: cbz+4 ldr+4 add+2 movk+2 autda+2 b+2
+
+replace A 0xfffffff00a75e7d4 -> B 0xfffffff00a7671f0   366->371 insns   bound_gain 4
+   added: ldp+4 mov+3 cbz+2 cbnz+2 stp+1 add+1 movk+1 autda+1
+   | corpse for pid %d disabled via SPI 
+   | Failed to generate corpse for %s[%d]: 			task_create_internal returned %#x 
+   | Failed to generate corpse: proc_find returned 			NULL for task pid %d 
+   | Failed to generate corpse for %s[%d]: 			task_duplicate_map_and_threads returned %#x 
+   | Failed to generate corpse for %s[%d]: 			task_collect_crash_info returned %#x 
+   | Failed to generate corpse for %s[%d]: 			task_start_halt returned %#x 
+
+replace A 0xfffffff00a7d215c -> B 0xfffffff00a7dae78   324->340 insns   bound_gain 4
+   added: ldr+8 add+4 cbz+4 movk+4 autda+4
+   | vm_reclaim: failed to initialize deferred reclamation buffer - vm_reclaim is disabled 
+   | vm_reclaim: denying request to allocate ringbuffer of size %llu KiB (max %llu KiB) 
+   | vm_reclaim: %s [%d] failed to allocate VA for reclaim buffer (%d) 
+   | vm_reclaim: tried to overwrite existing reclaim buffer for %s [%d]
+   | vm_reclaim: indices were not zero-initialized 
+   | vm_reclaim: failed to initialize buffer on dying task %s [%d]
+
+replace A 0xfffffff00a7d7c10 -> B 0xfffffff00a7e0980   264->210 insns   bound_gain 4
+   added: ldp+5 b.eq+2 bl+2 ldrb+1 tbnz+1 autibsp+1 b.ge+1
+   | vm_resident.c
+   | vm_page_check_pageable_safe: trying to add pagefrom a kernel object to pageable queue @%s:%d
+   | vm_page_check_pageable_safe: trying to add pagefrom compressor object (%p) to pageable queue @%s:%d
+
+insert       -> B 0xfffffff00a8cb284   0->48 insns   bound_gain 4
+   added: mov+11 ldp+6 add+4 ldr+4 stp+3 cmp+2 b.ne+2 movk+2
+
+replace A 0xfffffff00aaeae54 -> B 0xfffffff00aaf4df8   496->518 insns   bound_gain 4
+   added: mov+5 ldr+4 add+2 cmp+2 bl+2 b.eq+1 adrp+1 b+1
+   | ICMP6 redirect sent from %s rejected; hlim=%d (must be 255) 
+   | ICMP6 redirect sent from %s rejected; must be from linklocal 
+   | ICMP6 redirect rejected; neither router case nor onlink case: %s 
+   | ICMP6 redirect rejected; no route with inet6 gateway found for redirect dst: %s 
+   | ICMP6 redirect rejected; no route found for redirect dst: %s 
+   | ICMP6 redirect rejected; not equal to gw-for-src=%s (must be same): %s 
+
+replace A 0xfffffff00abda4f8 -> B 0xfffffff00abe4a8c   77->87 insns   bound_gain 4
+   added: ldr+4 cbz+4 autda+2 b+2 sub+1 add+1 movk+1
+   | memorystatus disallowed vm_map_fork %lld  %lld 
+   | memorystatus_allowed_vm_map_fork: corpse for pid %d blocked by jetsam). 
+
+replace A 0xfffffff00ac2a7d4 -> B 0xfffffff00ac34d8c   1170->1175 insns   bound_gain 4
+   added: cmp+2 ldr+1 b.eq+1 b.ne+1
+
+replace A 0xfffffff00ac33ab0 -> B 0xfffffff00ac3e0b4   80->90 insns   bound_gain 4
+   added: stp+2 cmp+2 b.hi+2 ldp+2 bl+1 sub+1
+   | IS_P2ALIGNED(cp, sizeof(u_int32_t))
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/kern/uipc_socket2.c
+
+replace A 0xfffffff00aed0ce4 -> B 0xfffffff00aedb4fc   102->135 insns   bound_gain 4
+   added: add+4 adrp+4 mov+4 stp+2 ldr+2 b.ne+2 b+2 lsl+2
+   | recount.c
+   | recount: cannot map cluster type %d to CPU kind @%s:%d
+   | recount: invalid topography %d @%s:%d
+
+replace A 0xfffffff00a65c134 -> B 0xfffffff00a664134   34->48 insns   bound_gain 3
+   added: mrs+2 stp+1 b+1 ldp+1 sub+1 eor+1 tst+1 b.eq+1
+
+replace A 0xfffffff00a65c1bc -> B 0xfffffff00a6641f4   34->48 insns   bound_gain 3
+   added: mrs+2 stp+1 b+1 ldp+1 sub+1 eor+1 tst+1 b.eq+1
+
+replace A 0xfffffff00a671e60 -> B 0xfffffff00a67a158   103->111 insns   bound_gain 3
+   added: ldr+3 cbz+2 add+1 cbnz+1 movk+1 autda+1
+   | Importance for 
+   | pid %d
+   | linked
+   |  (%d of %d boosts) %s from 
+   | donated
+
+replace A 0xfffffff00a681370 -> B 0xfffffff00a6896f0   313->329 insns   bound_gain 3
+   added: mov+3 b+3 cbz+3 ldp+3 ldr+2 stp+1 add+1 bl+1
+
+replace A 0xfffffff00a729c04 -> B 0xfffffff00a732608   153->189 insns   bound_gain 3
+   added: mov+6 add+5 ldp+5 stp+4 adrp+4 bl+4 ldrb+2 str+1
+   | ERROR: [%s:%d] EXC_GUARD AST: type=0x%x flavor=0x%x target=0x%x code=0x%llx subcode=0x%llx 
+   | thread.c
+   | guard_exc_info %llx %llx @%s:%d
+
+replace A 0xfffffff00a741384 -> B 0xfffffff00a749e20   266->277 insns   bound_gain 3
+   added: cbz+3 mov+2 ldr+2 b+2 add+1 bl+1 movk+1 autda+1
+   | WI%lld (pid %d)
+
+replace A 0xfffffff00a74c198 -> B 0xfffffff00a754c60   114->116 insns   bound_gain 3
+   added: ldr+2 ccmp+2 mrs+1 csel+1 b.ls+1
+   | amcc_rorgn_common.c
+   | overflow in rorgn_contains: %p + %zu @%s:%d
+
+replace A 0xfffffff00a773c50 -> B 0xfffffff00a77c684   382->402 insns   bound_gain 3
+   added: adrp+8 add+4 ldrb+3 tbnz+3 ldr+2 bl+2 stp+1 b+1
+   | vm: swapin for segment %d failed with error %d 
+   | vm_param.h
+   | overflow detected @%s:%d
+
+replace A 0xfffffff00a7d1ac8 -> B 0xfffffff00a7da7c0   239->248 insns   bound_gain 3
+   added: ldr+6 add+3 cbz+3 movk+3 autda+3
+   | vm_reclaim: Skipping non fatal guard exception for %s [%d] 
+   | vm_reclaim: Unable to deliver guard exception because task [%d] is already dead. 
+   | vm_reclaim: Unable to deliver guard exception because proc is gone & pid rolled over. 
+   | vm_reclaim: Force-exiting %s [%d] 
+   | vm_reclaim: Unable to deliver guard exception to %p: %d 
+   | vm_reclaim: Unable to deliver guard exception because task does not have a proc. 
+
+replace A 0xfffffff00a7e5a6c -> B 0xfffffff00a7ee7ac   121->130 insns   bound_gain 3
+   added: mov+2 ldr+2 cbz+2 add+1 b+1 movk+1 autda+1 cmp+1
+   | vm_shared_region.c
+   | shared_region: sr_cache_header.imagesTextCount >= UINT32_MAX @%s:%d
+
+replace A 0xfffffff00a83fa88 -> B 0xfffffff00a8490d8   1345->1344 insns   bound_gain 3
+   added: add+20 strb+6 str+3 adrp+1 ldr+1 b.eq+1 b+1 ldrb+1
+   | Debugger message: %.1200s 
+   | Not set yet
+   | Device: %s 
+   | Hardware Model: %s 
+   | ECID: %02X%02X%02X%02X%02X%02X%02X%02X 
+   | AppleHWAccess Thread: 0x%llx 
+
+replace A 0xfffffff00aa4f15c -> B 0xfffffff00aa58d94   292->293 insns   bound_gain 3
+   added: ldr+2 b.le+2 umaddl+1 tbnz+1
+   | node >= 0 && heap->size > node
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet/ip_dummynet.c
+   | heap->offset + sizeof(int) <= ent->obj_size
+   | key1 < INT_MAX
+
+replace A 0xfffffff00aa9ce24 -> B 0xfffffff00aaa6a30   1392->1410 insns   bound_gain 3
+   added: ldr+4 add+2 adrp+2 mov+2 bl+2 tbnz+1 b+1 cbz+1
+   | NECP
+   | Connection attempt to UDP %s:%d from %s:%d 
+   | Stealth Mode connection attempt to UDP %s:%d from %s:%d 
+   | LPW UDP magic packet
+   | LPW UDP unicast
+   | udp_usrreq.c
+
+replace A 0xfffffff00aaa2aa4 -> B 0xfffffff00aaac7e0   118->122 insns   bound_gain 3
+   added: adrp+1 ldr+1 cmp+1 ccmp+1 b.ne+1
+   | PASS
+   | DROP
+   | (%u): flow_divert_handle_cfil_verdict received %s verdict for (so %p) 
+   | (%u): flow_divert_handle_close_from_cfil() 
+   | (%u): flow_divert_handle_pass_from_cfil() 
+   | (%u): flow_divert_handle_pass_from_cfil(). nil_pcb, exiting... 
+
+replace A 0xfffffff00aaa5dc4 -> B 0xfffffff00aaafb10   376->325 insns   bound_gain 3
+   added: adrp+6 add+3 ldp+2 ldrb+1 bl+1 ldadd+1 b.hs+1 ccmp+1
+   | (%u): Failed to create a unique hash 
+   | (%u): pcb insert failed: %d 
+   | (%u): No valid group is available, cannot init flow divert 
+   | (%u): Created 
+
+replace A 0xfffffff00ab43118 -> B 0xfffffff00ab4d12c   1472->1490 insns   bound_gain 3
+   added: ldr+4 add+2 mov+2 adrp+2 bl+2 cbz+1 tbnz+1 cbnz+1
+   | NECP
+   | Connection attempt to UDP %s:%d from %s:%d 
+   | udp6_input
+   | ip_savecontrol error %d
+   | sbappendaddr full receive socket buffer
+   | LPW UDP magic packet
+
+replace A 0xfffffff00aba85b8 -> B 0xfffffff00abb2840   757->762 insns   bound_gain 3
+   added: mov+6 cbz+1 ldrh+1 b+1 cmp+1 tbnz+1
+   | com.apple.private.verified-jit
+
+replace A 0xfffffff00ae9cfa4 -> B 0xfffffff00aea7530   172->180 insns   bound_gain 3
+   added: ldr+2 cbz+2 add+1 movk+1 autda+1 cbnz+1
+
+replace A 0xfffffff00aeb8ae8 -> B 0xfffffff00aec3214   165->174 insns   bound_gain 3
+   added: ldr+2 cbnz+2 add+1 cbz+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00aeb8d7c -> B 0xfffffff00aec34cc   172->182 insns   bound_gain 3
+   added: ldr+2 b+2 cbnz+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00aeb9658 -> B 0xfffffff00aec3dd0   173->183 insns   bound_gain 3
+   added: ldr+2 b+2 cbnz+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00aeb990c -> B 0xfffffff00aec40ac   174->184 insns   bound_gain 3
+   added: ldr+2 cbnz+2 b+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00aeb9bc4 -> B 0xfffffff00aec438c   186->196 insns   bound_gain 3
+   added: ldr+2 cbnz+2 b+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00aeb9eac -> B 0xfffffff00aec469c   186->196 insns   bound_gain 3
+   added: ldr+2 cbnz+2 b+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a669df8 -> B 0xfffffff00a6720ac   311->320 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 bl+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a66a2d4 -> B 0xfffffff00a6725ac   80->89 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 bl+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a672cf4 -> B 0xfffffff00a67b02c   61->63 insns   bound_gain 2
+   added: cbz+2 add+1 ldr+1 b+1 movk+1 autda+1 lsr+1
+
+replace A 0xfffffff00a6828b4 -> B 0xfffffff00a68ac74   126->113 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 movk+1 autda+1
+
+replace A 0xfffffff00a68dcc0 -> B 0xfffffff00a69608c   203->211 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 mov+1 b+1 autda+1 movk+1
+   | %d,%llu,%d
+
+replace A 0xfffffff00a693774 -> B 0xfffffff00a69bb64   120->122 insns   bound_gain 2
+   added: cmp+1 b.eq+1 str+1 movi+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a69cd0c -> B 0xfffffff00a6a511c   84->91 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 movk+1 b+1 autda+1
+
+replace A 0xfffffff00a6d5224 -> B 0xfffffff00a6dd978   141->146 insns   bound_gain 2
+   added: and+2 tst+1 mov+1 cbnz+1 csel+1
+   | com.apple.private.set-exception-port
+   | com.apple.security.only-one-exception-port
+
+replace A 0xfffffff00a6d5458 -> B 0xfffffff00a6ddbc0   240->243 insns   bound_gain 2
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1 cmp+1 cset+1
+
+replace A 0xfffffff00a6d5aa0 -> B 0xfffffff00a6de214   238->244 insns   bound_gain 2
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1 cmp+1 cset+1
+
+replace A 0xfffffff00a6d5e58 -> B 0xfffffff00a6de5e4   288->294 insns   bound_gain 2
+   added: mov+6 stp+2 ldp+2 add+1 cbz+1 movk+1 autda+1 cmp+1
+
+replace A 0xfffffff00a6d62d8 -> B 0xfffffff00a6dea7c   279->286 insns   bound_gain 2
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1 cmp+1 cset+1
+
+insert       -> B 0xfffffff00a6f8d64   0->45 insns   bound_gain 2
+   added: add+12 str+10 ldr+7 ldp+5 ldur+5 bti+1 adrp+1 cbz+1
+
+replace A 0xfffffff00a6f022c -> B 0xfffffff00a6f9238   160->147 insns   bound_gain 2
+   added: adrp+1 cbz+1 ldrsw+1 cbnz+1
+
+replace A 0xfffffff00a6f0630 -> B 0xfffffff00a6f9608   157->144 insns   bound_gain 2
+   added: adrp+1 cbz+1 ldrsw+1 cbnz+1
+
+replace A 0xfffffff00a6f08a4 -> B 0xfffffff00a6f9848   158->145 insns   bound_gain 2
+   added: adrp+1 cbz+1 ldrsw+1 cbnz+1
+
+replace A 0xfffffff00a6f0b1c -> B 0xfffffff00a6f9a8c   181->168 insns   bound_gain 2
+   added: adrp+1 cbz+1 ldrsw+1 cbnz+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a6f0df0 -> B 0xfffffff00a6f9d2c   182->169 insns   bound_gain 2
+   added: adrp+1 cbz+1 ldrsw+1 cbnz+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a702570 -> B 0xfffffff00a70b490   184->194 insns   bound_gain 2
+   added: ldr+2 cbz+2 mov+2 movk+2 add+1 autda+1 b+1
+   | unknown
+   | realtime
+   | fixed
+   | scheduler: thread %s [%llx] in process %s [%d] triggered fail-safe by spinning for at least %dus at %s priority 
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+
+replace A 0xfffffff00a705c54 -> B 0xfffffff00a70eb9c   154->158 insns   bound_gain 2
+   added: adrp+2 cbz+2 ldr+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a7101a8 -> B 0xfffffff00a719100   79->89 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 mov+1 bl+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a714c78 -> B 0xfffffff00a71db8c   872->884 insns   bound_gain 2
+   added: add+5 mov+3 ldr+3 adrp+3 stp+2 cbz+2 movk+2 bl+1
+   | task.c
+   | created task is not a member of a resource coalition @%s:%d
+   | coalition.c
+   | failed to adopt task %p into corpse coalition: %d @%s:%d
+   | failed to adopt task %p into default coalition: %d @%s:%d
+
+replace A 0xfffffff00a71ae1c -> B 0xfffffff00a723bb8   101->86 insns   bound_gain 2
+   added: str+5 ldr+4 ldp+2 add+1 cbz+1 movk+1 autda+1 bfi+1
+
+replace A 0xfffffff00a7204d8 -> B 0xfffffff00a72904c   64->67 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 movk+1 autda+1
+   | com.apple.private.exclaves.conclave-spawn
+
+replace A 0xfffffff00a720658 -> B 0xfffffff00a7291d8   66->70 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 mov+1 movk+1 autda+1
+   | com.apple.private.exclaves.conclave-spawn
+
+replace A 0xfffffff00a720ff4 -> B 0xfffffff00a729b84   188->196 insns   bound_gain 2
+   added: mov+3 add+2 cbz+2 movk+2 autda+2 ldr+1
+
+replace A 0xfffffff00a721814 -> B 0xfffffff00a72a42c   294->296 insns   bound_gain 2
+   added: mov+3 ldr+3 cbz+2 movk+1 autda+1 b+1 str+1
+
+replace A 0xfffffff00a722f6c -> B 0xfffffff00a72bbb8   128->136 insns   bound_gain 2
+   added: ldr+4 add+2 cbz+2 movk+2 autda+2
+
+replace A 0xfffffff00a7344f4 -> B 0xfffffff00a73cf78   35->43 insns   bound_gain 2
+   added: cbz+2 ldr+2 add+1 mov+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a7501f8 -> B 0xfffffff00a758c18   394->387 insns   bound_gain 2
+   added: mov+2 cbz+1 cbnz+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a75e394 -> B 0xfffffff00a766d94   77->84 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 b+1 movk+1 autda+1
+   | Memory pressure corpse purge for pid %d. 
+
+replace A 0xfffffff00a79a204 -> B 0xfffffff00a7a2c20   443->455 insns   bound_gain 2
+   added: orr+4 add+2 and+2 tst+2 csel+2 mov+1
+   | vm_map.c
+   | vm_map_copyout: wiring %p @%s:%d
+
+replace A 0xfffffff00a79d654 -> B 0xfffffff00a7a60a0   581->576 insns   bound_gain 2
+   added: add+1 ldrh+1 b.ne+1 cbnz+1
+   | WindowServer
+
+replace A 0xfffffff00a7febf8 -> B 0xfffffff00a80795c   51->59 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 mov+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a7ff5f8 -> B 0xfffffff00a808384   81->88 insns   bound_gain 2
+   added: ldr+2 cbz+2 mov+2 add+1 b+1 movk+1 autda+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a801128 -> B 0xfffffff00a809ef0   49->56 insns   bound_gain 2
+   added: ldr+2 cbz+2 mov+2 add+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a80141c -> B 0xfffffff00a80a200   445->456 insns   bound_gain 2
+   added: adrp+4 add+3 cbz+2 mov+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a80219c -> B 0xfffffff00a80af8c   75->86 insns   bound_gain 2
+   added: add+6 movi+5 ldr+2 ldp+2 stp+1 adrp+1 b.ne+1 cbz+1
+
+replace A 0xfffffff00a802ce4 -> B 0xfffffff00a80badc   46->53 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a804270 -> B 0xfffffff00a80d084   80->77 insns   bound_gain 2
+   added: cbz+2 mov+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a804404 -> B 0xfffffff00a80d20c   83->81 insns   bound_gain 2
+   added: mov+2 cbz+2 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a80569c -> B 0xfffffff00a80e49c   44->51 insns   bound_gain 2
+   added: ldr+2 cbz+2 add+1 movk+1 autda+1 b+1
+
+replace A 0xfffffff00a83c88c -> B 0xfffffff00a845ecc   821->825 insns   bound_gain 2
+   added: mov+1 cmp+1 b+1 b.eq+1
+   | cpus
+   | cpumask
+   | /cpus
+   | state
+   | running
+   | die-id
+
+replace A 0xfffffff00a8424ac -> B 0xfffffff00a84bafc   76->82 insns   bound_gain 2
+   added: ldr+2 cbz+2 mov+1 bl+1
+
+replace A 0xfffffff00a8439e8 -> B 0xfffffff00a84d05c   57->70 insns   bound_gain 2
+   added: mov+4 stp+2 cbz+2 ldr+2 bl+2 b+1 autda+1 ldp+1
+   | pcb.c
+   | stack handoff with PAN disabled @%s:%d
+
+replace A 0xfffffff00a8cd7a4 -> B 0xfffffff00a8d6ee8   213->207 insns   bound_gain 2
+   added: and+2 cbz+1 ccmp+1
+
+replace A 0xfffffff00aa1fa30 -> B 0xfffffff00aa29688   180->170 insns   bound_gain 2
+   added: stp+1 cmp+1 b.hs+1 ldp+1
+   | fq_if_purge_flow
+   | pkt.pktsched_ptype == QP_INVALID
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/net/pktsched/pktsched
+   | (fq->fq_flags & (FQF_NEW_FLOW | FQF_OLD_FLOW | FQF_EMPTY_FLOW))
+
+replace A 0xfffffff00aa4ef94 -> B 0xfffffff00aa58be8   114->107 insns   bound_gain 2
+   added: ldrsw+3 b+2 mov+1 smull+1 b.le+1 cbnz+1 sdiv+1
+
+replace A 0xfffffff00aa62564 -> B 0xfffffff00aa6c158   25->31 insns   bound_gain 2
+   added: mov+2 ldr+2 cbz+2 b+2
+
+replace A 0xfffffff00ab023bc -> B 0xfffffff00ab0c3b4   305->311 insns   bound_gain 2
+   added: mov+5 add+1 cmp+1 b.hi+1
+   | NULL != mptr
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/netinet6/ip6_output.c
+
+replace A 0xfffffff00ab05020 -> B 0xfffffff00ab0f030   80->81 insns   bound_gain 2
+   added: tst+1 b.eq+1
+
+replace A 0xfffffff00ab692b4 -> B 0xfffffff00ab733f0   123->122 insns   bound_gain 2
+   added: b+2 mov+1 ldr+1 sub+1 b.le+1 b.hi+1
+
+replace A 0xfffffff00aba4334 -> B 0xfffffff00abae538   69->89 insns   bound_gain 2
+   added: add+5 adrp+4 stp+3 ldrb+2 bl+2 mov+1 stur+1 tbnz+1
+   | ERROR: [%s:%d] FATAL exception: type=0x%x reason=0x%x code=0x%llx subcode=0x%llx 
+
+replace A 0xfffffff00aba6e4c -> B 0xfffffff00abb10a0   613->620 insns   bound_gain 2
+   added: mov+3 stp+2 add+2 bl+2 str+1 adrp+1 ldr+1 tbz+1
+   | kern_fork.c
+   | Unable to allocate a new pid @%s:%d
+
+replace A 0xfffffff00ad0caf0 -> B 0xfffffff00ad16fac   104->101 insns   bound_gain 2
+   added: add+1 ldaddl+1 ccmp+1 b.eq+1
+   | old != 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cac
+   | pp_buflet_metadata_dtor
+   | SK[%u]: %-30s pp %p buf %p usecnt %u 
+
+replace A 0xfffffff00aed0e7c -> B 0xfffffff00aedb718   254->254 insns   bound_gain 2
+   added: add+2 adrp+1 b.ne+1 cmp+1
+   | sched_pri_decay_limit
+   | kern.sched_pri_decay_limit
+   | sched_debug
+   | edge
+   | direct_handoff
+
+replace A 0xfffffff00a663120 -> B 0xfffffff00a66b3e0   290->290 insns   bound_gain 1
+   added: mov+1 csel+1 tst+1
+
+replace A 0xfffffff00a666090 -> B 0xfffffff00a66e350   112->113 insns   bound_gain 1
+   added: mov+1 csel+1 tst+1
+
+replace A 0xfffffff00a6729fc -> B 0xfffffff00a67ad14   54->58 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a672ad4 -> B 0xfffffff00a67adfc   80->84 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a67726c -> B 0xfffffff00a67f5b8   76->87 insns   bound_gain 1
+   added: ldr+6 str+4 stp+3 lsr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a67e3e4 -> B 0xfffffff00a68675c   406->408 insns   bound_gain 1
+   added: add+1 cbz+1
+   | unknown (alloc failed)
+   | 0x%lx 
+   | 0x%llx
+   | ipc_policy.c
+   | Programming error: enum case not handled. @%s:%d
+
+replace A 0xfffffff00a693fc8 -> B 0xfffffff00a69c3c0   256->260 insns   bound_gain 1
+   added: mov+1 bl+1 ldr+1 cbz+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+   | ast.c
+   | rwlock_count is %d for thread %p, possibly it still holds a rwlock @%s:%d
+
+replace A 0xfffffff00a6946cc -> B 0xfffffff00a69cad4   132->136 insns   bound_gain 1
+   added: sub+1 ldr+1 cmp+1 csel+1
+   | backtrace.c
+   | backtrace: unknown packing format %d @%s:%d
+
+replace A 0xfffffff00a69c8f4 -> B 0xfffffff00a6a4cf4   262->266 insns   bound_gain 1
+   added: add+1 ldr+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a6a10a8 -> B 0xfffffff00a6a94d4   133->136 insns   bound_gain 1
+   added: mov+1 bl+1 cbz+1
+   | maybe_unrecoverable_exception_triage
+   | %s: process %s[%d] hit an unrecoverable exception 
+   | exception.c
+   | DEBUG4K thread %p task %p map %p exception %d codes 0x%llx 0x%llx @%s:%d
+   | pac_exception_triage
+   | %s: process %s[%d] hit a pac violation 
+
+replace A 0xfffffff00a6cb398 -> B 0xfffffff00a6d3ae0   178->181 insns   bound_gain 1
+   added: mov+1 cmp+1 csel+1
+
+replace A 0xfffffff00a6d1680 -> B 0xfffffff00a6d9dd4   215->214 insns   bound_gain 1
+   added: stp+1 ldr+1 cbnz+1
+
+replace A 0xfffffff00a6d1a30 -> B 0xfffffff00a6da180   300->301 insns   bound_gain 1
+   added: ldr+1 cbnz+1 movi+1 str+1
+
+replace A 0xfffffff00a6ebed4 -> B 0xfffffff00a6f4668   185->178 insns   bound_gain 1
+   added: ldp+2 mov+1 bl+1 ldrb+1 tbnz+1 retab+1
+
+replace A 0xfffffff00a6f11ec -> B 0xfffffff00a6fa0f4   78->84 insns   bound_gain 1
+   added: mov+3 add+2 adrp+1 csel+1 cbz+1
+
+replace A 0xfffffff00a6fdb68 -> B 0xfffffff00a706aa0   691->685 insns   bound_gain 1
+   added: mov+2 bl+2 cbz+1 movi+1
+   | sched_prim.c
+   | Non-monotonic time: dispatch at 0x%llx, runnable at 0x%llx @%s:%d
+
+replace A 0xfffffff00a7122b0 -> B 0xfffffff00a71b230   71->77 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 b+1 movk+1 autda+1
+
+replace A 0xfffffff00a713028 -> B 0xfffffff00a71bf20   68->72 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a716e94 -> B 0xfffffff00a71fcb8   391->402 insns   bound_gain 1
+   added: mov+2 add+1 cbz+1 ldr+1 b+1 adrp+1 str+1 bl+1
+   | task.c
+   | task_deallocate(%p): volatile_objects=%d nonvolatile_objects=%d owned=%d  @%s:%d
+
+replace A 0xfffffff00a71774c -> B 0xfffffff00a72059c   124->97 insns   bound_gain 1
+   added: cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a718f88 -> B 0xfffffff00a721d6c   211->215 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a7192d4 -> B 0xfffffff00a7220c8   252->230 insns   bound_gain 1
+   added: cbz+1 movk+1 autda+1
+
+insert       -> B 0xfffffff00a725474   0->21 insns   bound_gain 1
+   added: ldr+7 str+4 stp+2 lsr+2 bti+1 cbz+1 add+1 movk+1
+
+replace A 0xfffffff00a71e694 -> B 0xfffffff00a7272e0   49->23 insns   bound_gain 1
+   added: cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a71f5a4 -> B 0xfffffff00a728188   65->37 insns   bound_gain 1
+   added: bti+1 cbz+1 movk+1 autda+1 ret+1
+
+replace A 0xfffffff00a721d68 -> B 0xfffffff00a72a988   526->531 insns   bound_gain 1
+   added: ldr+2 mov+1 cbz+1 b+1 movk+1 autda+1
+   | task_policy.c
+   | Attempting to set task policy on kernel_task @%s:%d
+
+replace A 0xfffffff00a7226ec -> B 0xfffffff00a72b320   314->320 insns   bound_gain 1
+   added: ldr+2 add+1 mov+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a725280 -> B 0xfffffff00a72df44   155->156 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+   | <unknown>
+
+replace A 0xfffffff00a725d4c -> B 0xfffffff00a72ea1c   283->287 insns   bound_gain 1
+   added: mov+2 stp+1 add+1 ldr+1 cbz+1 bl+1 b+1
+   | thread.c
+   | thread_deallocate: thread not properly terminated @%s:%d
+
+replace A 0xfffffff00a72c884 -> B 0xfffffff00a735330   309->299 insns   bound_gain 1
+   added: ldr+5 cbz+1 add+1 movk+1 autda+1
+   | com.apple.private.thread-set-state
+
+replace A 0xfffffff00a736498 -> B 0xfffffff00a73ef18   342->349 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 mov+1 movk+1 autda+1
+
+replace A 0xfffffff00a775bf4 -> B 0xfffffff00a77e678   703->694 insns   bound_gain 1
+   added: b.hi+1
+   | vm_compressor.c
+   | c_decompress_page: c_segno %d >= c_segments_available %d, slot_ptr(%p), slot_data(%x) @%s:%d
+   | c_decompress_page: c_segno %d is free, slot_ptr(%p), slot_data(%x) @%s:%d
+   | c_decompress_page: c_indx %d >= c_nextslot %d, c_seg(%p), slot_ptr(%p), slot_data(%x) @%s:%d
+   | c_decompress_page: c_size == 0, c_seg(%p), slot_ptr(%p), slot_data(%x) @%s:%d
+   | vm_param.h
+
+replace A 0xfffffff00a7790f4 -> B 0xfffffff00a781b54   75->76 insns   bound_gain 1
+   added: cmp+1 cset+1
+   | vm_compressor_pager.c
+   | vm_compressor_pager_state_clr
+   | %s: offset 0x%llx overflow @%s:%d
+
+replace A 0xfffffff00a77ff04 -> B 0xfffffff00a788968   1018->984 insns   bound_gain 1
+   added: b+1 tbnz+1
+   | vm_object_internal.h
+   | vm_object_paging_begin(%p): overflow  @%s:%d
+   | memory_object.c
+   | vm_object_update: unexpected error 0x%x from vm_fault_page()  @%s:%d
+   | vm_object_paging_end(%p): underflow  @%s:%d
+
+replace A 0xfffffff00a7860f8 -> B 0xfffffff00a78eb10   921->902 insns   bound_gain 1
+   added: tst+1 and+1 str+1 cinc+1
+   | vm_fault.c
+   | vm_fault_enter_prepare
+   | %s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x !cs_bypass @%s:%d
+   | %s: pmap %p vaddr 0x%llx prot 0x%x options 0x%x @%s:%d
+   | <nil>
+   | /.../
+
+replace A 0xfffffff00a794f20 -> B 0xfffffff00a79d954   1173->1167 insns   bound_gain 1
+   added: tbz+1
+   | vm_map.c
+   | Constant submap being entered was not properly setup. @%s:%d
+   | entries modified while locked @%s:%d
+   | Transparent submaps should be permanent. @%s:%d
+   | couldn't remove what we just made in %p @%s:%d
+
+replace A 0xfffffff00a7a92e0 -> B 0xfffffff00a7b1cf4   50->45 insns   bound_gain 1
+   added: mov+2 cbz+1
+
+replace A 0xfffffff00a7d3500 -> B 0xfffffff00a7dc25c   238->243 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+   | vm_reclaim.c
+   | Unexpected value for VM pressure level %d @%s:%d
+
+replace A 0xfffffff00a7fecf8 -> B 0xfffffff00a807a7c   34->36 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a7ff73c -> B 0xfffffff00a8084e4   61->65 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00a8003c0 -> B 0xfffffff00a809178   417->421 insns   bound_gain 1
+   added: sub+1 ldr+1 cmp+1 csel+1
+
+replace A 0xfffffff00a810878 -> B 0xfffffff00a819678   599->592 insns   bound_gain 1
+   added: cbz+1 mov+1 bl+1
+   | machine_routines_common.c
+   | ml_set_interrupts_enabled_with_debug
+   | %s: debug exceptions enabled in kernel mode @%s:%d
+
+replace A 0xfffffff00a83bd2c -> B 0xfffffff00a84535c   14->18 insns   bound_gain 1
+   added: sub+1 ldr+1 cmp+1 csel+1
+
+replace A 0xfffffff00a849614 -> B 0xfffffff00a852cbc   232->235 insns   bound_gain 1
+   added: mov+2 cbz+1 b+1 movk+1 autda+1 ldrb+1
+
+replace A 0xfffffff00a85fa1c -> B 0xfffffff00a8690d0   537->535 insns   bound_gain 1
+   added: ldr+1 b+1 b.hi+1
+   | (LLC correctable overflow) 
+   | (LLC uncorrectable overflow) 
+   | peh.c
+   | double-bit cache ECC
+   | Unhandled recoverable LLC %s error: FAR=%#lx LLC_ERR_STS/ADR/INF=%#llx/%#llx/%#llx way=%#llx syndrome=%#llx cmd=%#llx(%s) %serr_st
+   | way predictor
+
+replace A 0xfffffff00a860280 -> B 0xfffffff00a86992c   109->107 insns   bound_gain 1
+   added: ldr+1 b.hi+1 b+1
+   | << UNKNOWN OR INVALID CORE TYPE >>
+   | (LLC correctable overflow) 
+   | (LLC uncorrectable overflow) 
+   | peh.c
+   | %s error (%s) %son %s: FAR=%#lx %s_ERR_STS=%#llx %serr_sts: (%s) @%s:%d
+
+replace A 0xfffffff00a89dde4 -> B 0xfffffff00a8a7498   1381->1389 insns   bound_gain 1
+   added: and+3 mov+1 movk+1 orr+1 tst+1 csel+1
+   | webdav
+   | vfs_syscalls.c
+   | mount_common(): mount of %s filesystem failed with %d, but vnode list is not empty. @%s:%d
+   | Volume mounted on a device with invalid major number. @%s:%d
+
+replace A 0xfffffff00a8e2f60 -> B 0xfffffff00a8ec68c   339->352 insns   bound_gain 1
+   added: add+3 adrp+3 mov+2 stp+1 ldr+1 cbz+1 b+1 bl+1
+   | bpf_setup
+   | %s: uuids not found error %d
+   | %s: processes not matching error %d
+   | %s: d_to is closing error %d
+   | %s: d_from is closing error %d
+   | %s: d_from buffers not allocated error %d
+
+replace A 0xfffffff00a902db4 -> B 0xfffffff00a90c514   2436->2438 insns   bound_gain 1
+   added: b.eq+1 ldrb+1 strh+1
+   | SIOCSIFESTTHROUGHPUT %s%s up: %u, down: %u
+   | com.apple.private.network.wake_pkt.control
+   | ifioctl_ifreq
+   | %s: %s SIOCSIFMEDIA ignore IFM_OTHER
+   | com.apple.private.network.management.control
+   | ifioctl_req: cmd SIOCSIFMANAGEMENT on %s not allowed for %s:%u 
+
+replace A 0xfffffff00a90d530 -> B 0xfffffff00a916c98   1508->1519 insns   bound_gain 1
+   added: add+3 bl+3 str+2 ldr+1 adrp+1 cbz+1
+   | ifnet_ioref_wait
+   | if_flt_monitor
+   | ifnet_poll_thread_exit
+   | ifnet_start_thread_exit
+   | %s detached
+   | TAILQ_FIRST(&ifnet_detaching_head) != NULL
+
+replace A 0xfffffff00a9b3114 -> B 0xfffffff00a9bc828   1617->1622 insns   bound_gain 1
+   added: add+2 ldr+2 bl+2 b.ne+1
+
+replace A 0xfffffff00aa126bc -> B 0xfffffff00aa1bf9c   479->483 insns   bound_gain 1
+   added: str+1 ldr+1 cmp+1 csel+1
+   | cfil_dispatch_closed_event
+   | %s:%d so %llx kcunit %d 
+   | cfil_dispatch_closed_event_sign
+   | %s:%d CFIL: Failed to sign closed msg <sockID %llu <%llx>> 
+   | CFIL: SENDING CLOSED UP
+   | %s:%d ctl_enqueuedata() failed: %d 
+
+replace A 0xfffffff00aa4dee8 -> B 0xfffffff00aa57b40   1067->1066 insns   bound_gain 1
+   added: ldrsw+3 cbz+1 smull+1 sdiv+1
+
+replace A 0xfffffff00aa4fa0c -> B 0xfffffff00aa5964c   300->301 insns   bound_gain 1
+   added: mov+1 ldrsw+1 cbz+1 b+1
+
+replace A 0xfffffff00aa507dc -> B 0xfffffff00aa5a420   2622->2602 insns   bound_gain 1
+   added: ldrsw+5 lsr+2 movk+2 tbnz+1 smull+1 smulh+1
+   | dn_copy_set_32
+   | ip_dn_debug %s:%d : Asked to copy set_32: available=%ld, required=%lu 
+   | ip_dn_debug %s:%d : Advancing bp_inner old=0x%llx new=0x%llx end=0x%llx available=%lu 
+   | dummynet_get
+   | ip_dn_debug %s:%d : advancing bp: old=0x%llx new=0x%llx end=0x%llx 
+   | Stoping flow set copy after %d elements to avoid overflow; mem: available=%lu, required=%lu
+
+replace A 0xfffffff00aaab2a0 -> B 0xfffffff00aab5300   173->126 insns   bound_gain 1
+   added: ldrb+1 tst+1
+   | (%u): Group for control unit %u does not exist 
+   | (%u): Moving from %u to %u 
+   | (%u): Next control unit is the same as the current control unit, disabling flow divert 
+   | (%u): No more valid control units, disabling flow divert 
+   | (%u): Failed to send the connect packet to %u, disabling flow divert 
+
+replace A 0xfffffff00abace3c -> B 0xfffffff00abb70d8   59->61 insns   bound_gain 1
+   added: cmp+1 cset+1
+
+replace A 0xfffffff00abb7060 -> B 0xfffffff00abc14c0   83->87 insns   bound_gain 1
+   added: ldr+2 add+1 cbz+1 movk+1 autda+1
+
+replace A 0xfffffff00ace47f8 -> B 0xfffffff00aceed38   92->78 insns   bound_gain 1
+   added: b+1 bl+1 b.hs+1
+
+replace A 0xfffffff00ad091e8 -> B 0xfffffff00ad136f0   289->283 insns   bound_gain 1
+   added: b.ne+1 ldadd+1 cmn+1
+   | new != 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cac
+   | 251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cache_var.h
+   | bsd/skywalk/mem/skmem_cache_var.h
+   | p1->pkt_bufs_cnt == 1
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/packet/packet
+
+replace A 0xfffffff00ad0c848 -> B 0xfffffff00ad16d1c   86->80 insns   bound_gain 1
+   added: ldadd+1 cmn+1 b.eq+1
+   | new != 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cac
+
+replace A 0xfffffff00ad0ce68 -> B 0xfffffff00ad17318   592->582 insns   bound_gain 1
+   added: add+3 ldar+2 ldrh+1 ldadd+1 cmn+1 b.lo+1 ldaddl+1
+   | new != 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cac
+   | pp_metadata_construct
+   | SK[%u]: %-30s pp %p pkt %p bufcnt %d buf %p 
+   | old != 0
+   | SK[%u]: %-30s failed to get buflet, pp %p 
+
+replace A 0xfffffff00ad0d7a8 -> B 0xfffffff00ad17c30   299->295 insns   bound_gain 1
+   added: add+3 ldar+2 ldrh+1 ldaddl+1 ccmp+1
+   | old != 0
+   | /Library/Caches/com.apple.xbs/8E14AB93-9278-4B05-8E6E-1251D4FF6DB4/TemporaryDirectory.Cv9rto/Sources/xnu/bsd/skywalk/mem/skmem_cac
+   | pp_free_buflet_common
+   | SK[%u]: %-30s pp %p buf %p usecnt %u 
+
+replace A 0xfffffff00ad80dc0 -> B 0xfffffff00ad8b218   14->18 insns   bound_gain 1
+   added: sub+1 ldr+1 cmp+1 csel+1
+
+replace A 0xfffffff00ae4c9f4 -> B 0xfffffff00ae56e4c   39->50 insns   bound_gain 1
+   added: mov+7 bl+3 cbz+1
+   | DK: %s-0x%qx::kill(%s) 
+
+replace A 0xfffffff00aed4818 -> B 0xfffffff00aedf0b0   64->85 insns   bound_gain 1
+   added: stp+6 ldr+4 adrp+4 add+2 mov+2 mrs+1 ldp+1 cbnz+1
+   | zalloc.c
+   | zalloc_ro_mut failed: source (%p, phys %p) not from RO zone map (%p - %p), current stack (%p - %p) or const memory (phys %p - %p) 
+   | zalloc_ro_mut failed: source (%p) not from same zone as dst (%p) (expected: %s, actual: %s @%s:%d
+   | zalloc_ro_mut failed: source (%p, phys %p) not from RO zone map (%p - %p), current stack (%p - %p), redzone (%p - %p) or const mem
+
+[written results/kernel_func_align_23E254_23F77.json]

@@ -1,0 +1,182 @@
+{
+  "artifacts": [
+    {
+      "broader_review_status": "OPEN",
+      "build": "24A446",
+      "candidate_rows": 0,
+      "copyout": "0xfffffff00a420980",
+      "copyout_block": "0xfffffff00a420918",
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "csel": {
+        "address": "0xfffffff00a420974",
+        "instruction": "csel x2, x21, x8, eq",
+        "length_setup": [
+          "bl #0xfffffff00a377dd0",
+          "cmp w21, #0",
+          "mov w8, #0x12f",
+          "mov w21, #0x150"
+        ],
+        "length_values": [
+          303,
+          336
+        ]
+      },
+      "direct_store_coverage": [
+        0,
+        336
+      ],
+      "function_start": "0xfffffff00a420668",
+      "initializer_block": "0xfffffff00a4206cc",
+      "initializer_dominates_copyout": true,
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "missing_by_length": {
+        "0x12f": [],
+        "0x150": []
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+      "source": {
+        "address": "0xfffffff00a420978",
+        "instruction": "mov x0, sp",
+        "source_offset": 0
+      },
+      "store_evidence": [
+        {
+          "address": "0xfffffff00a4206f4",
+          "instruction": "stp q0, q0, [sp, #0x10]"
+        },
+        {
+          "address": "0xfffffff00a4206d4",
+          "instruction": "stp q0, q0, [sp, #0x110]"
+        },
+        {
+          "address": "0xfffffff00a4206d0",
+          "instruction": "stp q0, q0, [sp, #0x130]"
+        },
+        {
+          "address": "0xfffffff00a4206f0",
+          "instruction": "stp q0, q0, [sp, #0x30]"
+        },
+        {
+          "address": "0xfffffff00a4206ec",
+          "instruction": "stp q0, q0, [sp, #0x50]"
+        },
+        {
+          "address": "0xfffffff00a4206e8",
+          "instruction": "stp q0, q0, [sp, #0x70]"
+        },
+        {
+          "address": "0xfffffff00a4206e4",
+          "instruction": "stp q0, q0, [sp, #0x90]"
+        },
+        {
+          "address": "0xfffffff00a4206e0",
+          "instruction": "stp q0, q0, [sp, #0xb0]"
+        },
+        {
+          "address": "0xfffffff00a4206dc",
+          "instruction": "stp q0, q0, [sp, #0xd0]"
+        },
+        {
+          "address": "0xfffffff00a4206d8",
+          "instruction": "stp q0, q0, [sp, #0xf0]"
+        },
+        {
+          "address": "0xfffffff00a4206f8",
+          "instruction": "str q0, [sp]"
+        }
+      ]
+    },
+    {
+      "broader_review_status": "OPEN",
+      "build": "24B156",
+      "candidate_rows": 0,
+      "copyout": "0xfffffff00a4617bc",
+      "copyout_block": "0xfffffff00a461754",
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "csel": {
+        "address": "0xfffffff00a4617b0",
+        "instruction": "csel x2, x21, x8, eq",
+        "length_setup": [
+          "bl #0xfffffff00a3b8958",
+          "cmp w21, #0",
+          "mov w8, #0x12f",
+          "mov w21, #0x150"
+        ],
+        "length_values": [
+          303,
+          336
+        ]
+      },
+      "direct_store_coverage": [
+        0,
+        336
+      ],
+      "function_start": "0xfffffff00a4614a4",
+      "initializer_block": "0xfffffff00a461508",
+      "initializer_dominates_copyout": true,
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "missing_by_length": {
+        "0x12f": [],
+        "0x150": []
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4",
+      "source": {
+        "address": "0xfffffff00a4617b4",
+        "instruction": "mov x0, sp",
+        "source_offset": 0
+      },
+      "store_evidence": [
+        {
+          "address": "0xfffffff00a461530",
+          "instruction": "stp q0, q0, [sp, #0x10]"
+        },
+        {
+          "address": "0xfffffff00a461510",
+          "instruction": "stp q0, q0, [sp, #0x110]"
+        },
+        {
+          "address": "0xfffffff00a46150c",
+          "instruction": "stp q0, q0, [sp, #0x130]"
+        },
+        {
+          "address": "0xfffffff00a46152c",
+          "instruction": "stp q0, q0, [sp, #0x30]"
+        },
+        {
+          "address": "0xfffffff00a461528",
+          "instruction": "stp q0, q0, [sp, #0x50]"
+        },
+        {
+          "address": "0xfffffff00a461524",
+          "instruction": "stp q0, q0, [sp, #0x70]"
+        },
+        {
+          "address": "0xfffffff00a461520",
+          "instruction": "stp q0, q0, [sp, #0x90]"
+        },
+        {
+          "address": "0xfffffff00a46151c",
+          "instruction": "stp q0, q0, [sp, #0xb0]"
+        },
+        {
+          "address": "0xfffffff00a461518",
+          "instruction": "stp q0, q0, [sp, #0xd0]"
+        },
+        {
+          "address": "0xfffffff00a461514",
+          "instruction": "stp q0, q0, [sp, #0xf0]"
+        },
+        {
+          "address": "0xfffffff00a461534",
+          "instruction": "str q0, [sp]"
+        }
+      ]
+    }
+  ],
+  "candidate_rows": 0,
+  "claim_boundary": "scoped stack-source initialization only; no kernel leak or kernel R/W conclusion",
+  "coverage_status": "OPEN",
+  "schema_version": "copyout-csel-length-recheck-v1"
+}

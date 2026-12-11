@@ -61,6 +61,11 @@ PROLOGUES = frozenset((0xD503245F,   # bti c
                        0xD503233F))  # paciasp
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def _subdivide(data, K, st, end, thresh=0x2000):
     """Split a span longer than thresh at prologue markers. Returns [(s,e)]."""
     if end - st <= thresh:
@@ -246,6 +251,8 @@ def main(argv=None):
     ap.add_argument("--txt", default=None)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
 
     t0 = time.time()
     da = open(A_PATH, "rb").read()

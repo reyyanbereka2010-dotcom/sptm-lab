@@ -28,12 +28,30 @@ FUNC_RE = re.compile(
     r"^\s*(?:_(?P<n1>[A-Za-z0-9_$.]+):|[0-9a-fA-F]+ <(?P<n2>[A-Za-z0-9_$.]+)>:)\s*$"
 )
 
+# instruction line, either tool: objdump "addr: word <mnemonic>" or
+# otool "addr<TAB>mnemonic"
+INSN_RE = re.compile(
+    r"(?:^[0-9a-fA-F]{8,16}:\s+[0-9a-fA-F]{8}\b"    # objdump
+    r"|^[0-9a-fA-F]{8,16}\t[^\t]+)"                  # otool
+)
+
 BLOCK_LINES = 512   # fallback chunk size when no function labels exist
 
 
-def disassemble(path: str, tool: str, raw: bool, arch: str) -> str:
+def _has_instructions(text: str) -> bool:
+    return any(INSN_RE.match(line) for line in text.splitlines())
+
+
+def disassemble(path: str, tool: str, raw: bool, arch: str):
     """Disassemble `path` with otool or objdump. Raw flat images go through
-    objdump -D -b binary (otool cannot handle them)."""
+    objdump -D -b binary (otool cannot handle them).
+
+    Returns (disassembly_text, tool_actually_used). otool only disassembles
+    the standard __TEXT,__text section; Apple images keep their code in
+    __TEXT_EXEC,__text (all SPTM builds do), for which otool -tv silently
+    emits nothing at all — fall back to objdump in that case instead of
+    reporting an empty diff.
+    """
     if raw:
         if tool == "otool":
             raise RuntimeError("otool cannot disassemble raw flat images — use --tool objdump")
@@ -42,7 +60,7 @@ def disassemble(path: str, tool: str, raw: bool, arch: str) -> str:
             cmd = ["objdump", "-D", "-b", "binary", "-m", machine, path]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             if proc.returncode == 0:
-                return proc.stdout
+                return proc.stdout, "objdump"
             last_err = proc.stderr
         raise RuntimeError(f"objdump failed on raw image: {(last_err or '').strip()[:400]}")
     if tool == "otool":
@@ -52,7 +70,13 @@ def disassemble(path: str, tool: str, raw: bool, arch: str) -> str:
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"{tool} failed ({proc.returncode}): {(proc.stderr or '').strip()[:400]}")
-    return proc.stdout
+    if tool == "otool" and not _has_instructions(proc.stdout):
+        alt = subprocess.run(["objdump", "-d", path], capture_output=True, text=True)
+        if alt.returncode == 0 and _has_instructions(alt.stdout):
+            print(f"[*] otool disassembled nothing for {path} (no __TEXT,__text) "
+                  "— falling back to objdump")
+            return alt.stdout, "objdump"
+    return proc.stdout, tool
 
 
 def split_functions(disasm: str):
@@ -117,9 +141,11 @@ def diff_disassembly(old_text: str, new_text: str) -> str:
     for name in changed:
         out.append(f"\n--- a/{name}")
         out.append(f"+++ b/{name}")
-        out.extend(difflib.unified_diff(
+        # unified_diff is a generator; materialise it before skipping the
+        # two ---/+++ header lines (they are re-emitted above with our names)
+        out.extend(list(difflib.unified_diff(
             old_funcs[name], new_funcs[name],
-            fromfile=f"a/{name}", tofile=f"b/{name}", lineterm="", n=2)[2:])
+            fromfile=f"a/{name}", tofile=f"b/{name}", lineterm="", n=2))[2:])
 
     return "\n".join(out) + "\n"
 
@@ -137,17 +163,18 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
-        old_text = disassemble(args.old, args.tool, args.raw, args.arch)
-        new_text = disassemble(args.new, args.tool, args.raw, args.arch)
+        old_text, old_tool = disassemble(args.old, args.tool, args.raw, args.arch)
+        new_text, new_tool = disassemble(args.new, args.tool, args.raw, args.arch)
     except (RuntimeError, OSError) as e:
         print(f"[!] {e}")
         return 1
 
+    tool_desc = old_tool if old_tool == new_tool else f"{old_tool}/{new_tool}"
     report = (
         "# sptm_diff report\n"
         f"# old: {args.old}\n"
         f"# new: {args.new}\n"
-        f"# tool: {args.tool}{' (raw)' if args.raw else ''}\n"
+        f"# tool: {tool_desc}{' (raw)' if args.raw else ''}\n"
         f"# generated: {datetime.now().isoformat(timespec='seconds')}\n"
         "#\n"
     ) + diff_disassembly(old_text, new_text)

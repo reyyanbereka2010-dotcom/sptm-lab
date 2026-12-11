@@ -37,6 +37,11 @@ MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = False
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def load(path, kext):
     data = open(path, "rb").read()
     nm, base, starts = funcstarts.decode(data, kext)
@@ -101,6 +106,8 @@ def main(argv=None):
     ap.add_argument("--min-guards", type=int, default=1)
     ap.add_argument("--focus", default=None, help="A-side VA hex to report diff for")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
 
     fa, vaA, szA = load(A_PATH, args.kext)
     fb, vaB, szB = load(B_PATH, args.kext)

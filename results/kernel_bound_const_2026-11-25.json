@@ -1,0 +1,62 @@
+[
+ {
+  "a": 18446744005163641328,
+  "b": 18446744005163911596,
+  "nconst": 4,
+  "added": {
+   "284": 1,
+   "569": 1
+  },
+  "removed": {
+   "258": 1,
+   "517": 1
+  },
+  "strings": []
+ },
+ {
+  "a": 18446744005166834792,
+  "b": 18446744005167112640,
+  "nconst": 2,
+  "added": {
+   "1096": 1
+  },
+  "removed": {
+   "1088": 1
+  },
+  "strings": [
+   "nx_netif_flow_add",
+   "SK[%u]: %-30s flow add failed: if %s, nif %p, err %d\n",
+   "netif flowstats (%s): if %s, nx_port %d, ethertype 0x%x, src %s, dst %s",
+   "%s: %llu",
+   "SK[%u]: %-30s flow add successful: if %s, nif %p\n"
+  ]
+ },
+ {
+  "a": 18446744005166837440,
+  "b": 18446744005167115288,
+  "nconst": 2,
+  "added": {
+   "1096": 1
+  },
+  "removed": {
+   "1088": 1
+  },
+  "strings": [
+   "nx_netif_flow_remove",
+   "remove",
+   "netif flowstats (%s): if %s, nx_port %d, ethertype 0x%x, src %s, dst %s",
+   "%s: %llu",
+   "SK[%u]: %-30s flow remove: if %s, nif %p\n"
+  ]
+ },
+ {
+  "a": 18446744005164820964,
+  "b": 18446744005165303372,
+  "nconst": 1,
+  "added": {},
+  "removed": {
+   "3592": 1
+  },
+  "strings": []
+ }
+]

@@ -22,6 +22,15 @@ int apfsrep_run(const char *path, uint16_t reason, int32_t sub,
 /// Returns the total nonzero-byte count across loops.
 int lzleak_run(int loops, char *out, size_t outlen);
 
+/// Leak-quality groomers: churn one page source, decode, and score the
+/// recovered pages (text/heap pointers in the kernel window, marker hits).
+/// `mode` names the arm, `churn` the objects per loop.  Returns a score sum.
+int lzgroom_run(const char *mode, int churn, int loops, char *out, size_t outlen);
+
+/// One call per groomer arm; prints ok/FAIL + errno so an arm that cannot run
+/// is never mistaken for an arm that ran and found nothing.
+int lzgroom_probe(char *out, size_t outlen);
+
 #endif /* APFSREP_H */
 
 int apfsuc_run(uint16_t reason, char *out, size_t outlen);

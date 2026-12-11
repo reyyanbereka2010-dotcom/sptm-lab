@@ -175,6 +175,37 @@ class Device:
     build: str
 
 
+_LOOP = None
+
+
+def _get_loop():
+    """One process-wide event loop, created lazily."""
+    global _LOOP
+    import asyncio
+    if _LOOP is None or _LOOP.is_closed():
+        _LOOP = asyncio.new_event_loop()
+        asyncio.set_event_loop(_LOOP)
+    return _LOOP
+
+
+def _run_async(coro):
+    """Run a coroutine to completion from synchronous code.
+
+    asyncio.get_event_loop().run_until_complete() cannot be used from a
+    fresh thread on Python >= 3.12: it raises "There is no current event
+    loop" before any I/O happens (this lab's interpreter is 3.15, and
+    pymobiledevice3 >= 11.4x is async).
+
+    It must also NOT be asyncio.run(): that builds and closes a NEW loop per
+    call, while pymobiledevice3's LockdownClient caches a Task/Future bound to
+    the loop it was first used on. The second call then dies with
+    "got Future attached to a different loop" — which is exactly what happens
+    when start_lockdown_service() runs after detect_device(). One loop for the
+    whole process is the fix.
+    """
+    return _get_loop().run_until_complete(coro)
+
+
 def _create_lockdown(serial: str = None):
     """pymobiledevice3 renamed the usbmux lockdown constructor across major
     versions — support both API generations."""
@@ -188,8 +219,7 @@ def _create_lockdown(serial: str = None):
 def detect_device() -> Device:
     lockdown = _create_lockdown()
     if inspect.iscoroutine(lockdown):   # newer pymobiledevice3 is async
-        import asyncio
-        lockdown = asyncio.get_event_loop().run_until_complete(lockdown)
+        lockdown = _run_async(lockdown)
     v = lockdown.all_values
     return Device(
         udid=v.get("UniqueDeviceID", ""),
@@ -269,8 +299,7 @@ class ExploitChannel:
             return
         self.lockdown = _create_lockdown(serial=self.device.udid)
         if inspect.iscoroutine(self.lockdown):   # newer pymobiledevice3 is async
-            import asyncio
-            self.lockdown = asyncio.get_event_loop().run_until_complete(self.lockdown)
+            self.lockdown = _run_async(self.lockdown)
 
     def open(self):
         if self.app_host:
@@ -289,8 +318,7 @@ class ExploitChannel:
                 or self.lockdown.start_lockdown_service
             sock = starter(STAGING_SERVICE)
             if inspect.iscoroutine(sock):   # newer pymobiledevice3 is async
-                import asyncio
-                sock = asyncio.get_event_loop().run_until_complete(sock)
+                sock = _run_async(sock)
             self.sock = sock
         except Exception as e:
             raise RuntimeError(

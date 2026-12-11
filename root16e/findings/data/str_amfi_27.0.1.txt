@@ -1,0 +1,1152 @@
+ *)}@
+!dataSize || data
+!vnode_isdir(vp)
+"%s" @%s:%d
+"%s: /chosen is missing unique-device-id-string" @%s:%d
+"%s: /chosen/unique-device-id-string is too large: %d" @%s:%d
+"%s: missing ChipID or UniqueChipID: %p | %p" @%s:%d
+"AMFI cert overrun\n" @%s:%d
+"AMFI failed to initialize. This would compromise system security." @%s:%d
+"AMFI gave us too many certs\n" @%s:%d
+"AMFI mac policy could not be registered!" @%s:%d
+"AMFI: %s: Anomaly, code directory is NULL" @%s:%d
+"AMFI: %s: unable to obtain local signing public key at early boot" @%s:%d
+"AMFI: No AppleSocMisc?\n" @%s:%d
+"AMFI: No PMGR?\n" @%s:%d
+"AMFI: Unable to create a name matching for SCRD" @%s:%d
+"AMFI: Unable to match on SCRD endpoint" @%s:%d
+"AMFI: Unable to query BPR via AppleSocMisc: 0x%x\n" @%s:%d
+"AMFI: Unable to set BPR via AppleSocMisc: 0x%x\n" @%s:%d
+"AMFI: amfi-only-platform-code has unexpected size (%u)!" @%s:%d
+"AMFI: attempted to free OSEntitlements without invalidation" @%s:%d
+"AMFI: attempted to reinitialize OSEntitlementsReadOnly ceCtx: %p" @%s:%d
+"AMFI: attempted to reinitialize OSEntitlementsReadOnly data: %p" @%s:%d
+"AMFI: attempted to reinitialize OSEntitlementsReadOnly identity: %p" @%s:%d
+"AMFI: calling %s without xART storage support" @%s:%d
+"AMFI: failed OSEntitlements back-reference: %p | %p" @%s:%d
+"AMFI: failed to acquire UUID element from profile: %u" @%s:%d
+"AMFI: failed to acquire UUID string from profile: %u" @%s:%d
+"AMFI: failed to acquire entitlements buffer from profile: %u" @%s:%d
+"AMFI: failed to acquire entitlements element from profile: %u" @%s:%d
+"AMFI: failed to compute size for XML: %s\n" @%s:%d
+"AMFI: failed to compute size for deserialization: %s\n" @%s:%d
+"AMFI: failed to create OSDictionary copy: %u\n" @%s:%d
+"AMFI: failed to create profile context: %u" @%s:%d
+"AMFI: failed to deserialize legacy context: %s\n" @%s:%d
+"AMFI: failed to evaluate provisioning profile: %d" @%s:%d
+"AMFI: failed to serialize as XML: %s\n" @%s:%d
+"AMFI: failed to validate entitlements from profile: %u" @%s:%d
+"AMFI: inconsistency between instance and csBlob context" @%s:%d
+"AMFI: inconsistency between instance and monitor context: %u | %u" @%s:%d
+"AMFI: inconsistency in DER entitlements length: %u | %lu" @%s:%d
+"AMFI: no /model device tree node!" @%s:%d
+"AMFI: no amfi-only-platform-code device tree node!" @%s:%d
+"AMFI: no chosen device tree node!" @%s:%d
+"AMFI: no protected-data-access device tree node!" @%s:%d
+"AMFI: no root device tree node!" @%s:%d
+"AMFI: not booted with security-mode-change-enabled\n" @%s:%d
+"AMFI: not capturing mobile obliteration state" @%s:%d
+"AMFI: protected-data-access has unexpected size (%u)!" @%s:%d
+"AMFI: unable to adjust without monitor: %u" @%s:%d
+"AMFI: unable to create legacy CE context from monitor CE context: %u" @%s:%d
+"AMFI: unable to get legacy context after adjustment without monitor: %u" @%s:%d
+"AMFI: unable to obtain legacy CE context from CE context: %u" @%s:%d
+"AMFI: unexpected OSEntitlements adjustment with monitor" @%s:%d
+"AMFI: unexpected OSEntitlements adjustment without monitor" @%s:%d
+"AMFI: unexpectedly failed to obtain AKS services" @%s:%d
+"Bad AMFI Detached Certs size" @%s:%d
+"Cannot unload AMFI - policy is not dynamic\n" @%s:%d
+"Constraint array failed to validate" @%s:%d
+"CoreEntitlments has triggered a panic\n" @%s:%d
+"Couldn't allocate memory for a denylist" @%s:%d
+"Failed to add encyclopedia to MetaEncyclopedia" @%s:%d
+"Should have fatal failure description pointers when we are enforcing" @%s:%d
+"Should not reach here proc: %d library: %d" @%s:%d
+"Should not reach here, uncategorized constraint category: %d" @%s:%d
+"Unknown validation category %d" @%s:%d
+"Validation category %d should not reach here" @%s:%d
+"amfid is broken. (%s) (%d) (%d) (%d)" @%s:%d
+"can't has cs_enforcement_disable" @%s:%d
+"com.apple.CoreDevice.dtdebugproxyd0
+"previously valid CE result has become invalid" @%s:%d
+$and operator disallowed for active fact
+$and-array
+$and-array0
+$flag-check
+$in0}
+$optional
+$optional only supports a single dependent operation
+$or operator disallowed for active fact
+$or-array
+$or-array0
+$query
+$query deserialization failed since it has an invalid query definition
+$query090/
+%08X-%016llX
+%s (pid %u) not allowed for Restricted Execution Mode state (%s)
+%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is not present in any trustcache
+%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is unsigned
+%s called with NULL cred
+%s called with NULL proc
+%s disallowed on non-platform process
+%s disallowed without %s
+%s not allowed for Restricted Execution Mode state (%s)
+%s not allowed for Restricted Execution Mode state (%s): code is not present in any trustcache
+%s not allowed for Restricted Execution Mode state (%s): code is unsigned
+%s: %s disallowed due to OOP-JIT loader entitlement
+%s: %s disallowed due to OOP-JIT runner entitlement
+%s: %s: called.
+%s: %s: mem: type=%s ptr=%p size=%u (total=%u raw=%u data=%u types=%u) %s:%d (%s).
+%s: %s: returning, err = %ld, code=%u.
+%s: %s: returning, err = %ld, var=%u.
+%s: %s: returning, err = %ld.
+%s: %s: returning.
+%s: /chosen node not found
+%s: /product is missing udid-version
+%s: /product node not found
+%s: /product/udid-version has unexpected length: %u
+%s: /product/udid-version is not supported: %u
+%s: Hash type is SHA1
+%s: Internal error when creating code signature validation error (buffer allocation failed).
+%s: NVRAM service not available
+%s: PID %d is requesting a trust cache load
+%s: Possible race detected. Rejecting.
+%s: Process %d is checking if a cdhash is in the trust cache
+%s: Returning IOReturn 0x%x to process %d
+%s: Signature meets iphone VPN Prod policy
+%s: UUID expected but not provided
+%s: Unexpected match result %d
+%s: Unknown hash type %d
+%s: attempted to load duplicate trust cache -- switching to success
+%s: blob too large: %zu
+%s: built %s %s
+%s: copyBytesFromInputArguments failed: %d
+%s: copyTrustCacheAndManifestFromInputArgument failed: %d
+%s: copying private key from AMFI not supported on this platform
+%s: could not get current process
+%s: could not get entitlements
+%s: could not get target
+%s: could not query process for entitlements
+%s: cs_enforcement disabled by boot-arg
+%s: daemon replied with error: %d
+%s: daemon token not trusted
+%s: data length overflow: %zu (= %zu + %zu)
+%s: device is not unlocked (lock_state %d).
+%s: error %d when querying AKS for extended lock state, failing.
+%s: error copying in UUID: %d
+%s: error copying in args %d
+%s: error copying in args: %d
+%s: error copying in img4_aux_manifest_addr: %d
+%s: error copying in img4_manifest_addr: %d
+%s: error copying in img4_object_addr: %d
+%s: error copying in public key %d
+%s: error: %s
+%s: expected length overflow: %zu (total len %zu + %zu)
+%s: failed to copy in cdhash %d
+%s: failed to copy out public key: %d
+%s: failure getting can set denylist entitlement for process %d
+%s: failure getting load trust cache entitlement for process %d
+%s: img4_aux_manifest_addr expected but not provided
+%s: img4_manifest_addr expected but not provided
+%s: img4_object cannot have zero length
+%s: img4_object_addr expected but not provided
+%s: input too large: %llu
+%s: invalid error struct size: %zu
+%s: invalid load trust cache selector %d
+%s: loading duplicate trust cache (success)
+%s: loading trust caches disallowed by system state
+%s: local signing public key not available
+%s: local signing public key not available with daemon
+%s: mac_policy_register failed: %d
+%s: no registered daemon port
+%s: null address for public key
+%s: null arguments
+%s: only allowed process can modify the compilation service trust cache
+%s: only an allowed process can authorize local signing
+%s: only an allowed process can set local signing public key
+%s: prepare failed: %d
+%s: prepare failed: 0x%x
+%s: process %d attempted to use MAP_JIT but developer mode status has not been resolved!
+%s: process %d attempted to use MAP_JIT, but device still locked!
+%s: process %d not allowed to load trust cache
+%s: process %d not allowed to set denylist
+%s: process %s attempted to use MAP_JIT but jit is disallowed by system configuration
+%s: public key size not accepted: %zu
+%s: short input data: %zu < %zu
+%s: short input: %zu < %zu
+%s: target is not AppleMobileFileIntegrity object
+%s: token idversion (%d) does not match proc (%d)
+%s: token is untrusted: error %d getting cdhash
+%s: token is untrusted: hash does not match
+%s: token is untrusted: pid %d not found
+%s: total length overflow: %zu != %zu + %zu
+%s: unable to allocate %llu bytes
+%s: unable to extract img4 module: 0x%02X | 0x%02X | %u
+%s: unable to get %s (0x%x)
+%s: unable to get amfid daemon port: %d
+%s: unable to load trust cache: %d
+%s: unable to obtain AKS services for checking unlock state, failing.
+%s: unexpected cd hash length: %u
+%s: unrecognized method selector %d
+%s: vm_allocate failed
+%s: vm_map_copyin failed kr = %d
+%s: vm_map_unwire failed kr = %d
+%s: vm_map_wire failed kr = %d
+%s::%s CoreAnalyticsmatchingDict is null
+&amp;
+&apos;
+&quot;
+(*cs_flags & initial_cs_flags) == initial_cs_flags
+(data && dataLength && dataLength <= kACMControlMaxDataLength) || (!data && !dataLength)
+(data && dataLength && dataLength <= kACMEnvironmentVariableMaxDataLength) || (!data && !dataLength)
+(keybagUuid && keybagUuidLength == UUID_LEN) || (!keybagUuid && !keybagUuidLength)
+*com.apple.private.set-launch-type.internal0
++hh8k
+-restore
+/Library/Caches/com.apple.xbs/A1DFC313-3939-4260-93B4-338320D4E0E9/TemporaryDirectory.95Owi8/Sources/AppleCredentialManager_KernelLibs/ACMKernelLib/ACMKernelTransport.cpp
+/Library/Caches/com.apple.xbs/A1DFC313-3939-4260-93B4-338320D4E0E9/TemporaryDirectory.95Owi8/Sources/AppleCredentialManager_KernelLibs/common/CommonMem.c
+/Library/Caches/com.apple.xbs/A1DFC313-3939-4260-93B4-338320D4E0E9/TemporaryDirectory.95Owi8/Sources/AppleCredentialManager_KernelLibs/common/LibCall.c
+/arm-io/sep/iop-sep-nub/xART
+/arm-io/soc-misc
+/chosen
+/product
+0123456789abcdef
+1.0.5
+1122211222112012122222
+1211111212221212111
+12111112122212121111111111112
+12121122211
+121212
+12122
+1212212
+122222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222211
+21:26:02
+4H#@9(
+6hV@9iZ
+</integer>
+</string>
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0">
+<data>
+<integer>
+A memory allocation has failed
+ACM says dev mode is %llu
+ACMKernControl
+ACMKernGetEnvironmentVariable
+ACMKernSetEnvironmentVariable
+ACMKernelLib
+ACMKernelTransport
+AKSKernelServices
+AMFI Trust Cache Interface
+AMFI booted with research mode
+AMFI: %s
+AMFI: %s linkage size is too small
+AMFI: %s not allowed to map OOP-JIT %s
+AMFI: %s not allowed with universal profile
+AMFI: %s: %s has no entitlements
+AMFI: %s: Failed to allocate memory for fatal error message, cannot produce a crash reason.
+AMFI: %s: OOP-JIT signature has entitlements
+AMFI: %s: OOP-JIT signature represents main binary
+AMFI: %s: cannot securely resolve entitlements from NULL proc
+AMFI: %s: invalid OOP-JIT type
+AMFI: %s: oop-jit is disabled by system configuration
+AMFI: %s: required cs_blobs not available
+AMFI: %s: unable to allocate storage space for names
+AMFI: %s: unable to find code directory
+AMFI: %s: unable to obtain cs_blob on current_proc
+AMFI: %s: unsatisfied entitlements for loading OOP-JIT signature
+AMFI: %s: unsupported OOP-JIT type: %u
+AMFI: '%s' : locally signed jit is disabled by system configuration
+AMFI: '%s' cmsBlobInit failed: component=%#x error=%#x unique=%#x
+AMFI: '%s' cmsBlobVerify failed: component=%#x error=%#x unique=%u
+AMFI: '%s' cmsBlobVerifyWithAgilityHash failed: component=%#x error=%#x unique=%u
+AMFI: '%s' cmsBlobVerifyWithAgilityHash unsupported: unique=%#x
+AMFI: '%s' couldn't fetch certs
+AMFI: '%s' does not pass kernel-side policy for this model, bailing out.
+AMFI: '%s' has no CMS blob?
+AMFI: '%s' has no cd?
+AMFI: '%s' has short cd (%u)?
+AMFI: '%s' has short cms (%u), bailing out.
+AMFI: '%s' has zero length cms, but is not adhoc?
+AMFI: '%s' is adhoc signed.
+AMFI: '%s' no hash agility and first code directory is not the best one
+AMFI: '%s': Unrecoverable CT signature issue, bailing out.
+AMFI: '%s': disallowed entitlement key: %s
+AMFI: '%s': disallowed value for entitlement: %s
+AMFI: '%s': disallowing locally signed library with entitlements
+AMFI: '%s': has developer signature (%#llx) but developer mode is not enabled
+AMFI: '%s': local signed binary does not have a team identifier
+AMFI: '%s': local signed binary has an invalid team-identifier: %s
+AMFI: '%s': local signing public key not initialized
+AMFI: '%s': locally signed
+AMFI: '%s': locally signed signatures need to be at least 0x%X signature version (0x%X)
+AMFI: '%s': unable to find code directory
+AMFI: '%s': unsuitable CT policy %#llx for this platform/device, rejecting signature.
+AMFI: '%s': verification failed since local signing is restricted
+AMFI: ACM status %i
+AMFI: AMFICompleteSecurityBootMode | bootMode: %u
+AMFI: AMFIUpdateDeviceState
+AMFI: Booted in a VM
+AMFI: CC_Parent: Unknown Constraint category: %d
+AMFI: CC_Responsible: Unknown Constraint category: %d
+AMFI: CC_Self: Unknown Constraint category: %d
+AMFI: Couldn't copy buffer for the profile aux-sig
+AMFI: Developer Mode Is On
+AMFI: Developer Mode can not be enabled on trusted darwinOS.
+AMFI: Developer Mode is off (%i)
+AMFI: Disable developer mode since we couldn't get mobile obliteration status
+AMFI: Enabling developer mode since protected data is not available
+AMFI: Enabling developer mode since we are in mobile obliteration
+AMFI: Enabling developer mode since we are restoring....
+AMFI: Entitlement extraction failure in no entitlement check.
+AMFI: Entitlements present in no entitlement check. (length: %ld, ptr: %s)
+AMFI: Error: expected light weight code requirement, but data is not valid: %s
+AMFI: Failed to allocate ProcessAccessor objects
+AMFI: Failed to allocate memory for the failure description
+AMFI: Failed to get trust cache UUID for %s (TCReturn: 0x%02X | 0x%02X | %u)
+AMFI: Failed to get trust cache type for %s: (TCReturn: 0x%02X | 0x%02X | %u)
+AMFI: Failed to set cdhash in the SHA1 code directory usage event payload
+AMFI: Failed to set constraint identifier in the tle violation event payload
+AMFI: Failed to set constraint type in the tle usage event payload
+AMFI: Failed to set cpu_type in the SHA1 code directory usage event payload
+AMFI: Failed to set error code in the tle violation event payload
+AMFI: Failed to set error message in the tle violation event payload
+AMFI: Failed to set failed process validation category in the tle violation event payload
+AMFI: Failed to set filename in the SHA1 code directory usage event payload
+AMFI: Failed to set has_restricted_entitlements in the SHA1 code directory usage event payload
+AMFI: Failed to set launch type in the tle violation event payload
+AMFI: Failed to set launching process path in the tle violation event payload
+AMFI: Failed to set launching process validation category in the tle violation event payload
+AMFI: Failed to set match result in the tle violation event payload
+AMFI: Failed to set process identifier in the tle violation event payload
+AMFI: Failed to set signing identifier in the tle usage event payload
+AMFI: Failed to set signing_identifier in the SHA1 code directory usage event payload
+AMFI: Failed to set team identifier in the tle usage event payload
+AMFI: Failed to set team_identifier in the SHA1 code directory usage event payload
+AMFI: Failed to set validation category in the tle usage event payload
+AMFI: Failed to set validation_category in the SHA1 code directory usage event payload
+AMFI: Launch Constraint Violation (%senforcing), error info: c[%d]p[%d]m[%d]e[%d], (%.*s) launching proc[vc: %d pid: %d]: %s, launch type %d, failure proc [vc: %d pid: %d]: %s
+AMFI: Non-SMAC process %s not permitted to map library %s from SMAC
+AMFI: OOP-JIT %s is not meant for %s
+AMFI: OOP-JIT previews allowed through %s
+AMFI: OOP-JIT validation was unsuccessful.
+AMFI: Only launchd can set the application launch type
+AMFI: Only launchd can set the system service launch type (parent changed: %d)
+AMFI: Platform binary with platform identifier not in trust cache
+AMFI: SMAC process %s not permitted to map library %s from different SMAC
+AMFI: UDID support enabled: %u
+AMFI: Unknown Launch Type: %d
+AMFI: Validation Category info: current %s (%d) parent %s (%d) responsible %s (%d) launch type %d
+AMFI: XNU monitor refused profile
+AMFI: [1] informing daemon of developer mode state change
+AMFI: [2] informing daemon of developer mode state change
+AMFI: [ApplePMGRNub] latched BPR
+AMFI: [AppleSocMisc] latched BPR
+AMFI: [non-fatal] unable to accelerate context: %s | %u
+AMFI: _proc_check_inherit_ipc_ports returning %d for pid %u
+AMFI: allowed with a license-to-operate
+AMFI: allowing pid %u to inherit IPC ports (cur_vp entitled)
+AMFI: allowing pid %u to inherit IPC ports (get-task-allow)
+AMFI: allowing pid %u to inherit IPC ports (no entitlements)
+AMFI: allowing pid %u to inherit IPC ports (platform binary)
+AMFI: allowing pid %u to inherit IPC ports (teamid match)
+AMFI: amfi-allows-trust-cache-load has unexpected size (%u).
+AMFI: apple-internal profile allows all entitlements
+AMFI: armSecurityBootMode: invalid scalarInput
+AMFI: armSecurityBootMode: invalid scalarInputCount
+AMFI: armed security boot mode: %s
+AMFI: bailing out because of restricted entitlements.
+AMFI: can-execute-cdhash code in non-entitled context.
+AMFI: can-execute-cdhash is disabled by system configuration
+AMFI: code signature validation failed.
+AMFI: completeSecurityBootMode: invalid scalarInput
+AMFI: completeSecurityBootMode: invalid scalarInputCount
+AMFI: constraint violation %s has entitlements but is not a main binary
+AMFI: delaying developer mode latching...
+AMFI: developer mode is disabled, processes can not run invalid.
+AMFI: developer mode is enabled in the trusted darwinos research variant
+AMFI: developer mode is force enabled
+AMFI: device UDID not enforced
+AMFI: disabling Swift Playgrounds JIT services on iPhone devices
+AMFI: disabling local signing due to AKS error: %x
+AMFI: disabling local signing due to allow3rdParty = false
+AMFI: disabling local signing due to failed MO query: %d
+AMFI: disabling local signing due to key length: %lu
+AMFI: disabling local signing due to mobile obliteration
+AMFI: disabling local signing due to no protected data access
+AMFI: disabling local signing due to restore environment
+AMFI: empty profile provided: %s
+AMFI: evaluating provisioning profile: %.*s
+AMFI: failed formatting for security boot mode: %u
+AMFI: failed to arm security boot mode: %u
+AMFI: failed to copy profile data into kernel allocation
+AMFI: failed to create OSObject copy: %u
+AMFI: failed to create kernel allocation for profile
+AMFI: failed to set auxiliary_info for auxiliary info
+AMFI: failed to set filename for auxiliary info
+AMFI: failed to set monitor for auxiliary info
+AMFI: failed to set platform for auxiliary info
+AMFI: failed to set research_variant for auxiliary info
+AMFI: failed to set signing_identifier for auxiliary info
+AMFI: failed to set team_identifier for auxiliary info
+AMFI: failed to set trust_level for auxiliary info
+AMFI: file (%s) contains an invalid launch constraint on in slot %d, ignoring
+AMFI: file (%s) failed to parse a launch constraint on in slot %d (%s), ignoring
+AMFI: finished: %i %i
+AMFI: hook..execve() killing %s (pid %u): %s
+AMFI: hook..execve() killing %s (pid %u): Attempt to execute a Legacy VPN Plugin.
+AMFI: hook..execve() killing %s (pid %u): Attempt to execute completely unsigned code (must be at least ad-hoc signed).
+AMFI: hook..execve() killing %s (pid %u): dyld signature cannot be verified. You either have a corrupt system image or are trying to run an unsigned application outside of a supported development configuration.
+AMFI: local signing validation was unsuccessful.
+AMFI: no alternative entitlements for OOP-JIT type: %u
+AMFI: only sysdiagnose can set the sysdiagnose launch type (parent changed: %d)
+AMFI: process with pid %u is not CS_VALID, not honoring entitlements.
+AMFI: profile disallowed due to developer mode
+AMFI: profile does not provision any developer certificates
+AMFI: profile does not provision any devices
+AMFI: profile does not provision claimed entitlements
+AMFI: profile does not provision current device
+AMFI: profile does not provision developer certificate
+AMFI: profile not registered with XNU monitor without cs_blob
+AMFI: profile provisions claimed entitlements
+AMFI: profile provisions current device
+AMFI: profile provisions developer certificate
+AMFI: profile validated the code signature
+AMFI: providing XNU monitor with auxiliary signature
+AMFI: queried model name from device tree: %s
+AMFI: research variant relaxes lock-state for trust caches: %u
+AMFI: run invalid not allowed
+AMFI: skipping PMGRAON latch due to AVP
+AMFI: task_for_pid() not allowed
+AMFI: trying to get developer mode status from ACM
+AMFI: unable to obtain AKS services
+AMFI: unable to obtain local signing public key from AKS: %x
+AMFI: unable to validate entitlements: %u
+AMFI: using cached detached cert data for %s
+AMFI: using universal provisioning profile
+AMFI: vn_getpath() returned %d.
+AMFI: vnode_check_signature called with platform %d
+AMFIGetLocalSigningPublicKey
+AMFIInMobileObliterationPhase
+AMFIProfiles.cpp
+AMFIProtectedDataAvailable
+AMFISetLocalSigningPublicKey
+API Misuse
+App Store Fast Path -> %s
+Apple Mobile File Integrity
+AppleCredentialManager
+AppleInternalProfile
+AppleMobileFileIntegrity
+AppleMobileFileIntegrity.cpp
+AppleMobileFileIntegrityUserClient
+ApplePMGRNub
+AppleSoCMisc
+Array contains too many elements
+AssertMacros: %s (value: 0x%lx), %s, file: %s:%d
+Attempted resurection of an object
+Attempted to execute a non-iterable query
+Attempted to execute unknown CoreEntitlements operation
+Attempting to select a boolean value from a non-boolean DER object
+Attempting to select a data value from a non-data DER object
+Attempting to select a string value from a non-string DER object
+Attempting to select an integer value from a non-integer DER object
+Aug 13 2026
+B16@?0^{?={der_vm_context=^{CERuntime}{CEAccelerationContext=^{CEAccelerationElement}Q}QBB(?={ccder_read_blob=**}{?=**})}{der_vm_context=^{CERuntime}{CEAccelerationContext=^{CEAccelerationElement}Q}QBB(?={ccder_read_blob=**}{?=**})}II^v}8
+BATS_TESTPLAN_ID
+Bad things happened.
+Bool op requires boolean parameter
+Boolean tokenIsTrusted(audit_token_t)
+CEBuildIndexForContext
+CEDeserialization length mismatch
+CEDeserialize_block_invoke
+CEIndexSizeForContext
+CESerializeXML
+CEValidateWithOptions
+CSBlobAccessor.cpp
+Caller provided a disallowed launch type
+Caller provided an invalid constraint as a spawnattr
+Cannot be both OOP-JIT loader and runner simultaneously
+CertManager.cpp
+Code has restricted entitlements, but the validation of its code signature failed.
+ConfigurationSettings.cpp
+Constraint categories are not supported when matching against a running process (cc:%lld)
+Constraint category disallowed in spawn attr
+Constraint category parent constraint can't be enforced because parent has changed
+Constraint is too deeply nested. Failing to avoid recursion overflow
+Constraint not matched
+Constraint size (%zu) exceeds maximum %d
+ConstraintCategories.cpp
+ConstraintUtilities.cpp
+CoreAnalyticsHub
+CoreEntitlements: subset | %.*s: 0x%04X
+CoreEntitlements: validation | %.*s: 0x%04X
+Couldn't allocate buffer for cms blob
+Couldn't fetch detached certificates for %s
+Couldn't find daemon.
+Couldn't find trust cache UUID for library from SMAC
+Couldn't find trust cache UUID for process when mapping library from SMAC
+Developer mode is disabled, %*.s is disallowed
+DeveloperCertificates
+Disallowing: found launch warnings for %s
+Embedded parent constraint can't be enforced because parent has changed
+Embedded self constraint can't be enforced because parent has changed
+EntitlementPolicy.h
+Entitlements
+Entitlements element not allowed
+Entry count is too large, failing: %lld
+Error communicating with amfid while checking launch warnings for %s
+Error getting DER
+Error getting XML
+Expected operator string in Array tuple
+Fact not allowed in context
+Failed during buffer decoding
+Failed to cast CoreAnalyticsHub
+Failed to get path for vnode
+Got an unexpected type (not a dictionary) when trying to generate a query operation.
+Got an unexpected type (not a dictionary) when trying to generate dependent operations for evaluation.
+Got an unexpected type (not a sequence) when trying to read the array of matches.
+Got an unexpected type (not an integer) when trying to generate an integer operation.
+Got an unexpected type (not an integer, string or data) when trying to generate an In operation.
+I!@yI
+INTEGRITY_CHECK_SENTINEL_01
+IODTNVRAM
+In Operation expected the Fact to be an integer, string or data
+Incorrect number of elements in operator Array tuple
+Int op requires int parameter
+Internal
+Internal Error: No cdhash found.
+Invalid Arguments
+Invalid data length: %lld entries, %u bytes
+Invalid denylist
+Invalid fact type for this operation (expected a string)
+Invalid fact type for this operation (expected an integer or bool)
+Invalid fact type for this operation (expected data)
+Kik8,
+LOCALSPKEY
+LOCALSPKEY.swift-playgrounds-
+LWCR: invalid version / compatible version fields
+LWCRs 'requirements' field is not a dictionary
+LWCRs are not encoded correctly
+LWCRs constraint category cannot be less that zero
+LWCRs do not specify a constraint category or explicit requirements
+Launch Constraint Violation, error info: c[%d]p[%d]m[%d]e[%d], (%.*s) launch type %d, failure proc [vc: %d]: %s
+Launch warning found for proc (fatal): %s
+LaunchConstraintPolicy.cpp
+LaunchConstraints.cpp
+LibCall_ACMGetEnvironmentVariable
+LibCall_ACMKernelControl
+LibCall_ACMSetEnvironmentVariable
+LibCall_BuildCommand
+Library Load Constraint Rejection: Rejecting '%s' (Team ID: %s, platform: %s) for process '%s(%d)' (Team ID: %s, platform: %s), reason: %.*s
+Library Process Constraint Rejection: Rejecting loading of '%s' (Team ID: %s, platform: %s) for process '%s(%d)' (Team ID: %s, platform: %s), reason: %.*s
+Library Validation failed: Rejecting '%s' (Team ID: %s, platform: %s) for process '%s(%d)' (Team ID: %s, platform: %s), reason: %s
+Library Validation overridden for '%s' (Team ID: %s, platform: %s) for process '%s(%d)' (Team ID: %s, platform: %s), overridden failure: %s
+Library violates process' library load contraint
+LibraryConstraints.cpp
+LocalSigning.cpp
+Locally Signed Fast Path -> %s
+MISDenylist.cpp
+Memory prepare failed: 0x%x
+MetaEncyclopedia.cpp
+No Process
+No error message set
+No process found pid: %d pidversion: %d
+No requirements in the provided constraint
+Non array element found in operator Array
+Non-Fatal: failed to change validation category from %d to %d at %s
+Non-SMAC process not permitted to map library from SMAC
+Not a CoreEntitlements error!
+Not eligible for acceleration
+Null query context
+OOP-JIT Signed Fast Path -> %s
+OOP-JIT loader entitlement is an incorrect type
+OOP-JIT runner entitlement is an incorrect type
+OOP-JIT signature not valid for mapping process
+OSBoundedPtr.h
+OSDetachedCertificates
+OSEntitlements
+OSEntitlements.cpp
+Only platform code can set launch constraints
+Only platform code can set launch constraints on its parent
+Only platform code can set launch constraints on its responsible process
+Only platform code can set launch constraints on itself
+Over-release of an object
+PQC code signing support compiled in
+Private Cloud Compute
+Process violates library's library load constraint
+Process was launched as a sysdiagnose helper unexpectedly
+Process was launched as a system service unexpectedly but met System Service constraints
+ProvisionedDevices
+ProvisionsAllDevices
+QA Hierarchy used -> %s
+Query Operation expected the Fact to be a CoreEntitlements dictionary
+Query cannot be satisfied
+RefCounted object destroyed, but is not fully released
+Requirement not satisfied: %.*s
+Respecting MIS launch warning: %s
+Restricted Execution Mode state(%s): %s (pid %u) would be disallowed by policy, but is allowed by boot-args
+Restricted Execution Mode state(%s): %s would be disallowed by policy, but is allowed by boot-args
+Root installed sysdiagnose helper allowed: %s
+Root installed system service allowed: %s
+S24@?0r^{_CEKeyValuePair={_CEElement={?=*Q}{?=Q{?=*Q}}}{_CEValueTypePair=I{_CEElement={?=*Q}{?=Q{?=*Q}}}}}8^{_CEIterateArgs=Q^vB}16
+S24@?0r^{_CEValueTypePair=I{_CEElement={?=*Q}{?=Q{?=*Q}}}}8^{_CEIterateArgs=Q^vB}16
+SMAC process not permitted to map library from different SMAC
+Security research enabled
+Setting up notifier for %s
+StaticPlatformPolicy<%d>: Unable to match identity
+StaticPlatformPolicy<%d>: no registered daemon port
+StaticPlatformPolicy<%d>: unable to verify audit token came from amfid
+StaticPlatformPolicy<%d>: verify_code_directory interrupted
+StaticPlatformPolicy<%d>: verify_code_directory returned 0x%x
+StaticPlatformPolicy<%d>: verify_code_directory server is dead
+String contains an embedded NUL
+String op requires string parameter
+Support.cpp
+System process was launched as an application unexpectedly
+T)a@9
+The ConstraintCategory types that are enforcing
+The array of dependent operations is empty.
+The dictionary of dependent operations is empty.
+The offset of the pointer inside its valid memory range can't be represented using int32_t
+The range of valid memory is too large to be represented by this type, or [begin, end) is not a well-formed range
+The signature could not be validated because AMFI could not load its entitlements for validation: %s
+The system only allows platform binaries until developer mode status has been resolved, and the code is not a platform binary
+There should only be one operation to match a fact
+This LWCR is not compatible with this runtime
+This bounded_ptr is pointing to memory outside of what can be represented by a native pointer.
+Too many elements in dictionary
+UTC Time element not allowed
+UTIL_OPTIONAL_BUFFER(outBuffer,outSize)
+Unable to allocate %llu bytes
+Unexpected key for parsing context
+Unexpected operator in Array tuple
+Unexpected type in Array tuple
+Unexpected type of an fact declaration.
+Unexpected type of an operation declaration.
+Unexpected type to match against
+Unexpected type to match against during iteration
+Unknown DER entitlements encoding
+Unknown UTC Time encoding
+Unknown boolean encoding
+Unknown data encoding
+Unknown launch type
+Unknown numeric string encoding
+Unknown string encoding
+Unsatisfied Entitlements: %s
+Validation of denylist failed: not sorted
+Verification failed
+When validating %s:
+[%s]: %s
+[%s]: entitlements blob has unexpected version %lld
+[%s]: subset validation failed, bool value of key '%.*s' not allowed
+[%s]: subset validation failed, integer value of key '%.*s' not allowed
+[%s]: subset validation failed, key %.*s with value '%.*s' not allowed
+[%s]: subset validation failed, key not found in the superset '%.*s'
+[%s]: subset validation failed, string array of key '%.*s' not allowed
+[%s]: subset validation failed, type mismatch for key '%.*s' %lu != %lu 
+_acmService
+_allocatedMem.data >= size
+_allocatedMem.total >= size
+_amfi_copy_seatbelt_profile_names
+_checkForOOPJit
+_checkOOPJitLibraryValidation
+_load_trust_cache
+_oopJITLibraryValidationEntitlement
+_proc_satisfies_constraint
+_process_matches_constraint
+_unload_trust_cache
+_validateOOPJit
+acmService
+acm_mem_alloc_info
+acm_mem_free_info
+alloc_vm_buffer
+allows_security_research
+amfi-allows-trust-cache-load
+amfi-only-platform-code
+amfi.OSEntitlements
+amfi_allow_3p_launch_constraints
+amfi_enforce_cc_types
+amfi_enforce_launch_constraints
+amfid_validated
+apple-internal
+application-identifier
+array decoding failure
+auxiliary_info
+beta-reports-active
+bool decode failure
+boolean should be exactly 1 byte
+boolean_t deviceUnlocked(bool *)
+bounded_ptr<T>::operator*: Dereferencing this pointer would access memory outside of the bounds set originally
+bounded_ptr<T>::operator+=(n): Adding the specified number of bytes to the offset representing the current position would overflow.
+bounded_ptr<T>::operator+=(n): Calculating the number of bytes to add to the offset (n * sizeof(T)) would trigger an overflow
+callout out to amfid for %s %s, return %d valid: %d isApple: %d
+can-execute-cdhash
+cdhash
+cdhash != NULL
+cdhash-full
+checkForLaunchWarningsInDaemon
+chip-id
+cmd = (acm_command_t *)acm_malloc_data(cmdSize)
+code-signing-flags
+com.apple.BlastDoor
+com.apple.CoreLocation.PrivateMode
+com.apple.IDSBlastDoorService
+com.apple.IDSBlastDoorSupport
+com.apple.MediaAnalysisBlastDoorService
+com.apple.MediaAnalysisBlastDoorSupport
+com.apple.MessagesAirlockService
+com.apple.MessagesBlastDoorService
+com.apple.MessagesBlastDoorSupport
+com.apple.MobileFileIntegrity
+com.apple.QuartzCore.global-capture
+com.apple.QuartzCore.secure-capture
+com.apple.QuartzCore.secure-mode
+com.apple.RecoveryDiagnose.recoverydiagnosed
+com.apple.RecoveryOS-Agent
+com.apple.TelephonyBlastDoorService
+com.apple.TelephonyBlastDoorSupport
+com.apple.WalletBlastDoorService
+com.apple.WalletBlastDoorSupport
+com.apple.WebKit.WebContent
+com.apple.abm-helper
+com.apple.accounts.appleaccount.fullaccess
+com.apple.amfi.developer_mode_state
+com.apple.amfi.tle_violation.v2
+com.apple.avfoundation.allow-capture-filter-rendering
+com.apple.avfoundation.allow-still-image-capture-shutter-sound-manipulation
+com.apple.backboardd.debugapplications
+com.apple.backboardd.launchapplications
+com.apple.basebandd.xpc.allow
+com.apple.bash
+com.apple.bbswbypass0
+com.apple.brctl
+com.apple.camera.iokit-user-access
+com.apple.coretelephony.Identity.get
+com.apple.cs-auxiliary-info
+com.apple.developer.app-management-domain
+com.apple.developer.cs.allow-jit
+com.apple.developer.swift-playgrounds-app
+com.apple.developer.swift-playgrounds-app.development-build
+com.apple.developer.team-identifier
+com.apple.developer.web-browser-engine.webcontent
+com.apple.diagnosticd.diagnostic
+com.apple.driver.AppleMobileFileIntegrity
+com.apple.family
+com.apple.keystore.access-keychain-keys
+com.apple.keystore.auth-token
+com.apple.keystore.device
+com.apple.keystore.devicebackup
+com.apple.keystore.sik.access
+com.apple.keystore.stash.access
+com.apple.locationd.activity
+com.apple.locationd.private_info
+com.apple.mbfloagent0
+com.apple.mis.warning
+com.apple.mobilenotes
+com.apple.networkdiagnosticsd
+com.apple.nvram.boot-args-set-allow
+com.apple.private.CallHistory.read
+com.apple.private.MobileContainerManager.allowed
+com.apple.private.MobileGestalt.AllowProtectedKeys
+com.apple.private.accounts.allaccounts
+com.apple.private.amfi.can-check-trust-cache
+com.apple.private.amfi.can-execute-cdhash
+com.apple.private.amfi.can-load-cdhash
+com.apple.private.amfi.can-load-trust-cache
+com.apple.private.amfi.can-set-denylist
+com.apple.private.amfi.developer-mode-control
+com.apple.private.amfi.garbage-collect-profiles
+com.apple.private.apfs.revert-to-snapshot
+com.apple.private.assetsd.nebulad.access
+com.apple.private.avfoundation.capture.nonstandard-client.allow
+com.apple.private.cloudkit.spi
+com.apple.private.contacts
+com.apple.private.corespotlight.receiver
+com.apple.private.cs.debugger
+com.apple.private.email
+com.apple.private.enable-swift-playgrounds-validation
+com.apple.private.hid.manager.client
+com.apple.private.host-exception-port-override
+com.apple.private.kernel.system-override
+com.apple.private.mediaexperience.suppressrecordingstatetosystemstatus
+com.apple.private.oop-jit.loader
+com.apple.private.oop-jit.runner
+com.apple.private.osanalytics.defaults.allow
+com.apple.private.osanalytics.defaults.read-all.allow
+com.apple.private.photoanalysisd.access
+com.apple.private.playgrounds-local-signing-allowed
+com.apple.private.security.container-manager
+com.apple.private.security.datavault.controller
+com.apple.private.security.disk-device-access
+com.apple.private.security.install
+com.apple.private.security.install.heritable
+com.apple.private.security.no-container
+com.apple.private.security.no-sandbox
+com.apple.private.security.restricted-nvram-variables.heritable
+com.apple.private.security.storage-exempt.heritable
+com.apple.private.security.storage.AppBundles
+com.apple.private.security.storage.DiagnosticReports.read-write
+com.apple.private.security.storage.Messages
+com.apple.private.security.storage.Photos
+com.apple.private.security.storage.trustd-private
+com.apple.private.set-exception-port
+com.apple.private.system-keychain
+com.apple.private.tcc.allow
+com.apple.private.tcc.allow.overridable
+com.apple.private.tcc.manager
+com.apple.private.thread-set-state
+com.apple.private.uninstall.deletion
+com.apple.private.vfs.snapshot
+com.apple.recoveryos_agent
+com.apple.rootless.datavault.controller
+com.apple.rootless.install
+com.apple.rootless.install.heritable
+com.apple.rootless.restricted-nvram-variables.heritable
+com.apple.security.get-movable-control-port
+com.apple.security.get-task-allow
+com.apple.sh
+com.apple.sha1.code_directory.usage
+com.apple.springboard
+com.apple.sysdiagnosed
+com.apple.sysdiagnosed0
+com.apple.system-task-ports
+com.apple.system-task-ports.control
+com.apple.system-task-ports.inspect
+com.apple.system-task-ports.read
+com.apple.system-task-ports.token.control
+com.apple.system-task-ports.token.corpse
+com.apple.system-task-ports.token.inspect
+com.apple.system-task-ports.token.read
+com.apple.tle.constraints.usage
+com.apple.vpn.installer_events
+com.apple.wifi.manager-access
+com.apple.wifivelocityd
+com.apple.wlan.authentication
+command
+commandSize
+compilation-service
+const kks_services_t *AKS_services()
+constraint_identifier
+constraint_type
+copyOSEntitlements
+copyPackedData failed: %d
+copyTrustCacheAndManifestFromInputArgument
+copy_keys_to_accelerator_block_invoke
+could not decode size for next DER sub-sequence
+could not decode tag for next DER sub-sequence
+cpu_type
+critical failure during xml serialization, start != end
+cryptex1.boot.app
+cryptex1.boot.os
+cryptex1.boot.rosetta
+cryptex1.generic
+cryptex1.generic.supplemental
+cryptex1.preboot.app
+cryptex1.preboot.os
+cryptex1.safari-downlevel
+cs_enforcement_disable
+csflags
+curr_path
+curr_validation_category
+darwinos-ramdisk0B
+darwinos-security-environment
+data element not allowed
+dataOutBuffer && dataInOutLength
+der_decode_boolean
+der_decode_data
+der_decode_entitlements
+der_decode_key_value
+der_decode_next
+der_decode_number
+der_decode_numeric_string
+der_decode_string
+der_decode_utc_time
+der_validate_array
+der_validate_dictionary
+der_vm_bool_from_context
+der_vm_buffer_from_context
+der_vm_data_from_context
+der_vm_execute_integer_value_allowed
+der_vm_execute_match_bool
+der_vm_execute_match_integer
+der_vm_execute_match_string
+der_vm_execute_match_string_prefix
+der_vm_execute_nocopy
+der_vm_execute_select_index
+der_vm_execute_select_key
+der_vm_execute_select_longest_matching_key
+der_vm_execute_string_prefix_value_allowed
+der_vm_execute_string_value_allowed
+der_vm_integer_from_context
+der_vm_iterate_b
+der_vm_string_from_context
+developer mode status
+developer mode status has been resolved
+developer-mode
+developer_app_executions
+developer_mode_resolved
+developer_mode_state
+developer_mode_status
+dictionary decoding failure
+dictionary key / value decoding failure
+dictionary key is not a valid string
+dictionary keys are not sorted or not unique
+dictionary value verification failure
+disabled
+dynamic
+dynamic-codesigning
+enabled
+encountered invalid element in an array
+encountered invalid element in an iterable
+encountered invalid tag
+entitlement validation failed, binary has XML entitlements but no DER slot is present.
+entitlements
+entitlements blob does not have CCDER_CONSTRUCTED_SET coding
+entitlements blob does not have CCDER_ENTITLEMENTS coding
+entitlements blob does not have CCDER_ENTITLEMENTS_DICT as the second element
+entitlements too large
+entitlements too small
+err == 0 
+error copying in constraint %d
+error_code
+error_msg
+evaluateLibraryLoadConstraintOnLibrary() could not copy out error msg '%s', error: %d
+evaluateLibraryLoadConstraintOnProcess() could not copy out error msg '%s', error: %d
+extra data at the end of element
+factless operator disallowed for active fact
+fail_path
+fail_validation_category
+failed getting DER entitlements
+failed getting entitlements
+failed parsing DER entitlements
+failed to construct an LWCR from the provided buffer (error: %d)
+fast-path-appstore
+fast-path-local
+fatal error detected during OOP-JIT signature validation
+fatal error when decoding key/value pair
+filename
+get-task-allow
+getBPR
+getOSEntitlements
+getOSEntitlementsFromProcSecure
+global.bootability-brain
+global.ota-update-brain
+global.pdi
+h"P9H
+h,8+hh8k
+has_restricted_entitlements
+heap underflow / memory tracking issue?
+iPhone
+img_vp
+in-kernel
+in-tc-with-constraint-category
+inSize >= sizeof(acm_command_t)
+index size overflow
+info-plist-hash
+initAppleCredentialService
+initCoreAnalyticsService
+initUDIDEnforcement
+int _authorize_local_signing(struct proc *, user_addr_t)
+int _check_authorize_local_signing_entitlement(struct proc *)
+int _check_cdhash_in_trustcache(struct proc *, user_addr_t)
+int _get_local_signing_private_key(struct proc *, user_addr_t)
+int _get_local_signing_public_key(struct proc *, user_addr_t)
+int _proc_check_map_anon(proc_t, kauth_cred_t, user_addr_t, user_size_t, int, int, int *)
+int _set_local_signing_public_key(struct proc *, user_addr_t)
+integer_allowed_iterate
+invalid arguments passed in
+invalid dictionary element
+invalid tag or length
+iokit.OSDetachedCertificates
+iokit.OSEntitlements
+is-init-proc
+is-kernel-proc
+is-main-binary
+is-sip-protected
+iterable decoding failure
+iteration over a non-iterable type
+kern.hv_vmm_present
+kern.osreleasetype
+kern_return_t _initializeAppleMobileFileIntegrity()
+key / value decoding failure
+key contains an embedded NUL
+key length is invalid
+key-value pair contains extra elements
+launch constraints are allowed for 3rd parties
+launch constraints enforced
+launch environment logging
+launch-type
+launch_constraints_3rd_party_allowed
+launch_constraints_cc_types_enforced
+launch_constraints_enforced
+launch_env_logging
+launch_type
+library_validation_failure
+library_validation_failure() could not copy out error msg '%s', error: %d
+loadFromCE
+loadTrustCacheWithExternalManifest
+loadTrustCacheWithType
+lockdown_mode_state
+mapped file has no Team ID and is not a platform binary (signed with custom identity or adhoc?)
+mapped file has no cdhash, completely unsigned? Code has to be at least ad-hoc signed.
+mapped file has wrong signer type
+mapping process and mapped file (non-platform) have different Team IDs
+mapping process has no Team ID and is not a platform binary
+mapping process is a platform binary, but mapped file is not
+match_result
+ml-compiler
+model
+modify-anchor-certificates
+monitor
+no code signature
+non-NULL
+not allowing mapping of development code into production process
+number too large
+numeric string element not allowed
+oblit-inprogress
+on-authorized-authapfs-volume
+on-system-volume
+oop-jit
+os-environment
+os_add_overflow(sizeof(acm_command_t), dataSize, &cmdSize) == 0 
+osenvironment
+performCommand
+performCommandFunc
+performCommandV3
+personalized.cryptex-research
+personalized.cryptex1.update-brain
+personalized.ddi
+personalized.engineering-root
+personalized.mobile-asset-brain
+personalized.mobile-asset-code
+personalized.pdi
+personalized.supplemental-ephemeral
+personalized.supplemental-persistent
+platform
+platform binary with platform identifier not in trust cache
+platform-application
+platform-identifier
+platform-identifier-for-current-process
+pqc_codesigning_enabled
+previews
+process_identifier
+protected-data-access
+qa-path-appstore
+recursion limit reached
+recursivelyValidateEntitlements
+research.com.apple.license-to-operate
+research_variant
+restricted execution mode status
+restricted_execution_mode_status
+retained
+run-unsigned-code
+runtime doesn't support acceleration
+seatbelt-profiles
+security-mode-change-enable
+sep-endpoint,scrd
+service
+serviceMatchingDict
+setBPR
+signing-identifier
+signing_identifier
+sip-enabled
+site.ACMCredential
+site.ACMCredential.ACMCredentialDataAP
+site.ACMCredential.ACMCredentialDataBiometryMatchAttempted
+site.ACMCredential.ACMCredentialDataBiometryMatched
+site.ACMCredential.ACMCredentialDataContinuityUnlock
+site.ACMCredential.ACMCredentialDataKextDenyList
+site.ACMCredential.ACMCredentialDataPasscodeValidated
+site.ACMCredential.ACMCredentialDataPasscodeValidated2
+site.ACMCredential.ACMCredentialDataPassphraseEntered
+site.ACMCredential.ACMCredentialDataPassphraseExtractable
+site.ACMCredential.ACMCredentialDataSecureIntent
+site.ACMCredential.ACMCredentialDataSignature
+site.ACMCredential.ACMCredentialDataUserOutputDisplayed
+site.ACMCredentialRef
+site.ACMHandleWithPayload
+site.ACMRequirement
+site.ACMRequirement.ACMRequirementDataAP
+site.ACMRequirement.ACMRequirementDataAccessGroups
+site.ACMRequirement.ACMRequirementDataBiometryMatchAttempted
+site.ACMRequirement.ACMRequirementDataBiometryMatched
+site.ACMRequirement.ACMRequirementDataBiometryMatchedWithAttributes
+site.ACMRequirement.ACMRequirementDataKeyRef
+site.ACMRequirement.ACMRequirementDataPasscodeValidated
+site.ACMRequirement.ACMRequirementDataPasscodeValidatedWithAttributes
+site.ACMRequirement.ACMRequirementDataPassphraseEntered
+site.ACMRequirement.ACMRequirementDataPushButton
+site.ACMRequirement.ACMRequirementDataPushButtonWithAttributes
+site.ACMRequirement.ACMRequirementDataRatchet
+site.ACMRequirement.ACMRequirementDataSecureIntent
+site.ACMRequirement.ACMRequirementDataSecureStateWithAttributes
+site.ACMRequirement.ACMRequirementDataUserOutputDisplayed
+site.AndOperation
+site.AppleMobileFileIntegrity
+site.AppleMobileFileIntegrityUserClient
+site.BinaryDataOp
+site.BinaryIntOp
+site.BinaryStrOp
+site.CEAccelerationElement_t
+site.ConstErrorOperation
+site.InOperation
+site.LaunchTypeApplicationPolicy
+site.LaunchTypeNonePolicy
+site.LaunchTypeSysdiagnosePolicy
+site.LaunchTypeSystemServicePolicy
+site.OptionalOperation
+site.OrOperation
+site.ProcessAccessor
+site.QueryOperation
+site.RefCounted
+site.T
+site.VnodeLazyPath
+site.amfi_interface_constraint_match_result_t
+site.amfid_failed_entitlements_desc_t
+site.char *
+site.char*
+slotHashSize
+srd_allow_trust_caches_when_locked
+static IOReturn AppleMobileFileIntegrityUserClient::copyBytesFromInputArguments(IOExternalMethodArguments *, void **, IOByteCount *)
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *)
+static IOReturn AppleMobileFileIntegrityUserClient::loadCompilationServiceCodeDirectoryHash(OSObject *, void *, IOExternalMethodArguments *)
+static IOReturn AppleMobileFileIntegrityUserClient::loadTrustCache(OSObject *, void *, IOExternalMethodArguments *)
+static IOReturn AppleMobileFileIntegrityUserClient::setDenylist(OSObject *, void *, IOExternalMethodArguments *)
+string decode failure
+string_prefix_allowed_iterate
+string_value_allowed_iterate
+sub-sequence size is larger than sequence size
+swift-playgrounds
+task_for_pid-allow
+team-identifier
+team-identifier-for-current-process
+team_identifier
+transport
+transportContext
+trust-cache
+trustCacheIsDuplicateImg4
+trust_cache_interface
+trust_level
+udid-version
+unable to create an OSObject for locally signed entitlement
+unable to create an OSString for locally signed entitlement
+unable to decode value size for key-value pair
+unable to decode value tag for key-value pair
+unhandled opcode
+unique-chip-id
+unique-device-id-string
+unknown
+unknown number encoding
+untrusted
+v16@?0r^{_OSEntitlementsReadOnly=^{OSEntitlements}{CEQueryContext={der_vm_context=^{CERuntime}{CEAccelerationContext=^{CEAccelerationElement}Q}QBB(?={ccder_read_blob=**}{?=**})}B}{_CEContext={_CEContextInfo=CI}{_CEElement={?=*Q}{?=Q{?=*Q}}}^{_CEElementIndex}Q{CEQueryContext={der_vm_context=^{CERuntime}{CEAccelerationContext=^{CEAccelerationElement}Q}QBB(?={ccder_read_blob=**}{?=**})}B}B}^{_CEContext}*{?=^{__SC_GenericBlob}}{?=BB}}8
+v40@?0{CESerializedElement=q(?=q)QB}8
+validateCommand
+validate_V0
+validate_VNext
+validation-category
+validation_category
+valuesAreAllowed_block_invoke
+virtual IOReturn AppleMobileFileIntegrityUserClient::externalMethod(uint32_t, IOExternalMethodArguments *, IOExternalMethodDispatch *, OSObject *, void *)
+virtual bool AppleMobileFileIntegrity::start(IOService *)
+virtual void AppleMobileFileIntegrity::stop(IOService *)
+vnode_isreg(vp)
+xml-looking blob was passed in

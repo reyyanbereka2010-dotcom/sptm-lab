@@ -32,6 +32,11 @@ from dis_va import build_segments, va2fo  # noqa: E402
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def load(path, va, maxn=0x800):
     data = open(path, "rb").read()
     segl = build_segments(data)
@@ -81,6 +86,8 @@ def main():
     ap.add_argument("va2", type=lambda x: int(x, 0))
     ap.add_argument("--max", type=lambda x: int(x, 0), default=0x800)
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.kc1, args.kc2)
 
     f1 = load(args.kc1, args.va1, args.max)
     f2 = load(args.kc2, args.va2, args.max)

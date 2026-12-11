@@ -1,0 +1,16 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+tryroot — off-book probes (uid=501 euid=501)
+  setuid(0) rc=-1 errno=1 uid=501
+  seteuid(0) rc=-1 errno=1 euid=501
+  setreuid(0,0) rc=-1 errno=1 uid=501
+  open(/var/root) errno=1
+  open(/var/root/.) errno=1
+  open(/private/var/root) errno=1
+  open(/usr/libexec/sshd) errno=2
+  open(/etc/sudoers) errno=2
+  task_for_pid(0) kr=0x5 port=0x0
+  task_for_pid(1) kr=0x5 port=0x0
+  task_for_pid(1353) kr=0x5 port=0x0
+  host_get_special_port(HOST_PRIV) kr=0x10000003 port=0x0
+  host_get_special_port(HOST_LOCAL) kr=0x10000003 port=0x0
+  verdict: still uid 501 — no userspace/Mach shortcut on this build

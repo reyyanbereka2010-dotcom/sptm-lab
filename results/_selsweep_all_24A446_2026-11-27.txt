@@ -1,0 +1,638 @@
+selsweep: 21 service(s), 1 pattern(s), budget 120s
+journal: /var/mobile/Containers/Data/Application/D7139614-0622-4A71-BD9E-E21117999641/Documents/selsweep_journal.log
+  AGXAcceleratorG14P: type 1 client=?-536870206, 23 shapes, 23 calls, 0 reached
+  AppleCLCD2: type 0 client=?-536870206, 85 shapes, 129 calls, 53 reached
+     sel 0  
+       si=3  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 1  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 2  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 3  
+       si=2  st=0 so=1  sos=0 -> 0xe00002bc (1p)
+     sel 4  
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 5  
+       si=0  st=1760 so=0  sos=0 -> 0xe00002bc (1p)
+     sel 6  
+       si=3  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 7  
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 8  
+       si=0  st=0 so=2  sos=0 -> 0x00000000 (1p)
+     sel 9  
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 10 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 11 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 12 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 13 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 14 
+       si=2  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 15 
+       si=2  st=0 so=1  sos=0 -> 0xe00002bc (1p)
+     sel 16 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 17 
+       si=0  st=3084 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 18 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 19 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 20 
+       si=2  st=0 so=0  sos=0 -> 0xe00002bc (1p)
+     sel 21 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 22 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 23 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+     sel 24 
+       si=0  st=0 so=0  sos=16 -> 0xe00002c7 (1p)
+     sel 25 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 26 
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 27 
+       si=0  st=0 so=0  sos=3084 -> 0xe00002c7 (1p)
+     sel 28 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 29 
+       si=0  st=0 so=0  sos=8 -> 0x00000000 (1p)
+     sel 30 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 31 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 32 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 33 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 34 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 35 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 36 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 37 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 38 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 39 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 40 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 41 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 43 
+       si=0  st=4 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 44 
+       si=0  st=16 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 45 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 46 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 49 
+       si=1  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 50 
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 51 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 53 
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 56 
+       si=0  st=156 so=0  sos=0 -> 0x00000000 (1p)
+     sel 57 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 58 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+  AppleJPEGDriver: type 0 client=?-536870206, 10 shapes, 10 calls, 10 reached
+     sel 0  
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 1  
+       si=0  st=88 so=0  sos=88 -> 0xe00002cc (1p)
+     sel 2  
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 3  
+       si=0  st=88 so=0  sos=88 -> 0xe00002cc (1p)
+     sel 4  
+       si=0  st=4096 so=0  sos=4096 -> 0xe00002bc (1p)
+     sel 5  
+       si=0  st=4096 so=0  sos=4096 -> 0xe00002cc (1p)
+     sel 6  
+       si=0  st=3488 so=0  sos=3488 -> 0xe00002bc (1p)
+     sel 7  
+       si=0  st=3488 so=0  sos=3488 -> 0xe00002cc (1p)
+     sel 8  
+       si=0  st=4 so=0  sos=0 -> 0xe00002bc (1p)
+     sel 9  
+       si=0  st=0 so=0  sos=0 -> 0xe00002bc (1p)
+  AppleM2ScalerCSCDriver: type 0 client=?-536870206, 2 shapes, 2 calls, 1 reached
+     sel 0  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+  H1xANELoadBalancer: type 1 client=?-536870206, 36 shapes, 36 calls, 7 reached
+     sel 0  
+       si=0  st=136 so=0  sos=136 -> 0x00000000 (1p)
+       si=20 st=0 so=0  sos=0 -> 0xfffffecd (1p)
+     sel 1  
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=20 st=0 so=0  sos=0 -> 0xfffffecd (1p)
+     sel 5  
+       si=1  st=2088 so=1  sos=0 -> 0xe00002f0 (1p)
+     sel 6  
+       si=0  st=2088 so=0  sos=0 -> 0xe00002f0 (1p)
+     sel 10 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+  IOMobileFramebuffer: type 0 client=?-536870206, 85 shapes, 129 calls, 53 reached
+     sel 0  
+       si=3  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 1  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 2  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 3  
+       si=2  st=0 so=1  sos=0 -> 0xe00002bc (1p)
+     sel 4  
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 5  
+       si=0  st=1760 so=0  sos=0 -> 0xe00002bc (1p)
+     sel 6  
+       si=3  st=0 so=0  sos=0 -> 0xe00002e3 (1p)
+     sel 7  
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 8  
+       si=0  st=0 so=2  sos=0 -> 0x00000000 (1p)
+     sel 9  
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 10 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 11 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 12 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 13 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 14 
+       si=2  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 15 
+       si=2  st=0 so=1  sos=0 -> 0xe00002bc (1p)
+     sel 16 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 17 
+       si=0  st=3084 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 18 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 19 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 20 
+       si=2  st=0 so=0  sos=0 -> 0xe00002bc (1p)
+     sel 21 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 22 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 23 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+     sel 24 
+       si=0  st=0 so=0  sos=16 -> 0xe00002c7 (1p)
+     sel 25 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 26 
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 27 
+       si=0  st=0 so=0  sos=3084 -> 0xe00002c7 (1p)
+     sel 28 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 29 
+       si=0  st=0 so=0  sos=8 -> 0x00000000 (1p)
+     sel 30 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 31 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 32 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 33 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 34 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 35 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 36 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 37 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 38 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 39 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 40 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 41 
+       si=1  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 43 
+       si=0  st=4 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 44 
+       si=0  st=16 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 45 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 46 
+       si=0  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+     sel 49 
+       si=1  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 50 
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 51 
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 53 
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 56 
+       si=0  st=156 so=0  sos=0 -> 0x00000000 (1p)
+     sel 57 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 58 
+       si=2  st=0 so=0  sos=0 -> 0xe00002c7 (1p)
+  IOSurfaceRoot: type 0 client=?-536870206, 60 shapes, 229 calls, 31 reached
+     sel 6  
+       si=0  st=32 so=0  sos=3176 -> 0xe00002bd (1p)
+     sel 13 
+       si=0  st=0 so=0  sos=40 -> 0x00000000 (1p)
+     sel 19 
+       si=0  st=VAR[1] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0xe00002bd (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0xe00002bd (1p)
+     sel 30 
+       si=1  st=0 so=0  sos=VAR[0] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[1] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[4] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[8] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[16] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[24] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[88] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[256] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[511] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[1024] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[4097] -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=VAR[8192] -> 0xe00002c1 (1p)
+     sel 32 
+       si=0  st=0 so=1  sos=0 -> 0x00000000 (1p)
+     sel 34 
+       si=1  st=0 so=0  sos=3176 -> 0xe00002bf (1p)
+     sel 36 
+       si=1  st=0 so=2  sos=0 -> 0x00000000 (1p)
+     sel 37 
+       si=2  st=0 so=0  sos=0 -> 0xe00002bf (1p)
+     sel 38 
+       si=1  st=0 so=4  sos=0 -> 0xe00002bf (1p)
+     sel 39 
+       si=5  st=0 so=0  sos=0 -> 0xe00002bf (1p)
+     sel 45 
+       si=3  st=0 so=0  sos=0 -> 0xe00002bf (1p)
+  AppleKeyStore: type 0 client=?-536870206, 270 shapes, 490 calls, 234 reached
+     sel 0  
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=3  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=4  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=8  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=8 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=8 -> 0x00000000 (1p)
+       si=0  st=12 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=12 -> 0x00000000 (1p)
+       si=0  st=16 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=16 -> 0x00000000 (1p)
+       si=0  st=24 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=24 -> 0x00000000 (1p)
+       si=0  st=88 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=88 -> 0x00000000 (1p)
+       si=0  st=256 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=256 -> 0x00000000 (1p)
+       si=0  st=1032 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=1032 -> 0x00000000 (1p)
+       si=0  st=VAR[0] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[1] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[1024] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[0] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[1] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[4] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[8] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[16] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[24] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[88] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[256] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[511] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[1024] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[4097] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[8192] -> 0x00000000 (1p)
+       si=1  st=8 so=1  sos=8 -> 0x00000000 (1p)
+       si=2  st=16 so=1  sos=16 -> 0x00000000 (1p)
+       si=0  st=88 so=0  sos=88 -> 0x00000000 (1p)
+     sel 1  
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=2  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=3  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=4  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=8  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=8 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=8 -> 0x00000000 (1p)
+       si=0  st=12 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=12 -> 0x00000000 (1p)
+       si=0  st=16 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=16 -> 0x00000000 (1p)
+       si=0  st=24 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=24 -> 0x00000000 (1p)
+       si=0  st=88 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=88 -> 0x00000000 (1p)
+       si=0  st=256 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=256 -> 0x00000000 (1p)
+       si=0  st=1032 so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=1032 -> 0x00000000 (1p)
+       si=0  st=VAR[0] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[1] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[1024] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[0] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[1] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[4] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[8] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[16] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[24] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[88] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[256] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[511] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[1024] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[4097] -> 0x00000000 (1p)
+       si=0  st=0 so=0  sos=VAR[8192] -> 0x00000000 (1p)
+       si=1  st=8 so=1  sos=8 -> 0x00000000 (1p)
+       si=2  st=16 so=1  sos=16 -> 0x00000000 (1p)
+       si=0  st=88 so=0  sos=88 -> 0x00000000 (1p)
+     sel 3  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+     sel 4  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+     sel 5  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=2  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=3  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=4  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=8  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=8 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=8 -> 0xe00002c1 (1p)
+       si=0  st=12 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=12 -> 0xe00002c1 (1p)
+       si=0  st=16 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=16 -> 0xe00002c1 (1p)
+       si=0  st=24 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=24 -> 0xe00002c1 (1p)
+       si=0  st=88 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=88 -> 0xe00002c1 (1p)
+       si=0  st=256 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=256 -> 0xe00002c1 (1p)
+       si=0  st=1032 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=1032 -> 0xe00002c1 (1p)
+       si=0  st=VAR[0] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[1] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[1024] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[0] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[1] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[4] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[8] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[16] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[24] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[88] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[256] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[511] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[1024] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[4097] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[8192] -> 0xe00002c1 (1p)
+       si=1  st=8 so=1  sos=8 -> 0xe00002c1 (1p)
+       si=2  st=16 so=1  sos=16 -> 0xe00002c1 (1p)
+       si=0  st=88 so=0  sos=88 -> 0xe00002c1 (1p)
+     sel 6  
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=1  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=2  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=3  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=4  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=8  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=8 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=8 -> 0xe00002c1 (1p)
+       si=0  st=12 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=12 -> 0xe00002c1 (1p)
+       si=0  st=16 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=16 -> 0xe00002c1 (1p)
+       si=0  st=24 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=24 -> 0xe00002c1 (1p)
+       si=0  st=88 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=88 -> 0xe00002c1 (1p)
+       si=0  st=256 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=256 -> 0xe00002c1 (1p)
+       si=0  st=1032 so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=1032 -> 0xe00002c1 (1p)
+       si=0  st=VAR[0] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[1] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[1024] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[0] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[1] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[4] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[8] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[16] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[24] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[88] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[256] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[511] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[1024] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[4097] -> 0xe00002c1 (1p)
+       si=0  st=0 so=0  sos=VAR[8192] -> 0xe00002c1 (1p)
+       si=1  st=8 so=1  sos=8 -> 0xe00002c1 (1p)
+       si=2  st=16 so=1  sos=16 -> 0xe00002c1 (1p)
+       si=0  st=88 so=0  sos=88 -> 0xe00002c1 (1p)
+     sel 7  
+       si=1  st=8 so=1  sos=8 -> 0x00000000 (1p)
+     sel 8  
+       si=0  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=1  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=8 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=8 -> 0xe00002e2 (1p)
+       si=0  st=12 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=12 -> 0xe00002e2 (1p)
+       si=0  st=16 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=16 -> 0xe00002e2 (1p)
+       si=0  st=24 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=24 -> 0xe00002e2 (1p)
+       si=0  st=88 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=88 -> 0xe00002e2 (1p)
+       si=0  st=256 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=256 -> 0xe00002e2 (1p)
+       si=0  st=1032 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=1032 -> 0xe00002e2 (1p)
+       si=0  st=VAR[0] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[1] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[4] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[8] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[16] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[24] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[88] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[256] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[511] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[1024] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[4097] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=VAR[8192] so=0  sos=0 -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[0] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[1] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[4] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[8] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[16] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[24] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[88] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[256] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[511] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[1024] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[4097] -> 0xe00002e2 (1p)
+       si=0  st=0 so=0  sos=VAR[8192] -> 0xe00002e2 (1p)
+       si=0  st=88 so=0  sos=88 -> 0xe00002e2 (1p)
+     sel 9  
+       si=3  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+       si=4  st=0 so=0  sos=0 -> 0xe00002e2 (1p)
+  AppleMesaShim: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleSPUHIDDriver: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleSPUButtonDriver: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleProxHIDEventDriver: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleM68Buttons: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  IOHIDEventDriver: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleSPUCT709: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleSPUMesaDriver: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleICA60: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleEmbeddedNVMeTemperatureSensor: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AHSTemperatureReporter: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  AppleARMPMTempSensor: not present
+  AppleARMPMUPowerSensor: type 2 client=?-536870206, 270 shapes, 490 calls, 3 reached
+     sel 0  
+       si=1  st=0 so=0  sos=0 -> 0xe00002c5 (1p)
+     sel 1  
+       si=1  st=0 so=0  sos=0 -> 0x00000000 (1p)
+     sel 2  
+       si=2  st=0 so=0  sos=0 -> 0xe00002cd (1p)
+  total calls: 6928
+digest: /var/mobile/Containers/Data/Application/D7139614-0622-4A71-BD9E-E21117999641/Documents/selsweep.txt

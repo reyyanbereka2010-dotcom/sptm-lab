@@ -1,0 +1,17 @@
+runs: 3   buffer length: 131072 bytes
+  results/g14_decmpfs_reestablish_2026-11-22/r1.bin: {'zero': 16315, 'other': 44, 'user-range': 15, 'small-int': 8, 'kernel-data?': 2}   kernel-range qwords=2
+      +0xef90 = 0xffffffffffffffff
+      +0xf030 = 0xffffffff00000001
+  results/g14_decmpfs_reestablish_2026-11-22/r2.bin: {'other': 51, 'small-int': 16, 'zero': 16294, 'user-range': 23}   kernel-range qwords=0
+  results/g14_decmpfs_reestablish_2026-11-22/r3.bin: {'other': 2813, 'zero': 13538, 'user-range': 18, 'kernel-data?': 2, 'small-int': 13}   kernel-range qwords=2
+      +0x6f90 = 0xffffffffffffffff
+      +0x7030 = 0xffffffff00000001
+
+fingerprint: 0/2 later runs identical to r1 -> VARIES PER RUN (uninitialised memory)
+byte-diffs vs r1: [801, 22004]
+kernel-range offsets: stable=[] union_size=4 per_run=[2, 0, 2]
+
+VERDICT: UNSTABLE-DISCLOSURE
+  kernel-range qwords appear but move across runs -> uninitialised heap/stack leak candidate
+
+wrote results/g14_decmpfs_reestablish_2026-11-22/verdict.json

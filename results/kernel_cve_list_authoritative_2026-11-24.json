@@ -1,0 +1,148 @@
+{
+  "source": "https://support.apple.com/en-us/149230",
+  "release": "iOS 27.2 and iPadOS 27.2",
+  "entries": 13,
+  "cve_count": 17,
+  "retrieved": "2026-11-24",
+  "note": "Authoritative Kernel bucket. Supersedes reports/apple_ios_27.2_security_content.snapshot.txt, which omits CVE-2026-113987 and CVE-2026-112522.",
+  "kernel": [
+    {
+      "impact": "An app may be able to cause unexpected changes to copy-on-write memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-112576"
+      ],
+      "credits": [
+        "Pedro Pinho"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination",
+      "description": "",
+      "cves": [
+        "CVE-2026-112606"
+      ],
+      "credits": [
+        "Wang Yu"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-65350",
+        "CVE-2026-112679"
+      ],
+      "credits": [
+        "Nebula Security (@nebusecurity), Tim Michaud (@TimGMichaud) of Aginor.ai, Xinru Chi of Pangu Lab",
+        "Billy Jheng Bing Jhong and Pan Zhenpeng (@Peterpan0927) of STAR Labs SG Pte. Ltd."
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination or corrupt kernel memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-112517"
+      ],
+      "credits": [
+        "Pasquale Scola, Wout van der Ploeg (woutvanderploeg.nl), John Lussier, Cem Onat Karagun, an anonymous researcher"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination",
+      "description": "",
+      "cves": [
+        "CVE-2026-113987",
+        "CVE-2026-112516"
+      ],
+      "credits": [
+        "Wang Yu, Aswin Kumar Gokulakannan",
+        "greenbynox, an anonymous researcher"
+      ]
+    },
+    {
+      "impact": "An attacker may be able to cause unexpected system termination or corrupt kernel memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-112514"
+      ],
+      "credits": [
+        "Marc Newlin of SkySafe, Billy Jheng Bing Jhong and Pan Zhenpeng (@Peterpan0927) of STAR Labs SG Pte. Ltd., greenbynox"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination or write kernel memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-112507"
+      ],
+      "credits": [
+        "Tim Michaud (@TimGMichaud) of Aginor.ai"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination or write kernel memory",
+      "description": "",
+      "cves": [
+        "CVE-2026-84495",
+        "CVE-2026-112474"
+      ],
+      "credits": [
+        "Wang Yu",
+        "Billy Jheng Bing Jhong and Pan Zhenpeng (@Peterpan0927) of STAR Labs SG Pte. Ltd."
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination",
+      "description": "",
+      "cves": [
+        "CVE-2026-112698"
+      ],
+      "credits": [
+        "Billy Jheng Bing Jhong and Pan Zhenpeng (@Peterpan0927) of STAR Labs SG Pte. Ltd., OpenAI"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination",
+      "description": "",
+      "cves": [
+        "CVE-2026-112501"
+      ],
+      "credits": [
+        "Cem Onat Karagun"
+      ]
+    },
+    {
+      "impact": "An app may be able to cause unexpected system termination",
+      "description": "",
+      "cves": [
+        "CVE-2026-112476"
+      ],
+      "credits": [
+        "Arnold Cartagena, Matt Suiche (@msuiche) of Tolmo"
+      ]
+    },
+    {
+      "impact": "An app may be able to determine kernel memory layout",
+      "description": "",
+      "cves": [
+        "CVE-2026-112665"
+      ],
+      "credits": [
+        "Will Estes"
+      ]
+    },
+    {
+      "impact": "An app may be able to bypass Privacy preferences",
+      "description": "",
+      "cves": [
+        "CVE-2026-112624",
+        "CVE-2026-112522"
+      ],
+      "credits": [
+        "Jerry L. Knot",
+        "Eliya M., Viacheslav Radiukov, Tristan Madani (Talence Security), Robert Tran"
+      ]
+    }
+  ]
+}

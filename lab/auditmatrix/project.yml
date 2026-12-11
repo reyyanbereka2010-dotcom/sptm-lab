@@ -1,0 +1,28 @@
+name: AuditMatrix
+options:
+  bundleIdPrefix: com.sptm-lab
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: D74384M94C
+    CODE_SIGN_STYLE: Automatic
+targets:
+  AuditMatrix:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.sptm-lab.AuditMatrix
+        PRODUCT_NAME: AuditMatrix
+        CODE_SIGN_ENTITLEMENTS: Sources/AuditMatrix.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        OTHER_LDFLAGS:
+          - "-framework"
+          - "IOKit"

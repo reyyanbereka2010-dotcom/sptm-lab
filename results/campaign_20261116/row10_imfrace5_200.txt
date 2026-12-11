@@ -1,6 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-imfrace5: 200 round(s), AppleCLCD2, bursts/round=4
-  sel5 ok/fail: 400/0
-  sel15 ok: 0
-  sel15 kr histogram: 0xe00002bc=1600
-  uid=501 — survived (no panic this window)

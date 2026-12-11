@@ -56,6 +56,11 @@ _BRACKET = re.compile(r"\[([^\]]*)\]")
 _STACK_BASE = ("sp", "wsp", "xzr", "wzr")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def state_store(s):
     """The added *state-flag* store in a normalized diff line, or None.
 
@@ -194,6 +199,8 @@ def main(argv=None):
     ap.add_argument("--exclude", default="com.apple.kernel")
     ap.add_argument("--json", default=None)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
 
     t0 = time.time()
     A = kext_map(A_PATH)

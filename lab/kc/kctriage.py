@@ -56,6 +56,11 @@ MAX_STRUCT = 0x4000
 VAR = 0xFFFFFFFF                       # kIOUCVariableStructureSize
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def u32p(np_arr_i, data, off):
     return u32(data, off)
 
@@ -139,6 +144,8 @@ def main(argv=None):
     ap.add_argument("--require-ref", action="store_true",
                     help="only report tables some chained-fixup pointer points at")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard(args.kernel)
 
     data = open(args.kernel, "rb").read()
     regions = kext_regions(data)

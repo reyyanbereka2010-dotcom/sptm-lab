@@ -1,0 +1,32 @@
+Launched application with com.sptm-lab.SPBYHelper2 bundle identifier.
+Waiting for the application to terminate…
+2026-12-09 15:49:19.236 VTDraw[22283:3322322] [2026-12-09T21:49:19Z] [jit27] args seen: JitProbe
+2026-12-09 15:49:19.237 VTDraw[22283:3322322] [2026-12-09T21:49:19.237Z] [jit27] jsc27 JIT baseline — 625.1.29.10.33 pin
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27] [A] loaded JavaScriptCore identity
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   path   : /System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   uuid   : 491B0C39-BD9E-38D5-8E0B-99717AC3531B
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   pinned : 491B0C39-BD9E-38D5-8E0B-99717AC3531B  match=YES
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   slide  : 0x189c0000
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   text   : 0x19a43e000 -> 0x1b2dfe000
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27] [B] executable-memory rights in this process
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   pid=22283 uid=501 euid=501
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   mmap RWX + MAP_JIT : FAILED  errno 1 (Operation not permitted)
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   mmap RW  + MAP_JIT : FAILED  errno 1 (Operation not permitted)
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   mmap RWX, no MAP_JIT : ok base=0x0000000100308000
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   mmap RW  -> mprotect RX : ok base=0x0000000100308000  then mprotect(0x5) ok
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   mmap RW  -> mprotect RWX : ok base=0x0000000100308000  then mprotect(0x7) ok
+2026-12-09 15:49:19.239 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   pthread_jit_write_protect_supported_np() = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27] [C] pointer authentication and hardware facts
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.arm.FEAT_PAuth = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.arm.FEAT_PAuth2 = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.arm.FEAT_FPAC = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.arm.FEAT_FlagM = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.arm.FEAT_LSE = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.optional.armv8_1_atomics = 1
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.cpusubtype = 2
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.cputype = 16777228
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   hw.machine = iPhone17,5
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   kern.osversion = 24A446
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27] [D] execution of self-written memory
+2026-12-09 15:49:19.240 VTDraw[22283:3322322] [2026-12-09T21:49:19.240Z] [jit27]   calling generated code now (a SIGKILL here is the platform refusing)
+App terminated due to signal 9.

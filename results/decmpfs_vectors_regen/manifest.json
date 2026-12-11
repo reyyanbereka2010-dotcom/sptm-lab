@@ -1,0 +1,19 @@
+{
+ "configs": [
+  {
+   "name": "chunked-produce0-one",
+   "note": "restored by krw_push_vectors.py",
+   "baseline_valid": true
+  },
+  {
+   "name": "chunked-valid",
+   "note": "restored by krw_push_vectors.py",
+   "baseline_valid": true
+  },
+  {
+   "name": "inline-valid",
+   "note": "restored by krw_push_vectors.py",
+   "baseline_valid": true
+  }
+ ]
+}

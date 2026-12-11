@@ -1,0 +1,318 @@
+{
+  "artifacts": [
+    {
+      "active_stack_changes_after_zeroing": [],
+      "broader_review_status": "OPEN",
+      "build": "24A446",
+      "candidate_rows": 0,
+      "copyout": "0xfffffff00a687d10",
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "function_start": "0xfffffff00a687adc",
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "length_bound": {
+        "compare": "0xfffffff00a687cb4",
+        "expression": "x20 = min(unsigned w8, 0x1a8); x2 = x20",
+        "possible_range": [
+          0,
+          424
+        ],
+        "select": "0xfffffff00a687cb8",
+        "x20_explicit_writes_after_select": []
+      },
+      "missing_intervals": [],
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+      "source": {
+        "address": "0xfffffff00a687d04",
+        "instruction": "mov x0, sp",
+        "source_range": [
+          0,
+          424
+        ]
+      },
+      "zeroing": {
+        "cfg_block": "0xfffffff00a687cac",
+        "copyout_cfg_block": "0xfffffff00a687cac",
+        "coverage": [
+          0,
+          424
+        ],
+        "dominates_copyout": true,
+        "stores": [
+          {
+            "address": "0xfffffff00a687cb0",
+            "instruction": "str xzr, [sp, #0x1a0]",
+            "range": [
+              416,
+              424
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cf0",
+            "instruction": "stp q0, q0, [sp]",
+            "range": [
+              0,
+              32
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cec",
+            "instruction": "stp q0, q0, [sp, #0x20]",
+            "range": [
+              32,
+              64
+            ]
+          },
+          {
+            "address": "0xfffffff00a687ce8",
+            "instruction": "stp q0, q0, [sp, #0x40]",
+            "range": [
+              64,
+              96
+            ]
+          },
+          {
+            "address": "0xfffffff00a687ce4",
+            "instruction": "stp q0, q0, [sp, #0x60]",
+            "range": [
+              96,
+              128
+            ]
+          },
+          {
+            "address": "0xfffffff00a687ce0",
+            "instruction": "stp q0, q0, [sp, #0x80]",
+            "range": [
+              128,
+              160
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cdc",
+            "instruction": "stp q0, q0, [sp, #0xa0]",
+            "range": [
+              160,
+              192
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cd8",
+            "instruction": "stp q0, q0, [sp, #0xc0]",
+            "range": [
+              192,
+              224
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cd4",
+            "instruction": "stp q0, q0, [sp, #0xe0]",
+            "range": [
+              224,
+              256
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cd0",
+            "instruction": "stp q0, q0, [sp, #0x100]",
+            "range": [
+              256,
+              288
+            ]
+          },
+          {
+            "address": "0xfffffff00a687ccc",
+            "instruction": "stp q0, q0, [sp, #0x120]",
+            "range": [
+              288,
+              320
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cc8",
+            "instruction": "stp q0, q0, [sp, #0x140]",
+            "range": [
+              320,
+              352
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cc4",
+            "instruction": "stp q0, q0, [sp, #0x160]",
+            "range": [
+              352,
+              384
+            ]
+          },
+          {
+            "address": "0xfffffff00a687cc0",
+            "instruction": "stp q0, q0, [sp, #0x180]",
+            "range": [
+              384,
+              416
+            ]
+          }
+        ],
+        "vector_zero": "0xfffffff00a687cbc"
+      }
+    },
+    {
+      "active_stack_changes_after_zeroing": [],
+      "broader_review_status": "OPEN",
+      "build": "24B156",
+      "candidate_rows": 0,
+      "copyout": "0xfffffff00a6ca7f4",
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "function_start": "0xfffffff00a6ca5c0",
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "length_bound": {
+        "compare": "0xfffffff00a6ca798",
+        "expression": "x20 = min(unsigned w8, 0x1a8); x2 = x20",
+        "possible_range": [
+          0,
+          424
+        ],
+        "select": "0xfffffff00a6ca79c",
+        "x20_explicit_writes_after_select": []
+      },
+      "missing_intervals": [],
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4",
+      "source": {
+        "address": "0xfffffff00a6ca7e8",
+        "instruction": "mov x0, sp",
+        "source_range": [
+          0,
+          424
+        ]
+      },
+      "zeroing": {
+        "cfg_block": "0xfffffff00a6ca790",
+        "copyout_cfg_block": "0xfffffff00a6ca790",
+        "coverage": [
+          0,
+          424
+        ],
+        "dominates_copyout": true,
+        "stores": [
+          {
+            "address": "0xfffffff00a6ca794",
+            "instruction": "str xzr, [sp, #0x1a0]",
+            "range": [
+              416,
+              424
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7d4",
+            "instruction": "stp q0, q0, [sp]",
+            "range": [
+              0,
+              32
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7d0",
+            "instruction": "stp q0, q0, [sp, #0x20]",
+            "range": [
+              32,
+              64
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7cc",
+            "instruction": "stp q0, q0, [sp, #0x40]",
+            "range": [
+              64,
+              96
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7c8",
+            "instruction": "stp q0, q0, [sp, #0x60]",
+            "range": [
+              96,
+              128
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7c4",
+            "instruction": "stp q0, q0, [sp, #0x80]",
+            "range": [
+              128,
+              160
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7c0",
+            "instruction": "stp q0, q0, [sp, #0xa0]",
+            "range": [
+              160,
+              192
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7bc",
+            "instruction": "stp q0, q0, [sp, #0xc0]",
+            "range": [
+              192,
+              224
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7b8",
+            "instruction": "stp q0, q0, [sp, #0xe0]",
+            "range": [
+              224,
+              256
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7b4",
+            "instruction": "stp q0, q0, [sp, #0x100]",
+            "range": [
+              256,
+              288
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7b0",
+            "instruction": "stp q0, q0, [sp, #0x120]",
+            "range": [
+              288,
+              320
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7ac",
+            "instruction": "stp q0, q0, [sp, #0x140]",
+            "range": [
+              320,
+              352
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7a8",
+            "instruction": "stp q0, q0, [sp, #0x160]",
+            "range": [
+              352,
+              384
+            ]
+          },
+          {
+            "address": "0xfffffff00a6ca7a4",
+            "instruction": "stp q0, q0, [sp, #0x180]",
+            "range": [
+              384,
+              416
+            ]
+          }
+        ],
+        "vector_zero": "0xfffffff00a6ca7a0"
+      }
+    }
+  ],
+  "candidate_rows": 0,
+  "claim_boundary": "scoped clamped-length stack-source initialization only; no kernel leak or kernel R/W conclusion",
+  "coverage_status": "OPEN",
+  "schema_version": "copyout-clamped-zero-1a8-variant-recheck-v1"
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "func": "0xfffffff00a2ab020",
+  "addr": "0xfffffff00a2ab0ac",
+  "text": "xzr, [x10, w9, uxtw #3]",
+  "tag": "index"
+ },
+ {
+  "func": "0xfffffff00a2b5e34",
+  "addr": "0xfffffff00a2b5f20",
+  "text": "x2, [x10, w9, uxtw #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b6a18",
+  "addr": "0xfffffff00a2b6a98",
+  "text": "xzr, [x9, x8, lsl #3]",
+  "tag": "index"
+ },
+ {
+  "func": "0xfffffff00a25a6a0",
+  "addr": "0xfffffff00a25a6d8",
+  "text": "x9, [x11, x8, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a2631c4",
+  "text": "x0, [x19, x21]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a263278",
+  "text": "x0, [x26, x21, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a2634cc",
+  "text": "x11, [x10, x12]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a263560",
+  "text": "x10, [x9, x8]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a263570",
+  "text": "x8, [x9, x11, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a263594",
+  "text": "x10, [x8, x9]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a263618",
+  "text": "x13, [x12, x14]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a2636ac",
+  "text": "x10, [x9, x8]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262e00",
+  "addr": "0xfffffff00a2636c8",
+  "text": "x12, [x9, x11, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a263d64",
+  "addr": "0xfffffff00a263e58",
+  "text": "w15, [x10, w14, uxtw #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a277958",
+  "addr": "0xfffffff00a2779cc",
+  "text": "x11, [x9, x12]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b77ac",
+  "addr": "0xfffffff00a2b7810",
+  "text": "x12, [x8, x10, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b77ac",
+  "addr": "0xfffffff00a2b78a4",
+  "text": "x9, [x8, x10, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b7a70",
+  "addr": "0xfffffff00a2b7c3c",
+  "text": "x9, [x25, x21, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b7a70",
+  "addr": "0xfffffff00a2b7cdc",
+  "text": "w9, [x13, x10, lsl #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b7a70",
+  "addr": "0xfffffff00a2b7d38",
+  "text": "w9, [x13, x10, lsl #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a261884",
+  "addr": "0xfffffff00a261d6c",
+  "text": "x10, [x8, x9]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a261884",
+  "addr": "0xfffffff00a262278",
+  "text": "x9, [x21, x8, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a261884",
+  "addr": "0xfffffff00a2622d0",
+  "text": "x9, [x22, x8, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a270190",
+  "addr": "0xfffffff00a2701c8",
+  "text": "x1, [x11, x12, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a270190",
+  "addr": "0xfffffff00a2701d4",
+  "text": "x1, [x11, x12, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a270190",
+  "addr": "0xfffffff00a2701f8",
+  "text": "x8, [x11, x10, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2baa34",
+  "addr": "0xfffffff00a2bab2c",
+  "text": "x1, [x11, w10, uxtw #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262928",
+  "text": "x11, [x10, x12]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262980",
+  "text": "x8, [x9, x11]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262a7c",
+  "text": "x9, [x10, x11, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262ab8",
+  "text": "x10, [x9, x8]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262bec",
+  "text": "x11, [x10, x12]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a262428",
+  "addr": "0xfffffff00a262c44",
+  "text": "x8, [x9, x11]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a277b78",
+  "addr": "0xfffffff00a277c1c",
+  "text": "x10, [x13, x9]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b5a84",
+  "addr": "0xfffffff00a2b5bbc",
+  "text": "x9, [x11, x12, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b5a84",
+  "addr": "0xfffffff00a2b5c60",
+  "text": "w9, [x22, x10, lsl #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b5a84",
+  "addr": "0xfffffff00a2b5cac",
+  "text": "w9, [x22, x10, lsl #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a270274",
+  "addr": "0xfffffff00a2702e8",
+  "text": "x11, [x9, x10, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a270274",
+  "addr": "0xfffffff00a270348",
+  "text": "x11, [x10, x9, lsl #3]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2be910",
+  "addr": "0xfffffff00a2bebac",
+  "text": "x8, [x10, x9]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b8cf8",
+  "addr": "0xfffffff00a2b9604",
+  "text": "w13, [x15, x14, lsl #2]",
+  "tag": "both"
+ },
+ {
+  "func": "0xfffffff00a2b8cf8",
+  "addr": "0xfffffff00a2b9928",
+  "text": "x16, [x9, x14]",
+  "tag": "both"
+ }
+]

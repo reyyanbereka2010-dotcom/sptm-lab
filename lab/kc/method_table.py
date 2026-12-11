@@ -39,6 +39,11 @@ from kext_names import KextNameError, resolve_kext_name   # noqa: E402
 DEFAULT_BASE = 0xFFFF_FFF0_0700_4000
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def u32(b, o):
     return struct.unpack_from("<I", b, o)[0]
 
@@ -129,6 +134,8 @@ def main(argv=None):
                          "no visible reference (the JPEG client's known-good "
                          "table at 0x7e2f7f8 has none). Off by default.")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard(args.kernel)
 
     data = open(args.kernel, "rb").read()
     regions = kext_regions(data)

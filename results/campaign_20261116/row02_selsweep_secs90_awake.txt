@@ -1,3 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-Read from remote host 192.0.2.30: Connection reset by peer
-client_loop: send disconnect: Broken pipe

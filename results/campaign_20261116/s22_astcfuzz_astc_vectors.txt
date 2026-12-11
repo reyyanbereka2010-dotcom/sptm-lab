@@ -1,6 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-astcfuzz — ImageIO decode probe (in-process; zero-click class is daemon-side)
-  dir=/var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/astc_vectors files=24 limit=40
-  decoded_images=5 failures=19 elapsed=0.05s
-  status_histogram: CreateImage_nil=7, count_0=12, status_0=12
-  dyld_check: run `dyld` before/after — in-process ImageIO ≠ mediaanalysisd chain

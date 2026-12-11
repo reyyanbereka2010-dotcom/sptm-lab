@@ -1,5 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-ksysfuzz started mode=all maxn=400 iters=whole-mode seed=0
-  journal=/var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/ksysfuzz_journal.bin
-  poll: ksysfuzz status    read-back: ksysfuzz journal
-  after a panic reboot the culprit batch is in /var/mobile/Containers/Data/Application/712CCE55-8197-4E5B-8867-361AB57976CB/Documents/ksysfuzz_journal.bin.prev

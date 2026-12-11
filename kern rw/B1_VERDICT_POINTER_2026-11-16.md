@@ -1,5 +1,14 @@
 # B1 closed — pointer note
 
+<!--
+[INPUT]: depends on the HID descriptor-container call-chain analysis and its
+        entitlement and hardware-gate evidence.
+[OUTPUT]: provides the closed classification for the B1 descriptor-container
+          pointer lead and its uid-501 reachability boundary.
+[POS]: historical closed-lead note within the kern rw evidence module; it
+       preserves the pointer-provenance verdict used by later audits.
+-->
+
 **Verdict doc:** `results/b1_hid_descriptor_container_verdict_2026-11-16.md`
 
 One-line result: the `"hid "` descriptor containers are built by the single

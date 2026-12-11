@@ -20177,3 +20177,4256 @@ destination path out) is the one shape worth a caller audit [I].
 
 Standing: `kread: NONE` · `kwrite: NONE` · `uid: 501` · `target: CLOSED`.
 Count → 691.
+
+## §692 — CLCD2 sel-27 bounded replay on MiPhone: clean non-reproduction [O] — 2026-11-18
+
+Restored SPBYHelper2 access over USB using the installed `iproxy` syntax
+(`iproxy -u <UDID> 2224:2224`); `id` round-trip confirmed uid/euid 501. Saved
+the complete helper `strsweep_journal.log` before the run, then ran only
+`clcd2 strsweep 27 min=27` (16 struct-input shapes, selector 27 only). The
+post-run journal contains a complete `RUN`/`DONE` block; all 16 calls returned
+`0xe00002c2` (`kIOReturnBadArgument`), including the historically implicated
+`si=0, sis=16, so=1, sos=0` shape. MiPhone remained booted on `24A446`; before
+and after panic inventories match, with no new panic. This bounded run did not
+reproduce the historical assertion-style DART panic and establishes no
+memory-corruption or kernel R/W result. Historical CLCD2 panic classification
+is unchanged; standing `kread: NONE` · `kwrite: NONE`.
+
+Full run evidence: `results/clcd2_sel27_miphone_2026-11-18/RESULTS.strsweep-sel27-20261118.md`.
+Count → 692.
+
+## §693 — G12 census-map openability: uncapped MiPhone svcscan is a clean negative [O] — 2026-11-21
+
+Ran the decisive command `svcscan all` on MiPhone (iPhone14,6 / iOS 27.0.1 /
+24A446) through the installed uid-501 helper. The command scanned **1,081
+nodes**, **312 unique classes**, and found **20 openable classes**. None of the
+six remaining G12 census-map gap families was openable:
+FairPlayIOKit, IOAudio2Family, IOStreamFamily, AppleMultitouchDriver,
+AppleActuatorDriver, or AppleSMC.
+
+The helper answered the post-run checks with uid/euid/gid **501/501/501**.
+`krwprep status` reported `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`. The helper remained responsive after the census.
+
+**Grade:** clean negative for the G12 openability question. This does not close
+the overall kern-rw objective and does not claim a kernel read/write negative
+for any lead whose decisive condition was not exercised.
+
+Receipt: `results/g12_svcscan_negative_2026-11-21.md`.
+
+## §694 — G14 decmpfs device complement did not engage the kernel path; later investigation [O] — 2026-11-21
+
+Ran the existing decmpfs sweep on MiPhone after the filesystem gate passed.
+All eight loaded vectors were exercised, including six hostile vectors and two
+controls. Every vector returned `stat size=0` and `readback=0B`; the helper
+reported that the kernel did not engage decompression. Bounded
+`decmpfs repeat` runs repeated the same zero-byte result. Five `groom-ports`
+iterations and five `groom` iterations also returned `read=0B`, followed by
+fresh three- and five-sample repeats with `stat=0 read=0B`.
+
+The existing journal contains older 131072-byte captures, but those captures
+are not fresh output from this invocation and are not used as current-path
+classification. The historical `groom-ool` and `groom-pipe` variants were
+also replayed five times each; their fresh three-sample repeats remained
+`stat=0 read=0B`.
+
+**Grade:** later investigation, not a clean negative. No readback exists for
+the leak classifier, so the G14 stack-leak question remains open. No kernel
+read/write primitive was demonstrated.
+
+Receipt: `results/g14_decmpfs_device_inconclusive_2026-11-21.md`.
+
+## §695 — AppleM2Scaler non-null property path: accepted cases preserve the canary [O] — 2026-11-21
+
+Ran the bounded `scalerprops` probe on MiPhone. Four accepted property cases
+returned success and changed **0/16,384** destination canary bytes. Five invalid
+or oversized cases returned `0xe00002c2` (`kIOReturnBadArgument`) and left the
+full canary intact.
+
+**Grade:** clean negative for this bounded userspace-canary path only. The
+oracle does not establish a kernel-memory result and does not close unrelated
+scaler selectors. The helper remained uid 501 and no kernel read/write
+primitive was demonstrated.
+
+Receipt: `results/scalerprops_device_negative_2026-11-21.md`.
+
+## §696 — G4 pkd typed XPC matrix: 36 shapes completed without daemon or privilege effect [O] — 2026-11-21
+
+An isolated signed iOS probe sent **36** typed messages to
+com.apple.pluginkit.pkd. The matrix covered match, ready, access, annotate,
+bulk-annotate, find, remove, bulk, and add with UUIDs, UUID arrays, nested
+dictionaries, 256-element arrays, 4 KiB data, wrong types, and version-zero
+variants.
+
+Replies stayed request-specific: catalog metadata for match, normal
+no-plugin/invalid-format/not-found responses for the read-only paths, an empty
+dictionary for bulk, and the expected entitlement denial for add. No timeout,
+probe failure, daemon failure, or incomplete log was observed. A post-run
+pkd request from the resident helper succeeded with Cannot locate PlugIn.
+
+The helper remained uid/euid/gid **501/501/501** and `krwprep status` remained
+target proof CLOSED, kread NONE, kwrite NONE.
+
+**Grade:** clean negative for the 36 exercised typed shapes. G4 remains later
+investigation because the valid annotation grammar was not recovered and add
+is entitlement-gated before payload parsing. This does not establish a kernel
+read/write primitive.
+
+Receipt: `results/g4_pkd_typed_matrix_2026-11-21.md`.
+
+## §697 — G14 classification correction: static subset is negative, dynamic complement remains later investigation [O] — 2026-11-21
+
+The current G14 wording now distinguishes the 251-site decidable static subset
+from the full stack-leak class. The static subset has zero candidates, but 41
+non-constant-length sites, 75 skipped sites, and the zero-byte device run leave
+the overall branch unresolved.
+
+**Grade:** do not call G14 CLOSED. It is a static-subset negative with a
+later-investigation item, not a clean negative for the full class.
+
+## §698 — G4 pkd exact annotation matrix: clean parser negative, branch remains open [O] — 2026-11-21
+
+Recovered the exact 24A446 annotation keys from the device-resolved
+`PlugInKit` exports: `annotations`, `election`, `bootuuid`, `timestamp`, and
+`extension`. A corrected signed probe used the single-request `uuids` array,
+the bulk UUID-map form, protocol version 3, and an intentionally unknown UUID.
+It sent four variants to each of `annotate` and `bulk-annotate`: full entry,
+election-only, wrong election type, and wrong extension type.
+
+All eight requests returned synchronously. Replies were empty dictionaries or
+the expected unknown-plugin errors. The corrected probe emitted a complete
+START/DONE record. The host process table still showed `/usr/libexec/pkd`, the
+crash-log inventory contained zero pkd reports, and the resident helper
+remained uid/euid/gid 501/501/501 with `kread NONE` and `kwrite NONE`.
+
+**Grade:** clean negative for this exact-schema, unknown-UUID parser matrix.
+Do not close G4. The run did not exercise a successful mutation on an existing
+plug-in, several empty replies do not prove semantic consumption of every
+field, and `add` remains entitlement-gated before payload parsing.
+
+Receipt: `results/g4_pkd_exact_annotation_matrix_2026-11-21.md`.
+
+## §699 — G14 non-constant-length follow-up: 40 clean negatives, 1 later investigation [O] — 2026-11-21
+
+Hand-reviewed all 41 non-constant-length stack-source `copyout` sites in the
+exact 24A446 kernel. The review used complete function disassembly and did not
+run a device oracle. **40 sites** are clean negatives: **35** have an explicit
+bound and direct stores that cover the complete copied range, and **5** have
+exact helper semantics plus a matching bound. One of the direct sites has an
+effective length of zero on every path.
+
+The remaining site loads the `copyout` source from a stack slot after an
+indirect callback receives stack-backed output pointers. The callback's writes
+and the resulting source provenance are not proven. It remains a
+later-investigation item. The 75 previously skipped SP-change sites also
+remain unresolved.
+
+**Grade:** partial clean negative for the reviewed 40 sites. G14 remains open;
+this is not a clean negative for the full class, and no positive or controlled
+kernel read/write primitive was demonstrated.
+
+Receipt: `results/g14_nonconstant_length_followup_2026-11-21.md`.
+
+## §707 — G14 decmpfs alternate output-root recheck: path-only hypothesis clean negative; broader read lead remains later investigation [O] — 2026-11-21
+
+Built a disposable signed helper from the last complete helper tree at git
+commit `2add4e811dc82c3503b8b0a61c48a6a5cb747cf9`, changing only the
+`DecmpfsSweep.repeatSweep` temporary root from the default temporary directory
+to `Documents/decmpfs_alt`. On MiPhone (iPhone14,6 / iOS 27.0.1 / 24A446),
+`decmpfs repeat 3 chunked-produce0-one` logged that alternate root and returned
+`stat=0 read=0B` for all three fresh repeats. A subsequent default
+`decmpfs repeat 1` run exercised all six loaded hostile vectors, and every one
+also returned `stat=0 read=0B`.
+
+This is a **clean negative for the path-only hypothesis across the loaded
+hostile-vector set**. It does not close
+the decmpfs read-side class because no buffer reached the leak classifier and
+the historical full-size captures were not reproduced. The remaining state,
+grooming, and filesystem conditions stay later investigation. The current
+helper was restored afterward; `krwprep status` again reported target proof
+`CLOSED`, kread `NONE`, kwrite `NONE`, and uid/euid/gid `501/501/501`.
+
+Receipt: `results/g14_decmpfs_alt_root_recheck_2026-11-21.md`.
+
+## §708 — G7 current-source observer harness retry: no lifecycle oracle; later investigation remains [O] — 2026-11-21
+
+The installed Nov-09 helper did not include `ios17observe`, so a disposable
+minimal current-source observer was built with a 10-second receive window and
+run on MiPhone while `worsequery` was launched after 0.8 seconds. The first
+UIKit delegate-entry variant exited without producing its Documents result.
+The explicit `UIApplicationMain` variant then terminated with **signal 5**
+under `devicectl --console` before emitting selector-17 return, close, or
+message data.
+
+This is a **harness failure**, not a kernel negative or positive. No observer
+oracle result was obtained. The known helper was restored and
+`krwprep status` again reported target proof `CLOSED`, kread `NONE`, kwrite
+`NONE`, and uid/euid/gid `501/501/501`. G7 remains later investigation until a
+stable current observer produces a definitive oracle result.
+
+Receipt: `results/g7_current_observer_harness_recheck_2026-11-21.md`.
+
+## §706 — G7 selector-17 foreground-toggle recheck: later investigation [O] — 2026-11-21
+
+Ran `ios17observe surfaces=256 wait=1000` five times. During each one-second
+post-close wait, `devicectl` successfully foregrounded the installed signed
+app `com.sptm-lab.worsequery`, providing the missing helper-backgrounding
+transition. Every run returned `async=0x00000000`, `close=0x00000000`,
+`surfaces created+dropped=256`, and `post-close messages=0`.
+
+This is stronger reachability evidence than a standalone wait, but it remains
+**later investigation**, not a clean negative: the observer labels a bounded
+no-message window inconclusive and does not prove that no stale notification
+was queued outside the one-second receive window. The helper stayed
+responsive at uid/euid/gid `501/501/501`; no kernel read/write or process fault
+was observed.
+
+Receipt: `results/g7_foreground_toggle_recheck_2026-11-21.md`.
+
+## §705 — kernel-pointer and IOConnectMapMemory64 surface recheck: clean negative [O] — 2026-11-21
+
+Ran `decmpfs kptrswipe`, `decmpfs mapmem`, and the direct
+`iomap IOSurfaceRoot 0 15 0` control on MiPhone after the fresh kernel-entry
+battery. `kptrswipe` returned **0 kernel-range hits**. The bounded mapping
+scan attempted types 0 through 15 on `IOSurfaceRoot`, `AGXAccelerator`,
+`IOMobileFramebuffer`, and `AppleJPEGDriver`; every map attempt returned
+`0xe00002c2`, and no mapping was read. The direct IOSurfaceRoot map control
+returned the same code for all 16 types.
+
+This is a **clean negative for the tested app-facing mapping and pointer
+surfaces**. It is not a negative for the separate G14 stack-copyout read
+complement. Post-run identity remained uid/euid/gid `501/501/501`, target
+proof `CLOSED`, kread `NONE`, and kwrite `NONE`.
+
+Receipt: `results/kernel_pointer_map_recheck_2026-11-21.md`.
+
+## §703 — fresh MiPhone kernel-entry battery: clean write-direction negative; G14 read complement remains open [O] — 2026-11-21
+
+Ran `ksysfuzz all 557 0 20261121` on MiPhone (iPhone14,6 / iOS 27.0.1 /
+24A446). The campaign completed all six whole-mode phases: BSD syscall,
+sysctl, attrlist, proc-info, Mach-trap, and reachable per-fd ioctl. It reached
+**30,965 calls** and ended with `oob=0`, `weak_overrun=0`, `userfault=0`,
+`slow_calls=0`; the hit file contained no records, and the helper remained
+responsive.
+
+This is a **clean negative for the bounded write-direction oracle**. It does
+not classify every returned byte and therefore does not decide the G14
+stack-read complement. The decmpfs inputs still returned zero-byte files, so
+that path remains later investigation rather than a negative. Post-run
+`krwprep status` remained `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, and uid/euid/gid `501/501/501`.
+
+Receipt: `results/ksysfuzz_dynamic_battery_2026-11-21.md`.
+
+## §704 — fresh workqueue lifetime oracle: app-reachability clean negative [O] — 2026-11-21
+
+Re-ran the CVE-2026-112474 workqueue probe on MiPhone with
+`wdqrace 10 4 1` and `wdqscan 128`. The self `PROC_PIDWORKQUEUEINFO` control
+returned a full record, but every child-spawn attempt failed with `EPERM`:
+`spawned=0`, `calls=0`, `spawnErr=[1: 57050]`, and the process survived. The
+foreign-pid scan returned `ok=0` and `short=[0:128]`; no foreign 16-byte
+workqueue record was available.
+
+This is a **clean negative for the required uid-501 app-facing trigger** in
+this container. It is not a negative for the internal UAF when a valid foreign
+process exists, because the race made zero target calls. Post-run state
+remained uid/euid/gid `501/501/501`, target proof `CLOSED`, kread `NONE`, and
+kwrite `NONE`.
+
+Receipt: `results/wdqrace_recheck_2026-11-21.md`.
+
+## §700 — G14 SP-aware follow-up: 2 apparent holes resolved, 21 call-only sites remain [O] — 2026-11-21
+
+Ran an affine-frame static pass over all 75 G14 sites previously skipped after
+a second `sub/add sp`. The pass represented all 75 sites with a known source
+and constant length. **52** had no uncovered byte in the whole-function direct
+store union, **21** were covered only by conservative helper-call coverage,
+and **2** appeared uncovered.
+
+Manual disassembly resolved both apparent holes as clean direct negatives:
+`0xfffffff00a2ce7d8` has two stores covering its 16-byte source, and
+`0xfffffff00a583d34` has eight vector-pair stores covering its 0x100-byte
+source. The 52 union results are not path-sensitive proofs, and the 21
+call-only sites are not helper proofs. They remain later-investigation work.
+
+**Grade:** static narrowing only. G14 remains open; no clean positive or
+controlled kernel read/write primitive was demonstrated.
+
+Receipt: `results/g14_sp_aware_followup_2026-11-21.md`.
+
+## §701 — G14 jump-table closeout: eight clean-negative groups, two clean positives, no open lead in the 75-site subset [O] — 2026-11-21
+
+Completed the path-sensitive and jump-table follow-up for all **75**
+SP-changing G14 stack-source `copyout` sites in the exact 24A446 A15 kernel.
+The final accounting is **41** path-sensitive direct-store clean negatives,
+**1** path-length false candidate resolved as a clean negative, **7** manually
+resolved CFG/jump-table clean negatives, **21** helper or callback clean
+negatives, **2** direct clean negatives that were apparent affine holes, and
+one `F_PREALLOCATE` clean negative confirmed on MiPhone.
+
+Two clean positives remain distinct from those negatives:
+
+* `csops` operation 5 at `0xfffffff00a74bd7c` copies a fixed 0x14-byte range
+  from a stack range not initialized by the case. Five MiPhone launches
+  returned `rc=0` and deterministic non-canary bytes.
+* `csops` operation 0x12 at `0xfffffff00a74c010` copies a fixed 0x42-byte
+  range after a variable-length memcpy, leaving a statically uninitialized
+  tail for short lengths. Five MiPhone launches returned `rc=0` and
+  deterministic non-canary bytes.
+
+The two `csops` paths are **clean positives for bounded kernel stack-copyout
+disclosure behavior**. They are not controlled arbitrary kread primitives.
+The exact `F_PREALLOCATE` `posmode=4` path is a **clean negative**: five fresh
+MiPhone launches reached a writable temporary regular file, returned `rc=0`,
+and replaced the input `fst_bytesalloc` canary with zeroes. G14 remains open
+because the wider class still has residuals outside this 75-site subset.
+
+The disposable probe was `com.sptm-lab.KernLeakProbe` on MiPhone
+(iPhone14,6 / iOS 27.0.1 / 24A446). The checked-in `kernleak` diagnostic in
+`JBApp/SSHServer.swift` passes Swift frontend parsing. The worktree cannot
+build the helper because `SPBYHelper.xcodeproj` has no `project.pbxproj` and
+no `project.yml`; the standalone signed probe supplied the device result
+without changing that baseline.
+
+Standing remains `kread: NONE`, `kwrite: NONE`, `uid: 501`, and target proof
+`CLOSED`. The formerly unresolved indirect-callback site is recorded as a
+clean negative in §702. The broader dynamic complement remains the residual.
+
+Receipt: `results/g14_jump_table_followup_2026-11-21.md`.
+
+## §702 — G14 indirect-callback lead: clean negative on the eligible Apple-signed path [O] — 2026-11-21
+
+Resolved the last member of the 41 non-constant-length G14 stack-source
+`copyout` sites at `0xfffffff00aa46ba4` in function
+`0xfffffff00aa46834`. The function zeroes `sp+0x40` and `sp+0x48` before the
+indirect callback. The later `copyout` is guarded by bit 0 of a fresh staging
+object at offset `0x34`; `0xfffffff00a7f1e8c` writes that halfword as zero, and
+`0xfffffff00a2ce64c` cannot set it because its optional callback pointer is
+also zero and it has no store to that field. The executed path therefore uses
+the bounded `memcpy` branch and does not reach the flagged `copyout`.
+
+The eligible caller was exercised on MiPhone with `F_ADDFILESIGS_FOR_DYLD_SIM`
+(command 83) against Apple-signed `/usr/lib/dyld`. Five fresh launches
+returned `rc=0`, `errno=0`, and the same documented end offset. The initialized
+canary tail remained unchanged. The ad-hoc probe executable and `/dev/null`
+returned `EBADEXEC`; the directory control returned `EISDIR`; all controls
+preserved their canaries. Every process exited 0.
+
+This is a clean negative for the formerly unresolved indirect-callback site.
+G14 remains open only for the broader dynamic complement. Standing remains
+`kread: NONE`, `kwrite: NONE`, `uid: 501`, and target proof `CLOSED`.
+
+Receipt: `results/g14_nonconstant_length_followup_2026-11-21.md`.
+
+## §709 — IOSurface UAF two-process reclaim with corrected rolling sprayer: clean negative [O] — 2026-11-21
+
+The MiPhone A15 / iOS 27.0.1 / 24A446 UAF reclaim lead was rerun with a
+foreground lifetime anchor. The independent sprayer was live before the
+foreground victim was replaced by the staged UAF mode. The no-spray control
+used PIDs 442 and 462 and reached the expected site with `x0=0`, `far=8`, and
+`ORACLE-NULL` in `panic-full-2026-11-21-214110.0002.ips`.
+
+The installed second-process sprayer was then rebuilt from the current rolling
+window implementation. Its trace recorded source identity
+`9efc1f1b4afff6bfd2f684a52a7d1192ff25b244e1557c41a3f044ba5f78384f`,
+`sprayWindow=128`, 460 IOSurface allocation rounds, and a bounded pool of 144
+clients while the victim was active. The corrected pair used PIDs 435 and 456.
+The victim reached 24 staged close/walk rounds, then the exact site again
+reported `x0=0`, `far=8`, and `ORACLE-NULL` in
+`panic-full-2026-11-21-215006.0002.ips`.
+
+This is a **clean negative for the valid two-process same-zone reclaim lead**.
+The sprayer allocated continuously, but the freed victim slot did not produce
+a non-null or kernel-range pointer. No kernel read/write primitive or
+privilege transition was demonstrated. The broader kernel R/W objective stays
+open for other leads.
+
+Receipt: `results/iosurface_reclaim_miphone_2026-11-18/kern_rw_anchored_ring_recheck_2026-11-21.md`.
+
+## §710 — G14 decmpfs chunked-zlib read disclosure reproduced: clean positive [O] — 2026-11-21
+
+After reinstalling the known-good helper, the device container was repopulated
+with the complete archived `chunked-produce0-one` vector. The earlier zero-byte
+result was therefore correctly classified as a missing-resource-fork harness
+condition, not as a decmpfs negative. MiPhone (iPhone14,6 / iOS 27.0.1 /
+24A446) then ran `decmpfs repeat 3 chunked-produce0-one`.
+
+All three runs reported `stat=131072 read=131072B`. Independent pulls produced
+three 131072-byte buffers. Against the expected original
+(`15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb`), the
+buffers differed at 130559, 130573, and 130543 byte positions. The first 64 KiB
+chunk contained changing nonzero residue (31376, 25925, and 38801 nonzero
+bytes); the second 64 KiB chunk was zero-filled in all three runs instead of
+the expected compressed chunk.
+
+`lab/kc/leak_classify.py` found 16, 0, and 17 kernel-range qwords across the
+three buffers, with no stable offset and 47618/46108 byte differences from run
+1. Its machine verdict was `UNSTABLE-DISCLOSURE`: stale bytes from the
+unwritten chunk slot are disclosed, but the result is not a stable pointer or
+arbitrary kread. `krwprep status` remained target proof `CLOSED`, kread `NONE`,
+kwrite `NONE`, uid/euid/gid `501/501/501`.
+
+This is a **clean read-side positive** for the bounded decmpfs disclosure. It
+does not establish kernel write, arbitrary kernel R/W, KASLR, or escalation.
+The broader objective remains open for the remaining leads.
+
+Receipt: `results/g14_decmpfs_read_positive_2026-11-21.md`.
+
+## §711 — MiPhone whole-plane census and remaining app-reachability controls [O] — 2026-11-21
+
+`svcscan all` completed on MiPhone with **1685 nodes**, **390 unique classes**,
+and **20 openable classes**. The selector-map gap classes
+`FairPlayIOKit`, `IOAudio2Family`, `IOStreamFamily`, `AppleMultitouchDriver`,
+`AppleActuatorDriver`, and `AppleSMC` were not in the openable set. This is a
+clean reachability result for the uid-501 helper, not a safety result for an
+entitled platform client.
+
+`probe ApplePPMCPMS -types` returned `0xe00002c7 (Unsupported)` for all types
+0 through 7. No `ApplePPMUserClient` was created, so the G19 large-output
+follow-up is a clean negative for this app's reachability branch.
+
+The bounded selector control `selsweep svc=IOSurfaceRoot sel=10 pats=1 secs=1`
+ran 60 declared shapes and 12 calls without a crash, but reached zero handlers.
+It remains a reachability readout, not a whole-family negative. The full
+selector sweep did not complete through the bridge within its timeout and is
+not scored as a negative.
+
+The CoreTrust/amfid control and 40-mutation run completed with the expected
+invalid-code-signature control result and `loaded/unusual surfaced: 0`.
+The helper stayed responsive. This is a clean negative for the bounded parser
+mutation corpus, not a proof over all amfid/CoreTrust inputs.
+
+Receipt: `results/device_surface_closeout_2026-11-21.md`.
+
+## §712 — fresh-container IPC and DMA-write oracle pass: no primitive; one arm harness-gated [O] — 2026-11-21
+
+On the freshly reinstalled helper, `portcount` measured a 2048-entry table
+with 169 live entries. `ipc1race 20 4 site2` then ratcheted the table through
+**38 completed grows** and **410 rounds**, reaching final size 34133 with
+5797576 successful allocations, 3438494 registrations, and 3435459 cancels.
+The process survived with no kernel abort. This is a null result for that
+bounded timing schedule, not a proof that the IPC race is safe.
+
+The designed write-direction arm `race 2 1 noCopyDrain 16 128` did not reach
+the DMA oracle: Metal rejected submission because the helper was backgrounded
+(`MTLCommandBufferErrorDomain Code=7`, background execution not permitted).
+This is **harness-gated**, not a clean negative, and is left for a foreground
+device run.
+
+The post-run status remained target proof `CLOSED`, kread backend `NONE`,
+kwrite backend `NONE`, and uid/euid/gid `501/501/501`. `uid0` returned
+`setuid(0) -> EPERM` with uid 501 unchanged.
+
+Receipt: `results/device_ipc_dma_recheck_2026-11-21.md`.
+
+## §713 — foreground noCopyDrain DMA oracle: clean bounded negative [O] — 2026-11-21
+
+The helper was explicitly foreground-activated and the short write-direction
+arm was rerun as `race 1 1 noCopyDrain 16 128`. The real Metal/DART preflight
+passed with `hardware_measurement: true`. The formation held 1536 MiB, used
+`munmap` to release the source frame, sprayed 128 page-table-zone objects, and
+ran the 512 MiB churn phase.
+
+Across protect-access delays 0, 0.05, and 0.1 seconds, every trial returned
+`verdict=canary`, `pte_structured=false`, and `hits=0/1`. The aggregate readback
+was `canary=16 structured=0 other=0 of 16`, with zero structured pages and no
+§4E hit.
+
+This is a **clean negative for the exact one-trial, three-delay noCopyDrain
+configuration**. It is not a proof over all schedules. The pressureios and
+maphold arms remain separate leads.
+
+Receipt: `results/device_nocopydrain_foreground_recheck_2026-11-21.md`.
+
+## §714 — foreground pressureios and maphold reclaim oracles: clean bounded negatives [O] — 2026-11-21
+
+With explicit foreground activation, both remaining reclaim modes reached the
+real Metal/DART path with `hardware_measurement: true`:
+
+* `race 1 1 pressureios`: one formation reported `purged=1`; the other seven
+  reported `purged=0`. All three protect-access delays returned
+  `verdict=canary`, `pte_structured=false`, and `hits=0/1`. Aggregate:
+  `canary=1 structured=0 other=0 of 1`.
+* `race 1 1 maphold`: all eight formations reached the documented
+  `pre=1536MB (floor, no reclaim)` state. All three delays returned the same
+  canary result and aggregate counts.
+
+These are **clean negatives for the exact bounded pressureios and maphold
+configurations**. They do not prove the whole timing space safe. No kernel
+read, kernel write, panic, or privilege transition occurred.
+
+Receipt: `results/device_reclaim_modes_foreground_recheck_2026-11-21.md`.
+
+## §715 — documented wide DMA schedules: clean negatives [O] — 2026-11-21
+
+With the helper foregrounded and the real Metal/DART preflight passing, the
+documented wide schedules completed:
+
+* `race 8 2 noCopyDrain 16 384`: two rounds, eight trials per round, and all
+  three delays. Every delay returned `canary=8`, `structured=0`, `fault=0`,
+  and `pte=0`; 50/50 groom events were observed and the aggregate readback was
+  `canary=16 structured=0 other=0 of 16`.
+* `race 6 2 pressureios`: two rounds, six trials per round, and all three
+  delays. Every delay returned `canary=6`, `structured=0`, `fault=0`, and
+  `pte=0`; aggregate `canary=1 structured=0 other=0 of 1`.
+* `race 6 2 maphold`: the same complete schedule and the same clean canary
+  result; all formations stayed at the documented floor with no reclaim.
+
+These are clean negatives for the exact documented schedules. They do not
+prove the complete timing space safe. No kernel read, kernel write, panic, or
+privilege transition occurred.
+## §716 — G17/G18 disposable IOKit ingress harness: clean bounded device negative [O] — 2026-11-22
+
+The new disposable arm64 app `results/g17_g18_iokit_ingress_miphone_2026-11-21/`
+was built and codesigned after fixing an iOS 27 scene-lifecycle trap. Its v2
+campaign covers all 20 current app-openable service classes and exercises the
+G17 CF-property path with empty, typed, nested, 4096-byte, 4 MiB, and 4 MiB+1
+payloads. It exercises G18 notification-port types 0/1/2/3/`UINT32_MAX`, a
+null port, `IOConnectAddClient`, and `IOConnectGetService`.
+
+The v1 launch stopped before any IOKit call with
+`UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`; the pulled
+crash is harness-only. After the v2 scene fix and a temporary device transport
+outage, the v2 campaign completed on MiPhone: 49/49 service/type opens, 294
+G17 property calls, and 392 G18 calls. G17 had zero success returns across
+empty, typed, nested, 4096-byte, 4 MiB, and 4 MiB+1 payloads. G18 returned
+only ordinary unsupported/error/not-privileged/bad-argument/port-exists
+results plus expected notification-port and service-object successes. No new
+app crash or `panic-full` appeared; the phone stayed booted and a post-run
+helper exec round-trip remained uid/euid/gid 501/501/501. **Verdict: clean
+bounded device negative; broader private/privileged callers remain out of
+scope.** See `results/g17_g18_iokit_ingress_miphone_2026-11-21.md`.
+
+Airplane Mode is recorded as an operator-set precondition in
+`results/device_session_preconditions_2026-11-22.md`; an ordinary iOS app
+cannot force or persist that system setting 24/7.
+
+## §717 — G7 new minimal observer installed and exercised; oracle remains later investigation [O] — 2026-11-22
+
+A new separate bundle `com.example.g7observer.miphone.20261122` was built,
+codesigned, installed, and run on MiPhone 24A446. The valid one-shot run
+returned selector-17 `async=0x0`, close `0x0`, created/dropped 256 IOSurfaces,
+received zero post-close messages during a 10-second receive window, and
+exited 0. No new app crash or `panic-full` appeared. This is a clean bounded
+observation, but the harness explicitly treats a zero-message window as
+inconclusive, so **G7 stays open**.
+
+A second run launched `com.sptm-lab.worsequery` 0.8 seconds after the observer
+to force a foreground transition. The observer was suspended before producing a
+new result and was terminated at device PID 643. Its pulled file was the prior
+run's persisted result and is excluded from evidence. **Verdict: later
+investigation, not a negative or positive.** Receipt:
+`results/g7_observer_new_version_miphone_2026-11-22.md`.
+
+## §718 — G4 real-plug-in annotation callback recheck: clean bounded negative [O] — 2026-11-22
+
+A separate disposable uid-501 probe sent the exact protocol-v3 `annotate` and
+`bulk-annotate` request shapes to `com.apple.pluginkit.pkd` using the recovered
+real `AlchemistInferenceProvider` UUID
+`B0A3B2D5-92C6-51CC-A486-2AC341D34B62`. The annotation object used the
+recovered keys `election`, `bootuuid`, `timestamp`, and `extension`; the
+single request carried the UUID array, and the bulk request carried the
+UUID-string annotation map.
+
+Three corrected device launches produced a reply callback for both requests.
+Each run stayed uid 501 and exited 0. No request timed out. The device crash
+log directory gained no `pkd` crash or panic report. Earlier
+`PKDAnnotateProbe` crash files were excluded because their faulting thread was
+the disposable client's own reply-description bridge; the corrected probe no
+longer dereferenced the reply object and repeated cleanly.
+
+**Verdict:** clean bounded negative [O] for exact real-UUID request/reply
+liveness. The probe did not decode reply semantics or demonstrate a successful
+annotation mutation. G4 remains grey for the entitlement-gated `add` path and
+for a successful mutation of an existing plug-in. No kernel read, kernel
+write, arbitrary kernel R/W, KASLR disclosure, or privilege transition was
+demonstrated. Receipt:
+`results/g4_pkd_real_plugin_annotation_recheck_2026-11-22.md`.
+## §719 — AppleCLCD2 selector-27 valid caller-range escalation: clean bounded negative [O] — 2026-11-22
+
+A disposable uid-501 probe tested the remaining non-destructive escalation
+branch for the historical DCP DMA-map assertion. It opened AppleCLCD2 client
+types 0,1,2,3, ran the documented 4→7→8→5→18→25→16→19→24→27→17 sequence,
+then sent valid page-aligned caller-owned ranges of 0x1000, 0x4000, and
+0x10000 bytes. All returned 0xe00002c2 with scalar0 and unchanged canaries.
+An IOSurface-backed caller range produced the same result. Every run exited 0;
+the device stayed booted on 27.0.1/24A446; no new panic-full appeared. An
+earlier same-bundle scene crash was harness-only and occurred before IOKit.
+The verdict is a clean bounded negative for valid caller-range map success and
+output disclosure. The historical zero-range assertion DoS remains. No
+kread, kwrite, arbitrary-address access, KASLR disclosure, or privilege
+transition was demonstrated. The privileged or non-app DCP task branch remains
+untested.
+
+Receipt:
+`results/clcd2_valid_caller_range_recheck_2026-11-22.md`.
+
+## §720 — AppleCLCD2/DCP map-helper alternate-caller scan: static bounded negative [O] — 2026-11-22
+
+The 24A446 kernelcache was scanned for every branch to the DCP map veneer and
+for every direct caller of `allocateDescWithAddressRange`. The selector-27
+handler loads the task from `[client+0xe8]`; the veneer has three descriptor
+wrapper callers and one allocator tail call. The common `map_memory_dart`
+body has four fatal error branches, each calling `panic()`.
+
+The 24C5037i kernelcache preserves the same topology. Its selector-27 handler
+still loads `[client+0xe8]`, its map body at `0x9bd40cc` retains four panic
+branches, and its DCP veneer again has exactly four references. No alternate
+ordinary-app task source, cross-task mapping path, or error-return path was
+found. This is a static bounded negative for an alternate app-reachable
+escalation route. The privileged or non-app task branch remains untested.
+
+Receipt:
+`results/clcd2_map_helper_caller_scan_2026-11-22.md`.
+
+## §721 — independent IOSurface lifetime recheck: bounded negatives plus an open observer [O] — 2026-11-22
+
+The refreshed helper exercised the IOSurface lifetime candidates directly,
+without treating the `krwprep` readiness banner as a security oracle. The
+private-notify matrix ran `iosnotify rounds=256 spray=128 workers=4
+spraynotify`: 256 rounds completed, with 512 stale-set successes, 256
+stale-remove successes, and zero ID-reuse reports. The helper stayed alive at
+uid 501. This is a clean bounded negative for that exact private-notify
+matrix, not for same-zone replacement of the freed `IOSurfaceRootUserClient`
+allocation.
+
+The public lifetime matrix `iosrace 8 30` completed 861,689 create/drop
+operations and 10,431,768 lookups, with 4,523,438 expected misses after
+teardown. No panic or process fault appeared. This is a bounded negative for
+that schedule only.
+
+The post-close observer `ios17observe surfaces=256 wait=1000` returned
+selector-17 async and close success, created/dropped 256 surfaces, and saw
+zero post-close messages. Its oracle remained
+`INCONCLUSIVE_NO_POST_CLOSE_MESSAGE`; the bounded receive window is not a
+negative.
+
+No arbitrary kread, kwrite, kernel pointer selection, credential mutation, or
+UID transition was demonstrated. These results do not close the broader
+kernel-R/W objective. The remaining decisive UAF step is a verified same-zone
+replacement of the freed client followed by a consumer-side reclaimed-object
+oracle. Receipt:
+`results/iosurface_krw_independent_recheck_2026-11-22.md`.
+
+## §722 — independent grading finds a real bounded read, while selector-17 reclaim stays unresolved [O] — 2026-11-22
+
+The `kread backend: NONE` and `kwrite backend: NONE` fields were not used as
+evidence. A direct device run of `decmpfs repeat 20 chunked-produce0-one`
+returned twenty 131072-byte buffers. Three raw buffers were pulled from the
+device and compared directly. They differed in 23423, 15597, and 30369
+bytes, and direct qword inspection found kernel-shaped values at changing
+offsets. This is an independently observed, bounded kernel-heap disclosure
+on 24A446. It is a real read-side bug, but it does not accept an attacker
+chosen address and is not arbitrary `kread64`.
+
+The separate same-type IOSurface reclaimer was also graded from device state
+and panic reports. A no-spray staged baseline produced the known null-UAF
+panic (`x0=0`, `far=8`) in
+`panic-full-2026-11-22-194518.000.ips`. A smaller held-client run kept 144
+same-type clients live, completed 20 victim closes, and produced the same
+null-UAF panic in
+`panic-full-2026-11-22-195328.000.ips`. This is a clean bounded negative for
+that 144-client timing and spray shape. A faster 992-client run exhausted or
+blocked the IOSurface connection path and left the process wedged; it created
+no new panic and remains inconclusive rather than a reclaim result.
+
+Direct IOSurface read-shaped probes also remained negative: `iosleak6 128 128`
+returned 3176 bytes with zero kernel-range qwords, while `ios34` returned
+`0xe00002bf` with no output. The selector-17 same-zone replacement branch is
+therefore still open as an allocator/schedule question, but no arbitrary
+kread, kwrite, credential mutation, or UID transition was demonstrated.
+The real bounded decmpfs disclosure is retained as a positive read-side
+finding, not collapsed into the helper's bookkeeping verdict. Receipt:
+`results/iosurface_krw_independent_recheck_2026-11-22.md`.
+
+## §723 — 27.2 VM copy-on-read helper mapping is a direct-R/W negative, with broader COW impact open [O] — 2026-11-22
+
+The stripped 24B119 image adds a helper at `0xfffffff00a337720` that matches
+the named macOS 26.7.2 KDK `_vm_fault_need_copy_on_read` function by control
+flow and field access. Its two observed callers are in the VM-fault-family
+function at `0xfffffff00a333230`; they pass VM objects and VM-fault state, and
+the helper returns a Boolean policy decision.
+
+The new object-copy helper at `0xfffffff00a33c1ac` and page-push helper at
+`0xfffffff00a33c2a8` receive stack-owned output slots from their observed
+callers (`sp-0x60`, `sp+0xa0`, `sp+0xe0`, and `sp+0xe8`). The stores in those
+helpers write an internal VM object or an aligned page offset. They do not
+write through a user-selected destination or store an attacker-selected
+value. The adjacent cleanup helpers are internal refcount and slot-clearing
+operations.
+
+This is a clean bounded static negative for direct arbitrary `kwrite` in this
+helper family, not a closure of the broader COW lead. No arbitrary `kread` or
+`kwrite` follows from this path. The independent decmpfs bounded disclosure
+remains a separate positive read-side finding, and selector-17 same-zone
+replacement remains open. Full receipt:
+`results/cow_vm_helper_callgraph_2026-11-22.md`.
+
+## §724 — decmpfs disclosure-to-R/W escalation recheck remains bounded [O] — 2026-11-22
+
+The A446/B119 AppleFSCompressionTypeZlib diff was rechecked at the internal
+decode routine `0xfffffff0088ca0cc` in A446 and its B119 counterpart
+`0xfffffff0088f7520`. B119 adds a bounded chunk-coverage calculation, rejects
+over-large coverage, and zero-fills a bounded internal buffer before the later
+decode path. A446 lacks that block, matching the observed stale or
+under-produced output behavior.
+
+The changed path has no `copyout`, no user-range destination, and no store of
+an attacker-selected value through an attacker-selected address. The direct
+arbitrary R/W sink is a clean negative for this analyzed path. The full A446
+and B119 kernelcaches resolve the previously incomplete standalone-kext
+provenance: each image has seven direct helper callers, and the dispatcher
+callers pass stack-local or internal allocation/state pointers into the
+helper's `x3` context path. No user-range pointer or attacker-selected
+address reaches that argument in the analyzed topology. This is a clean
+bounded negative for the caller-provenance branch, with different builds or
+runtime-loaded replacements outside scope.
+
+The device evidence remains a bounded, unstable decmpfs disclosure: moving
+residue, no stable pointer, no chosen-address read, no write, and no
+credential or UID transition. MiPhone was unavailable for this pass. Receipt:
+`results/decmpfs_rw_escalation_recheck_2026-11-22.md`.
+
+## §725 — IOSurface same-zone 512-client ring and AppleCLCD2 follow-up: clean negatives [O] — 2026-11-22
+
+The remaining saturated same-zone confound was tested with a bounded ring on
+MiPhone 24A446. The staged harness opened 512 `IOSurfaceRootUserClient`
+reclaimers after each victim close, held them through the controlled walk, and
+drained them before the next victim. It completed 55 fills, all with
+`got=512,pool=512`; the live walk and all 54 post-drain walks returned
+`st=4`. The process reached `@summary` and `exit-after`, with no new panic and
+no device wedge. This is a clean negative for saturated same-zone replacement
+under this schedule and removes the earlier 512-client resource-cap
+confound. It does not close every possible allocator schedule.
+
+The same session's filtered AppleCLCD2 test opened one `AppleCLCD2` reclaimer
+after the first valid 24-byte victim close and then produced the known
+null-UAF oracle (`x0=0`, `far=8`, `esr=0x96000005`) before the ring-release
+walk. That is a clean negative for the tested AppleCLCD2 schedule, not a
+non-null replacement or a kernel R/W result.
+
+No arbitrary kread, arbitrary kwrite, KASLR disclosure, credential mutation,
+or UID transition was demonstrated. The bounded decmpfs kernel-heap
+disclosure remains a separate read-side positive and is not arbitrary
+`kread64`. Receipts:
+`results/iosurface_samezone_512_ring_release_2026-11-22.md`,
+`results/iosurface_clcd2_ring_recheck_2026-11-22.md`.
+
+## §726 — DCP `map_block_buf` / `set_block` delta: clean static R/W negative [O] — 2026-11-22
+
+The standalone A/B kext comparison rechecked the remaining interpretation of
+the 24B156 DCP map-helper strings. The 24A446 `map_block_buf` body already
+computes `need = max(addr_offs + 8, size_offs + 4)`, rejects a smaller
+`block_size`, and only then reads the 64-bit address and 32-bit size fields.
+24B156 retains that guard and adds diagnostics and failure-path logging; it is
+not a newly introduced bounds fix. The same `set_block` wrapper forwards the
+block pointer and size into the guarded helper.
+
+The observed helper then calls the address-range mapping boundary and updates
+internal descriptor and temporary-buffer state. No direct kernel-address
+deref, attacker-selected kernel destination, attacker-selected kernel value,
+or `copyout` was found in the changed path. This is a clean static negative
+for direct arbitrary R/W in this path. The indirect DCP virtual-call
+provenance, privileged/non-app task branch, and unrelated dual-pipe changes
+remain open; this does not close G1 and does not justify a device run.
+
+Receipt:
+`results/dcp_map_block_buf_static_recheck_2026-11-22.md`.
+
+## §727 — IMF `imfrace5b` rotating bridge profile: clean gate negative [O] — 2026-11-23
+
+MiPhone remained on iOS 27.0.1 / 24A446. The already-installed helper was
+launched through the existing paired USB tunnel; no app install, IPSW flash,
+restore, update, or new iOS image was used. The bounded command was
+`imfrace5b 200 AppleCLCD2 4 90 rotate`.
+
+All 400 sel5 setup calls succeeded. Sel12 returned success for all 1,600
+bridge calls. Sel20 remained in `0xe00002bc` or `0xe00002c2`, and sel6 returned
+one success followed by `0xe00002e3`. Sel15 returned `0xe00002bc` for all 1,600
+attempts. The process stayed uid 501, the device stayed alive, and no panic,
+reboot, non-null reclaimed object, kernel pointer, arbitrary read, arbitrary
+write, credential change, or UID transition appeared.
+
+This is a clean negative for the rotating bridge-selector order, but it is a
+gate negative rather than a proof that the 112459 race is absent: the sel15/20
+success path required by the race oracle never armed. The broader IMF state and
+reachability question remains open. Receipt:
+`results/imfrace5b_rotate_recheck_2026-11-23.md`.
+
+## §728 — IOSurface selector-17 inflight-0 teardown pair: clean negative [O] — 2026-11-23
+
+MiPhone remained on iOS 27.0.1 / 24A446. The already-installed `ReclaimA15`
+v16 harness was launched without installation, flashing, restore, update, or
+firmware change.
+
+The matched control stopped and joined all selector-17 workers before closing
+each victim (`--staged-inflight 0`, no reclaimer). It completed 138 staged
+rounds, reached `@summary` and `exit-after`, returned `st=4` for each controlled
+walk, and produced no new panic.
+
+The same-type replacement arm used the same inflight-0 ordering with eight
+`IOSurfaceRootUserClient` reclaimers in a bounded ring and a post-drain walk.
+It completed 141 rounds with `got=8,pool=8` on each fill. Every controlled walk
+and every ring-release walk returned `st=4`; the process reached its exit marker
+and produced no new panic, non-null reclaimed client, kernel pointer, arbitrary
+read, arbitrary write, credential change, or UID transition.
+
+This is a clean negative for the inflight-0 teardown schedule. It narrows the
+known IOSurface null-UAF trigger to the in-flight close shape tested elsewhere;
+it does not close the in-flight same-zone replacement branch. Receipt:
+`results/iosurface_inflight0_samezone_recheck_2026-11-23.md`.
+
+## §729 — IOSurface prior nonzero stale-field dereference regrade: kernel R/W still unresolved [O] — 2026-11-23
+
+The historical `kc1` run produced one new IOSurface oracle panic on MiPhone at
+iOS 27.0.1 / 24A446. Its run-local arguments were
+`--mode race-spray --post-spray none --spray-dur 0`, and its build record says
+`stagedInflight=1` and `reclaimN=0`. The console explicitly records that there
+was no concurrent sprayer. This receipt therefore cannot establish a
+controlled same-type replacement.
+
+The panic has `x0=0x0000000137a607bc` and
+`far=0x0000000137a607c4`, exactly `x0+8`, at the known IOSurface lock-site
+oracle. The value has `x0 >> 48 = 0x0000`, while the kernel addresses in the
+same panic use the `0xfffffff...` / `0xffffffe...` ranges. This is a clean
+positive for a nonzero, non-kernel stale-field dereference, not a
+`RECLAIM-DEREF-KERNEL` result. The low pointer and the fault at `x0+8` do not
+show a mapped kernel lock field or a completed condition write.
+
+The result is a clean negative for arbitrary kread, arbitrary kwrite, KASLR
+disclosure, credential mutation, UID transition, and privilege transition.
+It regrades the historical `RECLAIM-DEREF` label without closing the
+in-flight same-zone replacement branch. Receipt:
+`results/iosurface_nonzero_stale_field_regrade_2026-11-23.md`.
+
+A bounded receipt sweep found no actual `RECLAIM-DEREF-KERNEL` result and no
+high-address `x0_top16` marker. The only matching text is the protocol's
+definition table; the nonzero runner lines are low-address values, with the
+`kc1` panic duplicated in an aggregate log rather than representing a second
+run.
+
+
+## `805 — IOSurface AppleM2Scaler cross-type reclaimer: null-UAF panic, no controlled replacement [O] — 2026-11-23
+
+The no-flash ReclaimA15 run opened AppleM2ScalerCSCDriver repeatedly through
+the filtered selector-17 reclaimer condition. It completed 94 staged rounds
+and then reached the known IOSurface stale-client null dereference. The new
+24A446 panic receipt reports x0=0, far=0x8, esr=0x96000005, pc
+0xfffffff049532014, and IOSurface/IOGPU/AGX in the backtrace.
+
+This is a clean positive for the exact kernel UAF/DoS execution. It is a clean
+negative for a non-null replacement, a caller-selected kernel address or
+value, arbitrary kread, and arbitrary kwrite in this exact schedule. The
+device rebooted as the consequence of the panic. No flash, restore, update, or
+recovery transition occurred.
+
+Receipt: results/iosurface_m2scaler_filtered_ring_2026-11-23.md.
+
+
+## `806 — decmpfs three-run groom: bounded unstable disclosure, no address oracle [O] — 2026-11-23
+
+The existing SPBYHelper2 ran decmpfs groom three times on 24A446 and returned
+three 131072-byte buffers. The classifier found 43, 4, and 6 kernel-range
+qwords, with differing fingerprints and an empty stable kernel-range offset
+set. The union of kernel-range offsets had size 53, but no offset repeated
+stably across the runs.
+
+This is a clean positive for bounded unstable kernel-heap disclosure. It is a
+clean negative for a stable address oracle, caller-selected kread, and kwrite
+in this exact groom. It does not convert the disclosure into arbitrary R/W.
+
+Receipt: results/g14_decmpfs_groom_recheck_2026-11-23.md.
+
+
+## §827 — 24A446 PDF/font static lead: pre-fix-looking scaler code, no kernel bridge [O/D] — 2026-11-23
+
+The host extracted the 24A446 dyld cache from the local
+`vuln-27.0.1.ipsw` without contacting or changing MiPhone. `CoreGraphics`
+still contains the publication's scalar `fcvtzs` conversion in `_aa_moveto`
+and vector `fcvtzs` plus `xtn` narrowing in `_aa_lineto`. The extracted image
+has neither `CG-SEC-187882049` nor `CG-SEC-187882136`. The same cache's
+`libFontParser.dylib` contains `TType1Scaler` and Type 1/CFF charstring
+symbols but not the `TBufferedCharStringStreamingContext::Push`/`Pop` symbols
+added in the 24B156 diff; the missing symbols are not proof that the older
+build lacks equivalent inlined checks.
+
+This is an open static parser/rasterizer reachability lead. The vendored
+CVE-2026-86950 trigger remains a clean negative for the tested 24A446 PDF,
+QuickLook, and font-service vehicles, and the Type-5 family remains a
+userspace crash positive. A temporary embedded CFF/Type1 PDF built from
+`SF-Pro-Text-Regular.otf` also survived direct draw, a three-second preview,
+and QuickLook with zero new crashes. None of these observations provides a
+caller-selected kernel address/value oracle, arbitrary kread, or arbitrary
+kwrite.
+
+The public CVE-2026-112611 Type-5 read-only-target seed was also replayed. Its
+in-process preview survived, while QuickLook produced one new
+`QuickLookUIExtension` crash. The receipt lacks a pulled `WnR=1`/`far` crash
+record, so this is a scoped renderer-crash positive, not an address-controlled
+write and not a kernel R/W result.
+
+Receipt: `results/pdf_parser_miphone_matrix_2026-11-23.md`.
+
+
+## §818 — MiPhone no-flash kern-rw device session: bounded disclosure remains, arbitrary R/W absent [O] — 2026-11-23
+
+MiPhone was available and paired on iOS 27.0.1 / build `24A446`. The existing
+`com.sptm-lab.SPBYHelper2` was launched with CoreDevice using `--no-activate`
+and `-startHelper`; the existing app was not installed again. A USB
+`iproxy -u <DEVICE_UDID_14_6> 2224:2224` tunnel reached the helper.
+The identity round-trip returned uid/euid/gid `501/501/501`, and the helper
+reported that the stage-C credential patch was not active.
+
+The bounded device commands were:
+
+```text
+ksysfuzz fdprobe
+krwprep status
+krwprep leak 3
+krwprep race ipc 30 4
+```
+
+`ksysfuzz fdprobe` listed 13 descriptors, including the expected socket,
+device, and pseudo-device handles. `krwprep status` reported
+`target proof: CLOSED`, `kread backend: NONE`, and `kwrite backend: NONE`.
+The three decmpfs repetitions returned 131072 bytes each and produced five
+kernel-shaped qwords with `stable-same-offset=0`; the helper kept the kread
+gate closed. The bounded IPC stress completed with 21,485 `KERN_SUCCESS`
+results, three `KERN_INVALID_NAME` results, and no kernel abort.
+
+This is a clean device negative for an arbitrary kread or kwrite primitive in
+these exact schedules, while preserving the existing clean positive for
+bounded decmpfs disclosure. It is not evidence that every kernel surface is
+safe, and it does not close the unmapped `aa3a238` static copyout lead.
+
+The same host-only continuation closed the two remaining capacity proofs
+`a420e3c` and `a6fd334`: `a420e3c` has a typed object size of `0xa10`, exactly
+covering the `0x198 + 0x878` source interval, and `a6fd334` copies a callback
+count bounded by an output structure whose capacity equals the
+`x22 << 5` allocation. The 37 allocator-resolved copyout rows now classify
+as 36 converged and one unknown, `aa3a238`; the other 513 copyout sites remain
+open because allocator provenance was not recovered.
+
+Receipt: `results/krw_device_session_2026-11-23.md`.
+
+No flash, restore, update, reboot, recovery transition, or new iOS image was
+used. No arbitrary kernel read or write was demonstrated.
+
+
+## §813 — G5 `copyin` immediate-destination recheck: five exact rows closed [O] — 2026-11-23
+
+The five 24A446 G5 `copyin` rows classified as `x1=imm` are taint-tool
+artifacts. Direct ARM64e disassembly proves that `a20cd44` writes `4*n`
+bytes into the final half of its `8*n` allocation, `a7322a4` writes each
+record into a checked prefix of a summed allocation, `a790a1c` and `a790a68`
+write into the checked `4*n` and `8*n` segments of an authenticated `12*n`
+buffer, and `a7d09e8` writes at most `16*count` bytes into the helper's
+`16*count` allocation.
+
+This is a clean static negative for caller-selected destination and an
+undersized internal range at the five exact rows. The other 415 `copyin`
+sites and unresolved indirect data flow remain open. No arbitrary `kwrite`
+was demonstrated. MiPhone was unavailable and no device action was performed.
+
+Receipt: `results/g5_copyin_immediate_destination_recheck_2026-11-23.md`.
+
+
+## §812 — G5 `copyin` definition-destination recheck: 12 exact rows closed [O] — 2026-11-23
+
+The 24A446 G5 `copyin` census had 12 rows classified as `x1=def`. Their
+destinations resolve to authenticated internal pointers, static response
+buffers, or kernel object state. The only function-argument row,
+`0xfffffff00a78fe00`, receives `x5` through `x21`; all six direct callers pass
+`x5` as `0`, `1`, or a one-bit internal flag, so the value is not a kernel
+buffer address and the copyin address check rejects it.
+
+This is a clean static negative for caller-selected destination selection at
+the 12 exact rows. The other 408 `copyin` sites and unresolved indirect data
+flow remain open. No arbitrary `kwrite` was demonstrated. MiPhone was
+unavailable and no device action was performed.
+
+Receipt: `results/g5_copyin_definition_destination_recheck_2026-11-23.md`.
+
+
+## §811 — G5 `copyin` allocator-return destination row closed; indirect reachability open [O] — 2026-11-23
+
+The single 24A446 `copyin` row classified as `x1=callret` is
+`0xfffffff00a730fc4` in function `0xfffffff00a72fd08`. Its destination is the
+return value of internal allocator `0xfffffff00a2b6a18`, and its copy length
+comes from `[sp+0x290]` after a `length - 1 <= 0x3ff` check.
+
+This closes the exact caller-selected-destination question as a clean static
+negative. The enclosing function has no direct callers and one constant-table
+reference, so indirect reachability remains open. No arbitrary `kwrite` was
+demonstrated. MiPhone was unavailable and no device action was performed.
+
+Receipt: `results/g5_copyin_allocator_return_destination_recheck_2026-11-23.md`.
+
+
+## §810 — G5 `copyin` memory-destination recheck: 13 exact rows closed [O] — 2026-11-23
+
+The 24A446 G5 `copyin` census had 13 rows whose destination register `x1`
+was loaded from memory. The destinations resolve to stack state, initialized
+global allocations, object-owned/helper-owned buffers, or span-checked internal
+rings. The only eight-argument candidate, function
+`0xfffffff00a35bd04`, has one direct caller; that caller passes
+`x7 = sp+0x88`, and the callee uses it as the copy destination.
+
+This is a clean static negative for caller-selected kernel-destination
+selection at the 13 exact rows. It does not close the other 407 `copyin` sites,
+and no arbitrary `kwrite` was demonstrated. MiPhone was unavailable and no
+device action was performed.
+
+Receipt: `results/g5_copyin_memory_destination_recheck_2026-11-23.md`.
+
+
+## §809 — G5 definition-source recheck: 26 exact rows closed as non-user-derived [O] — 2026-11-23
+
+The 24A446 G5 `copyout` census had 23 `x0=def` rows and three rows labeled
+`x0=imm`. A source-provenance recheck classified the 26 exact rows as null,
+static/global, bounded internal ring/table, or kernel-object/helper sources.
+The apparent immediates are pointer-canonicalization or prior internal
+definitions, not caller-selected kernel addresses.
+
+No reviewed row takes the `copyout` source from a raw user pointer or a caller
+argument used as a kernel address. This is a clean static negative for the
+caller-selected-source question at those 26 rows only. The remaining census
+rows, including unresolved memory and indirect-call provenance, remain open;
+no arbitrary `kread` or `kwrite` was demonstrated. MiPhone was unavailable and
+no device action was performed.
+
+Receipt: `results/g5_copyout_definition_source_recheck_2026-11-23.md`.
+
+
+## §808 — G5 canonicalized internal-table copyout rows closed: 2 taint artifacts [O] — 2026-11-23
+
+Two 24A446 `copyout` rows at `0xfffffff00a7917e8` and
+`0xfffffff00a791828` were labeled `x0=imm` by the single-function taint pass.
+The apparent immediate came from the ARM64e `movk x0, #0xc8a2, lsl #48`
+canonicalization after a pointer-range guard.
+
+Both sources are instead derived from a PAC-authenticated table loaded from
+the current thread/per-CPU state. The index and copy length come from internal
+metadata, and the caller-controlled values feed only the user destination
+state. The two exact rows are clean static negatives for arbitrary kernel
+source selection. They do not establish an arbitrary `kread`, and MiPhone was
+unavailable; no device action was performed.
+
+Receipt: `results/g5_copyout_canonicalized_table_recheck_2026-11-23.md`.
+
+
+## §807 — G5 `copyin` allocator-size recheck: 49/49 resolved rows clean, 371 unresolved [O] — 2026-11-23
+
+The 24A446 copy-in sweep found 420 call sites for the `copyin` wrapper at
+`0xfffffff00a3acec0`. The tracer recovered allocator provenance for 49 rows.
+Among those rows, 23 size comparisons converged, 23 remained unknown, and
+three had no size relation; none produced an undersized-buffer suspect.
+
+This is a scoped clean static negative for the 49 allocator-resolved rows. It
+does not close the remaining 371 rows because the tracer did not recover their
+destination provenance or a complete size relation. It also does not establish
+an arbitrary `kwrite`: an attacker-selected kernel destination would still be
+required. MiPhone was unavailable and no device action was performed.
+
+Receipt: `results/g5_copyin_undersize_recheck_2026-11-23.md`.
+
+
+## §806 — G5 `F_TRANSCODEKEY` provider dispatch closed: 89/89 scoped clean negatives [O] — 2026-11-23
+
+The final exact G5 `x0=mem` row is `0xfffffff00a714f3c` in function
+`0xfffffff00a712b84`. The caller allocates a fixed 128-byte `cp_key_t` buffer
+and calls `VNOP_IOCTL` with `F_TRANSCODEKEY` (`0x4b`). The provider-length
+arithmetic alone permits values above 128 bytes, so the verdict depends on
+provider reachability rather than on the arithmetic bound alone.
+
+The 24A446 deadfs implementation returns `EBADF` for a stable dead vnode. Its
+transitional path VCALLs the pre-existing vnode operation vector and does not
+create a new provider or source pointer. The FIFO path forwards to socket
+ioctl. Socket-filter registration is not populated in this image: the common
+registration body at `0xfffffff00a7e9608` has only the internal and public
+wrappers at `0xfffffff00a7e95fc` and `0xfffffff00a7e9b4c`, and the full kernel
+and kext scan found no direct caller or data/GOT reference to either wrapper.
+The 30 unique protocol-control bodies contain no exact `0x4b` branch, so the
+enumerated FIFO route cannot provide a successful `F_TRANSCODEKEY` mutation.
+
+This closes the final G5 source-origin row as a scoped clean static negative
+for the enumerated app-openable 24A446 dispatch routes. The companion report
+now records 89/89 exact `x0=mem` rows as closed. This is not an arbitrary
+kernel read or write, and it does not make a claim about a hypothetical
+post-boot state outside the pinned kernel image. MiPhone was not contacted or
+flashed; the earlier unavailable-device `LAUNCH-FAIL` remains harness-gated.
+
+Receipt: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`.
+
+
+## §828 — Full PDF parser audit: userspace positive, static leads, and coverage gap [O/D/I] — 2026-11-23
+
+The full pinned-receipt audit separates the reproducible 24A446 Type-5
+userspace crash family from the static CoreGraphics CMap, FontParser
+charstring, and ImageIO JPX hardening sites. The exact Calif glyph trigger,
+benign embedded CFF control, and local CMap vehicles are clean negatives for
+their tested device paths. The JPEG APP1/EXIF/thumbnail changes remain an
+open static lead because the repository has no `/DCTDecode` PDF vehicle.
+
+The repository contains 183 PDFs, but 177 are `/DeviceGray` and the corpus
+has no `/DCTDecode`, `/JPXDecode`, JBIG2, CCITT, object-stream, xref-stream,
+encryption, annotation, form, or action markers. Those branches remain open,
+not clean negatives. The recent panic is separately classified as the
+AppleM2Scaler/IOSurface null-UAF/DoS receipt; its IOSurface → IOGPUFamily →
+AGXG14P backtrace contains no PDF parser frame.
+
+No PDF result supplies a kernel address read, kernel address write, uid
+transition, or proven PDF-to-kernel bridge. Standing state remains
+`kread: NONE` · `kwrite: NONE` · `target: CLOSED`.
+
+Receipt: `results/pdf_parser_full_audit_2026-11-23.md`.
+
+
+## §829 — Type-5 userspace read/write classification and encoding reconciliation [O/D/I] — 2026-11-24
+
+The full audit's Type-5 row was incomplete. The older 24A446 receipt
+`results/cg_shading_controlled_write_2026-11-02.md` and items 80–85 prove a
+bounded userspace read/write family in the app-built path. `fm21 probe 1`
+changes the low dword of a chosen mapped heap address to zero while the
+decoded loop writes `{span,span,span,0}` at a chosen base plus a 16-byte
+stride. The `fm15`/`fm16` path reaches `ldr q0,[x9]` and recovers the known
+CoreGraphics qword `0x6db923e9d503237f` from unslid `0x183d741a4` through the
+fault channel. These are userspace effects. They do not establish a kernel
+address read, kernel address write, UID transition, or kernel bridge.
+
+The survival construction remains open. Its fake-mesh fields are overwritten
+by the vertex-output stores, and the `bound >= 3` device receipts reach the
+read phase with `far=0`. Item 85 attributed this to `fmtNum` losing pointer
+plants. A host-only check of the documented literal formula instead gives
+`Double(bitPattern: 0x1934241a4) / Double(bitPattern: 7) = 966508604`; a
+`%.17f` parse/format round trip recovers the original bit pattern exactly.
+The live frame still reports the device-side `0`/`1.0` values, so the loss
+point is unresolved between token construction, PDF parsing, and the later
+transform. The retained `ShadingSelftest.o` also shows the expected
+`Double.init(bitPattern:)` → divide by global `P` → `ShadingGen.fmtNum`
+sequence in `pdfData` at object offsets `0x1bd0`–`0x1be8`; this rules out a
+generic `%.17f` precision failure for the literal. Item 85's live-frame
+observation remains valid, but its `fmtNum` causal attribution is not closed.
+This is an open blocker, not a clean negative or a settled root cause. MiPhone was unavailable for a fresh confirmation, and no flash,
+restore, update, reboot, or recovery transition was performed.
+
+Receipt: `results/pdf_parser_full_audit_2026-11-23.md`.
+
+
+## §830 — IOSurface panic PC re-pin: null lock, no controlled R/W [O/D] — 2026-11-24
+
+The new filtered `AppleM2ScalerCSCDriver` receipt has a `KernelCache slide`
+of `0x3f2e8000`. Its runtime `pc=0xfffffff049532014` unslides to
+`0xfffffff00a24a014`, which the pinned 24A446 kernelcache disassembles as the
+`casa x8,x9,[x10]` instruction in `lck_mtx_lock`. The preceding IOSurface
+callback loads `[client+0xd8]` at static `0xfffffff009c66058` and calls the
+lock helper. The receipt's saved `lr=0xfffffff048f4e060` unslides to
+`0xfffffff009c66060`, immediately after that call.
+
+The saved register state has `x0=0`, so the helper computes `x10=8` and the
+fault address is `far=0x8`. This confirms the stale-client null-lock path at
+instruction level. It is a clean positive for the reachable kernel null-UAF/
+DoS schedule and a clean negative for a controlled replacement or
+caller-selected kernel store in this run. The lock helper's store is the
+per-CPU ownership token, not an attacker-chosen value. The broader selector-
+17 replacement branch remains open; this receipt does not establish kread,
+kwrite, or arbitrary kernel R/W.
+
+Receipt: `results/iosurface_m2scaler_filtered_ring_2026-11-23.md`.
+
+
+## §831 — PDF Type-5 generator call-site re-pin: loss is before or after `pdfData` [O] — 2026-11-24
+
+The retained VTDraw release archive maps the `slotBits` local to the
+dictionary value at frame offset `-0x90`. At final address `0x10013d3d4`,
+source line 743 calls `ShadingGen.pdfData` with `r=98`, that dictionary, and
+`pad=100`. The call is host-side archive evidence. It is not a new MiPhone
+run and it does not change the device-side `0`/`1.0` observation.
+
+The archive's `pdfData` body loads each dictionary value as a 64-bit floating
+point bit pattern, divides by the fixed `7.0`, and formats the result through
+the integer-or-`%.17f` branches. It carries the dictionary key separately
+for the emitted sample index. This is a clean negative for key/value
+inversion and a generic 32-bit truncation inside `pdfData`. The unresolved
+loss point is now restricted to the branch-specific `slotBits` construction,
+the PDF parser's decimal conversion, or a later renderer transform. The
+Type-5 survival lead remains open. It remains userspace-only and supplies no
+kernel kread or kwrite.
+
+Receipt: `results/pdf_parser_full_audit_2026-11-23.md`.
+
+
+## §804 — IPC low-water device matrix: growth exercised without kernel oracle [D] — 2026-11-23
+
+The existing installed helper was relaunched on MiPhone without changing iOS.
+The fresh task table reported `table_size=256`, `in_use=162`, and `headroom=94`.
+The bounded `ipc1race 12 2` arm then completed 60 table-growth rounds and
+reached `68266`. It made `7444925` successful registrations and cancels, all
+`7456197` notify calls returned `kr=0`, and the helper survived.
+
+The exact low-water grow schedule is a clean device negative. It did not
+produce an out-of-range request-table index, a panic or `brk` oracle, a
+controlled kernel-state change, or arbitrary kread/kwrite. The Site-2 and
+additional `dnnotify`/`ipcfuzz` controls remain scoped to their exact schedules.
+The broader IPC producer reachability question remains open. The installed
+`site4` token still fell back to the default grow mode and did not exercise a
+distinct Site-4 carrier.
+
+Receipt: `results/ipc_device_matrix_2026-11-23.md`.
+
+
+## §805 — PDF and glyph matrix: Type-5 userspace crash family; CVE-2026-86950 trigger negative [D] — 2026-11-23
+
+The A15/iOS 27.0.1 device exercised the vendored PDF, CMap, font, and Type-5
+families through the existing helper. The generated Type-5 `/DeviceGray`
+family survived `R=1..7` and terminated the helper at `R=8,16,32,64,136`,
+with journal `PRE` entries and no `POST` entries for the terminating cells.
+This is a reproducible CoreGraphics userspace crash result only.
+
+The exact Calif CVE-2026-86950 852-byte font and 1,397-byte embedded-font PDF
+survived direct `CGPDFDocument` draw, six seconds of `QLPreviewController`,
+and `qltest` with zero new crashes. The font-service port remained alive after
+registration. The exact trigger is therefore a clean negative for these
+24A446 vehicles. The result does not prove every CoreGraphics entry point is
+fixed, but it does not support a live kernel R/W claim.
+
+The Type-5 crash family and the glyph trigger do not provide a kernel address
+read, kernel address write, uid transition, or kernel oracle. Any kernel
+escalation requires an independent kernel-facing bug or a separately proven
+IPC/shared-memory bridge.
+
+Receipt: `results/pdf_parser_miphone_matrix_2026-11-23.md`.
+
+
+## §826 — IPC1 `site4` request fell back to the default grow mode [O] — 2026-11-23
+
+The existing installed SPBYHelper was invoked with `ipc1race 30 4 site4`.
+Its receipt printed `mode=grow`, so the supplied token did not select a
+distinct Site-4 carrier. The actual default grow schedule ran 254 rounds with
+no table growth because the table was already `68266` entries, and recorded
+`9185624` successful allocations, `5163283` registrations, and
+`5191311` notify calls. The helper survived with no panic, reboot, mutation
+oracle, or privilege transition.
+
+This is a clean negative for the exact default grow schedule that actually ran.
+It is not Site-4 coverage. The distinct Site-4 device mode remains an open
+harness item, and no arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/ipc1race_site4_mode_validation_2026-11-23.md`.
+
+
+## §825 — `dnnotify` H1 IPC lifetime race: clean exact-schedule negative [O] — 2026-11-23
+
+The existing installed SPBYHelper ran `dnnotify 30 4 ring` on MiPhone running
+iOS 27.0.1 / build `24A446`. The helper completed its intentional 30-second
+worker bound and returned normally. It recorded `1713935`
+destroy-with-requests owner loops, `5141805` successful registrations, and
+`594876` kernel calls: `273364` returned `kr=0` and `321512` returned
+`kr=0xf`.
+
+The helper survived with no panic, reboot, connection loss, controlled
+address/value mutation, credential change, or privilege transition. This is a
+clean negative for the exact `ring` schedule. It does not close the static
+`_ipc_port_dnnotify` lifetime candidate, other request-table consumers, or
+indirect producer paths. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/dnnotify_recheck_2026-11-23.md`.
+
+
+## §824 — IOMobileFramebuffer type-4 selector-6 isolation: nonzero-pattern hang remains open [O] — 2026-11-23
+
+The type-4 `IOMobileFramebuffer` full declared-shape run timed out before a
+digest. Selector isolation completed the baseline cell (`sel=0`, `pats=1`):
+15 calls, one reached handler, and return `0xe00002c7`. Zero-pattern
+selector 6 also completed: two calls, one reached handler, and return
+`0x00000000`.
+
+The four-pattern selector-6 isolation reproduced the silent hang seen in the
+full run. The local SSH wait was interrupted after the hang was established;
+the helper answered a subsequent `id` request as uid/euid/gid `501/501/501`.
+No `KPTR` line, `GUARD=` line, crash, or reboot was observed in the completed
+cells. This localizes an unresolved liveness path in the nonzero selector-6
+cell. It is not evidence of an out-of-bounds write, arbitrary kread, or
+arbitrary kwrite.
+
+Receipt: `results/iokit_type4_selsweep_recheck_2026-11-23.md`.
+
+
+## §823 — IOKit type-4 selector complement: two scoped negatives and one timeout [O] — 2026-11-23
+
+The existing installed SPBYHelper ran the declared-shape `selsweep` command
+against MiPhone on iOS 27.0.1 / build `24A446`. No iOS image was installed.
+No flash, restore, update, reboot, or recovery transition occurred.
+
+`AppleCLCD2` type 4 completed 85 shapes and 484 calls, with 55 reached
+handlers. `H1xANELoadBalancer` type 4 completed 36 shapes and 144 calls, with
+8 reached handlers. Neither receipt contained a `KPTR` pointer-output line or
+an output-canary `GUARD=` line, and neither run crashed. Input-sensitive
+handlers changed ordinary IOKit return codes only.
+
+The corresponding `IOMobileFramebuffer` type-4 command timed out through the
+90-second SSH wrapper before producing a digest or completed-call count. A
+follow-up helper `id` command answered as uid/euid/gid `501/501/501`, and
+CoreDevice still reported MiPhone connected, paired, wired, booted, and on
+24A446. The timeout is therefore unresolved device evidence, not a clean
+negative and not a positive.
+
+The completed cells are clean negatives for their exact schedules only. The
+IOMobileFramebuffer type-4 cell and the broader indirect display-provider
+routes remain open. No caller-selected kernel address or value, arbitrary
+kread, or arbitrary kwrite was demonstrated.
+
+Receipt: `results/iokit_type4_selsweep_recheck_2026-11-23.md`.
+
+
+## §820 — G5 `aa3a238` callback contract: bounded label serialization [O] — 2026-11-23
+
+The pinned 24A446 table maps syscall 386 to `aa3a4b0`, which calls `aa3a104`
+and reaches the residual `copyout` at `aa3a238`. The host recheck recovered
+the complete output contract. `aa3a104` accepts only `1 <= m_buflen <= 0x2000`
+and allocates the output buffer at that size. Its `aa3a4c4` callback enters
+`aa39750`, which passes a capacity-tracked output-buffer structure to the
+label provider. The append helpers reject a request larger than the remaining
+capacity before copying and increment the used count only after the checked
+copy.
+
+The final `aa3a104` instructions force a NUL at the last allocated byte and
+copy out `strlen(output) + 1`. Therefore the final length is bounded by the
+same `m_buflen` allocation. This matches the current upstream XNU
+`mac_do_get` contract: bounded input/output allocation, forced terminal NUL,
+and `strlen(output) + 1` copyout through fixed-length label externalization.
+
+This is a clean static negative for an undersized allocator source,
+caller-selected kernel-source selection, and arbitrary kernel read/write at
+`aa3a238`. It does not close the other 513 G5 `copyout` sites whose allocator
+provenance is still unresolved. Receipt:
+`results/g5_copyout_aa3a238_callback_recheck_2026-11-23.md`.
+
+The same USB session also rechecked `krwprep leak 3` and `krwprep race ipc 30
+4`: 28 moving kernel-shaped qwords with `stable-same-offset=0`, followed by
+21482 `KERN_SUCCESS` and six `KERN_INVALID_NAME` results with no kernel abort.
+Those are clean device negatives for arbitrary R/W in their exact schedules.
+
+
+## §821 — IOSurface 16-client staged in-flight ring: clean exact-schedule negative [O] — 2026-11-23
+
+The existing installed ReclaimA15 harness ran the selector-17 same-zone
+replacement schedule on MiPhone over USB. The run used one in-flight window,
+500 pre-gap rounds, a 20 ms staged gap, and a 16-client same-type reclaim ring.
+It did not build, sign, install, flash, restore, update, reboot, or enter
+recovery mode.
+
+The run-local NDJSON receipt contains 920 records: one `@build`, one
+`@summary`, 70 notes, 170 close iterations, 170 GPU walks, and 508 reclaim
+records. All 170 close iterations reported `ok=1,inflight=1`; all 170 fills
+reported `got=16,pool=16`; and all GPU and ring-release walks returned `st=4`.
+The run-local file contains no `kptr`, `khit`, controlled pattern, or non-null
+stale-field event. The app reached `@summary`, exited at the 45-second bound
+with `rc=0`, and produced no new panic.
+
+This is a clean negative for the exact 16-client staged schedule. It does not
+close the broader selector-17 replacement branch, and it does not demonstrate
+arbitrary kernel read or write. The runner's analyzer read 72 historical files;
+the verdict uses only the run-local 920-record receipt.
+
+Receipt: `results/iosurface_ios16_inflight_pregap500_ring_recheck_2026-11-23.md`.
+
+
+## §822 — IPC1 Site-2 20-second/2-thread arm: clean exact-schedule negative [O] — 2026-11-23
+
+The existing installed SPBYHelper2 ran `portcount` and then
+`ipc1race 20 2 site2` over the USB connection. The preflight reported
+`table_size=170`, `in_use=118`, `headroom=52`, and a burst need of 180 ports.
+The race arm completed 60 entry-table growth rounds and reached a final table
+size of `68266`. It executed `1244610` Site-2 carrier arms and `18140` notify
+calls; every recorded kernel return was `kr=0`.
+
+The helper survived and emitted a normal receipt at its intentional 20-second
+worker bound. It reported no panic, helper loss, controlled address/value
+change, or privilege transition. The arm registered no notifications, so this
+is a clean negative for the exact schedule only, not a closure of the broader
+device reachability or oracle path. The reviewed host-side `ie_request`
+producer invariant is separately closed. The static `0xfffffff00a215050`
+discarded-bounds store remains a write-shape positive, not an arbitrary kernel
+write.
+
+Receipt: `results/ipc1race_site2_20s2_recheck_2026-11-23.md`.
+
+
+## §819 — `aa3a238` exact-entry device schedule: clean negative; host proof closes static row [O] — 2026-11-23
+
+The pinned 24A446 `bsd_syscall_table` maps entry 386 to `aa3a4b0`, whose
+`aa3a104` path reaches the residual `copyout` at `aa3a238`. The existing
+installed helper ran `ksysfuzz one 386 128 24a446386` over the USB tunnel.
+
+The schedule completed with `running=0`, `calls=128`, `ok=0`, `err=128`,
+`EFAULT=95`, `EINVAL=33`, `ENOSYS=0`, `oob=0`, `weak_overrun=0`,
+`userfault=0`, and `slow_calls=0`. The journal contained 128 valid records,
+the helper remained alive, and the hit log was empty. No app or iOS image was
+installed. No flash, restore, update, reboot, or recovery transition occurred.
+
+This remains a clean device negative for an overrun, crash, copyout anomaly,
+or observable arbitrary kernel read/write in this exact entry schedule. The
+schedule did not produce a successful provider result, so it does not by
+itself validate the indirect callback's complete output contract. The
+separate host callback-contract recheck now closes the static `aa3a238` row
+as bounded label serialization. A valid nested `struct mac` harness remains
+optional for device reachability, not necessary to claim arbitrary kernel
+read/write.
+
+Receipts: `results/krw_device_session_2026-11-23.md` and
+`results/g5_copyout_aa3a238_callback_recheck_2026-11-23.md`.
+
+
+## §805 — G5 `copyout` indirect-return provenance: 18 exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up reviewed all 18 rows classified as
+`x0=callret`. Exact ARM64e traces close 16 rows as internal cursor/object,
+scalar-status, bounded pool, fixed-field, or unreachable-source paths. The
+remaining rows at `0xfffffff00a9cb354` and `0xfffffff00a9cb748` use
+authenticated `+0x78` vtable calls on an `OSSerialize` object. The matching
+27.0 KDK and current vtable resolve that slot to the serializer-owned `text()`
+buffer; the paired `+0xb8` slot is `getLength()` and its result is checked
+against caller capacity before `copyout`.
+
+This is a clean static negative for arbitrary source selection at all 18 exact
+rows. The serializer route is bounded output, not arbitrary `kread`, and no
+arbitrary `kwrite` was demonstrated. No device test was justified, so MiPhone
+was not contacted, flashed, updated, restored, rebooted, or moved into
+recovery.
+
+Receipt: `results/g5_copyout_indirect_return_recheck_2026-11-23.md`.
+
+
+## §807 — G5 `copyout` helper-family source provenance: four new exact negatives, one indirect row open [O] — 2026-11-23
+
+The host-only 24A446 follow-up traced six exact helper-family rows. The direct
+callers of `0xfffffff00a7c654c` pass stack data, zero length, or
+allocator-owned and span-checked internal buffers; the extended trace of
+`0xfffffff00a729c80` confirms that its apparent argument source is replaced
+by a `kalloc_type_impl` result before the copy. The two
+`_copyoutmap_with_sec_override` rows at `0xfffffff00a302be0` and
+`0xfffffff00a302c00` receive internal VM-map or serialized-buffer sources from
+all three direct callers. The `0xfffffff00a6ff304` kernel-debug row copies
+from a helper-produced internal source with a stored-capacity clamp.
+
+These four rows are clean static negatives for arbitrary kernel-source
+selection and over-length copyout. `0xfffffff00a680850` re-confirms the prior
+definition-source negative: its source is a PAC-authenticated object field
+with a `0x20` cap. The duplicate row at `0xfffffff00a7ea1fc` has no direct
+`b`/`bl` caller and no decoded non-text pointer reference, but its indirect
+entry contract is not disproved, so it remains open.
+
+This receipt adds four exact source-provenance negatives and does not change
+the separate 37/550 structural allocator recovery count. No device test was
+justified, so MiPhone was not contacted, flashed, updated, restored,
+rebooted, or moved into recovery. No arbitrary kread or kwrite was
+demonstrated.
+
+Receipt: `results/g5_copyout_helper_family_recheck_2026-11-23.md`.
+
+
+## §808 — G5 `copyout` `_aio_anchor` allocator-size relation: one exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up resolved the previous size-unknown row at
+`0xfffffff00a7eb664`. The caller allocates `x19` bytes with
+`kalloc_type_impl` at `0xfffffff00a7eb610`, passes that same capacity and
+allocation pointer to the fixed-record walker at `0xfffffff00a2ff548`, and
+then copies from the allocation at `0xfffffff00a7eb664`.
+
+The walker consumes `0x38` bytes before each record and decrements the
+remaining capacity. Its returned count therefore satisfies
+`count * 0x38 <= x19`, which is exactly the later `copyout` length. The
+external count clamp does not enlarge that already computed length. This is a
+clean static negative for the exact allocator-backed row and for arbitrary
+source selection. It is bounded internal output, not arbitrary kread, and no
+arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 6 converged and 31
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_aio_anchor_recheck_2026-11-23.md`.
+
+
+## §809 — G5 `copyout` record-count allocator relations: four exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up resolved the previous size-unknown rows at
+`0xfffffff00a7ec9dc`, `0xfffffff00a7efa1c`, `0xfffffff00a7ee9fc`, and
+`0xfffffff00a7ee19c`. The first allocates
+`requested_count * 16` bytes and copies at most
+`min(actual_count * 16, caller_capacity)` bytes. The second allocates `x20`
+bytes and explicitly copies at most `min(record_count * 8, x20)` bytes.
+The third allocates `x25 * 8` bytes, and its table walker returns at most
+`x25 * 8` bytes.
+The fourth allocates `x25 * 8` bytes, iterates no more than `x25` entries, and
+copies the resulting aligned `count * 8` length.
+
+Both sources are fresh `kalloc_type_impl` results. The two rows are clean
+static negatives for an undersized source and arbitrary source selection.
+They are bounded internal record output, not arbitrary kread, and no
+arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 10 converged and 27
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_record_count_recheck_2026-11-23.md`.
+
+
+## §810 — G5 `copyout` cursor-span allocator relations: three exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up resolved the previous size-unknown rows at
+`0xfffffff00a834970`, `0xfffffff00a834ea0`, and `0xfffffff00a835388`. Each
+source is an allocator-backed cursor. Each path checks the requested copy
+length against `allocation_end - cursor` before `copyout`; the fixed-record
+path also checks its `record_count << 8` length.
+
+These three rows are clean static negatives for an undersized source and
+arbitrary source selection. They are bounded internal output, not arbitrary
+kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 13 converged and 24
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_cursor_span_recheck_2026-11-23.md`.
+
+
+## §811 — G5 `copyout` fixed-record allocator relations: seven exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up resolved the previous size-unknown rows at
+`0xfffffff00a46ada8`, `0xfffffff00a47ac18`, `0xfffffff00a46c304`,
+`0xfffffff00a47b2c0`, `0xfffffff00a48564c`, `0xfffffff00a486588`, and
+`0xfffffff00a7974a4`. The first two and the fourth emit `0x20`-byte
+linked-list records from allocations sized as the flagged-node count shifted
+by five. The third emits `0x24`-byte records from a `node_count * 0x24`
+allocation. The fifth and sixth use the same count-sized four-byte relation
+after internal clamps. The seventh clamps the request to `0x800`, allocates a
+four-byte-aligned size, and copies no more than the returned four-byte record
+count.
+
+These five rows are clean static negatives for an undersized internal source
+and arbitrary source selection. They are bounded internal output, not
+arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 20 converged and 17
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_fixed_record_span_recheck_2026-11-23.md`.
+
+
+## §812 — G5 `copyout` fixed-capacity relations: six exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up resolved the previous size-unknown rows at
+`0xfffffff00a3682b0`, `0xfffffff00a52a410`, `0xfffffff00a56ce28`,
+`0xfffffff00a56eed4`, `0xfffffff00a56fa34`, and `0xfffffff00a5a3ff8`.
+`a3682b0` clamps the copy length to the second allocation's size. `a56ce28`
+checks every `0x54`-byte record against its allocation end. The remaining
+four rows use fixed allocator requests larger than their fixed `0x10`,
+`0x129`, `0x98`, and `0x280`-byte copies.
+
+These six rows are clean static negatives for an undersized internal source
+and arbitrary source selection. They are bounded internal output, not
+arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 26 converged and 11
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_fixed_capacity_recheck_2026-11-23.md`.
+
+
+## §817 — G5 `copyout` fixed-stride follow-up: one exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a772994`. Its only tail
+caller passes a fixed `0x18` record size. The function allocates
+`0x18 * entry_count` bytes, advances the output cursor by the same stride, and
+checks the cursor against the allocation size before each record. The exact
+copy length is the checked cursor value.
+
+This is a clean static negative for an undersized internal source and
+arbitrary source selection. It is bounded internal output, not arbitrary
+kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 34 converged and 3
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+The three remaining exact allocator-resolved rows are `a420e3c`, `a6fd334`,
+and `aa3a238`. Their typed-allocation, callback-count, and indirect-callback
+contracts remain unresolved, so they are listed for later investigation.
+
+Receipt: `results/g5_copyout_fixed_capacity_recheck_2026-11-23.md`.
+
+
+## §816 — G5 `copyout` helper-returned length: one exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a431d70`. The caller
+allocates exactly the requested capacity and passes that same capacity into
+the helper. The helper builds output backward from the allocation end, checks
+each fragment against the remaining destination span, and returns
+`allocation_end - cursor` as the copy length.
+
+This is a clean static negative for an undersized internal source and
+arbitrary source selection at the exact row. It is bounded internal output,
+not arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 33 converged and 4
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_helper_length_recheck_2026-11-23.md`.
+
+
+## §815 — G5 `copyout` fixed-capacity follow-up: two exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a7601010` and
+`0xfffffff00a775c10`. The first allocates `0x805` bytes, clamps the response
+length to the smaller of the caller capacity and helper result, and rejects
+lengths at or above `0x806` before copying. The second allocates `0x648` bytes
+and copies exactly `0x648` bytes from that allocation.
+
+These two rows are clean static negatives for an undersized internal source
+and arbitrary source selection. They are bounded internal output, not
+arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 32 converged and 5
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_fixed_capacity_recheck_2026-11-23.md`.
+
+
+## §814 — G5 `copyout` cursor and typed-capacity follow-up: two exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a5c6b54` and
+`0xfffffff00a56995c`. The first computes a `record_count * 0x80` output
+length, checks it against the remaining span from the current cursor to the
+allocation end, and copies from that checked cursor. The second uses a typed
+allocator descriptor whose recorded `0x408` size matches both the producer
+copy and the final `0x408`-byte copyout.
+
+These two rows are clean static negatives for an undersized internal source
+and arbitrary source selection. They are bounded internal output, not
+arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 30 converged and 7
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipts: `results/g5_copyout_cursor_span_recheck_2026-11-23.md`;
+`results/g5_copyout_fixed_capacity_recheck_2026-11-23.md`.
+
+
+## §813 — G5 `copyout` fixed-capacity follow-up: two exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a426ac0` and
+`0xfffffff00a7262cc`. The first row is reached only on a zero-count branch;
+the copy length is the same computed allocation size and is therefore zero.
+The second allocates `count * 0x68` bytes, then clamps the helper-returned
+record count to the pre-allocation count before multiplying by `0x68` for the
+copy.
+
+These two rows are clean static negatives for an undersized internal source
+and arbitrary source selection. They are bounded internal output, not
+arbitrary kread, and no arbitrary kwrite was demonstrated.
+
+The 37 allocator-resolved copyout rows now classify as 28 converged and 9
+unknown, with 0 concrete suspects. The 513 sites outside allocator recovery
+remain open. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery.
+
+Receipt: `results/g5_copyout_fixed_capacity_recheck_2026-11-23.md`.
+
+
+## §805 — G5 provider callback output census: `aa41534` closed, `F_TRANSCODEKEY` remains [O] — 2026-11-23
+
+The host-only 24A446 follow-up completed the provider trace for the second G5
+`x0=mem` row. The provider table has four authenticated component importers:
+AKSAnalytics, AppleImage4, AMFI, and sandbox. The first three registered
+method tables have a zero `+0x158` callback slot. AMFI supplies the only live
+callback at `0xfffffff008ed96d4`.
+
+The `aa411a8` consumer zeroes its source and length output pair before each
+callback. The AMFI callback passes those pointers through
+`0xfffffff008edab40` into `0xfffffff008edb134`; the latter saves the pointers
+but does not dereference them for a store. The fallback provider-table helpers
+only acquire and release the table lock. They do not populate the output pair.
+The final `0xfffffff00aa41534` copyout branch therefore has no non-zero
+source/length pair from the registered provider set in this pinned image.
+
+This closes `0xfffffff00aa41534` as a scoped clean static negative for
+attacker-selected source provenance and over-length disclosure. The G5 report
+now has 88 exact negatives and one open exact row: `F_TRANSCODEKEY` at
+`0xfffffff00a714f3c`. Its deadfs VCALL and socket-filter contracts remain
+indirect. No device test was justified, so MiPhone was not contacted,
+flashed, updated, restored, rebooted, or moved into recovery. No arbitrary
+kread or kwrite was demonstrated.
+
+Receipt: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`.
+
+
+## §737 — IPC1 full-arm resource-fatal recheck: oracle unresolved [O] — 2026-11-23
+
+The exact device command `ipc1race 45 4` ran against the already-installed
+SPBYHelper2 on MiPhone iOS 27.0.1 / 24A446. The SSH channel closed before the
+helper emitted its receipt. CoreDevice then copied
+`VTDraw.cpu_resource_fatal-2026-11-23-013104.ips`: the helper was killed for
+48 seconds of CPU time in 58 seconds, at an 83% average, not by a kernel panic.
+No new `panic-full` attributable to this arm appeared. The helper was
+relaunched without install, restore, update, reboot, or flash and answered as
+uid 501 again.
+
+This is **inconclusive for IPC1 reachability**. It is not a clean negative for
+the kernel race because the oracle did not complete, and it is not a kernel
+R/W positive. The static A446 site still contains computed-index stores; the
+24B119 comparison adds an upper-bound branch and `brk #0xbffc` on the invalid
+path. Receipt: `results/ipc1race_resource_fatal_recheck_2026-11-23.md`.
+
+
+## §738 — G14 kernel-surface recheck: bounded dynamic negatives [O] — 2026-11-23
+
+Fresh on-device `ksysfuzz` campaigns completed 240 `sysctl`, 384
+`getattrlist`, 384 `proc_info`, and 384 fd `ioctl` calls. Every journal record
+had `wrote=0`; OOB, weak-overrun, and userfault hit counters were zero. The
+Mach pointer API sweep reported zero kernel-range hits. IOSurface selector 6
+returned 3,176 bytes with 12 non-zero qwords and zero kernel-range pointers.
+
+These are clean negatives for the measured write-direction and output-pointer
+cells. They do not close G14 or establish arbitrary `kread`/`kwrite`, because
+the syscall journal does not classify every returned byte and the existing
+decmpfs/`csops` bounded disclosure positives remain separate. Receipt:
+`results/g14_kernel_surface_recheck_2026-11-23.md`.
+
+
+## §741 — decmpfs cross-file value recurrence: no A446 pointer oracle [O] — 2026-11-23
+
+The host-only pass checked 30 archived decmpfs buffers for high-half qwords
+that recur across files even when their offsets move. It found 2,184 broad
+high-half qwords, 147 distinct values, and 19 values occurring in at least two
+files. None fell inside the exact 24A446 kernelcache image range
+`0xfffffff007004000..0xfffffff00b04c000`. The repeated values were sentinel
+or structured-data patterns such as `0xffffffffffffffd0` and
+`0xffffffff89abcdef`.
+
+This is a **clean negative for a build-resolved pointer oracle** and for write
+escalation in this data set. The decmpfs issue remains a bounded disclosure,
+not arbitrary `kread`; G14 stays open for a separate address-selection or write
+primitive. Receipt:
+`results/g14_decmpfs_value_recurrence_recheck_2026-11-23.md`.
+
+
+## §742 — AUC replacement candidate: no uid-501 client reachability [O] — 2026-11-23
+
+The installed helper matched the AUC service on MiPhone iOS 27.0.1 / 24A446,
+but `IOServiceOpen` failed with `0xe00002e2` for every client type 0 through 7.
+This is a clean negative for using AUC as an app-driven same-zone reclaimer in
+the IOSurface selector-17 replacement branch. It does not close the selector-
+17 UAF, the broader in-flight allocator question, or establish arbitrary
+kernel R/W. Receipt:
+`results/iosurface_auc_reachability_recheck_2026-11-23.md`.
+
+
+## §739 — IPC1 and dnnotify low-duty cells: clean schedule negatives [O] — 2026-11-23
+
+The lower-duty device continuation ran `ipc1race 10 1` and `dnnotify 10 1`
+against the already-installed helper on MiPhone iOS 27.0.1 / 24A446. IPC1
+completed 60 table-growth rounds and 7,052,444 notify calls with normal
+`kr=0`; dnnotify completed 2,739,392 owner loops and 8,218,176 registrations
+with `kr=0`/`kr=0xf`. Both receipts reported `survived=yes`, with no panic,
+reboot, controlled address change, value mutation, or privilege transition.
+
+These are clean negatives for the exact one-thread cells. They do not close
+the broader IPC1 or dnnotify reachability question. The full 45-second/4-thread
+IPC1 arm remains inconclusive because iOS killed the helper for CPU overuse
+before its receipt. Receipt:
+`results/ipc_lifetime_low_duty_recheck_2026-11-23.md`.
+
+
+## §740 — H2 iokmap low-duty recheck: setup did not reach mapping [O] — 2026-11-23
+
+The installed helper ran `iokmap 10 1` on MiPhone iOS 27.0.1 / 24A446. The
+attempt survived, but all 362,179 mapping attempts failed: `map ok=0`,
+`unmap=0`, and `head_reachable=0`; it recorded 260,290 connection closes and
+no kernel abort.
+
+This is **inconclusive for H2**. The `IOSKMapper::free` mapped-lifetime path
+was not exercised, so the result is not a clean negative for that race. No
+arbitrary read/write or controlled kernel state change appeared. Receipt:
+`results/iokmap_low_duty_recheck_2026-11-23.md`.
+
+
+## §735 — IOSurface eight-client 1 ms pre-gap / 100 ms gap recheck: clean negative for the exact schedule [O] — 2026-11-23
+
+The already-installed ReclaimA15 v16 harness ran on MiPhone at iOS 27.0.1 /
+24A446 with an eight-client IOSurface ring, `staged-inflight=1`, a 1 ms
+pre-gap, a 100 ms staged gap, eight hammer threads, and release-test walks. No
+app install, IPSW flash, restore, update, or new iOS image was used.
+
+Every run-local fill reported `got=8,pool=8`. The staged loop completed 55
+rounds. The controlled GPU walk and the release-test walk returned `st=4`
+throughout. The run reached `staged done`, `@summary`, and `exit-after`; the
+runner reported `NO-PANIC-COMPLETED`, `rc=0`, and an empty `panics_new.txt`.
+
+This is a clean negative for the exact bounded timing cell. No non-null
+replacement, controlled pattern, kernel pointer, arbitrary read, arbitrary
+write, credential mutation, UID transition, or privilege transition appeared.
+The broader same-zone IOSurface branch remains open, and the result does not
+claim a kernel R/W primitive. The analyzer also pulled historical NDJSON, so
+the grade uses only the current tagged NDJSON and run-local console.
+Receipt:
+`results/iosurface_ios8_pregap1_gap100_ring8_recheck_2026-11-23.md`.
+
+
+## §734 — selector-17 observer recheck: bounded no-message result remains inconclusive [O] — 2026-11-23
+
+The already-installed SPBYHelper2 ran `ios17observe surfaces=256 wait=3000`
+on MiPhone (`iPhone14,6`, iOS 27.0.1 / 24A446). The helper clamps the wait to
+1000 ms. It created and dropped all 256 surfaces, returned
+`async=0x00000000` and `close=0x00000000`, and observed zero post-close
+messages.
+
+The helper explicitly classified this as
+`INCONCLUSIVE_NO_POST_CLOSE_MESSAGE`: the bounded receive window is not a
+clean negative for the selector-17 lifetime path. No panic, process fault,
+kernel pointer, arbitrary read, arbitrary write, credential mutation, or UID
+transition was observed. The selector-17 observer and same-zone replacement
+branches remain open.
+
+Receipt: `results/g7_observer_recheck_2026-11-23.md`.
+
+
+## §733 — `ptmxrace` app-facing reachability recheck: clean negative [O] — 2026-11-23
+
+The existing installed `com.sptm-lab.SPBYHelper2` bundle was relaunched on
+MiPhone (`iPhone14,6`, iOS 27.0.1 / 24A446) and ran the bounded command
+`ptmxrace 30 4 close`. No app install, IPSW flash, restore, update, or new iOS
+image was used.
+
+The probe completed its 30-second cap with `ptys ok=0`, `master_fail=411384`,
+`slave_fail=0`, `reg_fail=0`, `closes=0`, and `scans=0`. Every `/dev/ptmx`
+master-open attempt failed, so the helper created no pseudo-terminals and did
+not enter the kqueue lifetime-race path. The process survived and the device
+produced no panic or reboot.
+
+This is a **clean negative for app-facing ptmx reachability in the uid-501
+container**, not a negative for the internal UAF when a permitted ptmx client
+exists. It produced no kernel read, kernel write, kernel-pointer disclosure,
+credential mutation, UID transition, or privilege transition. The post-run
+`krwprep status` remained `target proof: CLOSED`, `kread backend: NONE`, and
+`kwrite backend: NONE`.
+
+Receipt: `results/ptmxrace_recheck_2026-11-23.md`.
+
+
+## §730 — IOSurface AppleCLCD2 filtered in-flight recheck: clean negative for the openable class schedule [O] — 2026-11-23
+
+The already-installed v16 harness ran on MiPhone at iOS 27.0.1 / 24A446 with
+`staged-inflight=1`, `reclaim-kind=cand`, and `reclaim-class=AppleCLCD2`. The
+command requested eight reclaimers, but every run-local fill record reported
+`got=1,pool=1`; only one `AppleCLCD2` client was openable. This is therefore a
+one-client repeated schedule, not an eight-object ring.
+
+The run completed 115 in-flight victim rounds. Every controlled walk and every
+ring-release walk returned `st=4`. The console reached `staged done`,
+`@summary`, and `exit-after`; `panics_new.txt` was empty and the process
+returned `rc=0`. No nonzero `x0`, kernel pointer, controlled pattern value,
+wedge, arbitrary read, arbitrary write, credential change, UID transition, or
+privilege transition appeared in the run-local receipt.
+
+This is a clean negative for the repeated one-openable-AppleCLCD2 schedule.
+It does not prove an eight-object AppleCLCD2 ring, every AppleCLCD2 selector
+path, or the broader same-zone IOSurface branch. Receipt:
+`results/iosurface_clcd2_ring8_recheck_2026-11-23.md`.
+
+
+## §731 — decmpfs `krwprep` device recheck: bounded disclosure retained, arbitrary R/W negative [O] — 2026-11-23
+
+The already-installed SPBYHelper2 diagnostic helper was queried on MiPhone at
+iOS 27.0.1 / 24A446 through the existing paired USB tunnel. No app install,
+IPSW flash, restore, update, or new iOS image was used.
+
+The status command reported `target proof: CLOSED`, `kread backend: NONE`,
+`kwrite backend: NONE`, and `sandbox verdict: measurement only`. The helper
+remained uid 501 and showed no sandbox bypass.
+
+The fresh `krwprep leak 3` check passed the decmpfs xattr gate and returned
+three 131072-byte buffers. Only the first sample contained two
+kernel-shaped qwords, at `+0xaf90` and `+0xb030`; the later two samples had
+none. The helper reported `stable-same-offset=0` and
+`kread gate remains CLOSED`.
+
+This is a clean device-side negative for a controlled address selector or
+arbitrary R/W in the current helper. It confirms the bounded decmpfs
+read-side positive without promoting moving uninitialized residue to
+`kread64`, `kwrite`, KASLR disclosure, credential mutation, or UID transition.
+The six-run archived classifier independently reports
+`UNSTABLE-DISCLOSURE` with `stable=[]` and a moving union of 11 kernel-range
+offsets. Receipt:
+`results/g14_decmpfs_krwprep_device_recheck_2026-11-23.md`.
+
+
+## §732 — IOSurface 8-client in-flight ring: null-UAF positive, arbitrary R/W negative [O] — 2026-11-23
+
+The already-installed ReclaimA15 v16 harness ran on MiPhone at iOS 27.0.1 /
+24A446 with `staged-inflight=1`, an eight-client `IOSurfaceRootUserClient`
+ring, and release-test walks. No app install, IPSW flash, restore, update, or
+new iOS image was used.
+
+The harness opened `got=8,pool=8` reclaimers. It completed two full rounds
+with controlled and post-drain walks returning `st=4`, then completed the
+third victim close and opened the third ring before the device produced a new
+panic. The panic is `panic-full-2026-11-23-003726.0002.ips` with
+`x0=0`, `far=0x8`, `pc=0xfffffff04e736014`, and
+`esr=0x96000005`. Its backtrace contains IOSurface, IOGPUFamily, and AGXG14P.
+CoreDevice reported the expected remote-process invalidation, and the runner
+captured one new panic.
+
+This is a clean positive for the reachable selector-17 null stale-client
+dereference under the missing eight-client in-flight schedule. It is a clean
+negative for controlled same-zone replacement in the observed rounds: the
+consumer saw null, not a reclaimed non-null object or the controlled pattern.
+It is also a clean negative for arbitrary `kread`, arbitrary `kwrite`,
+credential mutation, and UID transition. The broader allocator schedule
+remains open; the result does not claim a kernel R/W primitive.
+Receipt:
+`results/iosurface_ios8_inflight_ring_recheck_2026-11-23.md`.
+
+
+## §736 — IOSurface 32-client in-flight same-zone ring: clean replacement negative [O] — 2026-11-23
+
+The installed ReclaimA15 v16 harness ran on MiPhone at iOS 27.0.1 / 24A446
+with `staged-inflight=1`, a 32-client same-type `IOSurfaceRootUserClient`
+ring, and release-test walks. No app install, IPSW flash, restore, update,
+reboot, or new iOS image was used.
+
+The run-local trace recorded 130 fills. Every fill reached `got=32,pool=32`.
+It recorded 130 controlled GPU walks and 129 ring-release walks; all 259
+status values were `st=4`. The console reached `staged done rounds=130`,
+`@summary`, and `exit-after reached`; `panics_new.txt` was empty and the app
+returned `rc=0`.
+
+This is a **clean negative for the exact 32-client, 20-ms-gap, 1,000-unit-
+pre-gap, sixteen-hammer replacement cell**. No non-null stale client, kernel
+pointer, controlled pattern, arbitrary read, arbitrary write, or privilege
+transition appeared. It closes this schedule only. The known null-UAF
+in-flight schedule and the broader allocator/type-selection question remain
+open; this result does not promote the IOSurface denial of service to kernel
+R/W.
+
+Receipt: `results/iosurface_ios32_inflight_ring_recheck_2026-11-23.md`.
+
+
+## §743 — remaining 24B156 DCP delta: clean static direct-R/W negative [O] — 2026-11-23
+
+The host-only follow-up audited all nine changed bodies in
+`com.apple.iokit.IOMobileGraphicsFamily-DCP` between iOS 27.0.1 / 24A446 and
+iOS 27.2.1 / 24B156, including the initialization, property, notification,
+link-service, power-state, and response-size wrapper changes. It also audited
+the new `AppleDCP` EPI response handlers and failsafe telemetry setup.
+
+The DCP delta adds a `param_3 <= 0xbc` guard before the unresolved virtual
+slot `+0xa10`, an external check on `*param_4` before the notification path
+reads its fields, a twelve-entry notification-list bound, and logging/error
+paths for reset and power transitions. The AppleDCP response handlers accept
+only exact 8-byte or `0x158`-byte responses and copy those constant sizes to
+fixed expert-object fields. The telemetry setup caps category arrays at 20
+entries and uses fixed-size allocations.
+
+No audited body contains an attacker-selected kernel destination, an
+attacker-selected value, an unbounded copy length, a direct `copyout`, or a
+user-data-as-address operation. This is a clean static negative for direct
+arbitrary kernel R/W in this DCP delta. The unresolved virtual implementations,
+EPI transport provenance, and privileged/non-app caller branch remain later
+investigation; this result does not close G1 or establish a kread/kwrite
+primitive. MiPhone was not flashed, restored, installed to, rebooted, or
+given a new iOS image.
+
+Receipt: `results/dcp_remaining_delta_audit_2026-11-23.md`.
+
+
+## §744 — 27.3 beta DCP delta: clean static direct-R/W negative [O] — 2026-11-23
+
+The host-only three-way audit compared the iOS 27.0.1 / 24A446, iOS 27.2 /
+24B119, and iOS 27.3 beta / 24C5037i
+`com.apple.iokit.IOMobileGraphicsFamily-DCP` bodies. It found 23 27.3-only
+candidate changes and one explicit new bounds guard. The new `_task_lock`
+diagnostic is initialization only. The PBL/SCL capture path reads a local
+four-byte property, caps the count at 1,000, and allocates at most the two
+bounded internal buffers implied by that count. The SCL worker walks internal
+fixed tables. The async-remap message logs a fixed status after an internal
+PAC-authenticated callback returns `0xe00002eb`.
+
+No reviewed body contains an attacker-selected destination or value, an
+unbounded copy length, direct `copyout`, or user-data-as-address operation.
+This is a clean static negative for direct arbitrary kernel R/W in the
+reviewed 27.3 DCP delta. It does not close G1: unresolved virtual providers,
+indirect callbacks, privileged/non-app callers, and the known CLCD2 DMA DoS
+remain later-investigation items. MiPhone was not flashed, restored,
+updated, rebooted, or given a new iOS image.
+
+Receipt: `results/dcp_27_3_beta_delta_audit_2026-11-23.md`.
+
+
+## §745 — 27.3 `REMAP_REGION_RNX`: clean static arbitrary-R/W negative [O] — 2026-11-23
+
+The host-only SPTM follow-up traced the 27.3 beta / `24C5037i`
+`SPTM_FUNCTIONID_REMAP_REGION_RNX` table entry into its handler and helpers.
+The handler requires a page-aligned range inside SPTM's managed interval, a
+complete trusted PAPT covering, and the required PAPT remap flag. It derives
+the frame address from that PAPT record, checks the frame metadata type, writes
+the fixed new frame type `3`, updates the masked PTE bits through the trusted
+descriptor, and performs TLBI maintenance.
+
+No caller-selected kernel destination, arbitrary PTE payload, user copy,
+indirect-call target, or arbitrary kread/kwrite sink appears in the reviewed
+path. The XNU-side registration observed for the dispatch tables occurs during
+IOMMU bootstrap before the enforce-before stage and validates the registered
+PAPT range. This is a clean static negative for the direct arbitrary-R/W
+question in this new remap path. It closes this lead only; it does not close
+the master kern-rw investigation or enumerate every possible SPTM-domain
+reachability path. MiPhone was not flashed, restored, updated, rebooted, or
+given a new iOS image.
+
+Receipt: `results/sptm_27_3_remap_dispatch_audit_2026-11-23.md`.
+
+
+## §746 — 27.3 alias/PTE-remap configuration: clean static arbitrary-R/W negative [O] — 2026-11-23
+
+The host-only follow-up traced the 27.3 beta / `24C5037i` PAPT alias
+registration, DART PTE-remap configuration, and IOMMU reference-count
+validation paths. Alias registration requires complete coverage by a trusted
+primary PAPT range, rejects invalid reserved and physical-address
+combinations, and stores the range only after the checks pass. The DART
+configuration path parses trusted boot properties and enforces the
+`allow-pte-remap`, `relaxed-rw-protections`, and
+`pte-remap-carveout-only` policy constraints. The decoded 27.3 DeviceTree
+parsed exactly (`243828/243828` bytes, 338 nodes) and contains none of those
+property keys. The IOMMU validator checks trusted reference-count metadata
+without an attacker-selected address or value sink.
+
+This is a clean static negative for arbitrary kread, kwrite, or RW in this
+alias/configuration lead. It closes this lead only; it does not close G1 or
+enumerate every SPTM-domain reachability path. MiPhone was not flashed,
+restored, updated, rebooted, or given a new iOS image.
+
+Receipt: `results/sptm_27_3_alias_pte_remap_audit_2026-11-23.md`.
+
+
+## §747 — AppleCLCD2 `+0xa10` provider on 24A446: clean static arbitrary-R/W negative [O] — 2026-11-23
+
+The host-only provider follow-up resolved the AppleCLCD2 vtable `+0xa10`
+route in the 24A446 kernelcache. The common helper selects the object's
+`+0x8b0` provider, passes a fixed 12-byte length, and does not copy or address
+the incoming `x1` value. AppleCLCD2's provider loads its fixed client field,
+sets `w6=0`, and reaches the downstream DCP message routine. That routine
+requires `w3 >= 0x4c`; the provider's fixed `w3=0xc` therefore returns
+`0xe00002c2` before it dereferences the incoming buffer or computes a kernel
+destination.
+
+This is a clean static negative for arbitrary kread, kwrite, or controlled DMA
+in this exact 24A446 provider route. It closes this route only. The known
+AppleCLCD2 zero-range DMA-mapping failure remains DoS-only, and the 24B156,
+27.3, privileged-caller, and other virtual-slot residuals remain open.
+MiPhone was not flashed, restored, updated, rebooted, or given a new iOS
+image.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_24A446_2026-11-23.md`.
+
+
+## §748 — AppleCLCD2 `+0xa10` provider on 27.2/27.3: clean static direct-R/W negative [O] — 2026-11-23
+
+The host-only follow-up resolved the positional AppleCLCD2 `+0xa10` vtable
+cluster in the iOS 27.2 / `24B119` and iOS 27.3 beta / `24C5037i`
+kernelcaches. Both providers keep the common helper's fixed 12-byte length
+and fixed mode, although their client-field offsets differ. The common
+helper saves incoming `x1` in its own stack frame and passes a pointer to
+that local word as the data source. The downstream parser/copy callback
+validates the internal header, detects arithmetic wrap, checks remaining
+internal-buffer capacity, and forms the destination from an internal buffer
+plus a checked offset. It does not use the incoming pointer as a destination
+or as a kernel address, and it does not accept an unbounded length.
+
+This is a clean static negative for direct arbitrary kread, kwrite, or
+controlled DMA in the reviewed 27.2/27.3 wrapper, provider, dispatcher, and
+bounded-copy bodies. The stripped second-level `+0xe8` transport object is
+not fully named and remains a later-investigation residual, along with
+privileged callers, other DCP virtual slots, and the known zero-range DMA
+DoS. MiPhone was not flashed, restored, updated, rebooted, or given a new
+iOS image.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §749 — AppleCLCD2 associated `+0xe8` transport method: clean direct-R/W negative [O] — 2026-11-23
+
+The host-only continuation decoded the `+0xe8` entry in the positional
+AppleCLCD2 middle-vtable cluster for both `24B119` and `24C5037i`. The
+targets are kernel-resident orchestration methods at
+`0xfffffff00a9730c4` and `0xfffffff00aa528f4`. Each saves the callback and
+context values, invokes an internal singleton `+0x80` method, passes the
+result through an allocator/range-bookkeeping helper, invokes the original
+object's `+0xb8` method, and releases the temporary object.
+
+The resolved method does not dereference `x2` or `x3` as addresses, form a
+caller-selected destination, or accept a caller-selected length. Together
+with the fixed 12-byte wrapper and bounded internal-copy proof, this is a
+clean static negative for direct arbitrary kread, kwrite, or controlled DMA
+in the reviewed method. The nested singleton `+0x80` and original-object
+`+0xb8` implementations, runtime object identity, privileged callers, and
+other DCP virtual slots remain later-investigation items. MiPhone was not
+flashed, restored, updated, rebooted, or given a new iOS image.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §750 — AppleCLCD2 transport object provenance: clean internal-selector negative [O] — 2026-11-23
+
+The host-only continuation traced the indirect transport object to its
+initialization. The 24B119 factory result is stored at `request + 0x90` and
+copied to `request + 0x240`, which the dispatcher loads before selecting the
+`+0xe8` method. The corresponding 27.3 path preserves the same relationship.
+The 24B119 factory resolves to kernel code that obtains an object from an
+internal singleton and calls its initializer with `x1 = request` and
+`x2 = 0`; it does not use the saved message pointer, fixed length, or an
+app-selected address/value as a factory or vtable selector.
+
+This is a clean static negative for caller-controlled transport-object or
+vtable selection in the reviewed AppleCLCD2 route. Combined with §§748–749,
+the direct wrapper, bounded copy, associated `+0xe8` method, and object
+provenance are closed negatives. The nested factory/singleton virtual
+methods, privileged callers, other DCP slots, and the known zero-range DMA
+DoS remain later-investigation items. MiPhone was not flashed, restored,
+updated, rebooted, or given a new iOS image.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §751 — AppleCLCD2 nested callback provenance: clean static R/W negative [O] — 2026-11-23
+
+The host-only continuation traced both nested `+0xe8` calls in the 27.2 /
+`24B119` and 27.3 beta / `24C5037i` AppleCLCD2 route. The first call receives
+only fixed PAC-signed callbacks, the internally-created request object, and
+zero context arguments. The second call keeps a fixed callback in `x1`, uses
+the fixed parser callback in `x2`, and passes a stack-built record containing
+internal objects, fixed lengths, fixed flags, and pointers to common-helper
+stack locals. The allocator/range helper is fed the fixed callback address and
+writes only through its internally allocated object.
+
+The associated `+0xb8` implementation updates lock/thread-owner/reference-count
+state and forwards the internal context to another fixed virtual call. No
+reviewed nested body forms a destination, length, or value from an app pointer.
+This is a clean static negative for arbitrary kread, kwrite, or controlled DMA
+in the nested callback-argument and helper-provenance branch. Alternate runtime
+class implementations, privileged callers, other DCP slots, and the known
+zero-range DMA DoS remain open. MiPhone was not flashed, restored, updated,
+rebooted, or given a new iOS image.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §752 — AppleCLCD2 singleton OSData `+0x80`: clean static R/W negative [O] — 2026-11-23
+
+The host-only continuation resolved the singleton used by the associated
+AppleCLCD2 `+0xe8` method to `OSData` in the installed `24A446` kernelcache
+and in the compared `24B119` and `24C5037i` kernelcaches. The positional
+`+0x80` slot is `OSData::initWithBytes` in all three builds. It allocates
+internal storage, copies from its source, and records the length in the
+`OSData` object. It does not write to an address supplied by the caller.
+
+The first nested call supplies a fixed PAC-authenticated callback as the
+source and an internally derived request/object value as the length. The
+second supplies a fixed parser callback as the source and a stack-built
+internal record pointer as the length. No app pointer, app-selected
+destination, or app-selected length reaches the `OSData` write path. This is
+a clean static negative for arbitrary kread, kwrite, or controlled DMA in
+this singleton branch. A malformed internal length could still be a separate
+denial-of-service question and remains untested.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §753 — AppleCLCD2 request-object `+0xb8` follow-on: clean static R/W negative [O] — 2026-11-23
+
+The host-only continuation resolved the positional request-object `+0xb8`
+target in the 27.2 / `24B119` and 27.3 beta / `24C5037i` AppleCLCD2
+middle-vtables. The body performs owner-thread acquisition and reference-count
+updates, invokes the original object's `+0x1a8` slot with `x1 = 0`, and calls
+the internal singleton's OSData capacity slot with `w1 = -1`. The OSData
+capacity path checks the existing capacity, performs internal rounded-capacity
+overflow checks, and does not form a caller-sized destination.
+
+The immediate `+0xf0`, `+0x108`, and `+0x128` follow-on functions repeat
+internal lock/refcount bookkeeping, allocate a fixed `0x50`-byte internal
+record, store internal receiver/context pointers, and invoke fixed object
+slots. The reviewed `+0x1a8` path follows an internal singleton and fixed
+allocation path. No user pointer, `copyout`, caller-selected length, or
+caller-selected kernel destination reaches these bodies. This is a clean
+static negative for arbitrary kread, kwrite, and controlled DMA in the
+reviewed positional `+0xb8` follow-on. Alternate runtime-class providers and
+privileged callers remain open.
+
+Receipt: `results/clcd2_slot_a10_provider_audit_27_2_27_3_2026-11-23.md`.
+
+
+## §754 — 24B156 alternate DCP provider clusters: clean static R/W negative [O] — 2026-11-23
+
+The host-only continuation audited the three real `AppleMobileDispH14P-DCP`
+vtable clusters in the full 24B156 iPhone SE (3rd generation) kernelcache
+that share the DCP slot `+0xa10` wrapper. The first cluster's reviewed
+provider slots return fixed status values or fixed object fields. The second
+and third clusters contain fixed-width state-marshalling methods that read
+and write halfword, 32-bit, or 64-bit fields through internal objects and
+stack records before calling the fixed downstream transport wrapper.
+
+The in-image callers pass state scalars, singleton/object fields, stack
+locals, or internal packet records. The AppleMobileDisp call passes a state
+value. The IOMobileGraphics parser passes an internal packet and a stack
+status word. No reviewed callsite supplies an app-selected kernel address,
+length, or value. This is a clean static negative for arbitrary kread,
+kwrite, controlled copyout, and controlled DMA destination in these three
+provider clusters. Provider classes absent from this scan, other DCP slots,
+notification/power-state providers, and privileged or non-app reachability
+remain open. MiPhone was not flashed, restored, updated, rebooted, or given
+a new iOS image.
+
+Receipt: `results/dcp_remaining_delta_audit_2026-11-23.md`.
+
+
+## §755 — IOSurface 64-client in-flight ring: clean schedule negative [O] — 2026-11-23
+
+Ran the already-installed ReclaimA15 v16 harness on MiPhone with the
+selector-17 worker left in flight during victim close and a 64-client
+same-type `IOSurfaceRootUserClient` reclaimer ring. The bounded cell used
+`--staged-pregap 1000`, `--staged-gap 0.02`, `--reclaim 64`,
+`--reclaim-ring 64`, `--reclaim-release-test`, and `--exit-after 50`.
+
+The run-specific NDJSON contains 603 valid records and 106 victim rounds.
+Every round had one successful selector-17 submission. All 106 reclaimer
+fills reached `got=64,pool=64`. All 106 controlled walks returned `st=4`.
+The 105 release-test walks after draining the previous reclaimer ring also
+returned `st=4`. The app reached its summary, exited with `rc=0`, and created
+no new panic report.
+
+This is a **clean negative for the exact 64-client ring and timing cell**.
+It is not a negative for every same-zone allocator schedule, the broader
+selector-17 UAF, or arbitrary kernel R/W. No kernel pointer, selected address,
+selected value, mutation, UID transition, or privilege transition appeared.
+No iOS image was installed or flashed.
+
+Receipt: `results/iosurface_ios64_inflight_ring_recheck_2026-11-23.md`.
+
+
+## §756 — Validated app-openable inventory and delta sinks: clean static R/W negative [O] — 2026-11-23
+
+The larger validated app-openable inventory contains 36 tables and 436
+selectors. The interprocedural audit produced 10 collapsed finding families,
+and the indexed-store walk produced 427 reachable indexed-store rows. The
+ten findings resolve to framework-owned or internal destinations: AppleSPU
+method-context buffers, AppleSPU internal object fields, IOHID allocation
+state, an IONVMe framework output buffer, and the already-known IOSurface
+four-byte state return.
+
+The A446-to-24B156 guard-delta sweep produced 21 guard-to-indexed-store
+signatures. The reviewed AppleAVE2, AGXG14P, AppleMesaSEPDriver,
+ApplePPMCPMS, AppleT8110CLPC, ApplePhoneBTM, APFS, and compression-helper
+families use internal arrays, stack records, or object fields. No reviewed
+family carries both a caller-selected kernel destination and a caller-selected
+kernel value.
+
+This is a **clean static negative for arbitrary kread and kwrite in the
+reviewed validated app-openable inventory and reviewed A446-to-24B156
+delta-sink families**. It is not a negative for every kernel path. No device
+test was needed for this regrade because the remaining uncertainty is
+producer provenance and indirect dispatch, not a missing bounded input value.
+IOSurface selector-17 typed replacement, AppleCLCD2/DCP indirect transport
+and unscanned providers, AppleAVE2 private producers, IPC1 higher-duty
+reachability, and privileged or indirect callers remain open.
+
+`kread backend: NONE`
+`kwrite backend: NONE`
+`arbitrary KRW: NOT DEMONSTRATED`
+
+Receipt: `results/openable_validated_inventory_krw_regrade_2026-11-23.md`.
+
+
+## §757 — G5 structural allocator copyout trace: scoped clean negative [O] — 2026-11-23
+
+The host-only copyout-direction trace scanned 550 call sites in the
+decompressed 24A446 kernelcache. It traced 37 sites to the two structurally
+identified allocator entry points. Five resolved sites had convergent size
+expressions, 32 had unknown size relationships, and zero were classified as
+concrete suspects where the copy length was not provably within the
+allocation. The remaining 513 sites were not allocator-resolved: 380 were
+`x0=clobber/undef`, 89 were `x0=mem`, 23 were `x0=def`, 18 were `x0=callret`,
+and three were `x0=imm`.
+
+This is a **scoped clean static negative for undersized copyout among the 37
+allocator-resolved sites**. It is not a negative for all 550 sites. The 513
+unresolved rows remain open for stronger allocator and length data flow. No
+device test was justified by this pass, and no arbitrary `kread` or `kwrite`
+backend was found. MiPhone was not contacted or flashed.
+
+Receipt: `results/g5_copyout_undersize_recheck_2026-11-23.md`.
+
+
+## §758 — G5 `x0=mem` copyout source-origin triage: two exact negatives, residual provenance open [O] — 2026-11-23
+
+The host-only follow-up inspected the 89 copyout rows that the structural
+allocator pass classified as `x0=mem`. Forty-two rows load from stack-held
+records. The remaining rows load through object, global, or derived registers.
+
+Two exact call sites were closed as bounded negatives. At
+`0xfffffff00a7d28b8`, the source pointer is checked against the selected
+internal range and the requested length is checked against the remaining range;
+failure reaches `brk #0x5519` before `copyout`. At
+`0xfffffff00a5467c8`, the source-range difference is compared with the
+requested length and the invalid path also reaches the trap before `copyout`.
+
+Three selected rows remain open because the source is an internal object or
+record field whose full caller and mutation provenance is not closed:
+`0xfffffff00a756720`, `0xfffffff00a760de0`, and
+`0xfffffff00a7d2d30`. The other 84 memory-origin rows were not individually
+closed by this triage. No row supplied an attacker-selected kernel source,
+caller-controlled disclosure length, and device oracle together. No device
+test was justified. MiPhone was not contacted or flashed.
+
+This is a **clean static negative for the two exact reviewed sites only**. It
+does not establish arbitrary `kread` or `kwrite`.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §792 — G5 `x0=mem` global-buffer pair: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a764260`. The copyout path
+reads a zero-initialized global pointer/length pair under the shared lock. The
+only direct stores publish a newly allocated buffer and its same-length
+`copyin` result under the exclusive lock. The caller capacity is checked before
+the copyout, and the old pair is released only after the writer unlocks.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §759 — G5 `x0=mem` provenance follow-up: four exact negatives, one residual [O] — 2026-11-23
+
+The host-only follow-up resolved two additional exact source paths. At
+`0xfffffff00a756720`, the direct caller obtains the object through internal
+lookup calls; the handler copies either an internal object field or its own
+stack buffer to the user destination, with a length selected from a bounded
+kernel table. The user argument is not used as the kernel source. This is a
+clean static negative for attacker-selected source selection at that exact
+caller.
+
+At `0xfffffff00a7d2d30`, the instruction shape matches the bounded socket
+`copyout_sa` path. The source is a kernel-owned socket address returned by the
+receive path. The user controls the destination and capacity. The copy length
+is the minimum of the requested capacity and `sa_len`, after null and wrap
+checks. This is a clean static negative for attacker-selected source
+selection at that exact site.
+
+The row at `0xfffffff00a760de0` remains open because its source, destination,
+and length are fields of an internal record whose complete caller and mutation
+provenance is not closed. The other 84 `x0=mem` rows were not individually
+closed. No row supplied an attacker-selected kernel source, arbitrary length,
+and reproducible device oracle together. No device test was justified.
+MiPhone was not contacted or flashed.
+
+This is a **clean static negative for the four exact reviewed sites only**. It
+does not establish arbitrary `kread` or `kwrite`.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §760 — G5 `x0=mem` callback match: fifth exact negative [O] — 2026-11-23
+
+The host-only follow-up resolved the remaining selected row at
+`0xfffffff00a760de0`. Its record fields match the local XNU `sysdoproc_args`
+layout used by the `KERN_PROC` sysctl callback: `kprocp` at `+0x08`, user
+destination `dp` at `+0x18`, and fixed `sizeof_kproc` at `+0x28`. The 24A446
+function zeroes and fills a stack-held `user64_kinfo_proc` or
+`user32_kinfo_proc`, calls `copyout(kprocp, dp, sizeof_kproc)`, then advances
+the user destination and reduces the remaining capacity by that same fixed
+size.
+
+This is a **clean static negative for attacker-selected source selection at
+that exact `KERN_PROC` callback path**. The user controls the destination and
+available capacity, not the kernel source address or copy length. The other 84
+`x0=mem` rows remain open. No device test was justified. MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §761 — G5 `x0=mem` Mach-trap matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved two more selected copyout rows. At
+`0xfffffff00a224814`, the 24A446 source is the voucher-recipe buffer. The
+local XNU voucher trap bounds the requested size by
+`MACH_VOUCHER_ATTR_MAX_RAW_RECIPE_ARRAY_SIZE`, uses stack or `kalloc` storage,
+and asserts that the returned size is no larger than the allocated maximum
+before copying out. At `0xfffffff00a224ba4`, the source is the stack-held
+dyld-notify port-name array. The count is checked before copyout and the local
+array capacity bounds the copy length.
+
+These are **clean static negatives at those exact Mach-trap copyout sites**.
+User input selects user destinations and bounded capacities, not arbitrary
+kernel source addresses. The other 84 `x0=mem` rows remain open. No device
+test was justified. MiPhone was not contacted, flashed, updated, restored,
+rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §762 — G5 `x0=mem` task-mapping matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved two more selected copyout rows. At
+`0xfffffff00a2ce088`, the implementation matches `task_map_corpse_info_64`:
+the source comes from a validated corpse task's KCDATA descriptor and the
+mapping helper copies the fixed `CORPSEINFO_ALLOCATION_SIZE` of `0xc000` bytes.
+At `0xfffffff00a2ce174`, the implementation matches
+`task_map_kcdata_object_64`: the source comes from a validated KCDATA object
+and the helper copies the fixed `BTINFO_ALLOCATION_SIZE` of `0x5000` bytes.
+
+These are **clean static negatives for arbitrary source selection at those
+exact task-mapping sites**. User input can select valid task or KCDATA
+objects and receives a new mapping, but it does not supply the kernel source
+address or copy length. The other 82 `x0=mem` rows remain open. No device
+test was justified. MiPhone was not contacted, flashed, updated, restored,
+rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §763 — G5 `x0=mem` socket-copyout matches: four additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved four additional copyout rows in the 24A446
+kernelcache. At `0xfffffff00a7d12b8`, the receive path uses the bounded
+`copyout_sa` shape: the socket-produced address is checked, `sa_len` is read,
+and the copy length is the minimum of the user capacity and `sa_len`. At
+`0xfffffff00a7d15a0`, `copyout_control` copies the current kernel ancillary
+data record from a validated mbuf, with the length bounded by the aligned
+record size and the remaining user control-buffer length. At
+`0xfffffff00a7d3224` and `0xfffffff00a7d3398`, `getsockname` and `getpeername`
+use the same bounded socket-address copyout contract after protocol and filter
+callbacks.
+
+These are **clean static negatives for arbitrary source selection at those
+exact socket copyout sites**. The source is selected by the socket protocol,
+filter, or kernel mbuf state; user input supplies the destination and bounded
+capacity. The other 76 `x0=mem` rows remain open. No device test was justified,
+so MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §764 — G5 `x0=mem` channel-copyout matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved two additional copyout rows in the 24A446
+kernelcache. At `0xfffffff00a81f9d0`, `__channel_get_info` requires a user
+buffer larger than `0x17f` and then copies a fixed `0x180` bytes from the
+validated channel object's internal info field. At `0xfffffff00a8353e8`,
+`__channel_set_opt` copies from a zeroed stack response; the normal path caps
+the length at `0x20`, and the alternate path checks source and destination
+range containment before copyout.
+
+These are **clean static negatives for arbitrary source selection at those
+exact channel copyout sites**. User input supplies the destination and
+capacity, while the source is channel-owned state or a local stack record.
+The other 74 `x0=mem` rows remain open. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved into
+recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §765 — G5 `x0=mem` process-list and internal-record matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved two additional copyout rows in the 24A446
+kernelcache. At `0xfffffff00a7eabc0`, `proc_listpids` copies `n * sizeof(int)`
+from a temporary kernel PID allocation. The process count is capped by the
+user buffer capacity, the allocation uses the capped count, and the fill loop
+cannot write or copy more than that allocation.
+
+At `0xfffffff00a7ef924`, the copyout source is an internal object buffer at
+`[x8, #0x110]`. The copied count is used only after the surrounding compare and
+zero checks, and the adjacent helper limits the request to the fixed internal
+record or allocation capacity.
+
+These are **clean static negatives for undersized-source and arbitrary-source
+behavior at those exact copyout sites**. The other 72 `x0=mem` rows remain
+open. No device test was justified, so MiPhone was not contacted, flashed,
+updated, restored, rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §766 — G5 `x0=mem` socket-header matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only socket follow-up resolved two additional copyout rows in the
+24A446 kernelcache. At `0xfffffff00a7d1f94`, `recvmsg_x` copies the selected
+32-bit or 64-bit header from a zero-initialized stack representation using its
+fixed structure size. At `0xfffffff00a7d77f8`, `getpeername` copies from a
+socket-owned internal record and caps the requested length at `0x10`.
+
+These are **clean static negatives for arbitrary source and arbitrary length at
+those exact socket copyout sites**. The other 70 `x0=mem` rows remain open. No
+device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §767 — G5 `x0=mem` KCDATA helper matches: three additional exact negatives [O] — 2026-11-23
+
+The host-only follow-up resolved three KCDATA copyout rows in the 24A446
+kernelcache. At `0xfffffff00a2cf160`, `kcdata_push_data` copies its
+kernel-owned `input_data` using the same checked `size` used to reserve the
+KCDATA item. At `0xfffffff00a2cf27c`, `kcdata_push_array` uses the same
+32-bit element-count product for reservation and copy; a product overflow
+reduces the copy length rather than enlarging it. At `0xfffffff00a2cf3c4`,
+`kcdata_compression_window_close` copies the compressor's bounded `wrote`
+bytes from its bounded scratch region back to the KCDATA window mark.
+
+These are **clean static negatives for arbitrary source and arbitrary length
+at those exact KCDATA helper sites**. The generic `kcdata_memcpy` callsite
+`0xfffffff00a2cf1b0` remains open because its source argument is shared by
+multiple internal callers. The other 67 `x0=mem` rows remain open. No device
+test was justified, so MiPhone was not contacted, flashed, updated, restored,
+rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §768 — G5 `x0=mem` kdebug thread-map match: one additional exact negative [O] — 2026-11-23
+
+The host-only follow-up resolved `0xfffffff00a6ff3ec` in the 24A446
+kernelcache as `kdbg_copyout_thread_map`. XNU allocates the kernel-owned map
+from `mapcount * sizeof(kd_threadmap)`, computes the same map size for the
+copyout, and rejects a user buffer smaller than that size before copying from
+`kd_mapptr`.
+
+This is a **clean static negative for arbitrary source and over-length
+copyout at that exact kdebug thread-map site**. It does not close unrelated
+kdebug copyout paths. The generic `kcdata_memcpy` callsite
+`0xfffffff00a2cf1b0` remains open. The other 66 `x0=mem` rows remain open. No
+device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §769 — G5 `x0=mem` bridge DHCP-list match: one additional exact negative [O] — 2026-11-23
+
+The host-only follow-up resolved `0xfffffff00a47a978` in the 24A446
+kernelcache as the bridge DHCP XID-list ioctl. XNU allocates the temporary
+record buffer from the entry count, limits the fill length to the smaller of
+the user request and that allocation, increments the output count only after
+complete records, and copies `count * sizeof(struct ifbrdxe)`.
+
+This is a **clean static negative for arbitrary source and over-length
+copyout at that exact bridge DHCP-list site**. The generic `kcdata_memcpy`
+callsite `0xfffffff00a2cf1b0` remains open. The other 65 `x0=mem` rows remain
+open. No device test was justified, so MiPhone was not contacted, flashed,
+updated, restored, rebooted, or moved into recovery.
+
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §770 — G5 `x0=mem` exact residual enumeration: sixty-five rows preserved [O] — 2026-11-23
+
+The 24A446 copyout classifier was rerun against the unchanged kernel image.
+It confirmed 550 total `copyout` call sites and 89 `x0=mem` rows. After the
+twenty-four exact bounded negatives already recorded, 65 exact call sites
+remain open for later source-provenance review. The complete address list and
+containing function starts are recorded in
+`results/g5_copyout_mem_origin_triage_2026-11-23.md` under “Open rows for later
+investigation.” The two mapping rows previously named by function starts
+`a2ce088` and `a2ce174` correspond to exact copyout sites `a2ce160` and
+`a2ce220`.
+
+This is a host-only enumeration correction. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §771 — G5 `x0=mem` task/corpse KCDATA matches: nine additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up matched nine remaining copyout rows to the
+task/corpse KCDATA producer in `bsd/kern/kern_exit.c`. Sites
+`0xfffffff00a73743c`, `0xfffffff00a737520`, `0xfffffff00a73793c`,
+`0xfffffff00a737984`, `0xfffffff00a737bb0`, `0xfffffff00a737bf0`,
+`0xfffffff00a737d20`, `0xfffffff00a737d60`, and
+`0xfffffff00a737ee0` copy kernel-owned frame, stack, or process-field data.
+Their lengths are fixed or use the same bounded frame count used to reserve
+the KCDATA item.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at those nine exact sites. The dynamic UDATA row
+`0xfffffff00a737040` and exception-code row `0xfffffff00a737db4` remain open
+pending separate caller and count-bound proof. The G5 `x0=mem` residual is now
+33 exact negatives and 56 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §772 — G5 `x0=mem` dynamic KCDATA-array matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed the two remaining dynamic KCDATA rows in
+the task/corpse producer. At `0xfffffff00a737040`, the UDATA source is the
+kernel-allocated kqueue array from `task_duplicate_map_and_threads`; the
+caller caps the count to the allocation bound before the KCDATA reservation
+and copy use the same product. At `0xfffffff00a737db4`, the source is the
+kernel exception-code array; arm64 defines `EXCEPTION_CODE_MAX` as two, the
+caller requires both codes, and the KCDATA reservation and copy use the same
+count.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at those exact sites. The G5 `x0=mem` residual is now 35
+exact negatives and 54 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §773 — G5 `x0=mem` sysctl and helper matches: six additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed six exact copyout rows. Site
+`0xfffffff00a7600c0` is the `kern.threadname` read path; local XNU limits the
+source to the current thread's 64-byte name allocation and uses its bounded
+`strlen`. Sites `0xfffffff00a761404` and `0xfffffff00a761414` are in
+`kern.procargs2`; the first copies a four-byte local argc value and the second
+copies from a temporary kernel buffer whose size is constrained by `ARG_MAX`,
+`argslen`, and the caller buffer.
+
+Site `0xfffffff00a790390` selects either a 0x80-byte stack buffer or a kalloc
+buffer whose size equals the same 13-bit copy length. Sites
+`0xfffffff00a7924bc` and `0xfffffff00a792610` copy from helper-owned buffers
+whose allocations and fills use the same bounded count product as the
+copyout; the first uses a 0x60-byte stride and the second uses a fixed 0x30 or
+0x58 stride.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at the six exact sites. The G5 `x0=mem` residual is now
+41 exact negatives and 48 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §774 — G5 `x0=mem` accept and fixed-stack matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed two exact copyout rows. Site
+`0xfffffff00a7ceb30` is the `accept_nocancel` sockaddr copyout; local XNU
+copies from the protocol-owned accepted-socket address with length
+`MIN(namelen, sa_len)` and frees the address only after the copyout. Site
+`0xfffffff00a79a0d4` copies a fixed 16-byte record from the function stack.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at the two exact sites. The G5 `x0=mem` residual is now
+43 exact negatives and 46 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §775 — G5 `x0=mem` persona and fstat matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed two exact copyout rows. Site
+`0xfffffff00a7981bc` is the `PERSONA_OP_FIND` response loop. Local XNU
+clamps the requested ID count to `MAX_PERSONAS`, allocates the persona-pointer
+array for that bounded count, and copies each four-byte `pna_id` field into
+the user array. Site `0xfffffff00a718208` is the `fstat_extended`
+file-security copyout. Its source is the kernel-owned `kauth_filesec_t`
+result, its length is `KAUTH_FILESEC_COPYSIZE(fsec)`, and the user capacity
+gate runs before the copy. The corresponding local XNU allocation path rejects
+counts above `KAUTH_ACL_MAX_ENTRIES` and uses the same header-plus-ACE size
+formula.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at the two exact sites. The G5 `x0=mem` residual is now
+45 exact negatives and 44 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §776 — G5 `x0=mem` fgetattrlist match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a3e5c0c`. The binary path
+is the `fgetattrlist` attribute-response copyout: it uses a kernel-owned
+attribute buffer, copies the smaller of the caller buffer size and the
+computed response size, and releases the buffer after the copy. Local XNU
+`vfs_attr_pack_internal` allocates `fixedsize + varsize`, sets the required
+size to the same allocated size, and uses `min(bufferSize, ab.needed)` for
+the user copyout in `bsd/vfs/vfs_attrlist.c`.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+46 exact negatives and 43 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §777 — G5 `x0=mem` stat_extended match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a427594`. The binary path
+is the extended-security copyout used by `stat_extended`: it derives the
+length as the fixed `0x2c` security header plus `0x18` bytes per ACL entry,
+uses the fixed header for the no-ACL sentinel, and checks the caller's
+capacity before `copyout`. Local XNU's `vfs_stat_extended` path in
+`bsd/vfs/vfs_syscalls.c` uses `KAUTH_FILESEC_COPYSIZE(fsec)` with the same
+bounded file-security object contract.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+47 exact negatives and 42 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §778 — G5 `x0=mem` posix_spawn PID match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a7319cc`. The binary path
+is the `posix_spawn` PID response: it loads the four-byte process ID into a
+local stack slot, passes that slot to `copyout`, passes the caller's PID
+pointer as the destination, and uses the fixed length four. Local XNU's
+`posix_spawn` implementation has the same four-byte PID response contract in
+`bsd/kern/kern_exec.c` at the success path.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+48 exact negatives and 41 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §779 — G5 `x0=mem` range and copyinstr matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a7c7800` and
+`0xfffffff00a75b308`. Site `a7c7800` reaches `copyout` only after the binary
+checks pointer ordering, integer-wrap conditions, and the requested length
+against the selected internal buffer interval; failures trap before the
+copy. Site `a75b308` copies from a `0x400`-byte kernel buffer populated by
+`copyinstr` with the same `0x400` maximum, using the returned copied length.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at the exact sites. The G5 `x0=mem` residual is now
+50 exact negatives and 39 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §780 — G5 `x0=mem` list and fixed-response matches: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a460960` and
+`0xfffffff00a46a3d4`. Site `a460960` copies a fixed four-byte field from an
+internal list node and checks the element count before each iteration. Site
+`a46a3d4` copies a fixed `0xf8`-byte response field only after rejecting a
+caller buffer smaller than `0xf8`.
+
+These are clean static negatives for arbitrary source selection and
+over-length copyout at the exact sites. The G5 `x0=mem` residual is now
+52 exact negatives and 37 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §781 — G5 `x0=mem` global-buffer match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a38b6ec`. The binary
+searches a kernel-owned circular buffer, clamps the end index to the buffer
+limit, rejects an out-of-range search position, and copies only the remaining
+bytes from the checked in-range position to the bounded end index.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+53 exact negatives and 36 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §782 — G5 `x0=mem` record-drain match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a38bf28`. The path copies
+a fixed `0x20`-byte header and then caps the variable tail at the smaller of
+the caller's remaining capacity and `min(record_count_1, record_count_2) *
+0x18` from the kernel-owned record buffer.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+54 exact negatives and 35 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §783 — G5 `x0=mem` fixed-record ring match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a46c7dc`. The path derives
+the response length as `record_count * 0x50`, checks that the remaining ring
+buffer span covers that length, and only then copies from the checked
+kernel-owned source to the user destination.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+55 exact negatives and 34 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §784 — G5 `x0=mem` sibling fixed-record ring match: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a47b79c`. This sibling
+path derives the response length as `record_count * 0x50`, checks that the
+remaining ring-buffer span covers that length, and only then copies from the
+checked kernel-owned source to the user destination.
+
+This is a clean static negative for arbitrary source selection and
+over-length copyout at the exact site. The G5 `x0=mem` residual is now
+56 exact negatives and 33 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §785 — G5 `x0=mem` serialized-record allocation check: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a46a82c`. The path obtains a
+fresh `kalloc_type_impl` buffer sized from its record budget, limits production
+to that same budget, derives the response length as `record_count * 0x30`,
+and checks `allocation_end - source >= response_length` before `copyout`.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §786 — G5 `x0=mem` stack-response cluster: three additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a488f04`,
+`0xfffffff00a488f28`, and `0xfffffff00a48900c`. These calls copy from the
+initialized local response area with immediate lengths `0x20`, `0x10`, and
+`0x20`; the variable-record branch also checks remaining caller capacity.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the three exact sites. No device test was justified, so MiPhone was
+not contacted, flashed, updated, restored, rebooted, or moved into recovery.
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §787 — G5 `x0=mem` allocation-header check: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a503920`. The path writes a
+four-byte count into the start of a fresh kernel allocation, checks that the
+remaining allocation span is at least four bytes, and copies exactly four
+bytes to the user destination.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §788 — G5 `x0=mem` internal-buffer range check: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a52d110`. The path computes
+the remaining span from the internal source pointer to its tracked end,
+rejects wrap and lengths larger than that span, and then calls `copyout` with
+the checked source and length.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §789 — G5 `x0=mem` node and stack pair: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a530414` and
+`0xfffffff00a530924`. The first copies a fixed `0x10`-byte field from a
+lock-protected, link-validated internal node. The second copies a helper-
+produced fixed `0x20`-byte response from an initialized stack area.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the two exact sites. No device test was justified, so MiPhone was
+not contacted, flashed, updated, restored, rebooted, or moved into recovery.
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §790 — G5 `x0=mem` stack-scalar clamp: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a61fb2c`. The source is a
+four-byte stack scalar zeroed at entry. The exact path clamps the requested
+length to at most four bytes before copying it to the user destination.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §791 — G5 `x0=mem` object-scalar check: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a652408`. The path accepts
+the expected object type, validates the embedded pointer, and copies the fixed
+four-byte field at `object + 0x34` with immediate length `4`.
+
+This is a clean static negative for arbitrary source selection and over-length
+copyout at the exact site. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §793 — G5 MPTCP `SIOCGCONNIDS` provenance: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a652530` and
+`0xfffffff00a652598`. These are the 64-bit and 32-bit MPTCP
+`SIOCGCONNIDS` branches. Each walks the kernel-owned subflow list and copies
+the fixed four-byte `mpts_connid` field at node offset `+0x1c` to the user
+destination. The source and length are not loaded from user memory.
+
+This is a clean static negative for arbitrary kernel-source selection and
+arbitrary copy length at both exact sites. The G5 `x0=mem` residual is now 69
+exact negatives and 20 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_mptcp_copyout_provenance_audit_2026-11-23.md`.
+
+
+## §794 — G5 fcntl output provenance: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a7169d4` and
+`0xfffffff00a716d50`. The first is the `F_ADDFILESIGS_INFO` response: it
+copies a fixed 20-byte code-directory hash and a four-byte hash-type value from
+validated code-signing state. The second is the generic fcntl ioctl output
+copy: its source is either a zeroed 128-byte stack buffer or a heap allocation
+whose size equals the copy length.
+
+This is a clean static negative for arbitrary kernel-source selection and
+over-length copyout at both exact sites. The G5 `x0=mem` residual is now 71
+exact negatives and 18 open call sites. The separate `F_TRANSCODEKEY` row
+`0xfffffff00a714f3c` remains open pending exact provider-dispatch proof. No
+device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery. No arbitrary kread or kwrite was
+demonstrated.
+
+Receipt: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`.
+
+
+## §804 — G5 provider-table registration boundary and launch-gated device schedule [O] — 2026-11-23
+
+The host-only 24A446 trace resolved the registration boundary for the second
+G5 residual. The `0xfffffff00aa411a8` consumer loads its provider count from
+`0xfffffff007c6f11c` and provider array from `0xfffffff007c6f128`. Kernel
+initialization at `0xfffffff00aa72524` publishes the array. The registration
+routine at `0xfffffff00aa3894c` inserts provider objects and increments the
+count. Its only four authenticated importers are `com.apple.security.AKSAnalytics`,
+`com.apple.security.AppleImage4`,
+`com.apple.driver.AppleMobileFileIntegrity`, and
+`com.apple.security.sandbox`. Their call sites pass component-owned static
+objects. No app binary, syscall path, or user-controlled pointer inserts a
+provider into this table in the 24A446 image.
+
+This is a scoped clean negative for caller-controlled provider-table insertion.
+It does not close the callback output provenance: the two G5 rows remain open
+until the registered callback objects and their returned source buffers are
+bounded. No arbitrary kread or kwrite was demonstrated.
+
+A new no-flash IOSurface schedule, `ios1_hammer64_pregap5_2026-11-23`, waited
+through 60 CoreDevice reachability attempts. The helper then recorded
+`LAUNCH-FAIL`; the app never started. This is a harness-gated result, not a
+clean device negative, not a positive, and not survival evidence. No iOS image
+was installed, and no flash, restore, update, reboot, or recovery transition
+was performed.
+
+Receipts: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`;
+`results/iosurface_reclaim_miphone_2026-11-18/devruns/ios1_hammer64_pregap5_2026-11-23/devrun.log`.
+
+
+## §795 — G5 interface and NECP source provenance: five additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a485d74` and
+`0xfffffff00a485dfc`. These are the two interface ioctl output branches; each
+walks a kernel-owned list with a count gate and copies a fixed `0x10`-byte
+record. It also closed `0xfffffff00a536b5c`, `0xfffffff00a536bb4`, and
+`0xfffffff00a5371e4`, which are the NECP client result, assigned-members, and
+flow assigned-results copies. Each uses a kernel-owned counted source/length
+pair and the outer NECP capacity check.
+
+This is a clean static negative for arbitrary kernel-source selection and
+over-length copyout at the five exact sites. The G5 `x0=mem` residual is now
+76 exact negatives and 13 open call sites. The `F_TRANSCODEKEY` row
+`0xfffffff00a714f3c` remains open pending exact provider-dispatch proof. No
+device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery. No arbitrary kread or kwrite was
+demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §796 — G5 queue-payload source provenance: three additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a1f9d54`,
+`0xfffffff00a1f9f00`, and `0xfffffff00a1f9fb8`. These are three branches of
+the same queue-payload copy. Each derives the payload length from a kernel-owned
+queue node's begin/end span, compares it with the available source span, and
+only then copies the node payload to the user destination.
+
+This is a clean static negative for arbitrary kernel-source selection and
+over-length copyout at the three exact sites. The G5 `x0=mem` residual is now
+79 exact negatives and 10 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved into
+recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §797 — G5 zeroed-stack and circular-buffer source provenance: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a20ed78` and
+`0xfffffff00a40265c`. The first copies a fixed eight-byte value from a
+zero-initialized stack slot. The second copies from a fixed-size `0x4a7680`
+circular buffer after a lock-protected, wrap-aware cursor-span calculation and
+a user-capacity check.
+
+This is a clean static negative for arbitrary kernel-source selection and
+over-length copyout at the two exact sites. The G5 `x0=mem` residual is now 81
+exact negatives and 8 open call sites. No device test was justified, so MiPhone
+was not contacted, flashed, updated, restored, rebooted, or moved into recovery.
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §798 — G5 NECP observer-update lifetime: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a5304a0`. The detached
+observer-update node is removed under the file lock, remains owned by the
+caller after unlock, and is freed only after the fixed client-ID copy and the
+counted update-buffer copy. Its allocation size is stored with the node, and
+the user capacity is checked against that size before the copyout.
+
+This is a clean static negative for arbitrary kernel-source selection,
+over-length copyout, and the suspected detached-node UAF at the exact site.
+The G5 `x0=mem` residual is now 82 exact negatives and 7 open call sites. No
+device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery. No arbitrary kread or kwrite was
+demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §799 — G5 internal event-buffer output provenance: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a72f414` and
+`0xfffffff00a72f5a8`. The event-buffer setup installs a kernel-owned backing
+buffer with a fixed `0x48000` request. The append helper checks the remaining
+capacity and pointer arithmetic before advancing the cursor. The first output
+copy uses the bounded cursor span. The second uses the bounded internal
+record-size product. The user controls the destination, not the kernel source
+or an unchecked length.
+
+This is a clean static negative for arbitrary kernel-source selection and
+over-length copyout at both exact sites. The G5 `x0=mem` residual is now 84
+exact negatives and 5 open call sites. No device test was justified, so MiPhone
+was not contacted, flashed, updated, restored, rebooted, or moved into recovery.
+No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §800 — G5 global-ring zerofill-state provenance: one additional exact negative [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a38b768`. Kernel initialization
+publishes the backing pointer and a maximum capped at `0xa00000`. A whole-
+kernelcache address-reference scan found no store to the two adjacent zerofill
+state words used by the scan and copy path. Both remain zero on 24A446, so the
+exact final `copyout` length is zero and the preliminary scan copy is not
+reachable.
+
+This is a clean static negative for the exact site. The G5 `x0=mem` residual is
+now 85 exact negatives and 4 open call sites. No device test was justified, so
+MiPhone was not contacted, flashed, updated, restored, rebooted, or moved into
+recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §801 — G5 fixed-object source provenance: two additional exact negatives [O] — 2026-11-23
+
+The host-only 24A446 follow-up closed `0xfffffff00a57fc8c` and
+`0xfffffff00a57ff8c`. Both calls are fixed-size branches of one internal list
+walker. The selected nodes come from a constructor that allocates and zeroes a
+`0x508`-byte object, then copies only `0x428` bytes of validated input before
+linking the node. The two copyout lengths are fixed at `0x428` and `0x4b0`.
+
+The source is therefore a kernel-owned list node with capacity larger than
+either fixed copy. These are clean static negatives for arbitrary kernel-source
+selection and over-length copyout at both exact sites. The G5 `x0=mem` residual
+is now 87 exact negatives and 2 open call sites. No device test was justified,
+so MiPhone was not contacted, flashed, updated, restored, rebooted, or moved
+into recovery. No arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_copyout_mem_origin_triage_2026-11-23.md`.
+
+
+## §802 — G5 residual provider dispatch: block/character branches bounded, two indirect sources remain open [O] — 2026-11-23
+
+The host-only 24A446 follow-up narrowed the two remaining `x0=mem` rows. The
+built-in ARM64 `bdevsw` table has 24 `NO_BDEVICE` entries. The XNU dynamic
+memory-device block handler requires the superuser and has no
+`F_TRANSCODEKEY` (`0x4b`) case. The 24A446 cdevsw census contains 2,439
+cdevsw-shaped entries; scanning every unique `d_ioctl` body found no exact
+`0x4b` command branch.
+
+The `F_TRANSCODEKEY` caller rejects a provider length when `len + 0x3f`
+overflows or exceeds `0x1400`, giving `len <= 0x13c1` at the final copy. The
+other residual has a `0x400` response-builder maximum, a rounded-allocation
+limit, and source-object capacity checks. These are clean negatives for the
+enumerated device branches and the over-length question. They do not close
+the final source provenance because both residual sources cross indirect
+filesystem/provider callbacks.
+
+No device test was justified, so MiPhone was not contacted, flashed, updated,
+restored, rebooted, or moved into recovery. No arbitrary kread or kwrite was
+demonstrated. The G5 residual remains two open exact rows.
+
+Receipt: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`.
+
+
+## §803 — G5 `F_TRANSCODEKEY` vnode-provider census: standard dispatch inventory bounded [O] — 2026-11-23
+
+The host-only 24A446 follow-up completed the built-in `vnop_ioctl` census for
+the remaining `F_TRANSCODEKEY` source row. The `deadfs` implementation checks
+the vnode lock and re-dispatches through a dead vnode vector. The FIFO
+implementation forwards to socket ioctl. The socket path reaches 30 unique
+protocol-control bodies, none with an exact `0x4b` branch. The `specfs`/`devfs`
+implementation is the cdevsw/bdevsw path already bounded, and the error
+implementation returns a fixed error. APFS, LIFS, and tmpfs handlers were
+already checked individually.
+
+This is a stronger partial clean negative for the standard dispatch inventory.
+The deadfs VCALL and kernel-registered socket-filter callbacks remain indirect
+contracts, so the exact `F_TRANSCODEKEY` row stays open. The second G5 residual
+provider row is unchanged. No device test was justified, so MiPhone was not
+contacted, flashed, updated, restored, rebooted, or moved into recovery. No
+arbitrary kread or kwrite was demonstrated.
+
+Receipt: `results/g5_fcntl_output_provenance_audit_2026-11-23.md`.
+
+
+## §805 — connectx refuted; decmpfs steering refuted; OOL layout fixed [O] — 2026-11-27
+
+Two closures and one tooling correction, all evidence-pinned.
+
+1. **The last open write-side lead (connectx zero-count) is REFUTED [O].**
+   The xnu-12377.121.6 syscalls.master prototype pins slot 447 as
+   `connectx(socket, endpoints, associd, flags, iov, iovcnt, len, connid)`.
+   Register trace of `0xfffffff00a7cf0f0`: `x0` at the wrapper call
+   (`0xa7cf488`) is `iovcnt`, loaded at `0xa7cf2ec` and never overwritten on
+   the path; the wrapper allocates `iovcnt*16`; the converter copies/expands
+   to exactly `iovcnt*16`; the consumer walks `iovcnt*16`. No mismatch on
+   either mode. The 2026-11-24 receipt's "wrapper receives x0 = 0" was a
+   provenance misread (`mov x1, #0` sets the SECOND argument). The G5 copyin
+   census now has zero open internal-heap-overflow rows.
+   Receipt: `results/g5_copyin_connectx_zero_count_refutation_2026-11-27.md`.
+
+2. **The decmpfs disclosure slot cannot be steered [O].** Three-arm pointer
+   groom (groom-ports 8 rounds; new `groom-ooldesc` 8 rounds at 24 holders,
+   then 6 rounds at 256 holders ≈ 10.6 MB of pointer-dense kmsg pages freed per
+   round, immediately before the produce=0 read). Sends verified after fixing
+   the LP64 OOL descriptor layout (`address(8) | flags(4) | size(4)` — the old
+   builder had size and flags swapped, so the pre-existing `groom-ool` never
+   sent successfully; `0x1000000f` = `MACH_SEND_INVALID_TYPE`). Zero
+   descriptor-signature landings in 14 pulled buffers; kernel residue lands
+   (physmap value ×8; one KC-range pointer; a 603-qword all-ones page; a
+   73-qword 0x40-stride sentinel table) but at moving offsets every round —
+   `UNSTABLE-DISCLOSURE` in all three arms, zero stable (offset,value) pairs.
+   Channel stays 100 % reliable; provenance control: none. `kread: NONE`,
+   `kwrite: NONE` unchanged.
+   Receipt: `results/g14_decmpfs_groom_ooldesc_2026-11-27.md`.
+
+3. **Tooling facts [O]:** the repo `JBApp` tree does not compile (live tree is
+   `~/sptm-resources/JBApp`; socksweep/cmsgsweep sources absent from both);
+   `lab/kc/leak_classify.py` misses kheap pointers at `0xfffffffc…–0xfffffffe…`
+   (its kernel floor is `0xfffffff000000000`; observed kheap pointers sit below);
+   the signed build/install/launch loop used this session is recorded in the
+   receipt.
+
+Standing after §805: `kread backend: NONE`, `kwrite backend: NONE`,
+`target proof: CLOSED`. The write-side static census is fully closed; the
+read-side channel is proven reliable but provenance-uncontrolled.
+
+
+## §806 — raw-socket families, PF_ROUTE parser probe started, three infra fixes [O] — 2026-11-27
+
+1. `kptrswipe` NEGATIVE (0 kernel hits: mach_port_kobject zeroed unprivileged,
+   dispatch_qaddr userspace); `mapmem` NEGATIVE (every IOConnectMapMemory64
+   type on every openable service = 0xe00002c2 gate); `rawsock` option census
+   NEGATIVE (0 canary violations / 384 probes; all SOCK_RAW variants EPERM —
+   **PF_ROUTE is the exception and opens from uid 501**).
+2. `rawsock msg` route-message parser probe: stage A (330 journaled writes,
+   type 0..0x20 × msglen ladder) completed twice with only documented errnos;
+   both runs then died at the stage boundary — the device crash reports name
+   `EXC_BREAKPOINT` in `RawSockSweep.buildRtm` (probe's own builder bug: an
+   invalid `2..<min(0,…)` range plus fixed-header overflow on short msglens).
+   Fixed in the installed ool-v3+ build (padded-then-truncated buffer, all
+   accesses bounds-checked). Stage B/C (rt_xaddrs sockaddr-shape fuzz) NOT yet
+   run — device re-launch is blocked on unlock + profile re-trust.
+   No `panic-*.ips` exists; the phone never rebooted. Receipt:
+   `results/rawsock_rawmsg_infra_2026-11-27.md`.
+3. Infra [O]: duplicate VTDraw bundle dirs made `ideviceinstaller` and
+   `devicectl launch` target different binaries (resolved: full
+   uninstall/reinstall cycle + 16 stale probe apps removed); a reused
+   `-derivedDataPath` linked a stale SSHServer.o (new subcommands worked while
+   pre-existing ones fell to default — every build is now clean + verified via
+   the `decmpfs ver` marker); `leak_classify.py` gained the
+   kheap-C/D/physmap-E/hi-F windows below the old floor
+   (test suite re-passed).
+
+Standing after §806: `kread backend: NONE`, `kwrite backend: NONE`.
+The one live open probe is the PF_ROUTE route-message parser (stages B/C).
+
+
+## §807 — route-parser deep stages F/G/H closed; APFS gate EPERM; read+write verified at userspace level [O] — 2026-11-28
+
+1. **APFS purgeable gate MEASURED [O]:** ioctl 0xc0184a4f (mark, all types
+   1..255) and 0xc0184a32 (purge) return EPERM unconditionally from uid 501 on
+   an app-owned APFS file (`apfspurge` probe). The verified class-byte OOB
+   write is unreachable from an app — lead closed with a measurement, not a
+   judgment.
+2. **Route-message parser deep stages F/G/H [O]:** 152 writes (tail sa_len=255
+   over-walks with response capture; unaligned/odd/zero sa_len walks;
+   NEWMADDR/IFINFO/IFANNOUNCE/IFA_LLADDR types) — 0 unusual errnos, 0 panics,
+   0 hangs. The captured responses are error echoes (our own bytes) or
+   route-owned data — **the rt_xaddrs over-read has no path to the user**; the
+   leak-vector theory closes both statically and empirically.
+3. **On-device primitive verification [O]:** `shading rd` bit-exact (read of
+   the app Mach-O header magic: far=0x100000cfeedfacf) on the self-calibrating
+   harness after fixing two drifted fp constants (0xad8→0xc40 draw path,
+   0x970→0xbe0 fm path, both self-reported fpoff=0); `fmw probe` shows real
+   controlled 4-byte writes landing (readback-verified). Both are
+   **userspace-only**. Infra: the read harness (`shading hrec/rd`, socksweep,
+   cmsgsweep) lives in the src_heap tree — the helper is now a merged build
+   (`heap-v8`) carrying read + all 2026-11-27/28 probes.
+
+Standing after §807: `kread backend: NONE` (kernel memory not surfaced by the
+fault-address channel), `kwrite backend: NONE`. Every app-reachable kernel
+parse surface tested to date is closed. Receipt:
+`results/rawsock_rawmsg_infra_2026-11-27.md` (§5).
+
+
+
+## §808 — cdevsw/fileops ioctl taint front opened [O] — 2026-11-28
+
+Per the verifier direction, the new bug-discovery front: the full
+ioctl-handler family swept by the lab's taint-tracked store audit
+(`lab/kc/ioctl_audit.py`, extended with IOCTL_FILEOPS_ONLY root restriction
+and per-candidate BFS path recording — both upstreamed).
+
+1. Full audit (1,207 roots = 38 fileops fo_ioctl + 1,160 cdevsw d_ioctl +
+   protosw): taint converged in 6 rounds; 773 stores; **130 index/both-tainted
+   across 73 functions**.
+2. `/dev` open sweep on MiPhone (`devsweep`, 79 names): **4/79 openable** —
+   null/zero (major 3), random/urandom (major 13); all others EPERM (ptmx
+   re-confirmed; /dev/crypto absent). The cdevsw device front is closed by
+   measurement.
+3. Fileops-only restriction: **42 index/both-tainted stores across 18
+   functions** = the app-reachable candidate list, with per-root BFS paths:
+   root 0xa437528 (15 stores), 0xa45d640 (14, delegating into the socket band
+   via 0x75f708), 0xa4492e4 (9, taint flowing through kalloc_type_impl's
+   zone-index store), 0xa4aeec8 (4). Artifacts:
+   `results/ioctl_taint_fileops_2026-11-28.json` (+ full-audit + candidate-list
+   JSONs). WKDM (0xa1f1068) re-appears in the full list — already adjudicated.
+4. Next: per-ioctl-command dispatch triage of the 42 (which SIOC*/FIO* cmd
+   reaches each store) + bounds-check review; `fmw`-style device oracle for
+   survivors.
+
+Standing after §808: `kwrite backend: NONE` — unchanged; the front is opened,
+not closed. Receipt: `results/cdevsw_taint_front_2026-11-28.md`.
+
+
+## §809 — fileops ioctl device oracle: 13,728 calls clean [O] — 2026-11-28
+
+`ksysfuzz start ioctl 559 50000 1` on the merged heap-v8 helper: the per-fd
+ioctl command-space sweep (real decoded SIOC*/FIO*/TIOC* words, weak+guard
+canary rungs, synthetic dir/size/group/num grid) across 11 socket families +
+/dev nodes. Self-exhausted at 13,728 calls: oob=0, weak_overrun=0,
+userfault=0, hits=0; errno EPERM=4174 (privileged-command denials), other=9298,
+EFAULT=16; device healthy after. This is the device oracle for the fileops
+family behind the 42 taint candidates — no kernel-side effect observed.
+Per-command static triage of the 42 (which cmd constant reaches each store)
+remains the open static step; root 0xa4492e4's 9 stores dropped as
+design-bounded (kalloc_type_impl bookkeeping). Receipt:
+`results/cdevsw_taint_front_2026-11-28.md` §6.
+
+Standing after §809: `kwrite backend: NONE`.
+
+
+## §810 — per-candidate guard triage: 20 dropped bounded, 7 unresolved [O] — 2026-11-28
+
+Host disassembly of 16-instruction guard context per store: 20 of the 27
+non-cluster candidates dropped as bounds-checked/self-bounded (explicit cmp
+guards, ring capacity checks, loop bounds, clz-self-bounded priority bitmaps,
+`and #0x18` 32-byte flag-bitmap masks). 7 remain unresolved needing upstream
+index provenance: 0xa2ab0ac (double-indexed global 0xad361f0), 0xa25a6d8
+(struct +0x58 bitmap), 0xa2779cc (huge bitmap at [x2+0x250]),
+0xa2701c8/1d4 + 0xa2702e8/348 (waitq-set bucket array, unproven bucket count),
+0xa2bebac (fixed global 0xade1578). 0 unbounded stores found. Receipt §7.
+
+Standing after §810: `kwrite backend: NONE`.
+
+
+## §811 — upstream provenance walks: all 7 resolved; 1 promoted, 6 dropped [O] — 2026-11-28
+
+| site | verdict |
+|---|---|
+| 0xa2ab0ac | DROP — freelist pop with checksum + 12-bit mask + clz size-class (xnu zalloc hardening) |
+| 0xa25a6d8 | **PROMOTED** — bit-clear at struct+0x58+index*8; index AND bit both from raw ioctl-data bytes; current-proc ownership check; needs owning-device identification |
+| 0xa2779cc | DROP — char-indexed bit-set, bounded for useful range; negative = DoS only |
+| 0xa2701c8/1d4 + 2e8/348 | DROP — signed-16 hash index into a plausible 32K-entry global bucket table |
+| 0xa2bebac | DROP — index from CAS'd kernel pointer bits (kernel-internal) |
+
+**After full triage: 41 dropped, 1 promoted (0xa25a6d8).** The promoted site is
+a controlled bit-clear behind a vnode-ioctl path (vn_ioctl→spec_ioctl→
+0x26b730→0x26b904→0xa25a6a0); the owning device/command needs the specfs
+dispatch-chain identification. The 13,728-call ioctl sweep already covered the
+command space without effects — the candidate may be privileged or
+state-gated. Standing: `kwrite backend: NONE`.
+
+
+## §812 — taint front FULLY CLOSED: all 42 candidates bounds-checked [O] — 2026-11-28
+
+The last promoted candidate (0xa25a6d8) resolved: the calling site is the
+kqueue EVFILT_PROC/EVFILT_SIGNAL kevent registration. The ident is filtered to
+{5,6} before the call, the bitmap index is deterministic (40 or 48 bytes past
+proc+0x58), and the fflags are kernel-set internal fields. Standard
+signal-registration bit-clear, fully bounded.
+
+**Final funnel: 130 → 42 → 9 (allocator bookkeeping) → 15 (bitmap masks) →
+5 (cmp/ring/loop guards) → 5 (clz/priority self-bounded) → 5 (upstream
+provenance) → 1 (EVFILT kevent) → 0 unbounded.**
+
+The cdevsw/fileops ioctl taint front is fully closed: every one of the 42
+candidates is bounds-checked or design-bounded. `kwrite backend: NONE` —
+the verdict stands. Receipt: `results/cdevsw_taint_front_2026-11-28.md` §9-§10.
+
+
+## §813 — mach-trap + syscall user-index scan: 17 stores, all bounded [O] — 2026-11-28
+
+`lab/kc/syscall_index_scan.py` ran for the first time — the argument-seeded
+store tracker over BOTH the BSD syscall table (2755 ptr fields, 1318 handlers)
+AND the mach trap table (822 ptr fields, 461 handlers). 1757 functions scanned;
+17 user-index stores; 8 UNVALIDATED. Full disassembly triage of all 8:
+mach-trap freelist pop (checksum + 12-bit mask + double-sided bounds —
+design-bounded); connectx SIMD expansion (count gate from the already-refuted
+connectx — design-bounded); PAC-authenticated array element zeroing (explicit
+capacity check). **0 unbounded stores.** The mach-trap surface is now swept.
+
+Receipt: `results/cdevsw_taint_front_2026-11-28.md` §11.
+Standing: `kwrite backend: NONE`.
+
+
+## §814 — mach_msg OOL descriptor fuzzer: 216 calls, 0 effects [O] — 2026-11-28
+
+New `oolmsg` probe on the merged helper. Tooling check verified (known-good
+OOL kr=0 after fixing the same size/flags swap in the descriptor builder).
+Single-descriptor hostile sweep: 216 calls across copy_type × deallocate ×
+size × address validity — **0 unexpected kernel effects**. Oversized OOL
+sizes rejected by kernel MIG validation (kr=0x400). Multi-descriptor builder
+has a Swift memory-binding exclusivity issue (tooling bug, not a kernel
+finding). Receipt: `results/cdevsw_taint_front_2026-11-28.md` §12.
+
+Standing: `kwrite backend: NONE`.
+
+
+## §815 — multi-descriptor OOL sweep clean: tooling fixed, 0 effects [O] — 2026-11-28
+
+Fixed the multi-descriptor OOL builder's Swift memory-binding exclusivity bug
+(rewrote to u8-only encoding). Re-ran: **all 7 multi-descriptor counts (2 to
+4096 descriptors) now succeed or return documented errors — 0 UNUSUAL
+entries.** The mach_msg OOL descriptor surface is FULLY SWEPT: 223 total
+calls (single 216 + multi 7), 0 panics, 0 kernel corruption, 0 unbounded
+writes. The kernel's OOL descriptor validation works correctly for all
+hostile shapes tested. Receipt: `results/cdevsw_taint_front_2026-11-28.md` §13.
+
+Standing: `kwrite backend: NONE`.
+
+
+## §816 — structural matching front opened: prototype assessed [D] — 2026-11-28
+
+Attempted structural function matching of com.apple.kernel against the
+xnu-12377.121.6 source tree. Prototype findings:
+- Binary assertion strings exist and are findable (VA 0x7057228)
+- Source tree has matching strings (locks_arm.c:408, etc.)
+- 438 source functions parsed from 5 key files; binary fingerprints extracted
+  for known anchors
+- The reference scan needs a proper implementation (adrp+ldr patterns,
+  full-function scan, cstring table)
+
+This is a multi-session project. The methodology is sound but the
+implementation needs engineering. The 87 unattributed delta rows remain
+blocked until the matching infrastructure is built.
+
+Receipt: `results/cdevsw_taint_front_2026-11-28.md` §14.
+Standing: `kwrite backend: NONE`.
+
+
+## §817 — structural matching pipeline completed and validated [O] — 2026-11-28
+
+The structural matching front is built end to end and passes validation:
+- Phase 1-2 cached (16868 cstrings; 5778 of 20878 binary functions carry
+  string refs). Phase 3 rewritten as a linear parser (was O(n²) and timed
+  out) — full run under 2 s; 2015 source functions extracted.
+- Blocking finding: panic/assert macros concatenate ` @%s:%d` onto literals,
+  so source strings are binary-string prefixes; suffix normalization
+  (`match_key`) moves matches 4430 -> 7003.
+- Validation 8/8 known pairs at score 1.0 (knote_post, knote_lock_ctx_find,
+  kalloc_type_create_zone_for_size, bpf_release_d, igi_free,
+  rtrequest_common_locked, mac_policy_register,
+  sched_edge_pset_cumulative_count_incr). Cross-tool: B156 delta votes land
+  on the same functions structmatch2 matched independently.
+- B156 delta localization: 26/63 added cstrings referenced in B156
+  __TEXT_EXEC, 25/63 neighborhood-voted into A446 functions (bpf d_from/d_to
+  -> bpf.c; dtlecnt assertions -> igi_free/igi_remref; ifnet_detach failed
+  -> ipsec_nexus_ifattach; rt_setgate/sdl_alen -> route.c cluster).
+- Taint-candidate corrections: 0xa262e00 CONFIRMED
+  sched_edge_pset_cumulative_count_incr (own panic string); 0xa25a6d8 and
+  0xa4492e4 proximity-attribute to processor.c / vfs_fsevents.c
+  neighborhoods, contradicting the earlier kevent / kalloc_type labels —
+  flagged for re-verification against the audit JSON paths.
+
+Receipt: `results/structmatch_attribution_2026-11-28.md`.
+Standing: `kwrite backend: NONE`.
+
+
+## §818 — taint-label re-verification + sysctl write-path census [O] — 2026-11-28
+
+1. **Taint-candidate re-verification against the audit JSON paths.** The
+   recorded dispatch chains resolve through the structural matcher:
+   - 0xa25a6d8 (fn 0xa25a6a0, no strings): path root 0xa437528
+     (vfs_vnops.c area) -> 0xa24a02c -> ml_set_interrupts_enabled_with_debug
+     (machine_routines_common.c:1007) -> sched_ipi_perform
+     (sched_prim.c:3699) -> processor.c-neighborhood function. The old
+     "EVFILT kevent registration" label is REFUTED; the store is
+     scheduler/processor bookkeeping reached from a VFS ioctl root.
+   - 0xa4492e4 (a fileops ioctl ROOT, fsevents.c neighbors): callees
+     resolve to kalloc_large (kalloc.c:1989) -> zone_meta_alloc_count_add
+     (zalloc.c:512) / zba_scan_bitmap_inline (zalloc.c:1597). The old
+     "kalloc_type_impl" label is corrected to zalloc zone-bitmap
+     allocation bookkeeping — structurally bounded by the zone bitmap.
+   - 0xa262e00 confirmed (own strings) sched_edge_pset_cumulative_count_incr,
+     reached from the bpf_release_d root via the same scheduler path.
+   The taint-funnel conclusion (0 unbounded) stands with corrected labels.
+2. **Sysctl write-path census (new surface, device).** heap-v9 helper
+   (SysctlW builtin) built, installed, verified (`decmpfs ver` = "build
+   heap-v9 sysctlw", imgbase readback). 3016 source-extracted node names
+   probed from uid 501: 99 readable (all static hw.*/kern.* reporting),
+   0 writable — 97 same-value write-back attempts all returned EPERM,
+   2 danger-skipped (kern.boottime,
+   security.mac.amfi.developer_mode_status). Hostile-write sweep stage
+   recorded moot (no writable probes). The sysctl write path is closed
+   from uid 501.
+   Tooling: journal truncation bug (createFile-per-call) fixed after the
+   first run left 36 bytes; xcodegen regeneration required for new files.
+
+Receipts: `results/structmatch_attribution_2026-11-28.md` (labels),
+`results/sysctl_write_census_2026-11-28.md` (device census + journal).
+Standing: `kwrite backend: NONE`.
+
+
+## §819 — AVE/AVD 112689 fix window localized; AGX/CLCD dispatch deltas [O] — 2026-12-01
+
+Three new leads adjudicated statically over the captured kernelcaches; no device
+memory touched, no flash/restore/reboot.
+
+1. **CVE-2026-65349 — rejected.** Apple says OOB *read*; the repo calls it an OOB
+   *write* in `vfs_attr_pack_internal`. The real 26.6.1 fix is the
+   `exclaves_inspection.c : i < scid_list_count` bounds trap (string
+   `scid_list_count` present only in `23G83`), which is boot-initialized through
+   `com.apple.sharedmem.stackshotserver` — no userspace trigger. The repo's PoC
+   also needs `/var/root` write plus a prior kernel-write primitive (64788). Not
+   the bug it names, not app-runnable.
+
+2. **CVE-2026-112689 — fix window measured to 27.2.** The HEVC long-term-reference
+   bound strings (`num_long_term_ref_pics_sps`, `num_long_term_pics`,
+   `sps_max_sub_layers_minus1`) are absent in `23E254`/`23F77`/`23G71`/`23G83`/
+   `24A446` and present only in `24B156` (27.2). The added asserts are HEVC SPS/RPS
+   long-term-ref bounds in `com.apple.driver.AppleAVE2`; the same field names also
+   appear as an `__os_log` site in the **decoder** `com.apple.driver.AppleAVD`
+   (hence no direct string xref). Reachability split: the AVE2 user client is
+   **not** app-openable (`0xe00002e2`/`0xe00002bd`), but AppleAVD is reachable via
+   `VTDecompressionSession` decode (proven by `vtprobe`). Nearest-fix semdiff on
+   AVD (`24A446`->`24B156`): `+0x8` text, one function `272 -> 294` adds a
+   modulo-7 bounded table index.
+
+3. **AGXAcceleratorG17P — new app-openable bound delta.** `com.apple.AGXG17P` is
+   on the 23E254 openable list. Function `0xfffffff0082aa038` grows `926 -> 978
+   (+52)` with an inserted `cmp w25,#3; b.hs` plus a `umull/tst/b.ne/adds/b.hs`
+   overflow-checked index — present in `23F77`/`23G71`/`23G83`, i.e. introduced in
+   **26.5**, absent on the 26.4.1 target. Reachability unproven: no `bl`/`b`
+   caller, no `adrp+add`, no 8-aligned pointer slot to the address.
+
+4. **AppleCLCD2 / IOMobileGraphicsFamily — benign.** CLCD deltas are `ldr dN`
+   relocations plus one 0xc function; IOMobileGraphicsFamily `-DCP` gains an
+   initialisation function (521 -> 567) that reads two length-7/4 properties. Zero
+   new `brk` traps in either.
+
+Tooling: `lab/kc/ave_lt_site.py` written (locates an assert-string VA; its direct
+`adrp+add` search is incomplete for `__os_log`-referenced strings). `kext_semdiff`
+runs on plain Mach-O kernelcaches without decompression.
+
+Receipt: `results/ave_avd_disp_deltas_2026-12-01.md`.
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §824 — CMSG padding disclosure observed on 23E254 [O] — 2026-12-01
+
+The corrected, non-destructive probe was built and installed with
+`SPBY_UDID=<DEVICE_UDID_16E> /path/to/sptm-resources/lab/install_spby.sh`.
+The device identity was rechecked as `iPhone17,5`, iOS `26.4.1`, build
+`23E254`. No flash, restore, reboot, or update occurred.
+
+The helper command `cmsgpadding` sent 64 valid one-byte loopback UDP datagrams
+for each of `IP_RECVTOS` and `IP_RECVTTL`. The receiver's 256-byte control
+buffer was prefilled with `0xff`. The probe submitted no malformed
+`cmsg_len`, out-of-range index, hostile length, or destructive trigger.
+
+Observed first run:
+
+- `IP_RECVTOS`: `64/64` received; `34` messages had non-zero padding.
+- `IP_RECVTTL`: `64/64` received; `25` messages had non-zero padding.
+- First finding for each option: `bytes=000001` at `paddingOffset=15`.
+
+Observed repeat:
+
+- `IP_RECVTOS`: `64/64` received; `13` messages had non-zero padding.
+- `IP_RECVTTL`: `64/64` received; `14` messages had non-zero padding.
+- First finding for each option: `bytes=000001` at `paddingOffset=15`.
+
+This is target-build evidence of bounded kernel-memory disclosure through the
+`CVE-2026-43654` / `rdar://171110501` trigger shape. It is not an
+address-selectable read primitive, so the standing `kread` and `kwrite`
+backends remain `NONE`. Receipt:
+`results/cmsgpadding_23E254_2026-12-01.md`; raw transcript:
+`results/cmsgpadding_23E254_2026-12-01.txt`.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §824 — M2Scaler selector-10 bound is fixed-destination state [O] — 2026-12-01
+
+Host-only review of the same-model `23E254` kernelcache mapped
+`0xfffffff008db04f8` to selector 10 in the legacy 12-entry M2Scaler table.
+The selector declares an input size of `0x18`. The old handler reads
+`w8 = [x1]` and writes it to `[x0+0x158]`; it copies the remaining 16 bytes to
+`[x0+0x160]`. No user-controlled address, index, or copy length reaches these
+stores. `23F77` adds `cmp w8,#4` and returns `0xe00002c2` for an invalid value.
+
+This is a fixed-object state write, not an arbitrary kernel-write primitive.
+No device input was sent because the static access classification closes this
+candidate without a destructive or exploit-triggering test.
+
+Receipt: `root16e/findings/m2scaler_selector10_bound_recheck.md`.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §820 — HEVC long-term-SPS path pinned on target (guard-only, non-destructive) [O] — 2026-12-01
+
+Task 2 from the prior decision. No flash, no restore, no reboot; no out-of-range
+value submitted.
+
+- Tool: `lab/hevc_ltr_patch.py` sets `long_term_ref_pics_present_flag=1` with an
+  in-range `num_long_term_ref_pics_sps` while preserving every following SPS field.
+  The flag bit is located **empirically** through ffmpeg's `trace_headers`
+  bitstream filter (bit-flip oracle): the hand-rolled `profile_tier_level` reader
+  drifted 18 bits and put the flag at RBSP bit 189; the oracle puts it at **171**.
+  The tool re-verifies its own output through the same oracle.
+- Baseline: `avread hevc_test.mp4` (ffmpeg/libx265, Main, 64x64, 5 frames) decodes
+  fully on 23E254 (`frames=5 status=2`), confirming HEVC decode is live.
+- Patched: `avread hevc_ltr.mp4` (SPS now flag=1, num_long_term_ref_pics_sps=1)
+  yields `frames=1 status=3` with `AVFoundationErrorDomain -11821 "Cannot Decode"`
+  / `NSOSStatusErrorDomain -12137`. The IDR decodes to a real 64x64 BGRA buffer
+  (`f0 ... c41ed2c761058dc4`, identical to baseline frame 0) before the failure.
+- Attribution of the failure: slice headers were deliberately not patched, so with
+  the flag set the decoder misreads `num_long_term_sps`/`num_long_term_pics` and
+  the frame RPS fails. The host software decoder reports the identical failure
+  (`Could not find ref with POC 2`), so the fault is the unpatched slice, not the
+  device. The 27.2 SPS-side bound is evaluated before the slice RPS, so the SPS
+  carrying the long-term fields **was parsed by AppleAVD on the target**.
+
+Establishes: the HEVC long-term-SPS parser that 27.2 hardens is present and
+reachable on 23E254 via AVFoundation/VT decode. Does not establish: any kernel
+memory effect — `num_long_term_ref_pics_sps=1` is in range by construction; the
+out-of-range (17+) value is the destructive step and is unsubmitted.
+
+Receipt: `results/hevc_guard_only_2026-12-01.md`.
+
+Task 1 (AGXAcceleratorG17P reachability of `0xfffffff0082aa038`) is still
+scanning: both the capstone reference pass over `uc_paths.kext_regions` and a
+fast integer branch-immediate pass over every executable sub-image region.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §821 — dedicated root campaign branch + workspace opened [O] — 2026-12-01
+
+The root effort now has its own home so it stops sharing a log with general
+reverse engineering.
+
+- **Branch**: `ios-26.4.1-t8140-root-16e`, created from `main` at `33ebabe3`
+  with the dirty working tree carried over (755 changed/untracked entries).
+- **Workspace**: `root16e/` — new module with its L2 map (`root16e/CLAUDE.md`),
+  a charter (`root16e/README.md`: target table, hard rules, standing verdict,
+  destructive-trigger gate), and a lead tracker (`root16e/leads.md`, six leads
+  with fix build, reachability, status, next action).
+
+Tooling correction recorded here because it invalidated two earlier scans: the
+region helper is `lab/kext_callers.py` (import `from kext_callers import
+kext_regions` after putting **both** `lab/` and `lab/kc/` on `sys.path`), and it
+returns `(fo_start, fo_end, va_start, kext, section)` — element [1] is a
+file-offset **end**, not a size. Two scans of the AGX target had been reading
+20 MB past each region start with wrong VAs; both were killed. The purpose-built
+`lab/kext_callers.py <kernel> <va> [--refs]` replaces them.
+
+Two subagents launched in parallel on non-overlapping leads: (A) localize the
+AppleAVD `112689` OOB access (array, stride, index source, read/write, target
+VA); (B) sweep every app-openable kext for security-shaped deltas that are
+missing on `23E254`. Receipts will land in `results/`.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §822 — AGX `0xfffffff0082aa038` reachability resolved: virtual dispatch only [O] — 2026-12-01
+
+Task 1. Corrected tooling first: the earlier "no reference" result came from a
+scanner that read `kext_regions` element [1] (a file-offset *end*) as a size.
+With the correct `lab/kext_callers.py`:
+
+- Direct `b`/`bl` callers of `0xfffffff0082aa038`: **0**.
+- `--refs` (chained-fixup decode) finds **one** pointer: `com.apple.AGXG17P
+  __const` at `0xfffffff007d50fb8`, `hi32 0x8011ffe3` → authenticated (PAC)
+  rebase, target = base + `0x12a6038`.
+- Walking outward gives a contiguous **47-entry vtable** at
+  `0xfffffff007d50f30 .. 0xfffffff007d510a0`; the target is **index 17**.
+- The vtable's address is installed at `0xfffffff00830f170` by the idiom
+  `adrp+add+add #0x10; movk #0xcda1; pacda; str [x0]`, inside the constructor
+  `0xfffffff00830f130`, which allocates a 0x200-byte object from an AGXG17P
+  `__kalloc_type` zone (`0xfffffff007d5a890`).
+
+So the guarded function is a **virtual method** of that object's class. Direct
+reachability is definitively zero; app reachability is **not established** (the
+constructor's name operands point into a zerofill section, so class identity is
+not recoverable as a literal).
+
+Consequence for ranking: the AGX lead is weakened to a deep virtual-dispatch
+path of unknown app reachability on a `kalloc_type` object. Lead 1 (HEVC/AVD
+long-term SPS) stays primary: app-reachable, parser path proven on device.
+
+Write-up: `root16e/findings/agx_002aa038_reachability.md`. Tracker updated in
+`root16e/leads.md`.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §823 — 112689 and app-openable sweep adjudicated; no primitive [O] — 2026-12-01
+
+Static-only follow-up over the captured same-model `iPhone17,5` kernelcaches.
+The target remains `23E254`; no flash, restore, reboot, or device memory access
+occurred.
+
+1. **CVE-2026-112689 is deprioritized.** The target-side AppleAVD pool access
+   already uses a modulo-9 index, a poison fallback, a capacity check, and a
+   64-byte length clamp. The 27.2 additions are HEVC encoder-side SPS/RPS
+   bounds in `AppleAVE2`; its user client is not app-openable. The guard-only
+   decode probe proves parser reachability only. No out-of-range value was
+   submitted.
+2. **The app-openable delta sweep is complete.** Twenty-two kexts were compared
+   across `23E254`, `23F77`, `23G71`, `23G83`, `24A446`, and `24B156`.
+   After removing relocation churn, loop counters, PAC epilogues, arithmetic
+   selects, and the 27.0.1 recompile wave, seven kexts retain a security-shaped
+   bound or overflow delta. The top three are `AppleM2ScalerCSCDriver`,
+   `AppleJPEGDriver`, and `com.apple.AGXG17P`; none has yielded a kernel read or
+   write primitive.
+3. **Host tooling was hardened.** `kext_semdiff.py` now supports bounded,
+   read-only targeted comparisons. `kext_callers.py` now performs
+   section-aware pointer-reference scans without executable-stub false
+   positives. The combined semantic-diff and caller tests pass (`4 tests`).
+
+Receipts: `results/avd_112689_oob_localization_2026-12-01.md`,
+`results/app_openable_bound_delta_sweep_2026-12-01.md`, and
+`root16e/findings/agx_002aa038_reachability.md`.
+
+Standing: `kread backend: NONE`, `kwrite backend: NONE`.
+
+
+## §826 — AppleM2Scaler selector 11 bounded kernel read recorded [O] — 2026-12-01
+
+The pinned target kernelcache hash was rechecked:
+
+```text
+d9af6bcbbd3e00675f36899b7d92ebf87561bc32ebb38c1522279caa99a730a8
+```
+
+Read-only live checks returned:
+
+```text
+Darwin Kernel Version 25.4.0: ... RELEASE_ARM64_T8140 iPhone17,5
+uid=501(mobile) euid=501(mobile) gid=501(mobile)
+```
+
+An earlier target receipt for `AppleM2ScalerCSCDriver` selector 11 returned
+`kr=0` and `648` bytes for the exact `0x288` output shape. The static source
+trace at `0xfffffff008db0560` loads the provider's first populated slot,
+adds `0xb0`, and calls `memcpy` for `0x288` bytes. The source slot and offset
+are fixed by provider state. No caller-supplied kernel address reaches the copy.
+
+The current restored helper does not expose the `scalerleak` command. Its
+`scalerfuzz` selector-11 control uses the old `0x298` output size and returns
+`0xe00002c2`; no reinstall was performed. The earlier exact-shape receipt is
+therefore retained as the target evidence, while the current session adds only
+identity and hash confirmation.
+
+This is a **bounded kernel-data read**, not an address-selectable `kread64`.
+The campaign gates remain:
+
+```text
+kread backend: NONE
+kwrite backend: NONE
+```
+
+Receipt: `root16e/findings/m2scaler_selector11_bounded_read.md`;
+underlying analysis: `reports/scaler_cve_2026_43655_status.md`.
+
+
+## §827 — iOS 27.0.x-era kernel CVE sweep vs 23E254 [O/I] — 2026-12-03
+
+Public sources captured: iOS 26.5 (`results/adv/ios265.txt`), iOS 27
+(`results/adv/ios27.txt`, extracted from `results/adv/ios27.html`), iOS 26.6.1
+(`results/adv/ios2661.txt`), iOS 27.2
+(`reports/apple_ios_27.2_security_content.snapshot.txt`). iOS 27.0.1 (24A446)
+carries **no published CVE entries**; the "27.0.x" kernel bugs are the iOS 27
+advisory bucket.
+
+Build ordering fixes every verdict: `23E254 (26.4.1) < 23F77 (26.5) < 23G71
+(26.6) < 23G83 (26.6.1) < 24A446 (27.0.1) < 24B156 (27.2.1)`. Every kernel
+CVE fixed at 23F77 or later is **present — unfixed** on the target.
+
+Bounded on-device receipts this session (uid 501, channel
+`lab/spby_remote.py --host 127.0.0.1 run …`):
+
+```text
+cmsgpadding  → 35 non-zero CMSG padding bytes (CVE-2026-43654 reproduced, bounded)
+tryroot/uid0 → still uid 501 (no userspace/Mach root shortcut)
+dupertest    → IOHID-112515 fast-path inert; CoreMedia-112688 fault is userspace
+krwprep leak → decmpfs no matching vectors; kread gate CLOSED
+```
+
+Static localization: 23E254→23F77 core-kernel delta
+(`results/kernel_func_align_23E254_23F77.txt`, 233 aligned pairs) cannot pin
+CVE-2026-28972 to a function (stripped `nsyms=0`). Strongest shape matches:
+`udp_proto_process_lpw_packet` / `udp6_…` (16→74 insns, bound_gain 20) on the
+wake-pkt entitlement path, and the 0xa7a/0xa7b range-check cluster. Neither is
+an app-reachable attribution.
+
+The IOSurfaceAccelerator leak CVE-2026-64760 corresponds to the existing
+AppleM2Scaler selector-11 bounded read (still fixed-source, not
+address-selectable).
+
+Campaign gates unchanged:
+
+```text
+kread backend: NONE
+kwrite backend: NONE
+```
+
+Report: `results/ios27_0x_kernel_cve_23e254_2026-12-03.md`.
+
+
+---
+
+## §828 — M2Scaler sel-10 trip-count reopen device-falsified; sandbox escape confirmed; AMFI missing-bound reachability open [O/I] — 2026-12-03
+
+Worked the assistant's own lane on the connected iPhone 16e `iPhone17,5`,
+iOS 26.4.1 `23E254`, uid 501 (`lab/spby_remote.py --host 127.0.0.1 run …`).
+
+**1. M2Scaler selector-10 trip-count reopen — CLOSED for the submit path [O].**
+The `schedulingPriority` word that selector 10 stores unvalidated to
+`receiver+0x158` is tolerated at every value on the selector-1 surface-copy
+path:
+
+```text
+scalermode 4          -> sel10 kr=0 sel1 kr=0 final src-bytes=16384/16384
+scalermode 0x100      -> sel10 kr=0 sel1 kr=0 final src-bytes=16384/16384
+scalermode 0x7fffffff -> sel10 kr=0 sel1 kr=0 final src-bytes=16384/16384
+scalermode 0x100 fmt=0x42475241 sw=64 sh=64 dw=32 dh=32 -> src-bytes=4096/16384
+scalermode 0x100 fmt=0x34323066 sw=64 sh=64 dw=32 dh=32 -> src-bytes=1024/16384
+```
+
+A trip count of `0x7fffffff` would fault on the first page crossing; a bounded
+array index would fault once it left the client. Neither happened, even with the
+hardware scaler engaged. The op builder `0x8de2824` copies the field to
+`op+0xc94`, where `0x8de2b4c` packs it with `op+0xc8c` into a trace/emit
+argument — not a load index or copy length. The 26.5 `[0,4)` clamp guards some
+non-submit consumer this path does not reach. Detail:
+`findings/m2scaler_selector10_device_falsification_2026-12-03.md`.
+
+**2. M2Scaler selector-11 is fixed-source [I].** Handler `0x8db0560` checks
+`*outCnt == 0x288`, calls `0x8ddd3e0(receiver->0xf8, 8)` and `memcpy`s 0x288
+bytes of the returned kernel object to the app buffer. No user index; the
+device image carries no pointer-shaped words. Bounded kernel-object disclosure,
+not address-selectable.
+
+**3. Sandbox escape confirmed [O] (subagent lane).** CoreMedia bytestream XPC
+(`CVE-2026-112706`): `fdleak <abs-path>` reads/enumerates out-of-container files
+that the app's own `open()` cannot. Receipt: `Media/iTunes_Control/iTunes/
+MediaLibrary.sqlitedb` 4096 B, full `sha256`; directory form listed 12 entries.
+Not kernel R/W. Detail: `results/sandbox_escape_16e_2026-12-03.md`.
+
+**4. AMFI missing-bound candidate reachability open [I] (subagent lane).**
+27.0.1 adds `4 <= w20 <= 0x18` to a cert/hash helper `0x8ed40e8` that `23E254`
+lacks; the helper is reached only via a PAC vtable/trampoline `0x8ed4294`. The
+owning table at `0xfffffff007f3b490+` is **not** referenced by any plain chained
+pointer in the image (confirmed this session), so static reachability stays
+unresolved. Signing domain, not kernel R/W. Detail:
+`findings/coretrust_amfi_signing_delta_23E254_2026-12-03.md` §2.2.
+
+## 2026-12-09 — SpringBoard injection gate map; signing delta empty
+
+**No injection path from uid 501 today [O].** Gate map:
+`results/springboard_injection_2026-12-09.md`. `task_for_pid` denied,
+`posix_spawn` EPERM (16e journal 16:25), root denied, kread/kwrite: NONE.
+
+**Signing kext delta 24A446 → 24B156 is empty [O].** `kext_delta_scan` on
+`com.apple.driver.AppleMobileFileIntegrity` (917 fns both) and
+`com.apple.kext.CoreTrust` (139 both): 1 changed function each, **0 added
+unsigned bounds**. The single AMFI change (`0x8ed945c` → `0x923bcac`, 35→60
+insns) adds three null checks only. 27.2 did not harden the kernel signing
+path with a bound, so a 24A446 signing defect would be one 27.2 did not fix,
+or one in userland `amfid` / `libmis` / `CoreTrust.framework`.
+
+**Device note [O].** The 16e panicked twice, 16:31:35 and 16:34:16, both the
+known CLCD2 `map_memory_dart` assertion (`@DCPUtils.cpp:57`,
+`genIOVMSegments 0xe00002e8`); boot session `C9D3A811` → `AD90693E`. The
+selector-27 map path is on the sweep's skip list.
+
+## 2026-12-09 — AppleKeyStore 169-selector table recovered; census hole found
+
+**Static table [O].** `AppleKeyStoreUserClient::externalMethod` at
+`0xfffffff00916c778` is a switch, not an `IOExternalMethodDispatch` array. Jump
+table `0xfffffff009174d30` (169 × s32, base = the `adr x17, .` at
+`0xfffffff00916c868`); selector 0 has a special path at `0xfffffff00916c978`;
+selectors ≥170 and 20 dead selectors both return `0xe00002c2` from the stub
+`0xfffffff00917287c`. 126 distinct case blocks.
+
+**Measured agreement is exact [O].** Sweep 16e `fuzzcov_AppleKeyStore.txt`: 170
+in-range selectors, 23 always-`BadArgument` (20 dead + {2, 15, 112}),
+`accepted` = 147 — the static table predicts all three numbers. Selector 168 →
+stub, 169 → live, 170 → out of range, all as measured.
+
+**Entitlement map [O].** 20 `com.apple.keystore.*` gate strings resolved to
+selectors (`keybag.load` 6, `obliterate-d-key` 19, `devicebackup` 24,
+`config.set` 30, `auth-token` 38/39, `fdr-access` 41, `device.remote-session`
+44-52/56/64/109/116, `stash.persist` 53, `absinthe` 80/81, `aux.auth` 83,
+`opts` 86, `fairplay` 104, `device` 128, `bak` 135, `memento` 138/139, `info`
+142, `dsme_access` 150, `icsc_srp` 159, `enable_cache_flow` 160). Style A
+(entitlement before argument decode) → `0xe00002c1`; style B (19/24/30) →
+`0xe00002e2`.
+
+**Census hole [O].** `kctriage.py` finds **0** tables for
+`com.apple.driver.AppleSEPKeyStore` because the table is inline in `__text`.
+New tool `lab/kc/kcinline_tables.py` scans the `adr xD, .` + `add` + `br`
+idiom: **527 inline jump tables in 83 kexts, 17 783 slots** — candidates only;
+the two 322-entry switches in `IOMobileGraphicsFamily` are a status→string
+lookup, not a selector table.
+
+**Display-stack discrepancy [O].** `0xfffffff009ac9bf4` (the CLCD2 panic
+handler per the subagent) is selector **13** of the 15-entry 2022 table at
+`0xfffffff0080332d0`, not any 59-entry table's 27. `AppleCLCD2` lives in
+`AppleMobileDispH14P-DCP`, which has no data table and no inline switch over 27
+entries; no table ≥99 entries exists in the display stack. The sweep's
+"t0 responders 59..98" is therefore unexplained by the tables found.
+
+**Success selectors read [O].** The five selectors that returned `0x0` to the
+unentitled client are 0, 1, 7, 16, 40. 16 is a flag test that jumps straight to
+`mov w24,#0`; 0 is a peer-object virtual call (`blraa` slot `+0x2c0`); 7 and 40
+are argument-gated wrappers around `0xfffffff00916bca8(this, sel, w2, &out)`; 1
+is a three-call path into `0xfffffff00916bc08`. None reaches a keybag, key or
+config operation.
+
+Detail: `results/app_surface_16e_2026-12-09/aks_userclient_selector_table_24A446.md`.
+
+Open: `tryroot 37`, CoreDevice `-u 0` spawn, userland signing diff, reject-all
+trio 2/15/112.
+
+## 2026-12-09 — 527 inline switches classified: not externalMethod; item closed
+
+**Verdict [O].** The inline-switch census is dominated by internal switches and
+leaf accessors, **not** hidden `externalMethod` overrides. Receipt:
+`results/inline_switch_census_closure_2026-12-09.md`.
+
+**Stage-1 heuristic unsound [O].** "Move `w1` into the switch index" flagged AGX
+`fn 0x845d304` (66 sel) — but its 66 cases fold onto 15 leaf blocks that are
+`ldr w8,[x0,#0x458..0x48c]; ret`, i.e. a **field getter** whose `w1` is an enum
+(`strb wzr,[x2]` zeros an out-param; no args pointer, no work). The IOMobileGFX
+`n=322` and M2Scaler `n=66/70` stage-1 rows are the same trap.
+
+**Stage-2 framing split [O].** 527 tables → 377 distinct switch functions:
+**306 framed** (`pacibsp`) / **71 leaf** (`bti c`). Genuine app-openable inline
+dispatchers are exactly: `AppleSEPKeyStore` `0x95c44dc` (169, = the AKS
+`externalMethod`: `mov x25,x1`, `mov x19,x2`, `subs w28,w1,#1`, bound
+`cmp w28,#0xa8`), `AppleM2ScalerCSCDriver` `0x90db040` (122) + helpers,
+`AppleH16ANEInterface` (196/48/15), `IOHIDFamily` (45/34), `AppleM68Buttons`
+(28/23), `apfs` (30, not app-openable), `AppleH16CameraInterface` (37/22,
+entitlement-gated). None exposes a new app-reachable args-derived index/length/
+output beyond rows 19/20 and the ANE row.
+
+**One new shape, unreferenced [O].** AGX `fn 0x849cb34` indexes
+`this + 0x210 + w1*0x240 + 0x5e0` with only a null check (no bound on `w1`), then
+switches on a callee's return. It has **0** chained-fixup / `adrp` / `bl`
+references (low-32 pattern `0x01498b34` = 0 occurrences image-wide) → same
+unreferenced-body class as AGXG14P §330/§331. Not a lead.
+
+Original open phrase updated: the "classification of the 527 inline switches"
+item is retired by this entry. Gates hold.
+
+Campaign gates unchanged:
+
+```text
+kread backend: NONE
+kwrite backend: NONE
+```
+
+
+---
+
+## 2026-12-09 — kalloc_type zone map (`KT_DATA_ONLY` co-tenants) built + source-verified
+
+New artifact: `results/kalloc_type_zone_map_24A446_2026-12-09.md`. Raw fileset
+`lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5`,
+base `0xfffffff007004000`.
+
+**Recovered the view table.** The summary's base `0x8326e18` *is* a valid
+`kalloc_type_view` array in the raw file; the earlier "does not validate" was a
+false negative — the entries' signature pointers resolve into `__PRELINK_TEXT`
+(a string table that is not named `__cstring`), so a `__cstring`-only check
+rejected them. Confirmed by the layout anchor `sizeof(struct kalloc_type_view)`
+= 0x40 (`struct zone_view` = 4 ptr = 0x20, + `kt_signature`/`kt_flags`/
+`kt_size`/2 zone ptrs) and by six independently-known IOSurface sizes parsing
+back exactly.
+
+**Census [O].** Image-wide scan: **11 298** view entries, **5 359** signatures,
+**170** `KT_DATA_ONLY` signatures over **108** sizes; **192** data-only entries
+owned by app-reachable kexts.
+
+**Zone policy source-verified [O].** Two classes, treated separately.
+*Pointer-bearing* types get a signature zone **but the budget wraps**:
+`kalloc_type_create_zones_fixed` assigns `kt_zones_for_size[j % n_zones_sig]`
+after a per-boot `kmem_shuffle`, so ~10–13 signatures share a zone (already
+established in `root16e/findings/wave1_zone_reclaim_2026-12-04.md`). *Data-only*
+types are **not** signature-isolated at all: the runtime selector
+`kalloc_type_get_heap()` (`kalloc.c:2301`) routes every `KT_DATA_ONLY` view to
+`GET_KEXT_KHEAP_DATA()` (`kalloc.h:208`) — the **same heap `kalloc_data` uses**
+(`kalloc.c:2586`), with the source comment giving the reason ("arrays of data
+types (uint8_t etc.) and use krealloc_data / kfree_data"). Startup agrees
+(`kalloc_type_handle_data_view_fixed`, `kalloc.c:861`). **Consequence:** a
+data-only typed object and a plain `kalloc_data(size)` of the same size share the
+per-size zone, so a data-only UAF victim is reclaimable by a **generic data
+spray**. This **reverses `wave1_zone_reclaim` §3a for the data-only class** —
+§3a's "generic sprays BLOCKED for every typed victim" holds only for its
+pointer-bearing victims. Correction is now in the report (§3a/§3b).
+
+**Exploit limit stated honestly [H].** The reclaim half is now cheap (generic
+`kalloc_data` spray, §3b) but bounded: a data-only victim holds no pointers, so
+the attacker only chooses its *data*. It becomes a primitive only if (1) a
+**typed** object still points at a freed data-only object and dereferences a
+field through it, or (2) an OOB write lands in the data heap. Neither is
+confirmed on `24A446`. Cross-checked against the live candidates: AKS
+CVE-2026-84593 (generic `kalloc.512`, PAC-guarded), IOSurface notify UAF
+(victim pointer-bearing → no data-only reclaim), HID caps OOB **read** (row 20,
+descriptor is provider-origin / hardware-gated), ANE `processInputBufferMappingInfo`
+write (container = variable-size view `site.ANECoalesceInfo`, pool-relative,
+cleanup walk panics). None yields a data-only reclaim.
+
+**New measured detail [O].** The ANE overflow container allocator `0x8c24490`
+is `kalloc_type_impl(view=0xfffffff0080011a0=site.ANECoalesceInfo,
+size=count*0xc00)` through the PAC stub `0x8d657d0` → pointer table
+`0xfffffff008009720` — i.e. a **variable-size** `__kalloc_var` view, consistent
+with row 62's stride `0xc00`.
+
+Next concrete audit named: condition (1) on the objects a typed container
+points to — `site.sCSneCmd*` (ANE, app-supplied content),
+`site.sIOGPUUserEvents` (`0x80`, IOGPU), `site.toneMapLUT_t` (`0x2010`,
+M2Scaler).
+
+Campaign gates unchanged:
+
+```text
+kread backend: NONE
+kwrite backend: NONE
+```
+
+
+### 2026-12-09 — condition-1 audit (free-without-invalidate) [O]
+
+Ran the follow-up on the wave-1 zone map. Result is a **partial negative** for the
+data-only reclaim avenue.
+
+**Free-side routing confirmed on target.** `kfree_type_impl` at `0xabe8414`:
+`ldp w10,w9,[x0,#0x28]` then `tst w10,#8` (`KT_DATA_ONLY`) → `csel x0,x8,x12` to
+the data heap `0x7e83030`. This is the free-side twin of `kalloc_type_get_heap()`
+(§3b): a data-only object is released to the same heap a plain `kfree_data` uses.
+Reclaim pairing is now measured in the binary, not only in source.
+
+**Free discipline.** The one data-only free site (`site.sIOGPUUserEvents`,
+`0xa055ec4`) loads the container field `[x19,#0x58]`, **zeroes it**, then frees —
+invalidate-then-free. The ANE var-path teardown (`0x8d48270`) zeroes each
+parallel-array slot around its `kfree_type` calls. The ANE
+`site.sCSneCmdInferenceCall` fixed view (`0x7ffaa30`) has exactly **one**
+image-wide reference (the alloc `0x8c549f0`), so its free reloads no view.
+
+**Verdict.** Reclaim half confirmed + cheap; **free-without-invalidate half not
+found** for the three candidates → no primitive from this route. Condition 1
+remains unmet. The only remaining avenue is an operator-authorized destructive
+trigger (held): ANE `processInputBufferMappingInfo` overflow, or the
+`iosclirace` insertion storm. Corrections + row 23 updated.
+
+### 2026-12-09 — app-reachability census (uid-501 → IOKit) [O]
+
+Ran the non-destructive reachability check on the live `24A446` device via the
+uid-501 helper (`svcscan` = plane-wide `IOServiceOpen` on types 0..7; `ioscall`
+= explicit open). New artifact: `results/app_reachability_census_24A446_2026-12-09.md`.
+
+**Result — reachability is NOT the blocker.** The app opens, with
+`IOServiceOpen kr=0x0`:
+`H1xANELoadBalancer` types `[1,4]` (the ANE user-client entry — note
+`AppleH16ANEInterface` is *not* a matchable service for the app),
+`AppleM2ScalerCSCDriver` `0-7`, `AGXAcceleratorG17P` type `1`, `AppleJPEGDriver`
+`0-7`, `AppleCLCD2` `0-7`, `AppleKeyStore` `0-7`, `IOSurfaceRoot` type `0` (control),
+plus the HID/SPU sensors. 17 openable classes of 318.
+
+So the ANE/M2Scaler/AGX/JPEG leads are gated only on the **primitive half**
+(a free-without-invalidate or a usefully-landing OOB), not on reachability. The
+condition-1 audit already found that half absent for the ANE command data-only
+types. Advancing past it needs a **destructive trigger** (kernel panic → reboot),
+held pending explicit operator go. Verdict unchanged: `kread/kwrite backend:
+NONE`, uid 501. Row 23 updated.
+
+### 2026-12-09 — free-without-invalidate sweep + AGX lead re-check [O]
+
+New artifact: `results/do_free_without_invalidate_sweep_24A446_2026-12-09.md`.
+
+**Sweep.** Classified every alloc/free site of the 13 remaining app-reachable
+`KT_DATA_ONLY` types (20 refs) by resolving `bl` → auth-stub → per-kext pointer
+table → wrapper. Result: **no free-without-invalidate**. Every free either
+rewrites its source field first (`ANEReqCallbackData` `x19+0x41c8` replaced;
+`ANECircularBufferInfo` `x19+0x120` zeroed; `sCSneTrggrCacheReq` `x19+0x3160`;
+`ANEStatsLogFileManager` `x19+0x140`; `IOSurfaceColorAndSpatialKeys` `x19+0x260`),
+is a C++ **destructor** freeing an owned member in destruction context
+(`RtRuntimePlanarMapOperationDescriptionPrivate` `+0x98` — pre-free prologue
+installs the class vtable via `pacda`/`str x16,[x0]`; three variants free once),
+or has no free site at all (M2Scaler/DCP/IOHID/IOSurfaceDescriptorPrivate → free
+via the generic/var data path; JPEG `RequestHandling` is dead, **no reference**).
+
+**AGX lead re-checked and closed.** `fn 0x849cb34` (AGXG17P) contains the
+unbounded-ARGS-index shape (`madd w8,w1,#0x240,#0x210` → `[x9,#0x5e0]`), but the
+function has **0** references image-wide in any encoding (direct `bl`/`b`, `adrp`
+to its page, raw low32/full stored pointer). The confirmed openability of
+`AGXAcceleratorG17P` type 1 does not resurrect it: there is no call path. Lead
+stays dead.
+
+Verdict unchanged: `kread backend: NONE`, `kwrite backend: NONE`, uid 501.
+
+### 2026-12-09 — pointer-bearing UAF sweep (app-openable kexts) [O]
+
+New artifact: `results/do_pointer_bearing_uaf_sweep_24A446_2026-12-09.md`.
+
+**Scope.** All 1900 pointer-bearing `kalloc_type` views (`flags & 8 == 0`, 817
+distinct signatures) in the 9 app-openable kexts; 1641 free sites classified with a
+register-aware pass (union-find `mov` aliasing + reaching-def of the freed
+`x1`/`x0`; full-function invalidate scan; base-freed and destructor-vtable tests).
+
+**Result.** No free-without-invalidate with a surviving container.
+Dissection: 1496 NO_PTR_SRC (def is `adrp`/virtual-dispatch/RAII reload — not a
+stored-field free), 102 INVALIDATED, 1 BASE_FREED, 1 DESTRUCTOR_VTABLE, 3 LIVE
+(size>0) — all three reviewed by hand and non-primitive:
+`RtANEOperationDescriptionPrivate` ×2 are **destructors** of
+`RtANEOperationDescription` (prologue `pacda`+`str x16,[x0]` installs the vtable;
+`ldr x20,[x0,#0x70]` is the owned member freed for a dying `this`), and IOHID
+`AnchorEvent` is a **linked-list drain**, not a field free.
+
+**Tooling gotcha fixed.** Capstone returns `adrp`'s immediate as a signed 64-bit
+value; comparing it to a view VA needs `& 0xffffffffffffffff`. Without the mask the
+view index matched nothing (no-ref = all).
+
+Condition 1 unmet for the pointer-bearing class, matching the data-only class.
+Verdict unchanged: `kread backend: NONE`, `kwrite backend: NONE`, uid 501.
+
+### 2026-12-09 — pointer-bearing sweep extended to 13 kexts + mov-hop walker [O]
+
+Updated: `results/do_pointer_bearing_uaf_sweep_24A446_2026-12-09.md` §5.
+
+**Scope.** Widened to 13 kexts (9 openable + `AppleH16CameraInterface`,
+`IOGPUFamily`, `AppleLockdownMode`, `IOSkywalkFamily`). Walker taught mov-hop
+following, `ldp` pair loads, tracing from the **call index** (a `mov x1,xN`
+between `adrp` and the call), and a destructor-prologue detector
+(`pacda`-signed store at `[this]`).
+
+```
+views (13 kexts, size>0): 1426 | no-ref: 301
+classified sites: 1038 | {'NO_PTR_SRC': 962, 'INVALIDATED': 42, 'LIVE': 9,
+                          'BASE_FREED': 19, 'DESTRUCTOR_PROLOGUE': 6}
+```
+
+All 9 LIVE sites disassembled and are benign/mis-modelled — AKS `events_entry_s`
+(lock pointer `[x19,#0x1a0]`), ANE `T 0x108` (sub-object helper), ANE
+`StatsEntry` ×2 (list unlink: holder `[x19,#0x10]` rewritten to next node), ANE
+`T 0x10` ×3 (free of a stack-held node pointer), IOHID `AsyncReportEntry`
+(container passed to helper), IOHID `AnchorEvent` (list drain). The 4 excluded
+kexts contribute **zero** LIVE sites.
+
+Residual is modelling noise (locks / list-unlinks / sub-destructors /
+stack-temp frees), not a lead. Condition 1 unmet; verdict unchanged:
+`kread backend: NONE`, `kwrite backend: NONE`, uid 501.
+
+### 2026-12-09 — pointer-bearing sweep, IMAGE-WIDE (all 293 kexts) [O]
+
+Artifact updated: `results/do_pointer_bearing_uaf_sweep_24A446_2026-12-09.md` §6.
+Command: `python3 lab/kc/pb_uaf_sweep.py all` (added all-kexts scope + per-kext
+tally to the repo analyzer).
+
+```
+views (size>0): 7413 | no-ref: 1738
+classified sites: 5492 | {'NO_PTR_SRC': 5192, 'INVALIDATED': 221, 'LIVE': 32,
+                          'BASE_FREED': 39, 'DESTRUCTOR_PROLOGUE': 8}
+```
+
+32 LIVE across 16 kexts. The app-openable-service subset (★) is exactly the 9
+already triaged (ANE 6, IOHID 2, AKS 1). The other 23 are in kexts with no
+openable IOKit service; `apfs`/`tmpfs`/`sandbox` (syscall-reachable) were checked
+explicitly. All 23 are structurally benign: doubly-linked **list removals**
+(apfs, IOACIPCFamily), **atomic-swap invalidate** (`swpa xzr,x20,[x8]` in apfs
+`obj_mem_mgr_t`), **destructor/array-free loops** (IOMobileGraphics ×2, sandbox,
+tmpfs, DialogPMU, AVE2 ×4, AOPAudio ×2), **view-direct dispatch / closure install**
+(AVD ×3, Haptics ×2, FirmwareKit, AppleMatch).
+
+Condition 1 unmet image-wide. Verdict unchanged: `kread backend: NONE`,
+`kwrite backend: NONE`, uid 501.
+
+### 2026-12-10 — index-independent free-site census (closes alloc-indexed blind spot) [O]
+
+Artifact: `results/do_pointer_bearing_uaf_sweep_24A446_2026-12-09.md` §7.
+Tool: `lab/kc/free_site_census.py` (preserved in-repo; reruns identical output).
+
+Sections 3/5/6 of the sweep are alloc-indexed: they walk `kalloc_type` view
+references and check the free in the same function, so a free whose alloc is in a
+different function (factory/destructor split) is invisible. New tool enumerates
+frees by **call target**, independent of the zone map:
+
+- resolve every `bl`/`braa` through the `__auth_stubs` ptable
+  (`adrp x17; add x17; ldr x16,[x17]; braa x16,x17` -> slot -> `BASE+(q&0xffffffff)`)
+  to the final impl;
+- classify impl FREE iff its body reads `[x0,#0x28]` and tests `#0x8000`
+  (`kfree_type_impl`);
+- feed each FREE site to the register-aware `pb_uaf_sweep.analyze()`.
+
+```
+census typed-free sites (13 kexts): 331
+discipline histogram: {'NO_PTR_SRC': 225, 'INVALIDATED': 61, 'LIVE': 16,
+                       'BASE_FREED(destructor)': 21, 'DESTRUCTOR_PROLOGUE': 8}
+```
+
+Coverage gap measured: 53 free-only functions (typed free, no in-function view
+alloc) were never examined by the alloc-indexed model — ANE 0x8c624b0/0x8c62904/
+0x8c62a28/0x8c63d80/0x8c63ff4/0x8cca948/0x8ccb674, IOSurface 0xa3584d8/0xa367540/
+0xa36c228/0xa36ede8/0xa37ad60, etc.
+
+All 16 LIVE hand-resolved to benign container teardown: ANE vector drain
+(0x8cca948/0x8ccb674: free each element with `str xzr` invalidation, then the
+backing buffer), ANE array-of-objects dtors (0x8c624b0/0x8c62a28/0x8c63d80/
+0x8c63ff4: element dtor 0x8c6300c + element free + all members + this), AKS
+0x95b79fc (lock [x19,#0x1a0] + linked-list unlink), ANE stack-temp/list and IOHID
+(prior §5 dispositions). No site leaves a live pointer in a surviving
+externally-reachable object.
+
+Condition 1 unmet under both the alloc-indexed and free-indexed lens. Objective
+unchanged: `kread backend: NONE`, `kwrite backend: NONE`, uid 501.

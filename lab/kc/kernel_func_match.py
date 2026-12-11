@@ -49,6 +49,11 @@ MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = False
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fileset_entry(data, name):
     off = 32
     for _ in range(U32(data, 16)):
@@ -108,6 +113,8 @@ def main():
     ap.add_argument("--strings", action="store_true",
                     help="also print each B-only function's referenced literals")
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a, args.b)
 
     A = build(args.a)
     B = build(args.b)

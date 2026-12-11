@@ -1,0 +1,52 @@
+{
+ "files": [
+  "results/g14_decmpfs_reestablish_2026-11-22/r1.bin",
+  "results/g14_decmpfs_reestablish_2026-11-22/r2.bin",
+  "results/g14_decmpfs_reestablish_2026-11-22/r3.bin"
+ ],
+ "n_runs": 3,
+ "len": 131072,
+ "per_run": [
+  {
+   "file": "results/g14_decmpfs_reestablish_2026-11-22/r1.bin",
+   "histogram": {
+    "zero": 16315,
+    "other": 44,
+    "user-range": 15,
+    "small-int": 8,
+    "kernel-data?": 2
+   },
+   "kernel_range": 2
+  },
+  {
+   "file": "results/g14_decmpfs_reestablish_2026-11-22/r2.bin",
+   "histogram": {
+    "other": 51,
+    "small-int": 16,
+    "zero": 16294,
+    "user-range": 23
+   },
+   "kernel_range": 0
+  },
+  {
+   "file": "results/g14_decmpfs_reestablish_2026-11-22/r3.bin",
+   "histogram": {
+    "other": 2813,
+    "zero": 13538,
+    "user-range": 18,
+    "kernel-data?": 2,
+    "small-int": 13
+   },
+   "kernel_range": 2
+  }
+ ],
+ "deterministic": false,
+ "byte_diffs_vs_r1": [
+  801,
+  22004
+ ],
+ "kernel_range_stable_offsets": [],
+ "kernel_range_union_size": 4,
+ "level": "UNSTABLE-DISCLOSURE",
+ "note": "kernel-range qwords appear but move across runs -> uninitialised heap/stack leak candidate"
+}

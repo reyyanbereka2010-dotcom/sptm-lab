@@ -30,6 +30,11 @@ B_KC = os.environ.get("B_KC",
 MD = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def dis(path, va, n):
     data = open(path, "rb").read()
     segl = build_segments(data)
@@ -58,6 +63,8 @@ def main():
     ap.add_argument("--a-kc", default=A_KC)
     ap.add_argument("--b-kc", default=B_KC)
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a_kc, args.b_kc)
     A0 = int(args.a_va, 0)
     B0 = int(args.b_va, 0)
     A, ka = dis(args.a_kc, A0, args.max)

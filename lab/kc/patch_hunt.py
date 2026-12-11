@@ -40,6 +40,11 @@ from kext_func_diff import (canon_insns, get_section,       # noqa: E402
                             kext_sections, split_functions)
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fingerprint(data, name):
     """{function_hash: [index, ...]} plus text size, or None."""
     try:
@@ -71,6 +76,8 @@ def main(argv=None):
                     help="ignore kexts with fewer functions than this "
                          "(tiny shims produce noise ratios)")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(args.old, args.new)
 
     old = open(args.old, "rb").read()
     new = open(args.new, "rb").read()

@@ -1,0 +1,48 @@
+JavaScriptCore fix-diff
+old: /tmp/jscMac26B131/JavaScriptCore
+     uuid c083204e71da3bc5aff4524b5eaff741  text base 0x1a0405450  symbols 33583  duplicate names 42
+new: /tmp/jsc24B156/JavaScriptCore
+     uuid 55c01032ff5534c884b09c44c130ee62  text base 0x19a5e13b0  symbols 34278  duplicate names 44
+
+common names : 33004
+changed      : 6454
+added        : 1230
+removed      : 537
+
+changed by category (demangled name substring, one function counted per category):
+  DFG                1385
+  JIT                1061
+  VM                 802
+  String             698
+  Wasm               462
+  FTL                449
+  Parser             424
+  Array              423
+  CallFrame          356
+  Structure          309
+  JSObject           230
+  JSCell             230
+  CodeBlock          203
+  Bytecode           179
+  Lexer              154
+  Heap               146
+  LLInt              126
+  Yarr               117
+  Executable         89
+  RegExp             87
+  GC                 69
+  Watchpoint         47
+  PropertySlot       40
+  Concurrent         36
+  Butterfly          31
+  Interpreter        30
+  Baseline           22
+  UnlinkedCodeBlock  17
+  Options            15
+  MarkedSpace        14
+  IsoSubspace        3
+  IsoHeap            3
+
+read next: changed_demangled.txt. A changed function is a 27.2 patch site or a
+pure refactor; the two are separated by disassembling the old body and reading
+what the new body adds. No reachability claim is made by this file.

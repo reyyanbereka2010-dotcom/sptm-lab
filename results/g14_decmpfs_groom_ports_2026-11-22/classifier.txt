@@ -1,0 +1,59 @@
+runs: 12   buffer length: 131072 bytes
+  results/g14_decmpfs_groom_ports_2026-11-22/r1.bin: {'other': 2695, 'small-int': 3, 'zero': 13674, 'user-range': 12}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r2.bin: {'zero': 13106, 'other': 3278}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r3.bin: {'kernel-data?': 1471, 'other': 3879, 'small-int': 304, 'zero': 10546, 'user-range': 184}   kernel-range qwords=1471
+      +0x0000 = 0xffffffffffffffff
+      +0x0008 = 0xffffffffffffffff
+      +0x0010 = 0xffffffffffffffff
+      +0x0018 = 0xffffffffffffffff
+      +0x0020 = 0xffffffffffffffff
+      +0x0028 = 0xffffffffffffffff
+      +0x0030 = 0xffffffffffffffff
+      +0x0040 = 0xffffffffffffffff
+  results/g14_decmpfs_groom_ports_2026-11-22/r4.bin: {'other': 5086, 'user-range': 424, 'zero': 10836, 'kernel-data?': 5, 'kernel-text?': 2, 'small-int': 31}   kernel-range qwords=7
+      +0x2e98 = 0xfffffffc02418c08
+      +0x3788 = 0xfffffff020300075
+      +0x3848 = 0xfffffff020300075
+      +0x3f00 = 0xfffffff240000000
+      +0x3f10 = 0xffffffff0000007d
+      +0xe588 = 0xffffffffffffffff
+      +0xe5c8 = 0xffffffffffffffff
+  results/g14_decmpfs_groom_ports_2026-11-22/r5.bin: {'zero': 14289, 'other': 2073, 'small-int': 3, 'user-range': 19}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r6.bin: {'small-int': 1, 'zero': 12059, 'other': 4323, 'user-range': 1}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r7.bin: {'other': 2091, 'small-int': 13, 'zero': 14263, 'user-range': 17}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r8.bin: {'other': 3527, 'zero': 12416, 'user-range': 141, 'small-int': 245, 'kernel-data?': 55}   kernel-range qwords=55
+      +0x4090 = 0xfffffffffffffffc
+      +0x40f0 = 0xffffffffffffffff
+      +0x41b8 = 0xffffffffffffffbb
+      +0x4310 = 0xfffffffffffffffd
+      +0x4360 = 0xffffffffffffffff
+      +0x4540 = 0xfffffffffffffffd
+      +0x4640 = 0xfffffffffffffffe
+      +0x4ac0 = 0xfffffffffffffffe
+  results/g14_decmpfs_groom_ports_2026-11-22/r9.bin: {'other': 5181, 'zero': 11108, 'small-int': 24, 'user-range': 62, 'kernel-data?': 8, 'kernel-text?': 1}   kernel-range qwords=9
+      +0x4c40 = 0xffffffff0435fde6
+      +0xe9b8 = 0xfffffff0e8958dc8
+      +0xebc8 = 0xffffffff90000100
+      +0xec30 = 0xfffffffc940080c1
+      +0xeee8 = 0xffffffff24000400
+      +0xef40 = 0xffffffffa22a8801
+      +0xf0b8 = 0xfffffff240001000
+      +0xf1c8 = 0xfffffff00b400473
+  results/g14_decmpfs_groom_ports_2026-11-22/r10.bin: {'other': 82, 'small-int': 3, 'zero': 16299}   kernel-range qwords=0
+  results/g14_decmpfs_groom_ports_2026-11-22/r11.bin: {'other': 2257, 'zero': 14079, 'user-range': 34, 'kernel-data?': 4, 'small-int': 10}   kernel-range qwords=4
+      +0x02f0 = 0xffffffff000801e9
+      +0x13c8 = 0xffffffff000801e9
+      +0x24a0 = 0xffffffff000801e9
+      +0x3578 = 0xffffffff000801e9
+  results/g14_decmpfs_groom_ports_2026-11-22/r12.bin: {'zero': 14213, 'other': 1337, 'small-int': 96, 'user-range': 736, 'kernel-data?': 2}   kernel-range qwords=2
+      +0xdae0 = 0xffffffffffffffff
+      +0xdae8 = 0xffffffffffffffff
+
+fingerprint: 0/11 later runs identical to r1 -> VARIES PER RUN (uninitialised memory)
+byte-diffs vs r1: [16473, 41959, 38362, 15953, 46779, 17358, 35011, 44578, 14702, 32079, 26317]
+kernel-range offsets: stable=[] union_size=1541 per_run=[0, 0, 1471, 7, 0, 0, 0, 55, 9, 0, 4, 2]
+
+VERDICT: UNSTABLE-DISCLOSURE
+  kernel-range qwords appear but move across runs -> uninitialised heap/stack leak candidate
+
+wrote results/g14_decmpfs_groom_ports_2026-11-22/verdict.json

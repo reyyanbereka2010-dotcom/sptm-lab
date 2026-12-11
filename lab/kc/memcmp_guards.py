@@ -42,6 +42,11 @@ BOUND = re.compile(
 CMPR = re.compile(r"^(cmp|subs|cmn)\s+([wx]\d+),\s*([wx]\d+)")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def mem_bound_cmps(added, window=4):
     """Return [(cmp, load)] where an added memory load of a bound (the second
     compare operand) feeds an added compare, within `window` instructions.
@@ -104,6 +109,8 @@ def main(argv=None):
     ap.add_argument("--kext", default=None)
     ap.add_argument("--limit", type=int, default=200)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
     jsons = args.json or ["lab/kc/kext_delta_scan.json",
                           "lab/kc/kext_delta_scan_kernel.json"]
     da = open(A_PATH, "rb").read()

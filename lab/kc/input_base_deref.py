@@ -93,11 +93,46 @@ class Image:
         self.path = path
         self.d = open(path, "rb").read()
         self.regions = kext_regions(self.d)
-        # __text regions only, plus per-kext BTI start cache
+        # __text regions only, plus per-kext BTI start cache.  The fileset
+        # region map covers the core kernel too (com.apple.kernel has its own
+        # __text/__hib_text/__bootcode), so kernelcore code is enterable here
+        # and not just kext code.
         self.text = [(f0, f1, va, kn) for (f0, f1, va, kn, sn) in self.regions
-                     if sn in ("__text", "__text_exec")]
+                     if sn in ("__text", "__text_exec", "__hib_text",
+                               "__bootcode")]
         self.text.sort()
         self._starts = {}
+        self._stub_cache = {}
+        self._md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+        self._md.detail = True
+
+    def v2f_any(self, va):
+        """file offset for any VA, across every section (not just __text)."""
+        for f0, f1, v0, kn, sn in self.regions:
+            if v0 <= va < v0 + (f1 - f0):
+                return f0 + (va - v0)
+        return None
+
+    def in_stub(self, va):
+        for f0, f1, v0, kn, sn in self.regions:
+            if sn in ("__auth_stubs", "__stubs") and v0 <= va < v0 + (f1 - f0):
+                return True
+        return False
+
+    def stub_target(self, stub_va):
+        """Resolve an arm64e __auth_stubs entry to its target VA.
+
+        Idiom: `adrp x17, page ; add x17, x17, #off ; ldr x16, [x17] ;
+        braa x16, x17`.  The GOT slot word is a chained rebase
+        (`target = BASE + (word & 0xFFFFFFFF)`); imports_count==0 so a GOT
+        word is never a bind.  Cached per stub VA.
+        """
+        if stub_va in self._stub_cache:
+            return self._stub_cache[stub_va]
+        slot = stub_slot(self._md, self, stub_va)
+        tgt = decode_fixup(self, slot) if slot is not None else None
+        self._stub_cache[stub_va] = tgt
+        return tgt
 
     def v2f(self, va):
         for f0, f1, v0, kn in self.text:
@@ -142,6 +177,39 @@ class Image:
         i = bisect.bisect_right(S, va)
         lo, hi = self.text_range(kext)
         return S[i] if i < len(S) else hi
+
+
+def stub_slot(md, im, stub):
+    """GOT slot VA of an arm64e `__auth_stubs` entry (None if unparseable)."""
+    fo = im.v2f_any(stub)
+    if fo is None:
+        return None
+    page = None
+    try:
+        insns = list(md.disasm(im.d[fo:fo + 16], stub))
+    except Exception:
+        return None
+    for i in insns:
+        if i.mnemonic == "adrp":
+            page = i.operands[1].imm & 0xFFFFFFFFFFFFFFFF
+        elif page is not None and i.mnemonic == "add":
+            return page + (i.operands[2].imm & 0xFFFFFFFFFFFFFFFF)
+        elif page is not None and i.mnemonic == "ldr":
+            if len(i.operands) >= 2 and \
+                    i.operands[1].type == capstone.arm64.ARM64_OP_MEM:
+                return page + (i.operands[1].mem.disp & 0xFFFFFFFFFFFFFFFF)
+    return None
+
+
+def decode_fixup(im, slot_va):
+    """Chained-fixup decode of a GOT word: target = BASE + (word & 0xFFFFFFFF)."""
+    fo = im.v2f_any(slot_va)
+    if fo is None or fo + 8 > len(im.d):
+        return None
+    w = struct.unpack_from("<Q", im.d, fo)[0]
+    if w == 0:
+        return None
+    return BASE + (w & 0xFFFFFFFF)
 
 
 def norm_reg(r):
@@ -215,14 +283,31 @@ def clobber_callers(t):
         t[r] = L_NONE
 
 
-def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=None):
+def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=None,
+                  root_ident=None):
     if root is None:
         root = va
+    if root_ident is None:
+        root_ident = {"table": None, "selector_index": None, "kext": kext}
+    # root identity (table VA / selector index / kext of the *handler*) is
+    # carried through the whole taint walk so every flagged row can name which
+    # selector-table slot the user entry point belongs to (B4).
+    rinfo = {"table": root_ident.get("table"),
+             "selector_index": root_ident.get("selector_index"),
+             "root_kext": root_ident.get("kext")}
+    # B4/B5 bookkeeping: main() seeds these for the CLI run, but scan_function
+    # is called directly by the unit tests with a slim `out` dict — seed the
+    # optional counters here so the walk cannot crash on a missing key.
+    out.setdefault("importarg", [])
+    for _k in ("stub_resolved", "callee_entries", "core_entries",
+               "lval_load", "lval_entry"):
+        out.setdefault(_k, 0)
     key = (va, tuple(sorted(entry_taint.items())))
     if key in seen or budget[0] <= 0:
         return
     seen.add(key)
     budget[0] -= 1
+    out["lval_entry"] += sum(1 for v in entry_taint.values() if v == L_VAL)
 
     end = im.fn_end(kext, va)
     fo = im.v2f(va)
@@ -266,13 +351,15 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                 elif bt == L_VAL:
                     out["flags"].append({"va": ins.address, "kind": "load-deref-input",
                                          "insn": f"{m} {ins.op_str}", "base": b,
-                                         "kext": kext, "root": root})
+                                         "kext": kext, "root": root, **rinfo})
                     lvl = L_VAL
                 elif bt == L_OFF:
                     out["idxbase"].append({"va": ins.address, "kind": "load-obj+index",
                                            "insn": f"{m} {ins.op_str}", "base": b,
-                                           "kext": kext, "root": root})
+                                           "kext": kext, "root": root, **rinfo})
                     lvl = L_OFF
+                if lvl == L_VAL:
+                    out["lval_load"] += 1
                 for dreg in dests:
                     t[dreg] = lvl
             else:
@@ -289,17 +376,28 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                 if bt == L_VAL:
                     out["flags"].append({"va": ins.address, "kind": "store-deref-input",
                                          "insn": f"{m} {ins.op_str}", "base": b,
-                                         "kext": kext, "root": root})
+                                         "kext": kext, "root": root, **rinfo})
                 elif bt == L_OFF:
                     out["idxbase"].append({"va": ins.address, "kind": "store-obj+index",
                                            "insn": f"{m} {ins.op_str}", "base": b,
-                                           "kext": kext, "root": root})
+                                           "kext": kext, "root": root, **rinfo})
                 elif bt == L_PTR:
                     out["weak"].append({"va": ins.address, "kind": "store-to-argptr",
                                         "insn": f"{m} {ins.op_str}", "base": b,
-                                        "kext": kext, "root": root})
+                                        "kext": kext, "root": root, **rinfo})
         elif m in CALLS:
             tv = target_of(ins)
+            # A direct bl/b whose target is outside any __text is the normal
+            # arm64e cross-module call form: it goes to an `__auth_stubs` slot.
+            # Resolve the stub through its GOT word so the *real* callee (kext
+            # or core kernel) can be entered -- without this, recursion stops
+            # at every kext->kernel boundary (B5).
+            real, via_stub = tv, False
+            if tv is not None and im.kext_of(tv) is None and im.in_stub(tv):
+                t2 = im.stub_target(tv)
+                if t2 is not None:
+                    real, via_stub = t2, True
+                    out["stub_resolved"] += 1
             if m == "bl" and tv is not None and im.kext_of(tv) is None:
                 # out-of-kext import: record user *values* handed to it (a
                 # buffer pointer/length is normal; a bare value used as an
@@ -310,14 +408,20 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                     out["importarg"].append({"va": ins.address,
                                              "kind": "direct-call-import-input",
                                              "insn": f"{m} {ins.op_str}", "taint": imp,
-                                             "target": tv, "kext": kext, "root": root})
+                                             "target": tv,
+                                             "resolved_target": real if via_stub else None,
+                                             "kext": kext, "root": root, **rinfo})
             # pass tainted argument registers into a direct callee
-            if tv is not None and im.kext_of(tv) is not None and depth > 0:
+            if real is not None and im.kext_of(real) is not None and depth > 0:
                 argt = {f"x{i}": taint_of(t, f"x{i}") for i in range(8)}
                 argt = {k: v for k, v in argt.items() if v}
                 if argt:
-                    scan_function(im, md, im.kext_of(tv), tv, argt, depth - 1,
-                                  budget, out, seen, root)
+                    out["callee_entries"] += 1
+                    rkext = im.kext_of(real)
+                    if rkext == "com.apple.kernel":
+                        out["core_entries"] += 1
+                    scan_function(im, md, rkext, real, argt, depth - 1,
+                                  budget, out, seen, root, root_ident)
             # AAPCS64: x0-x18 are caller-saved; their values are undefined
             # after a call.  Not modelling the callee's return value keeps the
             # sweep conservative (no false read/write from a returned ptr).
@@ -330,7 +434,7 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                 out["flags"].append({"va": ins.address,
                                      "kind": "indirect-call-user-target",
                                      "insn": f"{m} {ins.op_str}", "base": treg,
-                                     "kext": kext, "root": root})
+                                     "kext": kext, "root": root, **rinfo})
             # passing a user-data value as an *argument* to a virtual method is
             # normal (buffer ptr / length); recorded, not flagged
             argp = {f"x{i}": taint_of(t, f"x{i}") for i in range(8)}
@@ -339,7 +443,7 @@ def scan_function(im, md, kext, va, entry_taint, depth, budget, out, seen, root=
                 out["argpass"].append({"va": ins.address,
                                        "kind": "indirect-call-arg-input",
                                        "insn": f"{m} {ins.op_str}", "taint": argp,
-                                       "kext": kext, "root": root})
+                                       "kext": kext, "root": root, **rinfo})
             clobber_callers(t)
         # --- register writes -------------------------------------------------
         if m in WRITES_OP0:
@@ -366,6 +470,26 @@ def target_of(ins):
     return None
 
 
+def _add_root(roots, va, table, sel, kext, src):
+    """Register one root identity (table VA + selector index + kext) for a
+    handler VA.  A handler shared by several tables keeps every identity."""
+    lst = roots.setdefault(int(va), [])
+    ident = {"table": table, "selector_index": sel, "kext": kext or "?",
+             "src": src}
+    if ident not in lst:
+        lst.append(ident)
+
+
+def _primary_ident(idents):
+    """Deterministic primary identity for a handler (B4): smallest table VA,
+    then smallest selector index, then kext."""
+    def k(i):
+        return (i.get("table") or "", i.get("selector_index")
+                if i.get("selector_index") is not None else -1,
+                i.get("kext") or "")
+    return sorted(idents, key=k)[0]
+
+
 def load_roots():
     import ast
     roots = {}
@@ -384,24 +508,29 @@ def load_roots():
         for t in d.get("tables", []):
             if t.get("kext") not in openable:
                 continue
+            tva = t.get("va")
+            tva = f"0x{int(tva):x}" if isinstance(tva, int) else tva
             for e in t.get("entries", []):
                 fn = e.get("fn")
                 if fn:
-                    roots.setdefault(int(fn), set()).add(t.get("kext", "?"))
+                    _add_root(roots, fn, tva, e.get("sel"), t.get("kext"),
+                              "kctriage")
     # outputs-only audit table (kept as a cross-check; subset of the above)
     p = "results/kctriage_0x18_2026-11-15/openable_audit_0x18.json"
     if os.path.exists(p):
         d = json.load(open(p))
         for row in d.get("tables", []):
             fn = int(row["fn"], 16)
-            roots.setdefault(fn, set()).add(row.get("kext", "?"))
+            _add_root(roots, fn, row.get("table"), row.get("sel"),
+                      row.get("kext"), "openable_audit")
     # selector-map family (getTargetAndMethodForIndex / getTargetAndTrapForIndex)
     p = "results/selmap_census_24A446_2026-11-15/selmap_dispatchers.json"
     if os.path.exists(p):
         d = json.load(open(p))
         for m in d.get("maps", []):
-            for h in m.get("handlers", []):
-                roots.setdefault(int(h, 16), set()).add(m.get("kext", "?"))
+            for idx, h in enumerate(m.get("handlers", [])):
+                _add_root(roots, int(h, 16), m.get("base"), idx,
+                          m.get("kext"), "selmap")
     return roots
 
 
@@ -416,8 +545,9 @@ def load_trap_roots():
         for m in d.get("maps", []):
             if m.get("kind") != "getTargetAndTrapForIndex":
                 continue
-            for h in m.get("handlers", []):
-                roots.setdefault(int(h, 16), set()).add(m.get("kext", "?"))
+            for idx, h in enumerate(m.get("handlers", [])):
+                _add_root(roots, int(h, 16), m.get("base"), idx,
+                          m.get("kext"), "selmap")
     return roots
 
 
@@ -450,7 +580,13 @@ def main():
         roots = load_roots()
         print(f"handler roots: {len(roots)} (openable tables + selector maps)")
 
-    out = {"flags": [], "weak": [], "idxbase": [], "argpass": [], "importarg": [], "handlers": 0}
+    out = {"flags": [], "weak": [], "idxbase": [], "argpass": [],
+           "importarg": [], "handlers": 0,
+           # B5 bookkeeping: cross-function recursion across the stub/GOT
+           # boundary into kext and core-kernel __text
+           "stub_resolved": 0, "callee_entries": 0, "core_entries": 0,
+           # L_VAL values produced by the walk (load-derived / entry args)
+           "lval_load": 0, "lval_entry": 0}
     seen = set()
     budget = [200000]
     for va in sorted(roots):
@@ -458,7 +594,9 @@ def main():
         if kext is None:
             continue
         out["handlers"] += 1
-        scan_function(im, md, kext, va, entry_taint(args.abi), args.depth, budget, out, seen)
+        ident = _primary_ident(roots[va])
+        scan_function(im, md, kext, va, entry_taint(args.abi), args.depth,
+                      budget, out, seen, root_ident=ident)
 
     # dedupe by (va, kind)
     for k in ("flags", "weak", "idxbase", "argpass", "importarg"):
@@ -472,6 +610,8 @@ def main():
             uniq.append(r)
         out[k] = uniq
 
+    total_flagged = sum(len(out[k]) for k in
+                        ("flags", "weak", "idxbase", "argpass", "importarg"))
     print(f"handlers scanned : {out['handlers']}")
     print(f"FUNC BUDGET left : {budget[0]}")
     print(f"strong flags     : {len(out['flags'])}")
@@ -479,6 +619,12 @@ def main():
     print(f"obj+index bases  : {len(out['idxbase'])}")
     print(f"user-data argpass: {len(out['argpass'])}")
     print(f"import-arg sites : {len(out['importarg'])}")
+    print(f"total flagged sites: {total_flagged}")
+    print(f"stub-resolved calls: {out['stub_resolved']}  "
+          f"callee entries: {out['callee_entries']}  "
+          f"kernelcore entries: {out['core_entries']}")
+    print(f"L_VAL values produced: {out['lval_load'] + out['lval_entry']} "
+          f"(loads {out['lval_load']} + entry args {out['lval_entry']})")
 
     def show(rows, title, n):
         print(f"\n=== {title} ===")

@@ -1,0 +1,20 @@
+JavaScriptCore cross-platform churn control
+mac      : /tmp/jscMac26B131/JavaScriptCore
+ios_old  : /tmp/jsc24A446/JavaScriptCore
+ios_new  : /tmp/jsc24B156/JavaScriptCore
+
+names in all three images        : 32411
+ios-old == ios-new (source stable): 29082
+ios-old != ios-new (real delta)   : 3329
+
+of the source-stable set, macOS still reports changed:
+  mac vs ios_old : 4372 (15.0%)
+  mac vs ios_new : 4372 (15.0%)
+
+of the real iOS delta set, macOS reports changed:
+  mac vs ios_old : 2889 (86.8%)
+  mac vs ios_new : 1945 (58.4%)
+
+reading: the first pair is churn that no patch explains; the second is the
+subset a macOS-vs-iOS diff can even in principle localise. A macOS-vs-iOS
+count is not a patch list because the first number is not zero.

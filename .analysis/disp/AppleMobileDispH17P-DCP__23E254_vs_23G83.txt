@@ -1,0 +1,62 @@
+com.apple.driver.AppleMobileDispH17P-DCP: funcs 1158 -> 1159, __text 0x21664 -> 0x21670 (+0xc)
+sequence-changed functions: 2 paired, 0 removed, 1 added
+  0xfffffff008e9fb60 -> 0xfffffff008ead2e0  ins 1371 -> 1371 (+0)  cmp 261
+    [replace] old#1357:1358 new#1357:1358
+     O  1353 mov w8, #N
+     O  1354 movk w8, #N, lsl #16
+     O  1355 add w0, w8, #N
+     O  1356 adrp x8, #N
+     O> 1357 add x8, x8, #8
+     O  1358 mov w9, #N
+     O  1359 ldr w10, [x8]
+     O  1360 cmp w0, w10
+     O  1361 b.eq #N
+     N  1353 mov w8, #N
+     N  1354 movk w8, #N, lsl #16
+     N  1355 add w0, w8, #N
+     N  1356 adrp x8, #N
+     N> 1357 add x8, x8, #N
+     N  1358 mov w9, #N
+     N  1359 ldr w10, [x8]
+     N  1360 cmp w0, w10
+     N  1361 b.eq #N
+  ADDED    0xfffffff008eb2c38  len 0xc
+  0xfffffff008eb57a0 -> 0xfffffff008ec2f2c  ins 276 -> 276 (+0)  cmp 21
+    [replace] old#209:210 new#209:210
+     O   205 b.eq #N
+     O   206 cmp w22, #N
+     O   207 b.ne #N
+     O   208 adrp x9, #N
+     O>  209 ldr d0, [x9]
+     O   210 str d0, [x8]
+     O   211 mov w8, #N
+     O   212 mov w9, #N
+     O   213 b #N
+     N   205 b.eq #N
+     N   206 cmp w22, #N
+     N   207 b.ne #N
+     N   208 adrp x9, #N
+     N>  209 ldr d0, [x9, #N]
+     N   210 str d0, [x8]
+     N   211 mov w8, #N
+     N   212 mov w9, #N
+     N   213 b #N
+    [replace] old#215:216 new#215:216
+     O   211 mov w8, #N
+     O   212 mov w9, #N
+     O   213 b #N
+     O   214 adrp x9, #N
+     O>  215 ldr d0, [x9, #8]
+     O   216 str d0, [x8]
+     O   217 mov w8, #N
+     O   218 mov w9, #N
+     O   219 b #N
+     N   211 mov w8, #N
+     N   212 mov w9, #N
+     N   213 b #N
+     N   214 adrp x9, #N
+     N>  215 ldr d0, [x9, #N]
+     N   216 str d0, [x8]
+     N   217 mov w8, #N
+     N   218 mov w9, #N
+     N   219 b #N

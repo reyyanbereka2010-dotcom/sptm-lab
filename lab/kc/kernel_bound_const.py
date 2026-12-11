@@ -50,6 +50,11 @@ MD.detail = True
 CONST_OPS = {"cmp", "cmn", "tst", "ccmp", "ccmn"}
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fileset_entry(data, name):
     off = 32
     for _ in range(U32(data, 16)):
@@ -119,6 +124,8 @@ def main():
     ap.add_argument("--min-nonzero", type=int, default=1,
                     help="only report when >= N guard constants differ")
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a, args.b)
 
     A = build(args.a)
     B = build(args.b)

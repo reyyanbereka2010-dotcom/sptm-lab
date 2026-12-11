@@ -1,8 +1,0 @@
-start Sun Nov 15 14:37:29 CST 2026
-   • Extracting files matching pattern ".*coresymbolicationd.*"
-      • Mounting DMG /var/folders/pk/svbtr4r914q3cry634c3p_v80000gn/T/ipsw_extract_dmg964844419/043-69297-793.dmg
-      • Mounting DMG /var/folders/pk/svbtr4r914q3cry634c3p_v80000gn/T/ipsw_extract_dmg2474273817/043-69142-710.dmg
-      • Mounting DMG /var/folders/pk/svbtr4r914q3cry634c3p_v80000gn/T/ipsw_extract_dmg2221107794/043-70487-663.dmg
-      • Created /path/to/sptm-lab/results/csym_fs_extract_2026-11-15/24A446__iPhone14,6/System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist
-      • Created /path/to/sptm-lab/results/csym_fs_extract_2026-11-15/24A446__iPhone14,6/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
-exit=0 end Sun Nov 15 14:37:56 CST 2026

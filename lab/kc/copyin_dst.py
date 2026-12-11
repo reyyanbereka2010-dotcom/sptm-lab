@@ -33,6 +33,7 @@ import struct
 import sys
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
+from capstone.arm64 import ARM64_OP_MEM
 
 sys.path.insert(0, _REPO + "/lab")
 sys.path.insert(0, _REPO + "/lab/kc")
@@ -169,6 +170,14 @@ def region_bytes(data, regions, va, n):
     return data[fo:fo + n], kn, sn
 
 
+def _mem_base(ins):
+    """Base register name of the (first) memory operand of `ins`."""
+    for op in ins.operands:
+        if op.type == ARM64_OP_MEM and op.mem.base:
+            return ins.reg_name(op.mem.base)
+    return None
+
+
 def classify_call(data, regions, cs, call_va):
     """Disassemble the window before call_va and tag x1."""
     fs = func_start(data, regions, call_va)
@@ -185,7 +194,6 @@ def classify_call(data, regions, cs, call_va):
     ctx = []
     for ins in insns:
         m, ops = ins.mnemonic, ins.op_str
-        ctx.append((ins.address, m, ops))
         # writes to x1?
         first = ops.split(",")[0].strip() if ops else ""
         dst1 = first == "x1" and (isa_mnem.is_load(m) or m in _REG_WRITERS
@@ -193,10 +201,19 @@ def classify_call(data, regions, cs, call_va):
         if m == "bl":
             # return value in x0; if x1 follows from x0 we can't see it here
             tag = "UNKNOWN"
+            ctx.append((ins.address, m, ops, None))
         elif dst1:
             r = ops.split(",")
+            mb = None
             if isa_mnem.is_load(m):
-                tag = "MEM"
+                # A load into x1: the base decides whether the destination is
+                # an object pointer (non-stack base, the real candidate class)
+                # or just a stack slot holding a value.  `ldr x1,[sp,#imm]` is
+                # NOT a user-influenced-destination signal; it used to be
+                # lumped into MEM and inflated the candidate class.
+                mb = _mem_base(ins)
+                tag = "MEM-STACK" if mb in ("sp", "wsp", "x29", "w29", "fp") \
+                    else "MEM-OBJ"
             elif m in ("adrp", "adr"):
                 tag = "GLOBAL?"
             elif ops.startswith("x1, sp") or ", sp" in ops.split(",", 1)[1][:6]:
@@ -207,6 +224,9 @@ def classify_call(data, regions, cs, call_va):
                 tag = "REG:" + src
             else:
                 tag = "REGDEF"
+            ctx.append((ins.address, m, ops, mb))
+        else:
+            ctx.append((ins.address, m, ops, None))
     return tag, ctx, fs
 
 
@@ -214,14 +234,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kext", default=None)
     ap.add_argument("--class", dest="cls", default=None,
-                    help="filter comma list, e.g. MEM,REG:*,ARG")
+                    help="filter comma list, e.g. MEM-OBJ,MEM-STACK,REG:*,ARG")
     ap.add_argument("--ctx", type=int, default=0)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--json", default=None)
     a = ap.parse_args()
 
     data, regions = load()
     cs = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
+    cs.detail = True
     callers = build_callers(data, regions, COPYIN, a.kext)
     callers.sort()
     print(f"copyin call sites: {len(callers)}"
@@ -235,21 +257,32 @@ def main():
         key = tag.split(":")[0] if tag.startswith("REG:") else tag
         cnt[key] += 1
     print("classes:", dict(cnt))
+    print(f"MEM split: MEM-OBJ={cnt['MEM-OBJ']}  MEM-STACK={cnt['MEM-STACK']}"
+          f"  (total MEM-shaped loads={cnt['MEM-OBJ'] + cnt['MEM-STACK']})")
     want = None
     if a.cls:
         want = set(x.strip() for x in a.cls.split(","))
     ver = 0
+    out = []
     for tag, cva, kn, fs, ctx in rows:
         key = tag.split(":")[0] if tag.startswith("REG:") else tag
-        if want and not (key in want or tag in want):
+        if want and not (key in want or tag in want
+                         or (key in ("MEM-OBJ", "MEM-STACK") and "MEM" in want)):
             continue
         ver += 1
+        out.append({"tag": tag, "call_va": cva, "kext": kn,
+                    "func": fs, "ctx": [(x[0], x[1], x[2], x[3]) for x in ctx]})
         print(f"\n[{tag}] {cva:#x}  {kn}  func {hex(fs) if fs else '?'}")
         if a.ctx:
-            for addr, m, ops in ctx[-a.ctx:]:
-                print(f"    {addr:#x}: {m} {ops}")
+            for addr, m, ops, mb in ctx[-a.ctx:]:
+                b = f"   base={mb}" if mb else ""
+                print(f"    {addr:#x}: {m} {ops}{b}")
         if a.limit and ver >= a.limit:
             break
+    if a.json:
+        import json
+        json.dump(out, open(a.json, "w"), indent=1)
+        print(f"\nwrote {a.json}")
     return 0
 
 

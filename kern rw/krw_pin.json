@@ -1,0 +1,643 @@
+{
+  "schema": 1,
+  "device": "iPhone14,6",
+  "build": "24A446",
+  "helper_bundle": "com.sptm-lab.SPBYHelper2",
+  "vector": "chunked-produce0-one",
+  "transport": {
+    "host": "127.0.0.1",
+    "port": 2224,
+    "kind": "usb-iproxy"
+  },
+  "kernel_shaped_min": "0xffff000000000000",
+  "backends": [
+    {
+      "id": "decmpfs",
+      "capability": "bounded_disclosure",
+      "address_select": false,
+      "available": true
+    },
+    {
+      "id": "csops",
+      "capability": "bounded_disclosure",
+      "address_select": false,
+      "available": false
+    },
+    {
+      "id": "address_select",
+      "capability": "address_select",
+      "address_select": true,
+      "available": false,
+      "blocker": "no reviewed primitive accepts a caller-supplied kernel address"
+    }
+  ],
+  "gates": {
+    "promote_to_kread_requires": [
+      "address_select_backend"
+    ],
+    "repeatable_requires": {
+      "stable_count_min": 1,
+      "cross_run_matches_min": 1
+    }
+  },
+  "address_select_implemented": [],
+  "candidates": [
+    {
+      "id": "cve-2026-112606",
+      "site": "core kernel (stripped, nsyms=0)",
+      "state": "unlocalized",
+      "note": "type confusion; no app-reachable site pinned in 24A446; requires symbols/source to localize"
+    },
+    {
+      "id": "cve-2026-112665",
+      "site": "AppleSEPKeyStore A 0xfffffff00917dd98 / B 0xfffffff0091b7010 (state switch on [x21+0x50])",
+      "state": "examined_not_primitive",
+      "note": "B accepts object state 2 (same branch as 1) where A allowed only 0/1; a state-management delta, not a copy of uninitialized memory and not an address selector"
+    }
+  ],
+  "symbol_map": {
+    "source": "/System/Library/Kernels/kernel.release.t8142 (macOS 27.2.1 arm64e nlist)",
+    "method": "mnemonic-multiset, unique keys or >=0.90 shape similarity",
+    "maps": {
+      "24A446": "lab/tmp_work/sym_union_24A446.json",
+      "24B119": "lab/tmp_work/sym_map_24B119.json"
+    },
+    "named": {
+      "24A446": 2324,
+      "24B119": 1135
+    },
+    "covers": "exported API only; changed functions are unnamed by construction",
+    "changed_named": {
+      "pairs": 426,
+      "named": 75,
+      "distinct_names": 48,
+      "duplicate_names": 12
+    },
+    "endpoint_anchor": {
+      "method": "behaviour pin (STATUS.md \u00a7349.1) re-verified 2026-11-28 by wrapper disassembly and kext GOT import counts",
+      "copyin": {
+        "va": "0xfffffff00a3acec0",
+        "engine": "0xfffffff00a1f49e0",
+        "bl_caller_functions": 256,
+        "kext_importers": 12
+      },
+      "copyout": {
+        "va": "0xfffffff00a3ada3c",
+        "engine": "0xfffffff00a1f4bb4",
+        "bl_caller_functions": 313,
+        "kext_importers": 14
+      },
+      "copyinstr": {
+        "va": "0xfffffff00a3ad8b0",
+        "engine": "0xfffffff00a1f4ca8",
+        "kext_importers": 3,
+        "reverified": "import count only"
+      },
+      "uiomove": "UNNAMED: 99 kernel functions call both copy wrappers; no exported one-instruction thunk enters any (lab/kc/uiomove_anchor.py, 2,142 imported targets scanned)",
+      "copyoutstr": "0xfffffff00a8b1ea0",
+      "shape_candidates_rejected": "lab/kc/copy_anchor.py list (0xa73866c, 0xa34120c, 0xa4ee148, ...) imported by no kext",
+      "receipt": "results/endpoint_anchor_reconcile_2026-11-28.md",
+      "gives": "names only; no caller-selected kernel address; address_select stays unregistered"
+    },
+    "reachability_blocker": "kext text branches are 100% intra-kext (91,684 of 91,684); kext->kernel calls are stub/indirect, invisible to a bl scan",
+    "callee_graph": {
+      "module": "lab/kc/callee_graph.py",
+      "cache": "lab/tmp_work/callee_graph_24A446.json",
+      "validation": {
+        "sampled": 60,
+        "top1": 0.48,
+        "top3": 0.48,
+        "gated_cases": 14,
+        "gated_accuracy": 1.0,
+        "gate": "score>=0.80 and margin>=0.10"
+      },
+      "anchors": {
+        "copyout": "NO GATED CANDIDATE (best 0.73, 2 shared callees)",
+        "copyin": "NO GATED CANDIDATE (best 0.71, 2 shared callees)",
+        "uiomove": "NO CANDIDATE (macOS symbol is a 1-call thunk)",
+        "copyinstr": "NO CANDIDATE",
+        "copyoutstr": "NO CANDIDATE"
+      },
+      "limit": "copyout has 13 named macOS callees, only panic+memcpy resolve on iOS; both are ubiquitous"
+    },
+    "ios_symbols_available": false,
+    "ios_symbols_evidence": "empty KDK DWARF; no iOS KDK; nsyms=0; no export trie",
+    "ios_symbols": {
+      "kernel_lc_uuid": "DC15DBFE-CEAA-3968-BF5F-C5B5C3587577",
+      "kdk_dir_present": false,
+      "kernel_dsym_on_host": false,
+      "image_nsyms": 0,
+      "image_exports_trie": false,
+      "name_map_entries": 12771,
+      "name_map_contains_endpoints": false,
+      "endpoint_names_absent": [
+        "copyout",
+        "copyin",
+        "copyinstr",
+        "uiomove",
+        "copyio"
+      ],
+      "verdict": "copyout/copyin/uiomove cannot be named on 24A446 from this machine; requires the iOS 27.0.1 (24A446) KDK or a kernel.release.t8110 dSYM with the LC_UUID above",
+      "receipt": "results/store_lead_x27_provenance_2026-11-28.md",
+      "kdk_on_disk": {
+        "paths": [
+          "lab/tmp_work/kdk_2672",
+          "lab/tmp_work/kdk_270",
+          "lab/tmp_work/kdk_272"
+        ],
+        "origin": "dortania/KdkSupportPkg macOS kits",
+        "t8110_kernel_present": false,
+        "kdk_270_t8112_dsym_bytes": 0,
+        "verdict": "macOS-only; cannot name iOS kext functions such as 0xfffffff0082f2548"
+      }
+    },
+    "kdk_recovered": {
+      "kit": "Kernel_Debug_Kit_27.0.1_build_26A434.dmg (sptm-resources/lab/tmp_work/kdk_270)",
+      "xnu": "xnu-13432.1.9~1 (device: xnu-13432.2.10~2 \u2014 same train, one minor revision apart)",
+      "dwarf_bytes": 81027792,
+      "uuid": "8E93DE39-E3F1-35B4-BF19-CD45DDB63361",
+      "code_symbols": 44243,
+      "text_exec_symbols": 29250,
+      "correction": "earlier 'dSYMs are 0 bytes' was an artifact of `pkgutil --expand` skeleton-only extraction; `--expand-full` yields the real 81 MB DWARF",
+      "no_t8110": "all on-disk kits are macOS; the device kernel itself still has no dSYM",
+      "tool": "lab/kc/name_from_kdk.py (names from dSYM symbol-only Mach-O, instructions from plain kernel)",
+      "transfers": {
+        "0xfffffff00a21d968": {
+          "name": "_ipc_right_copyin",
+          "score": 1.0,
+          "kind": "exact mnemonic multiset",
+          "insns": "612 vs 604"
+        },
+        "0xfffffff00a214eac": {
+          "name": null,
+          "best": "_ipc_entry_alloc 0.899 / _ipc_right_lookup_read 0.891",
+          "verdict": "ambiguous"
+        },
+        "0xfffffff00a20b788": {
+          "name": null,
+          "best": "_uipc_send 0.967 / _kevent_register 0.966",
+          "verdict": "ambiguous"
+        }
+      },
+      "receipt": "results/kdk_recovered_and_naming_2026-11-28.md"
+    },
+    "kdk_bulk_transfer": {
+      "iOS_functions": 15728,
+      "named_unique": 3183,
+      "ambiguous": 1554,
+      "unmatched": 10991,
+      "map": "lab/tmp_work/kdk_names_24A446.json",
+      "tool": "lab/kc/kdk_transfer_all.py"
+    },
+    "kdk_named_ipc": {
+      "0xfffffff00a21d968": "_ipc_right_copyin [O] two independent methods (exact multiset 1.000 + 8 shared named callees, Jaccard 0.400)",
+      "0xfffffff00a20b788": "ipc_kmsg copyin path (ipc_kmsg_copyin_from_user-like) [I] bounded by callee signature, not exact",
+      "0xfffffff00a214eac": "UNNAMED \u2014 8 callees, none in the transfer map; best ipc score 0.899 implausible"
+    },
+    "kdk_scope_limit": {
+      "uc_closure": 207,
+      "named": 0,
+      "why": "KDK is a macOS kernel kit; it names com.apple.kernel only, and the app-reachable ANE surface is kext code"
+    }
+  },
+  "store_hunt": {
+    "census": "lab/tmp_work/store_sites_24A446.json",
+    "tool": "lab/kc/store_sites.py",
+    "sites_any_arg": 14677,
+    "sites_non_this_x2_x7": 1238,
+    "decoder_route": "closed: destination bound present in both builds; only match source is stream-influenced (results/decmpfs_zlib_oob_2026-11-25.md)",
+    "status": "no caller-addressed store in any of the 12 app-openable kexts: A_field_kernel=10, B_input_bytes=3, B_unguarded=0; all three B sites read at instruction level and store into kernel-owned destinations; address_select backend not registered",
+    "split": "A_field_kernel vs B_input_bytes (lab/kc/store_taint.py)",
+    "A_field_kernel": 10,
+    "B_input_bytes": 3,
+    "B_unguarded": 0,
+    "kexts_covered": 13,
+    "B_sites_read": [
+      "0xfffffff008967cb4",
+      "0xfffffff008dd246c",
+      "0xfffffff0082f2888"
+    ],
+    "B_verdict": "all three store into kernel-owned destinations; none caller-addressed",
+    "B_site_verdicts": {
+      "0xfffffff008967cb4": "AppleH11ANEInterface: bounded hash-bucket insert, base = kernel table",
+      "0xfffffff008dd246c": "AppleM2ScalerCSCDriver: copy into the kernel-provided output buffer",
+      "0xfffffff0082f2888": "AppleARMPMU: this+0x1c0+8*x27, index = arg1, guard only x27<2^28; OPEN"
+    },
+    "open_lead": {
+      "site": "0xfffffff0082f2888",
+      "function_entry": "0xfffffff0082f2548",
+      "kext": "com.apple.driver.AppleARMPMU",
+      "index_source": "x27 = w20 = function argument x1 (mov w27, w20 @ 0xfffffff0082f264c)",
+      "base": "x21 = this + 0x1c0 (0xfffffff0082f2648); or the gMetaClass object when [this+0x1e4] bit 1 is set",
+      "guard": "cmp x9, w9, sxtw: passes only for x27 < 2^28; x27 >= 2^28 stores through poison 0x2bad...",
+      "reach_if_x1_controlled": "forward-only relative store x21 + 8*x27 (up to +2 GiB), value = argument x2",
+      "reference_search": {
+        "direct_bl_b_256_filesets": 0,
+        "slot_low48_va": 0,
+        "slot_low32_fileoff": 0,
+        "slot_low32_fsetrel": 0,
+        "slot_low32_kernelrel": 0,
+        "armpmu_got_targets": 101,
+        "armpmu_got_contains_target": false,
+        "adrp_add": 0,
+        "movz": 0,
+        "raw4": 0
+      },
+      "status": "CLOSED as an app-reachable surface (2026-11-28): owner class AppleARMPMUPowerSource has no user client and no registry entry; still statically undecidable whether x1 is caller-influenced, but no user path reaches it",
+      "receipt": "results/store_lead_x27_provenance_2026-11-28.md"
+    },
+    "extra_kexts": {
+      "com.apple.driver.AppleEmbeddedTempSensor": {
+        "A_field_kernel": 0,
+        "B_input_bytes": 0,
+        "B_unguarded": 0
+      }
+    }
+  },
+  "write_surface_census": {
+    "store_taint": {
+      "tool": "lab/kc/store_taint.py",
+      "kexts": 12,
+      "A_field_kernel": 10,
+      "B_input_bytes": 3,
+      "B_unguarded": 0
+    },
+    "copyin_destination": {
+      "tool": "lab/kc/copyin_dst.py",
+      "sites": 420,
+      "verdict": "clean (STATUS.md \u00a7139, \u00a7231)"
+    },
+    "double_fetch": {
+      "tool": "lab/kc/double_fetch.py",
+      "kernel_sites": 460,
+      "functions": 286,
+      "exact_hits": 6,
+      "exact_true_rereads": 0,
+      "field_pairs": 2,
+      "openable_kext_copyin_sites": 0,
+      "verdict": "0 validate-then-reread windows; exact hits are 8/16-byte ABI alternatives",
+      "receipt": "results/double_fetch_census_2026-11-28.md"
+    },
+    "status": "no reachable caller-addressed write surface identified by any census; address_select stays unregistered",
+    "length_dependency": {
+      "tool": "lab/kc/double_fetch.py --length",
+      "kernel_sites": 460,
+      "dependencies": 1,
+      "validated": 1,
+      "unvalidated": 0,
+      "refetched": 0,
+      "verdict": "the single dependency (fn 0xfffffff00a41d1b4) range-checks the fetched length to [2,0x2000] and allocates with the same value",
+      "receipt": "results/length_dependency_census_2026-11-28.md"
+    },
+    "user_index_stores": {
+      "tool": "lab/kc/double_fetch.py --index",
+      "kernel_copyin_functions": 286,
+      "stores": 0,
+      "unvalidated": 0,
+      "control": "--control 0xfffffff0082f2888 flags the known ARMPMU store and 11 siblings (exit 0)",
+      "boundary": "validated = any cmp on the index incl. 32-bit overflow checks; helper-fetched indexes and mul/madd scaling out of scope",
+      "receipt": "results/user_index_store_census_2026-11-28.md"
+    }
+  },
+  "runtime_observation": {
+    "date": "2026-11-28",
+    "device": "MiPhone 24A446 uid 501",
+    "mode": "read-only probe (open/close, registry, empty-arg selector sweep)",
+    "AppleARMPMUPowerSource": "not in registry; no user client; owns the open lead -> not app-reachable",
+    "AppleARMPMUPowerSensor": {
+      "open_type": 2,
+      "owner": "com.apple.driver.AppleEmbeddedTempSensor",
+      "selectors_0_39": "all kIOReturnBadArgument with empty args"
+    },
+    "AppleARMPMUTempSensor": {
+      "open_type": 2,
+      "owner": "com.apple.driver.AppleEmbeddedTempSensor",
+      "selectors_0_39": "all kIOReturnBadArgument with empty args"
+    },
+    "helper_defects": [
+      "reg <ARMPMU sensor> crashes the helper",
+      "probe NAME TYPE opens type 0 in the pinned build cacdf228"
+    ],
+    "receipt": "results/armpmu_runtime_reachability_2026-11-28.md"
+  },
+  "session_state": {
+    "date": "2026-11-28",
+    "goal": "kern write repeatable on MiPhone",
+    "met": false,
+    "write_side": "one verified vulnerable site localized on the device build: ANE symbolIndex storeback (AppleH11ANEInterface, 24A446; fix confirmed in 24B119) \u2014 trigger campaign pending; the five negative censuses stand, the ANE path is a kext-internal user-client surface they did not model",
+    "address_side": "copyin/copyout/copyinstr anchored (names only); uiomove unnamed; no iOS symbol source obtainable here",
+    "open_decision": "kindmops: (a) supply iOS 27.0.1 (24A446) KDK or kernel.release.t8110 dSYM UUID DC15DBFE-CEAA-3968-BF5F-C5B5C3587577 into lab/kdk/ to reopen 0xfffffff0082f2548; or (b) rewrite the goal to kread on 24A446 (IOSurface selector-10 validate-then-reread; dynamic test risks a panic = reboot, so static-only under the no-reboot rule)",
+    "not_safe_to_run": "IOSurface selector-10 over-read window dynamic test (panic -> reboot violates the no-reboot constraint)",
+    "write_leads_summary": {
+      "ane_symbolindex": "verified both-build; unreferenced dead code on 24A446",
+      "ipc_request_table": "verified both-build; not user-reachable (1M churn clean, <=4 slots/port, index rides an _ipc_right_copyin arg)",
+      "vm_map_shared_lock": "fix not localized; 459-function changed set bounded; signature needs source or reporter bytes"
+    },
+    "fallback_audit": {
+      "branch_a": "source/KDK/B115 bytes not obtainable on this machine (unpublished tag; kits are 13432.1.9/27.2/26.7.2)",
+      "branch_b": "no straight-line-trigger kernel-write CVE on the board: every remaining straight-line write is userspace heap/stack (ImageIO, libarchive, CoreMedia, audio, LC3); kernel-write lines are ipc (closed), ANE (dead), vm (not localizable)",
+      "verdict": "fallback branch cannot be satisfied without inventing a vulnerability"
+    },
+    "blocked_on_input": {
+      "what": "xnu-13432.2.10 source or KDK, or the reporter's B115 byte sequences for 0xfffffff00ad564fc/0xad56594, into lab/kdk/",
+      "why": "only these make the 84495 saturation check localizable and the mach_vm_* driveability question answerable; all three are unavailable on this machine and unpublished",
+      "state": "awaiting operator input; no further static step available that would not be a guess",
+      "checked": "2026-11-28"
+    },
+    "hunt_status": "automated vm/ipc/ANE hunting exhausted; three leads closed with evidence; goal unmet pending operator input"
+  },
+  "write_leads": {
+    "ane_symbol_index_write": {
+      "cve": [
+        "CVE-2026-84494",
+        "CVE-2026-112696"
+      ],
+      "kext": "com.apple.driver.AppleH11ANEInterface",
+      "build_vulnerable": "24A446 (the device build)",
+      "build_fixed": "24B119",
+      "functions": {
+        "processInputBufferMappingInfo": "0xfffffff0089cef8c",
+        "processOutputBufferMappingInfo": "0xfffffff0089cf524"
+      },
+      "symbolIndex_load": "0xfffffff0089cf050 (ldr w22,[x10]) \u2014 no bound",
+      "storeback": [
+        "0xfffffff0089cf3d0",
+        "0xfffffff0089cf958"
+      ],
+      "oob_reads": "[obj+0x20]+idx*16, [obj+0x40]+idx*0x200",
+      "fixed_gate": "24B119 0xfffffff008a0c4fc ldr w8,[x22,#0x48]; cmp w19,w8; b.hs -> error (twin in output fn)",
+      "primitive": "32-bit write of the index value at table_base + symbolIndex*16; index unbounded 32-bit",
+      "status": "CLOSED for this build: write sites exist and are both-build verified but unreachable on 24A446; UC-reachable ANE surface only copies file bytes and reads mapping records as lookups",
+      "constraint": "device trigger risks kernel panic (reboot forbidden) \u2014 first oracle must target writable memory or use the read path",
+      "lead_source": "https://github.com/Ping-2o/duper-cves (11_kext_oob); all addresses re-verified on the pinned images",
+      "receipt": "results/ane_symbolindex_write_localization_2026-11-28.md",
+      "layout": {
+        "procedure_stride": "0xb40",
+        "mapping_region": "proc*0xb40+0x600",
+        "symbolIndex": "proc*0xb40+0x600+0x204+inputIdx*4 (u32, file-controlled via body memcpy from [x20+0xd8])",
+        "validated_upstream": "procedure count <= 0x100 and declared size covers the records; record contents not validated"
+      },
+      "live_copy": {
+        "24A446": "0xfffffff008972c58 (inlined; umull 0xb40; +0x204; ldr w8,[x11]; lsl #9; add x1,x10,w8,sxtw \u2014 no gate at site)",
+        "24B119": "0xfffffff008982cec (871 insns) \u2014 VERDICT: identical to 24A446's 0x8972c58 (strict diff 0 lines); no gate anywhere in the live pair on either build",
+        "standalone_functions": "processInput/OutputBufferMappingInfo are unreferenced out-of-line copies; the verified B-build gate lives in them only",
+        "verdict": "the fix (24B119 cmp idx,totInputBuffers) exists ONLY in the standalone out-of-line copies; the live inlined pair (A: 0x8971c20/0x8972c58, B: 0x8981cb4/0x8982cec, 1038+871 insns, strict-diff-identical) has no gate on either build \u2014 reachability of the live pair with file-controlled symbolIndex is the open question; if reachable, 27.2 is exposed on the same path",
+        "x0200_block_op": "the x0x200 site feeds bl 0x8abb654 with w2=#0x200 \u2014 a 0x200-byte block operation at table+symbolIndex*0x200 (larger than the 4-byte storeback)"
+      },
+      "loader_chain": "0x89826b4 -> bl 0x8981d24 (real loader, bti c entry) -> ... -> 0x8972c58 family",
+      "user_client": {
+        "class": "H11ANEInUserClient",
+        "vtable": "0xfffffff007dcde18",
+        "slots": 287,
+        "externalMethod_override": "none (slot [168] = inherited IOUserClient::externalMethod)",
+        "own_methods": [
+          14,
+          86,
+          87,
+          172,
+          173,
+          178,
+          186,
+          190,
+          191,
+          203,
+          209,
+          210,
+          216,
+          223
+        ],
+        "selector_to_program_load": "not yet identified"
+      },
+      "tooling_defects": [
+        "pacibsp-only function bounding is wrong: bti c (0xD503245F) entries exist (0x8981d24)"
+      ],
+      "reachability": {
+        "walk": "round 1 (lab/kc/ane_reach.py: bl/b + __DATA pointer words + adrp+ldr dispatch edges; pacibsp entries only \u2014 bti-c entries shattered the graph)",
+        "uc_reachable_pattern_fns": {
+          "0x8980664 makeKernelCopyOfProgramInfo": "UC vtable slot [172] -> 6 hops (0x89fb3bc,0x89fb524,0x89c3da4,0x89b3efc,0x89809f0)",
+          "0x89410d4": "UC vtable slot [191] -> 4 hops (0x89fed30,0x89c09a0,0x89c07d4) \u2014 symbolIndex used as lookup keys only",
+          "0x89809f0": "slot [172] chain",
+          "0x8954990": "slot [172] chain, 10 hops"
+        },
+        "file_bytes_reach_kernel": "YES: makeKernelCopyOfProgramInfo (the verbatim body memcpy) is UC-reachable",
+        "store_shaped_code": "live pair 0x8972c58 and standalone pair are NOT in the UC closure; entry = vtable slot 0x7dc83b0 -> fn 0x8973ad8 -> programLoadFromMachoFile -> 0x8972c58 (slot not in the UC vtable)",
+        "under_approximation": "indexed dispatch-table loads (ldr [xTable, xIdx, lsl #k]) not yet modelled \u2014 closure can only grow; absence is not a negative verdict",
+        "receipt": "results/ane_reach_walk_round1_2026-11-28.md",
+        "walk_round2": {
+          "modelled": "adrp+add table bases + pointer-word runs + direct and indexed (lsl #k) dispatch loads",
+          "edge_census": "2899 functions with out-edges, 6845 edges",
+          "uc_seeds": 18,
+          "uc_closure": 207,
+          "in_closure": [
+            "makeKernelCopyOfProgramInfo",
+            "0x89410d4 (symbolIndex used as lookup keys only)"
+          ],
+          "not_in_closure": [
+            "0x8973ad8",
+            "programLoadFromMachuFile 0x896be68",
+            "live pair 0x8972c58/0x8971c20",
+            "standalone pair"
+          ],
+          "single_inbound_reference": "0x7dc83b0 -> 0x8973c60, which is INSIDE fn 0x8973ad8 (no pacibsp) \u2014 spurious data word, not a vtable slot",
+          "verdict": "the symbolIndex table-index consumer is UNREFERENCED on 24A446 \u2014 dead code; not a viable trigger target"
+        }
+      },
+      "campaign_target": "none for this lead; next: pattern-census inside the 207-function UC closure without the 0xb40/0x204 keying",
+      "uc_index_census": {
+        "tool": "lab/kc/uc_index_census.py",
+        "closure": 207,
+        "hits": 2,
+        "sites": [
+          "0x89c3da4:0x89c3fec str xzr,[x17]",
+          "0x8a7e158:0x8a7e304 str xzr,[x0]"
+        ],
+        "verdict": "both are bounded hash-bucket idioms (and-mask + cmp + udiv/msub, value=xzr); no symbolIndex-shaped consumer reachable",
+        "control": "positive control 0x89cf3d0 flagged (exit 0) after fixing two tracker defects (missing address lineage; csel killing lineage)"
+      }
+    },
+    "ipc_request_table_wave": {
+      "cve": [
+        "CVE-2026-112507 (family)"
+      ],
+      "surface": "XNU ipc_port/ipc_right request tables \u2014 app-reachable via mach ports/messages",
+      "first_measurement": {
+        "assert_section": "__DATA_CONST,__assert",
+        "24A446": "242 records (0xf14)",
+        "24B119": "258 records (0x1018)",
+        "delta": "16 new asserts in 27.2"
+      },
+      "new_ipc_assert_strings": [
+        "ipc_importance.c",
+        "ipc_notify.c",
+        "ipc_object_copyout_dest: strange rights",
+        "ipc_right_terminate: strange type",
+        "pol->pol_movability == IPC_MOVE_POLICY_NEVER"
+      ],
+      "status": "code defect verified both-build; NOT reachable deterministically from an app on 24A446: (a) 1M-iteration churn produced no anomaly, (b) userland can arm at most 4 request slots per port so the table never grows, (c) KDK naming shows the index rides an argument through _ipc_right_copyin in the kmsg copyin path. No remaining userland mechanism for the race reading.",
+      "receipt": "results/uc_census_and_ipc_pivot_2026-11-28.md",
+      "localized": {
+        "fingerprint": "movk x17,#0xb9dc,lsl #48 + autda + ldr [x17,#0x68]! ; 10 sites per build, 1:1",
+        "vulnerable_24A446": {
+          "fn": "0xfffffff00a214eac",
+          "free_path": "0xa2150b0",
+          "oob_read": "0xa2150e0 ldr x9,[x12]",
+          "oob_writes": [
+            "0xa2150e8 str w11,[x12,#8]",
+            "0xa2150ec str xzr,[x12]"
+          ],
+          "shape": "ubfiz idx*16; add table+idx*16 -> x12; cmp; csel x10,xzr,x12,hi (bound DISCARDED); accesses via x12"
+        },
+        "fixed_24B119": {
+          "fn": "0xfffffff00a254ed4",
+          "gate": "0xa25517c cmp x9,x10; b.hi 0xa2551dc (trap brk #0xbffc, assert record 0x7c7bda0)",
+          "null_traps": "cbz x16 at 0xa255144 (ipr != NULL)"
+        },
+        "census_corroboration": "str xzr,[x12]: 14 sites in 24A446 vs 13 in 24B119 \u2014 the A-only one is this free-path store"
+      },
+      "campaign_risk": "an out-of-range success writes 16 bytes at an uncontrollable table-relative address -> panic/reboot possible; no-reboot rule forbids a blind attempt",
+      "caller_trace": {
+        "callers": 1,
+        "call_site": "0xa20c29c in fn 0xa20b788",
+        "index_reg": "x26",
+        "index_origin": "ldr w26,[x27,#0xc] at 0xa20c080 \u2014 32-bit kernel object field",
+        "pre_use_checks": "cbz w26 (NULL) + ldrh/ldrh cmp at 0xa20c1c0 on other fields",
+        "verdict": "NO race-free path to idx >= table_entries; index is kernel-recorded state, not user input",
+        "residual": "object type at x27 and all writers of +0xc not audited",
+        "index_object": {
+          "reg": "x27 (= x26 at 0xa20bfe0; x26 arrived as arg5 of bl 0xa21d968, an ipc-right-style helper)",
+          "field": "u32 at +0xc, loaded at 0xa20c080",
+          "type": "NOT IDENTIFIED \u2014 image has nsyms=0, no RTTI, no strings on this path; candidates ipc_port / ipc_kmsg / space bookkeeping cannot be discriminated"
+        },
+        "writer_audit": "NOT EXECUTABLE without symbols: 'writers of +0xc of an untyped object' degrades to every str w?,[x?,#0xc] in a 15,728-function image",
+        "source_layout": {
+          "source": "apple-oss-distributions/xnu @ xnu-12377.121.6 (nearest published; device is xnu-13432.2.10 \u2014 drift caveat)",
+          "confirmed": "ipc_port.ip_requests at +0x68, ip_sorights +0x8c, struct size 0x90 \u2014 matches the binary fingerprint",
+          "space_ruled_out": "ipc_space +0xc = is_table_hashed; no +0x68 table",
+          "x27_not_port": "fn 0xa20b788 never touches [x27+0x68]; only [x26,#8] and [x27,#0xc] \u2014 object type still unnamed",
+          "conclusion": "race-only verdict unchanged; writer audit impossible without symbols (three routes converge)"
+        },
+        "named_path": "0xa20b788 = kmsg send copyin path; calls ipc_right_copyin (0xa21d968); the u32 at [x27+0xc] rides in as an argument of that copyin call \u2014 more consistent with a rights/cleanup code than with a stored request-table index"
+      }
+    },
+    "vm_map_shared_lock_84495": {
+      "cve": [
+        "CVE-2026-84495",
+        "CVE-2026-112474"
+      ],
+      "shape": "vm_map_entry shared-lock count increment: 27.0 unchecked atomic, 27.2 saturation traps",
+      "instrument": "atomic scan with capstone skipdata (linear disasm aborts at literal pools without it)",
+      "calibration": {
+        "24A446_atomic_sites": 19445,
+        "24B119_atomic_sites": 19546,
+        "atomic_plus_trap_sites": "95 in each build \u2014 not discriminating"
+      },
+      "status": "NOT LOCALIZED and the automated hunt is exhausted: mnemonic pairing (candidate refuted), RMW-adjacent insertions (noise), rewrite-aware caller context (373 pairs \u2192 1 vm pair, bodies identical), lock/map caller filter (6 pairs; the +54 one is a wholesale rewrite). Remaining routes all require operator input (source/KDK/B115 bytes).",
+      "receipt": "results/nameless_kext_and_atomic_lead_2026-11-28.md",
+      "pairing": {
+        "tool": "lab/kc/atomic_fix_pair.py",
+        "A_functions": 15728,
+        "B_functions": 15749,
+        "unchanged": 15290,
+        "changed": 459,
+        "changed_with_atomics": 224,
+        "minimal_change_atomic_pairs": 55,
+        "diffs_with_control_flow": 45
+      },
+      "refuted": [
+        "A 0xa835088/B 0xa878eb8 inserted brk \u2014 pre-existing brk #0x5519 receipts in both builds",
+        "A 0xa45d640/B 0xa49e6d0 inserted brk \u2014 same receipt idiom"
+      ],
+      "naming_limit": "only 1 of the 459 changed functions is KDK-named: the transfer keys on identical multisets, and changed functions are by definition not identical",
+      "signature_attempt": {
+        "changed_atomic_fns": 224,
+        "rmw32_sites": 936,
+        "clamp_shaped_neighbours": 931,
+        "verdict": "no discriminating signature: 931/936 is guard noise (PAC/overflow/refcount checks); needs the field offset from xnu-13432.2.10 source or the reporter's B115 bytes"
+      },
+      "pairing_hunt": {
+        "candidates": "61 non-equal blocks within 8 insns of a 32-bit RMW in the 55 minimal-change pairs",
+        "best_candidate": "A 0xa2ecac0 / B 0xa32cec8 (ratio 0.976, inserted cmp|csel near a casa)",
+        "read_result": "REFUTED \u2014 the saturated increments (ldadd; cmn; b.hs) and the overflow checks are IDENTICAL in both builds; the only delta is a guard merge (cmp #0; csel wzr,w9,ne) \u2014 not a counter saturation",
+        "conclusion": "the pairing route cannot localize 84495 in this build: the fix is not a local insertion next to an RMW; it is likely a wholesale rewrite that mnemonic pairing cannot align"
+      },
+      "rewrite_pairing": {
+        "tool": "lab/kc/rewrite_pair.py \u2014 identity by caller context (callers are unchanged and nameable)",
+        "calibration": {
+          "identical_pairs": 12834,
+          "changed_B": 459,
+          "candidate_pairs": 373,
+          "with_vm_named_caller": 2
+        },
+        "first_pair": {
+          "A": "0xa31dbcc (54)",
+          "B": "0xa35e4f4 (57)",
+          "callers": "0xa296638, 0xa30343c, _vm_map_create_with_page_shift",
+          "verdict": "bodies identical; the +3 insns belong to the adjacent helper, which gained `ldrb w8,[x0,#0x2c]; cmp w8,#0xe; b.hs` \u2014 a state/type bound, not a shared-lock saturation"
+        },
+        "next": "enumerate all 373 pairs, keep those with vm_map_*/vm_page_* callers, read their size deltas",
+        "enumeration": {
+          "pairs": 373,
+          "with_vm_named_caller": 1,
+          "the_pair": "A 0xa31dbcc \u2194 B 0xa35e4f4 (\u0394+3) \u2014 bodies identical, delta is a state/type bound in the adjacent helper",
+          "yield": "no new vm-context candidate",
+          "coverage_limit": "the channel sees a vm caller only if that caller is KDK-named; 3,183 of 15,728 A functions are named (20%)"
+        },
+        "lock_map_filter": {
+          "pairs_with_lock_map_pmap_callers": 6,
+          "largest": "A 0xa30c7fc (394) \u2194 B 0xa34d02c (448) \u0394+54, caller _remap_and_wire_guest_ipa",
+          "read": "wholesale rewrite \u2014 dozens of insert/delete blocks across the whole body (60-insn insert, 37-insn insert); no isolable saturation check",
+          "small_candidates": [
+            "A 0xa343178 (59) \u2194 B 0xa383d0c (63) \u0394+4 caller _buf_map_range \u2014 not read"
+          ]
+        }
+      }
+    },
+    "ioport_widen_candidate": {
+      "fn": "0xfffffff00a78f1d4 (unnamed)",
+      "surface": "BSD syscall/trap entry set; straight-line (no race)",
+      "mechanism": "32-bit ABI path: copyin(arg2 -> obj, arg3<<3) then in-place widen loop writing 16 bytes at i*16 for i<arg3 (needs arg3*16 capacity); 64-bit path copies arg3<<4 and skips widening",
+      "safety_condition": "capacity of the object at x20 (from lookup 0xa75e7a4) must be >= arg3*16; no bound on arg3 is visible in this function",
+      "next": "read 0xa75e7a4 + its allocation to see whether capacity derives from arg3*16, a fixed size, or the copied length",
+      "receipt": "results/ioport_widen_candidate_2026-11-28.md"
+    }
+  },
+  "ipc_oracle": {
+    "status": "EXECUTED (operator-granted panic window) \u2014 no anomaly",
+    "why": "the only observable signal is a panic; a silent OOB write is unobservable from userspace (no read primitive)",
+    "stimulus": "mach_port_allocate + mach_port_request_notification + concurrent send/teardown loop (helper builtin `ipcrace`, not yet written)",
+    "signature": "panic PC inside 0xa2150b0-0xa2150f8 (or later heap-corruption panic)",
+    "alternative": "supply the 24A446 KDK / kernel.release.t8110 dSYM (UUID DC15DBFE-CEAA-3968-BF5F-C5B5C3587577) -> static determinism answer, no device risk",
+    "doc": "results/ipc_panic_oracle_design_2026-11-28.md",
+    "results": {
+      "mix_1M": {
+        "iters": 1000000,
+        "requests": 3000000,
+        "sends": 2000000,
+        "destroys": 1000000,
+        "errors": 0,
+        "wall_s": 1.94,
+        "rate_per_s": 516000
+      },
+      "mix_200k": {
+        "iters": 200000,
+        "errors": 0,
+        "wall_s": 0.42
+      },
+      "smoke_2k": {
+        "iters": 2000,
+        "errors": 0
+      },
+      "sp_dead": "hang in a kernel-side notification-teardown wait (harness limitation); device stays alive",
+      "panic": false,
+      "reboot": false,
+      "receipt": "results/ipcrace_campaign_2026-11-28.md"
+    },
+    "growth_variant": {
+      "modes": "ipcrace grow|growmix (long-lived ports, distinct msgids, senders hammering)",
+      "grow": "ports=64 slots/port=64 armed=256 rejected=3840 maxSlotsOnOnePort=4",
+      "growmix": "ports=512 slots/port=128 armed=2048 rejected=63488 maxSlotsOnOnePort=4",
+      "verdict": "exactly 4 request slots per port are accepted; every further msgid is rejected -> ipc_port_request_grow is unreachable from userland; no panic",
+      "receipt": "results/ipcrace_growth_variant_2026-11-28.md"
+    }
+  }
+}

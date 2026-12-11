@@ -32,6 +32,11 @@ MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def kext_containing(regions, va):
     for f0, f1, v, kn, sn in regions:
         if v <= va < v + (f1 - f0):
@@ -60,6 +65,8 @@ def main(argv=None):
     ap.add_argument("--len", type=int, default=0)
     ap.add_argument("--no-strings", action="store_true")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard(args.kernel)
 
     va = int(args.va, 16)
     data = open(args.kernel, "rb").read()

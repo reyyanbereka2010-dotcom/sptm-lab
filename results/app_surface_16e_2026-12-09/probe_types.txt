@@ -1,0 +1,68 @@
+### probe -types AGXAcceleratorG17P
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AGXAcceleratorG17P       svc=0x326f t0=0xe00002c7(Unsupported) t1=0x0(success) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)
+### probe -types AHSTemperatureReporter
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AHSTemperatureReporter   svc=0x155b t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AOPTouchHIDDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AOPTouchHIDDriver        svc=0x9c7b t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleARMPMUPowerSensor
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleARMPMUPowerSensor   svc=0x56263 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleARMPMUTempSensor
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleARMPMUTempSensor    svc=0x5600f t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleCLCD2
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleCLCD2               svc=0x55f33 t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+(read-only: matched services were only opened and closed)
+### probe -types AppleEmbeddedNVMeTemperatureSensor
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleEmbeddedNVMeTemperatureSensor svc=0x7fa87 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleJPEGDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleJPEGDriver          svc=0x55e0f t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+(read-only: matched services were only opened and closed)
+### probe -types AppleKeyStore
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleKeyStore            svc=0x55d5b t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+(read-only: matched services were only opened and closed)
+### probe -types AppleM2ScalerCSCDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleM2ScalerCSCDriver   svc=0x55c33 t0=0x0(success) t1=0x0(success) t2=0x0(success) t3=0x0(success) t4=0x0(success) t5=0x0(success) t6=0x0(success) t7=0x0(success)
+(read-only: matched services were only opened and closed)
+### probe -types AppleM68Buttons
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleM68Buttons          svc=0x55b2f t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleProxHIDEventDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleProxHIDEventDriver  svc=0x55a23 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleSPUHIDDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleSPUHIDDriver        svc=0x7fc33 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types AppleSPUVD6287
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  AppleSPUVD6287           svc=0x55933 t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types H1xANELoadBalancer
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  H1xANELoadBalancer       svc=0x5570f t0=0xe00002c7(Unsupported) t1=0x0(success) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0x0(success) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)
+### probe -types IOHIDEventDriver
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  IOHIDEventDriver         svc=0x5563f t0=0xe00002c2(BadArgument) t1=0xe00002c2(BadArgument) t2=0x0(success) t3=0xe00002c2(BadArgument) t4=0xe00002c2(BadArgument) t5=0xe00002c2(BadArgument) t6=0xe00002c2(BadArgument) t7=0xe00002c2(BadArgument)
+(read-only: matched services were only opened and closed)
+### probe -types IOSurfaceRoot
+probe — open-type sweep 0-7 from this container (task 0x203; 0x0(success) names the real client type)
+  IOSurfaceRoot            svc=0x7fe0f t0=0x0(success) t1=0xe00002c7(Unsupported) t2=0xe00002c7(Unsupported) t3=0xe00002c7(Unsupported) t4=0xe00002c7(Unsupported) t5=0xe00002c7(Unsupported) t6=0xe00002c7(Unsupported) t7=0xe00002c7(Unsupported)
+(read-only: matched services were only opened and closed)

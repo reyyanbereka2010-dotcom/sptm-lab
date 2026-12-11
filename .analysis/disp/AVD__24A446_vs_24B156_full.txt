@@ -1,0 +1,793 @@
+com.apple.driver.AppleAVD: funcs 2328 -> 2328, __text 0x68a14 -> 0x68a1c (+0x8)
+sequence-changed functions: 23 paired, 0 removed, 0 added
+  0xfffffff0086592e4 -> 0xfffffff008683884  ins 57 -> 57 (+0)  cmp 2
+    [replace] old#22:23 new#22:23
+     O    18 movk w25, #N, lsl #16
+     O    19 mov w26, #N
+     O    20 movk w26, #1, lsl #16
+     O    21 adrp x27, #N
+     O>   22 add x27, x27, #0
+     O    23 adrp x20, #N
+     O    24 add x20, x20, #N
+     O    25 adrp x21, #N
+     O    26 ldr x21, [x21, #N]
+     N    18 movk w25, #N, lsl #16
+     N    19 mov w26, #N
+     N    20 movk w26, #1, lsl #16
+     N    21 adrp x27, #N
+     N>   22 add x27, x27, #N
+     N    23 adrp x20, #N
+     N    24 add x20, x20, #N
+     N    25 adrp x21, #N
+     N    26 ldr x21, [x21, #N]
+  0xfffffff008661e20 -> 0xfffffff00868c3c0  ins 5 -> 5 (+0)  cmp 0
+    [replace] old#3:4 new#3:4
+     O     0 bti c
+     O     1 mov x1, x0
+     O     2 adrp x0, #N
+     O>    3 add x0, x0, #N
+     O     4 b #N
+     N     0 bti c
+     N     1 mov x1, x0
+     N     2 adrp x0, #N
+     N>    3 add x0, x0, #8
+     N     4 b #N
+  0xfffffff00866e7fc -> 0xfffffff008698d9c  ins 86 -> 86 (+0)  cmp 0
+    [replace] old#14:15 new#14:15
+     O    10 add x2, x2, #N
+     O    11 mov x3, x20
+     O    12 bl #N
+     O    13 adrp x16, #N
+     O>   14 add x16, x16, #8
+     O    15 add x16, x16, #N
+     O    16 mov x17, x0
+     O    17 movk x17, #N, lsl #48
+     O    18 pacda x16, x17
+     N    10 add x2, x2, #N
+     N    11 mov x3, x20
+     N    12 bl #N
+     N    13 adrp x16, #N
+     N>   14 add x16, x16, #N
+     N    15 add x16, x16, #N
+     N    16 mov x17, x0
+     N    17 movk x17, #N, lsl #48
+     N    18 pacda x16, x17
+  0xfffffff0086734c4 -> 0xfffffff00869da64  ins 3795 -> 3795 (+0)  cmp 219
+    [replace] old#2824:2825 new#2824:2825
+     O  2820 add x3, x3, #N
+     O  2821 mov w2, #0
+     O  2822 bl #N
+     O  2823 adrp x0, #N
+     O> 2824 add x0, x0, #N
+     O  2825 bl #N
+     O  2826 ldr x22, [sp, #N]
+     O  2827 ldr x8, [sp, #N]
+     O  2828 ldr x2, [x8, x22, lsl #3]
+     N  2820 add x3, x3, #N
+     N  2821 mov w2, #0
+     N  2822 bl #N
+     N  2823 adrp x0, #N
+     N> 2824 add x0, x0, #8
+     N  2825 bl #N
+     N  2826 ldr x22, [sp, #N]
+     N  2827 ldr x8, [sp, #N]
+     N  2828 ldr x2, [x8, x22, lsl #3]
+  0xfffffff008680cf8 -> 0xfffffff0086ab298  ins 192 -> 192 (+0)  cmp 8
+    [replace] old#94:95 new#94:95
+     O    90 add x0, x0, #N
+     O    91 adrp x1, #N
+     O    92 ldr x1, [x1, #N]
+     O    93 adrp x3, #N
+     O>   94 add x3, x3, #2
+     O    95 mov w2, #0
+     O    96 bl #N
+     O    97 b #N
+     O    98 add x23, x21, #5, lsl #12
+     N    90 add x0, x0, #N
+     N    91 adrp x1, #N
+     N    92 ldr x1, [x1, #N]
+     N    93 adrp x3, #N
+     N>   94 add x3, x3, #N
+     N    95 mov w2, #0
+     N    96 bl #N
+     N    97 b #N
+     N    98 add x23, x21, #5, lsl #12
+  0xfffffff008683ae8 -> 0xfffffff0086ae088  ins 88 -> 88 (+0)  cmp 3
+    [replace] old#46:47 new#46:47
+     O    42 add x0, x0, #N
+     O    43 adrp x1, #N
+     O    44 ldr x1, [x1, #N]
+     O    45 adrp x3, #N
+     O>   46 add x3, x3, #N
+     O    47 mov w2, #N
+     O    48 bl #N
+     O    49 add x8, x19, #N
+     O    50 lsl x9, x22, #3
+     N    42 add x0, x0, #N
+     N    43 adrp x1, #N
+     N    44 ldr x1, [x1, #N]
+     N    45 adrp x3, #N
+     N>   46 add x3, x3, #2
+     N    47 mov w2, #N
+     N    48 bl #N
+     N    49 add x8, x19, #N
+     N    50 lsl x9, x22, #3
+  0xfffffff0086962b4 -> 0xfffffff0086c0854  ins 17 -> 17 (+0)  cmp 0
+    [replace] old#8:9 new#8:9
+     O     4 add x29, sp, #N
+     O     5 mov x19, x0
+     O     6 bl #N
+     O     7 adrp x0, #N
+     O>    8 add x0, x0, #N
+     O     9 mov x1, x19
+     O    10 ldp x29, x30, [sp, #N]
+     O    11 ldp x20, x19, [sp], #N
+     O    12 autibsp 
+     N     4 add x29, sp, #N
+     N     5 mov x19, x0
+     N     6 bl #N
+     N     7 adrp x0, #N
+     N>    8 add x0, x0, #8
+     N     9 mov x1, x19
+     N    10 ldp x29, x30, [sp, #N]
+     N    11 ldp x20, x19, [sp], #N
+     N    12 autibsp 
+  0xfffffff0086971b0 -> 0xfffffff0086c1750  ins 32 -> 32 (+0)  cmp 0
+    [replace] old#22:23 new#22:23
+     O    18 mov x3, x19
+     O    19 bl #N
+     O    20 and w21, w21, w0
+     O    21 adrp x1, #N
+     O>   22 add x1, x1, #8
+     O    23 mov x0, x20
+     O    24 mov w2, #6
+     O    25 mov x3, x19
+     O    26 bl #N
+     N    18 mov x3, x19
+     N    19 bl #N
+     N    20 and w21, w21, w0
+     N    21 adrp x1, #N
+     N>   22 add x1, x1, #N
+     N    23 mov x0, x20
+     N    24 mov w2, #6
+     N    25 mov x3, x19
+     N    26 bl #N
+  0xfffffff008698ec8 -> 0xfffffff0086c3468  ins 90 -> 90 (+0)  cmp 6
+    [replace] old#18:19 new#18:19
+     O    14 add x0, x0, #N
+     O    15 adrp x1, #N
+     O    16 ldr x1, [x1, #N]
+     O    17 adrp x3, #N
+     O>   18 add x3, x3, #N
+     O    19 mov w2, #N
+     O    20 bl #N
+     O    21 b #N
+     O    22 cmp w2, #5
+     N    14 add x0, x0, #N
+     N    15 adrp x1, #N
+     N    16 ldr x1, [x1, #N]
+     N    17 adrp x3, #N
+     N>   18 add x3, x3, #5
+     N    19 mov w2, #N
+     N    20 bl #N
+     N    21 b #N
+     N    22 cmp w2, #5
+  0xfffffff00869dbe4 -> 0xfffffff0086c8184  ins 162 -> 162 (+0)  cmp 14
+    [replace] old#55:56 new#55:56
+     O    51 add x0, x0, #N
+     O    52 adrp x1, #N
+     O    53 ldr x1, [x1, #N]
+     O    54 adrp x3, #N
+     O>   55 add x3, x3, #0
+     O    56 mov w2, #0
+     O    57 bl #N
+     O    58 mov w9, #N
+     O    59 movk w9, #2, lsl #16
+     N    51 add x0, x0, #N
+     N    52 adrp x1, #N
+     N    53 ldr x1, [x1, #N]
+     N    54 adrp x3, #N
+     N>   55 add x3, x3, #N
+     N    56 mov w2, #0
+     N    57 bl #N
+     N    58 mov w9, #N
+     N    59 movk w9, #2, lsl #16
+  0xfffffff0086a5e0c -> 0xfffffff0086d03ac  ins 135 -> 135 (+0)  cmp 13
+    [replace] old#73:74 new#73:74
+     O    69 add x0, x0, #N
+     O    70 adrp x1, #N
+     O    71 ldr x1, [x1, #N]
+     O    72 adrp x3, #N
+     O>   73 add x3, x3, #4
+     O    74 mov w2, #N
+     O    75 bl #N
+     O    76 mov w0, #0
+     O    77 b #N
+     N    69 add x0, x0, #N
+     N    70 adrp x1, #N
+     N    71 ldr x1, [x1, #N]
+     N    72 adrp x3, #N
+     N>   73 add x3, x3, #N
+     N    74 mov w2, #N
+     N    75 bl #N
+     N    76 mov w0, #0
+     N    77 b #N
+  0xfffffff0086a6238 -> 0xfffffff0086d07d8  ins 179 -> 179 (+0)  cmp 9
+    [replace] old#34:35 new#34:35
+     O    30 add x0, x0, #N
+     O    31 adrp x1, #N
+     O    32 ldr x1, [x1, #N]
+     O    33 adrp x3, #N
+     O>   34 add x3, x3, #N
+     O    35 mov w2, #0
+     O    36 bl #N
+     O    37 b #N
+     O    38 cbz w9, #N
+     N    30 add x0, x0, #N
+     N    31 adrp x1, #N
+     N    32 ldr x1, [x1, #N]
+     N    33 adrp x3, #N
+     N>   34 add x3, x3, #6
+     N    35 mov w2, #0
+     N    36 bl #N
+     N    37 b #N
+     N    38 cbz w9, #N
+  0xfffffff0086ac850 -> 0xfffffff0086d6df0  ins 272 -> 294 (+22)  cmp 16
+    [replace] old#20:21 new#20:21
+     O    16 ldr x8, [x8, #N]
+     O    17 ldr x8, [x8]
+     O    18 stur x8, [x29, #N]
+     O    19 add x26, x0, #5, lsl #12
+     O>   20 and w24, w1, #N
+     O    21 ldr x8, [x0, #N]
+     O    22 mov w9, #N
+     O    23 umull x9, w24, w9
+     O    24 add x27, x8, x9
+     N    16 ldr x8, [x8, #N]
+     N    17 ldr x8, [x8]
+     N    18 stur x8, [x29, #N]
+     N    19 add x26, x0, #5, lsl #12
+     N>   20 and w19, w1, #N
+     N    21 ldr x8, [x0, #N]
+     N    22 mov w9, #N
+     N    23 umull x9, w19, w9
+     N    24 add x27, x8, x9
+    [replace] old#23:24 new#23:24
+     O    19 add x26, x0, #5, lsl #12
+     O    20 and w24, w1, #N
+     O    21 ldr x8, [x0, #N]
+     O    22 mov w9, #N
+     O>   23 umull x9, w24, w9
+     O    24 add x27, x8, x9
+     O    25 cmp w3, #0
+     O    26 mov w8, #N
+     O    27 ccmp w3, w8, #4, ne
+     N    19 add x26, x0, #5, lsl #12
+     N    20 and w19, w1, #N
+     N    21 ldr x8, [x0, #N]
+     N    22 mov w9, #N
+     N>   23 umull x9, w19, w9
+     N    24 add x27, x8, x9
+     N    25 cmp w3, #0
+     N    26 mov w8, #N
+     N    27 ccmp w3, w8, #4, ne
+    [replace] old#28:29 new#28:29
+     O    24 add x27, x8, x9
+     O    25 cmp w3, #0
+     O    26 mov w8, #N
+     O    27 ccmp w3, w8, #4, ne
+     O>   28 cset w19, ne
+     O    29 cbz w3, #N
+     O    30 cmp w22, #N
+     O    31 b.eq #N
+     O    32 cmp x23, #0
+     N    24 add x27, x8, x9
+     N    25 cmp w3, #0
+     N    26 mov w8, #N
+     N    27 ccmp w3, w8, #4, ne
+     N>   28 cset w28, ne
+     N    29 cbz w3, #N
+     N    30 cmp w22, #N
+     N    31 b.eq #N
+     N    32 cmp x23, #0
+    [replace] old#35:36 new#35:36
+     O    31 b.eq #N
+     O    32 cmp x23, #0
+     O    33 cset w8, ne
+     O    34 ldr w9, [x26, #N]
+     O>   35 stp x24, x8, [sp, #N]
+     O    36 mov x8, x22
+     O    37 stp x21, x8, [sp, #N]
+     O    38 str x9, [sp, #N]
+     O    39 ldr x8, [sp, #N]
+     N    31 b.eq #N
+     N    32 cmp x23, #0
+     N    33 cset w8, ne
+     N    34 ldr w9, [x26, #N]
+     N>   35 stp x19, x8, [sp, #N]
+     N    36 mov x8, x22
+     N    37 stp x21, x8, [sp, #N]
+     N    38 str x9, [sp, #N]
+     N    39 ldr x8, [sp, #N]
+    [replace] old#56:57 new#56:70
+     O    52 cset w8, ne
+     O    53 mov w9, w21
+     O    54 stp xzr, x9, [sp, #N]
+     O    55 sxtw x25, w22
+     O>   56 stp x25, x24, [sp, #N]
+     O    57 stp x8, xzr, [sp, #N]
+     O    58 ldr w1, [x27, #N]
+     O    59 ldr w24, [x27, #N]
+     O    60 ldr w8, [x27, #N]
+     N    52 cset w8, ne
+     N    53 mov w9, w21
+     N    54 stp xzr, x9, [sp, #N]
+     N    55 sxtw x25, w22
+     N>   56 stp x25, x19, [sp, #N]
+     N>   57 add x9, x20, #N
+     N>   58 mov w10, #N
+     N>   59 movk w10, #N, lsl #16
+     N>   60 umull x10, w21, w10
+     N>   61 lsr x10, x10, #N
+     N>   62 add w10, w10, w10, lsl #3
+     N>   63 sub w10, w21, w10
+     N>   64 ubfiz x10, x10, #3, #N
+     N>   65 cmp x10, w10, sxtw
+     N>   66 add x11, x9, w10, sxtw
+     N>   67 add x16, x9, x10
+     N>   68 movk x16, #N, lsl #48
+     N>   69 csel x11, x11, x16, eq
+     N    70 stp x8, xzr, [sp, #N]
+     N    71 ldr w8, [x27, #N]
+     N    72 ldr w24, [x27, #N]
+     N    73 ldr x9, [x11]
+    [replace] old#58:59 new#71:72
+     O    54 stp xzr, x9, [sp, #N]
+     O    55 sxtw x25, w22
+     O    56 stp x25, x24, [sp, #N]
+     O    57 stp x8, xzr, [sp, #N]
+     O>   58 ldr w1, [x27, #N]
+     O    59 ldr w24, [x27, #N]
+     O    60 ldr w8, [x27, #N]
+     O    61 cbz w8, #N
+     O    62 mov x0, x20
+     N    67 add x16, x9, x10
+     N    68 movk x16, #N, lsl #48
+     N    69 csel x11, x11, x16, eq
+     N    70 stp x8, xzr, [sp, #N]
+     N>   71 ldr w8, [x27, #N]
+     N    72 ldr w24, [x27, #N]
+     N    73 ldr x9, [x11]
+     N    74 str xzr, [x11]
+     N    75 ldr w10, [x27, #N]
+    [replace] old#60:65 new#73:90
+     O    56 stp x25, x24, [sp, #N]
+     O    57 stp x8, xzr, [sp, #N]
+     O    58 ldr w1, [x27, #N]
+     O    59 ldr w24, [x27, #N]
+     O>   60 ldr w8, [x27, #N]
+     O>   61 cbz w8, #N
+     O>   62 mov x0, x20
+     O>   63 mov x2, x24
+     O>   64 mov x3, x21
+     O    65 bl #N
+     O    66 b #N
+     O    67 ldr w8, [x27, #N]
+     O    68 cbz w8, #N
+     N    69 csel x11, x11, x16, eq
+     N    70 stp x8, xzr, [sp, #N]
+     N    71 ldr w8, [x27, #N]
+     N    72 ldr w24, [x27, #N]
+     N>   73 ldr x9, [x11]
+     N>   74 str xzr, [x11]
+     N>   75 ldr w10, [x27, #N]
+     N>   76 cbnz w10, #N
+     N>   77 ldr w10, [x26, #N]
+     N>   78 cbnz w10, #N
+     N>   79 cbz x9, #N
+     N>   80 adds w10, w8, w24
+     N>   81 b.hs #N
+     N>   82 ldr w11, [x9, #N]
+     N>   83 cmp w10, w11
+     N>   84 b.hi #N
+     N>   85 ldr x9, [x9, #8]
+     N>   86 cmp w24, #N
+     N>   87 mov w10, #N
+     N>   88 csel w1, w24, w10, lo
+     N>   89 add x0, x9, x8
+     N    90 bl #N
+     N    91 ldrb w8, [x26, #N]
+     N    92 tbz w8, #0, #N
+     N    93 mov w8, #1
+    [delete] old#66:69 new#91:91
+     O    62 mov x0, x20
+     O    63 mov x2, x24
+     O    64 mov x3, x21
+     O    65 bl #N
+     O>   66 b #N
+     O>   67 ldr w8, [x27, #N]
+     O>   68 cbz w8, #N
+     O    69 ldrb w8, [x26, #N]
+     O    70 tbz w8, #0, #N
+     O    71 mov w8, #1
+     O    72 strb w8, [x27, #N]
+     N    87 mov w10, #N
+     N    88 csel w1, w24, w10, lo
+     N    89 add x0, x9, x8
+     N    90 bl #N
+     N    91 ldrb w8, [x26, #N]
+     N    92 tbz w8, #0, #N
+     N    93 mov w8, #1
+     N    94 strb w8, [x27, #N]
+    [replace] old#75:76 new#97:98
+     O    71 mov w8, #1
+     O    72 strb w8, [x27, #N]
+     O    73 strb wzr, [x26, #N]
+     O    74 cbz x23, #N
+     O>   75 eor w8, w19, #1
+     O    76 cbz w8, #N
+     O    77 add x8, x27, #N
+     O    78 ldr q0, [x23]
+     O    79 str q0, [x8]
+     N    93 mov w8, #1
+     N    94 strb w8, [x27, #N]
+     N    95 strb wzr, [x26, #N]
+     N    96 cbz x23, #N
+     N>   97 eor w8, w28, #1
+     N    98 cbz w8, #N
+     N    99 add x8, x27, #N
+     N   100 ldr q0, [x23]
+     N   101 str q0, [x8]
+  0xfffffff0086acc90 -> 0xfffffff0086d7288  ins 35 -> 14 (-21)  cmp 2
+    [replace] old#1:24 new#1:3
+     O     0 bti c
+     O>    1 mov w8, #N
+     O>    2 add x8, x0, x8
+     O>    3 ldr w8, [x8]
+     O>    4 and w8, w8, #N
+     O>    5 cmp w8, #1
+     O>    6 b.ne #N
+     O>    7 add x8, x0, #N
+     O>    8 mov w9, #N
+     O>    9 movk w9, #N, lsl #16
+     O>   10 umull x9, w3, w9
+     O>   11 lsr x9, x9, #N
+     O>   12 add w9, w9, w9, lsl #3
+     O>   13 sub w9, w3, w9
+     O>   14 ubfiz x9, x9, #3, #N
+     O>   15 cmp x9, w9, sxtw
+     O>   16 add x10, x8, w9, sxtw
+     O>   17 add x16, x8, x9
+     O>   18 movk x16, #N, lsl #48
+     O>   19 csel x10, x10, x16, eq
+     O>   20 ldr x8, [x10]
+     O>   21 str xzr, [x10]
+     O>   22 cbz x8, #N
+     O>   23 adds w9, w1, w2
+     O    24 b.hs #N
+     O    25 ldr w10, [x8, #N]
+     O    26 cmp w9, w10
+     O    27 b.ls #N
+     N     0 bti c
+     N>    1 cbz x1, #N
+     N>    2 adds w8, w2, w3
+     N     3 b.hs #N
+     N     4 ldr w9, [x1, #N]
+     N     5 cmp w8, w9
+     N     6 b.ls #N
+    [replace] old#25:27 new#4:6
+     O    21 str xzr, [x10]
+     O    22 cbz x8, #N
+     O    23 adds w9, w1, w2
+     O    24 b.hs #N
+     O>   25 ldr w10, [x8, #N]
+     O>   26 cmp w9, w10
+     O    27 b.ls #N
+     O    28 ret 
+     O    29 ldr x8, [x8, #8]
+     O    30 add x0, x8, w1, uxtw
+     N     0 bti c
+     N     1 cbz x1, #N
+     N     2 adds w8, w2, w3
+     N     3 b.hs #N
+     N>    4 ldr w9, [x1, #N]
+     N>    5 cmp w8, w9
+     N     6 b.ls #N
+     N     7 ret 
+     N     8 ldr x8, [x1, #8]
+     N     9 add x0, x8, w2, uxtw
+    [replace] old#29:32 new#8:11
+     O    25 ldr w10, [x8, #N]
+     O    26 cmp w9, w10
+     O    27 b.ls #N
+     O    28 ret 
+     O>   29 ldr x8, [x8, #8]
+     O>   30 add x0, x8, w1, uxtw
+     O>   31 cmp w2, #N
+     O    32 mov w8, #N
+     O    33 csel w1, w2, w8, lo
+     O    34 b #N
+     N     4 ldr w9, [x1, #N]
+     N     5 cmp w8, w9
+     N     6 b.ls #N
+     N     7 ret 
+     N>    8 ldr x8, [x1, #8]
+     N>    9 add x0, x8, w2, uxtw
+     N>   10 cmp w3, #N
+     N    11 mov w8, #N
+     N    12 csel w1, w3, w8, lo
+     N    13 b #N
+    [replace] old#33:34 new#12:13
+     O    29 ldr x8, [x8, #8]
+     O    30 add x0, x8, w1, uxtw
+     O    31 cmp w2, #N
+     O    32 mov w8, #N
+     O>   33 csel w1, w2, w8, lo
+     O    34 b #N
+     N     8 ldr x8, [x1, #8]
+     N     9 add x0, x8, w2, uxtw
+     N    10 cmp w3, #N
+     N    11 mov w8, #N
+     N>   12 csel w1, w3, w8, lo
+     N    13 b #N
+  0xfffffff0086aeb54 -> 0xfffffff0086d90f8  ins 242 -> 242 (+0)  cmp 8
+    [replace] old#160:161 new#160:161
+     O   156 add x0, x0, #N
+     O   157 adrp x1, #N
+     O   158 ldr x1, [x1, #N]
+     O   159 adrp x3, #N
+     O>  160 add x3, x3, #N
+     O   161 mov w2, #N
+     O   162 bl #N
+     O   163 adrp x0, #N
+     O   164 add x0, x0, #N
+     N   156 add x0, x0, #N
+     N   157 adrp x1, #N
+     N   158 ldr x1, [x1, #N]
+     N   159 adrp x3, #N
+     N>  160 add x3, x3, #8
+     N   161 mov w2, #N
+     N   162 bl #N
+     N   163 adrp x0, #N
+     N   164 add x0, x0, #N
+  0xfffffff0086affac -> 0xfffffff0086da550  ins 627 -> 627 (+0)  cmp 18
+    [insert] old#217:217 new#217:223
+     O   213 mov w2, #N
+     O   214 bl #N
+     O   215 mov w26, #0
+     O   216 b #N
+     O   217 add x8, x19, #N
+     O   218 ldr w9, [x20, #N]
+     O   219 mov w10, #N
+     O   220 movk w10, #N, lsl #16
+     N   213 mov w2, #N
+     N   214 bl #N
+     N   215 mov w26, #0
+     N   216 b #N
+     N>  217 ldr w1, [x20, #N]
+     N>  218 ldr w2, [x20, #N]
+     N>  219 mov x3, x22
+     N>  220 mov x4, x23
+     N>  221 bl #N
+     N>  222 cbnz w0, #N
+     N   223 add x8, x19, #N
+     N   224 ldr w9, [x20, #N]
+     N   225 mov w10, #N
+     N   226 movk w10, #N, lsl #16
+    [delete] old#232:238 new#238:238
+     O   228 add x16, x8, x9
+     O   229 movk x16, #N, lsl #48
+     O   230 csel x10, x10, x16, eq
+     O   231 str x22, [x10]
+     O>  232 ldr w1, [x20, #N]
+     O>  233 ldr w2, [x20, #N]
+     O>  234 mov x3, x22
+     O>  235 mov x4, x23
+     O>  236 bl #N
+     O>  237 cbnz w0, #N
+     O   238 ldr x8, [x23, #8]
+     O   239 ldr w23, [x20, #N]
+     O   240 ldr x22, [x22, #8]
+     O   241 ldr w9, [x25, #N]
+     N   234 add x16, x8, x9
+     N   235 movk x16, #N, lsl #48
+     N   236 csel x10, x10, x16, eq
+     N   237 str x22, [x10]
+     N   238 ldr x8, [x23, #8]
+     N   239 ldr w23, [x20, #N]
+     N   240 ldr x22, [x22, #8]
+     N   241 ldr w9, [x25, #N]
+  0xfffffff0086b5030 -> 0xfffffff0086df5d4  ins 59 -> 59 (+0)  cmp 3
+    [replace] old#32:33 new#32:33
+     O    28 ldr w9, [x8, #N]
+     O    29 cmp w2, w9
+     O    30 b.ls #N
+     O    31 adrp x8, #N
+     O>   32 add x8, x8, #N
+     O    33 stp x8, x2, [sp]
+     O    34 adrp x0, #N
+     O    35 add x0, x0, #N
+     O    36 adrp x1, #N
+     N    28 ldr w9, [x8, #N]
+     N    29 cmp w2, w9
+     N    30 b.ls #N
+     N    31 adrp x8, #N
+     N>   32 add x8, x8, #4
+     N    33 stp x8, x2, [sp]
+     N    34 adrp x0, #N
+     N    35 add x0, x0, #N
+     N    36 adrp x1, #N
+    [replace] old#44:45 new#44:45
+     O    40 mov w2, #N
+     O    41 bl #N
+     O    42 b #N
+     O    43 adrp x8, #N
+     O>   44 add x8, x8, #N
+     O    45 stp x8, x9, [sp]
+     O    46 adrp x0, #N
+     O    47 add x0, x0, #N
+     O    48 adrp x1, #N
+     N    40 mov w2, #N
+     N    41 bl #N
+     N    42 b #N
+     N    43 adrp x8, #N
+     N>   44 add x8, x8, #4
+     N    45 stp x8, x9, [sp]
+     N    46 adrp x0, #N
+     N    47 add x0, x0, #N
+     N    48 adrp x1, #N
+  0xfffffff0086b5834 -> 0xfffffff0086dfdd8  ins 80 -> 81 (+1)  cmp 2
+    [insert] old#39:39 new#39:41
+     O    35 add x3, x3, #N
+     O    36 mov w2, #0
+     O    37 bl #N
+     O    38 b #N
+     O    39 adrp x8, #N
+     O    40 add x8, x8, #N
+     O    41 stp x8, xzr, [sp]
+     O    42 adrp x0, #N
+     N    35 add x3, x3, #N
+     N    36 mov w2, #0
+     N    37 bl #N
+     N    38 b #N
+     N>   39 mov w19, #N
+     N>   40 movk w19, #N, lsl #16
+     N    41 adrp x8, #N
+     N    42 add x8, x8, #N
+     N    43 stp x8, xzr, [sp]
+     N    44 adrp x0, #N
+    [delete] old#50:51 new#52:52
+     O    46 adrp x3, #N
+     O    47 add x3, x3, #N
+     O    48 mov w2, #N
+     O    49 bl #N
+     O>   50 mov w19, #0
+     O    51 b #N
+     O    52 mov w19, #0
+     O    53 mov x0, x19
+     O    54 ldp x29, x30, [sp, #N]
+     N    48 adrp x3, #N
+     N    49 add x3, x3, #N
+     N    50 mov w2, #N
+     N    51 bl #N
+     N    52 b #N
+     N    53 mov w19, #0
+     N    54 mov x0, x19
+     N    55 ldp x29, x30, [sp, #N]
+  0xfffffff0086b5f9c -> 0xfffffff0086e0544  ins 84 -> 84 (+0)  cmp 1
+    [replace] old#31:32 new#31:32
+     O    27 add x20, x20, #N
+     O    28 adrp x21, #N
+     O    29 ldr x21, [x21, #N]
+     O    30 adrp x22, #N
+     O>   31 add x22, x22, #5
+     O    32 adrp x23, #N
+     O    33 add x23, x23, #N
+     O    34 ldr q0, [x25]
+     O    35 ldr x8, [x25, #N]
+     N    27 add x20, x20, #N
+     N    28 adrp x21, #N
+     N    29 ldr x21, [x21, #N]
+     N    30 adrp x22, #N
+     N>   31 add x22, x22, #N
+     N    32 adrp x23, #N
+     N    33 add x23, x23, #N
+     N    34 ldr q0, [x25]
+     N    35 ldr x8, [x25, #N]
+  0xfffffff0086b78e4 -> 0xfffffff0086e1e8c  ins 52 -> 52 (+0)  cmp 0
+    [replace] old#16:17 new#16:17
+     O    12 str q0, [x19]
+     O    13 ldr w8, [x0, #N]
+     O    14 str w8, [x19, #N]
+     O    15 adrp x0, #N
+     O>   16 add x0, x0, #N
+     O    17 bl #N
+     O    18 ldp x8, x9, [x19]
+     O    19 ldr w10, [x19, #N]
+     O    20 stp x9, x10, [sp, #N]
+     N    12 str q0, [x19]
+     N    13 ldr w8, [x0, #N]
+     N    14 str w8, [x19, #N]
+     N    15 adrp x0, #N
+     N>   16 add x0, x0, #8
+     N    17 bl #N
+     N    18 ldp x8, x9, [x19]
+     N    19 ldr w10, [x19, #N]
+     N    20 stp x9, x10, [sp, #N]
+  0xfffffff0086b9c80 -> 0xfffffff0086e4228  ins 75 -> 75 (+0)  cmp 1
+    [replace] old#41:42 new#41:42
+     O    37 mov w0, #N
+     O    38 bl #N
+     O    39 cbnz w20, #N
+     O    40 adrp x8, #N
+     O>   41 add x8, x8, #0
+     O    42 stp x8, x27, [sp]
+     O    43 adrp x0, #N
+     O    44 add x0, x0, #N
+     O    45 mov x1, x21
+     N    37 mov w0, #N
+     N    38 bl #N
+     N    39 cbnz w20, #N
+     N    40 adrp x8, #N
+     N>   41 add x8, x8, #N
+     N    42 stp x8, x27, [sp]
+     N    43 adrp x0, #N
+     N    44 add x0, x0, #N
+     N    45 mov x1, x21
+    [replace] old#57:58 new#57:58
+     O    53 mov w8, #N
+     O    54 movk w8, #N, lsl #16
+     O    55 str x8, [sp, #8]
+     O    56 adrp x8, #N
+     O>   57 add x8, x8, #0
+     O    58 str x8, [sp]
+     O    59 adrp x0, #N
+     O    60 add x0, x0, #N
+     O    61 adrp x1, #N
+     N    53 mov w8, #N
+     N    54 movk w8, #N, lsl #16
+     N    55 str x8, [sp, #8]
+     N    56 adrp x8, #N
+     N>   57 add x8, x8, #N
+     N    58 str x8, [sp]
+     N    59 adrp x0, #N
+     N    60 add x0, x0, #N
+     N    61 adrp x1, #N
+  0xfffffff0086bd6b8 -> 0xfffffff0086e7c60  ins 379 -> 379 (+0)  cmp 1
+    [replace] old#375:376 new#375:376
+     O   371 add x0, x0, #N
+     O   372 adrp x1, #N
+     O   373 ldr x1, [x1, #N]
+     O   374 adrp x3, #N
+     O>  375 add x3, x3, #2
+     O   376 mov w2, #N
+     O   377 bl #N
+     O   378 b #N
+     N   371 add x0, x0, #N
+     N   372 adrp x1, #N
+     N   373 ldr x1, [x1, #N]
+     N   374 adrp x3, #N
+     N>  375 add x3, x3, #N
+     N   376 mov w2, #N
+     N   377 bl #N
+     N   378 b #N
+  0xfffffff0086c05ac -> 0xfffffff0086eab54  ins 57 -> 57 (+0)  cmp 1
+    [replace] old#33:34 new#33:34
+     O    29 adrp x8, #N
+     O    30 ldr q1, [x8, #N]
+     O    31 stp q0, q1, [x0, #N]
+     O    32 adrp x8, #N
+     O>   33 add x8, x8, #N
+     O    34 ld3 {v0.4s, v1.4s, v2.4s}, [x8]
+     O    35 adrp x8, #N
+     O    36 ldr q3, [x8, #N]
+     O    37 stp q3, q0, [x0, #N]
+     N    29 adrp x8, #N
+     N    30 ldr q1, [x8, #N]
+     N    31 stp q0, q1, [x0, #N]
+     N    32 adrp x8, #N
+     N>   33 add x8, x8, #0
+     N    34 ld3 {v0.4s, v1.4s, v2.4s}, [x8]
+     N    35 adrp x8, #N
+     N    36 ldr q3, [x8, #N]
+     N    37 stp q3, q0, [x0, #N]

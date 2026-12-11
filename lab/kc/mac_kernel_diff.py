@@ -39,6 +39,11 @@ SEGMENT = 0x19
 SYMTAB = 0x2
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fileset_entry(data, name):
     off = 32
     for _ in range(U32(data, 16)):
@@ -142,6 +147,8 @@ def main():
     ap.add_argument("--all", action="store_true",
                     help="include equal-length replace runs with no added instruction")
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a, args.b)
 
     A, anames = build(args.a)
     B, bnames = build(args.b)

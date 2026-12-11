@@ -28,6 +28,11 @@ BIGHEX = re.compile(r"0x[0-9a-fA-F]{6,}")
 GUARD = re.compile(r"^(b\.(hi|lo|hs|ls|cc|cs)|brk|cbz|cbnz|tbz|tbnz)\b")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def canon(ins):
     return f"{ins.mnemonic} {BIGHEX.sub('0xA', ins.op_str)}".strip()
 
@@ -61,6 +66,8 @@ def main(argv=None):
     ap.add_argument("--min-guards", type=int, default=1)
     ap.add_argument("--pk", type=int, default=14)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
 
     dA = open(A_PATH, "rb").read()
     dB = open(B_PATH, "rb").read()

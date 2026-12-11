@@ -1,0 +1,1 @@
+{"com.apple.kext.CoreTrust": {"nA": 139, "nB": 139, "cand": [{"a_va": "0xfffffff009b71ba8", "b_va": "0xfffffff009bb160c", "nA": 123, "nB": 126, "ratio": 0.835, "added_ub": [], "added_guards": ["b.ne #0xA"], "added_store": [], "signal": "guard"}]}}

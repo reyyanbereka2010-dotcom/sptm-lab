@@ -1,0 +1,52 @@
+{
+ "files": [
+  "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r1.bin",
+  "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r2.bin",
+  "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r3.bin"
+ ],
+ "n_runs": 3,
+ "len": 131072,
+ "per_run": [
+  {
+   "file": "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r1.bin",
+   "histogram": {
+    "other": 4404,
+    "small-int": 103,
+    "zero": 11834,
+    "user-range": 27,
+    "kernel-data?": 16
+   },
+   "kernel_range": 16
+  },
+  {
+   "file": "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r2.bin",
+   "histogram": {
+    "other": 3445,
+    "user-range": 5,
+    "zero": 12920,
+    "small-int": 14
+   },
+   "kernel_range": 0
+  },
+  {
+   "file": "/tmp/decmpfs_read_positive_20261121.VxDdpT/chunked-produce0-one_r3.bin",
+   "histogram": {
+    "other": 5430,
+    "small-int": 122,
+    "zero": 10793,
+    "user-range": 22,
+    "kernel-data?": 17
+   },
+   "kernel_range": 17
+  }
+ ],
+ "deterministic": false,
+ "byte_diffs_vs_r1": [
+  47618,
+  46108
+ ],
+ "kernel_range_stable_offsets": [],
+ "kernel_range_union_size": 33,
+ "level": "UNSTABLE-DISCLOSURE",
+ "note": "kernel-range qwords appear but move across runs -> uninitialised heap/stack leak candidate"
+}

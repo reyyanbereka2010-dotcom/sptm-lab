@@ -50,6 +50,11 @@ MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def fixup_refs(data, target):
     """Chained-fixup qword rebases to `target` in every non-text section."""
     mask = np.uint64(0xFFFFFFFF)
@@ -212,6 +217,8 @@ def main():
     ap.add_argument("--b-kc", default=B_KC)
     ap.add_argument("--json", default=None)
     args = ap.parse_args()
+    if kcimage is not None:
+        kcimage.guard_pair(args.a_kc, args.b_kc)
 
     a = scan("A 24A446", args.a_kc, int(args.a_va, 16), int(args.off, 16), args.kext)
     b = scan("B 27.3", args.b_kc, int(args.b_va, 16), int(args.off, 16), args.kext)

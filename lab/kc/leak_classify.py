@@ -59,6 +59,17 @@ def classify(v):
         # so a host report cross-references the device journal bucket-for-bucket.
         # kernelcache text is observed at 0xfffffff007004000 on this image.
         return "kernel-text?" if v < 0xFFFF_FFF0_4000_0000 else "kernel-data?"
+    # 2026-11-27: real kheap/physmap pointers observed BELOW the old floor on
+    # T8110 iOS 27 (0xfffffffc0150c007, 0xfffffffd640179c0, 0xfffffffe00480000),
+    # so the four tag windows under 0xfffffff000000000 are kernel buckets now.
+    if 0xFFFF_FFFC_0000_0000 <= v < 0xFFFF_FFFD_0000_0000:
+        return "kheap-C?"
+    if 0xFFFF_FFFD_0000_0000 <= v < 0xFFFF_FFFE_0000_0000:
+        return "kheap-D?"
+    if 0xFFFF_FFFE_0000_0000 <= v < 0xFFFF_FFFF_0000_0000:
+        return "physmap-E?"
+    if 0xFFFF_FFFF_0000_0000 <= v < 0xFFFF_FFFF_FFFF_FFFF:
+        return "hi-F-data?"
     return "other"
 
 

@@ -1,0 +1,6045 @@
+{
+ "0": {
+  "tgt": 18446744005142563192,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142563192,
+    18446744005142524700,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x70f4"
+   ],
+   [
+    18446744005142563200,
+    18446744005142562300,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x103d4"
+   ]
+  ],
+  "gates": []
+ },
+ "1": {
+  "tgt": 18446744005142571752,
+  "nreach": 19,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142571776,
+    18446744005142561492,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x100ac"
+   ],
+   [
+    18446744005142571788,
+    18446744005142516392,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x5080"
+   ],
+   [
+    18446744005142571800,
+    18446744005142546816,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xc758"
+   ],
+   [
+    18446744005142571876,
+    18446744005142559752,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xf9e0"
+   ]
+  ],
+  "gates": []
+ },
+ "2": {
+  "tgt": 18446744005142573020,
+  "nreach": 57,
+  "nown": 43,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142582164,
+    18446744005142606760,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe84"
+   ],
+   [
+    18446744005142582184,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142584652,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142585588,
+    18446744005142512028,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x3f74"
+   ],
+   [
+    18446744005142585608,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142585624,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142588016,
+    18446744005142597588,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x18dac"
+   ],
+   [
+    18446744005142589104,
+    18446744005142527944,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x7da0"
+   ],
+   [
+    18446744005142589144,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142589152,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142589240,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142589288,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142589336,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573032,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #6",
+    18446744005142573036
+   ],
+   [
+    18446744005142573052,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142573056
+   ],
+   [
+    18446744005142582132,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142582136
+   ]
+  ]
+ },
+ "3": {
+  "tgt": 18446744005142571464,
+  "nreach": 43,
+  "nown": 22,
+  "blob": true,
+  "blob_sites": [
+   18446744005142571472
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142587920
+  ],
+  "tails": [
+   [
+    18446744005142571472,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142585812,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142587800,
+    18446744005142729108,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1ec70"
+   ],
+   [
+    18446744005142587804,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142587860,
+    18446744005142760220,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265f8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571480,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142571484
+   ]
+  ]
+ },
+ "4": {
+  "tgt": 18446744005142572560,
+  "nreach": 22,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142572620,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142572664,
+    18446744005142528092,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x7e34"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572564,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142572568
+   ]
+  ]
+ },
+ "5": {
+  "tgt": 18446744005142572672,
+  "nreach": 33,
+  "nown": 16,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142584280,
+    18446744005142496200,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x1a0"
+   ],
+   [
+    18446744005142584368,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142584376,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142584460,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142584472,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142584500,
+    18446744005142532456,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8f40"
+   ],
+   [
+    18446744005142584516,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572692,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142572696
+   ]
+  ]
+ },
+ "6": {
+  "tgt": 18446744005142571336,
+  "nreach": 26,
+  "nown": 12,
+  "blob": true,
+  "blob_sites": [
+   18446744005142579800
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142571388,
+    18446744005142597588,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x18dac"
+   ],
+   [
+    18446744005142579800,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142579980,
+    18446744005142528708,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x809c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142579784,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142579788
+   ]
+  ]
+ },
+ "7": {
+  "tgt": 18446744005142572396,
+  "nreach": 23,
+  "nown": 9,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142572480,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142572516,
+    18446744005142515272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x4c20"
+   ],
+   [
+    18446744005142572540,
+    18446744005142754496,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x24f9c"
+   ],
+   [
+    18446744005142592232,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572428,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142572432
+   ],
+   [
+    18446744005142572440,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142572444
+   ]
+  ]
+ },
+ "8": {
+  "tgt": 18446744005142570056,
+  "nreach": 28,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142570064,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142570068
+   ]
+  ]
+ },
+ "9": {
+  "tgt": 18446744005142570400,
+  "nreach": 28,
+  "nown": 13,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142581644,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142581688,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142581740,
+    18446744005142516864,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x5258"
+   ],
+   [
+    18446744005142581756,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142581808,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142581816,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142581932,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142570408,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142570412
+   ]
+  ]
+ },
+ "10": {
+  "tgt": 18446744005142570464,
+  "nreach": 33,
+  "nown": 20,
+  "blob": true,
+  "blob_sites": [
+   18446744005142570528
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142587948
+  ],
+  "tails": [
+   [
+    18446744005142570528,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142570688,
+    18446744005142530408,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8740"
+   ],
+   [
+    18446744005142570704,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142585692,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142585708,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142587936,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142587948,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142588256,
+    18446744005142606692,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe40"
+   ],
+   [
+    18446744005142592016,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142570500,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142570504
+   ],
+   [
+    18446744005142570512,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142570516
+   ]
+  ]
+ },
+ "11": {
+  "tgt": 18446744005142570712,
+  "nreach": 33,
+  "nown": 19,
+  "blob": true,
+  "blob_sites": [
+   18446744005142570756
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142570992
+  ],
+  "tails": [
+   [
+    18446744005142570756,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142570960,
+    18446744005142530892,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8924"
+   ],
+   [
+    18446744005142570980,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142570992,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142586992,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142587008,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142590104,
+    18446744005142606692,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe40"
+   ],
+   [
+    18446744005142592780,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142593028,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142570732,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142570736
+   ]
+  ]
+ },
+ "12": {
+  "tgt": 18446744005142569844,
+  "nreach": 35,
+  "nown": 16,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142582728,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142582772,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142582896,
+    18446744005142525060,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x725c"
+   ],
+   [
+    18446744005142590316,
+    18446744005142525060,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x725c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142569848,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142569852
+   ]
+  ]
+ },
+ "13": {
+  "tgt": 18446744005142573088,
+  "nreach": 21,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573148,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142573216,
+    18446744005142525060,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x725c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573092,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142573096
+   ]
+  ]
+ },
+ "14": {
+  "tgt": 18446744005142570352,
+  "nreach": 26,
+  "nown": 12,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142581528,
+    18446744005142496200,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x1a0"
+   ],
+   [
+    18446744005142581588,
+    18446744005142525060,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x725c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142570356,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142570360
+   ],
+   [
+    18446744005142570372,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142570384
+   ],
+   [
+    18446744005142581496,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142581500
+   ]
+  ]
+ },
+ "15": {
+  "tgt": 18446744005142569248,
+  "nreach": 48,
+  "nown": 34,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142590068
+  ],
+  "tails": [
+   [
+    18446744005142581308,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142586532,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142586548,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142586564,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142586580,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142589832,
+    18446744005142525220,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x72fc"
+   ],
+   [
+    18446744005142589848,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142589892,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142589936,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142589980,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142590060,
+    18446744005142760220,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265f8"
+   ],
+   [
+    18446744005142590068,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142569252,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #0xb",
+    18446744005142569256
+   ],
+   [
+    18446744005142569272,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142569284
+   ],
+   [
+    18446744005142581244,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142581256
+   ]
+  ]
+ },
+ "16": {
+  "tgt": 18446744005142570328,
+  "nreach": 16,
+  "nown": 2,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142570344,
+    18446744005142512348,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x40b4"
+   ]
+  ],
+  "gates": []
+ },
+ "17": {
+  "tgt": 18446744005142571408,
+  "nreach": 29,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142580108
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142571424,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142571428
+   ]
+  ]
+ },
+ "18": {
+  "tgt": 18446744005142571004,
+  "nreach": 39,
+  "nown": 22,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142581980,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142582024,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142582036,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142582052,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142582072,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142582088,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142582100,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142582120,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142592584,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142592644,
+    18446744005142531812,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8cbc"
+   ],
+   [
+    18446744005142592660,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142592704,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571008,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142571012
+   ]
+  ]
+ },
+ "19": {
+  "tgt": 18446744005142573236,
+  "nreach": 17,
+  "nown": 2,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573252,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142573268,
+    18446744005142529012,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x81cc"
+   ]
+  ],
+  "gates": []
+ },
+ "20": {
+  "tgt": 18446744005142568844,
+  "nreach": 29,
+  "nown": 12,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142587748
+  ],
+  "tails": [
+   [
+    18446744005142568912,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142568956,
+    18446744005142526124,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x7684"
+   ],
+   [
+    18446744005142568972,
+    18446744005142760220,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265f8"
+   ],
+   [
+    18446744005142569008,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142569020,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142594888,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568864,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142568868
+   ]
+  ]
+ },
+ "21": {
+  "tgt": 18446744005142563880,
+  "nreach": 40,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142587920
+  ],
+  "tails": [],
+  "gates": []
+ },
+ "22": {
+  "tgt": 18446744005142563880,
+  "nreach": 40,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142587920
+  ],
+  "tails": [],
+  "gates": []
+ },
+ "23": {
+  "tgt": 18446744005142571532,
+  "nreach": 30,
+  "nown": 15,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142571744
+  ],
+  "tails": [
+   [
+    18446744005142571592,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142571660,
+    18446744005142729588,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1ee50"
+   ],
+   [
+    18446744005142571664,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142571680,
+    18446744005142760220,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265f8"
+   ],
+   [
+    18446744005142571716,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142571728,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142571744,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142588700,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571536,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142571540
+   ]
+  ]
+ },
+ "24": {
+  "tgt": 18446744005142573380,
+  "nreach": 32,
+  "nown": 13,
+  "blob": true,
+  "blob_sites": [
+   18446744005142573440
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142592972
+  ],
+  "tails": [
+   [
+    18446744005142573440,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142573488,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142573500,
+    18446744005142606736,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe6c"
+   ],
+   [
+    18446744005142573524,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142573540,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142587028,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142592940,
+    18446744005142530720,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8878"
+   ],
+   [
+    18446744005142592960,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142592972,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142595332,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573416,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142573420
+   ]
+  ]
+ },
+ "25": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "26": {
+  "tgt": 18446744005142583248,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "27": {
+  "tgt": 18446744005142583248,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "28": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "29": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "30": {
+  "tgt": 18446744005142574848,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142574900,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142574920,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142574952,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142574972,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575000,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575028,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575056,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575168,
+    18446744005142517072,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x5328"
+   ],
+   [
+    18446744005142575192,
+    18446744005142558252,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xf404"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142574852,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142574856
+   ]
+  ]
+ },
+ "31": {
+  "tgt": 18446744005142573736,
+  "nreach": 25,
+  "nown": 4,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142575980
+  ],
+  "tails": [
+   [
+    18446744005142573796,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142573856,
+    18446744005142736712,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x20a24"
+   ],
+   [
+    18446744005142573860,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573740,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142573744
+   ]
+  ]
+ },
+ "32": {
+  "tgt": 18446744005142570048,
+  "nreach": 28,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142570064,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142570068
+   ]
+  ]
+ },
+ "33": {
+  "tgt": 18446744005142572740,
+  "nreach": 34,
+  "nown": 18,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142572796,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142572908,
+    18446744005142760668,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x267b8"
+   ],
+   [
+    18446744005142572928,
+    18446744005142680584,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x12ee4"
+   ],
+   [
+    18446744005142584592,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142588284,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142588316,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142588424,
+    18446744005142528852,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x812c"
+   ],
+   [
+    18446744005142588436,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142588480,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142593012,
+    18446744005142528852,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x812c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572760,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142572764
+   ]
+  ]
+ },
+ "34": {
+  "tgt": 18446744005142569904,
+  "nreach": 22,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142569976,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142570020,
+    18446744005142702948,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18640"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142569916,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142569920
+   ],
+   [
+    18446744005142569928,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142569940
+   ]
+  ]
+ },
+ "35": {
+  "tgt": 18446744005142571400,
+  "nreach": 29,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142580108
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142571424,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142571428
+   ]
+  ]
+ },
+ "36": {
+  "tgt": 18446744005142572176,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142572244,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142572264,
+    18446744005142703440,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1882c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572188,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142572192
+   ]
+  ]
+ },
+ "37": {
+  "tgt": 18446744005142571220,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142571332,
+    18446744005142529788,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x84d4"
+   ]
+  ],
+  "gates": []
+ },
+ "38": {
+  "tgt": 18446744005142571940,
+  "nreach": 29,
+  "nown": 10,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142572100
+  ],
+  "tails": [
+   [
+    18446744005142571956,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142572020,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142572044,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142572076,
+    18446744005142529884,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8534"
+   ],
+   [
+    18446744005142572100,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571964,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142571968
+   ]
+  ]
+ },
+ "39": {
+  "tgt": 18446744005142568560,
+  "nreach": 23,
+  "nown": 7,
+  "blob": true,
+  "blob_sites": [
+   18446744005142568660
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142568576,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142568636,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142568660,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142568696,
+    18446744005142530204,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8674"
+   ],
+   [
+    18446744005142568708,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568584,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142568588
+   ],
+   [
+    18446744005142568596,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142568600
+   ]
+  ]
+ },
+ "40": {
+  "tgt": 18446744005142571056,
+  "nreach": 25,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142571140
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142571128,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142571140,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142571192,
+    18446744005142702260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18390"
+   ],
+   [
+    18446744005142585732,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571060,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142571064
+   ],
+   [
+    18446744005142571072,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142571084
+   ]
+  ]
+ },
+ "41": {
+  "tgt": 18446744005142566576,
+  "nreach": 34,
+  "nown": 13,
+  "blob": true,
+  "blob_sites": [
+   18446744005142566628
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142588600
+  ],
+  "tails": [
+   [
+    18446744005142566592,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142566628,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142588560,
+    18446744005142736176,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2080c"
+   ],
+   [
+    18446744005142588564,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142588588,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142588600,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": []
+ },
+ "42": {
+  "tgt": 18446744005142571880,
+  "nreach": 34,
+  "nown": 17,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142582980,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142583020,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142583036,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142583048,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142583068,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142583084,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142583096,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142583164,
+    18446744005142525748,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x750c"
+   ],
+   [
+    18446744005142583196,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142583204,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142571884,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142571888
+   ]
+  ]
+ },
+ "43": {
+  "tgt": 18446744005142567996,
+  "nreach": 42,
+  "nown": 24,
+  "blob": true,
+  "blob_sites": [
+   18446744005142568064
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142591700
+  ],
+  "tails": [
+   [
+    18446744005142568048,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142568064,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142568168,
+    18446744005142756732,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x25858"
+   ],
+   [
+    18446744005142568216,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142590972,
+    18446744005142756552,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x257a4"
+   ],
+   [
+    18446744005142591016,
+    18446744005142750092,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x23e68"
+   ],
+   [
+    18446744005142591044,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142591108,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142591116,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142591668,
+    18446744005142532228,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8e5c"
+   ],
+   [
+    18446744005142591688,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142591700,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142594060,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142594124,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142594132,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142594824,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142594836,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142594844,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142595492,
+    18446744005142721984,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1d09c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568000,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142568004
+   ]
+  ]
+ },
+ "44": {
+  "tgt": 18446744005142570104,
+  "nreach": 45,
+  "nown": 24,
+  "blob": true,
+  "blob_sites": [
+   18446744005142570236
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142570152,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142570220,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142570236,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142570248,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142570276,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142570292,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142570316,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594472,
+    18446744005142546948,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xc7dc"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142570108,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142570112
+   ],
+   [
+    18446744005142570120,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142570124
+   ]
+  ]
+ },
+ "45": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "46": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "47": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "48": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "49": {
+  "tgt": 18446744005142576928,
+  "nreach": 34,
+  "nown": 13,
+  "blob": true,
+  "blob_sites": [
+   18446744005142577068
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142590464
+  ],
+  "tails": [
+   [
+    18446744005142576980,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142577052,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142577068,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142590388,
+    18446744005142737788,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x20e58"
+   ],
+   [
+    18446744005142590392,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576932,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142576936
+   ]
+  ]
+ },
+ "50": {
+  "tgt": 18446744005142575200,
+  "nreach": 39,
+  "nown": 23,
+  "blob": true,
+  "blob_sites": [
+   18446744005142575328
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142575708
+  ],
+  "tails": [
+   [
+    18446744005142575244,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575312,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142575328,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142575340,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142575360,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142575376,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142575668,
+    18446744005142738032,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x20f4c"
+   ],
+   [
+    18446744005142575672,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142575696,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142575708,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142595384,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142595396,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142575204,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142575208
+   ]
+  ]
+ },
+ "51": {
+  "tgt": 18446744005142567312,
+  "nreach": 22,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142567380,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142567420,
+    18446744005142611752,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2204"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142567324,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142567328
+   ]
+  ]
+ },
+ "52": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "53": {
+  "tgt": 18446744005142574284,
+  "nreach": 22,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142574300,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142574364,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142574404,
+    18446744005142612356,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2460"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142574308,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142574312
+   ]
+  ]
+ },
+ "54": {
+  "tgt": 18446744005142593840,
+  "nreach": 13,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "55": {
+  "tgt": 18446744005142565668,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565732,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142565752,
+    18446744005142528344,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x7f30"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142565672,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142565676
+   ]
+  ]
+ },
+ "56": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "57": {
+  "tgt": 18446744005142569304,
+  "nreach": 31,
+  "nown": 17,
+  "blob": true,
+  "blob_sites": [
+   18446744005142581464
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142594396
+  ],
+  "tails": [
+   [
+    18446744005142581384,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142581448,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142581464,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142594364,
+    18446744005142692200,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x15c44"
+   ],
+   [
+    18446744005142594384,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142594396,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142596060,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142596072,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142569316,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142569320
+   ]
+  ]
+ },
+ "58": {
+  "tgt": 18446744005142576548,
+  "nreach": 28,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142582344
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142582264,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142582328,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142582344,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142582476,
+    18446744005142614072,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2b14"
+   ],
+   [
+    18446744005142582480,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576552,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142576556
+   ]
+  ]
+ },
+ "59": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "60": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "61": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "62": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "63": {
+  "tgt": 18446744005142577156,
+  "nreach": 31,
+  "nown": 12,
+  "blob": true,
+  "blob_sites": [
+   18446744005142577252
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142577236,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142577252,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142577268,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142591444,
+    18446744005142614700,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2d88"
+   ],
+   [
+    18446744005142591448,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142591464,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142577176,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142577180
+   ]
+  ]
+ },
+ "64": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "65": {
+  "tgt": 18446744005142572948,
+  "nreach": 35,
+  "nown": 16,
+  "blob": true,
+  "blob_sites": [
+   18446744005142587460
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573004,
+    18446744005142496200,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x1a0"
+   ],
+   [
+    18446744005142587460,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142587472,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142594604,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594620,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594636,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594708,
+    18446744005142707540,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x19830"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572968,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142572972
+   ]
+  ]
+ },
+ "66": {
+  "tgt": 18446744005142574140,
+  "nreach": 20,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142574188,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142574196,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142574276,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142580824,
+    18446744005142615052,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2ee8"
+   ],
+   [
+    18446744005142580896,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": []
+ },
+ "67": {
+  "tgt": 18446744005142573936,
+  "nreach": 31,
+  "nown": 10,
+  "blob": true,
+  "blob_sites": [
+   18446744005142584872
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573976,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142573984,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142574064,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142584856,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142584872,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142584888,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142584916,
+    18446744005142716260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1ba40"
+   ],
+   [
+    18446744005142584932,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142574084,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142574088
+   ]
+  ]
+ },
+ "68": {
+  "tgt": 18446744005142569356,
+  "nreach": 42,
+  "nown": 24,
+  "blob": true,
+  "blob_sites": [
+   18446744005142569436
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142569832
+  ],
+  "tails": [
+   [
+    18446744005142569408,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142569436,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142569468,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142569488,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142569624,
+    18446744005142606596,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xde0"
+   ],
+   [
+    18446744005142569684,
+    18446744005142756044,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x255a8"
+   ],
+   [
+    18446744005142569744,
+    18446744005142741000,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x21ae4"
+   ],
+   [
+    18446744005142569748,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142569768,
+    18446744005142760220,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265f8"
+   ],
+   [
+    18446744005142569804,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142569816,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142569832,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142588624,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142596304,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142596316,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142569360,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142569364
+   ]
+  ]
+ },
+ "69": {
+  "tgt": 18446744005142563484,
+  "nreach": 24,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "70": {
+  "tgt": 18446744005142572116,
+  "nreach": 28,
+  "nown": 10,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142584112,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142584132,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142584240,
+    18446744005142547736,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xcaf0"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572128,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142572132
+   ]
+  ]
+ },
+ "71": {
+  "tgt": 18446744005142577612,
+  "nreach": 22,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142577676,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142577624,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142577628
+   ]
+  ]
+ },
+ "72": {
+  "tgt": 18446744005142576592,
+  "nreach": 47,
+  "nown": 30,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142591260
+  ],
+  "tails": [
+   [
+    18446744005142585432,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142585488,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142586308,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142591228,
+    18446744005142548128,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xcc78"
+   ],
+   [
+    18446744005142591248,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142591260,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142593932,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593944,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142593956,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576604,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142576608
+   ]
+  ]
+ },
+ "73": {
+  "tgt": 18446744005142577700,
+  "nreach": 22,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142577764,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142577712,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142577716
+   ]
+  ]
+ },
+ "74": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "75": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "76": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "77": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "78": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "79": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "80": {
+  "tgt": 18446744005142566280,
+  "nreach": 34,
+  "nown": 13,
+  "blob": true,
+  "blob_sites": [
+   18446744005142566336
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142566488
+  ],
+  "tails": [
+   [
+    18446744005142566296,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142566336,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142566348,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142566376,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142566392,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142566456,
+    18446744005142714016,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1b17c"
+   ],
+   [
+    18446744005142566476,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142566488,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142596136,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142596180,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142566304,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142566308
+   ]
+  ]
+ },
+ "81": {
+  "tgt": 18446744005142566856,
+  "nreach": 33,
+  "nown": 12,
+  "blob": true,
+  "blob_sites": [
+   18446744005142566912
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142567064
+  ],
+  "tails": [
+   [
+    18446744005142566872,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142566912,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142566924,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142566952,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142566968,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142567032,
+    18446744005142714256,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1b26c"
+   ],
+   [
+    18446744005142567052,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142567064,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142596200,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142566880,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142566884
+   ]
+  ]
+ },
+ "82": {
+  "tgt": 18446744005142566724,
+  "nreach": 22,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142566832,
+    18446744005142608816,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x168c"
+   ],
+   [
+    18446744005142566836,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142566728,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142566732
+   ],
+   [
+    18446744005142566740,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142566752
+   ]
+  ]
+ },
+ "83": {
+  "tgt": 18446744005142568248,
+  "nreach": 27,
+  "nown": 11,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142568272,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142587396,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142587420,
+    18446744005142533004,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x9164"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568280,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142568284
+   ]
+  ]
+ },
+ "84": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "85": {
+  "tgt": 18446744005142563272,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "86": {
+  "tgt": 18446744005142576852,
+  "nreach": 20,
+  "nown": 4,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142576868,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142576920,
+    18446744005142727288,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1e554"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576876,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142576880
+   ],
+   [
+    18446744005142576888,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142576900
+   ]
+  ]
+ },
+ "87": {
+  "tgt": 18446744005142574648,
+  "nreach": 22,
+  "nown": 5,
+  "blob": true,
+  "blob_sites": [
+   18446744005142574680
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142574680,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142574776,
+    18446744005142533124,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x91dc"
+   ]
+  ],
+  "gates": []
+ },
+ "88": {
+  "tgt": 18446744005142567428,
+  "nreach": 24,
+  "nown": 6,
+  "blob": true,
+  "blob_sites": [
+   18446744005142567500
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142567484,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142567500,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142567604,
+    18446744005142548368,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xcd68"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142567440,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142567444
+   ]
+  ]
+ },
+ "89": {
+  "tgt": 18446744005142575720,
+  "nreach": 27,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142575980
+  ],
+  "tails": [
+   [
+    18446744005142575784,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142575820,
+    18446744005142548744,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xcee0"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142575732,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142575736
+   ]
+  ]
+ },
+ "90": {
+  "tgt": 18446744005142574416,
+  "nreach": 27,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142575980
+  ],
+  "tails": [
+   [
+    18446744005142574480,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142574516,
+    18446744005142548556,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xce24"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142574428,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142574432
+   ]
+  ]
+ },
+ "91": {
+  "tgt": 18446744005142566192,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142566256,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142566272,
+    18446744005142548932,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xcf9c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142566204,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142566208
+   ]
+  ]
+ },
+ "92": {
+  "tgt": 18446744005142563364,
+  "nreach": 22,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "93": {
+  "tgt": 18446744005142578108,
+  "nreach": 34,
+  "nown": 13,
+  "blob": true,
+  "blob_sites": [
+   18446744005142578196
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142591608
+  ],
+  "tails": [
+   [
+    18446744005142578180,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142578196,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142591576,
+    18446744005142550636,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd644"
+   ],
+   [
+    18446744005142591596,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142591608,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142578128,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142578132
+   ]
+  ]
+ },
+ "94": {
+  "tgt": 18446744005142565108,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565180,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142565204,
+    18446744005142549104,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd048"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142565120,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142565124
+   ]
+  ]
+ },
+ "95": {
+  "tgt": 18446744005142576768,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142576828,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142576844,
+    18446744005142549480,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd1c0"
+   ]
+  ],
+  "gates": []
+ },
+ "96": {
+  "tgt": 18446744005142578560,
+  "nreach": 27,
+  "nown": 10,
+  "blob": true,
+  "blob_sites": [
+   18446744005142578668
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142578628,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142578668,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142578680,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142578700,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142578748,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142578780,
+    18446744005142704372,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18bd0"
+   ],
+   [
+    18446744005142578796,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142578572,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142578576
+   ]
+  ]
+ },
+ "97": {
+  "tgt": 18446744005142574524,
+  "nreach": 27,
+  "nown": 8,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142587748
+  ],
+  "tails": [
+   [
+    18446744005142574596,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142574636,
+    18446744005142704692,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18d10"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142574540,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142574544
+   ]
+  ]
+ },
+ "98": {
+  "tgt": 18446744005142568340,
+  "nreach": 27,
+  "nown": 10,
+  "blob": true,
+  "blob_sites": [
+   18446744005142568448
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142568408,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142568448,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142568460,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142568480,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142568536,
+    18446744005142704852,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18db0"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568352,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142568356
+   ]
+  ]
+ },
+ "99": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "100": {
+  "tgt": 18446744005142583248,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "101": {
+  "tgt": 18446744005142583248,
+  "nreach": 17,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "102": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "103": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "104": {
+  "tgt": 18446744005142579212,
+  "nreach": 28,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142579268
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142579444
+  ],
+  "tails": [
+   [
+    18446744005142579228,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142579268,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142579408,
+    18446744005142745224,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x22b64"
+   ],
+   [
+    18446744005142579412,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142579432,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142579444,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142593288,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593300,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142593308,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142579236,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142579240
+   ]
+  ]
+ },
+ "105": {
+  "tgt": 18446744005142577360,
+  "nreach": 28,
+  "nown": 10,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142585184,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142585204,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142585312,
+    18446744005142547300,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xc93c"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142577372,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142577376
+   ]
+  ]
+ },
+ "106": {
+  "tgt": 18446744005142563988,
+  "nreach": 21,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "107": {
+  "tgt": 18446744005142567612,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142567672,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142567692,
+    18446744005142549268,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd0ec"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142567636,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142567640
+   ]
+  ]
+ },
+ "108": {
+  "tgt": 18446744005142568760,
+  "nreach": 22,
+  "nown": 5,
+  "blob": true,
+  "blob_sites": [
+   18446744005142568804
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142568804,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142568836,
+    18446744005142553308,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe0b4"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142568772,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142568776
+   ]
+  ]
+ },
+ "109": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "110": {
+  "tgt": 18446744005142575992,
+  "nreach": 34,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142584980
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142587748
+  ],
+  "tails": [
+   [
+    18446744005142584980,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142584992,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142585012,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142585060,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142585092,
+    18446744005142705064,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x18e84"
+   ],
+   [
+    18446744005142585108,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576016,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142576020
+   ]
+  ]
+ },
+ "111": {
+  "tgt": 18446744005142567236,
+  "nreach": 24,
+  "nown": 5,
+  "blob": true,
+  "blob_sites": [
+   18446744005142567260
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142567260,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142567272,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142590532,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142590584,
+    18446744005142705988,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x19220"
+   ]
+  ],
+  "gates": []
+ },
+ "112": {
+  "tgt": 18446744005142577792,
+  "nreach": 24,
+  "nown": 3,
+  "blob": true,
+  "blob_sites": [
+   18446744005142577804
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142587748
+  ],
+  "tails": [
+   [
+    18446744005142577804,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142577816,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142587632,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142587688,
+    18446744005142706576,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1946c"
+   ]
+  ],
+  "gates": []
+ },
+ "113": {
+  "tgt": 18446744005142567816,
+  "nreach": 41,
+  "nown": 23,
+  "blob": true,
+  "blob_sites": [
+   18446744005142583340
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142595836
+  ],
+  "tails": [
+   [
+    18446744005142567908,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142567916,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142583340,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142583380,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142583392,
+    18446744005142606736,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe6c"
+   ],
+   [
+    18446744005142583404,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142583424,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142586932,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142594968,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594984,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142595008,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142595508,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142595804,
+    18446744005142706828,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x19568"
+   ],
+   [
+    18446744005142595824,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142595836,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142596748,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142596788,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142567852,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142567856
+   ]
+  ]
+ },
+ "114": {
+  "tgt": 18446744005142565348,
+  "nreach": 22,
+  "nown": 5,
+  "blob": true,
+  "blob_sites": [
+   18446744005142565380
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565380,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142565476,
+    18446744005142551200,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd878"
+   ]
+  ],
+  "gates": []
+ },
+ "115": {
+  "tgt": 18446744005142579528,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142579636,
+    18446744005142551736,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xda90"
+   ]
+  ],
+  "gates": []
+ },
+ "116": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "117": {
+  "tgt": 18446744005142578828,
+  "nreach": 25,
+  "nown": 8,
+  "blob": true,
+  "blob_sites": [
+   18446744005142578936
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142578896,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142578936,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142578948,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142578840,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #4",
+    18446744005142578844
+   ]
+  ]
+ },
+ "118": {
+  "tgt": 18446744005142565600,
+  "nreach": 53,
+  "nown": 33,
+  "blob": true,
+  "blob_sites": [
+   18446744005142586332
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142596580
+  ],
+  "tails": [
+   [
+    18446744005142583788,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142583836,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142583844,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142583936,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142583980,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142583988,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142586332,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142586344,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142586396,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142586404,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142586488,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142589416,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142589424,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142594908,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142594924,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142595464,
+    18446744005142726960,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1e40c"
+   ],
+   [
+    18446744005142596088,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142596112,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142596412,
+    18446744005142717868,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1c088"
+   ],
+   [
+    18446744005142596456,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142596464,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142596552,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142596580,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142596644,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142596688,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142565624,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142565628
+   ],
+   [
+    18446744005142565644,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142565648
+   ],
+   [
+    18446744005142583748,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142583752
+   ]
+  ]
+ },
+ "119": {
+  "tgt": 18446744005142566500,
+  "nreach": 24,
+  "nown": 6,
+  "blob": true,
+  "blob_sites": [
+   18446744005142566532
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142566532,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142566544,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142566568,
+    18446744005142726812,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1e378"
+   ]
+  ],
+  "gates": []
+ },
+ "120": {
+  "tgt": 18446744005142576360,
+  "nreach": 24,
+  "nown": 8,
+  "blob": true,
+  "blob_sites": [
+   18446744005142576436
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142576420,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142576436,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142576448,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142576468,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142576524,
+    18446744005142719556,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1c720"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576372,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142576376
+   ]
+  ]
+ },
+ "121": {
+  "tgt": 18446744005142564436,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142564504,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142564536,
+    18446744005142528092,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x7e34"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564448,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142564452
+   ]
+  ]
+ },
+ "122": {
+  "tgt": 18446744005142565760,
+  "nreach": 23,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565828,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142565872,
+    18446744005142516724,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x51cc"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142565772,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142565776
+   ]
+  ]
+ },
+ "123": {
+  "tgt": 18446744005142563680,
+  "nreach": 29,
+  "nown": 1,
+  "blob": true,
+  "blob_sites": [
+   18446744005142563756
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "124": {
+  "tgt": 18446744005142573868,
+  "nreach": 38,
+  "nown": 20,
+  "blob": true,
+  "blob_sites": [
+   18446744005142586740
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142595272
+  ],
+  "tails": [
+   [
+    18446744005142584712,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142584720,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142586720,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142586740,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142586752,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142586804,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142586812,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142586896,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142590852,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142590860,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142595028,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142595044,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142595112,
+    18446744005142718752,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1c3fc"
+   ],
+   [
+    18446744005142595156,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142595164,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142595252,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142595272,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573888,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142573892
+   ]
+  ]
+ },
+ "125": {
+  "tgt": 18446744005142565880,
+  "nreach": 27,
+  "nown": 4,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142590464
+  ],
+  "tails": [
+   [
+    18446744005142565936,
+    18446744005142528592,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x8028"
+   ]
+  ],
+  "gates": []
+ },
+ "126": {
+  "tgt": 18446744005142564880,
+  "nreach": 31,
+  "nown": 13,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142583596,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142583624,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142583640,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142583656,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142583688,
+    18446744005142554068,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe3ac"
+   ],
+   [
+    18446744005142583704,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564892,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #6",
+    18446744005142564896
+   ]
+  ]
+ },
+ "127": {
+  "tgt": 18446744005142579060,
+  "nreach": 31,
+  "nown": 10,
+  "blob": true,
+  "blob_sites": [
+   18446744005142586180
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142579124,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142579132,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142586180,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142586192,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142586212,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142586260,
+    18446744005142554412,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe504"
+   ],
+   [
+    18446744005142588800,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142588808,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142590176,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142590184,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ]
+  ],
+  "gates": []
+ },
+ "128": {
+  "tgt": 18446744005142576064,
+  "nreach": 28,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142576120
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142576296
+  ],
+  "tails": [
+   [
+    18446744005142576080,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142576120,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142576260,
+    18446744005142746152,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x22f04"
+   ],
+   [
+    18446744005142576264,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142576284,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142576296,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142593136,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593148,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142593156,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576088,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142576092
+   ]
+  ]
+ },
+ "129": {
+  "tgt": 18446744005142577420,
+  "nreach": 29,
+  "nown": 10,
+  "blob": true,
+  "blob_sites": [
+   18446744005142580956
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142581108
+  ],
+  "tails": [
+   [
+    18446744005142577516,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142577524,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142580940,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142580956,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142581076,
+    18446744005142555636,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe9cc"
+   ],
+   [
+    18446744005142581096,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142581108,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142580900,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142580904
+   ]
+  ]
+ },
+ "130": {
+  "tgt": 18446744005142567076,
+  "nreach": 30,
+  "nown": 15,
+  "blob": true,
+  "blob_sites": [
+   18446744005142580460
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142580676
+  ],
+  "tails": [
+   [
+    18446744005142567140,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142567148,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142580448,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142580460,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142580644,
+    18446744005142555540,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe96c"
+   ],
+   [
+    18446744005142580664,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142580676,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142587364,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593744,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593756,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ],
+   [
+    18446744005142593796,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142580420,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142580424
+   ]
+  ]
+ },
+ "131": {
+  "tgt": 18446744005142564992,
+  "nreach": 24,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565052,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142565060,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142580276,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142580320,
+    18446744005142613084,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x2738"
+   ],
+   [
+    18446744005142580324,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142580232,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142580236
+   ],
+   [
+    18446744005142580244,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142580248
+   ]
+  ]
+ },
+ "132": {
+  "tgt": 18446744005142565484,
+  "nreach": 26,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142587748
+  ],
+  "tails": [
+   [
+    18446744005142565544,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142565552,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142580384,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142580408,
+    18446744005142706340,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x19380"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142580344,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142580348
+   ]
+  ]
+ },
+ "133": {
+  "tgt": 18446744005142578372,
+  "nreach": 24,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142578428,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142578448,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142578552,
+    18446744005142552080,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdbe8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142578384,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142578388
+   ]
+  ]
+ },
+ "134": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "135": {
+  "tgt": 18446744005142577856,
+  "nreach": 28,
+  "nown": 11,
+  "blob": true,
+  "blob_sites": [
+   18446744005142577912
+  ],
+  "out": true,
+  "out_sites": [
+   18446744005142578096
+  ],
+  "tails": [
+   [
+    18446744005142577872,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142577912,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142578060,
+    18446744005142746892,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x231e8"
+   ],
+   [
+    18446744005142578064,
+    18446744005142606780,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xe98"
+   ],
+   [
+    18446744005142578084,
+    18446744005142760204,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x265e8"
+   ],
+   [
+    18446744005142578096,
+    18446744005142497464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x690"
+   ],
+   [
+    18446744005142593220,
+    18446744005142761436,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26ab8"
+   ],
+   [
+    18446744005142593232,
+    18446744005142759260,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x26238"
+   ],
+   [
+    18446744005142593240,
+    18446744005142555952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xeb08"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142577880,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #2",
+    18446744005142577884
+   ]
+  ]
+ },
+ "136": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "137": {
+  "tgt": 18446744005142578284,
+  "nreach": 19,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142578368,
+    18446744005142552628,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xde0c"
+   ]
+  ],
+  "gates": []
+ },
+ "138": {
+  "tgt": 18446744005142564548,
+  "nreach": 22,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142564572,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142564632,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142564648,
+    18446744005142552268,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdca4"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564580,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142564584
+   ]
+  ]
+ },
+ "139": {
+  "tgt": 18446744005142575828,
+  "nreach": 28,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142575980
+  ],
+  "tails": [
+   [
+    18446744005142575852,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142575912,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142575948,
+    18446744005142552440,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdd50"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142575860,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142575864
+   ]
+  ]
+ },
+ "140": {
+  "tgt": 18446744005142563484,
+  "nreach": 24,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "141": {
+  "tgt": 18446744005142576652,
+  "nreach": 23,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142576712,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142576664,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142576668
+   ]
+  ]
+ },
+ "142": {
+  "tgt": 18446744005142564308,
+  "nreach": 28,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142575980
+  ],
+  "tails": [
+   [
+    18446744005142564332,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142564392,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142564428,
+    18446744005142550840,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd710"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564340,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142564344
+   ]
+  ]
+ },
+ "143": {
+  "tgt": 18446744005142564084,
+  "nreach": 34,
+  "nown": 17,
+  "blob": true,
+  "blob_sites": [
+   18446744005142587092
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142564148,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142564196,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142564204,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142564296,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142581156,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142581164,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142587092,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142587104,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142587124,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142587140,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142587156,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142587216,
+    18446744005142554892,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe6e4"
+   ],
+   [
+    18446744005142590636,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142590644,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142591888,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142591896,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142591980,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564104,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142564108
+   ],
+   [
+    18446744005142564116,
+    "ldr w8, [x19, #0x50]",
+    "cmp w8, #1",
+    18446744005142564120
+   ]
+  ]
+ },
+ "144": {
+  "tgt": 18446744005142565212,
+  "nreach": 22,
+  "nown": 5,
+  "blob": true,
+  "blob_sites": [
+   18446744005142565244
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142565244,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142565340,
+    18446744005142551384,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd930"
+   ]
+  ],
+  "gates": []
+ },
+ "145": {
+  "tgt": 18446744005142567708,
+  "nreach": 20,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142567768,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142567808,
+    18446744005142516724,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x51cc"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142567728,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142567732
+   ]
+  ]
+ },
+ "146": {
+  "tgt": 18446744005142578968,
+  "nreach": 27,
+  "nown": 4,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142590464
+  ],
+  "tails": [
+   [
+    18446744005142579036,
+    18446744005142551904,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdb38"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142578980,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142578984
+   ]
+  ]
+ },
+ "147": {
+  "tgt": 18446744005142576308,
+  "nreach": 18,
+  "nown": 3,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142576332,
+    18446744005142716936,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1bce4"
+   ]
+  ],
+  "gates": []
+ },
+ "148": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "149": {
+  "tgt": 18446744005142569032,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142569140,
+    18446744005142551568,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd9e8"
+   ]
+  ],
+  "gates": []
+ },
+ "150": {
+  "tgt": 18446744005142579456,
+  "nreach": 20,
+  "nown": 4,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142579472,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142579516,
+    18446744005142727104,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x1e49c"
+   ]
+  ],
+  "gates": []
+ },
+ "151": {
+  "tgt": 18446744005142572272,
+  "nreach": 22,
+  "nown": 7,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142572392,
+    18446744005142553152,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe018"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142572284,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142572288
+   ]
+  ]
+ },
+ "152": {
+  "tgt": 18446744005142564948,
+  "nreach": 22,
+  "nown": 3,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142569200
+  ],
+  "tails": [
+   [
+    18446744005142564980,
+    18446744005142552796,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdeb4"
+   ]
+  ],
+  "gates": []
+ },
+ "153": {
+  "tgt": 18446744005142573572,
+  "nreach": 42,
+  "nown": 24,
+  "blob": true,
+  "blob_sites": [
+   18446744005142588036
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573648,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142573656,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142585544,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142588036,
+    18446744005142496680,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x380"
+   ],
+   [
+    18446744005142588048,
+    18446744005142496952,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x490"
+   ],
+   [
+    18446744005142588104,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142588112,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142590728,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142590736,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142591748,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142591756,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142591836,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ],
+   [
+    18446744005142592068,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142592084,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142592108,
+    18446744005142497188,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0x57c"
+   ],
+   [
+    18446744005142593456,
+    18446744005142553656,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xe210"
+   ],
+   [
+    18446744005142593608,
+    18446744005142605628,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa18"
+   ],
+   [
+    18446744005142593616,
+    18446744005142605676,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0xa48"
+   ],
+   [
+    18446744005142593700,
+    18446744005142759388,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x262b8"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573592,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142573596
+   ]
+  ]
+ },
+ "154": {
+  "tgt": 18446744005142563680,
+  "nreach": 29,
+  "nown": 1,
+  "blob": true,
+  "blob_sites": [
+   18446744005142563756
+  ],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "155": {
+  "tgt": 18446744005142565944,
+  "nreach": 30,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142566180
+  ],
+  "tails": [
+   [
+    18446744005142566000,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142566020,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142566148,
+    18446744005142550056,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd400"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142565956,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142565960
+   ]
+  ]
+ },
+ "156": {
+  "tgt": 18446744005142563988,
+  "nreach": 21,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "157": {
+  "tgt": 18446744005142563364,
+  "nreach": 22,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "158": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "159": {
+  "tgt": 18446744005142564656,
+  "nreach": 30,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142566180
+  ],
+  "tails": [
+   [
+    18446744005142564672,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142564724,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142564744,
+    18446744005142681856,
+    "AppleKeyStoreUserClient::AppleKeyStoreUserClient+0x133dc"
+   ],
+   [
+    18446744005142564872,
+    18446744005142550260,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd4cc"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142564680,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142564684
+   ]
+  ]
+ },
+ "160": {
+  "tgt": 18446744005142573280,
+  "nreach": 21,
+  "nown": 5,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142573296,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142573356,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142573372,
+    18446744005142550464,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd598"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142573304,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142573308
+   ]
+  ]
+ },
+ "161": {
+  "tgt": 18446744005142562932,
+  "nreach": 41,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142582564
+  ],
+  "tails": [],
+  "gates": [
+   [
+    18446744005142562936,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #3",
+    18446744005142562940
+   ]
+  ]
+ },
+ "162": {
+  "tgt": 18446744005142579640,
+  "nreach": 22,
+  "nown": 6,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [
+   [
+    18446744005142579664,
+    18446744005142544272,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xbd68"
+   ],
+   [
+    18446744005142579752,
+    18446744005142559912,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xfa80"
+   ],
+   [
+    18446744005142579768,
+    18446744005142551028,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xd7cc"
+   ]
+  ],
+  "gates": [
+   [
+    18446744005142579700,
+    "ldr w8, [x19, #0x28]",
+    "cmp w8, #1",
+    18446744005142579704
+   ]
+  ]
+ },
+ "163": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "164": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "165": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "166": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "167": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "168": {
+  "tgt": 18446744005142587516,
+  "nreach": 14,
+  "nown": 1,
+  "blob": false,
+  "blob_sites": [],
+  "out": false,
+  "out_sites": [],
+  "tails": [],
+  "gates": []
+ },
+ "169": {
+  "tgt": 18446744005142569144,
+  "nreach": 21,
+  "nown": 2,
+  "blob": false,
+  "blob_sites": [],
+  "out": true,
+  "out_sites": [
+   18446744005142569200
+  ],
+  "tails": [
+   [
+    18446744005142569172,
+    18446744005142552980,
+    "AppleKeyStoreTestUserClient::AppleKeyStoreTestUserClient+0xdf6c"
+   ]
+  ],
+  "gates": []
+ }
+}

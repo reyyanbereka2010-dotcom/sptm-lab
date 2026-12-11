@@ -1,6 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-ioscall: svc=IOSurfaceRoot sel=5 mode=sync type=0 w0=0 w1=0 w2=0
-  IOServiceOpen kr=0x00000000 conn=0x44b13
-  shape scalarIn=0 structIn=24 scalarOut=0 structOut=0
-  SYNC  sel 5 -> 0xe00002c2
-  0x0=success  0xe00002c2=BadArgument  0xe00002c7=Unsupported  0xe00002bc=Error/NotOpen

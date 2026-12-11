@@ -1,5 +1,14 @@
 # kern-rw static evidence chain — audit (2026-11-16)
 
+<!--
+[INPUT]: depends on the pinned 24A446 and 24B119 kernelcaches, the kern-rw
+        analysis tools, and the committed receipt artifacts.
+[OUTPUT]: provides a reproducibility audit of the static kern-rw evidence
+          chain and records any documentation-only discrepancies.
+[POS]: host-only audit within the kern rw evidence module; it verifies prior
+       findings without claiming a device primitive.
+-->
+
 Scope: the load-bearing static-analysis evidence chain behind the kern-rw track —
 G1/G2 (`ipc_port_request` family), G5/G13/G14/G15/G15x/G16 (copy family), G9/G10
 (DART/selector surfaces), the selmap + kctriage censuses, the

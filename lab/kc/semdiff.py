@@ -48,6 +48,11 @@ BRANCHES = {
 }
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def shape(body, base):
     """(hash, [normalised instruction strings]).
 
@@ -143,6 +148,8 @@ def main(argv=None):
     ap.add_argument("--max", type=int, default=60)
     ap.add_argument("--show", type=int, default=0)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(args.old, args.new)
 
     fo, lo, so = load(args.old, args.kext)
     fn, ln, sn = load(args.new, args.kext)

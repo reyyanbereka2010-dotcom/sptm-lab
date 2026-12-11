@@ -83,13 +83,15 @@ def reg_width(name, mnem):
 
 
 def analyze_function(data, regions, fstart, site):
-    """Return (src_off, length, written_set, call_covered_from, notes)."""
+    """Return (src_off, length, written_set, call_covered_from, notes,
+    len_desc)."""
     fo = A.v2f(regions, fstart)
     if fo is None:
         return None
     buf = data[fo:fo + (site - fstart) + 4]
     C = {}        # reg -> constant int
     SP = {}       # reg -> constant offset from sp
+    D = {}        # reg -> text of its last defining instruction (for triage)
     written = set()
     call_cover = []   # list of offsets c: [c, +inf) considered possibly written
     sp_changed_after_prologue = None
@@ -171,6 +173,7 @@ def analyze_function(data, regions, fstart, site):
         # default: drop knowledge
         C.pop(R, None)
         SP.pop(R, None)
+        D[R] = "%s %s" % (m, ins.op_str)
         if R == "sp":
             continue
         if m in ("mov", "movz") and len(ops) >= 2 and ops[1].type == capstone.arm64.ARM64_OP_IMM:
@@ -226,7 +229,19 @@ def analyze_function(data, regions, fstart, site):
 
     src_off = SP.get("x0")
     length = C.get("x2")
-    return src_off, length, written, call_cover, sp_changed_after_prologue, notes
+    if length is not None:
+        len_desc = "const:%#x" % length
+    else:
+        len_desc = D.get("x2") or "entry/undefined"
+    return (src_off, length, written, call_cover, sp_changed_after_prologue,
+            notes, len_desc)
+
+
+def kext_of(regions, va):
+    for f0, f1, va0, kn, sn in regions:
+        if va0 <= va < va0 + (f1 - f0):
+            return kn
+    return "?"
 
 
 def main():
@@ -252,6 +267,7 @@ def main():
     clean_via_call = 0
     sites_with_calls_on_stack = 0
     candidates = []
+    rows = []
     for cva in sites:
         fs = A.func_start(data, regions, cva)
         if fs is None:
@@ -259,16 +275,24 @@ def main():
         r = analyze_function(data, regions, fs, cva)
         if not r:
             continue
-        src_off, length, written, call_cover, sp_moved, _n = r
+        src_off, length, written, call_cover, sp_moved, _n, len_desc = r
         if src_off is None:
             continue
         stack_sites += 1
+        row = {"site": hex(cva), "func": hex(fs),
+               "kext": kext_of(regions, cva), "len_desc": len_desc,
+               "src_off": src_off}
         if length is None or length <= 0 or length > 0x4000:
             undecided += 1
+            row["verdict"] = "undecided-length"
+            rows.append(row)
             continue
+        row["length"] = length
         const_len_sites += 1
         if sp_moved is not None:
             skipped_sp += 1
+            row["verdict"] = "sp-moved"
+            rows.append(row)
             continue
         lo, hi = src_off, src_off + length
         missing = [b for b in range(lo, hi) if b not in written]
@@ -277,13 +301,20 @@ def main():
         if not missing:
             clean += 1
             clean_direct += 1
+            row["verdict"] = "clean-direct"
+            rows.append(row)
             continue
         # call-coverage: any helper taking a stack pointer at/below the hole
         uncovered = [b for b in missing if not any(c <= b for c in call_cover)]
         if not uncovered:
             clean += 1
             clean_via_call += 1
+            row["verdict"] = "clean-via-call"
+            rows.append(row)
             continue
+        row["verdict"] = "candidate"
+        row["missing"] = [hex(b) for b in uncovered]
+        rows.append(row)
         candidates.append({
             "copyout": hex(cva), "func": hex(fs),
             "src_off": src_off, "length": length,
@@ -310,7 +341,8 @@ def main():
                    "clean": clean, "clean_direct": clean_direct,
                    "clean_via_call": clean_via_call,
                    "sites_with_calls_on_stack": sites_with_calls_on_stack,
-                   "candidates": candidates},
+                   "candidates": candidates,
+                   "rows": rows},
                   open(a.json, "w"), indent=1)
     return 0
 

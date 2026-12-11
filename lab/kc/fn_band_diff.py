@@ -52,6 +52,11 @@ IDXSTORE = re.compile(
 CALL = re.compile(r"^bl\b")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def norm(ins):
     s = _HEX.sub("#I", ins.op_str)
     s = _NUM.sub("#I", s)
@@ -183,6 +188,8 @@ def shapes(IA, IB, a, b, band=600):
 
 
 def report(a, b, IA=None, IB=None, lookahead=6):
+    if kcimage is not None:
+        kcimage.guard_pair(A_PATH, B_PATH)
     IA = IA or Img(A_PATH)
     IB = IB or Img(B_PATH)
     r = shapes(IA, IB, a, b)

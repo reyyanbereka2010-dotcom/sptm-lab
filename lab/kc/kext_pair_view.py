@@ -30,6 +30,11 @@ MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
 MD.detail = True
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 def kext(data, name):
     for fo, vm, nm in KF.fileset_entries(data):
         if nm == name:
@@ -109,6 +114,8 @@ def main(argv=None):
     ap.add_argument("--ctx", type=int, default=6,
                     help="extra instructions of context around each diff hunk")
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(args.a or A_PATH, args.b or B_PATH)
 
     da = open(A_PATH, "rb").read()
     db = open(B_PATH, "rb").read()

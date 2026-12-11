@@ -1,0 +1,1 @@
+{"report": {"com.apple.driver.AppleSPURose": {"nA": 667, "nB": 670, "pairs": 666, "newB": 4, "unpairedA": 1}}, "hits": [{"kext": "com.apple.driver.AppleSPURose", "a_va": 18446744005144083724, "b_va": 18446744005148380460, "nA": 42, "nB": 45, "mf": 0.933, "idx": [[18446744005148380588, "str x22, [x8, x10]"]], "gs": []}], "new_hits": []}

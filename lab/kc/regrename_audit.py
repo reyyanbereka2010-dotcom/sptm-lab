@@ -41,6 +41,11 @@ RE_REGTOK = re.compile(
     r"|(?P<sp>sp|wsp|xzr|wzr))\b")
 
 
+try:  # device-identity guard: prints the image id, refuses $KC_EXPECT
+    import kcimage
+except ImportError:  # a bare copy still runs, without the guard
+    kcimage = None
+
 class KCache:
     def __init__(self):
         self.c = {}
@@ -113,6 +118,8 @@ def main(argv=None):
     ap.add_argument("--kernel-b", default=str(KC / "kernel-24B119.decompressed"))
     ap.add_argument("--top", type=int, default=20)
     args = ap.parse_args(argv)
+    if kcimage is not None:
+        kcimage.guard_pair(args.kernel_a, args.kernel_b)
 
     rep = json.load(open(args.json))
     rows = []

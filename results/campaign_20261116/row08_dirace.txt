@@ -1,3 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-dirace: no AppleDiskImageDevice instance (no disk image mounted)
-  → mount a disk image first, then re-run

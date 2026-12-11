@@ -1,0 +1,164 @@
+{
+  "artifacts": [
+    {
+      "broader_review_status": "OPEN",
+      "build": "24A446",
+      "candidate_rows": 0,
+      "cfg": {
+        "block_count": 45,
+        "call_block": "0xfffffff00a420a4c",
+        "indirect_control_flow_before_call": false,
+        "stack_change_after_zero_block": false,
+        "zero_block": "0xfffffff00a42079c",
+        "zero_block_dominates_call": true
+      },
+      "copyout": "0xfffffff00a420ab8",
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "function_start": "0xfffffff00a420668",
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "length": {
+        "condition": "cmp w21,#0 followed by csel x2,x21,x8,eq",
+        "possible_values": [
+          255,
+          272
+        ]
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
+      "source": {
+        "coverage": [
+          0,
+          272
+        ],
+        "instruction": "mov x0, sp",
+        "missing_by_length": {
+          "0x110": [],
+          "0xff": []
+        },
+        "source_offset": 0
+      },
+      "source_receipt_status": "path-state-budget",
+      "zero_stores": [
+        {
+          "address": "0xfffffff00a4207c4",
+          "instruction": "str q0, [sp]"
+        },
+        {
+          "address": "0xfffffff00a4207c0",
+          "instruction": "stp q0, q0, [sp, #0x10]"
+        },
+        {
+          "address": "0xfffffff00a4207bc",
+          "instruction": "stp q0, q0, [sp, #0x30]"
+        },
+        {
+          "address": "0xfffffff00a4207b8",
+          "instruction": "stp q0, q0, [sp, #0x50]"
+        },
+        {
+          "address": "0xfffffff00a4207b4",
+          "instruction": "stp q0, q0, [sp, #0x70]"
+        },
+        {
+          "address": "0xfffffff00a4207b0",
+          "instruction": "stp q0, q0, [sp, #0x90]"
+        },
+        {
+          "address": "0xfffffff00a4207ac",
+          "instruction": "stp q0, q0, [sp, #0xb0]"
+        },
+        {
+          "address": "0xfffffff00a4207a8",
+          "instruction": "stp q0, q0, [sp, #0xd0]"
+        },
+        {
+          "address": "0xfffffff00a4207a4",
+          "instruction": "stp q0, q0, [sp, #0xf0]"
+        }
+      ]
+    },
+    {
+      "broader_review_status": "OPEN",
+      "build": "24B156",
+      "candidate_rows": 0,
+      "cfg": {
+        "block_count": 45,
+        "call_block": "0xfffffff00a461888",
+        "indirect_control_flow_before_call": false,
+        "stack_change_after_zero_block": false,
+        "zero_block": "0xfffffff00a4615d8",
+        "zero_block_dominates_call": true
+      },
+      "copyout": "0xfffffff00a4618f4",
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "function_start": "0xfffffff00a4614a4",
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "length": {
+        "condition": "cmp w21,#0 followed by csel x2,x21,x8,eq",
+        "possible_values": [
+          255,
+          272
+        ]
+      },
+      "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4",
+      "source": {
+        "coverage": [
+          0,
+          272
+        ],
+        "instruction": "mov x0, sp",
+        "missing_by_length": {
+          "0x110": [],
+          "0xff": []
+        },
+        "source_offset": 0
+      },
+      "source_receipt_status": "path-state-budget",
+      "zero_stores": [
+        {
+          "address": "0xfffffff00a461600",
+          "instruction": "str q0, [sp]"
+        },
+        {
+          "address": "0xfffffff00a4615fc",
+          "instruction": "stp q0, q0, [sp, #0x10]"
+        },
+        {
+          "address": "0xfffffff00a4615f8",
+          "instruction": "stp q0, q0, [sp, #0x30]"
+        },
+        {
+          "address": "0xfffffff00a4615f4",
+          "instruction": "stp q0, q0, [sp, #0x50]"
+        },
+        {
+          "address": "0xfffffff00a4615f0",
+          "instruction": "stp q0, q0, [sp, #0x70]"
+        },
+        {
+          "address": "0xfffffff00a4615ec",
+          "instruction": "stp q0, q0, [sp, #0x90]"
+        },
+        {
+          "address": "0xfffffff00a4615e8",
+          "instruction": "stp q0, q0, [sp, #0xb0]"
+        },
+        {
+          "address": "0xfffffff00a4615e4",
+          "instruction": "stp q0, q0, [sp, #0xd0]"
+        },
+        {
+          "address": "0xfffffff00a4615e0",
+          "instruction": "stp q0, q0, [sp, #0xf0]"
+        }
+      ]
+    }
+  ],
+  "candidate_rows": 0,
+  "claim_boundary": "scoped stack-source initialization only; no kernel leak or kernel R/W conclusion",
+  "coverage_status": "OPEN",
+  "input_receipt": "/path/to/sptm-lab/results/copyout_sp_path_coverage_2026-11-27.json",
+  "input_receipt_sha256": "2d2c344651da1498151e8747fb33ed6cfd1c9d699cb85ebd2d0a841e4a69de19",
+  "schema_version": "copyout-budget-csel-recheck-v1"
+}

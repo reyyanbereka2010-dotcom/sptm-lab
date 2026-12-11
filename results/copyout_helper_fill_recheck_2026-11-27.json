@@ -1,0 +1,628 @@
+{
+  "artifacts": [
+    {
+      "build": "24A446",
+      "candidate_rows": 0,
+      "copyout_endpoint": "0xfffffff00a3ada3c",
+      "helper_bounds": {
+        "record_prefix": {
+          "end": "0xfffffff00a7ed9cc",
+          "instruction_count": 66,
+          "start": "0xfffffff00a7ed8c8"
+        },
+        "zero_fill": {
+          "end": "0xfffffff00aa84f54",
+          "instruction_count": 30,
+          "start": "0xfffffff00aa84ee0"
+        }
+      },
+      "helpers": {
+        "record_prefix": {
+          "kind": "record-prefix",
+          "markers": {
+            "first_branch": "0xfffffff00a7ed948",
+            "first_prefix_store": "0xfffffff00a7ed8e8",
+            "second_prefix_store": "0xfffffff00a7ed900"
+          },
+          "prefix_range": [
+            0,
+            16
+          ],
+          "target": "0xfffffff00a7ed8c8",
+          "unconditional_before_first_branch": true,
+          "verified": true
+        },
+        "zero_fill": {
+          "kind": "zero-fill",
+          "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+          "markers": {
+            "dc_zva": "0xfffffff00aa84f28",
+            "direct_zero_store_count": 8,
+            "length_compare": "0xfffffff00aa84ef8",
+            "small_length_branch": "0xfffffff00aa84efc"
+          },
+          "target": "0xfffffff00aa84ee0",
+          "verified": true
+        }
+      },
+      "kernel": "/path/to/sptm-lab/lab/kc/kernel-24A446.decompressed",
+      "rows": [
+        {
+          "broader_review_status": "OPEN",
+          "build": "24A446",
+          "copyout": "0xfffffff00a421540",
+          "existing_direct_store_intervals": [
+            [
+              -56,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a421480",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a421524",
+                "destination_offset": -2224,
+                "kind": "zero_fill",
+                "length": 2168
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aa84f28",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aa84ef8",
+                  "small_length_branch": "0xfffffff00aa84efc"
+                },
+                "target": "0xfffffff00aa84ee0",
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -2224,
+            -56
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24A446",
+          "copyout": "0xfffffff00a7ed710",
+          "existing_direct_store_intervals": [
+            [
+              -88,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a7ed690",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a7ed6e0",
+                "destination_offset": -864,
+                "kind": "zero_fill",
+                "length": 776
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aa84f28",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aa84ef8",
+                  "small_length_branch": "0xfffffff00aa84efc"
+                },
+                "target": "0xfffffff00aa84ee0",
+                "verified": true
+              }
+            },
+            {
+              "effect": {
+                "call": "0xfffffff00a7ed6f0",
+                "destination_offset": -880,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a7ed948",
+                  "first_prefix_store": "0xfffffff00a7ed8e8",
+                  "second_prefix_store": "0xfffffff00a7ed900"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a7ed8c8",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -880,
+            -88
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24A446",
+          "copyout": "0xfffffff00a7ed7d8",
+          "existing_direct_store_intervals": [
+            [
+              -88,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a7ed754",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a7ed7a4",
+                "destination_offset": -1264,
+                "kind": "zero_fill",
+                "length": 1176
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aa84f28",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aa84ef8",
+                  "small_length_branch": "0xfffffff00aa84efc"
+                },
+                "target": "0xfffffff00aa84ee0",
+                "verified": true
+              }
+            },
+            {
+              "effect": {
+                "call": "0xfffffff00a7ed7b4",
+                "destination_offset": -1280,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a7ed948",
+                  "first_prefix_store": "0xfffffff00a7ed8e8",
+                  "second_prefix_store": "0xfffffff00a7ed900"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a7ed8c8",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -1280,
+            -88
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24A446",
+          "copyout": "0xfffffff00a7edcc4",
+          "existing_direct_store_intervals": [
+            [
+              -224,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a7edc24",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a7edc88",
+                "destination_offset": -240,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a7ed948",
+                  "first_prefix_store": "0xfffffff00a7ed8e8",
+                  "second_prefix_store": "0xfffffff00a7ed900"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a7ed8c8",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -240,
+            -64
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24A446",
+          "copyout": "0xfffffff00a7edf18",
+          "existing_direct_store_intervals": [
+            [
+              -96,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a7edea4",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a7edef8",
+                "destination_offset": -112,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a7ed948",
+                  "first_prefix_store": "0xfffffff00a7ed8e8",
+                  "second_prefix_store": "0xfffffff00a7ed900"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a7ed8c8",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -112,
+            -56
+          ]
+        }
+      ],
+      "rows_open": 0,
+      "rows_scoped_clean_negative_stack_initialization": 5,
+      "sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71"
+    },
+    {
+      "build": "24B156",
+      "candidate_rows": 0,
+      "copyout_endpoint": "0xfffffff00a3ee690",
+      "helper_bounds": {
+        "record_prefix": {
+          "end": "0xfffffff00a8315a4",
+          "instruction_count": 66,
+          "start": "0xfffffff00a8314a0"
+        },
+        "zero_fill": {
+          "end": "0xfffffff00aac9d34",
+          "instruction_count": 30,
+          "start": "0xfffffff00aac9cc0"
+        }
+      },
+      "helpers": {
+        "record_prefix": {
+          "kind": "record-prefix",
+          "markers": {
+            "first_branch": "0xfffffff00a831520",
+            "first_prefix_store": "0xfffffff00a8314c0",
+            "second_prefix_store": "0xfffffff00a8314d8"
+          },
+          "prefix_range": [
+            0,
+            16
+          ],
+          "target": "0xfffffff00a8314a0",
+          "unconditional_before_first_branch": true,
+          "verified": true
+        },
+        "zero_fill": {
+          "kind": "zero-fill",
+          "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+          "markers": {
+            "dc_zva": "0xfffffff00aac9d08",
+            "direct_zero_store_count": 8,
+            "length_compare": "0xfffffff00aac9cd8",
+            "small_length_branch": "0xfffffff00aac9cdc"
+          },
+          "target": "0xfffffff00aac9cc0",
+          "verified": true
+        }
+      },
+      "kernel": "/path/to/sptm-lab/.analysis/27.2.1_24B156/kernel-24B156.decompressed",
+      "rows": [
+        {
+          "broader_review_status": "OPEN",
+          "build": "24B156",
+          "copyout": "0xfffffff00a46237c",
+          "existing_direct_store_intervals": [
+            [
+              -56,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a4622bc",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a462360",
+                "destination_offset": -2224,
+                "kind": "zero_fill",
+                "length": 2168
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aac9d08",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aac9cd8",
+                  "small_length_branch": "0xfffffff00aac9cdc"
+                },
+                "target": "0xfffffff00aac9cc0",
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -2224,
+            -56
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24B156",
+          "copyout": "0xfffffff00a8312e8",
+          "existing_direct_store_intervals": [
+            [
+              -88,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a831268",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a8312b8",
+                "destination_offset": -864,
+                "kind": "zero_fill",
+                "length": 776
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aac9d08",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aac9cd8",
+                  "small_length_branch": "0xfffffff00aac9cdc"
+                },
+                "target": "0xfffffff00aac9cc0",
+                "verified": true
+              }
+            },
+            {
+              "effect": {
+                "call": "0xfffffff00a8312c8",
+                "destination_offset": -880,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a831520",
+                  "first_prefix_store": "0xfffffff00a8314c0",
+                  "second_prefix_store": "0xfffffff00a8314d8"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a8314a0",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -880,
+            -88
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24B156",
+          "copyout": "0xfffffff00a8313b0",
+          "existing_direct_store_intervals": [
+            [
+              -88,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a83132c",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a83137c",
+                "destination_offset": -1264,
+                "kind": "zero_fill",
+                "length": 1176
+              },
+              "helper": {
+                "kind": "zero-fill",
+                "large_path_guard": "x1 >= 0x80 selects the shown zero-fill path",
+                "markers": {
+                  "dc_zva": "0xfffffff00aac9d08",
+                  "direct_zero_store_count": 8,
+                  "length_compare": "0xfffffff00aac9cd8",
+                  "small_length_branch": "0xfffffff00aac9cdc"
+                },
+                "target": "0xfffffff00aac9cc0",
+                "verified": true
+              }
+            },
+            {
+              "effect": {
+                "call": "0xfffffff00a83138c",
+                "destination_offset": -1280,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a831520",
+                  "first_prefix_store": "0xfffffff00a8314c0",
+                  "second_prefix_store": "0xfffffff00a8314d8"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a8314a0",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -1280,
+            -88
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24B156",
+          "copyout": "0xfffffff00a83189c",
+          "existing_direct_store_intervals": [
+            [
+              -224,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a8317fc",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a831860",
+                "destination_offset": -240,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a831520",
+                  "first_prefix_store": "0xfffffff00a8314c0",
+                  "second_prefix_store": "0xfffffff00a8314d8"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a8314a0",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -240,
+            -64
+          ]
+        },
+        {
+          "broader_review_status": "OPEN",
+          "build": "24B156",
+          "copyout": "0xfffffff00a831af0",
+          "existing_direct_store_intervals": [
+            [
+              -96,
+              0
+            ]
+          ],
+          "function_start": "0xfffffff00a831a7c",
+          "helper_calls": [
+            {
+              "effect": {
+                "call": "0xfffffff00a831ad0",
+                "destination_offset": -112,
+                "kind": "record_prefix",
+                "length": 16
+              },
+              "helper": {
+                "kind": "record-prefix",
+                "markers": {
+                  "first_branch": "0xfffffff00a831520",
+                  "first_prefix_store": "0xfffffff00a8314c0",
+                  "second_prefix_store": "0xfffffff00a8314d8"
+                },
+                "prefix_range": [
+                  0,
+                  16
+                ],
+                "target": "0xfffffff00a8314a0",
+                "unconditional_before_first_branch": true,
+                "verified": true
+              }
+            }
+          ],
+          "reason": "all source bytes covered by direct stores plus exact helper effects",
+          "remaining_missing_intervals": [],
+          "scope_verdict": "CLEAN_NEGATIVE_STACK_INITIALIZATION",
+          "source_range": [
+            -112,
+            -56
+          ]
+        }
+      ],
+      "rows_open": 0,
+      "rows_scoped_clean_negative_stack_initialization": 5,
+      "sha256": "7963edd87f23329267f7edde470914e2257cad059a43d5dd56290ca99157cda4"
+    }
+  ],
+  "candidate_rows": 0,
+  "claim_boundary": "scoped stack-source initialization only; no kernel leak or kernel R/W conclusion",
+  "coverage_status": "OPEN",
+  "input_receipt": "/path/to/sptm-lab/results/copyout_sp_path_coverage_2026-11-27.json",
+  "input_receipt_sha256": "2d2c344651da1498151e8747fb33ed6cfd1c9d699cb85ebd2d0a841e4a69de19",
+  "schema_version": "copyout-helper-fill-recheck-v1"
+}

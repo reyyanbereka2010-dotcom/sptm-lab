@@ -1,0 +1,26 @@
+runs: 6   buffer length: 131072 bytes
+  results/g14_decmpfs_krwprep_2026-11-22/r1.bin: {'zero': 16336, 'other': 28, 'user-range': 12, 'kernel-data?': 2, 'small-int': 6}   kernel-range qwords=2
+      +0x6f90 = 0xffffffffffffffff
+      +0x7030 = 0xffffffff00000001
+  results/g14_decmpfs_krwprep_2026-11-22/r2.bin: {'zero': 16360, 'user-range': 1, 'other': 22, 'small-int': 1}   kernel-range qwords=0
+  results/g14_decmpfs_krwprep_2026-11-22/r3.bin: {'zero': 14779, 'other': 637, 'user-range': 512, 'small-int': 447, 'kernel-data?': 9}   kernel-range qwords=9
+      +0x8ac0 = 0xffffffff89abcdef
+      +0x9540 = 0xffffffffffffffa0
+      +0x9548 = 0xffffffffffffffd0
+      +0xb0a0 = 0xffffffff00000000
+      +0xb5e0 = 0xffffffffffffffff
+      +0xb5e8 = 0xffffffffffffffff
+      +0xb5f0 = 0xffffffffffffffff
+      +0xef90 = 0xffffffffffffffff
+  results/g14_decmpfs_krwprep_2026-11-22/r4.bin: {'other': 1, 'zero': 16383}   kernel-range qwords=0
+  results/g14_decmpfs_krwprep_2026-11-22/r5.bin: {'zero': 16336, 'other': 46, 'small-int': 2}   kernel-range qwords=0
+  results/g14_decmpfs_krwprep_2026-11-22/r6.bin: {'other': 4326, 'zero': 12056, 'small-int': 2}   kernel-range qwords=0
+
+fingerprint: 0/5 later runs identical to r1 -> VARIES PER RUN (uninitialised memory)
+byte-diffs vs r1: [311, 6267, 233, 559, 34404]
+kernel-range offsets: stable=[] union_size=11 per_run=[2, 0, 9, 0, 0, 0]
+
+VERDICT: UNSTABLE-DISCLOSURE
+  kernel-range qwords appear but move across runs -> uninitialised heap/stack leak candidate
+
+wrote results/g14_decmpfs_krwprep_2026-11-22/verdict.json
