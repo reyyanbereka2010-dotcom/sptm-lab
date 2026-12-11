@@ -1,5 +1,0 @@
-2 function(s) gained >= 1 cmp and >= 1 conditional branch
-
-            old VA             new VA  dins  dcmp  dbr  old(cmp,br,ins) -> new(cmp,br,ins)
-0xfffffff008de1560 0xfffffff008de58d0    20     2    2  (14, 34, 317) -> (16, 36, 337)
-0xfffffff008db04f8 0xfffffff008db4824    13     1    2  (1, 2, 26) -> (2, 4, 39)

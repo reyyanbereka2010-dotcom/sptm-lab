@@ -1,1 +1,0 @@
-{"com.apple.driver.AppleMobileFileIntegrity": {"nA": 917, "nB": 917, "cand": [{"a_va": "0xfffffff0091ff2bc", "b_va": "0xfffffff00923bcac", "nA": 35, "nB": 60, "ratio": 0.379, "added_ub": [], "added_guards": ["cbz w0, #0xA", "cbnz x9, #0xA", "cbnz x8, #0xA"], "added_store": [], "signal": "guard"}]}}

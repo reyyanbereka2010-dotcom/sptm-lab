@@ -1,8 +1,0 @@
-[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
-cmsgpadding: benign loopback UDP regression probe
-  options: IP_RECVTOS(27), IP_RECVTTL(24); payload=1 byte; messages=64
-  control buffer: 256 B, prefilled 0xff; no malformed cmsg_len inputs
-  IP_RECVTOS: received=64/64 nonzero_padding=19 malformed=0 first=IP_RECVTOS message=0 cmsg=0 level=0 type=27 paddingOffset=15 bytes=000001
-  IP_RECVTTL: received=64/64 nonzero_padding=16 malformed=0 first=IP_RECVTTL message=0 cmsg=0 level=0 type=24 paddingOffset=14 bytes=001000
-cmsgpadding: 35 non-zero padding observation(s)
-cmsgpadding: done

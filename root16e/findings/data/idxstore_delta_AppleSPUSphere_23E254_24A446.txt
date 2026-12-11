@@ -1,8 +1,0 @@
-PER-KEXT A(24A446)->B(24B119) INDEXED-STORE DELTA
-kexts scanned: 1  funcs(A+B): 118  elapsed 0s
-paired-changed functions with an INSERTED indexed store/guard: 0
-new-in-B functions containing an indexed store: 0
-
-=== PAIRED-CHANGED: inserted indexed stores (write-primitive shape) ===
-
-=== NEW-IN-B functions containing an indexed store ===
