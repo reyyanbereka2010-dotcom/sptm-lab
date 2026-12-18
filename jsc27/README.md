@@ -10,7 +10,7 @@ and from one device launch.
 
 | Fact | Value | Source |
 |---|---|---|
-| Device available for testing | iPhone 16e (`iPhone17,5`), UDID `<DEVICE_UDID_16E>` | `devicectl device info details` |
+| Device available for testing | iPhone 16e (`iPhone17,5`, `t8140` / A18, `AiPhone`), UDID `<DEVICE_UDID_16E>` | `devicectl device info details` |
 | OS | iOS 27.0.1, build `24A446`, arm64e | same |
 | JavaScriptCore `LC_UUID` | `491B0C39-BD9E-38D5-8E0B-99717AC3531B` | `otool -l` on the extracted image **`[O]`** |
 | WebKit version | `625.1.29.10.33` | `ipsw dyld webkit` **`[O]`** |

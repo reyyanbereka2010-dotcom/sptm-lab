@@ -11,7 +11,7 @@ confirmed on target) · `held` (destructive trigger awaiting operator) ·
 `rejected` · `deprioritized`.
 
 
-> **Rebased 2026-12-04:** the device is now iOS 27.0.1 / `24A446`. Rows below
+> **Rebased 2026-12-04:** the active target is **iPhone 16e (`iPhone17,5`, `t8140` / A18, `AiPhone`, UDID `<DEVICE_UDID_16E>`)**, iOS 27.0.1 / `24A446`. Rows below
 > were authored against `23E254` (26.4.1) with `24A446` treated as the *fix*
 > build, so a row whose "fix landed" is `23F77`, `23G83`, or `24A446` is
 > **already patched on the current device**. A row is live on the target only

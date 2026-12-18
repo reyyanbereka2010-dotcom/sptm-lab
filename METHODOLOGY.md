@@ -1,5 +1,12 @@
 # Methodology: SPTM/DART page-retype TOCTOU audit
 
+> **Scope & target note:** This methodology covers the historical `iPhone14,6`
+> (`t8110`) SPTM/DART TOCTOU audit (sibling/archived branch
+> `ios-27.0.1-t8110-iphone14,6`). The active target on branch
+> `ios-26.4.1-t8140-root-16e` is **iPhone 16e (`iPhone17,5`, `t8140` / A18,
+> iOS 27.0.1 / `24A446`, `AiPhone`, UDID `<DEVICE_UDID_16E>`)**; its
+> campaign charter lives in `root16e/README.md`.
+
 ## 1. Scope and claim boundary
 
 This methodology tests a specific, falsifiable hypothesis about the supplied

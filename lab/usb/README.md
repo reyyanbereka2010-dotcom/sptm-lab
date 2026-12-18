@@ -3,7 +3,7 @@
 Accessory-side blob that drives the platform-capability UUID compare in
 `IOUSBHostFamily` past the end of the descriptor cache entry.
 
-- Target: iPhone17,5 (t8140), build `24A446`, `com.apple.iokit.IOUSBHostFamily`
+- Target: iPhone 16e (`iPhone17,5`, `t8140` / A18, `AiPhone`, UDID `<DEVICE_UDID_16E>`), iOS 27.0.1 / build `24A446`, `com.apple.iokit.IOUSBHostFamily`
   `0xfffffff00a6287cc` (finder), cache entry allocated in
   `com.apple.driver.usb.AppleUSBCommon` `0x9ad2460`.
 - Fixed in `24C5037i`/`24C5058a` at `0xa6af390` by rejecting `bLength < 0x14`

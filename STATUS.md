@@ -9,10 +9,11 @@ One-page repository state. Full append-only session log (2026-10-28 to 2026-12-1
 
 | Field | Value |
 |---|---|
-| Branch | `ios-26.4.1-t8140-root-16e` |
-| Device / SoC | iPhone 16e (`iPhone17,5`) / `t8140` (A18) |
+| Branch | `ios-26.4.1-t8140-root-16e` *(historical branch name)* |
+| Device / SoC | iPhone 16e (`iPhone17,5`, `AiPhone`) / `t8140` (A18) |
+| Device UDID | `<DEVICE_UDID_16E>` |
 | Target OS / build | iOS 27.0.1 (`24A446`) — rebased from `23E254` on 2026-12-04 |
-| Sibling branch | `ios-27.0.1-t8110-iphone14,6` (iPhone14,6 / `t8110`, SPTM/DART track) |
+| Sibling branch | `ios-27.0.1-t8110-iphone14,6` *(sibling / archived; iPhone14,6 / `t8110`, SPTM/DART track)* |
 | Shared paths | `lab/`, `JBApp/`, `CLAUDE.md` |
 
 > **Device-branch split (2026-12-11):** Commits `6b57e8e5` and `6b9e06e4`

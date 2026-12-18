@@ -1,5 +1,11 @@
 # KRW repeat harness — repeatability as a measured property
 
+> **Historical-target note:** This protocol and `kern rw/krw_pin.json` are
+> pinned to the historical `iPhone14,6` (`t8110` / `MiPhone`, UDID
+> `<DEVICE_UDID_14_6>`) unit on `24A446`. The active target on branch
+> `ios-26.4.1-t8140-root-16e` is **iPhone 16e (`iPhone17,5`, `t8140` / A18,
+> iOS 27.0.1 / `24A446`, `AiPhone`, UDID `<DEVICE_UDID_16E>`)**.
+
 <!--
 [INPUT]: depends on the pinned MiPhone build 24A446, the SPBY helper's
          DecmpfsSweep read-back path, lab/spby_remote.py for USB transport, and

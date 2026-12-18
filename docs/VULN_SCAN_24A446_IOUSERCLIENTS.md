@@ -1,5 +1,12 @@
 # IOUserClient2022 Vuln Scan — kernelcache 24A446
 
+> **Historical-target note:** This 2026-11-05 scan analyzed
+> `lab/kc/kernel-24A446.decompressed` (the historical `iPhone14,6` / `t8110`
+> image symlink). The active target on branch `ios-26.4.1-t8140-root-16e` is
+> **iPhone 16e (`iPhone17,5`, `t8140` / A18, iOS 27.0.1 / `24A446`, `AiPhone`,
+> UDID `<DEVICE_UDID_16E>`)**. Literal path and VAs below are preserved
+> as historical provenance.
+
 **Date:** 2026-11-05  
 **Binary:** `lab/kc/kernel-24A446.decompressed` (67,403,776 B, arm64e)  
 **Method:** Static scan of all `IOExternalMethodDispatch2022` tables in `__DATA_CONST`, filtering for large `inStructSize` / `outStructSize`; targeted disassembly of flagged handlers.  

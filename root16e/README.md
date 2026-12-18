@@ -19,8 +19,10 @@ branch `ios-26.4.1-t8140-root-16e` carries this work.
 | field | value |
 | --- | --- |
 | device | iPhone 16e |
+| device name | `AiPhone` |
 | model | `iPhone17,5` |
 | SoC | `t8140` (A18) |
+| UDID | `<DEVICE_UDID_16E>` |
 | OS | iOS `27.0.1` |
 | build | `24A446` |
 | kernel | `lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5` |
