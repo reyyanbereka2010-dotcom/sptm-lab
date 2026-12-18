@@ -8,6 +8,11 @@
 # state and overlays the `krw` command, so the installed binary is reproducible
 # from a named commit + the files in this repo.
 #
+# Stale-build guard: because the build uses `cacdf228` and not the tree, an edit
+# to any JBApp file other than the two documented overlays would be silently
+# dropped. The script now diffs the compiled set against the workspace and exits
+# 3 on any drift; set KRW_ALLOW_WORKSPACE_DRIFT=1 to build `cacdf228` anyway.
+#
 #   bash lab/krw_build.sh [outdir]
 #
 # Output: <outdir>/Build/Products/Release-iphoneos/VTDraw.app (signed, iOS).
@@ -37,6 +42,59 @@ cp "$ROOT/JBApp/KRWRepeat.swift" "$SRC/JBApp/KRWRepeat.swift"
 CLANG_MODULE_CACHE_PATH="$MC" TMPDIR="$OUT/tmp" xcrun --sdk iphoneos swiftc -parse \
   "$SRC/JBApp/KRWRepeat.swift" || { echo "KRWRepeat.swift does not parse"; exit 1; }
 python3 "$ROOT/lab/krw_patch_sshserver.py" "$SRC/JBApp/SSHServer.swift"
+
+# This build compiles BASE_COMMIT plus the two documented overlays (KRWRepeat.swift
+# and the SSHServer patch), NOT the working tree. An edit to any other JBApp file
+# -- most dangerously JBApp/SSHServer.swift -- would therefore be built as the
+# OLD code with no error. `$SRC` already holds the exact bytes that will be
+# compiled (BASE_COMMIT, the krw overlay, the SSHServer patch), so diff `$SRC`
+# against the workspace and refuse unless the caller acknowledges the drift.
+# Overlaying the whole workspace tree instead is not taken: this script's contract
+# is to reproduce a named commit exactly for a byte-reproducible harness, and the
+# tree carries unrelated WIP (the separate tree builder is lab/sbx_build.sh).
+echo "== workspace drift check (build = $BASE_COMMIT + overlays, not the tree)"
+DRIFT="$(python3 - "$SRC" "$ROOT" <<'PY'
+import filecmp, os, sys
+built, work = sys.argv[1], sys.argv[2]
+# Files the build takes from BASE_COMMIT: the whole JBApp/ dir and project.yml.
+pairs = []
+for sub in ("JBApp",):
+    for root, _d, files in os.walk(os.path.join(built, sub)):
+        for f in files:
+            b = os.path.join(root, f)
+            pairs.append((os.path.relpath(b, built), os.path.join(work, os.path.relpath(b, built))))
+for nm in ("project.yml",):
+    pairs.append((nm, os.path.join(work, nm)))
+drift = []
+for rel, w in pairs:
+    b = os.path.join(built, rel)
+    if not os.path.exists(w):
+        drift.append("DRIFT   %s (in build, absent in workspace)" % rel)
+    elif not filecmp.cmp(b, w, shallow=False):
+        drift.append("DRIFT   %s (workspace differs from what is built)" % rel)
+# Workspace sources that will NOT be compiled at all (a new file is silently dropped).
+for root, _d, files in os.walk(os.path.join(work, "JBApp")):
+    for f in files:
+        w = os.path.join(root, f)
+        rel = os.path.relpath(w, work)
+        if not os.path.exists(os.path.join(built, rel)):
+            drift.append("IGNORED %s (workspace file not in the build)" % rel)
+for line in sorted(drift):
+    print(line)
+PY
+)"
+
+if [ -n "$DRIFT" ]; then
+  echo "!! WORKSPACE DRIFT — the compiled code is NOT the workspace tree:"
+  printf '%s\n' "$DRIFT"
+  if [ "${KRW_ALLOW_WORKSPACE_DRIFT:-0}" != "1" ]; then
+    echo "   Refusing to build stale code. Either set KRW_ALLOW_WORKSPACE_DRIFT=1"
+    echo "   to build $BASE_COMMIT + overlays anyway, or move the change into the"
+    echo "   overlaid JBApp/KRWRepeat.swift / the krw_patch_sshserver.py patcher."
+    exit 3
+  fi
+  echo "   KRW_ALLOW_WORKSPACE_DRIFT=1 set — building $BASE_COMMIT + overlays."
+fi
 
 # The archived project.pbxproj lists files explicitly, so a new source file
 # needs a regenerated project. project.yml sources the whole JBApp/ directory.

@@ -12,6 +12,11 @@ rebase pointer to its target VA.
        kernelcache are chained-fixup encoded, so raw 8-byte and adrp+add scans
        both return zero. This module is the only reliable way to answer "who
        points at function X / which vtable holds slot Y".
+       WARNING (2026-12-13): over iOS 27 kernelcaches this module is a silent
+       no-op. Those filesets carry no LC_DYLD_CHAINED_FIXUPS at all, and the
+       constant below (0x80000035) is not even the real value (0x80000034). Use
+       lab/kc/ptrref.py instead; it decodes the actual PAC-signed base-relative
+       encoding these images use.
 """
 import struct
 import sys

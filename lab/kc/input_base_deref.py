@@ -66,6 +66,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from kext_callers import kext_regions                      # noqa: E402
 
+import funcattr                                            # noqa: E402
+
 BASE = 0xfffffff007004000
 BTI_C = 0xD503245F
 
@@ -102,6 +104,8 @@ class Image:
                                "__bootcode")]
         self.text.sort()
         self._starts = {}
+        self._starts_uncertain = set()
+        self._fa = funcattr.FuncAttr(data=self.d)
         self._stub_cache = {}
         self._md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
         self._md.detail = True
@@ -157,18 +161,31 @@ class Image:
         return lo, hi
 
     def starts_of(self, kext):
+        """EXACT function starts (LC_FUNCTION_STARTS) within `kext`'s text.
+
+        The old implementation collected every `bti c` word: that includes
+        in-body branch-target landing pads (so `fn_end` cut a function short at a
+        pad) and omits every `pacibsp`-framed function (so a site there was
+        attributed to the previous `bti c`). funcattr gives the real entries; the
+        `bti c` word scan is kept only as a marked fallback.
+        """
         if kext in self._starts:
             return self._starts[kext]
         lo, hi = self.text_range(kext)
         if lo is None:
             self._starts[kext] = []
             return []
-        fo = self.v2f(lo)
-        s = []
-        for i in range((hi - lo) // 4):
-            if struct.unpack_from("<I", self.d, fo + i * 4)[0] == BTI_C:
-                s.append(lo + i * 4)
-        s = sorted(set(s))
+        s = self._fa.starts_for(kext)
+        if s:
+            s = [x for x in s if lo <= x <= hi]
+        else:
+            fo = self.v2f(lo)
+            s = []
+            for i in range((hi - lo) // 4):
+                if struct.unpack_from("<I", self.d, fo + i * 4)[0] == BTI_C:
+                    s.append(lo + i * 4)
+            s = sorted(set(s))
+            self._starts_uncertain.add(kext)
         self._starts[kext] = s
         return s
 

@@ -19,6 +19,17 @@ Provenance is tracked like lab/kc/store_taint.py: `mov`/`add`/`sub` propagate
 Scope: `com.apple.kernel` `__TEXT_EXEC` (direct `bl`) and the 12 app-openable
 kexts (stub/GOT sites from lab/tmp_work/indirect_openable_24A446.json).
 
+Function scope is the EXACT LC_FUNCTION_STARTS set (funcattr.py), not the old
+`pacibsp`-word scan: the scan merged a `bti c`-framed leaf function into its
+predecessor, so a re-fetch in one function could be grouped with another's.
+
+[INPUT]: kernel-24A446.decompressed (indirect_calls.Image), the indirect-openable
+         JSON, and per-kext function starts via funcattr.
+[OUTPUT]: the EXACT/FIELD re-fetch class and the user-index store class, with
+          branch counts; optional JSON.
+[POS]: the write-side double-fetch census of lab/kc; from the copyout residual
+       work.
+
     ~/pwnenv/bin/python lab/kc/double_fetch.py [--json OUT] [--top N]
 """
 import argparse
@@ -33,6 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 import capstone  # noqa: E402
+import funcattr  # noqa: E402
 import indirect_calls as IC  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
@@ -53,8 +65,15 @@ def exec_segment(img, hdr):
     return None, None
 
 
-def direct_sites(base, blob):
-    """[(site_va, target)] for direct bl into TARGETS, plus all pacibsp entries."""
+def direct_sites(base, blob, kext=None, fa=None):
+    """[(site_va, target)] for direct bl into TARGETS, plus the function entries.
+
+    Entries are the EXACT LC_FUNCTION_STARTS set for `kext` when a FuncAttr is
+    given (funcattr.py); otherwise they fall back to every `pacibsp` word, the
+    old heuristic that misses a `bti c`-framed leaf function. Scoping the
+    per-function passes to the real entries stops a re-fetch in one function
+    from being merged with another's.
+    """
     n = len(blob) // 4
     sites, entries = [], []
     for k, (w,) in enumerate(struct.iter_unpack("<I", blob[:n * 4])):
@@ -67,6 +86,11 @@ def direct_sites(base, blob):
             t = base + k * 4 + (imm << 2)
             if t in TARGETS:
                 sites.append((base + k * 4, t))
+    if fa is not None and kext is not None:
+        starts = fa.starts_for(kext)
+        if starts:
+            lo, hi = base, base + len(blob)
+            entries = sorted(s for s in starts if lo <= s < hi)
     return sites, entries
 
 
@@ -113,6 +137,16 @@ def analyse(base, blob, entries, sites):
                             "key": None if k is None else "arg%d%+#x" % k,
                             "arg": None if k is None else k[0],
                             "off": None if k is None else k[1]})
+            if m == "pacibsp" or (m == "bti" and ops.startswith("c")):
+                # Conservative re-seed at a prologue OR an in-body landing pad.
+                # The group window now starts at the EXACT entry, which can sit
+                # before a `b.hs`/branch that jumps over a short error path into
+                # a `pacibsp` body; without this re-seed the linear pass would
+                # clear the argument registers on the not-taken path and lose a
+                # real site (0xfffffff00a6ff670 on T8110). Re-seeding treats an
+                # unknown-incoming register as an argument, never as absent.
+                prov = {a: (i, 0) for i, a in enumerate(ARGS)}
+                continue
             parts = [p.strip() for p in ops.split(",")]
             d = parts[0] if parts else ""
             if m in ("bl", "blr", "blraa", "br", "braa", "braaz", "ret"):
@@ -388,15 +422,16 @@ def control_va(img, va, seed_args=True):
         break
     else:
         raise SystemExit("va 0x%x not in any __TEXT_EXEC" % va)
-    # function entry = nearest preceding pacibsp
-    off = va - base
-    while off > 0 and struct.unpack("<I", blob[off:off + 4])[0] != PACIBSP:
-        off -= 4
-    entry = base + off
-    # next pacibsp bounds the function
-    nxt = off + 4
-    while nxt < len(blob) - 4 and struct.unpack("<I", blob[nxt:nxt + 4])[0] != PACIBSP:
-        nxt += 4
+    # function entry and end from EXACT LC_FUNCTION_STARTS (funcattr); the old
+    # backward `pacibsp` scan missed a `bti c`-framed leaf function.
+    fa = funcattr.FuncAttr(data=img.data)
+    entry, end, _kext = fa.fn_bounds(va)
+    if entry is None:
+        raise SystemExit("control: %s" % (fa.fn_containing(va).reason
+                                          or "unresolved"))
+    if end is None:
+        end = entry + 0x4000
+    off, nxt = entry - base, end - base
     code = blob[off:nxt]
     hits = []
     val, addr = {}, {}
@@ -504,9 +539,20 @@ def main():
         return 0 if hits else 1
 
     img = IC.Image()
+    fa = funcattr.FuncAttr(data=img.data)
+
+    def full(nm):
+        for n, _h in img.fs:
+            if nm == n:
+                return n
+        for n, _h in img.fs:
+            if nm in n:
+                return n
+        return nm
+
     rows = []
     base, blob = exec_segment(img, img.ks)
-    sites, entries = direct_sites(base, blob)
+    sites, entries = direct_sites(base, blob, "com.apple.kernel", fa)
     rows += analyse(base, blob, entries, sites)
     print("kernel: %d copyin/copyinstr sites in %d functions"
           % (len(sites), len(set(r["entry"] for r in rows))))
@@ -526,7 +572,7 @@ def main():
             kbase, kblob = exec_segment(img, img.kext(kext))
             if kbase is None:
                 continue
-            _s, kentries = direct_sites(kbase, kblob)
+            _s, kentries = direct_sites(kbase, kblob, full(kext), fa)
             krows = analyse(kbase, kblob, kentries, ks)
             for r in krows:
                 r["kext"] = kext

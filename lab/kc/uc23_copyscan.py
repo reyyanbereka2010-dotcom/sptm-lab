@@ -2,11 +2,14 @@
 """Scan an external-method handler on 23E254 for copies and indexed stores whose
 length/index derives from caller-controlled structure input.
 
-[INPUT]: flat kernelcache.release.iPhone17,5; kext_regions/va_of; capstone.
+[INPUT]: flat kernelcache.release.iPhone17,5; kext_regions/va_of; capstone;
+         exact function bounds from funcattr (LC_FUNCTION_STARTS).
 [OUTPUT]: for a handler VA, the disassembly window with, for each `bl` to a
           copy-like helper, the provenance of x0/x1/x2; plus every store whose
           base is `reg + f(input)`.
-[POS]: host-side static analysis; no device interaction.
+[POS]: host-side static analysis; no device interaction. The scanned extent is
+       the EXACT function (func_extent -> funcattr), not the span to the next
+       `pacibsp` word, which under- or over-covered a `bti c`-framed function.
 
 Usage: uc23_copyscan.py <handler_va_hex> [<span_hex>]
        uc23_copyscan.py --table <table_va_hex>   (scan every selector handler)
@@ -23,11 +26,13 @@ LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(LAB)
 sys.path.insert(0, LAB)
 from kext_callers import kext_regions  # noqa: E402
+import funcattr  # noqa: E402  (exact function bounds; see func_extent)
 
 KB = 0xFFFF_FFF0_0700_4000
 KC = os.path.join(ROOT, "lab", "kc", "23E254", "23E254__iPhone17,5",
                   "kernelcache.release.iPhone17,5")
 data = open(KC, "rb").read()
+_FA = funcattr.FuncAttr(data=data)
 regions = kext_regions(data)
 md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
 md.detail = True
@@ -172,10 +177,22 @@ def track_insn(i, prov):
 
 
 def func_extent(va):
-    """Return the function body bytes from va to the next `pacibsp` prologue."""
-    fo = foff(va)
+    """(file_offset, byte_length) of the function containing va.
+
+    Bounds come from LC_FUNCTION_STARTS (funcattr.py). The old version ended the
+    body at the next `pacibsp` word alone: it cut a `bti c`-framed function short
+    at the *next* function's `pacibsp` prologue and, when the following function
+    was itself `bti c`-framed, ran past the real end. The `pacibsp` scan is kept
+    only for the case the decoder cannot place va.
+    """
+    entry, end, _kext = _FA.fn_bounds(va)
+    fo = foff(entry) if entry is not None else foff(va)
     if fo is None:
         return None, 0
+    if end is not None:
+        efo = foff(end)
+        if efo is not None and efo > fo:
+            return fo, efo - fo
     end = fo + 0x6000
     for o in range(fo + 8, end, 4):
         if u32(o) == 0xD503237F:      # pacibsp

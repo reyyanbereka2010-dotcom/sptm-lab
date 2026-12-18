@@ -1,13 +1,25 @@
+# pb_uaf_sweep.py — per-kalloc_type-view free discipline for the app-openable kexts.
+#
+# [INPUT]: the 24A446/iPhone17,5 T8140 fileset, /tmp/zone_map_24A446.json (views),
+#          and exact function bounds from funcattr (LC_FUNCTION_STARTS).
+# [OUTPUT]: the discipline histogram and the LIVE (free-without-invalidate)
+#           candidates; with PB_DUMP, each site's function extent.
+# [POS]: the alloc-indexed free-discipline sweep of lab/kc. `func_bounds` now uses
+#        the EXACT function starts, not the nearest `pacibsp`: the old scan merged
+#        a `bti c`-framed leaf function into its predecessor, so the invalidation
+#        and destructor scans could read another function's stores.
 import sys,os,json
 sys.path.insert(0,os.path.abspath("lab")); sys.path.insert(0,os.path.abspath("lab/kc"))
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM, CS_OP_REG, CS_OP_MEM, CS_OP_IMM
 from kext_callers import kext_regions
 from va_disasm import segments
 from collections import Counter,defaultdict
+import funcattr
 P="lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5"
 data=open(P,"rb").read(); BASE=0xfffffff007004000
 regs=kext_regions(data); segs=segments(P)
 MD=Cs(CS_ARCH_ARM64,CS_MODE_ARM); MD.detail=True
+_FA=funcattr.FuncAttr(data=data)
 text=[(f0,f1,va,kn) for f0,f1,va,kn,sn in regs if sn=="__text"]
 secins=[]
 for idx,(f0,f1,va,kn) in enumerate(text):
@@ -44,6 +56,22 @@ def writer_of(ins,i,find,grp):
             if find(dr)==grp: return (ins[k],k)
     return (None,None)
 def func_bounds(ins,i):
+    """(start_index,end_index) in `ins` of the function containing ins[i].
+
+    Bounds are the EXACT LC_FUNCTION_STARTS entries (funcattr.py), mapped to
+    indices in `ins`, a section disassembly with contiguous 4-byte addresses. The
+    old scan walked back to the nearest `pacibsp` and forward to the next
+    ret/br/brk: it merged a `bti c`-framed leaf function into its predecessor, so
+    the invalidation/destructor scans could read another function's stores. The
+    `pacibsp` scan is kept only when the decoder cannot place the VA.
+    """
+    entry,end,_k=_FA.fn_bounds(ins[i].address)
+    if entry is not None:
+        base=ins[0].address
+        s=max(0,min((entry-base)//4,len(ins)-1))
+        if end is None: return s,len(ins)-1
+        e=max(s,min((end-base)//4-1,len(ins)-1))
+        return s,e
     s=i
     while s>0:
         if ins[s].mnemonic=="pacibsp": break

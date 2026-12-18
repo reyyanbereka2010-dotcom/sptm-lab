@@ -2,7 +2,9 @@
 """
  * [INPUT]: reads the raw iPhone17,5 24A446 kernelcache fileset (`kext_callers.kext_regions`
  *          for section ranges, `va_disasm.segments` for VA->file-offset), capstone for
- *          AArch64. Needs no target contact and no zone map.
+ *          AArch64, and exact function starts from LC_FUNCTION_STARTS via `funcattr`
+ *          (used by the reused `analyze()`/`func_bounds()`). Needs no target contact and
+ *          no zone map.
  * [OUTPUT]: an *index-independent* census of every typed-free call site in a named set of
  *          kexts. Each `bl`/`braa` call is resolved through the `__auth_stubs` ptable to its
  *          final impl, the impl is classified (FREE iff its body reads `[x0,#0x28]` and tests

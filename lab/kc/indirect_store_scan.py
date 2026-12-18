@@ -15,8 +15,19 @@ Here the caller influence, if any, is a *pointer value* held in a struct field,
 not a length.  A kernel write primitive of this shape exists when the pointer
 loaded at the first instruction is written by user input.
 
-Method — one linear pass per kext __text, provenance reset at each ARM64e
-prologue (`pacibsp`/`bti c`):
+[INPUT]: one kernelcache fileset (default the 23E254/iPhone17,5 T8140
+         kernelcache.release.iPhone17,5) and its exact function starts from
+         LC_FUNCTION_STARTS via funcattr.
+[OUTPUT]: the ranked indirect-store candidate census (text or JSON), with each
+          hit's provenance root, tier, and the in-function ARG writers.
+[POS]: the indirect-store census of lab/kc. Provenance resets at each EXACT
+       function start (funcattr / LC_FUNCTION_STARTS), not at a `pacibsp` OR
+       in-body `bti c` word: the old reset also fired on a `bti c` branch-target
+       landing pad inside a function and cleared provenance mid-function. When
+       the starts are unavailable the old prologue reset is kept unchanged.
+
+Method — one linear pass per kext __text, provenance reset at each EXACT
+function start (`funcattr`; fallback `pacibsp`/`bti c`):
 
   * x0  -> SELF  (the user-client object / `this`)
   * x1..x7 -> ARGn
@@ -57,7 +68,11 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 
 import capstone  # noqa: E402
+# NB: import KF BEFORE funcattr. funcattr inserts `lab/` at the front of
+# sys.path, and a different `lab/kext_func_diff.py` would then shadow the
+# intended `lab/kc/kext_func_diff.py` (which owns `_regions`).
 import kext_func_diff as KF  # noqa: E402
+import funcattr  # noqa: E402
 
 MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN)
 MD.detail = True
@@ -151,8 +166,15 @@ def _label_str(label):
     return "OTHER"
 
 
-def analyse(body, vm, win):
-    """Linear pass over one __text blob. Return list of hit dicts."""
+def analyse(body, vm, win, starts=None):
+    """Linear pass over one __text blob. Return list of hit dicts.
+
+    Provenance resets at each EXACT function start (`starts`, an LC_FUNCTION_STARTS
+    VA set from funcattr) when given. The old reset was at every `pacibsp`/`bti c`
+    word, which also fires on an in-body `bti c` branch-target landing pad and
+    clears state mid-function; the exact set removes that false reset. When
+    `starts` is None the old prologue reset is kept unchanged.
+    """
     prov = {}          # reg -> label tuple
     ldidx = {}         # reg -> instruction index that produced its label
     writers = set()    # "SELF+off" written from an ARG-derived value
@@ -162,7 +184,9 @@ def analyse(body, vm, win):
     for idx, ins in enumerate(MD.disasm(body, vm)):
         m, ops = ins.mnemonic, ins.op_str
         hist.append(ins)
-        if m == "pacibsp" or (m == "bti" and ops.startswith("c")):
+        reset = (ins.address in starts) if starts is not None else (
+            m == "pacibsp" or (m == "bti" and ops.startswith("c")))
+        if reset:
             prov = {}
             for i, a in enumerate(ARGS):
                 prov[a] = ("SELF",) if i == 0 else ("ARG", i)
@@ -333,7 +357,7 @@ def tier(hit, ws, ws2):
     return 5
 
 
-def scan_kext(data, regs, kext, win):
+def scan_kext(data, regs, kext, win, fa=None):
     out = []
     writers = set()
     writers2 = set()
@@ -341,7 +365,12 @@ def scan_kext(data, regs, kext, win):
         if kn != kext or not sn.endswith("__text"):
             continue
         body = data[f0:f1]
-        hs, ws, ws2 = analyse(body, va, win)
+        starts = None
+        if fa is not None:
+            s = fa.starts_for(kext)
+            if s:
+                starts = set(x for x in s if va <= x < va + (f1 - f0))
+        hs, ws, ws2 = analyse(body, va, win, starts)
         writers |= ws
         writers2 |= ws2
         for h in hs:
@@ -371,6 +400,7 @@ def main():
 
     data = open(args.image, "rb").read()
     regs = KF._regions(data)
+    fa = funcattr.FuncAttr(data=data)
     kexts = sorted({kn for _a, _b, _c, kn, _s in regs})
     targets = kexts if args.all_kexts else sorted(OPENABLE_KEXTS)
     print("sections=%d kexts=%d scanning=%d (win=%d)"
@@ -381,7 +411,7 @@ def main():
     settable_all = set()
     settable_by_kext = {}
     for k in targets:
-        hs, ws, ws2 = scan_kext(data, regs, k, args.win)
+        hs, ws, ws2 = scan_kext(data, regs, k, args.win, fa)
         hs = [h for h in hs if h["root_kind"] in ("ARG", "SELF")]
         if hs:
             per_kext[k] = len(hs)
@@ -476,14 +506,17 @@ def dump(args):
     if ti is None:
         print("VA %#x not on an instruction boundary in %s" % (va, sn))
         return 1
-    # nearest preceding prologue
+    # exact function entry (funcattr / LC_FUNCTION_STARTS). The old scan took the
+    # nearest prologue word, which can be an in-body `bti c` landing pad, not the
+    # entry.
+    h = funcattr.FuncAttr(data=data).fn_containing(va)
+    entry = h.entry if h.entry is not None else insns[0].address
     pi = 0
-    for i in range(ti, -1, -1):
-        m = insns[i].mnemonic
-        if m == "pacibsp" or (m == "bti" and insns[i].op_str.startswith("c")):
+    for i, ins in enumerate(insns):
+        if ins.address == entry:
             pi = i
             break
-    print("%s  %s  (prologue %#x)" % (kn, sn, insns[pi].address))
+    print("%s  %s  (function %#x)" % (kn, sn, entry))
     for i in range(max(pi, ti - args.ctx), min(len(insns), ti + args.ctx)):
         mark = ">>" if i == ti else "  "
         print("%s %#x  %-8s %s" % (mark, insns[i].address,
