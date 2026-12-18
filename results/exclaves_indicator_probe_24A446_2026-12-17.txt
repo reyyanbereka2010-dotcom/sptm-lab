@@ -1,0 +1,104 @@
+T8140 24A446 AiPhone CVE-2026-145421 selector-0x21 probe
+
+Target:
+  device: AiPhone / iPhone17,5
+  UDID: <DEVICE_UDID_16E>
+  kernel: RELEASE_ARM64_T8140
+  Darwin: 27.0.0
+  build: 24A446
+  product version: 27.0.1
+  process: uid=501(mobile), euid=501(mobile)
+  SecTask view:
+    get-task-allow = 1
+    application-identifier = D74384M94C.com.sptm-lab.SPBYHelper2
+    no Exclaves indicator/stat-server entitlement present
+
+Build and launch:
+  airbridge run --json --note \
+    "Add bounded CVE-2026-145421 selector-0x21 zero-argument probe" --
+    CODE_SIGN_ENTITLEMENTS=
+  result: status=launched, transport=direct
+  airbridge status: status=launched
+
+Corrected probe:
+  command: ksysfuzz indicator
+  API: exclaves_indicator_min_on_time
+  ABI: port=MACH_PORT_NULL, flags=0, three local uint64 outputs
+  payload: read-only status query; no state-bearing input
+
+Device output:
+  exclaves indicator API probe ret=53 errno=0
+  camera=0x0 mic=0x0 faceid=0x0
+
+Durable receipt:
+  PRE api=exclaves_indicator_min_on_time port=0 flags=0
+      outputs=local-u64x3 safety=read-only
+  POST ret=53 errno=0 camera=0x0 mic=0x0 faceid=0x0
+
+Postcondition:
+  uname -a:
+    Darwin localhost 27.0.0 Darwin Kernel Version 27.0.0:
+    Thu Aug 13 21:39:16 PDT 2026;
+    root:xnu-13432.2.10~2/RELEASE_ARM64_T8140 iPhone17,5
+  kern.osversion: 24A446
+  kern.osproductversion: 27.0.1
+  The helper remained reachable and the device stayed launched.
+  No reboot, panic receipt, helper termination, or memory-corruption oracle
+  was observed.
+
+Interpretation:
+  iPhoneOS kern_return 53 is KERN_DENIED ("Denied by security policy").
+  The corrected official wrapper reaches the permission check but is denied
+  for this uid-501 app. It does not exercise a state-changing operation.
+
+Initial raw comparison:
+  A prior raw probe sent selector word 0x21000000 with all other words zero.
+  That was not the documented wrapper ABI and is retained only as a comparison;
+  it returned ret=53 errno=0. The corrected API probe above is the result to
+  use for CVE-2026-145421 reachability.
+
+Fix-first static mapping (revised 2026-12-17):
+  A 24A446 _exclaves_ctl_trap:
+    VA 0xfffffff00aba8e5c, file offset 0x3ba4e5c
+    jump table 0xabaa31c has 32 entries; `sub w16,w22,#1; cmp w16,#0x1f`
+    accepts selectors 0x01..0x20 only. Selector 0x21 hits generic type-4
+    permission check 0xabaa39c and, even if authorized, returns
+    KERN_INVALID_ARGUMENT (4) without dispatching a handler.
+  B 24B156 _exclaves_ctl_trap:
+    VA 0xfffffff00abed12c, file offset 0x3be912c
+    jump table 0xabee61c and cmp #0x1f likewise accept selectors 0x01..0x20
+    only; selector 0x21 is not implemented.
+  C 24C5058a _exclaves_ctl_trap:
+    VA 0xfffffff00ac41f00, file offset 0x3c3df00
+    jump table 0xac43484 has 33 entries (cmp #0x20); selector 0x21 entry
+    +0x5d8 dispatches to 0xfffffff00ac42744 (input length 0x18), and
+    0xfffffff00ac4200c tests configuration bit 4 and requires
+    com.apple.private.exclaves.indicator_min_on_time (cstring
+    0xfffffff00704a699); unauthorized branch returns 0x8000000.
+  Wrapper check [O, shared-cache build-level]:
+    _exclaves_indicator_min_on_time at A 0x237e59abc / B 0x23c46babc sets
+    w1=0x12000000 (selector 0x12) and w4=0x20, not selector 0x21; selector
+    0x12 is already gated by indicator_min_on_time in A/B.
+  Interpretation [I]:
+    Selector-0x21 diff is a newly guarded handler in C, not an observed
+    unguarded handler on A/B. The raw 0x21000000 probe's DENIED result is
+    from the pre-dispatch generic gate; it does not demonstrate reachability
+    of a state-bearing selector-0x21 handler. CVE attribution remains
+    inferred.
+  The exact entitled Apple process was unavailable in the local 27.3
+  entitlement database/rootfs.
+
+Separation:
+  This selector-0x21 permission issue is distinct from CVE-2026-145396,
+  which is the selector-0x1e stats count-truncation candidate fixed in
+  24B156. No arbitrary kernel read/write is established for either path.
+
+Direct-USB rerun (2026-12-17 14:40-14:42 CST):
+  Repeated both the documented API probe and the raw selector-0x21
+  comparison over direct USB (iproxy + devicectl; no AirBridge), with
+  pre/post status/journal/hits and identity checks. Both probes again
+  returned ret=53 errno=0 with zero outputs; status/journal/hits were
+  unchanged; the helper stayed reachable at uid=501. Evidence:
+  results/exclaves_indicator_rerun_24A446_2026-12-17.txt and
+  results/exclaves_rerun_24A446_2026-12-17/.
+

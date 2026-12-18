@@ -1,0 +1,115 @@
+T8140 24A446 AiPhone target SpringBoard entitlement and Mach-service probe
+Date: 2026-12-17 (CST)
+
+Device / helper observed [O]:
+  device: AiPhone / iPhone17,5 / T8140 / iOS 27.0.1 (24A446)
+  transport: direct USB; iproxy 2224 2224 -u <DEVICE_UDID_16E>
+  helper: VTDraw pid 15934; uid=501(mobile) euid=501(mobile)
+  SpringBoard process observed via devicectl:
+    pid 15825  /System/Library/CoreServices/SpringBoard.app/SpringBoard
+  lockState: passcodeRequired=false, unlockedSinceBoot=true
+
+Read-only host->device file pulls:
+  source: /System/Library/CoreServices/SpringBoard.app/SpringBoard
+    statfile size = 139712 bytes
+    sha256 = 85dfb1b386ee009dfc0b7eb914c66aa7646d062254d18881a99647b55d7ffaee
+    codesign Identifier = com.apple.springboard
+    CDHash sha256 = 73c64934fd90e09f461a339f84dad665f0669885
+    LC_BUILD_VERSION: platform 2, minos 27.0, sdk 27.0
+  source: /System/Library/CoreServices/SpringBoard.app/Info.plist
+    statfile size = 6536 bytes
+    sha256 = 25dc93a36b38517ce184cad98678b88e7714519e39444e72c18fae7973a10b49
+    CFBundleIdentifier = com.apple.springboard
+    CFBundleShortVersionString = 1.0, CFBundleVersion = 50
+    DTPlatformVersion = 27.0, DTPlatformBuild = 24A443,
+    DTSDKBuild = 24A443, MinimumOSVersion = 27.0
+    CFBundleURLSchemes = ["account"]
+
+Target SpringBoard main-executable entitlements [O]:
+  commands:
+    codesign -d --entitlements :- .analysis/springboard_target_24A446/SpringBoard
+  observed keys:
+    application-identifier = com.apple.springboard
+    com.apple.private.exclaves.conclave-host = true
+    com.apple.private.exclaves.indicator_min_on_time = true
+    com.apple.private.biome.realTimeSensorSession = true
+    com.apple.private.iokit.preventSystemSleepSecurityIndicator = true
+  absent from the embedded entitlement dictionary:
+    com.apple.private.exclaves.kernel-domain
+    get-task-allow
+  Local artifact copies:
+    .analysis/springboard_target_24A446/SpringBoard
+    .analysis/springboard_target_24A446/Info.plist
+    .analysis/springboard_target_24A446/entitlements.txt
+
+Read-only Mach-service lookup from the helper's uid-501 sandbox [O]:
+  command: svclookup <all 39 MachServices from
+           com.apple.SpringBoard.plist in the 24B156 rootfs>
+  result: 12/39 names resolved via bootstrap_look_up2
+    PurpleSystemAppPort                                  port 0xe227
+    com.apple.SBUserNotification                         port 0xe22b
+    com.apple.UIKit.statusbarserver                      port 0xe22f
+    com.apple.frontboard.systemappservices               port 0x3003
+    com.apple.hangtracermonitor                          port 0xe233
+    com.apple.notificationcenter.widgetcontrollerconnection
+                                                         port 0xe237
+    com.apple.pegasus                                    port 0xe23b
+    com.apple.springboard.backgroundappservices          port 0xe23f
+    com.apple.springboard.blockableservices              port 0xe243
+    com.apple.springboard.services                       port 0xe247
+    com.apple.usernotifications.remotenotificationservice port 0xe24b
+    com.apple.usernotifications.usernotificationservice  port 0xe24f
+  Caveat: port numbers are task-local; lookup proves only launchd name
+  resolution from this sandbox. It does not prove message acceptance,
+  entitlement satisfaction, or any method that executes code in SpringBoard.
+
+Static selector-0x21 permission mapping on 24A446 [O]:
+  A dispatch VA 0xfffffff00aba8e5c (file offset 0x3ba4e5c).
+  A jump table 0xabaa31c has 32 entries and bounds check
+  `sub w16,w22,#1; cmp w16,#0x1f; b.hi`, accepting selectors 0x01..0x20 only.
+  Selector 0x20 at 0xfffffff00aba8fb0 checks cached bit 0x1b, then (when
+  config byte 0xfffffff007dccaa4 bit 4 is set) the entitlement cstring
+  at 0xfffffff007046c2a = com.apple.private.exclaves.indicator_min_on_time.
+  Selector 0x21 goes to 0xfffffff00aba8efc and calls 0xfffffff00abaa39c(x0,4);
+  type-4 at 0xfffffff00abaa458 checks cached bit 0x19, then (when config
+  byte bit 2 is set) cstring 0xfffffff007046bb9 =
+  com.apple.private.exclaves.kernel-domain. Even if that gate passes, the
+  selector is out of range and returns KERN_INVALID_ARGUMENT (4) without a
+  handler.
+  B 24B156 has the same 32-entry bound (jump table 0xabee61c, cmp #0x1f).
+  C 24C5058a adds a 33rd entry (jump table 0xac43484, cmp #0x20):
+  selector 0x21 dispatches to 0xfffffff00ac42744 (input length 0x18) and
+  reaches 0xfffffff00ac4200c, which tests configuration bit 4 and requires
+  com.apple.private.exclaves.indicator_min_on_time (cstring
+  0xfffffff00704a699).
+  Shared-cache wrapper check [O, build-level]: _exclaves_indicator_min_on_time
+  at A 0x237e59abc / B 0x23c46babc sets w1=0x12000000 (selector 0x12) and
+  w4=0x20; selector 0x12 is already gated by indicator_min_on_time in A/B.
+  Interpretation [I]: target SpringBoard has the intended indicator
+  entitlement and lacks kernel-domain; A/B do not implement selector 0x21,
+  while C adds a newly guarded selector-0x21 handler. The selector-0x21
+  permission diff is therefore not an unguarded A/B handler and its
+  attribution to CVE-2026-145421 remains an inference.
+  24A446 SpringBoard glyph-cache implementation symbols (iPhone14,6 cache,
+  build-level [I]): +[SBSensorAccessMinimumOnTimeProvider
+  _remainingTimeToSatisfyMinimumOnTimeForIndicators:error:] at 0x224b78034;
+  +[SBSensorAccessMinimumOnTimeProvider sharedSensorAccessIndicator] at
+  0x224b78218. The target SpringBoard.framework binary is not on disk
+  (framework resources only; binary in dyld shared cache).
+
+Control-gate reading:
+  [O] Target SpringBoard owns com.apple.private.exclaves.indicator_min_on_time,
+      so it is the observed Apple entitled caller on this 24A446 device; no
+      local 24B156 rootfs inference is needed for that entitlement fact.
+  [O] The uid-501 helper still has no task port for SpringBoard
+      (tryroot 15825: task_for_pid(15825) kr=0x5 port=0x0), no root context,
+      and no kernel read/write backend.
+  [I] The 12 resolvable SpringBoard MachServices are normal XPC endpoints,
+      not task ports or code-loading channels; no message-based control path
+      was tested or established.
+  [U] Sending XPC messages to those services, SpringBoard's own runtime
+      selector-0x20/0x21 call result, devicectl process launch -u 0, and
+      debugger attach were not run.
+  Conclusion: looking at SpringBoard specifically yields an observed
+  entitled Apple process on the target, but no route to hijack, inject into,
+  or control it from uid 501.

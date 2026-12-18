@@ -1,0 +1,658 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+daemons full: 656 job(s)
+  _accessoryupdater com.apple.accessoryupdaterd prog=/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd argv=[120] RunAtLoad
+  _accessoryupdater com.apple.uarpassetmanagerd prog=/usr/libexec/uarpassetmanagerd
+  _accessoryupdater com.apple.uarpd prog=/usr/libexec/uarpd
+  _accessoryupdater com.apple.uarphidd prog=/usr/libexec/uarphidd
+  _analyticsd com.apple.analyticsd prog=/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd
+  _aonsensed com.apple.aonsensed prog=/usr/libexec/aonsensed RunAtLoad
+  _captiveagent com.apple.captiveagent prog=/usr/libexec/captiveagent
+  _datadetectors com.apple.DataDetectorsSourceAccess prog=/usr/libexec/DataDetectorsSourceAccess
+  _diagnosticservicesd com.apple.diagnosticservicesd prog=/System/Library/CoreServices/diagnosticservicesd
+  _diskimagesiod com.apple.diskimagesiod prog=/usr/libexec/diskimagesiod
+  _diskimagesiod com.apple.diskimagesiod.ram prog=/usr/libexec/diskimagesiod argv=[--ram]
+  _distnote com.apple.distnoted.xpc.daemon prog=/usr/sbin/distnoted argv=[daemon] env={MallocMaxMagazines=1} KeepAlive
+  _ftp com.apple.ftp-proxy-embedded prog=/usr/libexec/ftp-proxy argv=[-p -n -V -D3 -u _ftp -t1800]
+  _gpsd com.apple.gpsd prog=/usr/libexec/gpsd
+  _iconservices com.apple.iconservices.iconservicesagent prog=/System/Library/CoreServices/iconservicesagent
+  _installd com.apple.mobile.installd prog=/usr/libexec/installd
+  _logd com.apple.logd prog=/usr/libexec/logd env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0} RunAtLoad KeepAlive
+  _mdnsresponder com.apple.mDNSResponder.reloaded prog=/usr/sbin/mDNSResponder
+  _mdnsresponder com.apple.srp-mdns-proxy prog=/usr/libexec/srp-mdns-proxy
+  _naturallanguaged com.apple.naturallanguaged prog=/usr/libexec/naturallanguaged
+  _networkd com.apple.symptomsd prog=/usr/libexec/symptomsd watch=[/Library/Preferences/com.apple.symptoms.plist]
+  _networkd com.apple.symptomsd-darwin prog=/usr/libexec/symptomsd-darwin
+  _networkd com.apple.symptomsd.helper prog=/usr/libexec/symptomsd-helper
+  _reportmemoryexception com.apple.ReportMemoryException prog=/usr/libexec/ReportMemoryException env={__CFPREFERENCES_AVOID_DAEMON=1}
+  _securityd com.apple.securityuploadd prog=/usr/libexec/securityuploadd
+  _sntpd com.apple.sntpd prog=/usr/sbin/sntpd RunAtLoad KeepAlive [disabled]
+  _swtransparencyd com.apple.swtransparencyd prog=/usr/libexec/swtransparencyd
+  _timed com.apple.timed prog=/usr/libexec/timed RunAtLoad KeepAlive
+  _trustd com.apple.trustd prog=/usr/libexec/trustd env={DEBUGSCOPE=-policy-node,policy-set,policy,alloc,trust,bind,profile,trace,dbconn,OTR,serverxpc,sqlite3,error_thee_well, ringSigning WAIT4DEBUGGER=NO}
+  _wireless com.apple.CommCenter prog=/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter KeepAlive
+  _wireless com.apple.abm-helper prog=/System/Library/PrivateFrameworks/ABMHelper.framework/Support/abm-helper
+  _wireless com.apple.cellularcertd prog=/usr/local/bin/cellularcertd
+  _wireless com.apple.wirelessinsightsd prog=/System/Library/Frameworks/WirelessInsights.framework/Support/wirelessinsightsd
+  mobile com.apple.ABDatabaseDoctor prog=/System/Library/Frameworks/AddressBook.framework/Support/ABDatabaseDoctor
+  mobile com.apple.AppInstallationMetrics prog=/System/Library/PrivateFrameworks/AppInstallationMetrics.framework/Support/appinstallationmetricsd
+  mobile com.apple.AppSSODaemon prog=/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon
+  mobile com.apple.AssetCacheLocatorService prog=/System/Library/PrivateFrameworks/AssetCacheServices.framework/XPCServices/AssetCacheLocatorService.xpc/AssetCacheLocatorService argv=[-d]
+  mobile com.apple.AuthenticationServicesCore.AuthenticationServicesAgent prog=/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent
+  mobile com.apple.BTServer.avrcp prog=/usr/sbin/BTAvrcp
+  mobile com.apple.BTServer.le prog=/usr/sbin/BTLEServer env={OS_ACTIVITY_ENABLE_DYNAMIC=1}
+  mobile com.apple.BTServer.map prog=/usr/sbin/BTMap
+  mobile com.apple.BTServer.pbap prog=/usr/sbin/BTPbap
+  mobile com.apple.BarcodeSupport.BarcodeNotificationService prog=/System/Library/PrivateFrameworks/BarcodeSupport.framework/com.apple.BarcodeSupport.BarcodeNotificationService
+  mobile com.apple.BlueTool prog=/usr/sbin/BlueTool argv=[-R]
+  mobile com.apple.BluetoothUIService prog=/System/Library/CoreServices/BluetoothUIService.app/BluetoothUIService
+  mobile com.apple.CallHistorySyncHelper prog=/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistorySyncHelper
+  mobile com.apple.CarPlayApp prog=/System/Library/CoreServices/CarPlay.app/CarPlay
+  mobile com.apple.ClarityBoard prog=/System/Library/CoreServices/ClarityBoard.app/ClarityBoard RunAtLoad KeepAlive
+  mobile com.apple.ClipServices.clipserviced prog=/System/Library/PrivateFrameworks/ClipServices.framework/clipserviced
+  mobile com.apple.CommCenterMobileHelper prog=/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenterMobileHelper
+  mobile com.apple.CoreAuthentication.daemon prog=/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd
+  mobile com.apple.DesktopServicesHelper prog=/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/DesktopServicesHelper
+  mobile com.apple.DeviceConfigurationAgent prog=/System/Library/PrivateFrameworks/DeviceConfiguration.framework/DeviceConfigurationAgent
+  mobile com.apple.DragUI.druid prog=/System/Library/PrivateFrameworks/DragUI.framework/Support/druid
+  mobile com.apple.EscrowSecurityAlert prog=/System/Library/CoreServices/EscrowSecurityAlert.app/EscrowSecurityAlert
+  mobile com.apple.FamilyControlsAgent prog=/System/Library/Frameworks/FamilyControls.framework/FamilyControlsAgent
+  mobile com.apple.FileProvider prog=/System/Library/Frameworks/FileProvider.framework/Support/fileproviderd env={LIBDISPATCH_STRICT=YES OBJC_DEBUG_MISSING_POOLS=halt}
+  mobile com.apple.GameController.gamecontrollerd prog=/usr/libexec/gamecontrollerd
+  mobile com.apple.GenerativeFunctions.agentstored prog=/System/Library/PrivateFrameworks/AgentSessionKitRuntime.framework/agentstored
+  mobile com.apple.MTLAssetUpgraderD prog=/usr/libexec/MTLAssetUpgraderD env={MTL_SHADER_CACHE_SIZE=0}
+  mobile com.apple.ManagedSettingsAgent prog=/System/Library/Frameworks/ManagedSettings.framework/ManagedSettingsAgent
+  mobile com.apple.Maps.geocorrectiond prog=/System/Library/PrivateFrameworks/MapsSupport.framework/geocorrectiond
+  mobile com.apple.Maps.mapspushd prog=/System/Library/PrivateFrameworks/MapsSupport.framework/mapspushd
+  mobile com.apple.Maps.mapssyncd prog=/System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd
+  mobile com.apple.OTACrashCopier prog=/System/Library/CoreServices/OTACrashCopier RunAtLoad
+  mobile com.apple.PerfPowerServices prog=/usr/libexec/PerfPowerServices KeepAlive
+  mobile com.apple.PointerUI.pointeruid prog=/System/Library/PrivateFrameworks/PointerUIServices.framework/Support/pointeruid
+  mobile com.apple.PowerUIAgent prog=/usr/libexec/PowerUIAgent
+  mobile com.apple.ProxiedCrashCopier.ProxyingDevice prog=/usr/libexec/ProxiedCrashCopier
+  mobile com.apple.PurpleReverseProxy prog=/usr/libexec/PurpleReverseProxy
+  mobile com.apple.RemoteManagementAgent prog=/System/Library/PrivateFrameworks/RemoteManagement.framework/RemoteManagementAgent
+  mobile com.apple.ReportCrash prog=/System/Library/CoreServices/ReportCrash argv=[agent]
+  mobile com.apple.ReportSystemMemory prog=/System/Library/CoreServices/ReportSystemMemory
+  mobile com.apple.Safari.History prog=/System/Cryptexes/App/usr/libexec/com.apple.Safari.History
+  mobile com.apple.Safari.SafeBrowsing.Service prog=/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+  mobile com.apple.Safari.passwordbreachd prog=/System/Cryptexes/App/usr/libexec/passwordbreachd
+  mobile com.apple.SafariBookmarksSyncAgent prog=/System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent
+  mobile com.apple.ScreenTimeAgent prog=/System/Library/PrivateFrameworks/ScreenTimeCore.framework/ScreenTimeAgent
+  mobile com.apple.ScreenTimeSettingsAgent prog=/System/Library/PrivateFrameworks/ScreenTimeSettingsFoundation.framework/ScreenTimeSettingsAgent argv=[-com.apple.CoreData.ConcurrencyDebug 1]
+  mobile com.apple.SensorKitALSHelper prog=/usr/libexec/SensorKitALSHelper
+  mobile com.apple.SiriTTSTrainingAgent prog=/System/Library/PrivateFrameworks/SiriTTSTraining.framework/SiriTTSTrainingAgent
+  mobile com.apple.SpringBoard prog=/System/Library/CoreServices/SpringBoard.app/SpringBoard env={CA_ASSERT_MAIN_THREAD_TRANSACTIONS=1} RunAtLoad KeepAlive
+  mobile com.apple.StatusKitAgent prog=/System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent
+  mobile com.apple.SyncAgent prog=/usr/libexec/SyncAgent argv=[--lockdown --oneshot -v]
+  mobile com.apple.TextInput.kbd prog=/System/Library/TextInput/kbd env={MallocNanoZone=0}
+  mobile com.apple.ThreadCommissionerService prog=/System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced
+  mobile com.apple.UsageTrackingAgent prog=/System/Library/PrivateFrameworks/UsageTracking.framework/UsageTrackingAgent
+  mobile com.apple.VoiceOverTouch prog=/System/Library/CoreServices/VoiceOverTouch.app/vot
+  mobile com.apple.WebBookmarks.webbookmarksd prog=/System/Cryptexes/App/usr/libexec/webbookmarksd
+  mobile com.apple.WirelessRadioManager prog=/usr/sbin/WirelessRadioManagerd KeepAlive
+  mobile com.apple.absd prog=/usr/sbin/absd
+  mobile com.apple.accessibility.axassetsd prog=/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd RunAtLoad
+  mobile com.apple.accessibility.heard prog=/System/Library/PrivateFrameworks/HearingCore.framework/heard
+  mobile com.apple.accessoryd prog=/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd
+  mobile com.apple.accessorysensormgrd prog=/usr/libexec/accessorysensormgrd
+  mobile com.apple.accountsd prog=/System/Library/Frameworks/Accounts.framework/accountsd
+  mobile com.apple.activityawardsd prog=/System/Library/PrivateFrameworks/ActivityAwardsServices.framework/activityawardsd env={NSRunningFromLaunchd=1}
+  mobile com.apple.activitysharingd prog=/System/Library/PrivateFrameworks/ActivitySharingServices.framework/activitysharingd env={NSRunningFromLaunchd=1}
+  mobile com.apple.adid prog=/usr/libexec/adid
+  mobile com.apple.aeroml.intentrecommend.intentrecommendd prog=/System/Library/PrivateFrameworks/IntentRecommendRuntime.framework/intentrecommendd
+  mobile com.apple.afcd prog=/usr/libexec/afcd
+  mobile com.apple.aggregated.addaily prog=/System/Library/PrivateFrameworks/AggregateDictionary.framework/Support/addaily
+  mobile com.apple.airplayd prog=/usr/libexec/airplayd
+  mobile com.apple.akd prog=/System/Library/PrivateFrameworks/AuthKit.framework/akd
+  mobile com.apple.amsaccountsd prog=/System/Library/PrivateFrameworks/AppleMediaServices.framework/amsaccountsd RunAtLoad
+  mobile com.apple.amsengagementd prog=/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd
+  mobile com.apple.amsondevicestoraged prog=/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged
+  mobile com.apple.analyticsagent prog=/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsagent
+  mobile com.apple.and prog=/System/Library/PrivateFrameworks/AccountNotification.framework/and
+  mobile com.apple.aned prog=/usr/libexec/aned
+  mobile com.apple.announced prog=/usr/libexec/announced
+  mobile com.apple.anomalydetectiond prog=/usr/libexec/anomalydetectiond
+  mobile com.apple.ap.adprivacyd prog=/usr/libexec/adprivacyd
+  mobile com.apple.ap.promotedcontentd prog=/usr/libexec/promotedcontentd
+  mobile com.apple.appleaccountd prog=/usr/libexec/appleaccountd
+  mobile com.apple.appleaccounttransparencyd prog=/System/Library/PrivateFrameworks/AppleAccountTransparency.framework/appleaccounttransparencyd
+  mobile com.apple.appleh16camerad prog=/usr/sbin/appleh16camerad
+  mobile com.apple.appleidsetupd prog=/usr/libexec/appleidsetupd
+  mobile com.apple.applicensedeliveryd prog=/System/Library/Frameworks/ManagedAppDistribution.framework/Support/applicensedeliveryd
+  mobile com.apple.appmanagedfeaturesd prog=/System/Library/Frameworks/AppManagedFeatures.framework/Support/appmanagedfeaturesd
+  mobile com.apple.appprotectiond prog=/usr/libexec/appprotectiond
+  mobile com.apple.appstorecomponentsd prog=/System/Library/PrivateFrameworks/AppStoreComponents.framework/Support/appstorecomponentsd
+  mobile com.apple.appstored prog=/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored
+  mobile com.apple.apsd prog=/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+  mobile com.apple.arkitd prog=/usr/libexec/arkitd
+  mobile com.apple.asd prog=/usr/libexec/asd
+  mobile com.apple.askpermissiond prog=/System/Library/PrivateFrameworks/AskPermission.framework/Support/askpermissiond RunAtLoad
+  mobile com.apple.asktod prog=/usr/libexec/asktod
+  mobile com.apple.assessmentagent prog=/usr/libexec/assessmentagent
+  mobile com.apple.assetsd prog=/System/Library/Frameworks/AssetsLibrary.framework/Support/assetsd
+  mobile com.apple.assetsd.nebulad prog=/System/Library/PrivateFrameworks/CameraUI.framework/Support/nebulad
+  mobile com.apple.assistant_cdmd prog=/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd env={MallocNanoZone=0}
+  mobile com.apple.assistant_service prog=/System/Library/PrivateFrameworks/AssistantServices.framework/assistant_service
+  mobile com.apple.assistantd prog=/System/Library/PrivateFrameworks/AssistantServices.framework/assistantd RunAtLoad
+  mobile com.apple.assistivetouchd prog=/System/Library/CoreServices/AssistiveTouch.app/assistivetouchd
+  mobile com.apple.atc prog=/usr/libexec/atc RunAtLoad
+  mobile com.apple.attributionkitd prog=/System/Library/Frameworks/AdAttributionKit.framework/Support/attributionkitd
+  mobile com.apple.audioanalyticsd prog=/usr/libexec/audioanalyticsd
+  mobile com.apple.audiomxd prog=/usr/libexec/audiomxd
+  mobile com.apple.avatarsd prog=/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd
+  mobile com.apple.avconferenced prog=/usr/libexec/avconferenced
+  mobile com.apple.backboardd prog=/usr/libexec/backboardd RunAtLoad KeepAlive
+  mobile com.apple.backgroundassets.user prog=/usr/libexec/backgroundassets.user
+  mobile com.apple.batterytrapd prog=/usr/libexec/batterytrapd RunAtLoad
+  mobile com.apple.biomed prog=/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed
+  mobile com.apple.biomesyncd prog=/usr/libexec/biomesyncd
+  mobile com.apple.bird prog=/System/Library/PrivateFrameworks/iCloudDriveCore.framework/bird
+  mobile com.apple.bluetoothaudiod prog=/usr/sbin/bluetoothaudiod
+  mobile com.apple.bluetoothd prog=/usr/sbin/bluetoothd env={OS_ACTIVITY_ENABLE_DYNAMIC=1} RunAtLoad
+  mobile com.apple.bluetoothuserd prog=/usr/libexec/bluetoothuserd
+  mobile com.apple.bookassetd prog=/System/Library/PrivateFrameworks/BookLibraryCore.framework/Support/bookassetd
+  mobile com.apple.bookdatastored prog=/System/Library/PrivateFrameworks/BookDataStore.framework/Support/bookdatastored watch=[/private/var/mobile/Library/Mobile Documents/iCloud~com~apple~iBooks/Documents]
+  mobile com.apple.browserkitd prog=/System/Cryptexes/App/usr/libexec/browserkitd
+  mobile com.apple.cache_delete prog=/System/Library/PrivateFrameworks/CacheDelete.framework/deleted
+  mobile com.apple.calaccessd prog=/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd
+  mobile com.apple.callhistoryd prog=/System/Library/PrivateFrameworks/CallHistory.framework/Support/callhistoryd
+  mobile com.apple.callintelligenced prog=/System/Library/PrivateFrameworks/CallIntelligence.framework/callintelligenced env={NSRunningFromLaunchd=1}
+  mobile com.apple.callverificationd prog=/usr/libexec/callverificationd
+  mobile com.apple.cameracaptured prog=/usr/libexec/cameracaptured
+  mobile com.apple.cameraispd prog=/usr/libexec/cameraispd
+  mobile com.apple.caraccessoryd prog=/usr/libexec/caraccessoryd
+  mobile com.apple.carkitd prog=/usr/libexec/carkitd
+  mobile com.apple.cdpd prog=/System/Library/PrivateFrameworks/CoreCDP.framework/cdpd
+  mobile com.apple.centaurid prog=/usr/libexec/centaurid
+  mobile com.apple.certui.relay prog=/System/Library/PrivateFrameworks/CertUI.framework/certui_relay
+  mobile com.apple.cfnetwork.AuthBrokerAgent prog=/System/Library/Frameworks/CFNetwork.framework/AuthBrokerAgent
+  mobile com.apple.cfnetwork.cfnetworkagent prog=/System/Library/Frameworks/CFNetwork.framework/CFNetworkAgent
+  mobile com.apple.checkerboard prog=/Applications/CheckerBoard.app/CheckerBoard RunAtLoad KeepAlive
+  mobile com.apple.chronod prog=/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.chrono}
+  mobile com.apple.ciphermld prog=/usr/libexec/ciphermld
+  mobile com.apple.ckdiscretionaryd prog=/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/ckdiscretionaryd
+  mobile com.apple.cksharingmanagementd prog=/System/Library/PrivateFrameworks/CKSharingManagementDaemon.framework/Support/cksharingmanagementd
+  mobile com.apple.cloudd prog=/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+  mobile com.apple.cloudpaird prog=/usr/libexec/audioaccessoryd
+  mobile com.apple.cloudphotod prog=/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Support/cloudphotod
+  mobile com.apple.cloudsettingssyncagent prog=/System/Library/CoreServices/CloudSettingsSyncAgent
+  mobile com.apple.cmfsyncagent prog=/System/Library/PrivateFrameworks/CommunicationsFilter.framework/CMFSyncAgent
+  mobile com.apple.cmio.ContinuityCaptureAgent prog=/usr/libexec/ContinuityCaptureAgent argv=[server]
+  mobile com.apple.commandandcontrol prog=/System/Library/CoreServices/CommandAndControl.app/CommandAndControl
+  mobile com.apple.communicationtrustd prog=/System/Library/PrivateFrameworks/CommunicationTrust.framework/Support/communicationtrustd env={NSRunningFromLaunchd=1}
+  mobile com.apple.companion_proxy prog=/usr/libexec/companion_proxy
+  mobile com.apple.companiond prog=/usr/libexec/companiond
+  mobile com.apple.contacts.donation-agent prog=/System/Library/PrivateFrameworks/ContactsDonation.framework/Versions/A/Support/contactsdonationagent
+  mobile com.apple.contacts.postersyncd prog=/System/Library/Frameworks/Contacts.framework/Support/postersyncd
+  mobile com.apple.contactsd prog=/System/Library/Frameworks/Contacts.framework/Support/contactsd
+  mobile com.apple.contextstored prog=/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored
+  mobile com.apple.continuitycaptured prog=/usr/libexec/continuitycaptured
+  mobile com.apple.coredatad prog=/usr/libexec/coredatad
+  mobile com.apple.coreduetd prog=/usr/libexec/coreduetd
+  mobile com.apple.coreidvd prog=/usr/libexec/coreidvd
+  mobile com.apple.corercd prog=/usr/libexec/corercd
+  mobile com.apple.coreservices.useractivityd prog=/System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd
+  mobile com.apple.corespeechd prog=/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd
+  mobile com.apple.corespotlightservice prog=/System/Library/Frameworks/CoreSpotlight.framework/CoreSpotlightService
+  mobile com.apple.crashreportcopymobile prog=/usr/libexec/afcd argv=[-r]
+  mobile com.apple.ctkd prog=/System/Library/Frameworks/CryptoTokenKit.framework/ctkd argv=[-tsw]
+  mobile com.apple.dasd prog=/usr/libexec/dasd
+  mobile com.apple.dataaccess.dataaccessd prog=/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd
+  mobile com.apple.deferredmediad prog=/usr/libexec/deferredmediad
+  mobile com.apple.deviceaccessd prog=/usr/libexec/deviceaccessd
+  mobile com.apple.devicecheckd prog=/System/Library/PrivateFrameworks/DeviceCheckInternal.framework/devicecheckd
+  mobile com.apple.devicedataresetd prog=/System/Library/PrivateFrameworks/EmbeddedDataReset.framework/Support/devicedataresetd
+  mobile com.apple.devicemanagementclient.managedappsd prog=/usr/libexec/managedappsd
+  mobile com.apple.devicemanagementclient.mdmd prog=/usr/libexec/mdmd
+  mobile com.apple.devicemanagementclient.teslad prog=/usr/libexec/teslad
+  mobile com.apple.devicerecoveryassistant prog=/Applications/Device Recovery Assistant.app/Device Recovery Assistant RunAtLoad KeepAlive
+  mobile com.apple.devicesharingd prog=/usr/libexec/devicesharingd env={NSRunningFromLaunchd=1}
+  mobile com.apple.diagnosticextensionsd prog=/usr/libexec/diagnosticextensionsd
+  mobile com.apple.diagnosticscheckupd prog=/usr/libexec/diagnosticscheckupd
+  mobile com.apple.diagnosticspushd prog=/usr/libexec/diagnosticspushd
+  mobile com.apple.dietapplecamerad prog=/usr/sbin/dietapplecamerad
+  mobile com.apple.dietappleh16camerad prog=/usr/sbin/dietappleh16camerad
+  mobile com.apple.dmd prog=/usr/libexec/dmd
+  mobile com.apple.dockaccessoryd prog=/usr/libexec/dockaccessoryd
+  mobile com.apple.donotdisturbd prog=/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.donotdisturbd}
+  mobile com.apple.dprivacyd prog=/usr/libexec/dprivacyd
+  mobile com.apple.dt.fetchsymbolsd prog=/usr/libexec/dtfetchsymbolsd
+  mobile com.apple.dt.previewsd prog=/System/Library/PrivateFrameworks/PreviewsOSSupport.framework/Support/previewsd
+  mobile com.apple.dt.remotepairingdeviced prog=/usr/libexec/remotepairingdeviced
+  mobile com.apple.duetexpertd prog=/usr/libexec/duetexpertd
+  mobile com.apple.email.maild prog=/System/Library/PrivateFrameworks/EmailDaemon.framework/maild
+  mobile com.apple.enhancedloggingd prog=/usr/libexec/enhancedloggingd
+  mobile com.apple.exchangesyncd prog=/System/Library/PrivateFrameworks/ExchangeSync.framework/Support/exchangesyncd
+  mobile com.apple.eyereliefd prog=/System/Library/PrivateFrameworks/EyeRelief.framework/Resources/eyereliefd
+  mobile com.apple.facemetricsd prog=/usr/libexec/facemetricsd [disabled]
+  mobile com.apple.facetimemessagestored prog=/System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored env={NSRunningFromLaunchd=1}
+  mobile com.apple.fairplayd.H2 prog=/usr/sbin/fairplayd.H2 KeepAlive
+  mobile com.apple.fairplaydeviceidentityd prog=/usr/libexec/fairplaydeviceidentityd env={DYLD_PAGEIN_LINKING=0}
+  mobile com.apple.familycircled prog=/System/Library/PrivateFrameworks/FamilyCircle.framework/familycircled
+  mobile com.apple.familynotification prog=/System/Library/PrivateFrameworks/FamilyNotification.framework/familynotificationd
+  mobile com.apple.fdrhelper prog=/usr/libexec/fdrhelper
+  mobile com.apple.featureaccessd prog=/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/featureaccessd
+  mobile com.apple.feedbackd prog=/usr/libexec/feedbackd
+  mobile com.apple.filederivatived prog=/System/Library/PrivateFrameworks/FileDerivatives.framework/Support/filederivatived
+  mobile com.apple.fileindexerd prog=/System/Library/PrivateFrameworks/FileIndexerDaemon.framework/Support/fileindexerd env={LIBDISPATCH_STRICT=YES OBJC_DEBUG_MISSING_POOLS=halt}
+  mobile com.apple.filesystems.fskitd prog=/usr/libexec/fskitd
+  mobile com.apple.filesystems.smbclientd prog=/System/Library/PrivateFrameworks/SMBClientProvider.framework/smbclientd
+  mobile com.apple.filesystems.userfsd prog=/System/Library/PrivateFrameworks/UserFS.framework/userfsd argv=[-c -S]
+  mobile com.apple.financed prog=/System/Library/Frameworks/FinanceKit.framework/financed
+  mobile com.apple.findmy.findmybeaconingd prog=/usr/libexec/findmybeaconingd
+  mobile com.apple.findmy.findmylocated prog=/usr/libexec/findmylocated
+  mobile com.apple.finhealthd prog=/System/Library/PrivateFrameworks/FinHealth.framework/finhealthd
+  mobile com.apple.fitcore prog=/System/Library/PrivateFrameworks/SeymourServices.framework/fitcored env={MallocStackLoggingDirectory=/var/mobile/Library/Seymour NSRunningFromLaunchd=1}
+  mobile com.apple.fitcore.session prog=/System/Library/PrivateFrameworks/SeymourServices.framework/fitcoresessiond env={MallocStackLoggingDirectory=/var/mobile/Library/Seymour NSRunningFromLaunchd=1}
+  mobile com.apple.fitnesscoachingd prog=/System/Library/PrivateFrameworks/FitnessCoachingServices.framework/fitnesscoachingd env={NSRunningFromLaunchd=1}
+  mobile com.apple.fitnessintelligenced prog=/System/Library/PrivateFrameworks/FitnessIntelligenceDaemonCore.framework/fitnessintelligenced env={NSRunningFromLaunchd=1}
+  mobile com.apple.followupd prog=/System/Library/PrivateFrameworks/CoreFollowUp.framework/followupd
+  mobile com.apple.fontservicesd prog=/System/Library/PrivateFrameworks/FontServices.framework/Support/fontservicesd
+  mobile com.apple.fpassetmanagerd prog=/usr/libexec/fpassetmanagerd
+  mobile com.apple.frauddefensed prog=/usr/libexec/frauddefensed
+  mobile com.apple.fullkeyboardaccess prog=/System/Library/CoreServices/FullKeyboardAccess.app/FullKeyboardAccess
+  mobile com.apple.gamed prog=/usr/libexec/gamed
+  mobile com.apple.gamesaved prog=/usr/libexec/gamesaved
+  mobile com.apple.generativeexperiencesd prog=/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/generativeexperiencesd
+  mobile com.apple.geoanalyticsd prog=/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd
+  mobile com.apple.geod prog=/System/Library/PrivateFrameworks/GeoServices.framework/geod
+  mobile com.apple.guidedbrowsingd prog=/System/Cryptexes/App/usr/libexec/guidedbrowsingd
+  mobile com.apple.handwritingd prog=/usr/libexec/handwritingd
+  mobile com.apple.healthappd prog=/System/Library/PrivateFrameworks/HealthPluginHost.framework/healthappd
+  mobile com.apple.healthcontentd prog=/System/Library/PrivateFrameworks/HealthContent.framework/healthcontentd
+  mobile com.apple.healthd prog=/System/Library/Frameworks/HealthKit.framework/healthd RunAtLoad
+  mobile com.apple.healtheventsd prog=/System/Library/PrivateFrameworks/HealthEventsDaemonImplementation.framework/healtheventsd
+  mobile com.apple.healthrecordsd prog=/System/Library/PrivateFrameworks/HealthRecordServices.framework/healthrecordsd
+  mobile com.apple.heartratecoordinatord prog=/usr/libexec/heartratecoordinatord
+  mobile com.apple.homed prog=/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed
+  mobile com.apple.homeenergyd prog=/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd
+  mobile com.apple.homeeventsd prog=/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd
+  mobile com.apple.hybridsearchd prog=/usr/libexec/hybridsearchd
+  mobile com.apple.iapauthd prog=/System/Library/PrivateFrameworks/IAPAuthentication.framework/Support/iapauthd
+  mobile com.apple.iapd prog=/System/Library/PrivateFrameworks/IAP.framework/Support/iapd
+  mobile com.apple.icloud.findmydeviced prog=/usr/libexec/findmydeviced
+  mobile com.apple.icloud.fmflocatord prog=/usr/libexec/fmflocatord
+  mobile com.apple.icloud.searchpartyd prog=/usr/libexec/searchpartyd
+  mobile com.apple.icloudmailagent prog=/usr/libexec/icloudmailagent
+  mobile com.apple.icloudsubscriptionoptimizerd prog=/System/Library/PrivateFrameworks/iCloudSubscriptionOptimizerDaemon.framework/icloudsubscriptionoptimizerd/icloudsubscriptionoptimizerd
+  mobile com.apple.icloudwebd prog=/usr/libexec/icloudwebd
+  mobile com.apple.idamd prog=/usr/libexec/idamd
+  mobile com.apple.idcredd prog=/usr/libexec/idcredd
+  mobile com.apple.identityservicesd prog=/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/identityservicesd env={NSRunningFromLaunchd=1 OS_ACTIVITY_ENABLE_DYNAMIC=1} RunAtLoad
+  mobile com.apple.ids.IDSCredentialsAgent prog=/System/Library/PrivateFrameworks/IDSFoundation.framework/IDSCredentialsAgent.app/IDSCredentialsAgent env={NSRunningFromLaunchd=1}
+  mobile com.apple.idsfoundation.IDSRemoteURLConnectionAgent prog=/System/Library/PrivateFrameworks/IDSFoundation.framework/IDSRemoteURLConnectionAgent.app/IDSRemoteURLConnectionAgent env={NSRunningFromLaunchd=1}
+  mobile com.apple.imagent prog=/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/imagent env={NSRunningFromLaunchd=1} RunAtLoad
+  mobile com.apple.imageplaygroundd prog=/System/Library/PrivateFrameworks/SuggestedImage.framework/Support/imageplaygroundd
+  mobile com.apple.imautomatichistorydeletionagent prog=/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/IMAutomaticHistoryDeletionAgent
+  mobile com.apple.imcore.imtransferagent prog=/System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/IMTransferAgent env={NSRunningFromLaunchd=1}
+  mobile com.apple.ind prog=/System/Library/PrivateFrameworks/iCloudNotification.framework/ind
+  mobile com.apple.inputanalyticsd prog=/usr/libexec/inputanalyticsd
+  mobile com.apple.installcoordination_proxy prog=/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordination_proxy
+  mobile com.apple.installcoordinationd prog=/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd
+  mobile com.apple.intelligencecontextd prog=/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/intelligencecontextd
+  mobile com.apple.intelligenceflowd prog=/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/intelligenceflowd
+  mobile com.apple.intelligenceplatformd prog=/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/intelligenceplatformd
+  mobile com.apple.intelligencetasksd prog=/System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd
+  mobile com.apple.intelligentroutingd prog=/usr/libexec/intelligentroutingd env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.intelligentroutingd}
+  mobile com.apple.iosdiagnosticsd prog=/System/Library/PrivateFrameworks/iOSDiagnostics.framework/iosdiagnosticsd
+  mobile com.apple.itunescloudd prog=/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd
+  mobile com.apple.itunesstored prog=/System/Library/PrivateFrameworks/iTunesStore.framework/Support/itunesstored
+  mobile com.apple.jetpackassetd prog=/System/Library/PrivateFrameworks/JetCore.framework/Support/jetpackassetd
+  mobile com.apple.keychainsharingmessagingd prog=/usr/libexec/keychainsharingmessagingd
+  mobile com.apple.knowledgeconstructiond prog=/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/knowledgeconstructiond
+  mobile com.apple.languageassetd prog=/usr/libexec/languageassetd
+  mobile com.apple.linkd prog=/usr/libexec/linkd
+  mobile com.apple.liveactivitiesd prog=/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.sessions}
+  mobile com.apple.localizationswitcherd prog=/System/Library/PrivateFrameworks/IntlPreferences.framework/Support/localizationswitcherd
+  mobile com.apple.locationaccessstored prog=/usr/libexec/locationaccessstored
+  mobile com.apple.locationpushd prog=/usr/libexec/locationpushd env={NSRunningFromLaunchd=1}
+  mobile com.apple.lockdownmoded prog=/System/Library/PrivateFrameworks/LockdownMode.framework/lockdownmoded
+  mobile com.apple.lsd prog=/usr/libexec/lsd
+  mobile com.apple.lskdd prog=/usr/libexec/lskdd
+  mobile com.apple.managedappdistributiond prog=/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond
+  mobile com.apple.managedassetsd prog=/usr/libexec/managedassetsd
+  mobile com.apple.managedconfiguration.passcodenagd prog=/usr/libexec/passcodenagd
+  mobile com.apple.managedconfiguration.profiled prog=/usr/libexec/profiled
+  mobile com.apple.manageddeviced prog=/usr/libexec/manageddeviced
+  mobile com.apple.maps.destinationd prog=/System/Library/PrivateFrameworks/MapsSuggestions.framework/destinationd
+  mobile com.apple.matd prog=/System/Library/PrivateFrameworks/WelcomeKit.framework/matd
+  mobile com.apple.mdt prog=/usr/libexec/transitd
+  mobile com.apple.mediaanalysisd prog=/System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd
+  mobile com.apple.mediaanalysisd.service prog=/System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd-service
+  mobile com.apple.mediaartworkd prog=/System/Library/PrivateFrameworks/MediaServices.framework/Support/mediaartworkd
+  mobile com.apple.mediacontinuityd prog=/usr/libexec/mediacontinuityd
+  mobile com.apple.medialibraryd prog=/System/Library/PrivateFrameworks/MusicLibrary.framework/Support/medialibraryd
+  mobile com.apple.mediaparserd prog=/usr/libexec/mediaparserd env={MallocStackLoggingDirectory=/private/var/mobile/tmp/com.apple.mediaparserd/}
+  mobile com.apple.mediaplaybackd prog=/usr/libexec/mediaplaybackd env={MallocStackLoggingDirectory=/private/var/mobile/tmp/com.apple.mediaplaybackd/}
+  mobile com.apple.mediaremoted prog=/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted
+  mobile com.apple.mediasetupd prog=/usr/libexec/mediasetupd
+  mobile com.apple.mediastream.mstreamd prog=/System/Library/PrivateFrameworks/MediaStream.framework/Support/mstreamd
+  mobile com.apple.memory-maintenance prog=/usr/libexec/mmaintenanced
+  mobile com.apple.merchantd prog=/usr/libexec/merchantd
+  mobile com.apple.messagesescrowd prog=/System/Library/PrivateFrameworks/MessagesEscrow.framework/Daemon/messagesescrowd.xpc/messagesescrowd env={NSRunningFromLaunchd=1}
+  mobile com.apple.metrickitd prog=/usr/libexec/metrickitd env={OS_ACTIVITY_MODE=enable}
+  mobile com.apple.midiserver prog=/System/Library/Frameworks/CoreMIDI.framework/MIDIServer
+  mobile com.apple.migrationd prog=/System/Library/PrivateFrameworks/MigrationKit.framework/migrationd
+  mobile com.apple.milod prog=/usr/libexec/milod env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.milod}
+  mobile com.apple.mlhostd prog=/usr/libexec/mlhostd
+  mobile com.apple.mlruntimed prog=/usr/libexec/mlruntimed
+  mobile com.apple.mobile.MCInstall prog=/usr/libexec/mc_mobile_tunnel
+  mobile com.apple.mobile.NRDUpdated prog=/usr/libexec/NRDUpdated
+  mobile com.apple.mobile.assertion_agent prog=/usr/libexec/mobile_assertion_agent
+  mobile com.apple.mobile.cache_delete_app_container_caches prog=/System/Library/CoreServices/CacheDeleteAppContainerCaches
+  mobile com.apple.mobile.cache_delete_daily prog=/System/Library/CoreServices/CacheDeleteDaily
+  mobile com.apple.mobile.heartbeat prog=/usr/libexec/heartbeatd
+  mobile com.apple.mobile.house_arrest prog=/usr/libexec/mobile_house_arrest
+  mobile com.apple.mobile.insecure_notification_proxy prog=/usr/libexec/notification_proxy argv=[-i]
+  mobile com.apple.mobile.installation_proxy prog=/usr/libexec/mobile_installation_proxy
+  mobile com.apple.mobile.notification_proxy prog=/usr/libexec/notification_proxy
+  mobile com.apple.mobile.softwareupdated prog=/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated RunAtLoad
+  mobile com.apple.mobilerepaird prog=/usr/libexec/mobilerepaird
+  mobile com.apple.mobilestoredemod prog=/usr/libexec/demod
+  mobile com.apple.mobiletimerd prog=/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd env={OS_ACTIVITY_ENABLE_DYNAMIC=1} RunAtLoad
+  mobile com.apple.modelcatalogd prog=/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/modelcatalogd
+  mobile com.apple.modelmanagerd prog=/usr/libexec/modelmanagerd
+  mobile com.apple.momentsd prog=/usr/libexec/momentsd
+  mobile com.apple.musicd prog=/System/Library/Frameworks/MusicKit.framework/Support/musicd
+  mobile com.apple.nanobackupd prog=/System/Library/PrivateFrameworks/NanoBackup.framework/nanobackupd
+  mobile com.apple.nanoprefsyncd.2 prog=/System/Library/PrivateFrameworks/NanoPreferencesSync.framework/nanoprefsyncd argv=[-companion] RunAtLoad
+  mobile com.apple.nanoregistryd prog=/usr/libexec/nanoregistryd
+  mobile com.apple.nanotimekitcompaniond prog=/System/Library/PrivateFrameworks/NanoTimeKit.framework/nanotimekitcompaniond
+  mobile com.apple.navd prog=/System/Library/PrivateFrameworks/MapsSupport.framework/navd RunAtLoad
+  mobile com.apple.ndoagent prog=/System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent
+  mobile com.apple.neagent-ios prog=/usr/libexec/neagent
+  mobile com.apple.nearbyd prog=/usr/libexec/nearbyd env={MallocStackLoggingDirectory=/var/mobile/tmp/com.apple.nearbyd}
+  mobile com.apple.networkserviceproxy prog=/usr/libexec/networkserviceproxy
+  mobile com.apple.newsd prog=/System/Library/PrivateFrameworks/NewsDaemon.framework/newsd
+  mobile com.apple.nexusd prog=/usr/libexec/nexusd
+  mobile com.apple.nfcd prog=/usr/libexec/nfcd
+  mobile com.apple.nsurlsessiond prog=/usr/libexec/nsurlsessiond queue=[/var/mobile/Library/com.apple.nsurlsessiond-launchd]
+  mobile com.apple.parsec-fbf prog=/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf
+  mobile com.apple.parsecd prog=/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd
+  mobile com.apple.passd prog=/System/Library/PrivateFrameworks/PassKitCore.framework/passd
+  mobile com.apple.pasteboard.pasted prog=/System/Library/PrivateFrameworks/Pasteboard.framework/Support/pasted
+  mobile com.apple.peopled prog=/System/Library/PrivateFrameworks/People.framework/peopled RunAtLoad
+  mobile com.apple.photoanalysisd prog=/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd
+  mobile com.apple.photos.ImageConversionService prog=/System/Library/PrivateFrameworks/MediaConversionService.framework/XPCServices/com.apple.photos.ImageConversionService.xpc/com.apple.photos.ImageConversionService
+  mobile com.apple.photos.VideoConversionService prog=/System/Library/PrivateFrameworks/MediaConversionService.framework/XPCServices/com.apple.photos.VideoConversionService.xpc/com.apple.photos.VideoConversionService
+  mobile com.apple.photosface prog=/usr/libexec/photosfaced env={NSRunningFromLaunchd=1}
+  mobile com.apple.preboardservice prog=/usr/libexec/PreboardService
+  mobile com.apple.preboardservice_v2 prog=/usr/libexec/PreboardService argv=[-v 2]
+  mobile com.apple.privacyaccountingd prog=/System/Library/PrivateFrameworks/PrivacyAccounting.framework/Versions/A/Resources/privacyaccountingd
+  mobile com.apple.privatecloudcomputed prog=/System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/privatecloudcomputed
+  mobile com.apple.proactiveeventtrackerd prog=/usr/libexec/proactiveeventtrackerd
+  mobile com.apple.progressd prog=/System/Library/Frameworks/ClassKit.framework/progressd env={MallocMaxMagazines=2 MallocNanoMaxMagazines=2}
+  mobile com.apple.protectedcloudstorage.protectedcloudkeysyncing prog=/System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Helpers/ProtectedCloudKeySyncing
+  mobile com.apple.proximitycontrold prog=/usr/libexec/proximitycontrold
+  mobile com.apple.ptpcamerad prog=/usr/libexec/ptpcamerad
+  mobile com.apple.ptpd prog=/usr/libexec/ptpd argv=[-t usb]
+  mobile com.apple.purplebuddy.budd prog=/System/Library/PrivateFrameworks/SetupAssistant.framework/budd
+  mobile com.apple.quicklook.ThumbnailsAgent prog=/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent
+  mobile com.apple.rapportd prog=/usr/libexec/rapportd
+  mobile com.apple.recentsd prog=/System/Library/PrivateFrameworks/CoreRecents.framework/recentsd
+  mobile com.apple.relatived prog=/usr/libexec/relatived
+  mobile com.apple.remindd prog=/usr/libexec/remindd RunAtLoad
+  mobile com.apple.remoteappintentsd prog=/usr/libexec/remoteappintentsd
+  mobile com.apple.remotemanagementd prog=/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd
+  mobile com.apple.replayd prog=/usr/libexec/replayd
+  mobile com.apple.replicatord prog=/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.replicatord}
+  mobile com.apple.restorecameraispd prog=/usr/libexec/restorecameraispd
+  mobile com.apple.reversetemplated prog=/System/Library/PrivateFrameworks/CoreSuggestions.framework/reversetemplated
+  mobile com.apple.riskdatad prog=/usr/libexec/riskdatad
+  mobile com.apple.routined prog=/usr/libexec/routined argv=[LAUNCHED_BY_LAUNCHD] RunAtLoad
+  mobile com.apple.roya.royacaptured prog=/usr/libexec/royacaptured
+  mobile com.apple.rtcreportingd prog=/usr/libexec/rtcreportingd
+  mobile com.apple.safarifetcherd prog=/System/Cryptexes/App/usr/libexec/safarifetcherd
+  mobile com.apple.safetyalertsd prog=/usr/libexec/safetyalertsd RunAtLoad
+  mobile com.apple.safetycheckd prog=/usr/libexec/safetycheckd
+  mobile com.apple.screensharingserver prog=/System/Library/CoreServices/ScreenSharingServer.app/ScreenSharingServer
+  mobile com.apple.scrod prog=/System/Library/CoreServices/VoiceOverTouch.app/scrod
+  mobile com.apple.searchd prog=/System/Library/PrivateFrameworks/Search.framework/searchd env={NO_ASAN_DYLD_INSERT_LIBRARIES=/usr/appleinternal/lib/sanitizers/libclang_rt.asan_ios_dynamic.dylib NO_ASAN_OPTIONS=alloc_dealloc_mismatch=1:detect_stack_use_after_return=1:print_stats=1:atexit=1:help=1:verbosity=3:halt_on_error=1:strip_env=0 NO_DYLD_FRAMEWORK_PATH=/System/Library/PrivateFrameworks/SpotlightIndex_asan.framework NO_DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib NO_MallocScribble=1 NO_MallocStackLoggingNoCompacNo=1 NoMallocStackLogging=1 NoNSZombieEnabled=1}
+  mobile com.apple.searchtoold prog=/System/Library/PrivateFrameworks/OmniSearch.framework/searchtoold env={NO_MallocScribble=1 NO_MallocStackLoggingNoCompacNo=1 NoMallocStackLogging=1 NoNSZombieEnabled=1}
+  mobile com.apple.securemessagingagent prog=/System/Library/PrivateFrameworks/SecureMessaging.framework/SecureMessagingAgent
+  mobile com.apple.security.CircleJoinRequested prog=/System/Library/Frameworks/Security.framework/CircleJoinRequested/CircleJoinRequested
+  mobile com.apple.security.swcagent prog=/System/Library/Frameworks/Security.framework/swcagent env={DEBUGSCOPE=none}
+  mobile com.apple.seld prog=/usr/libexec/seld RunAtLoad
+  mobile com.apple.sensingpredictd prog=/usr/libexec/sensingpredictd
+  mobile com.apple.sensorkitd prog=/usr/libexec/sensorkitd
+  mobile com.apple.servicesintelligenced prog=/System/Library/PrivateFrameworks/ServicesIntelligence.framework/servicesintelligenced
+  mobile com.apple.seserviced prog=/usr/libexec/seserviced
+  mobile com.apple.sharereportingd prog=/usr/libexec/sharereportingd
+  mobile com.apple.sharingd prog=/usr/libexec/sharingd RunAtLoad KeepAlive
+  mobile com.apple.shazamd prog=/System/Library/Frameworks/ShazamKit.framework/shazamd
+  mobile com.apple.shazameventsd prog=/System/Library/PrivateFrameworks/ShazamEvents.framework/shazameventsd
+  mobile com.apple.sidecar-relay prog=/usr/libexec/SidecarRelay
+  mobile com.apple.siri.sirireaderd prog=/usr/libexec/sirireaderd
+  mobile com.apple.siriactionsd prog=/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Support/siriactionsd env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.siriactionsd}
+  mobile com.apple.siriappintentsd prog=/System/Library/PrivateFrameworks/SiriAppIntentsRuntime.framework/siriappintentsd
+  mobile com.apple.siriinferenced prog=/System/Library/PrivateFrameworks/SiriInference.framework/Support/siriinferenced
+  mobile com.apple.siriknowledged prog=/usr/libexec/siriknowledged
+  mobile com.apple.sirittsd prog=/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd
+  mobile com.apple.sleepd prog=/System/Library/PrivateFrameworks/SleepDaemon.framework/sleepd env={OS_ACTIVITY_ENABLE_DYNAMIC=1} RunAtLoad
+  mobile com.apple.sociallayerd prog=/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/sociallayerd
+  mobile com.apple.softposreaderd prog=/usr/libexec/softposreaderd
+  mobile com.apple.softwareupdateservicesd prog=/System/Library/PrivateFrameworks/SoftwareUpdateServices.framework/Support/softwareupdateservicesd
+  mobile com.apple.sosd prog=/System/Library/PrivateFrameworks/SOS.framework/sosd
+  mobile com.apple.soundanalysisd prog=/usr/libexec/soundanalysisd
+  mobile com.apple.speechmaintenanced prog=/System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/speechmaintenanced
+  mobile com.apple.speechmodeltrainingd prog=/System/Library/PrivateFrameworks/CoreSpeech.framework/speechmodeltrainingd
+  mobile com.apple.splashboard prog=/usr/libexec/splashboardd
+  mobile com.apple.sportsd prog=/usr/libexec/sportsd
+  mobile com.apple.spotlight.IndexAgent prog=/System/Library/Frameworks/CoreSpotlight.framework/Support/com.apple.spotlight.IndexAgent
+  mobile com.apple.spotlightknowledged prog=/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+  mobile com.apple.spotlightknowledged.updater prog=/usr/libexec/spotlightknowledged.updater argv=[-u]
+  mobile com.apple.stickersd prog=/System/Library/PrivateFrameworks/Stickers.framework/Support/stickersd
+  mobile com.apple.storagedatad prog=/usr/libexec/storagedatad
+  mobile com.apple.storekitd prog=/System/Library/Frameworks/StoreKit.framework/Support/storekitd
+  mobile com.apple.streaming_zip_conduit prog=/usr/libexec/streaming_zip_conduit
+  mobile com.apple.subridged prog=/System/Library/PrivateFrameworks/SoftwareUpdateBridge.framework/Support/subridged
+  mobile com.apple.suggestd prog=/System/Library/PrivateFrameworks/CoreSuggestions.framework/suggestd
+  mobile com.apple.swcd prog=/usr/libexec/swcd
+  mobile com.apple.symptomsd-diag prog=/usr/libexec/symptomsd-diag
+  mobile com.apple.symptomsd.distributed prog=/usr/libexec/symptomsd-distributed
+  mobile com.apple.synapse.contentlinkingd prog=/System/Library/PrivateFrameworks/Synapse.framework/Support/contentlinkingd
+  mobile com.apple.syncdefaultsd prog=/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd
+  mobile com.apple.tccd prog=/System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  mobile com.apple.telephonyutilities.callservicesd prog=/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd env={NSRunningFromLaunchd=1}
+  mobile com.apple.terminusd prog=/usr/libexec/terminusd env={OS_ACTIVITY_ENABLE_DYNAMIC=1}
+  mobile com.apple.textcomposerd prog=/usr/libexec/textcomposerd
+  mobile com.apple.textcontextd prog=/usr/libexec/textcontextd
+  mobile com.apple.textunderstandingd prog=/usr/libexec/textunderstandingd
+  mobile com.apple.tipsd prog=/usr/libexec/tipsd
+  mobile com.apple.toolkitd prog=/usr/libexec/toolkitd env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.toolkitd}
+  mobile com.apple.translationd prog=/System/Library/Frameworks/Translation.framework/translationd
+  mobile com.apple.triald prog=/usr/libexec/triald
+  mobile com.apple.tvremoted prog=/usr/libexec/tvremoted
+  mobile com.apple.uarppersonalizationd prog=/usr/libexec/uarppersonalizationd
+  mobile com.apple.uikit.eyedropperd prog=/System/Library/PrivateFrameworks/Eyedropper.framework/Support/eyedropperd
+  mobile com.apple.usbaudiod prog=/System/Library/Audio/Plug-Ins/usbaudio.bundle/usbaudiod
+  mobile com.apple.usernotificationsd prog=/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd
+  mobile com.apple.videocodecd prog=/usr/libexec/videocodecd env={MallocStackLoggingDirectory=/private/var/mobile/tmp/com.apple.videocodecd/}
+  mobile com.apple.videosubscriptionsd prog=/usr/libexec/videosubscriptionsd
+  mobile com.apple.visioncompaniond prog=/usr/libexec/visioncompaniond env={NSRunningFromLaunchd=1}
+  mobile com.apple.visionhwserverd prog=/usr/libexec/visionhwserverd
+  mobile com.apple.visualintelligenced prog=/System/Library/PrivateFrameworks/VisualIntelligenceServices.framework/visualintelligenced
+  mobile com.apple.voicebankingd prog=/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd env={com.apple.coredata.CloudKitDebug=0 com.apple.coredata.XPCDebug=0}
+  mobile com.apple.voiced prog=/System/Library/PrivateFrameworks/VoiceServices.framework/Support/voiced
+  mobile com.apple.voicemail.vmd prog=/System/Library/PrivateFrameworks/VisualVoicemail.framework/vmd env={NSRunningFromLaunchd=1}
+  mobile com.apple.voicememod prog=/System/Library/PrivateFrameworks/VoiceMemos.framework/Support/voicememod env={NSZombieEnabled=NO com.apple.CoreData.CloudKitDebug=0 com.apple.CoreData.XPCDebug=0}
+  mobile com.apple.watchlistd prog=/System/Library/PrivateFrameworks/WatchListKit.framework/Support/watchlistd env={MallocMaxMagazines=1}
+  mobile com.apple.watchpresenced prog=/usr/libexec/watchpresenced
+  mobile com.apple.wcd prog=/usr/libexec/wcd RunAtLoad
+  mobile com.apple.weatherd prog=/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd
+  mobile com.apple.webinspectord prog=/System/Cryptexes/App/usr/libexec/webinspectord
+  mobile com.apple.webkit.webpushd prog=/System/Cryptexes/App/usr/libexec/webpushd argv=[--machServiceName com.apple.webkit.webpushd.service]
+  mobile com.apple.webprivacyd prog=/System/Library/PrivateFrameworks/WebPrivacy.framework/webprivacyd
+  nobody com.apple.dhcp6d prog=/usr/libexec/dhcp6d KeepAlive [disabled]
+  root com.apple.AdminLite prog=/System/Library/PrivateFrameworks/AdminLite.framework/Resources/AdminLiteTool
+  root com.apple.AppleCredentialManagerDaemon prog=/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon RunAtLoad
+  root com.apple.BatteryDischargeService prog=/usr/libexec/BatteryDischargeService
+  root com.apple.CommCenterRootHelper prog=/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenterRootHelper
+  root com.apple.DumpBasebandCrash prog=/usr/bin/DumpBasebandCrash queue=[/var/wireless/Library/Logs/Baseband/]
+  root com.apple.DumpPanic prog=/usr/libexec/DumpPanic RunAtLoad
+  root com.apple.FileCoordination prog=/usr/sbin/filecoordinationd
+  root com.apple.GSSCred prog=/System/Library/Frameworks/GSS.framework/Helpers/GSSCred
+  root com.apple.IOAccelMemoryInfoCollector prog=/usr/libexec/IOAccelMemoryInfoCollector
+  root com.apple.MobileFileIntegrity prog=/usr/libexec/amfid RunAtLoad
+  root com.apple.MobileInternetSharing prog=/usr/libexec/misd
+  root com.apple.OTATaskingAgent prog=/usr/libexec/OTATaskingAgent argv=[server-init]
+  root com.apple.PerfPowerServicesExtended prog=/usr/libexec/PerfPowerServicesExtended env={OS_ACTIVITY_MODE=enable}
+  root com.apple.PerformanceTrace.ptpassivecollectiond prog=/usr/libexec/ptpassivecollectiond
+  root com.apple.RestoreRemoteServices.restoreserviced prog=/usr/libexec/restoreserviced
+  root com.apple.SCHelper prog=/System/Library/Frameworks/SystemConfiguration.framework/SCHelper
+  root com.apple.SecureBackupDaemon prog=/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd
+  root com.apple.UserEventAgent-System prog=/usr/libexec/UserEventAgent argv=[(System)] KeepAlive
+  root com.apple.ValidUpdater prog=/usr/libexec/ValidUpdater
+  root com.apple.accessibility.axremoted prog=/System/Library/PrivateFrameworks/AccessibilityRemoteServices.framework/Support/axremoted
+  root com.apple.accessibility.motiontrackingd prog=/System/Library/PrivateFrameworks/AccessibilitySharedSupport.framework/Support/motiontrackingd
+  root com.apple.alwaysonexclavesd prog=/usr/libexec/alwaysonexclavesd
+  root com.apple.applekeystored prog=/usr/libexec/applekeystored
+  root com.apple.appplaceholdersyncd prog=/System/Library/CoreServices/appplaceholdersyncd
+  root com.apple.aslmanager prog=/usr/sbin/aslmanager
+  root com.apple.assetsubscriptiond prog=/usr/libexec/assetsubscriptiond
+  root com.apple.backupd prog=/System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+  root com.apple.batteryintelligenced prog=/usr/libexec/batteryintelligenced
+  root com.apple.betaenrollmentd prog=/usr/libexec/betaenrollmentd
+  root com.apple.biometrickitd.pearl prog=/usr/libexec/biometrickitd env={LLVM_PROFILE_FILE=/tmp/biometrickitd.%p.profraw}
+  root com.apple.bootpd prog=/usr/libexec/bootpd [disabled]
+  root com.apple.businessservicesd prog=/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd
+  root com.apple.carrierutilitiesd prog=/usr/local/libexec/carrierutilitiesd
+  root com.apple.cfprefsd.xpc.daemon prog=/usr/sbin/cfprefsd argv=[daemon]
+  root com.apple.cfprefsd.xpc.daemon.system prog=/usr/sbin/cfprefsd argv=[daemon]
+  root com.apple.chassisplatformhostd prog=/usr/libexec/chassisplatformhostd
+  root com.apple.checkerboardd prog=/usr/libexec/checkerboardd
+  root com.apple.clocksyncd prog=/usr/libexec/clocksyncd
+  root com.apple.cloudos.meshnetd prog=/usr/libexec/meshnetd
+  root com.apple.cloudtelemetryd prog=/System/Library/PrivateFrameworks/CloudTelemetry.framework/Support/cloudtelemetryd
+  root com.apple.configd prog=/usr/libexec/configd KeepAlive
+  root com.apple.containermanagerd prog=/usr/libexec/containermanagerd argv=[--runmode=agent --user-container-mode=fixed --bundle-container-mode=proxy --system-container-mode=proxy --kernel-upcall=yes] RunAtLoad
+  root com.apple.containermanagerd.system prog=/usr/libexec/containermanagerd_system argv=[--runmode=privileged --user-container-mode=none --bundle-container-mode=global --system-container-mode=global --kernel-upcall=no]
+  root com.apple.corecaptured prog=/usr/libexec/corecaptured
+  root com.apple.corerepaird prog=/usr/libexec/corerepaird
+  root com.apple.coreservicesd prog=/System/Library/CoreServices/coreservicesd
+  root com.apple.coresymbolicationd prog=/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
+  root com.apple.countryd prog=/usr/libexec/countryd
+  root com.apple.crash_mover prog=/usr/libexec/crash_mover
+  root com.apple.datastored prog=/usr/libexec/datastored [disabled]
+  root com.apple.deleted_helper prog=/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper
+  root com.apple.device-o-matic prog=/System/Library/CoreServices/DeviceOMatic.app/DeviceOMatic
+  root com.apple.deviceconfigurationd prog=/System/Library/PrivateFrameworks/DeviceConfiguration.framework/deviceconfigurationd
+  root com.apple.devicerecoveryd prog=/System/Library/PrivateFrameworks/DeviceRecovery.framework/Support/devicerecoveryd
+  root com.apple.diagnosticd prog=/usr/libexec/diagnosticd env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0}
+  root com.apple.diskarbitrationd prog=/usr/libexec/diskarbitrationd env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0}
+  root com.apple.diskimagespawner prog=/usr/libexec/diskimagespawner
+  root com.apple.driverkitd prog=/usr/libexec/driverkitd RunAtLoad
+  root com.apple.dt.AutomationModeUI prog=/System/Library/PrivateFrameworks/AutomationMode.framework/AutomationModeUI.app/AutomationModeUI
+  root com.apple.dt.automationmode-writer prog=/System/Library/PrivateFrameworks/AutomationMode.framework/automationmode-writer
+  root com.apple.ecosystemanalyticsd prog=/System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd
+  root com.apple.eligibilityd prog=/usr/libexec/eligibilityd
+  root com.apple.filesystems.apfs_iosd prog=/System/Library/Filesystems/apfs.fs/apfs_iosd
+  root com.apple.filesystems.doubleagentd prog=/System/Library/PrivateFrameworks/DoubleAgent.framework/doubleagentd
+  root com.apple.filesystems.userfs_helper prog=/System/Library/PrivateFrameworks/UserFS.framework/userfs_helper
+  root com.apple.fs_task_scheduler prog=/usr/libexec/FSTaskScheduler
+  root com.apple.fseventsd prog=/usr/libexec/fseventsd RunAtLoad KeepAlive
+  root com.apple.fskit.fskit_helper prog=/usr/libexec/fskit_helper
+  root com.apple.fusiond prog=/usr/libexec/fusiond
+  root com.apple.gamepolicyd prog=/usr/libexec/gamepolicyd
+  root com.apple.griddatad prog=/usr/libexec/griddatad
+  root com.apple.hangreporter prog=/usr/libexec/hangreporter
+  root com.apple.hangtelemetryd prog=/usr/libexec/hangtelemetryd
+  root com.apple.hangtracerd prog=/usr/libexec/hangtracerd
+  root com.apple.inboxupdaterd prog=/usr/libexec/inboxupdaterd
+  root com.apple.internal.ptdremoted prog=/usr/appleinternal/libexec/ptdremoted
+  root com.apple.iomfb_bics_daemon prog=/usr/libexec/IOMFB_bics_daemon env={CA_SYSTEM_SESSION_CLIENT=1} RunAtLoad
+  root com.apple.iomfb_fdr_loader prog=/usr/bin/IOMFB_FDR_Loader argv=[--launchd_boot] RunAtLoad
+  root com.apple.ioupsd prog=/usr/libexec/ioupsd
+  root com.apple.jetsamproperties.V59.plist prog=
+  root com.apple.libsqlite3.dbtelemetryd prog=/usr/libexec/dbtelemetryd
+  root com.apple.locationd prog=/usr/libexec/locationd env={OS_ACTIVITY_ENABLE_DYNAMIC=1} RunAtLoad
+  root com.apple.logd_helper prog=/usr/libexec/logd_helper env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0}
+  root com.apple.logd_reporter prog=/usr/libexec/logd_reporter
+  root com.apple.lsd.system prog=/usr/libexec/lsd argv=[systemSessionDaemon runAsRoot]
+  root com.apple.mDNSResponderHelper.reloaded prog=/usr/sbin/mDNSResponderHelper
+  root com.apple.misagent prog=/usr/libexec/misagent
+  root com.apple.mobile.cache_delete_mobile_backup prog=/System/Library/PrivateFrameworks/MobileBackup.framework/MobileBackupCacheDeleteService
+  root com.apple.mobile.keybagd prog=/usr/libexec/keybagd argv=[-t 15] env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0} RunAtLoad
+  root com.apple.mobile.lockdown prog=/usr/libexec/lockdownd RunAtLoad
+  root com.apple.mobile.obliteration prog=/usr/libexec/mobile_obliterator
+  root com.apple.mobile.storage_mounter prog=/usr/libexec/MobileStorageMounter env={CFFIXED_USER_HOME=/private/var/mobile/}
+  root com.apple.mobile.storage_mounter_proxy prog=/usr/libexec/mobile_storage_proxy
+  root com.apple.mobile.usermanagerd prog=/usr/libexec/usermanagerd argv=[-t 15] env={__CFPREFERENCES_AVOID_DAEMON=1 __CF_USER_TEXT_ENCODING=0x0:0:0} RunAtLoad
+  root com.apple.mobile_diagnostics_relay prog=/usr/libexec/mobile_diagnostics_relay
+  root com.apple.mobileactivationd prog=/usr/libexec/mobileactivationd
+  root com.apple.mobileassetd prog=/usr/libexec/mobileassetd
+  root com.apple.mobilebackup2 prog=/usr/libexec/BackupAgent2 argv=[--lockdown --oneshot -v] env={LLVM_PROFILE_FILE=$(CODE_COVERAGE_PATH)}
+  root com.apple.mobilecheckpoint.checkpointd prog=/usr/libexec/checkpointd
+  root com.apple.mobilegestalt.xpc prog=/usr/libexec/MobileGestaltHelper
+  root com.apple.mobilestoredemodhelper prog=/usr/libexec/demod_helper
+  root com.apple.mtmergeprops prog=/usr/libexec/mtmergeprops RunAtLoad
+  root com.apple.nand.aspcarry prog=/usr/libexec/ASPCarryLog
+  root com.apple.nand_task_scheduler prog=/usr/libexec/NANDTaskScheduler
+  root com.apple.nanoregistrylaunchd prog=/usr/libexec/nanoregistrylaunchd
+  root com.apple.nehelper prog=/usr/libexec/nehelper
+  root com.apple.nesessionmanager prog=/usr/libexec/nesessionmanager
+  root com.apple.network.latticed prog=/usr/libexec/latticed
+  root com.apple.nlcd prog=/usr/libexec/nlcd
+  root com.apple.notifyd prog=/usr/sbin/notifyd env={ASL_DISABLE=1}
+  root com.apple.online-auth-agent.xpc prog=/usr/libexec/online-auth-agent
+  root com.apple.osanalytics.osanalyticshelper prog=/System/Library/CoreServices/osanalyticshelper argv=[server-init]
+  root com.apple.osanalytics.osanalyticshelper.agent prog=/System/Library/CoreServices/osanalyticshelper argv=[agent-init]
+  root com.apple.ospredictiond prog=/usr/libexec/ospredictiond
+  root com.apple.pcapd prog=/usr/libexec/pcapd
+  root com.apple.peakpowermanagerd prog=/usr/libexec/peakpowermanagerd RunAtLoad
+  root com.apple.perfdiagsselfenabled prog=/usr/libexec/perfdiagsselfenabled
+  root com.apple.perfpowermetricd prog=/usr/bin/perfpowermetricd
+  root com.apple.pfd prog=/usr/libexec/pfd
+  root com.apple.pipelined prog=/usr/libexec/pipelined env={ASL_QUOTA_DISABLED=1}
+  root com.apple.pluginkit.pkd prog=/usr/libexec/pkd
+  root com.apple.pluginkit.pkreporter prog=/usr/libexec/pkreporter
+  root com.apple.polarisd prog=/usr/libexec/polarisd [disabled]
+  root com.apple.powerd prog=/System/Library/CoreServices/powerd.bundle/powerd KeepAlive
+  root com.apple.powerdatad prog=/usr/libexec/powerdatad
+  root com.apple.powerexceptionsd prog=/usr/libexec/powerexceptionsd KeepAlive
+  root com.apple.powerexperienced prog=/usr/libexec/powerexperienced
+  root com.apple.powerlogHelperd prog=/usr/bin/powerlogHelperd env={OS_ACTIVITY_MODE=enable}
+  root com.apple.prngseedd prog=/usr/libexec/seputil argv=[--daemonize-reseed]
+  root com.apple.racoon prog=/usr/sbin/racoon argv=[-D]
+  root com.apple.realitycamerad prog=/System/Library/PrivateFrameworks/RealityCamera.framework/realitycamerad
+  root com.apple.remoted prog=/usr/libexec/remoted env={MallocStackLoggingDirectory=/private/var/tmp/com.apple.remoted PRODUCT_INFO_FILTER_DISABLE=}
+  root com.apple.retimerd prog=/usr/libexec/retimerd argv=[report]
+  root com.apple.revisiond prog=/System/Library/PrivateFrameworks/GenerationalStorage.framework/revisiond
+  root com.apple.runningboardd prog=/usr/libexec/runningboardd RunAtLoad KeepAlive
+  root com.apple.securepairingd prog=/usr/libexec/securepairingd
+  root com.apple.security.cloudkeychainproxy3 prog=/System/Library/Frameworks/Security.framework/CloudKeychainProxy.bundle/CloudKeychainProxy env={DEBUGSCOPE=all}
+  root com.apple.security.cryptexd prog=/usr/libexec/cryptexd
+  root com.apple.securityd prog=/usr/libexec/securityd env={DEBUGSCOPE=-policy-node,policy-set,policy,alloc,trust,bind,profile,trace,dbconn,OTR,serverxpc,sqlite3,error_thee_well, ringSigning}
+  root com.apple.securityresearchdeviceinit prog=/usr/libexec/securityresearchdevice-init RunAtLoad
+  root com.apple.signpost.signpost_reporter prog=/usr/libexec/signpost_reporter
+  root com.apple.spaceattributiond prog=/System/Library/PrivateFrameworks/SpaceAttribution.framework/spaceattributiond
+  root com.apple.spindump prog=/usr/sbin/spindump
+  root com.apple.storagekitd prog=/usr/libexec/storagekitd
+  root com.apple.swiftuitracingsupport.xpc prog=/usr/libexec/swiftuitraced
+  root com.apple.sysdiagnose prog=/usr/libexec/sysdiagnosed
+  root com.apple.sysdiagnose_helper prog=/usr/libexec/sysdiagnose_helper
+  root com.apple.syslogd prog=/usr/sbin/syslogd env={ASL_DISABLE=1} KeepAlive [disabled]
+  root com.apple.sysmond prog=/usr/libexec/sysmond
+  root com.apple.systemstats.microstackshot_periodic prog=/usr/libexec/microstackshot
+  root com.apple.systemstatusd prog=/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd
+  root com.apple.tailspind prog=/usr/libexec/tailspind
+  root com.apple.thermalmonitord prog=/usr/libexec/thermalmonitord
+  root com.apple.threadradiod prog=/System/Library/PrivateFrameworks/CoreThreadRadio.framework/threadradiod
+  root com.apple.timezoneupdates.tzd prog=/usr/libexec/tzd
+  root com.apple.transparencyStaticKey prog=/usr/libexec/transparencyStaticKey
+  root com.apple.transparencyd prog=/usr/libexec/transparencyd
+  root com.apple.trustdFileHelper prog=/usr/libexec/trustdFileHelper env={DEBUGSCOPE=-policy-node,policy-set,policy,alloc,trust,bind,profile,trace,dbconn,OTR,serverxpc,sqlite3,error_thee_well WAIT4DEBUGGER=NO}
+  root com.apple.tzlinkd prog=/usr/libexec/tzlinkd
+  root com.apple.usb.networking.addNetworkInterface prog=/usr/sbin/addNetworkInterface argv=[-x -s -c AppleUSBNCMData -c AppleUSBEthernetController -c AppleUSBEthernetHost -c AppleUSBDeviceNCMData -c AppleUSBECMData -c AppleEthernetAquantiaAqtion -c BCM5701Enet -c AppleIntelI210 -c IOUserNetworkEthernet]
+  root com.apple.usbctelemetryd prog=/usr/libexec/usbctelemetryd
+  root com.apple.usbsmartcardreaderd prog=/System/Library/CryptoTokenKit/usbsmartcardreaderd.slotd/usbsmartcardreaderd
+  root com.apple.watchdogd prog=/usr/libexec/watchdogd
+  root com.apple.webkit.adattributiond prog=/System/Cryptexes/OS/System/Library/Frameworks/WebKit.framework/Daemons/adattributiond argv=[--machServiceName com.apple.webkit.adattributiond.service --storageLocation /var/mobile/Library/com.apple.webkit.adattributiond/Version1 --startActivity]
+  root com.apple.wifi.hostapd prog=/usr/libexec/hostapd argv=[-l]
+  root com.apple.wifi.wapic prog=/usr/libexec/wapic
+  root com.apple.wifiFirmwareLoader prog=/usr/libexec/wifiFirmwareLoader
+  root com.apple.wifianalyticsd prog=/usr/libexec/wifianalyticsd
+  root com.apple.wifid prog=/usr/sbin/wifid RunAtLoad KeepAlive
+  root com.apple.wifip2pd prog=/usr/libexec/wifip2pd env={MallocMaxMagazines=1}
+  root com.apple.wifivelocityd prog=/usr/libexec/wifivelocityd
+  root com.apple.xpc.roleaccountd prog=/usr/libexec/xpcroleaccountd argv=[-launchd]

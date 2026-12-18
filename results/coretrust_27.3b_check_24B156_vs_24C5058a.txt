@@ -1,0 +1,13 @@
+# kcimage: lab/kc/27.2.1/24B156__iPhone17,5/kernelcache.release.iPhone17,5: iPhone17,5 (t8140) n_kexts=300 marker=com.apple.driver.AppleT8140
+# kcimage: lab/kc/24C5037i/24C5058a__iPhone17,5/kernelcache.release.iPhone17,5: iPhone17,5 (t8140) n_kexts=301 marker=com.apple.driver.AppleT8140
+A lab/kc/27.2.1/24B156__iPhone17,5/kernelcache.release.iPhone17,5
+  com.apple.kext.CoreTrust: 139 functions, 126 unique mnemonic-sequence hashes
+B lab/kc/24C5037i/24C5058a__iPhone17,5/kernelcache.release.iPhone17,5
+  com.apple.kext.CoreTrust: 139 functions, 126 unique mnemonic-sequence hashes
+  shared=126  only-A=0  only-B=0
+  differing __text words: 717
+    relocation-likely: 717
+    residual (non-relocation): 0
+
+  VERDICT: IDENTICAL-MODULO-RELOC
+  NOTE: an MNEMONIC residual or a function-set delta means real code change; an IMM-only residual means identical control flow with a changed immediate constant (a bound / id / seed, never a relocation).

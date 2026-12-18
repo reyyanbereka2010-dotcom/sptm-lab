@@ -1,0 +1,52 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+daemons reach: 656 jobs, 172 root, bootstrap=0x807
+  root mach services declared: 319, reachable: 48
+  REACHABLE  com.apple.FSEvents  [com.apple.fseventsd]  /usr/libexec/fseventsd
+  REACHABLE  com.apple.FileCoordination  [com.apple.FileCoordination]  /usr/sbin/filecoordinationd
+  REACHABLE  com.apple.GSSCred  [com.apple.GSSCred]  /System/Library/Frameworks/GSS.framework/Helpers/GSSCred
+  REACHABLE  com.apple.MobileFileIntegrity  [com.apple.MobileFileIntegrity]  /usr/libexec/amfid
+  REACHABLE  com.apple.MobileInternetSharing  [com.apple.MobileInternetSharing]  /usr/libexec/misd
+  REACHABLE  com.apple.PowerManagement.control  [com.apple.powerd]  /System/Library/CoreServices/powerd.bundle/powerd
+  REACHABLE  com.apple.ProgressReporting  [com.apple.FileCoordination]  /usr/sbin/filecoordinationd
+  REACHABLE  com.apple.SystemConfiguration.DNSConfiguration  [com.apple.configd]  /usr/libexec/configd
+  REACHABLE  com.apple.SystemConfiguration.NetworkInformation  [com.apple.configd]  /usr/libexec/configd
+  REACHABLE  com.apple.SystemConfiguration.configd  [com.apple.configd]  /usr/libexec/configd
+  REACHABLE  com.apple.SystemConfiguration.helper  [com.apple.SCHelper]  /System/Library/Frameworks/SystemConfiguration.framework/SCHelper
+  REACHABLE  com.apple.businessservicesd  [com.apple.businessservicesd]  /System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd
+  REACHABLE  com.apple.cfprefsd.daemon  [com.apple.cfprefsd.xpc.daemon]  /usr/sbin/cfprefsd
+  REACHABLE  com.apple.cfprefsd.daemon.system  [com.apple.cfprefsd.xpc.daemon.system]  /usr/sbin/cfprefsd
+  REACHABLE  com.apple.containermanagerd  [com.apple.containermanagerd]  /usr/libexec/containermanagerd
+  REACHABLE  com.apple.containermanagerd.system  [com.apple.containermanagerd.system]  /usr/libexec/containermanagerd_system
+  REACHABLE  com.apple.coresymbolicationd  [com.apple.coresymbolicationd]  /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd
+  REACHABLE  com.apple.developer.wifi-infrastructure.WiFiNetworkSharingExtension  [com.apple.wifid]  /usr/sbin/wifid
+  REACHABLE  com.apple.diagnosticd  [com.apple.diagnosticd]  /usr/libexec/diagnosticd
+  REACHABLE  com.apple.dt.automationmode.reader  [com.apple.dt.automationmode-writer]  /System/Library/PrivateFrameworks/AutomationMode.framework/automationmode-writer
+  REACHABLE  com.apple.gpumemd.source  [com.apple.IOAccelMemoryInfoCollector]  /usr/libexec/IOAccelMemoryInfoCollector
+  REACHABLE  com.apple.hangtelemetryd  [com.apple.hangtelemetryd]  /usr/libexec/hangtelemetryd
+  REACHABLE  com.apple.hangtracerd  [com.apple.hangtracerd]  /usr/libexec/hangtracerd
+  REACHABLE  com.apple.iokit.powerdxpc  [com.apple.powerd]  /System/Library/CoreServices/powerd.bundle/powerd
+  REACHABLE  com.apple.locationd.registration  [com.apple.locationd]  /usr/libexec/locationd
+  REACHABLE  com.apple.locationd.spi  [com.apple.locationd]  /usr/libexec/locationd
+  REACHABLE  com.apple.locationd.synchronous  [com.apple.locationd]  /usr/libexec/locationd
+  REACHABLE  com.apple.mobileasset.autoasset  [com.apple.mobileassetd]  /usr/libexec/mobileassetd
+  REACHABLE  com.apple.mobileassetd  [com.apple.mobileassetd]  /usr/libexec/mobileassetd
+  REACHABLE  com.apple.mobileassetd.v2  [com.apple.mobileassetd]  /usr/libexec/mobileassetd
+  REACHABLE  com.apple.mobilecheckpoint.checkpointd  [com.apple.mobilecheckpoint.checkpointd]  /usr/libexec/checkpointd
+  REACHABLE  com.apple.mobilegestalt.xpc  [com.apple.mobilegestalt.xpc]  /usr/libexec/MobileGestaltHelper
+  REACHABLE  com.apple.nehelper  [com.apple.nehelper]  /usr/libexec/nehelper
+  REACHABLE  com.apple.nesessionmanager  [com.apple.nesessionmanager]  /usr/libexec/nesessionmanager
+  REACHABLE  com.apple.networking.captivenetworksupport  [com.apple.configd]  /usr/libexec/configd
+  REACHABLE  com.apple.pluginkit.pkd  [com.apple.pluginkit.pkd]  /usr/libexec/pkd
+  REACHABLE  com.apple.private.corewifi.mobilewifi-xpc  [com.apple.wifid]  /usr/sbin/wifid
+  REACHABLE  com.apple.revisiond  [com.apple.revisiond]  /System/Library/PrivateFrameworks/GenerationalStorage.framework/revisiond
+  REACHABLE  com.apple.runningboard  [com.apple.runningboardd]  /usr/libexec/runningboardd
+  REACHABLE  com.apple.securityd  [com.apple.securityd]  /usr/libexec/securityd
+  REACHABLE  com.apple.swiftuitracingsupport.xpc  [com.apple.swiftuitracingsupport.xpc]  /usr/libexec/swiftuitraced
+  REACHABLE  com.apple.system.libinfo.muser  [com.apple.mobile.usermanagerd]  /usr/libexec/usermanagerd
+  REACHABLE  com.apple.system.notification_center  [com.apple.notifyd]  /usr/sbin/notifyd
+  REACHABLE  com.apple.timesync.expositor  [com.apple.clocksyncd]  /usr/libexec/clocksyncd
+  REACHABLE  com.apple.timesync.manager  [com.apple.clocksyncd]  /usr/libexec/clocksyncd
+  REACHABLE  com.apple.timesync.ptp.manager  [com.apple.clocksyncd]  /usr/libexec/clocksyncd
+  REACHABLE  com.apple.wapi.client  [com.apple.wifi.wapic]  /usr/libexec/wapic
+  REACHABLE  com.apple.wifip2pd  [com.apple.wifip2pd]  /usr/libexec/wifip2pd
+

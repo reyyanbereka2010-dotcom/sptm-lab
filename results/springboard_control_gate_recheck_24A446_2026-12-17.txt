@@ -1,0 +1,56 @@
+T8140 24A446 AiPhone SpringBoard/CheckerBoard control-gate recheck
+Date: 2026-12-17 (CST)
+
+Device / helper observed [O]:
+  device: AiPhone / iPhone17,5 / T8140 / iOS 27.0.1 (24A446)
+  transport: direct USB; iproxy 2224 2224 -u <DEVICE_UDID_16E>
+  helper: VTDraw pid 15934; uid=501(mobile) euid=501(mobile)
+  SpringBoard pid: 15825
+  lockState: passcodeRequired=false, unlockedSinceBoot=true
+  devicectl default app list: com.sptm-lab.SPBYHelper2 only
+  devicectl --include-default-apps: includes com.apple.springboard; no
+    com.apple.CheckerBoard row was listed
+
+Read-only probe:
+  command: ~/pwnenv/bin/python lab/spby_remote.py --host 127.0.0.1 run "tryroot 15825"
+  output [O]:
+    [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+    tryroot — off-book probes (uid=501 euid=501)
+      setuid(0) rc=-1 errno=1 uid=501
+      seteuid(0) rc=-1 errno=1 euid=501
+      setreuid(0,0) rc=-1 errno=1 uid=501
+      open(/var/root) errno=1
+      open(/var/root/.) errno=1
+      open(/private/var/root) errno=1
+      open(/usr/libexec/sshd) errno=2
+      open(/etc/sudoers) errno=2
+      task_for_pid(0) kr=0x5 port=0x0
+      task_for_pid(1) kr=0x5 port=0x0
+      task_for_pid(15934) kr=0x5 port=0x0
+      task_for_pid(15825) kr=0x5 port=0x0
+      proc_pidinfo(15825) failed result=0 errno=12
+      host_get_special_port(HOST_PRIV) kr=0x10000003 port=0x0
+      host_get_special_port(HOST_LOCAL) kr=0x10000003 port=0x0
+      verdict: still uid 501 — no userspace/Mach shortcut on this build
+
+Control-gate reading:
+  [O] No SpringBoard task port from uid 501: task_for_pid(15825) returned
+      KERN_FAILURE (0x5) with port=0x0. The same probe showed no uid/euid
+      elevation (errno=1 EPERM) and no privileged host port.
+  [O] results/springboard_injection_2026-12-09.md gate map records the other
+      measured gates on this build: posix_spawn EPERM; no kernel read/write
+      backend; AMFI user client denied; amfid rejects crafted blobs;
+      developer debugger attach unavailable; no added AMFI/CoreTrust bound in
+      24B156 relative to 24A446.
+  [I] Launching an entitled Apple-signed app (e.g. CheckerBoard when run as
+      itself) is not process control: its entitlements belong to its own
+      code-signing context and do not transfer to the uid-501 helper, and there
+      is no programmatic entry point that would let the helper supply its own
+      trap arguments. Third-party extensions/widgets run in separate processes;
+      system apps live on the sealed system volume and are signature-checked.
+  [U] CoreDevice `devicectl device process launch ... -u 0` and debugger attach
+      to SpringBoard were not re-run here. The `-u 0` launch would restart the
+      helper and test a context change, so it was left unmeasured.
+  Conclusion: no established way to hijack or control SpringBoard or
+  CheckerBoard on this target without a task port, code-signing/entitlement
+  bypass, or kernel write primitive; all three remain unavailable.

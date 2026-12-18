@@ -1,0 +1,48 @@
+T8140 24A446 AiPhone exact Exclaves selector-0x1e probe
+
+Target:
+  device: AiPhone / iPhone17,5
+  kernel: RELEASE_ARM64_T8140
+  build: 24A446
+  process: uid=501(mobile), euid=501(mobile)
+
+Build and launch:
+  airbridge run --scheme SPBYHelper --json --note \
+    "Run the authorized T8140 trap-88 selector-0x1e device probe" --
+    CODE_SIGN_ENTITLEMENTS=/private/var/folders/pk/svbtr4r914q3cry634c3p_v80000gn/T/opencode/SPBYHelper-empty.entitlements
+  result: status=launched, transport=direct
+
+Precondition:
+  ksysfuzz journal:
+    1 valid record; seq=0 ph=6 n=646(_exclaves_ctl_trap)
+    pat=0 decl=0 wrote=0; eight zero arguments
+  ksysfuzz status:
+    running=0, calls=0, oob=0, weak_overrun=0
+
+Exact command:
+  ksysfuzz exclaves 0x01000001
+  trap=88
+  selector=0x1e
+  selector word=0x1e000000
+  request=32 zero bytes
+  count=0x01000001
+
+Device receipt:
+  PRE trap=88 selector=0x1e count=0x1000001 args=0,0x1e000000,0x16ffbea70,0x10097c000,0x10097c000,0x1000001,0,0 request=32x00
+  POST ret=53 errno=0
+
+Interpretation:
+  iPhoneOS mach/kern_return.h defines 53 as KERN_DENIED:
+  "Denied by security policy".
+  The helper remained reachable after the call and still reported uid=501.
+  The journal remained at its baseline record.
+  ksysfuzz hits returned no hit row.
+  No helper termination, device reboot, panic receipt, or userland OOB oracle
+  was observed.
+
+Boundary:
+  This result is a security-policy rejection, consistent with the helper
+  lacking com.apple.private.exclaves.stats-server. It does not establish that
+  the vulnerable allocation/worker path is safe or unreachable to an entitled
+  caller.
+

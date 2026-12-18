@@ -1,0 +1,193 @@
+T8140 24A446 AiPhone CVE-2026-145421 direct-USB device rerun
+
+Run window:
+  2026-12-17 14:40:26-14:42:11 CST
+  transport: direct USB only (iproxy 2224 2224 -u
+  <DEVICE_UDID_16E> + xcrun devicectl device process launch ... -- -startHelper)
+  AirBridge was not used.
+
+Device identity and state:
+  devicectl device info details:
+    Device State: connected
+    Transport Type: wired
+    Device Reality: physical
+    Product Type: iPhone17,5
+    UDID: <DEVICE_UDID_16E>
+    OS Build Update: 24A446
+    OS Version: 27.0.1
+    Device Name: AiPhone
+  devicectl device info lockState:
+    passcodeRequired: false
+    unlockedSinceBoot: true
+  devicectl device info processes:
+    VTDraw.app/VTDraw running (PID observed during/after run)
+  helper launch:
+    xcrun devicectl device process launch --device
+      <DEVICE_UDID_16E> --terminate-existing
+      com.sptm-lab.SPBYHelper2 -- -startHelper
+    result: launch succeeded; SSH over 127.0.0.1:2224 responded
+    banner: [spby] /bin/sh unavailable (posix_spawn EPERM) - built-in interpreter active
+
+Pre-probe context:
+  id:
+    uid=501(mobile) euid=501(mobile) gid=501(mobile)
+    (not root)
+  uname -a:
+    Darwin localhost 27.0.0 Darwin Kernel Version 27.0.0:
+    Thu Aug 13 21:39:16 PDT 2026;
+    root:xnu-13432.2.10~2/RELEASE_ARM64_T8140 iPhone17,5
+  sysctl kern.osversion: 24A446
+  sysctl kern.osproductversion: 27.0.1
+  ent:
+    get-task-allow = 1
+    application-identifier = D74384M94C.com.sptm-lab.SPBYHelper2
+    no com.apple.private.exclaves.indicator_min_on_time entitlement
+    no com.apple.private.exclaves.stats-server entitlement
+  docdir:
+    /var/mobile/Containers/Data/Application/6225B73D-78B9-4F21-B6E6-7F338CDE6BAD/Documents
+  baseline ksysfuzz status:
+    running=0 mode= seq=0
+    current: phase=0 number=0(nosys) pattern=0
+    calls=0 ok=0 err=0 budget_left=0/0
+    errno: EFAULT=0 EINVAL=0 ENOSYS=0 EPERM=0 EBADF=0 EACCES=0 other=0
+    oob=0 weak_overrun=0 userfault=0 slow_calls=0
+    watch: pokes=0 armed_seen=0
+    journal=
+    hits=
+  baseline ksysfuzz journal 5:
+    journal /var/mobile/Containers/Data/Application/6225B73D-78B9-4F21-B6E6-7F338CDE6BAD/Documents/ksysfuzz_journal.bin:
+    1 valid record(s), 5 newest
+      seq=0 ph=6 n=646(_exclaves_ctl_trap) pat=0 decl=0 wrote=0 a=0 0 0 0 0 0 0 0
+  baseline ksysfuzz hits 10:
+    --- ksysfuzz hits (1 records) ---
+    (header only; no hit rows)
+
+Probe 1 - documented API path:
+  command: ksysfuzz indicator
+  implementation:
+    dlsym(RTLD_DEFAULT, "exclaves_indicator_min_on_time")
+    call: api(port=0, flags=0, &camera, &mic, &faceid)
+    three local uint64_t outputs; no user pointer or state-bearing input
+  stdout:
+    exclaves indicator API probe ret=53 errno=0 camera=0x0 mic=0x0 faceid=0x0
+    receipt=/var/mobile/Containers/Data/Application/6225B73D-78B9-4F21-B6E6-7F338CDE6BAD/Documents/exclaves_indicator_api_probe.log
+  on-device durable receipt (pulled):
+    PRE api=exclaves_indicator_min_on_time port=0 flags=0 outputs=local-u64x3 safety=read-only
+    POST ret=53 errno=0 camera=0x0 mic=0x0 faceid=0x0
+  immediate post-checks:
+    status: running=0 calls=0 ok=0 err=0 oob=0 weak_overrun=0 userfault=0;
+            errno fields all 0; journal=; hits=
+    journal 5: unchanged single baseline record seq=0 ph=6 n=646(_exclaves_ctl_trap)
+               pat=0 decl=0 wrote=0 a=0 0 0 0 0 0 0 0
+    hits 10: unchanged header-only output, no hit rows
+    id: uid=501(mobile) euid=501(mobile) gid=501(mobile)
+    uname -a: unchanged T8140 / 27.0.0 / root:xnu-13432.2.10~2
+
+Probe 2 - raw selector-0x21 comparison:
+  command: ksysfuzz indicator-raw
+  implementation:
+    mach trap 88 with args[8] = {0, 0x21000000, 0, 0, 0, 0, 0, 0}
+    zero payload; non-state-bearing; comparison only (not the documented wrapper ABI)
+  stdout:
+    exclaves indicator probe trap=88 selector=0x21 zero_args ret=53 errno=0
+    receipt=/var/mobile/Containers/Data/Application/6225B73D-78B9-4F21-B6E6-7F338CDE6BAD/Documents/exclaves_indicator_raw_probe.log
+  on-device durable receipt (pulled):
+    PRE trap=88 selector=0x21 args=0,0x21000000,0,0,0,0,0,0 payload=zero
+        safety=non-state-bearing
+    POST ret=53 errno=0
+  immediate post-checks:
+    status: running=0 calls=0 ok=0 err=0 oob=0 weak_overrun=0 userfault=0;
+            errno fields all 0; journal=; hits=
+    journal 5: unchanged single baseline record seq=0 ph=6 n=646(_exclaves_ctl_trap)
+               pat=0 decl=0 wrote=0 a=0 0 0 0 0 0 0 0
+    hits 10: unchanged header-only output, no hit rows
+    id: uid=501(mobile) euid=501(mobile) gid=501(mobile)
+    uname -a: unchanged T8140 / 27.0.0 / root:xnu-13432.2.10~2
+
+Pulled on-device receipt files:
+  results/exclaves_rerun_24A446_2026-12-17/exclaves_indicator_api_probe.log
+    bytes: 141
+    sha256: 8e18cb9dc8d0ab472b433a45a0d9e7949c0a352b0330b29fabdd37c075f852a6
+  results/exclaves_rerun_24A446_2026-12-17/exclaves_indicator_raw_probe.log
+    bytes: 114
+    sha256: d623eaa04a3fd65b5afb89c74ecec5525e1da71ccc8e63baa974b60fb4817f03
+  pulled contents match the stdout lines above exactly.
+
+Host-side command transcripts:
+  results/exclaves_rerun_24A446_2026-12-17/device_pre_and_baseline.log
+    bytes: 2082
+    sha256: 6c06cc50618439cc3c77594f0561b9c105136fc2bc75ef3c2c4993a274692ce3
+  results/exclaves_rerun_24A446_2026-12-17/device_probes_and_post.log
+    bytes: 3536
+    sha256: 93f68cbbdae9fef030566d80aea9cb6fbcffa75000e49e58d9b2b36733df2769
+
+Contribution to CVE-2026-145421:
+  [O] Target-build reachability/denial:
+      On authorized AiPhone iPhone17,5/T8140 build 24A446, both the documented
+      exclaves_indicator_min_on_time() API call and the direct trap-88
+      selector-0x21 zero-payload call returned ret=53 errno=0 (iPhoneOS
+      KERN_DENIED, "Denied by security policy").
+  [O] Output and non-mutation evidence:
+      All three API outputs stayed zero. Pre/post ksysfuzz status stayed at
+      calls=0 ok=0 err=0 oob=0 weak_overrun=0 userfault=0; journal stayed at
+      the single baseline record seq=0 ph=6 n=646(_exclaves_ctl_trap); hits
+      stayed header-only. Helper stayed reachable at uid=501 and uname/build
+      were unchanged (no reboot, panic, termination, or OOB oracle observed).
+  [O] Caller-chain tie to selector 0x21 (24B156 build evidence):
+      - 24B156 SensorAccess (extracted from 24B156 iPhone14,6 dyld shared
+        cache): -[SensorAccessIndicator getRemainingTimeThrowsAndReturnError:]
+        at 0x2aa3b82e0; implementation block at 0x2aa3b82f8 calls
+        0x2b002eca0 and branches on zero before, at 0x2aa3b83d8, calling
+        shared-cache stub 0x2b00b8480 (_exclaves_indicator_min_on_time) with
+        w0=0, x1=0, x2/x3/x4 = local output pointers, matching the documented
+        probe ABI.
+        24A446 vs 24B156 SensorAccess binaries differ (sha256
+        7c0272822b86ea933b239a1cfcd22f8958028fcfa5a4aece6c63e048bc2b1582 vs
+        c79e24d7bc946f1b50b4acf92a5208f12f9ce9783aaa4fbc2851d42389c51e8a);
+        both import _exclaves_indicator_min_on_time and _exclaves_device_state.
+      - 24B156 rootfs CheckerBoard binary contains
+        CBSensorAccessMinimumOnTimeProvider. At 0x100016cd8 it loads the bound
+        _OBJC_CLASS_$_SensorAccessIndicator from GOT 0x1000b2130, and at
+        0x100016c98 it calls selector getRemainingTimeThrowsAndReturnError: at
+        0x100016d08 through __objc_stubs 0x100073140 -> _objc_msgSend
+        (__auth_got 0x1000b1500) -> selref 0x1000be4e0 ->
+        cstring 0x10008cdb4; its diagnostic string at file offset 0x97adf
+        names missing com.apple.private.exclaves.indicator_min_on_time.
+        CheckerBoard rootfs entitlement plist contains
+        com.apple.private.exclaves.indicator_min_on_time = true.
+      - 24B156 rootfs SpringBoard entitlement plist contains the same
+        indicator_min_on_time = true (plus conclave-host = true). The 24B156
+        SpringBoard glyph cache has SBSensorAccessMinimumOnTimeProvider
+        methods at 0x226b37c00 and 0x226b42890.
+      - Caveat: SensorAccess/SpringBoard implementation code was extracted
+        from 24B156 iPhone14,6 shared caches, not a T8140-specific cache;
+        entitlement holders were checked in the 24B156 (27.2.1) rootfs image.
+        This ties the caller chain at build level.
+  [U] Limits:
+      The runtime caller was uid-501 without any Exclaves entitlement. The
+      KERN_DENIED results establish permission denial and non-mutation for this
+      unentitled context, not privileged state-bearing operation reachability
+      (selector 0x21 has no A/B handler), entitlement ownership on the target,
+      or arbitrary kernel R/W. No state-changing arguments were sent. The separate CVE-2026-145396
+      oversized-count stats path was not rerun.
+
+2026-12-17 static correction (selector semantics):
+  [O] Shared-cache `_exclaves_indicator_min_on_time` wrappers in A
+      (0x237e59abc) and B (0x23c46babc) set w1=0x12000000 (selector 0x12)
+      and w4=0x20, not selector 0x21. Selector 0x12 is already gated by
+      indicator_min_on_time in A/B.
+  [O] A 24A446 and B 24B156 `_exclaves_ctl_trap` jump tables have 32 entries
+      (selectors 0x01..0x20). Selector 0x21 is outside the bound and returns
+      KERN_INVALID_ARGUMENT (4) after the generic permission gate; no
+      state-bearing handler exists there. C 24C5058a adds a 33rd entry for
+      selector 0x21 -> handler 0xfffffff00ac42744 (input length 0x18),
+      guarded by indicator_min_on_time.
+  [I] The raw 0x21 KERN_DENIED on 24A446 is a pre-dispatch gate failure, not
+      reachability of an implemented handler. The selector-0x21 diff does
+      not show an unguarded path on target 24A446; CVE attribution remains
+      inferred.
+
+Static checks after rerun:
+  ~/pwnenv/bin/python lab/kc/exclaves_stats_regression.py -> PASS (host-only)
+  git diff --check -> clean
+

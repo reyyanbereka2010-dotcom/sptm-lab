@@ -1,0 +1,11 @@
+== decrypted IPA
+-rw-r--r--  1 researcher  staff  113060865 Dec 15 22:53 results/ipa_decrypt_24A446_2026-12-15/MiniMotorwaysIntro_27.0.1_decrypted.ipa
+2264961865062f21c627cd82a1b9e82c89b2ebd90c197260da4491ae46f6bec3  results/ipa_decrypt_24A446_2026-12-15/MiniMotorwaysIntro_27.0.1_decrypted.ipa
+== encrypted source payload
+afba7ef8311540b76787d2bb3c41bca62dc3a8edef0ac13e1e62fc548303abca  /tmp/mmi_full/Payload/MiniMotorwaysIntro.app/MiniMotorwaysIntro
+23283692b51cbbb2ac12844b9f1d03d0eb2ce5931ce5e81b92c2aa6462e3317d  /tmp/mmi_full/Payload/MiniMotorwaysIntro.app/Frameworks/UnityFramework.framework/UnityFramework
+== decrypted binaries
+8be68370e9d06b7f5cd6b0626075b19cfba905c6dfe3b9ad73a5b7736817f559  /tmp/mmi_decrypted/Payload/MiniMotorwaysIntro.app/MiniMotorwaysIntro
+90d0d3842170f5f0465c3720bc64149888a020df204a9df3767e540ac98a2125  /tmp/mmi_decrypted/Payload/MiniMotorwaysIntro.app/Frameworks/UnityFramework.framework/UnityFramework
+== cryptids
+results/ipa_decrypt_24A446_2026-12-15/MiniMotorwaysIntro_27.0.1_decrypted.ipa: is not an object file

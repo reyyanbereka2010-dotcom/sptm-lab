@@ -1,0 +1,53 @@
+# kcimage: lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5: iPhone17,5 (t8140) n_kexts=300 marker=com.apple.driver.AppleT8140
+# kcimage: lab/kc/24C5037i/24C5058a__iPhone17,5/kernelcache.release.iPhone17,5: iPhone17,5 (t8140) n_kexts=301 marker=com.apple.driver.AppleT8140
+A lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5
+  com.apple.kext.CoreTrust: 139 functions, 126 unique mnemonic-sequence hashes
+B lab/kc/24C5037i/24C5058a__iPhone17,5/kernelcache.release.iPhone17,5
+  com.apple.kext.CoreTrust: 139 functions, 126 unique mnemonic-sequence hashes
+  shared=124  only-A=2  only-B=2
+  differing __text words: 4337
+    relocation-likely: 3207
+    residual (non-relocation): 3340
+      [IMM] 0xfffffff009b6cd4c: A cmp x25, #0x400  |  B cmp x25, #0x7fd
+      [MNEMONIC] 0xfffffff009b6f8bc: A adds x8, x8, #1  |  B cmp x8, #0xf
+      [MNEMONIC] 0xfffffff009b6f8c0: A b.hs #0xfffffff009b6f904  |  B mov x9, #0xf
+      [MNEMONIC] 0xfffffff009b6f8c4: A str x8, [x19]  |  B csel x8, x8, x9, lo
+      [MNEMONIC] 0xfffffff009b6f8c8: A mov w0, #1  |  B add x8, x8, #1
+      [MNEMONIC] 0xfffffff009b6f8cc: A b #0xfffffff009b6f8d4  |  B str x8, [x19]
+      [IMM] 0xfffffff009b6f8d0: A mov w0, #0  |  B mov w0, #1
+      [MNEMONIC] 0xfffffff009b6f8d4: A ldr x8, [sp, #0x18]  |  B b #0xfffffff009bf11fc
+      [MNEMONIC] 0xfffffff009b6f8d8: A adrp x9, #0xfffffff0081fb000  |  B mov w0, #0
+      [MNEMONIC] 0xfffffff009b6f8e0: A ldr x9, [x9]  |  B adrp x9, #0xfffffff008223000
+      [MNEMONIC] 0xfffffff009b6f8e4: A cmp x9, x8  |  B ldr x9, [x9, #0xb0]
+      [MNEMONIC] 0xfffffff009b6f8e8: A b.ne #0xfffffff009b6f900  |  B ldr x9, [x9]
+      [MNEMONIC] 0xfffffff009b6f8ec: A ldp x29, x30, [sp, #0x40]  |  B cmp x9, x8
+      [MNEMONIC] 0xfffffff009b6f8f0: A ldp x20, x19, [sp, #0x30]  |  B b.ne #0xfffffff009bf1228
+      [MNEMONIC] 0xfffffff009b6f8f8: A add sp, sp, #0x50  |  B ldp x20, x19, [sp, #0x30]
+      [MNEMONIC] 0xfffffff009b6f8fc: A retab   |  B ldp x22, x21, [sp, #0x20]
+      [MNEMONIC] 0xfffffff009b6f900: A bl #0xfffffff009b73294  |  B add sp, sp, #0x50
+      [MNEMONIC] 0xfffffff009b6f904: A brk #0x5500  |  B retab 
+      [MNEMONIC] 0xfffffff009b6f908: A bti c  |  B bl #0xfffffff009bf4bc4
+      [MNEMONIC] 0xfffffff009b6f90c: A pacibsp   |  B bti c
+      [MNEMONIC] 0xfffffff009b6f910: A sub sp, sp, #0x60  |  B pacibsp 
+      [MNEMONIC] 0xfffffff009b6f914: A stp x22, x21, [sp, #0x30]  |  B sub sp, sp, #0x60
+      [MNEMONIC] 0xfffffff009b6f920: A add x29, sp, #0x50  |  B stp x29, x30, [sp, #0x50]
+      [MNEMONIC] 0xfffffff009b6f924: A mov x20, x2  |  B add x29, sp, #0x50
+      [IMM] 0xfffffff009b6f928: A mov x21, x1  |  B mov x20, x2
+      [IMM] 0xfffffff009b6f92c: A mov x19, x0  |  B mov x21, x1
+      [MNEMONIC] 0xfffffff009b6f930: A adrp x8, #0xfffffff0081fb000  |  B mov x19, x0
+      [MNEMONIC] 0xfffffff009b6f934: A ldr x8, [x8, #0xa8]  |  B adrp x8, #0xfffffff008223000
+      [MNEMONIC] 0xfffffff009b6f93c: A str x8, [sp, #0x28]  |  B ldr x8, [x8]
+      [MNEMONIC] 0xfffffff009b6f940: A mov x8, #-0x5555555555555556  |  B str x8, [sp, #0x28]
+      [MNEMONIC] 0xfffffff009b6f944: A stp x8, x8, [sp, #0x18]  |  B mov x8, #-0x5555555555555556
+      [MNEMONIC] 0xfffffff009b6f948: A add x2, sp, #0x20  |  B stp x8, x8, [sp, #0x18]
+      [MNEMONIC] 0xfffffff009b6f94c: A mov x1, #0x10  |  B add x2, sp, #0x20
+      [MNEMONIC] 0xfffffff009b6f950: A movk x1, #0x2000, lsl #48  |  B mov x1, #0x10
+      [MNEMONIC] 0xfffffff009b6f954: A bl #0xfffffff009b732d4  |  B movk x1, #0x2000, lsl #48
+      [MNEMONIC] 0xfffffff009b6f958: A tbz w0, #0, #0xfffffff009b6f97c  |  B bl #0xfffffff009bf4c04
+      [MNEMONIC] 0xfffffff009b6f95c: A ldr x9, [sp, #0x20]  |  B tbz w0, #0, #0xfffffff009bf12a0
+      [MNEMONIC] 0xfffffff009b6f964: A cmn x8, x9  |  B ldr x8, [x19]
+      [MNEMONIC] 0xfffffff009b6f968: A b.hs #0xfffffff009b6fa28  |  B cmn x8, x9
+      [MNEMONIC] 0xfffffff009b6f96c: A add x10, x8, x9  |  B b.hs #0xfffffff009bf134c
+
+  VERDICT: CHANGED
+  NOTE: an MNEMONIC residual or a function-set delta means real code change; an IMM-only residual means identical control flow with a changed immediate constant (a bound / id / seed, never a relocation).

@@ -5,7 +5,9 @@
          (posix_spawn EPERM), and the 16e CoreDevice capability list.
 [OUTPUT]: records which gates stand between uid 501 and a task port for
           SpringBoard on 24A446, which of those gates are measured, and the
-          exact experiments that would settle the unmeasured ones.
+          exact experiments that would settle the unmeasured ones; includes the
+          2026-12-17 AiPhone recheck of task_for_pid(15825) and the target
+          SpringBoard entitlement/Mach-service probe.
 [POS]: planning and negative-evidence note for the injection question. It
        does not claim a primitive and does not replace the root-path ledger.
 -->
@@ -216,3 +218,69 @@ What remains, in order of cost:
 
 No offset, UUID, entitlement grant or runtime result is claimed here beyond
 what the cited files and the 2026-12-09 journal record.
+
+## 7. Addendum — 2026-12-17 recheck on the target AiPhone (unlocked)
+
+`[O]` A bounded read-only probe was rerun on the authorized iPhone17,5 /
+`24A446` device over direct USB (`iproxy` 2224 + SSH; SpringBoard pid `15825`,
+helper `VTDraw` pid `15934`, uid `501`). `tryroot 15825` returned
+`task_for_pid(15825) kr=0x5 port=0x0` (also `kr=0x5` for pids 0, 1 and the
+helper), `setuid/seteuid/setreuid` failed with `rc=-1 errno=1`,
+`/var/root` paths returned `errno=1`/`2`, and `host_get_special_port` returned
+`kr=0x10000003 port=0x0`. `devicectl device info apps --include-default-apps`
+listed SpringBoard (`com.apple.springboard`) but no `com.apple.CheckerBoard`
+row.
+
+`[I]` Even where CheckerBoard carries
+`com.apple.private.exclaves.indicator_min_on_time` (observed in the 24B156
+rootfs), launching it as itself is not control of its address space or a way
+to supply trap arguments; its entitlements do not transfer to the helper.
+No route to SpringBoard/CheckerBoard control was found without a task port,
+signing/entitlement bypass, or kernel write. `devicectl ... -u 0` and a
+debugger attach to SpringBoard remain unmeasured (the former would restart the
+helper). Receipt: `results/springboard_control_gate_recheck_24A446_2026-12-17.txt`.
+
+## 8. Addendum — 2026-12-17 target SpringBoard lookup and entitlement pull
+
+`[O]` Looking specifically for SpringBoard on the target found the live
+process (pid `15825`) and readable system-volume files, so its actual embedded
+entitlements were pulled read-only over the direct-USB helper rather than
+inferred from another build. The target `SpringBoard` executable
+(`139,712` bytes, sha256 `85dfb1b3...d7ffaee`, CDHash `73c64934...f0669885`)
+carries `com.apple.private.exclaves.indicator_min_on_time = true` and
+`com.apple.private.exclaves.conclave-host = true`, with
+`application-identifier = com.apple.springboard`; it lacks
+`com.apple.private.exclaves.kernel-domain` and `get-task-allow`. Its Info.plist
+reports `CFBundleIdentifier = com.apple.springboard`, SDK `27.0` / `24A443`,
+and URL scheme `account`.
+
+`[O]` A read-only `svclookup` over every MachService declared in
+`com.apple.SpringBoard.plist` resolved 12 of 39 names from the uid-501 helper's
+sandbox (`PurpleSystemAppPort`, `com.apple.SBUserNotification`,
+`com.apple.UIKit.statusbarserver`, `com.apple.frontboard.systemappservices`,
+`com.apple.hangtracermonitor`,
+`com.apple.notificationcenter.widgetcontrollerconnection`,
+`com.apple.pegasus`, `com.apple.springboard.backgroundappservices`,
+`com.apple.springboard.blockableservices`, `com.apple.springboard.services`,
+`com.apple.usernotifications.remotenotificationservice`,
+`com.apple.usernotifications.usernotificationservice`). Launchd resolution only
+shows a reachable normal XPC name, not message acceptance, entitlement
+satisfaction, or code execution; no XPC message was sent.
+
+`[I]` On 24A446 the selector-0x20 guard checks cached bit `0x1b` and
+`com.apple.private.exclaves.indicator_min_on_time`, while selector `0x21` falls
+into the generic type-4 check at `0xabaa39c` requiring cached bit `0x19` or
+`com.apple.private.exclaves.kernel-domain` when config bit 2 is set. A/B
+dispatch tables accept only selectors `0x01..0x20`; selector `0x21` returns
+`KERN_INVALID_ARGUMENT (4)` after that gate without dispatching a handler. The
+27.3 `24C5058a` build adds a 33rd selector-`0x21` entry with a handler at
+`0xac42744` (input length `0x18`) and routes it through the
+`indicator_min_on_time` check. The shared-cache
+`_exclaves_indicator_min_on_time` wrapper in A/B uses selector `0x12`, already
+gated by that entitlement. Target SpringBoard therefore has the intended
+indicator entitlement but lacks `kernel-domain`; selector-`0x21` is not an
+implemented handler on A/B, and its own runtime selector-`0x12` result is not
+observable from uid 501. Either way, the entitlement stays inside Apple's code
+signature, the helper still has no task port (`task_for_pid(15825) kr=0x5`),
+and no argument-injection path exists.
+Receipt: `results/springboard_target_24A446_probe_2026-12-17.txt`.

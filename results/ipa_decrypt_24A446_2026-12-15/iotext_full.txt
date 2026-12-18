@@ -1,0 +1,2023 @@
+# kcimage: /path/to/sptm-lab/lab/kc/27.0.1/24A446__iPhone17,5/kernelcache.release.iPhone17,5: iPhone17,5 (t8140) n_kexts=300 marker=com.apple.driver.AppleT8140
+
+===== va 0xfffffff00a3831a0 in function 0xfffffff00a3831a0 (next 0xfffffff00a3831ec) =====
+0xfffffff00a3831a0  bti       c
+0xfffffff00a3831a4  pacibsp   
+0xfffffff00a3831a8  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a3831ac  mov       x29, sp
+0xfffffff00a3831b0  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3831b4  add       x1, x1, #0x798   ; "IOTextCrypter"
+0xfffffff00a3831b8  adrp      x2, #0xfffffff008329000
+0xfffffff00a3831bc  ldr       x2, [x2, #0x6a0]   ; 0xfffffff0083296a0
+0xfffffff00a3831c0  mov       w3, #0x88
+0xfffffff00a3831c4  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a3831c8  adrp      x16, #0xfffffff008328000
+0xfffffff00a3831cc  add       x16, x16, #0xbf8   ; 0xfffffff008328bf8
+0xfffffff00a3831d0  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a3831d4  mov       x17, x0
+0xfffffff00a3831d8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3831dc  pacda     x16, x17
+0xfffffff00a3831e0  str       x16, [x0]
+0xfffffff00a3831e4  ldp       x29, x30, [sp], #0x10
+0xfffffff00a3831e8  retab     
+
+===== va 0xfffffff00a3831ec in function 0xfffffff00a3831ec (next 0xfffffff00a3831f4) =====
+0xfffffff00a3831ec  bti       c
+0xfffffff00a3831f0  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3831f4 in function 0xfffffff00a3831f4 (next 0xfffffff00a38322c) =====
+0xfffffff00a3831f4  bti       c
+0xfffffff00a3831f8  pacibsp   
+0xfffffff00a3831fc  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383200  mov       x29, sp
+0xfffffff00a383204  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383208  adrp      x16, #0xfffffff008328000
+0xfffffff00a38320c  add       x16, x16, #0x688   ; 0xfffffff008328688
+0xfffffff00a383210  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383214  mov       x17, x0
+0xfffffff00a383218  movk      x17, #0xcda1, lsl #48
+0xfffffff00a38321c  pacda     x16, x17
+0xfffffff00a383220  str       x16, [x0]
+0xfffffff00a383224  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383228  retab     
+
+===== va 0xfffffff00a38322c in function 0xfffffff00a38322c (next 0xfffffff00a383234) =====
+0xfffffff00a38322c  bti       c
+0xfffffff00a383230  b         #0xfffffff00a384bb0   ; fn+0x140
+
+===== va 0xfffffff00a383234 in function 0xfffffff00a383234 (next 0xfffffff00a383244) =====
+0xfffffff00a383234  bti       c
+0xfffffff00a383238  adrp      x0, #0xfffffff00b985000
+0xfffffff00a38323c  add       x0, x0, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a383240  ret       
+
+===== va 0xfffffff00a383244 in function 0xfffffff00a383244 (next 0xfffffff00a383290) =====
+0xfffffff00a383244  bti       c
+0xfffffff00a383248  pacibsp   
+0xfffffff00a38324c  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383250  mov       x29, sp
+0xfffffff00a383254  adrp      x1, #0xfffffff007a16000
+0xfffffff00a383258  add       x1, x1, #0x798   ; "IOTextCrypter"
+0xfffffff00a38325c  adrp      x2, #0xfffffff008329000
+0xfffffff00a383260  ldr       x2, [x2, #0x6a0]   ; 0xfffffff0083296a0
+0xfffffff00a383264  mov       w3, #0x88
+0xfffffff00a383268  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a38326c  adrp      x16, #0xfffffff008328000
+0xfffffff00a383270  add       x16, x16, #0xbf8   ; 0xfffffff008328bf8
+0xfffffff00a383274  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383278  mov       x17, x0
+0xfffffff00a38327c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383280  pacda     x16, x17
+0xfffffff00a383284  str       x16, [x0]
+0xfffffff00a383288  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38328c  retab     
+
+===== va 0xfffffff00a383290 in function 0xfffffff00a383290 (next 0xfffffff00a38329c) =====
+0xfffffff00a383290  bti       c
+0xfffffff00a383294  mov       x0, #0
+0xfffffff00a383298  ret       
+
+===== va 0xfffffff00a38329c in function 0xfffffff00a38329c (next 0xfffffff00a3832b0) =====
+0xfffffff00a38329c  bti       c
+0xfffffff00a3832a0  mov       x1, x0
+0xfffffff00a3832a4  adrp      x0, #0xfffffff008329000
+0xfffffff00a3832a8  add       x0, x0, #0x4e0   ; 0xfffffff0083294e0
+0xfffffff00a3832ac  b         #0xfffffff00a384ae0   ; fn+0x70
+
+===== va 0xfffffff00a3832b0 in function 0xfffffff00a3832b0 (next 0xfffffff00a3832c8) =====
+0xfffffff00a3832b0  bti       c
+0xfffffff00a3832b4  mov       x2, x1
+0xfffffff00a3832b8  mov       x1, x0
+0xfffffff00a3832bc  adrp      x0, #0xfffffff008329000
+0xfffffff00a3832c0  add       x0, x0, #0x4e0   ; 0xfffffff0083294e0
+0xfffffff00a3832c4  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a3832c8 in function 0xfffffff00a3832c8 (next 0xfffffff00a383328) =====
+0xfffffff00a3832c8  bti       c
+0xfffffff00a3832cc  pacibsp   
+0xfffffff00a3832d0  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3832d4  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3832d8  add       x29, sp, #0x10
+0xfffffff00a3832dc  adrp      x8, #0xfffffff008329000
+0xfffffff00a3832e0  ldr       x8, [x8, #0x6b0]   ; 0xfffffff0083296b0
+0xfffffff00a3832e4  add       x9, x8, #0x2c0   ; 0xfffffff0083292c0
+0xfffffff00a3832e8  ldr       x8, [x8, #0x2c0]   ; 0xfffffff0083292c0
+0xfffffff00a3832ec  mov       x17, x9
+0xfffffff00a3832f0  movk      x17, #0x3c68, lsl #48
+0xfffffff00a3832f4  blraa     x8, x17
+0xfffffff00a3832f8  mov       x19, x0
+0xfffffff00a3832fc  cbz       w0, #0xfffffff00a383318
+0xfffffff00a383300  adrp      x16, #0xfffffff00a383000
+0xfffffff00a383304  add       x16, x16, #0x328   ; 0xfffffff00a383328
+0xfffffff00a383308  mov       x17, #0xbcad
+0xfffffff00a38330c  pacia     x16, x17
+0xfffffff00a383310  mov       x0, x16
+0xfffffff00a383314  bl        #0xfffffff00a384bf0   ; fn+0x180
+0xfffffff00a383318  mov       x0, x19
+0xfffffff00a38331c  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383320  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383324  retab     
+
+===== va 0xfffffff00a383328 in function 0xfffffff00a383328 (next 0xfffffff00a3833f4) =====
+0xfffffff00a383328  bti       c
+0xfffffff00a38332c  pacibsp   
+0xfffffff00a383330  sub       sp, sp, #0x40
+0xfffffff00a383334  stp       x22, x21, [sp, #0x10]
+0xfffffff00a383338  stp       x20, x19, [sp, #0x20]
+0xfffffff00a38333c  stp       x29, x30, [sp, #0x30]
+0xfffffff00a383340  add       x29, sp, #0x30
+0xfffffff00a383344  mov       x20, x2
+0xfffffff00a383348  mov       x19, x0
+0xfffffff00a38334c  mov       w21, #0x2bd
+0xfffffff00a383350  movk      w21, #0xe000, lsl #16
+0xfffffff00a383354  strb      wzr, [sp, #0xf]
+0xfffffff00a383358  mov       x0, x1
+0xfffffff00a38335c  bl        #0xfffffff00a3833f4   ; fn
+0xfffffff00a383360  cbz       x0, #0xfffffff00a3833c8
+0xfffffff00a383364  ldr       x16, [x0]
+0xfffffff00a383368  mov       x17, x0
+0xfffffff00a38336c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383370  autda     x16, x17
+0xfffffff00a383374  mov       x17, #0x540
+0xfffffff00a383378  add       x16, x16, x17
+0xfffffff00a38337c  ldr       x8, [x16]
+0xfffffff00a383380  add       x2, sp, #0xf
+0xfffffff00a383384  mov       x1, x20
+0xfffffff00a383388  movk      x16, #0xd4f2, lsl #48
+0xfffffff00a38338c  blraa     x8, x16
+0xfffffff00a383390  cbz       x0, #0xfffffff00a3833d0
+0xfffffff00a383394  mov       x8, x0
+0xfffffff00a383398  mov       w0, #0
+0xfffffff00a38339c  adrp      x16, #0xfffffff00a383000
+0xfffffff00a3833a0  add       x16, x16, #0x5c8   ; 0xfffffff00a3835c8
+0xfffffff00a3833a4  mov       x17, #0xe2e
+0xfffffff00a3833a8  pacia     x16, x17
+0xfffffff00a3833ac  str       x16, [x19]
+0xfffffff00a3833b0  adrp      x16, #0xfffffff00a383000
+0xfffffff00a3833b4  add       x16, x16, #0x63c   ; 0xfffffff00a38363c
+0xfffffff00a3833b8  mov       x17, #0x2abe
+0xfffffff00a3833bc  pacia     x16, x17
+0xfffffff00a3833c0  stp       x16, x8, [x19, #8]
+0xfffffff00a3833c4  b         #0xfffffff00a3833e0   ; fn+0xb8
+0xfffffff00a3833c8  add       w0, w21, #0x33
+0xfffffff00a3833cc  b         #0xfffffff00a3833e0   ; fn+0xb8
+0xfffffff00a3833d0  ldrb      w8, [sp, #0xf]
+0xfffffff00a3833d4  add       w9, w21, #4
+0xfffffff00a3833d8  tst       w8, #1
+0xfffffff00a3833dc  csel      w0, w9, w21, ne
+0xfffffff00a3833e0  ldp       x29, x30, [sp, #0x30]
+0xfffffff00a3833e4  ldp       x20, x19, [sp, #0x20]
+0xfffffff00a3833e8  ldp       x22, x21, [sp, #0x10]
+0xfffffff00a3833ec  add       sp, sp, #0x40
+0xfffffff00a3833f0  retab     
+
+===== va 0xfffffff00a3833f4 in function 0xfffffff00a3833f4 (next 0xfffffff00a383464) =====
+0xfffffff00a3833f4  bti       c
+0xfffffff00a3833f8  mov       x1, x0
+0xfffffff00a3833fc  adrp      x8, #0xfffffff00b985000
+0xfffffff00a383400  ldr       x0, [x8, #0xa28]   ; 0xfffffff00b985a28
+0xfffffff00a383404  cbz       x0, #0xfffffff00a38345c
+0xfffffff00a383408  pacibsp   
+0xfffffff00a38340c  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383410  mov       x29, sp
+0xfffffff00a383414  ldr       x16, [x0]
+0xfffffff00a383418  mov       x17, x0
+0xfffffff00a38341c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383420  autda     x16, x17
+0xfffffff00a383424  mov       x17, #0x138
+0xfffffff00a383428  add       x16, x16, x17
+0xfffffff00a38342c  ldr       x8, [x16]
+0xfffffff00a383430  movk      x16, #0x2e3b, lsl #48
+0xfffffff00a383434  blraa     x8, x16
+0xfffffff00a383438  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38343c  autibsp   
+0xfffffff00a383440  cbz       x0, #0xfffffff00a38345c
+0xfffffff00a383444  adrp      x1, #0xfffffff00b985000
+0xfffffff00a383448  add       x1, x1, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a38344c  eor       x16, x30, x30, lsl #1
+0xfffffff00a383450  tbz       x16, #0x3e, #0xfffffff00a383458
+0xfffffff00a383454  brk       #0xc471
+0xfffffff00a383458  b         #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a38345c  mov       x0, #0
+0xfffffff00a383460  ret       
+
+===== va 0xfffffff00a383464 in function 0xfffffff00a383464 (next 0xfffffff00a383494) =====
+0xfffffff00a383464  bti       c
+0xfffffff00a383468  adrp      x16, #0xfffffff00a383000
+0xfffffff00a38346c  add       x16, x16, #0x5c8   ; 0xfffffff00a3835c8
+0xfffffff00a383470  mov       x17, #0xe2e
+0xfffffff00a383474  pacia     x16, x17
+0xfffffff00a383478  str       x16, [x2]
+0xfffffff00a38347c  adrp      x16, #0xfffffff00a383000
+0xfffffff00a383480  add       x16, x16, #0x63c   ; 0xfffffff00a38363c
+0xfffffff00a383484  mov       x17, #0x2abe
+0xfffffff00a383488  pacia     x16, x17
+0xfffffff00a38348c  stp       x16, x1, [x2, #8]
+0xfffffff00a383490  ret       
+
+===== va 0xfffffff00a383494 in function 0xfffffff00a383494 (next 0xfffffff00a383520) =====
+0xfffffff00a383494  bti       c
+0xfffffff00a383498  pacibsp   
+0xfffffff00a38349c  stp       x22, x21, [sp, #-0x30]!
+0xfffffff00a3834a0  stp       x20, x19, [sp, #0x10]
+0xfffffff00a3834a4  stp       x29, x30, [sp, #0x20]
+0xfffffff00a3834a8  add       x29, sp, #0x20
+0xfffffff00a3834ac  mov       x21, x1
+0xfffffff00a3834b0  mov       x20, x0
+0xfffffff00a3834b4  mov       w19, #0x2bd
+0xfffffff00a3834b8  movk      w19, #0xe000, lsl #16
+0xfffffff00a3834bc  adrp      x22, #0xfffffff00b985000
+0xfffffff00a3834c0  ldr       x0, [x22, #0xa28]   ; 0xfffffff00b985a28
+0xfffffff00a3834c4  cbnz      x0, #0xfffffff00a3834d8
+0xfffffff00a3834c8  mov       w0, #1
+0xfffffff00a3834cc  bl        #0xfffffff00a384b10   ; fn+0xa0
+0xfffffff00a3834d0  str       x0, [x22, #0xa28]
+0xfffffff00a3834d4  cbz       x0, #0xfffffff00a38350c
+0xfffffff00a3834d8  ldr       x16, [x0]
+0xfffffff00a3834dc  mov       x17, x0
+0xfffffff00a3834e0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3834e4  autda     x16, x17
+0xfffffff00a3834e8  mov       x17, #0x100
+0xfffffff00a3834ec  add       x16, x16, x17
+0xfffffff00a3834f0  ldr       x8, [x16]
+0xfffffff00a3834f4  mov       x1, x21
+0xfffffff00a3834f8  mov       x2, x20
+0xfffffff00a3834fc  movk      x16, #0xc323, lsl #48
+0xfffffff00a383500  blraa     x8, x16
+0xfffffff00a383504  cmp       w0, #0
+0xfffffff00a383508  csel      w19, wzr, w19, ne
+0xfffffff00a38350c  mov       x0, x19
+0xfffffff00a383510  ldp       x29, x30, [sp, #0x20]
+0xfffffff00a383514  ldp       x20, x19, [sp, #0x10]
+0xfffffff00a383518  ldp       x22, x21, [sp], #0x30
+0xfffffff00a38351c  retab     
+
+===== va 0xfffffff00a383520 in function 0xfffffff00a383520 (next 0xfffffff00a383528) =====
+0xfffffff00a383520  bti       c
+0xfffffff00a383524  b         #0xfffffff00a383528   ; fn
+
+===== va 0xfffffff00a383528 in function 0xfffffff00a383528 (next 0xfffffff00a3835c8) =====
+0xfffffff00a383528  bti       c
+0xfffffff00a38352c  pacibsp   
+0xfffffff00a383530  stp       x22, x21, [sp, #-0x30]!
+0xfffffff00a383534  stp       x20, x19, [sp, #0x10]
+0xfffffff00a383538  stp       x29, x30, [sp, #0x20]
+0xfffffff00a38353c  add       x29, sp, #0x20
+0xfffffff00a383540  mov       x19, x1
+0xfffffff00a383544  mov       x20, x0
+0xfffffff00a383548  adrp      x0, #0xfffffff008329000
+0xfffffff00a38354c  add       x0, x0, #0x520   ; 0xfffffff008329520
+0xfffffff00a383550  mov       w1, #0x20
+0xfffffff00a383554  bl        #0xfffffff00a384ae0   ; fn+0x70
+0xfffffff00a383558  mov       x21, x0
+0xfffffff00a38355c  adrp      x22, #0xfffffff00b985000
+0xfffffff00a383560  add       x22, x22, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a383564  mov       x1, x22
+0xfffffff00a383568  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a38356c  adrp      x16, #0xfffffff008328000
+0xfffffff00a383570  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a383574  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383578  mov       x17, x0
+0xfffffff00a38357c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383580  pacda     x16, x17
+0xfffffff00a383584  str       x16, [x0]
+0xfffffff00a383588  mov       x0, x22
+0xfffffff00a38358c  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383590  stp       x20, x19, [x21, #0x10]
+0xfffffff00a383594  ldr       x16, [x20]
+0xfffffff00a383598  mov       x17, x20
+0xfffffff00a38359c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3835a0  autda     x16, x17
+0xfffffff00a3835a4  ldr       x8, [x16, #0x20]!
+0xfffffff00a3835a8  mov       x0, x20
+0xfffffff00a3835ac  movk      x16, #0x2e4a, lsl #48
+0xfffffff00a3835b0  blraa     x8, x16
+0xfffffff00a3835b4  mov       x0, x21
+0xfffffff00a3835b8  ldp       x29, x30, [sp, #0x20]
+0xfffffff00a3835bc  ldp       x20, x19, [sp, #0x10]
+0xfffffff00a3835c0  ldp       x22, x21, [sp], #0x30
+0xfffffff00a3835c4  retab     
+
+===== va 0xfffffff00a3835c8 in function 0xfffffff00a3835c8 (next 0xfffffff00a38363c) =====
+0xfffffff00a3835c8  bti       c
+0xfffffff00a3835cc  mov       x4, x3
+0xfffffff00a3835d0  cbz       x3, #0xfffffff00a38362c
+0xfffffff00a3835d4  mov       x3, x2
+0xfffffff00a3835d8  mov       x2, x1
+0xfffffff00a3835dc  mov       x1, x0
+0xfffffff00a3835e0  ldr       x0, [x4, #0x10]
+0xfffffff00a3835e4  cbz       x0, #0xfffffff00a383624
+0xfffffff00a3835e8  ldr       x16, [x0]
+0xfffffff00a3835ec  mov       x17, x0
+0xfffffff00a3835f0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3835f4  autda     x16, x17
+0xfffffff00a3835f8  mov       x17, #0x548
+0xfffffff00a3835fc  add       x16, x16, x17
+0xfffffff00a383600  ldr       x8, [x16]
+0xfffffff00a383604  mov       x5, x16
+0xfffffff00a383608  mov       x16, x8
+0xfffffff00a38360c  eor       x17, x30, x30, lsl #1
+0xfffffff00a383610  tbz       x17, #0x3e, #0xfffffff00a383618
+0xfffffff00a383614  brk       #0xc471
+0xfffffff00a383618  mov       x17, x5
+0xfffffff00a38361c  movk      x17, #0x963c, lsl #48
+0xfffffff00a383620  braa      x16, x17
+0xfffffff00a383624  mov       w0, #5
+0xfffffff00a383628  ret       
+0xfffffff00a38362c  pacibsp   
+0xfffffff00a383630  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383634  mov       x29, sp
+0xfffffff00a383638  bl        #0xfffffff00a3849d0   ; fn
+
+===== va 0xfffffff00a38363c in function 0xfffffff00a38363c (next 0xfffffff00a3836cc) =====
+0xfffffff00a38363c  bti       c
+0xfffffff00a383640  pacibsp   
+0xfffffff00a383644  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383648  stp       x29, x30, [sp, #0x10]
+0xfffffff00a38364c  add       x29, sp, #0x10
+0xfffffff00a383650  cbz       x0, #0xfffffff00a3836c8
+0xfffffff00a383654  mov       x19, x0
+0xfffffff00a383658  ldr       x0, [x0, #0x10]
+0xfffffff00a38365c  ldr       x16, [x0]
+0xfffffff00a383660  mov       x17, x0
+0xfffffff00a383664  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383668  autda     x16, x17
+0xfffffff00a38366c  mov       x17, #0x550
+0xfffffff00a383670  add       x16, x16, x17
+0xfffffff00a383674  ldr       x8, [x16]
+0xfffffff00a383678  mov       x1, x19
+0xfffffff00a38367c  movk      x16, #0x389d, lsl #48
+0xfffffff00a383680  blraa     x8, x16
+0xfffffff00a383684  ldr       x16, [x19]
+0xfffffff00a383688  mov       x17, x19
+0xfffffff00a38368c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383690  autda     x16, x17
+0xfffffff00a383694  ldr       x8, [x16, #0x28]!
+0xfffffff00a383698  mov       x1, x16
+0xfffffff00a38369c  mov       x16, x8
+0xfffffff00a3836a0  mov       x0, x19
+0xfffffff00a3836a4  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3836a8  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3836ac  autibsp   
+0xfffffff00a3836b0  eor       x17, x30, x30, lsl #1
+0xfffffff00a3836b4  tbz       x17, #0x3e, #0xfffffff00a3836bc
+0xfffffff00a3836b8  brk       #0xc471
+0xfffffff00a3836bc  mov       x17, x1
+0xfffffff00a3836c0  movk      x17, #0x3a87, lsl #48
+0xfffffff00a3836c4  braa      x16, x17
+0xfffffff00a3836c8  bl        #0xfffffff00a384a00   ; fn
+
+===== va 0xfffffff00a3836cc in function 0xfffffff00a3836cc (next 0xfffffff00a3836d4) =====
+0xfffffff00a3836cc  bti       c
+0xfffffff00a3836d0  ret       
+
+===== va 0xfffffff00a3836d4 in function 0xfffffff00a3836d4 (next 0xfffffff00a383720) =====
+0xfffffff00a3836d4  bti       c
+0xfffffff00a3836d8  pacibsp   
+0xfffffff00a3836dc  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a3836e0  mov       x29, sp
+0xfffffff00a3836e4  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3836e8  add       x1, x1, #0x84c   ; "TextCrypterSession"
+0xfffffff00a3836ec  adrp      x2, #0xfffffff008329000
+0xfffffff00a3836f0  ldr       x2, [x2, #0x698]   ; 0xfffffff008329698
+0xfffffff00a3836f4  mov       w3, #0x20
+0xfffffff00a3836f8  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a3836fc  adrp      x16, #0xfffffff008328000
+0xfffffff00a383700  add       x16, x16, #0xd20   ; 0xfffffff008328d20
+0xfffffff00a383704  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383708  mov       x17, x0
+0xfffffff00a38370c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383710  pacda     x16, x17
+0xfffffff00a383714  str       x16, [x0]
+0xfffffff00a383718  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38371c  retab     
+
+===== va 0xfffffff00a383720 in function 0xfffffff00a383720 (next 0xfffffff00a383728) =====
+0xfffffff00a383720  bti       c
+0xfffffff00a383724  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a383728 in function 0xfffffff00a383728 (next 0xfffffff00a383760) =====
+0xfffffff00a383728  bti       c
+0xfffffff00a38372c  pacibsp   
+0xfffffff00a383730  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383734  mov       x29, sp
+0xfffffff00a383738  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a38373c  adrp      x16, #0xfffffff008328000
+0xfffffff00a383740  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a383744  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383748  mov       x17, x0
+0xfffffff00a38374c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383750  pacda     x16, x17
+0xfffffff00a383754  str       x16, [x0]
+0xfffffff00a383758  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38375c  retab     
+
+===== va 0xfffffff00a383760 in function 0xfffffff00a383760 (next 0xfffffff00a383798) =====
+0xfffffff00a383760  bti       c
+0xfffffff00a383764  pacibsp   
+0xfffffff00a383768  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a38376c  mov       x29, sp
+0xfffffff00a383770  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a383774  adrp      x16, #0xfffffff008328000
+0xfffffff00a383778  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a38377c  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383780  mov       x17, x0
+0xfffffff00a383784  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383788  pacda     x16, x17
+0xfffffff00a38378c  str       x16, [x0]
+0xfffffff00a383790  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383794  retab     
+
+===== va 0xfffffff00a383798 in function 0xfffffff00a383798 (next 0xfffffff00a3837a0) =====
+0xfffffff00a383798  bti       c
+0xfffffff00a38379c  b         #0xfffffff00a384b60   ; fn+0xf0
+
+===== va 0xfffffff00a3837a0 in function 0xfffffff00a3837a0 (next 0xfffffff00a3837a8) =====
+0xfffffff00a3837a0  bti       c
+0xfffffff00a3837a4  b         #0xfffffff00a384b60   ; fn+0xf0
+
+===== va 0xfffffff00a3837a8 in function 0xfffffff00a3837a8 (next 0xfffffff00a3837f0) =====
+0xfffffff00a3837a8  bti       c
+0xfffffff00a3837ac  pacibsp   
+0xfffffff00a3837b0  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3837b4  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3837b8  add       x29, sp, #0x10
+0xfffffff00a3837bc  mov       x19, x0
+0xfffffff00a3837c0  bl        #0xfffffff00a384b60   ; fn+0xf0
+0xfffffff00a3837c4  adrp      x0, #0xfffffff008329000
+0xfffffff00a3837c8  add       x0, x0, #0x520   ; 0xfffffff008329520
+0xfffffff00a3837cc  mov       x1, x19
+0xfffffff00a3837d0  mov       w2, #0x20
+0xfffffff00a3837d4  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3837d8  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3837dc  autibsp   
+0xfffffff00a3837e0  eor       x16, x30, x30, lsl #1
+0xfffffff00a3837e4  tbz       x16, #0x3e, #0xfffffff00a3837ec
+0xfffffff00a3837e8  brk       #0xc471
+0xfffffff00a3837ec  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a3837f0 in function 0xfffffff00a3837f0 (next 0xfffffff00a383808) =====
+0xfffffff00a3837f0  bti       c
+0xfffffff00a3837f4  mov       x2, x1
+0xfffffff00a3837f8  mov       x1, x0
+0xfffffff00a3837fc  adrp      x0, #0xfffffff008329000
+0xfffffff00a383800  add       x0, x0, #0x520   ; 0xfffffff008329520
+0xfffffff00a383804  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a383808 in function 0xfffffff00a383808 (next 0xfffffff00a383818) =====
+0xfffffff00a383808  bti       c
+0xfffffff00a38380c  adrp      x0, #0xfffffff00b985000
+0xfffffff00a383810  add       x0, x0, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a383814  ret       
+
+===== va 0xfffffff00a383818 in function 0xfffffff00a383818 (next 0xfffffff00a383864) =====
+0xfffffff00a383818  bti       c
+0xfffffff00a38381c  pacibsp   
+0xfffffff00a383820  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383824  mov       x29, sp
+0xfffffff00a383828  adrp      x1, #0xfffffff007a16000
+0xfffffff00a38382c  add       x1, x1, #0x84c   ; "TextCrypterSession"
+0xfffffff00a383830  adrp      x2, #0xfffffff008329000
+0xfffffff00a383834  ldr       x2, [x2, #0x698]   ; 0xfffffff008329698
+0xfffffff00a383838  mov       w3, #0x20
+0xfffffff00a38383c  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a383840  adrp      x16, #0xfffffff008328000
+0xfffffff00a383844  add       x16, x16, #0xd20   ; 0xfffffff008328d20
+0xfffffff00a383848  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a38384c  mov       x17, x0
+0xfffffff00a383850  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383854  pacda     x16, x17
+0xfffffff00a383858  str       x16, [x0]
+0xfffffff00a38385c  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383860  retab     
+
+===== va 0xfffffff00a383864 in function 0xfffffff00a383864 (next 0xfffffff00a3838d0) =====
+0xfffffff00a383864  bti       c
+0xfffffff00a383868  pacibsp   
+0xfffffff00a38386c  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383870  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383874  add       x29, sp, #0x10
+0xfffffff00a383878  adrp      x0, #0xfffffff008329000
+0xfffffff00a38387c  add       x0, x0, #0x520   ; 0xfffffff008329520
+0xfffffff00a383880  mov       w1, #0x20
+0xfffffff00a383884  bl        #0xfffffff00a384ae0   ; fn+0x70
+0xfffffff00a383888  mov       x19, x0
+0xfffffff00a38388c  adrp      x20, #0xfffffff00b985000
+0xfffffff00a383890  add       x20, x20, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a383894  mov       x1, x20
+0xfffffff00a383898  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a38389c  adrp      x16, #0xfffffff008328000
+0xfffffff00a3838a0  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a3838a4  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a3838a8  mov       x17, x0
+0xfffffff00a3838ac  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3838b0  pacda     x16, x17
+0xfffffff00a3838b4  str       x16, [x0]
+0xfffffff00a3838b8  mov       x0, x20
+0xfffffff00a3838bc  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a3838c0  mov       x0, x19
+0xfffffff00a3838c4  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3838c8  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3838cc  retab     
+
+===== va 0xfffffff00a3838d0 in function 0xfffffff00a3838d0 (next 0xfffffff00a3838e4) =====
+0xfffffff00a3838d0  bti       c
+0xfffffff00a3838d4  mov       x1, x0
+0xfffffff00a3838d8  adrp      x0, #0xfffffff008329000
+0xfffffff00a3838dc  add       x0, x0, #0x520   ; 0xfffffff008329520
+0xfffffff00a3838e0  b         #0xfffffff00a384ae0   ; fn+0x70
+
+===== va 0xfffffff00a3838e4 in function 0xfffffff00a3838e4 (next 0xfffffff00a383940) =====
+0xfffffff00a3838e4  bti       c
+0xfffffff00a3838e8  pacibsp   
+0xfffffff00a3838ec  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3838f0  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3838f4  add       x29, sp, #0x10
+0xfffffff00a3838f8  mov       x19, x0
+0xfffffff00a3838fc  adrp      x20, #0xfffffff00b985000
+0xfffffff00a383900  add       x20, x20, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a383904  mov       x1, x20
+0xfffffff00a383908  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a38390c  adrp      x16, #0xfffffff008328000
+0xfffffff00a383910  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a383914  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383918  mov       x17, x0
+0xfffffff00a38391c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383920  pacda     x16, x17
+0xfffffff00a383924  str       x16, [x0]
+0xfffffff00a383928  mov       x0, x20
+0xfffffff00a38392c  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383930  mov       x0, x19
+0xfffffff00a383934  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383938  ldp       x20, x19, [sp], #0x20
+0xfffffff00a38393c  retab     
+
+===== va 0xfffffff00a383940 in function 0xfffffff00a383940 (next 0xfffffff00a38399c) =====
+0xfffffff00a383940  bti       c
+0xfffffff00a383944  pacibsp   
+0xfffffff00a383948  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a38394c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383950  add       x29, sp, #0x10
+0xfffffff00a383954  mov       x19, x0
+0xfffffff00a383958  adrp      x20, #0xfffffff00b985000
+0xfffffff00a38395c  add       x20, x20, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a383960  mov       x1, x20
+0xfffffff00a383964  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a383968  adrp      x16, #0xfffffff008328000
+0xfffffff00a38396c  add       x16, x16, #0xc90   ; 0xfffffff008328c90
+0xfffffff00a383970  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383974  mov       x17, x0
+0xfffffff00a383978  movk      x17, #0xcda1, lsl #48
+0xfffffff00a38397c  pacda     x16, x17
+0xfffffff00a383980  str       x16, [x0]
+0xfffffff00a383984  mov       x0, x20
+0xfffffff00a383988  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a38398c  mov       x0, x19
+0xfffffff00a383990  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383994  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383998  retab     
+
+===== va 0xfffffff00a38399c in function 0xfffffff00a38399c (next 0xfffffff00a383a08) =====
+0xfffffff00a38399c  bti       c
+0xfffffff00a3839a0  pacibsp   
+0xfffffff00a3839a4  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3839a8  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3839ac  add       x29, sp, #0x10
+0xfffffff00a3839b0  mov       x19, x0
+0xfffffff00a3839b4  ldr       x0, [x0, #0x10]
+0xfffffff00a3839b8  ldr       x16, [x0]
+0xfffffff00a3839bc  mov       x17, x0
+0xfffffff00a3839c0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3839c4  autda     x16, x17
+0xfffffff00a3839c8  ldr       x8, [x16, #0x28]!
+0xfffffff00a3839cc  movk      x16, #0x3a87, lsl #48
+0xfffffff00a3839d0  blraa     x8, x16
+0xfffffff00a3839d4  adrp      x1, #0xfffffff008329000
+0xfffffff00a3839d8  ldr       x1, [x1, #0x6a8]   ; 0xfffffff0083296a8
+0xfffffff00a3839dc  ldr       x16, [x1, #0x80]!
+0xfffffff00a3839e0  mov       x0, x19
+0xfffffff00a3839e4  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3839e8  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3839ec  autibsp   
+0xfffffff00a3839f0  eor       x17, x30, x30, lsl #1
+0xfffffff00a3839f4  tbz       x17, #0x3e, #0xfffffff00a3839fc
+0xfffffff00a3839f8  brk       #0xc471
+0xfffffff00a3839fc  mov       x17, x1
+0xfffffff00a383a00  movk      x17, #0xedc5, lsl #48
+0xfffffff00a383a04  braa      x16, x17
+
+===== va 0xfffffff00a383a08 in function 0xfffffff00a383a08 (next 0xfffffff00a383a54) =====
+0xfffffff00a383a08  bti       c
+0xfffffff00a383a0c  pacibsp   
+0xfffffff00a383a10  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383a14  mov       x29, sp
+0xfffffff00a383a18  adrp      x1, #0xfffffff007a16000
+0xfffffff00a383a1c  add       x1, x1, #0x87c   ; "AppleFairplayTextCrypter"
+0xfffffff00a383a20  adrp      x2, #0xfffffff00b985000
+0xfffffff00a383a24  add       x2, x2, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a383a28  mov       w3, #0xa0
+0xfffffff00a383a2c  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a383a30  adrp      x16, #0xfffffff008329000
+0xfffffff00a383a34  add       x16, x16, #0x330   ; 0xfffffff008329330
+0xfffffff00a383a38  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a383a3c  mov       x17, x0
+0xfffffff00a383a40  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383a44  pacda     x16, x17
+0xfffffff00a383a48  str       x16, [x0]
+0xfffffff00a383a4c  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383a50  retab     
+
+===== va 0xfffffff00a383a54 in function 0xfffffff00a383a54 (next 0xfffffff00a383a5c) =====
+0xfffffff00a383a54  bti       c
+0xfffffff00a383a58  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a383a5c in function 0xfffffff00a383a5c (next 0xfffffff00a383a94) =====
+0xfffffff00a383a5c  bti       c
+0xfffffff00a383a60  pacibsp   
+0xfffffff00a383a64  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383a68  mov       x29, sp
+0xfffffff00a383a6c  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383a70  adrp      x16, #0xfffffff008328000
+0xfffffff00a383a74  add       x16, x16, #0xdb8   ; 0xfffffff008328db8
+0xfffffff00a383a78  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383a7c  mov       x17, x0
+0xfffffff00a383a80  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383a84  pacda     x16, x17
+0xfffffff00a383a88  str       x16, [x0]
+0xfffffff00a383a8c  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383a90  retab     
+
+===== va 0xfffffff00a383a94 in function 0xfffffff00a383a94 (next 0xfffffff00a383acc) =====
+0xfffffff00a383a94  bti       c
+0xfffffff00a383a98  pacibsp   
+0xfffffff00a383a9c  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383aa0  mov       x29, sp
+0xfffffff00a383aa4  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383aa8  adrp      x16, #0xfffffff008328000
+0xfffffff00a383aac  add       x16, x16, #0xdb8   ; 0xfffffff008328db8
+0xfffffff00a383ab0  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383ab4  mov       x17, x0
+0xfffffff00a383ab8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383abc  pacda     x16, x17
+0xfffffff00a383ac0  str       x16, [x0]
+0xfffffff00a383ac4  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383ac8  retab     
+
+===== va 0xfffffff00a383acc in function 0xfffffff00a383acc (next 0xfffffff00a383ad4) =====
+0xfffffff00a383acc  bti       c
+0xfffffff00a383ad0  b         #0xfffffff00a384bb0   ; fn+0x140
+
+===== va 0xfffffff00a383ad4 in function 0xfffffff00a383ad4 (next 0xfffffff00a383adc) =====
+0xfffffff00a383ad4  bti       c
+0xfffffff00a383ad8  b         #0xfffffff00a384bb0   ; fn+0x140
+
+===== va 0xfffffff00a383adc in function 0xfffffff00a383adc (next 0xfffffff00a383b24) =====
+0xfffffff00a383adc  bti       c
+0xfffffff00a383ae0  pacibsp   
+0xfffffff00a383ae4  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383ae8  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383aec  add       x29, sp, #0x10
+0xfffffff00a383af0  mov       x19, x0
+0xfffffff00a383af4  bl        #0xfffffff00a384bb0   ; fn+0x140
+0xfffffff00a383af8  adrp      x0, #0xfffffff008329000
+0xfffffff00a383afc  add       x0, x0, #0x560   ; 0xfffffff008329560
+0xfffffff00a383b00  mov       x1, x19
+0xfffffff00a383b04  mov       w2, #0xa0
+0xfffffff00a383b08  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383b0c  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383b10  autibsp   
+0xfffffff00a383b14  eor       x16, x30, x30, lsl #1
+0xfffffff00a383b18  tbz       x16, #0x3e, #0xfffffff00a383b20
+0xfffffff00a383b1c  brk       #0xc471
+0xfffffff00a383b20  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a383b24 in function 0xfffffff00a383b24 (next 0xfffffff00a383b3c) =====
+0xfffffff00a383b24  bti       c
+0xfffffff00a383b28  mov       x2, x1
+0xfffffff00a383b2c  mov       x1, x0
+0xfffffff00a383b30  adrp      x0, #0xfffffff008329000
+0xfffffff00a383b34  add       x0, x0, #0x560   ; 0xfffffff008329560
+0xfffffff00a383b38  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a383b3c in function 0xfffffff00a383b3c (next 0xfffffff00a383b4c) =====
+0xfffffff00a383b3c  bti       c
+0xfffffff00a383b40  adrp      x0, #0xfffffff00b985000
+0xfffffff00a383b44  add       x0, x0, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a383b48  ret       
+
+===== va 0xfffffff00a383b4c in function 0xfffffff00a383b4c (next 0xfffffff00a383b98) =====
+0xfffffff00a383b4c  bti       c
+0xfffffff00a383b50  pacibsp   
+0xfffffff00a383b54  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a383b58  mov       x29, sp
+0xfffffff00a383b5c  adrp      x1, #0xfffffff007a16000
+0xfffffff00a383b60  add       x1, x1, #0x87c   ; "AppleFairplayTextCrypter"
+0xfffffff00a383b64  adrp      x2, #0xfffffff00b985000
+0xfffffff00a383b68  add       x2, x2, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a383b6c  mov       w3, #0xa0
+0xfffffff00a383b70  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a383b74  adrp      x16, #0xfffffff008329000
+0xfffffff00a383b78  add       x16, x16, #0x330   ; 0xfffffff008329330
+0xfffffff00a383b7c  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a383b80  mov       x17, x0
+0xfffffff00a383b84  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383b88  pacda     x16, x17
+0xfffffff00a383b8c  str       x16, [x0]
+0xfffffff00a383b90  ldp       x29, x30, [sp], #0x10
+0xfffffff00a383b94  retab     
+
+===== va 0xfffffff00a383b98 in function 0xfffffff00a383b98 (next 0xfffffff00a383c04) =====
+0xfffffff00a383b98  bti       c
+0xfffffff00a383b9c  pacibsp   
+0xfffffff00a383ba0  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383ba4  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383ba8  add       x29, sp, #0x10
+0xfffffff00a383bac  adrp      x0, #0xfffffff008329000
+0xfffffff00a383bb0  add       x0, x0, #0x560   ; 0xfffffff008329560
+0xfffffff00a383bb4  mov       w1, #0xa0
+0xfffffff00a383bb8  bl        #0xfffffff00a384ae0   ; fn+0x70
+0xfffffff00a383bbc  mov       x19, x0
+0xfffffff00a383bc0  adrp      x20, #0xfffffff00b985000
+0xfffffff00a383bc4  add       x20, x20, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a383bc8  mov       x1, x20
+0xfffffff00a383bcc  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383bd0  adrp      x16, #0xfffffff008328000
+0xfffffff00a383bd4  add       x16, x16, #0xdb8   ; 0xfffffff008328db8
+0xfffffff00a383bd8  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383bdc  mov       x17, x0
+0xfffffff00a383be0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383be4  pacda     x16, x17
+0xfffffff00a383be8  str       x16, [x0]
+0xfffffff00a383bec  mov       x0, x20
+0xfffffff00a383bf0  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383bf4  mov       x0, x19
+0xfffffff00a383bf8  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383bfc  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383c00  retab     
+
+===== va 0xfffffff00a383c04 in function 0xfffffff00a383c04 (next 0xfffffff00a383c18) =====
+0xfffffff00a383c04  bti       c
+0xfffffff00a383c08  mov       x1, x0
+0xfffffff00a383c0c  adrp      x0, #0xfffffff008329000
+0xfffffff00a383c10  add       x0, x0, #0x560   ; 0xfffffff008329560
+0xfffffff00a383c14  b         #0xfffffff00a384ae0   ; fn+0x70
+
+===== va 0xfffffff00a383c18 in function 0xfffffff00a383c18 (next 0xfffffff00a383c74) =====
+0xfffffff00a383c18  bti       c
+0xfffffff00a383c1c  pacibsp   
+0xfffffff00a383c20  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383c24  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383c28  add       x29, sp, #0x10
+0xfffffff00a383c2c  mov       x19, x0
+0xfffffff00a383c30  adrp      x20, #0xfffffff00b985000
+0xfffffff00a383c34  add       x20, x20, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a383c38  mov       x1, x20
+0xfffffff00a383c3c  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383c40  adrp      x16, #0xfffffff008328000
+0xfffffff00a383c44  add       x16, x16, #0xdb8   ; 0xfffffff008328db8
+0xfffffff00a383c48  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383c4c  mov       x17, x0
+0xfffffff00a383c50  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383c54  pacda     x16, x17
+0xfffffff00a383c58  str       x16, [x0]
+0xfffffff00a383c5c  mov       x0, x20
+0xfffffff00a383c60  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383c64  mov       x0, x19
+0xfffffff00a383c68  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383c6c  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383c70  retab     
+
+===== va 0xfffffff00a383c74 in function 0xfffffff00a383c74 (next 0xfffffff00a383cd0) =====
+0xfffffff00a383c74  bti       c
+0xfffffff00a383c78  pacibsp   
+0xfffffff00a383c7c  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a383c80  stp       x29, x30, [sp, #0x10]
+0xfffffff00a383c84  add       x29, sp, #0x10
+0xfffffff00a383c88  mov       x19, x0
+0xfffffff00a383c8c  adrp      x20, #0xfffffff00b985000
+0xfffffff00a383c90  add       x20, x20, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a383c94  mov       x1, x20
+0xfffffff00a383c98  bl        #0xfffffff00a384ba0   ; fn+0x130
+0xfffffff00a383c9c  adrp      x16, #0xfffffff008328000
+0xfffffff00a383ca0  add       x16, x16, #0xdb8   ; 0xfffffff008328db8
+0xfffffff00a383ca4  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a383ca8  mov       x17, x0
+0xfffffff00a383cac  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383cb0  pacda     x16, x17
+0xfffffff00a383cb4  str       x16, [x0]
+0xfffffff00a383cb8  mov       x0, x20
+0xfffffff00a383cbc  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383cc0  mov       x0, x19
+0xfffffff00a383cc4  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a383cc8  ldp       x20, x19, [sp], #0x20
+0xfffffff00a383ccc  retab     
+
+===== va 0xfffffff00a383cd0 in function 0xfffffff00a383cd0 (next 0xfffffff00a383d8c) =====
+0xfffffff00a383cd0  bti       c
+0xfffffff00a383cd4  pacibsp   
+0xfffffff00a383cd8  sub       sp, sp, #0x30
+0xfffffff00a383cdc  stp       x20, x19, [sp, #0x10]
+0xfffffff00a383ce0  stp       x29, x30, [sp, #0x20]
+0xfffffff00a383ce4  add       x29, sp, #0x20
+0xfffffff00a383ce8  mov       x19, x0
+0xfffffff00a383cec  adrp      x8, #0xfffffff008329000
+0xfffffff00a383cf0  ldr       x8, [x8, #0x6b0]   ; 0xfffffff0083296b0
+0xfffffff00a383cf4  add       x9, x8, #0x2c0   ; 0xfffffff0083292c0
+0xfffffff00a383cf8  ldr       x8, [x8, #0x2c0]   ; 0xfffffff0083292c0
+0xfffffff00a383cfc  mov       x17, x9
+0xfffffff00a383d00  movk      x17, #0x3c68, lsl #48
+0xfffffff00a383d04  blraa     x8, x17
+0xfffffff00a383d08  cbz       w0, #0xfffffff00a383d7c
+0xfffffff00a383d0c  mov       w8, #0x1e
+0xfffffff00a383d10  str       x8, [sp, #8]
+0xfffffff00a383d14  adrp      x16, #0xfffffff00a383000
+0xfffffff00a383d18  add       x16, x16, #0x328   ; 0xfffffff00a383328
+0xfffffff00a383d1c  mov       x17, #0xbcad
+0xfffffff00a383d20  pacia     x16, x17
+0xfffffff00a383d24  mov       x0, x16
+0xfffffff00a383d28  bl        #0xfffffff00a384bf0   ; fn+0x180
+0xfffffff00a383d2c  adrp      x0, #0xfffffff007a16000
+0xfffffff00a383d30  add       x0, x0, #0x8c8   ; "com_apple_driver_FairPlayIOKit"
+0xfffffff00a383d34  mov       x1, #0
+0xfffffff00a383d38  bl        #0xfffffff00a384b90   ; fn+0x120
+0xfffffff00a383d3c  add       x1, sp, #8
+0xfffffff00a383d40  bl        #0xfffffff00a384b80   ; fn+0x110
+0xfffffff00a383d44  cbz       x0, #0xfffffff00a383d7c
+0xfffffff00a383d48  adrp      x8, #0xfffffff008329000
+0xfffffff00a383d4c  ldr       x8, [x8, #0x690]   ; 0xfffffff008329690
+0xfffffff00a383d50  ldr       x1, [x8]   ; 0xfffffff008329000
+0xfffffff00a383d54  bl        #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a383d58  str       x0, [x19, #0x98]
+0xfffffff00a383d5c  cbz       x0, #0xfffffff00a383d7c
+0xfffffff00a383d60  bl        #0xfffffff00a384aa0   ; fn+0x30
+0xfffffff00a383d64  str       x0, [x19, #0x88]
+0xfffffff00a383d68  adrp      x1, #0xfffffff007a16000
+0xfffffff00a383d6c  add       x1, x1, #0x8e7   ; "com.apple.unfree"
+0xfffffff00a383d70  mov       x0, x19
+0xfffffff00a383d74  bl        #0xfffffff00a383494   ; fn
+0xfffffff00a383d78  mov       w0, #1
+0xfffffff00a383d7c  ldp       x29, x30, [sp, #0x20]
+0xfffffff00a383d80  ldp       x20, x19, [sp, #0x10]
+0xfffffff00a383d84  add       sp, sp, #0x30
+0xfffffff00a383d88  retab     
+
+===== va 0xfffffff00a383d8c in function 0xfffffff00a383d8c (next 0xfffffff00a383f34) =====
+0xfffffff00a383d8c  bti       c
+0xfffffff00a383d90  pacibsp   
+0xfffffff00a383d94  stp       x22, x21, [sp, #-0x30]!
+0xfffffff00a383d98  stp       x20, x19, [sp, #0x10]
+0xfffffff00a383d9c  stp       x29, x30, [sp, #0x20]
+0xfffffff00a383da0  add       x29, sp, #0x20
+0xfffffff00a383da4  cbz       x1, #0xfffffff00a383e20
+0xfffffff00a383da8  mov       x21, x1
+0xfffffff00a383dac  ldr       x8, [x1]
+0xfffffff00a383db0  cbz       x8, #0xfffffff00a383e20
+0xfffffff00a383db4  mov       x22, x2
+0xfffffff00a383db8  mov       x19, x0
+0xfffffff00a383dbc  ldr       x0, [x0, #0x88]
+0xfffffff00a383dc0  bl        #0xfffffff00a384ab0   ; fn+0x40
+0xfffffff00a383dc4  ldr       x8, [x19, #0x90]
+0xfffffff00a383dc8  cbz       x8, #0xfffffff00a383e28
+0xfffffff00a383dcc  ldr       x16, [x19]
+0xfffffff00a383dd0  mov       x17, x19
+0xfffffff00a383dd4  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383dd8  autda     x16, x17
+0xfffffff00a383ddc  mov       x17, #0x558
+0xfffffff00a383de0  add       x16, x16, x17
+0xfffffff00a383de4  ldr       x8, [x16]
+0xfffffff00a383de8  mov       x0, x19
+0xfffffff00a383dec  mov       x1, x21
+0xfffffff00a383df0  movk      x16, #0x560b, lsl #48
+0xfffffff00a383df4  blraa     x8, x16
+0xfffffff00a383df8  cbz       x0, #0xfffffff00a383e28
+0xfffffff00a383dfc  mov       x20, x0
+0xfffffff00a383e00  ldr       x16, [x0]
+0xfffffff00a383e04  mov       x17, x0
+0xfffffff00a383e08  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383e0c  autda     x16, x17
+0xfffffff00a383e10  ldr       x8, [x16, #0x20]!
+0xfffffff00a383e14  movk      x16, #0x2e4a, lsl #48
+0xfffffff00a383e18  blraa     x8, x16
+0xfffffff00a383e1c  b         #0xfffffff00a383ee4   ; fn+0x158
+0xfffffff00a383e20  mov       x20, #0
+0xfffffff00a383e24  b         #0xfffffff00a383f20   ; fn+0x194
+0xfffffff00a383e28  ldr       x0, [x19, #0x88]
+0xfffffff00a383e2c  bl        #0xfffffff00a384ac0   ; fn+0x50
+0xfffffff00a383e30  mov       x0, x19
+0xfffffff00a383e34  mov       x1, #0
+0xfffffff00a383e38  mov       x2, x21
+0xfffffff00a383e3c  mov       x3, x22
+0xfffffff00a383e40  bl        #0xfffffff00a383f34   ; fn
+0xfffffff00a383e44  mov       x20, x0
+0xfffffff00a383e48  cbz       x0, #0xfffffff00a383f20
+0xfffffff00a383e4c  ldr       x0, [x19, #0x88]
+0xfffffff00a383e50  bl        #0xfffffff00a384ab0   ; fn+0x40
+0xfffffff00a383e54  ldr       x8, [x19, #0x90]
+0xfffffff00a383e58  cbnz      x8, #0xfffffff00a383e6c
+0xfffffff00a383e5c  mov       w0, #1
+0xfffffff00a383e60  bl        #0xfffffff00a384b40   ; fn+0xd0
+0xfffffff00a383e64  str       x0, [x19, #0x90]
+0xfffffff00a383e68  cbz       x0, #0xfffffff00a383ef0
+0xfffffff00a383e6c  ldr       x16, [x19]
+0xfffffff00a383e70  mov       x17, x19
+0xfffffff00a383e74  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383e78  autda     x16, x17
+0xfffffff00a383e7c  mov       x17, #0x558
+0xfffffff00a383e80  add       x16, x16, x17
+0xfffffff00a383e84  ldr       x8, [x16]
+0xfffffff00a383e88  mov       x0, x19
+0xfffffff00a383e8c  mov       x1, x21
+0xfffffff00a383e90  movk      x16, #0x560b, lsl #48
+0xfffffff00a383e94  blraa     x8, x16
+0xfffffff00a383e98  cbz       x0, #0xfffffff00a383ec0
+0xfffffff00a383e9c  mov       x21, x0
+0xfffffff00a383ea0  ldr       x16, [x0]
+0xfffffff00a383ea4  mov       x17, x0
+0xfffffff00a383ea8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383eac  autda     x16, x17
+0xfffffff00a383eb0  ldr       x8, [x16, #0x20]!
+0xfffffff00a383eb4  movk      x16, #0x2e4a, lsl #48
+0xfffffff00a383eb8  blraa     x8, x16
+0xfffffff00a383ebc  b         #0xfffffff00a383ef4   ; fn+0x168
+0xfffffff00a383ec0  ldr       x0, [x19, #0x90]
+0xfffffff00a383ec4  ldr       x16, [x0]
+0xfffffff00a383ec8  mov       x17, x0
+0xfffffff00a383ecc  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383ed0  autda     x16, x17
+0xfffffff00a383ed4  ldr       x8, [x16, #0xe8]!
+0xfffffff00a383ed8  mov       x1, x20
+0xfffffff00a383edc  movk      x16, #0xc302, lsl #48
+0xfffffff00a383ee0  blraa     x8, x16
+0xfffffff00a383ee4  ldr       x0, [x19, #0x88]
+0xfffffff00a383ee8  bl        #0xfffffff00a384ac0   ; fn+0x50
+0xfffffff00a383eec  b         #0xfffffff00a383f20   ; fn+0x194
+0xfffffff00a383ef0  mov       x21, #0
+0xfffffff00a383ef4  ldr       x0, [x19, #0x88]
+0xfffffff00a383ef8  bl        #0xfffffff00a384ac0   ; fn+0x50
+0xfffffff00a383efc  ldr       x16, [x20]
+0xfffffff00a383f00  mov       x17, x20
+0xfffffff00a383f04  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383f08  autda     x16, x17
+0xfffffff00a383f0c  ldr       x8, [x16, #0x28]!
+0xfffffff00a383f10  mov       x0, x20
+0xfffffff00a383f14  movk      x16, #0x3a87, lsl #48
+0xfffffff00a383f18  blraa     x8, x16
+0xfffffff00a383f1c  mov       x20, x21
+0xfffffff00a383f20  mov       x0, x20
+0xfffffff00a383f24  ldp       x29, x30, [sp, #0x20]
+0xfffffff00a383f28  ldp       x20, x19, [sp, #0x10]
+0xfffffff00a383f2c  ldp       x22, x21, [sp], #0x30
+0xfffffff00a383f30  retab     
+
+===== va 0xfffffff00a383f34 in function 0xfffffff00a383f34 (next 0xfffffff00a384044) =====
+0xfffffff00a383f34  bti       c
+0xfffffff00a383f38  pacibsp   
+0xfffffff00a383f3c  stp       x24, x23, [sp, #-0x40]!
+0xfffffff00a383f40  stp       x22, x21, [sp, #0x10]
+0xfffffff00a383f44  stp       x20, x19, [sp, #0x20]
+0xfffffff00a383f48  stp       x29, x30, [sp, #0x30]
+0xfffffff00a383f4c  add       x29, sp, #0x30
+0xfffffff00a383f50  mov       x20, x3
+0xfffffff00a383f54  mov       x22, x2
+0xfffffff00a383f58  mov       x23, x1
+0xfffffff00a383f5c  mov       x21, x0
+0xfffffff00a383f60  adrp      x0, #0xfffffff008329000
+0xfffffff00a383f64  add       x0, x0, #0x5a0   ; 0xfffffff0083295a0
+0xfffffff00a383f68  mov       w1, #0x38
+0xfffffff00a383f6c  bl        #0xfffffff00a384ae0   ; fn+0x70
+0xfffffff00a383f70  mov       x19, x0
+0xfffffff00a383f74  adrp      x24, #0xfffffff00b985000
+0xfffffff00a383f78  add       x24, x24, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a383f7c  mov       x1, x24
+0xfffffff00a383f80  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a383f84  adrp      x16, #0xfffffff008329000
+0xfffffff00a383f88  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a383f8c  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a383f90  mov       x17, x0
+0xfffffff00a383f94  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383f98  pacda     x16, x17
+0xfffffff00a383f9c  str       x16, [x0]
+0xfffffff00a383fa0  mov       x0, x24
+0xfffffff00a383fa4  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a383fa8  stp       x21, x23, [x19, #0x10]
+0xfffffff00a383fac  ldr       x0, [x22]
+0xfffffff00a383fb0  bl        #0xfffffff00a384b70   ; fn+0x100
+0xfffffff00a383fb4  str       x0, [x19, #0x20]
+0xfffffff00a383fb8  ldr       w8, [x22, #0x10]!
+0xfffffff00a383fbc  ldur      d0, [x22, #-8]
+0xfffffff00a383fc0  str       d0, [x19, #0x28]
+0xfffffff00a383fc4  cmp       w8, #3
+0xfffffff00a383fc8  b.hs      #0xfffffff00a38403c
+0xfffffff00a383fcc  str       w8, [x19, #0x30]
+0xfffffff00a383fd0  ldr       x16, [x21]
+0xfffffff00a383fd4  mov       x17, x21
+0xfffffff00a383fd8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a383fdc  autda     x16, x17
+0xfffffff00a383fe0  ldr       x8, [x16, #0x20]!
+0xfffffff00a383fe4  mov       x0, x21
+0xfffffff00a383fe8  movk      x16, #0x2e4a, lsl #48
+0xfffffff00a383fec  blraa     x8, x16
+0xfffffff00a383ff0  mov       x0, x19
+0xfffffff00a383ff4  mov       x1, x20
+0xfffffff00a383ff8  bl        #0xfffffff00a384568   ; fn
+0xfffffff00a383ffc  tbnz      w0, #0, #0xfffffff00a384024
+0xfffffff00a384000  mov       x8, x19
+0xfffffff00a384004  movk      x8, #0xcda1, lsl #48
+0xfffffff00a384008  ldr       x16, [x19]
+0xfffffff00a38400c  autda     x16, x8
+0xfffffff00a384010  ldr       x8, [x16, #0x28]!
+0xfffffff00a384014  mov       x0, x19
+0xfffffff00a384018  movk      x16, #0x3a87, lsl #48
+0xfffffff00a38401c  blraa     x8, x16
+0xfffffff00a384020  mov       x19, #0
+0xfffffff00a384024  mov       x0, x19
+0xfffffff00a384028  ldp       x29, x30, [sp, #0x30]
+0xfffffff00a38402c  ldp       x20, x19, [sp, #0x20]
+0xfffffff00a384030  ldp       x22, x21, [sp, #0x10]
+0xfffffff00a384034  ldp       x24, x23, [sp], #0x40
+0xfffffff00a384038  retab     
+0xfffffff00a38403c  mov       x0, x22
+0xfffffff00a384040  bl        #0xfffffff00a384a30   ; fn
+
+===== va 0xfffffff00a384044 in function 0xfffffff00a384044 (next 0xfffffff00a384148) =====
+0xfffffff00a384044  bti       c
+0xfffffff00a384048  pacibsp   
+0xfffffff00a38404c  stp       x24, x23, [sp, #-0x40]!
+0xfffffff00a384050  stp       x22, x21, [sp, #0x10]
+0xfffffff00a384054  stp       x20, x19, [sp, #0x20]
+0xfffffff00a384058  stp       x29, x30, [sp, #0x30]
+0xfffffff00a38405c  add       x29, sp, #0x30
+0xfffffff00a384060  mov       x20, x1
+0xfffffff00a384064  ldr       x0, [x0, #0x90]
+0xfffffff00a384068  bl        #0xfffffff00a384b30   ; fn+0xc0
+0xfffffff00a38406c  mov       x19, x0
+0xfffffff00a384070  mov       x23, x0
+0xfffffff00a384074  movk      x23, #0xcda1, lsl #48
+0xfffffff00a384078  ldr       x16, [x0]
+0xfffffff00a38407c  mov       x17, x0
+0xfffffff00a384080  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384084  autda     x16, x17
+0xfffffff00a384088  ldr       x8, [x16, #0x88]!
+0xfffffff00a38408c  movk      x16, #0x1ac8, lsl #48
+0xfffffff00a384090  blraa     x8, x16
+0xfffffff00a384094  cbz       x0, #0xfffffff00a384114
+0xfffffff00a384098  adrp      x21, #0xfffffff00b985000
+0xfffffff00a38409c  add       x21, x21, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a3840a0  mov       x1, x21
+0xfffffff00a3840a4  bl        #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a3840a8  cbz       x0, #0xfffffff00a3840f8
+0xfffffff00a3840ac  mov       x22, x0
+0xfffffff00a3840b0  ldr       x0, [x0, #0x20]
+0xfffffff00a3840b4  ldr       x1, [x20]
+0xfffffff00a3840b8  ldr       x16, [x0]
+0xfffffff00a3840bc  mov       x17, x0
+0xfffffff00a3840c0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3840c4  autda     x16, x17
+0xfffffff00a3840c8  ldr       x8, [x16, #0xb8]!
+0xfffffff00a3840cc  movk      x16, #0x3f20, lsl #48
+0xfffffff00a3840d0  blraa     x8, x16
+0xfffffff00a3840d4  cbz       w0, #0xfffffff00a3840f8
+0xfffffff00a3840d8  ldr       w8, [x22, #0x28]
+0xfffffff00a3840dc  ldr       w9, [x20, #8]
+0xfffffff00a3840e0  cmp       w8, w9
+0xfffffff00a3840e4  b.ne      #0xfffffff00a3840f8   ; fn+0xb4
+0xfffffff00a3840e8  ldr       w8, [x22, #0x2c]
+0xfffffff00a3840ec  ldr       w9, [x20, #0xc]
+0xfffffff00a3840f0  cmp       w8, w9
+0xfffffff00a3840f4  b.eq      #0xfffffff00a384118   ; fn+0xd4
+0xfffffff00a3840f8  ldr       x16, [x19]
+0xfffffff00a3840fc  autda     x16, x23
+0xfffffff00a384100  ldr       x8, [x16, #0x88]!
+0xfffffff00a384104  mov       x0, x19
+0xfffffff00a384108  movk      x16, #0x1ac8, lsl #48
+0xfffffff00a38410c  blraa     x8, x16
+0xfffffff00a384110  cbnz      x0, #0xfffffff00a3840a0
+0xfffffff00a384114  mov       x22, #0
+0xfffffff00a384118  ldr       x16, [x19]
+0xfffffff00a38411c  autda     x16, x23
+0xfffffff00a384120  ldr       x8, [x16, #0x28]!
+0xfffffff00a384124  mov       x0, x19
+0xfffffff00a384128  movk      x16, #0x3a87, lsl #48
+0xfffffff00a38412c  blraa     x8, x16
+0xfffffff00a384130  mov       x0, x22
+0xfffffff00a384134  ldp       x29, x30, [sp, #0x30]
+0xfffffff00a384138  ldp       x20, x19, [sp, #0x20]
+0xfffffff00a38413c  ldp       x22, x21, [sp, #0x10]
+0xfffffff00a384140  ldp       x24, x23, [sp], #0x40
+0xfffffff00a384144  retab     
+
+===== va 0xfffffff00a384148 in function 0xfffffff00a384148 (next 0xfffffff00a384238) =====
+0xfffffff00a384148  bti       c
+0xfffffff00a38414c  pacibsp   
+0xfffffff00a384150  stp       x22, x21, [sp, #-0x30]!
+0xfffffff00a384154  stp       x20, x19, [sp, #0x10]
+0xfffffff00a384158  stp       x29, x30, [sp, #0x20]
+0xfffffff00a38415c  add       x29, sp, #0x20
+0xfffffff00a384160  cbz       x1, #0xfffffff00a384234
+0xfffffff00a384164  mov       x21, x1
+0xfffffff00a384168  mov       x19, x0
+0xfffffff00a38416c  adrp      x1, #0xfffffff00b985000
+0xfffffff00a384170  add       x1, x1, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a384174  mov       x0, x21
+0xfffffff00a384178  bl        #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a38417c  mov       x20, x0
+0xfffffff00a384180  ldr       x0, [x19, #0x88]
+0xfffffff00a384184  bl        #0xfffffff00a384ab0   ; fn+0x40
+0xfffffff00a384188  ldr       x16, [x21]
+0xfffffff00a38418c  mov       x17, x21
+0xfffffff00a384190  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384194  autda     x16, x17
+0xfffffff00a384198  ldr       x8, [x16, #0x18]!
+0xfffffff00a38419c  mov       x0, x21
+0xfffffff00a3841a0  movk      x16, #0x3607, lsl #48
+0xfffffff00a3841a4  blraa     x8, x16
+0xfffffff00a3841a8  cmp       w0, #2
+0xfffffff00a3841ac  b.gt      #0xfffffff00a384210   ; fn+0xc8
+0xfffffff00a3841b0  ldr       x0, [x19, #0x90]
+0xfffffff00a3841b4  ldr       x16, [x0]
+0xfffffff00a3841b8  mov       x17, x0
+0xfffffff00a3841bc  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3841c0  autda     x16, x17
+0xfffffff00a3841c4  mov       x17, #0x128
+0xfffffff00a3841c8  add       x16, x16, x17
+0xfffffff00a3841cc  ldr       x8, [x16]
+0xfffffff00a3841d0  mov       x1, x20
+0xfffffff00a3841d4  mov       w2, #0
+0xfffffff00a3841d8  movk      x16, #0xda58, lsl #48
+0xfffffff00a3841dc  blraa     x8, x16
+0xfffffff00a3841e0  tbnz      w0, #0x1f, #0xfffffff00a384210
+0xfffffff00a3841e4  mov       x1, x0
+0xfffffff00a3841e8  ldr       x0, [x19, #0x90]
+0xfffffff00a3841ec  ldr       x16, [x0]
+0xfffffff00a3841f0  mov       x17, x0
+0xfffffff00a3841f4  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3841f8  autda     x16, x17
+0xfffffff00a3841fc  mov       x17, #0x108
+0xfffffff00a384200  add       x16, x16, x17
+0xfffffff00a384204  ldr       x8, [x16]
+0xfffffff00a384208  movk      x16, #0x404b, lsl #48
+0xfffffff00a38420c  blraa     x8, x16
+0xfffffff00a384210  ldr       x0, [x19, #0x88]
+0xfffffff00a384214  ldp       x29, x30, [sp, #0x20]
+0xfffffff00a384218  ldp       x20, x19, [sp, #0x10]
+0xfffffff00a38421c  ldp       x22, x21, [sp], #0x30
+0xfffffff00a384220  autibsp   
+0xfffffff00a384224  eor       x16, x30, x30, lsl #1
+0xfffffff00a384228  tbz       x16, #0x3e, #0xfffffff00a384230
+0xfffffff00a38422c  brk       #0xc471
+0xfffffff00a384230  b         #0xfffffff00a384ac0   ; fn+0x50
+0xfffffff00a384234  bl        #0xfffffff00a384a70   ; fn
+
+===== va 0xfffffff00a384238 in function 0xfffffff00a384238 (next 0xfffffff00a3842a0) =====
+0xfffffff00a384238  bti       c
+0xfffffff00a38423c  pacibsp   
+0xfffffff00a384240  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384244  mov       x29, sp
+0xfffffff00a384248  mov       x8, x2
+0xfffffff00a38424c  mov       x9, x1
+0xfffffff00a384250  ldr       x0, [x0, #0x98]
+0xfffffff00a384254  ldr       x1, [x4, #0x18]
+0xfffffff00a384258  ldr       x16, [x0]
+0xfffffff00a38425c  mov       x17, x0
+0xfffffff00a384260  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384264  autda     x16, x17
+0xfffffff00a384268  mov       x17, #0x568
+0xfffffff00a38426c  add       x16, x16, x17
+0xfffffff00a384270  ldr       x10, [x16]
+0xfffffff00a384274  mov       x2, x3
+0xfffffff00a384278  mov       x3, x9
+0xfffffff00a38427c  mov       x4, x8
+0xfffffff00a384280  movk      x16, #0x1043, lsl #48
+0xfffffff00a384284  blraa     x10, x16
+0xfffffff00a384288  cmp       w0, #0
+0xfffffff00a38428c  mov       w8, #0x2bc
+0xfffffff00a384290  movk      w8, #0xe000, lsl #16
+0xfffffff00a384294  csel      w0, wzr, w8, eq
+0xfffffff00a384298  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38429c  retab     
+
+===== va 0xfffffff00a3842a0 in function 0xfffffff00a3842a0 (next 0xfffffff00a3842ec) =====
+0xfffffff00a3842a0  bti       c
+0xfffffff00a3842a4  pacibsp   
+0xfffffff00a3842a8  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a3842ac  mov       x29, sp
+0xfffffff00a3842b0  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3842b4  add       x1, x1, #0x938   ; "AppleFairplayTextCrypterSession"
+0xfffffff00a3842b8  adrp      x2, #0xfffffff00b985000
+0xfffffff00a3842bc  add       x2, x2, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a3842c0  mov       w3, #0x38
+0xfffffff00a3842c4  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a3842c8  adrp      x16, #0xfffffff008329000
+0xfffffff00a3842cc  add       x16, x16, #0x458   ; 0xfffffff008329458
+0xfffffff00a3842d0  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a3842d4  mov       x17, x0
+0xfffffff00a3842d8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3842dc  pacda     x16, x17
+0xfffffff00a3842e0  str       x16, [x0]
+0xfffffff00a3842e4  ldp       x29, x30, [sp], #0x10
+0xfffffff00a3842e8  retab     
+
+===== va 0xfffffff00a3842ec in function 0xfffffff00a3842ec (next 0xfffffff00a3842f4) =====
+0xfffffff00a3842ec  bti       c
+0xfffffff00a3842f0  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3842f4 in function 0xfffffff00a3842f4 (next 0xfffffff00a38432c) =====
+0xfffffff00a3842f4  bti       c
+0xfffffff00a3842f8  pacibsp   
+0xfffffff00a3842fc  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384300  mov       x29, sp
+0xfffffff00a384304  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a384308  adrp      x16, #0xfffffff008329000
+0xfffffff00a38430c  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a384310  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384314  mov       x17, x0
+0xfffffff00a384318  movk      x17, #0xcda1, lsl #48
+0xfffffff00a38431c  pacda     x16, x17
+0xfffffff00a384320  str       x16, [x0]
+0xfffffff00a384324  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384328  retab     
+
+===== va 0xfffffff00a38432c in function 0xfffffff00a38432c (next 0xfffffff00a384364) =====
+0xfffffff00a38432c  bti       c
+0xfffffff00a384330  pacibsp   
+0xfffffff00a384334  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384338  mov       x29, sp
+0xfffffff00a38433c  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a384340  adrp      x16, #0xfffffff008329000
+0xfffffff00a384344  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a384348  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a38434c  mov       x17, x0
+0xfffffff00a384350  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384354  pacda     x16, x17
+0xfffffff00a384358  str       x16, [x0]
+0xfffffff00a38435c  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384360  retab     
+
+===== va 0xfffffff00a384364 in function 0xfffffff00a384364 (next 0xfffffff00a38436c) =====
+0xfffffff00a384364  bti       c
+0xfffffff00a384368  b         #0xfffffff00a384b60   ; fn+0xf0
+
+===== va 0xfffffff00a38436c in function 0xfffffff00a38436c (next 0xfffffff00a384374) =====
+0xfffffff00a38436c  bti       c
+0xfffffff00a384370  b         #0xfffffff00a384b60   ; fn+0xf0
+
+===== va 0xfffffff00a384374 in function 0xfffffff00a384374 (next 0xfffffff00a3843bc) =====
+0xfffffff00a384374  bti       c
+0xfffffff00a384378  pacibsp   
+0xfffffff00a38437c  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384380  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384384  add       x29, sp, #0x10
+0xfffffff00a384388  mov       x19, x0
+0xfffffff00a38438c  bl        #0xfffffff00a384b60   ; fn+0xf0
+0xfffffff00a384390  adrp      x0, #0xfffffff008329000
+0xfffffff00a384394  add       x0, x0, #0x5a0   ; 0xfffffff0083295a0
+0xfffffff00a384398  mov       x1, x19
+0xfffffff00a38439c  mov       w2, #0x38
+0xfffffff00a3843a0  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3843a4  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3843a8  autibsp   
+0xfffffff00a3843ac  eor       x16, x30, x30, lsl #1
+0xfffffff00a3843b0  tbz       x16, #0x3e, #0xfffffff00a3843b8
+0xfffffff00a3843b4  brk       #0xc471
+0xfffffff00a3843b8  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a3843bc in function 0xfffffff00a3843bc (next 0xfffffff00a3843d4) =====
+0xfffffff00a3843bc  bti       c
+0xfffffff00a3843c0  mov       x2, x1
+0xfffffff00a3843c4  mov       x1, x0
+0xfffffff00a3843c8  adrp      x0, #0xfffffff008329000
+0xfffffff00a3843cc  add       x0, x0, #0x5a0   ; 0xfffffff0083295a0
+0xfffffff00a3843d0  b         #0xfffffff00a384ad0   ; fn+0x60
+
+===== va 0xfffffff00a3843d4 in function 0xfffffff00a3843d4 (next 0xfffffff00a3843e4) =====
+0xfffffff00a3843d4  bti       c
+0xfffffff00a3843d8  adrp      x0, #0xfffffff00b985000
+0xfffffff00a3843dc  add       x0, x0, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a3843e0  ret       
+
+===== va 0xfffffff00a3843e4 in function 0xfffffff00a3843e4 (next 0xfffffff00a384430) =====
+0xfffffff00a3843e4  bti       c
+0xfffffff00a3843e8  pacibsp   
+0xfffffff00a3843ec  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a3843f0  mov       x29, sp
+0xfffffff00a3843f4  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3843f8  add       x1, x1, #0x938   ; "AppleFairplayTextCrypterSession"
+0xfffffff00a3843fc  adrp      x2, #0xfffffff00b985000
+0xfffffff00a384400  add       x2, x2, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a384404  mov       w3, #0x38
+0xfffffff00a384408  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a38440c  adrp      x16, #0xfffffff008329000
+0xfffffff00a384410  add       x16, x16, #0x458   ; 0xfffffff008329458
+0xfffffff00a384414  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384418  mov       x17, x0
+0xfffffff00a38441c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384420  pacda     x16, x17
+0xfffffff00a384424  str       x16, [x0]
+0xfffffff00a384428  ldp       x29, x30, [sp], #0x10
+0xfffffff00a38442c  retab     
+
+===== va 0xfffffff00a384430 in function 0xfffffff00a384430 (next 0xfffffff00a38449c) =====
+0xfffffff00a384430  bti       c
+0xfffffff00a384434  pacibsp   
+0xfffffff00a384438  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a38443c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384440  add       x29, sp, #0x10
+0xfffffff00a384444  adrp      x0, #0xfffffff008329000
+0xfffffff00a384448  add       x0, x0, #0x5a0   ; 0xfffffff0083295a0
+0xfffffff00a38444c  mov       w1, #0x38
+0xfffffff00a384450  bl        #0xfffffff00a384ae0   ; fn+0x70
+0xfffffff00a384454  mov       x19, x0
+0xfffffff00a384458  adrp      x20, #0xfffffff00b985000
+0xfffffff00a38445c  add       x20, x20, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a384460  mov       x1, x20
+0xfffffff00a384464  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a384468  adrp      x16, #0xfffffff008329000
+0xfffffff00a38446c  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a384470  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384474  mov       x17, x0
+0xfffffff00a384478  movk      x17, #0xcda1, lsl #48
+0xfffffff00a38447c  pacda     x16, x17
+0xfffffff00a384480  str       x16, [x0]
+0xfffffff00a384484  mov       x0, x20
+0xfffffff00a384488  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a38448c  mov       x0, x19
+0xfffffff00a384490  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384494  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384498  retab     
+
+===== va 0xfffffff00a38449c in function 0xfffffff00a38449c (next 0xfffffff00a3844b0) =====
+0xfffffff00a38449c  bti       c
+0xfffffff00a3844a0  mov       x1, x0
+0xfffffff00a3844a4  adrp      x0, #0xfffffff008329000
+0xfffffff00a3844a8  add       x0, x0, #0x5a0   ; 0xfffffff0083295a0
+0xfffffff00a3844ac  b         #0xfffffff00a384ae0   ; fn+0x70
+
+===== va 0xfffffff00a3844b0 in function 0xfffffff00a3844b0 (next 0xfffffff00a38450c) =====
+0xfffffff00a3844b0  bti       c
+0xfffffff00a3844b4  pacibsp   
+0xfffffff00a3844b8  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3844bc  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3844c0  add       x29, sp, #0x10
+0xfffffff00a3844c4  mov       x19, x0
+0xfffffff00a3844c8  adrp      x20, #0xfffffff00b985000
+0xfffffff00a3844cc  add       x20, x20, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a3844d0  mov       x1, x20
+0xfffffff00a3844d4  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a3844d8  adrp      x16, #0xfffffff008329000
+0xfffffff00a3844dc  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a3844e0  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a3844e4  mov       x17, x0
+0xfffffff00a3844e8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3844ec  pacda     x16, x17
+0xfffffff00a3844f0  str       x16, [x0]
+0xfffffff00a3844f4  mov       x0, x20
+0xfffffff00a3844f8  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a3844fc  mov       x0, x19
+0xfffffff00a384500  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384504  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384508  retab     
+
+===== va 0xfffffff00a38450c in function 0xfffffff00a38450c (next 0xfffffff00a384568) =====
+0xfffffff00a38450c  bti       c
+0xfffffff00a384510  pacibsp   
+0xfffffff00a384514  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384518  stp       x29, x30, [sp, #0x10]
+0xfffffff00a38451c  add       x29, sp, #0x10
+0xfffffff00a384520  mov       x19, x0
+0xfffffff00a384524  adrp      x20, #0xfffffff00b985000
+0xfffffff00a384528  add       x20, x20, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a38452c  mov       x1, x20
+0xfffffff00a384530  bl        #0xfffffff00a384b50   ; fn+0xe0
+0xfffffff00a384534  adrp      x16, #0xfffffff008329000
+0xfffffff00a384538  add       x16, x16, #0x3c8   ; 0xfffffff0083293c8
+0xfffffff00a38453c  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384540  mov       x17, x0
+0xfffffff00a384544  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384548  pacda     x16, x17
+0xfffffff00a38454c  str       x16, [x0]
+0xfffffff00a384550  mov       x0, x20
+0xfffffff00a384554  bl        #0xfffffff00a384bc0   ; fn+0x150
+0xfffffff00a384558  mov       x0, x19
+0xfffffff00a38455c  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384560  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384564  retab     
+
+===== va 0xfffffff00a384568 in function 0xfffffff00a384568 (next 0xfffffff00a38469c) =====
+0xfffffff00a384568  bti       c
+0xfffffff00a38456c  pacibsp   
+0xfffffff00a384570  sub       sp, sp, #0x40
+0xfffffff00a384574  stp       x22, x21, [sp, #0x10]
+0xfffffff00a384578  stp       x20, x19, [sp, #0x20]
+0xfffffff00a38457c  stp       x29, x30, [sp, #0x30]
+0xfffffff00a384580  add       x29, sp, #0x30
+0xfffffff00a384584  mov       x19, x1
+0xfffffff00a384588  mov       x20, x0
+0xfffffff00a38458c  str       xzr, [x0, #0x18]
+0xfffffff00a384590  ldr       x0, [x0, #0x10]
+0xfffffff00a384594  adrp      x1, #0xfffffff00b985000
+0xfffffff00a384598  add       x1, x1, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a38459c  bl        #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a3845a0  ldr       x21, [x0, #0x98]
+0xfffffff00a3845a4  str       xzr, [sp, #8]
+0xfffffff00a3845a8  ldr       x0, [x20, #0x20]
+0xfffffff00a3845ac  ldr       x16, [x0]
+0xfffffff00a3845b0  mov       x17, x0
+0xfffffff00a3845b4  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3845b8  autda     x16, x17
+0xfffffff00a3845bc  ldr       x8, [x16, #0xa8]!
+0xfffffff00a3845c0  movk      x16, #0x2987, lsl #48
+0xfffffff00a3845c4  blraa     x8, x16
+0xfffffff00a3845c8  mov       x1, x0
+0xfffffff00a3845cc  mov       x17, x21
+0xfffffff00a3845d0  ldpsw     x2, x3, [x20, #0x28]
+0xfffffff00a3845d4  ldr       w4, [x20, #0x30]
+0xfffffff00a3845d8  ldr       x16, [x21]
+0xfffffff00a3845dc  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3845e0  autda     x16, x17
+0xfffffff00a3845e4  mov       x17, x16
+0xfffffff00a3845e8  xpacd     x17
+0xfffffff00a3845ec  cmp       x16, x17
+0xfffffff00a3845f0  b.eq      #0xfffffff00a3845f8   ; fn+0x90
+0xfffffff00a3845f4  brk       #0xc472
+0xfffffff00a3845f8  add       x8, x16, #0x598
+0xfffffff00a3845fc  ldr       x9, [x16, #0x598]
+0xfffffff00a384600  add       x5, sp, #8
+0xfffffff00a384604  mov       x0, x21
+0xfffffff00a384608  mov       x17, x8
+0xfffffff00a38460c  movk      x17, #0x89c4, lsl #48
+0xfffffff00a384610  blraa     x9, x17
+0xfffffff00a384614  mov       x21, x0
+0xfffffff00a384618  cbz       w0, #0xfffffff00a38465c
+0xfffffff00a38461c  sxtw      x8, w21
+0xfffffff00a384620  str       x8, [sp]
+0xfffffff00a384624  adrp      x0, #0xfffffff007a16000
+0xfffffff00a384628  add       x0, x0, #0x9c0   ; "AppleFairplayTextCrypterSession::fairplayOpen() failed, error %ld
+"
+0xfffffff00a38462c  bl        #0xfffffff00a384be0   ; fn+0x170
+0xfffffff00a384630  mov       w8, #0xa65b
+0xfffffff00a384634  add       w8, w21, w8
+0xfffffff00a384638  cmp       w8, #3
+0xfffffff00a38463c  ccmp      w8, #1, #4, ls
+0xfffffff00a384640  mov       w8, #0xa415
+0xfffffff00a384644  add       w8, w21, w8
+0xfffffff00a384648  ccmp      w8, #2, #0, eq
+0xfffffff00a38464c  b.hs      #0xfffffff00a384680
+0xfffffff00a384650  mov       w8, #1
+0xfffffff00a384654  strb      w8, [x19]
+0xfffffff00a384658  b         #0xfffffff00a384664   ; fn+0xfc
+0xfffffff00a38465c  ldr       x8, [sp, #8]
+0xfffffff00a384660  str       x8, [x20, #0x18]
+0xfffffff00a384664  cmp       w21, #0
+0xfffffff00a384668  cset      w0, eq
+0xfffffff00a38466c  ldp       x29, x30, [sp, #0x30]
+0xfffffff00a384670  ldp       x20, x19, [sp, #0x20]
+0xfffffff00a384674  ldp       x22, x21, [sp, #0x10]
+0xfffffff00a384678  add       sp, sp, #0x40
+0xfffffff00a38467c  retab     
+0xfffffff00a384680  mov       w8, #-0xa416
+0xfffffff00a384684  cmp       w21, w8
+0xfffffff00a384688  b.ne      #0xfffffff00a384664   ; fn+0xfc
+0xfffffff00a38468c  adrp      x0, #0xfffffff007a16000
+0xfffffff00a384690  add       x0, x0, #0xa03   ; "Production hardware. Debug must be disabled for decrypter to work.
+"
+0xfffffff00a384694  bl        #0xfffffff00a384be0   ; fn+0x170
+0xfffffff00a384698  b         #0xfffffff00a384664   ; fn+0xfc
+
+===== va 0xfffffff00a38469c in function 0xfffffff00a38469c (next 0xfffffff00a384728) =====
+0xfffffff00a38469c  bti       c
+0xfffffff00a3846a0  ldr       x8, [x0, #0x18]
+0xfffffff00a3846a4  cbz       x8, #0xfffffff00a384724
+0xfffffff00a3846a8  pacibsp   
+0xfffffff00a3846ac  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3846b0  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3846b4  add       x29, sp, #0x10
+0xfffffff00a3846b8  mov       x19, x0
+0xfffffff00a3846bc  ldr       x0, [x0, #0x10]
+0xfffffff00a3846c0  adrp      x1, #0xfffffff00b985000
+0xfffffff00a3846c4  add       x1, x1, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a3846c8  bl        #0xfffffff00a384b20   ; fn+0xb0
+0xfffffff00a3846cc  ldr       x0, [x0, #0x98]
+0xfffffff00a3846d0  ldr       x1, [x19, #0x18]
+0xfffffff00a3846d4  ldr       x16, [x0]
+0xfffffff00a3846d8  mov       x17, x0
+0xfffffff00a3846dc  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3846e0  autda     x16, x17
+0xfffffff00a3846e4  mov       x17, x16
+0xfffffff00a3846e8  xpacd     x17
+0xfffffff00a3846ec  cmp       x16, x17
+0xfffffff00a3846f0  b.eq      #0xfffffff00a3846f8   ; fn+0x5c
+0xfffffff00a3846f4  brk       #0xc472
+0xfffffff00a3846f8  add       x2, x16, #0x570
+0xfffffff00a3846fc  ldr       x16, [x16, #0x570]
+0xfffffff00a384700  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384704  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384708  autibsp   
+0xfffffff00a38470c  eor       x17, x30, x30, lsl #1
+0xfffffff00a384710  tbz       x17, #0x3e, #0xfffffff00a384718
+0xfffffff00a384714  brk       #0xc471
+0xfffffff00a384718  mov       x17, x2
+0xfffffff00a38471c  movk      x17, #0x7866, lsl #48
+0xfffffff00a384720  braa      x16, x17
+0xfffffff00a384724  ret       
+
+===== va 0xfffffff00a384728 in function 0xfffffff00a384728 (next 0xfffffff00a3847b8) =====
+0xfffffff00a384728  bti       c
+0xfffffff00a38472c  pacibsp   
+0xfffffff00a384730  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384734  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384738  add       x29, sp, #0x10
+0xfffffff00a38473c  mov       x19, x0
+0xfffffff00a384740  bl        #0xfffffff00a38469c   ; fn
+0xfffffff00a384744  ldr       x0, [x19, #0x20]
+0xfffffff00a384748  ldr       x16, [x0]
+0xfffffff00a38474c  mov       x17, x0
+0xfffffff00a384750  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384754  autda     x16, x17
+0xfffffff00a384758  ldr       x8, [x16, #0x28]!
+0xfffffff00a38475c  movk      x16, #0x3a87, lsl #48
+0xfffffff00a384760  blraa     x8, x16
+0xfffffff00a384764  ldr       x0, [x19, #0x10]
+0xfffffff00a384768  ldr       x16, [x0]
+0xfffffff00a38476c  mov       x17, x0
+0xfffffff00a384770  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384774  autda     x16, x17
+0xfffffff00a384778  ldr       x8, [x16, #0x28]!
+0xfffffff00a38477c  movk      x16, #0x3a87, lsl #48
+0xfffffff00a384780  blraa     x8, x16
+0xfffffff00a384784  adrp      x1, #0xfffffff008329000
+0xfffffff00a384788  ldr       x1, [x1, #0x6a8]   ; 0xfffffff0083296a8
+0xfffffff00a38478c  ldr       x16, [x1, #0x80]!
+0xfffffff00a384790  mov       x0, x19
+0xfffffff00a384794  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384798  ldp       x20, x19, [sp], #0x20
+0xfffffff00a38479c  autibsp   
+0xfffffff00a3847a0  eor       x17, x30, x30, lsl #1
+0xfffffff00a3847a4  tbz       x17, #0x3e, #0xfffffff00a3847ac
+0xfffffff00a3847a8  brk       #0xc471
+0xfffffff00a3847ac  mov       x17, x1
+0xfffffff00a3847b0  movk      x17, #0xedc5, lsl #48
+0xfffffff00a3847b4  braa      x16, x17
+
+===== va 0xfffffff00a3847b8 in function 0xfffffff00a3847b8 (next 0xfffffff00a3847c0) =====
+0xfffffff00a3847b8  bti       c
+0xfffffff00a3847bc  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3847c0 in function 0xfffffff00a3847c0 (next 0xfffffff00a3847c8) =====
+0xfffffff00a3847c0  bti       c
+0xfffffff00a3847c4  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3847c8 in function 0xfffffff00a3847c8 (next 0xfffffff00a3847d0) =====
+0xfffffff00a3847c8  bti       c
+0xfffffff00a3847cc  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3847d0 in function 0xfffffff00a3847d0 (next 0xfffffff00a3847d8) =====
+0xfffffff00a3847d0  bti       c
+0xfffffff00a3847d4  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a3847d8 in function 0xfffffff00a3847d8 (next 0xfffffff00a3848e8) =====
+0xfffffff00a3847d8  bti       c
+0xfffffff00a3847dc  pacibsp   
+0xfffffff00a3847e0  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a3847e4  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3847e8  add       x29, sp, #0x10
+0xfffffff00a3847ec  adrp      x19, #0xfffffff00b985000
+0xfffffff00a3847f0  add       x19, x19, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a3847f4  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3847f8  add       x1, x1, #0x798   ; "IOTextCrypter"
+0xfffffff00a3847fc  adrp      x2, #0xfffffff008329000
+0xfffffff00a384800  ldr       x2, [x2, #0x6a0]   ; 0xfffffff0083296a0
+0xfffffff00a384804  mov       x0, x19
+0xfffffff00a384808  mov       w3, #0x88
+0xfffffff00a38480c  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a384810  adrp      x16, #0xfffffff008328000
+0xfffffff00a384814  add       x16, x16, #0xbf8   ; 0xfffffff008328bf8
+0xfffffff00a384818  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a38481c  mov       x17, x19
+0xfffffff00a384820  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384824  pacda     x16, x17
+0xfffffff00a384828  str       x16, [x19]
+0xfffffff00a38482c  adrp      x20, #0xfffffff00b985000
+0xfffffff00a384830  add       x20, x20, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a384834  adrp      x1, #0xfffffff007a16000
+0xfffffff00a384838  add       x1, x1, #0x84c   ; "TextCrypterSession"
+0xfffffff00a38483c  adrp      x2, #0xfffffff008329000
+0xfffffff00a384840  ldr       x2, [x2, #0x698]   ; 0xfffffff008329698
+0xfffffff00a384844  mov       x0, x20
+0xfffffff00a384848  mov       w3, #0x20
+0xfffffff00a38484c  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a384850  adrp      x16, #0xfffffff008328000
+0xfffffff00a384854  add       x16, x16, #0xd20   ; 0xfffffff008328d20
+0xfffffff00a384858  add       x16, x16, #0x10   ; 0xfffffff008328010
+0xfffffff00a38485c  mov       x17, x20
+0xfffffff00a384860  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384864  pacda     x16, x17
+0xfffffff00a384868  str       x16, [x20]
+0xfffffff00a38486c  adrp      x0, #0xfffffff00b985000
+0xfffffff00a384870  add       x0, x0, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a384874  adrp      x1, #0xfffffff007a16000
+0xfffffff00a384878  add       x1, x1, #0x87c   ; "AppleFairplayTextCrypter"
+0xfffffff00a38487c  mov       x2, x19
+0xfffffff00a384880  mov       w3, #0xa0
+0xfffffff00a384884  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a384888  adrp      x16, #0xfffffff008329000
+0xfffffff00a38488c  add       x16, x16, #0x330   ; 0xfffffff008329330
+0xfffffff00a384890  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384894  mov       x17, x0
+0xfffffff00a384898  movk      x17, #0xcda1, lsl #48
+0xfffffff00a38489c  pacda     x16, x17
+0xfffffff00a3848a0  str       x16, [x0]
+0xfffffff00a3848a4  adrp      x0, #0xfffffff00b985000
+0xfffffff00a3848a8  add       x0, x0, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a3848ac  adrp      x1, #0xfffffff007a16000
+0xfffffff00a3848b0  add       x1, x1, #0x938   ; "AppleFairplayTextCrypterSession"
+0xfffffff00a3848b4  mov       x2, x20
+0xfffffff00a3848b8  mov       w3, #0x38
+0xfffffff00a3848bc  bl        #0xfffffff00a384af0   ; fn+0x80
+0xfffffff00a3848c0  adrp      x16, #0xfffffff008329000
+0xfffffff00a3848c4  add       x16, x16, #0x458   ; 0xfffffff008329458
+0xfffffff00a3848c8  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a3848cc  mov       x17, x0
+0xfffffff00a3848d0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a3848d4  pacda     x16, x17
+0xfffffff00a3848d8  str       x16, [x0]
+0xfffffff00a3848dc  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a3848e0  ldp       x20, x19, [sp], #0x20
+0xfffffff00a3848e4  retab     
+
+===== va 0xfffffff00a3848e8 in function 0xfffffff00a3848e8 (next 0xfffffff00a38493c) =====
+0xfffffff00a3848e8  bti       c
+0xfffffff00a3848ec  pacibsp   
+0xfffffff00a3848f0  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a3848f4  mov       x29, sp
+0xfffffff00a3848f8  adrp      x0, #0xfffffff00b985000
+0xfffffff00a3848fc  add       x0, x0, #0xa80   ; 0xfffffff00b985a80
+0xfffffff00a384900  bl        #0xfffffff00a384b00   ; fn+0x90
+0xfffffff00a384904  adrp      x0, #0xfffffff00b985000
+0xfffffff00a384908  add       x0, x0, #0xa58   ; 0xfffffff00b985a58
+0xfffffff00a38490c  bl        #0xfffffff00a384b00   ; fn+0x90
+0xfffffff00a384910  adrp      x0, #0xfffffff00b985000
+0xfffffff00a384914  add       x0, x0, #0xa30   ; 0xfffffff00b985a30
+0xfffffff00a384918  bl        #0xfffffff00a384b00   ; fn+0x90
+0xfffffff00a38491c  adrp      x0, #0xfffffff00b985000
+0xfffffff00a384920  add       x0, x0, #0xa00   ; 0xfffffff00b985a00
+0xfffffff00a384924  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384928  autibsp   
+0xfffffff00a38492c  eor       x16, x30, x30, lsl #1
+0xfffffff00a384930  tbz       x16, #0x3e, #0xfffffff00a384938
+0xfffffff00a384934  brk       #0xc471
+0xfffffff00a384938  b         #0xfffffff00a384b00   ; fn+0x90
+
+===== va 0xfffffff00a38493c in function 0xfffffff00a38493c (next 0xfffffff00a384960) =====
+0xfffffff00a38493c  bti       c
+0xfffffff00a384940  adrp      x8, #0xfffffff00b985000
+0xfffffff00a384944  add       x8, x8, #0x9f0   ; 0xfffffff00b9859f0
+0xfffffff00a384948  ldr       x16, [x8]   ; 0xfffffff00b985000
+0xfffffff00a38494c  cbz       x16, #0xfffffff00a384958
+0xfffffff00a384950  mov       x17, #0xe4fe
+0xfffffff00a384954  braa      x16, x17
+0xfffffff00a384958  mov       w0, #0
+0xfffffff00a38495c  ret       
+
+===== va 0xfffffff00a384960 in function 0xfffffff00a384960 (next 0xfffffff00a384974) =====
+0xfffffff00a384960  bti       c
+0xfffffff00a384964  adrp      x8, #0xfffffff00b985000
+0xfffffff00a384968  add       x8, x8, #0x928   ; 0xfffffff00b985928
+0xfffffff00a38496c  add       x0, x8, #0x10   ; 0xfffffff00b985010
+0xfffffff00a384970  ret       
+
+===== va 0xfffffff00a384974 in function 0xfffffff00a384974 (next 0xfffffff00a384988) =====
+0xfffffff00a384974  bti       c
+0xfffffff00a384978  adrp      x8, #0xfffffff00b985000
+0xfffffff00a38497c  add       x8, x8, #0x928   ; 0xfffffff00b985928
+0xfffffff00a384980  add       x0, x8, #0x50   ; 0xfffffff00b985050
+0xfffffff00a384984  ret       
+
+===== va 0xfffffff00a384988 in function 0xfffffff00a384988 (next 0xfffffff00a38499c) =====
+0xfffffff00a384988  bti       c
+0xfffffff00a38498c  adrp      x8, #0xfffffff00b985000
+0xfffffff00a384990  add       x8, x8, #0x928   ; 0xfffffff00b985928
+0xfffffff00a384994  ldr       w0, [x8, #0xc]
+0xfffffff00a384998  ret       
+
+===== va 0xfffffff00a38499c in function 0xfffffff00a38499c (next 0xfffffff00a3849c0) =====
+0xfffffff00a38499c  bti       c
+0xfffffff00a3849a0  adrp      x8, #0xfffffff00b985000
+0xfffffff00a3849a4  add       x8, x8, #0x9f8   ; 0xfffffff00b9859f8
+0xfffffff00a3849a8  ldr       x16, [x8]   ; 0xfffffff00b985000
+0xfffffff00a3849ac  cbz       x16, #0xfffffff00a3849b8
+0xfffffff00a3849b0  mov       x17, #0xe4fe
+0xfffffff00a3849b4  braa      x16, x17
+0xfffffff00a3849b8  mov       w0, #0
+0xfffffff00a3849bc  ret       
+
+===== va 0xfffffff00a3849c0 in function 0xfffffff00a3849c0 (next 0xfffffff00a3849c8) =====
+0xfffffff00a3849c0  bti       c
+0xfffffff00a3849c4  brk       #1
+
+===== va 0xfffffff00a3849c8 in function 0xfffffff00a3849c8 (next 0xfffffff00a3849d0) =====
+0xfffffff00a3849c8  bti       c
+0xfffffff00a3849cc  brk       #1
+
+===== va 0xfffffff00a3849d0 in function 0xfffffff00a3849d0 (next 0xfffffff00a384a00) =====
+0xfffffff00a3849d0  bti       c
+0xfffffff00a3849d4  pacibsp   
+0xfffffff00a3849d8  sub       sp, sp, #0x20
+0xfffffff00a3849dc  stp       x29, x30, [sp, #0x10]
+0xfffffff00a3849e0  add       x29, sp, #0x10
+0xfffffff00a3849e4  adrp      x8, #0xfffffff007a16000
+0xfffffff00a3849e8  add       x8, x8, #0x7fc   ; "IOTextEncryptionFamily.cpp"
+0xfffffff00a3849ec  mov       w9, #0x6d
+0xfffffff00a3849f0  stp       x8, x9, [sp]
+0xfffffff00a3849f4  adrp      x0, #0xfffffff007a16000
+0xfffffff00a3849f8  add       x0, x0, #0x7cb   ; ""IOTextCrypter::decryptPage: no session!" @%s:%d"
+0xfffffff00a3849fc  bl        #0xfffffff00a384bd0   ; fn+0x160
+
+===== va 0xfffffff00a384a00 in function 0xfffffff00a384a00 (next 0xfffffff00a384a30) =====
+0xfffffff00a384a00  bti       c
+0xfffffff00a384a04  pacibsp   
+0xfffffff00a384a08  sub       sp, sp, #0x20
+0xfffffff00a384a0c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384a10  add       x29, sp, #0x10
+0xfffffff00a384a14  adrp      x8, #0xfffffff007a16000
+0xfffffff00a384a18  add       x8, x8, #0x7fc   ; "IOTextEncryptionFamily.cpp"
+0xfffffff00a384a1c  mov       w9, #0x78
+0xfffffff00a384a20  stp       x8, x9, [sp]
+0xfffffff00a384a24  adrp      x0, #0xfffffff007a16000
+0xfffffff00a384a28  add       x0, x0, #0x817   ; ""IOTextCrypter::endCryptSession: no session!" @%s:%d"
+0xfffffff00a384a2c  bl        #0xfffffff00a384bd0   ; fn+0x160
+
+===== va 0xfffffff00a384a30 in function 0xfffffff00a384a30 (next 0xfffffff00a384a70) =====
+0xfffffff00a384a30  bti       c
+0xfffffff00a384a34  pacibsp   
+0xfffffff00a384a38  sub       sp, sp, #0x30
+0xfffffff00a384a3c  stp       x29, x30, [sp, #0x20]
+0xfffffff00a384a40  add       x29, sp, #0x20
+0xfffffff00a384a44  ldr       w8, [x0]
+0xfffffff00a384a48  mov       w9, #0x14f
+0xfffffff00a384a4c  adrp      x10, #0xfffffff007a16000
+0xfffffff00a384a50  add       x10, x10, #0x7fc   ; "IOTextEncryptionFamily.cpp"
+0xfffffff00a384a54  adrp      x11, #0xfffffff007a16000
+0xfffffff00a384a58  add       x11, x11, #0x9b0   ; "newCryptSession"
+0xfffffff00a384a5c  stp       x10, x9, [sp, #0x10]
+0xfffffff00a384a60  stp       x11, x8, [sp]
+0xfffffff00a384a64  adrp      x0, #0xfffffff007a16000
+0xfffffff00a384a68  add       x0, x0, #0x985   ; ""%s: Unknown origin indicator %d\n" @%s:%d"
+0xfffffff00a384a6c  bl        #0xfffffff00a384bd0   ; fn+0x160
+
+===== va 0xfffffff00a384a70 in function 0xfffffff00a384a70 (next 0xfffffff00a384e70) =====
+0xfffffff00a384a70  bti       c
+0xfffffff00a384a74  pacibsp   
+0xfffffff00a384a78  sub       sp, sp, #0x20
+0xfffffff00a384a7c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384a80  add       x29, sp, #0x10
+0xfffffff00a384a84  adrp      x8, #0xfffffff007a16000
+0xfffffff00a384a88  add       x8, x8, #0x7fc   ; "IOTextEncryptionFamily.cpp"
+0xfffffff00a384a8c  mov       w9, #0x118
+0xfffffff00a384a90  stp       x8, x9, [sp]
+0xfffffff00a384a94  adrp      x0, #0xfffffff007a16000
+0xfffffff00a384a98  add       x0, x0, #0x8f8   ; ""AppleFairplayTextCrypter::sessionDidEnd(): no session!" @%s:%d"
+0xfffffff00a384a9c  bl        #0xfffffff00a384bd0   ; fn+0x160
+0xfffffff00a384aa0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384aa4  add       x17, x17, #0x5e0   ; 0xfffffff0083295e0
+0xfffffff00a384aa8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384aac  braa      x16, x17
+0xfffffff00a384ab0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384ab4  add       x17, x17, #0x5e8   ; 0xfffffff0083295e8
+0xfffffff00a384ab8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384abc  braa      x16, x17
+0xfffffff00a384ac0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384ac4  add       x17, x17, #0x5f0   ; 0xfffffff0083295f0
+0xfffffff00a384ac8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384acc  braa      x16, x17
+0xfffffff00a384ad0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384ad4  add       x17, x17, #0x5f8   ; 0xfffffff0083295f8
+0xfffffff00a384ad8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384adc  braa      x16, x17
+0xfffffff00a384ae0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384ae4  add       x17, x17, #0x600   ; 0xfffffff008329600
+0xfffffff00a384ae8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384aec  braa      x16, x17
+0xfffffff00a384af0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384af4  add       x17, x17, #0x608   ; 0xfffffff008329608
+0xfffffff00a384af8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384afc  braa      x16, x17
+0xfffffff00a384b00  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b04  add       x17, x17, #0x610   ; 0xfffffff008329610
+0xfffffff00a384b08  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b0c  braa      x16, x17
+0xfffffff00a384b10  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b14  add       x17, x17, #0x618   ; 0xfffffff008329618
+0xfffffff00a384b18  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b1c  braa      x16, x17
+0xfffffff00a384b20  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b24  add       x17, x17, #0x620   ; 0xfffffff008329620
+0xfffffff00a384b28  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b2c  braa      x16, x17
+0xfffffff00a384b30  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b34  add       x17, x17, #0x628   ; 0xfffffff008329628
+0xfffffff00a384b38  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b3c  braa      x16, x17
+0xfffffff00a384b40  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b44  add       x17, x17, #0x630   ; 0xfffffff008329630
+0xfffffff00a384b48  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b4c  braa      x16, x17
+0xfffffff00a384b50  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b54  add       x17, x17, #0x638   ; 0xfffffff008329638
+0xfffffff00a384b58  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b5c  braa      x16, x17
+0xfffffff00a384b60  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b64  add       x17, x17, #0x640   ; 0xfffffff008329640
+0xfffffff00a384b68  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b6c  braa      x16, x17
+0xfffffff00a384b70  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b74  add       x17, x17, #0x648   ; 0xfffffff008329648
+0xfffffff00a384b78  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b7c  braa      x16, x17
+0xfffffff00a384b80  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b84  add       x17, x17, #0x650   ; 0xfffffff008329650
+0xfffffff00a384b88  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b8c  braa      x16, x17
+0xfffffff00a384b90  adrp      x17, #0xfffffff008329000
+0xfffffff00a384b94  add       x17, x17, #0x658   ; 0xfffffff008329658
+0xfffffff00a384b98  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384b9c  braa      x16, x17
+0xfffffff00a384ba0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384ba4  add       x17, x17, #0x660   ; 0xfffffff008329660
+0xfffffff00a384ba8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bac  braa      x16, x17
+0xfffffff00a384bb0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384bb4  add       x17, x17, #0x668   ; 0xfffffff008329668
+0xfffffff00a384bb8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bbc  braa      x16, x17
+0xfffffff00a384bc0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384bc4  add       x17, x17, #0x670   ; 0xfffffff008329670
+0xfffffff00a384bc8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bcc  braa      x16, x17
+0xfffffff00a384bd0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384bd4  add       x17, x17, #0x678   ; 0xfffffff008329678
+0xfffffff00a384bd8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bdc  braa      x16, x17
+0xfffffff00a384be0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384be4  add       x17, x17, #0x680   ; 0xfffffff008329680
+0xfffffff00a384be8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bec  braa      x16, x17
+0xfffffff00a384bf0  adrp      x17, #0xfffffff008329000
+0xfffffff00a384bf4  add       x17, x17, #0x688   ; 0xfffffff008329688
+0xfffffff00a384bf8  ldr       x16, [x17]   ; 0xfffffff008329000
+0xfffffff00a384bfc  braa      x16, x17
+0xfffffff00a384c00  bti       c
+0xfffffff00a384c04  pacibsp   
+0xfffffff00a384c08  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384c0c  mov       x29, sp
+0xfffffff00a384c10  adrp      x1, #0xfffffff007a17000
+0xfffffff00a384c14  add       x1, x1, #0x168   ; 0xfffffff007a17168
+0xfffffff00a384c18  adrp      x2, #0xfffffff00b987000
+0xfffffff00a384c1c  add       x2, x2, #0x4f8   ; 0xfffffff00b9874f8
+0xfffffff00a384c20  mov       w3, #0x1a8
+0xfffffff00a384c24  bl        #0xfffffff00a5543ec   ; 0xfffffff00a5543ec
+0xfffffff00a384c28  adrp      x16, #0xfffffff00832a000
+0xfffffff00a384c2c  add       x16, x16, #0x3b8   ; 0xfffffff00832a3b8
+0xfffffff00a384c30  add       x16, x16, #0x10   ; 0xfffffff00832a010
+0xfffffff00a384c34  mov       x17, x0
+0xfffffff00a384c38  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384c3c  pacda     x16, x17
+0xfffffff00a384c40  str       x16, [x0]
+0xfffffff00a384c44  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384c48  retab     
+0xfffffff00a384c4c  bti       c
+0xfffffff00a384c50  b         #0xfffffff00a5543fc   ; 0xfffffff00a5543fc
+0xfffffff00a384c54  bti       c
+0xfffffff00a384c58  pacibsp   
+0xfffffff00a384c5c  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384c60  mov       x29, sp
+0xfffffff00a384c64  bl        #0xfffffff00a4cc994   ; 0xfffffff00a4cc994
+0xfffffff00a384c68  adrp      x16, #0xfffffff008329000
+0xfffffff00a384c6c  add       x16, x16, #0xf88   ; 0xfffffff008329f88
+0xfffffff00a384c70  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384c74  mov       x17, x0
+0xfffffff00a384c78  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384c7c  pacda     x16, x17
+0xfffffff00a384c80  str       x16, [x0]
+0xfffffff00a384c84  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384c88  retab     
+0xfffffff00a384c8c  bti       c
+0xfffffff00a384c90  pacibsp   
+0xfffffff00a384c94  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384c98  mov       x29, sp
+0xfffffff00a384c9c  bl        #0xfffffff00a4cc994   ; 0xfffffff00a4cc994
+0xfffffff00a384ca0  adrp      x16, #0xfffffff008329000
+0xfffffff00a384ca4  add       x16, x16, #0xf88   ; 0xfffffff008329f88
+0xfffffff00a384ca8  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384cac  mov       x17, x0
+0xfffffff00a384cb0  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384cb4  pacda     x16, x17
+0xfffffff00a384cb8  str       x16, [x0]
+0xfffffff00a384cbc  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384cc0  retab     
+0xfffffff00a384cc4  bti       c
+0xfffffff00a384cc8  b         #0xfffffff00a4cca1c   ; 0xfffffff00a4cca1c
+0xfffffff00a384ccc  bti       c
+0xfffffff00a384cd0  b         #0xfffffff00a4cca1c   ; 0xfffffff00a4cca1c
+0xfffffff00a384cd4  bti       c
+0xfffffff00a384cd8  pacibsp   
+0xfffffff00a384cdc  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384ce0  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384ce4  add       x29, sp, #0x10
+0xfffffff00a384ce8  mov       x19, x0
+0xfffffff00a384cec  bl        #0xfffffff00a4cca1c   ; 0xfffffff00a4cca1c
+0xfffffff00a384cf0  adrp      x0, #0xfffffff00834e000
+0xfffffff00a384cf4  add       x0, x0, #0x9a0   ; 0xfffffff00834e9a0
+0xfffffff00a384cf8  mov       x1, x19
+0xfffffff00a384cfc  mov       w2, #0x1a8
+0xfffffff00a384d00  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384d04  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384d08  autibsp   
+0xfffffff00a384d0c  eor       x16, x30, x30, lsl #1
+0xfffffff00a384d10  tbz       x16, #0x3e, #0xfffffff00a384d18
+0xfffffff00a384d14  brk       #0xc471
+0xfffffff00a384d18  b         #0xfffffff00a5542fc   ; 0xfffffff00a5542fc
+0xfffffff00a384d1c  bti       c
+0xfffffff00a384d20  mov       x2, x1
+0xfffffff00a384d24  mov       x1, x0
+0xfffffff00a384d28  adrp      x0, #0xfffffff00834e000
+0xfffffff00a384d2c  add       x0, x0, #0x9a0   ; 0xfffffff00834e9a0
+0xfffffff00a384d30  b         #0xfffffff00a5542fc   ; 0xfffffff00a5542fc
+0xfffffff00a384d34  bti       c
+0xfffffff00a384d38  adrp      x0, #0xfffffff00b986000
+0xfffffff00a384d3c  add       x0, x0, #0x700   ; 0xfffffff00b986700
+0xfffffff00a384d40  ret       
+0xfffffff00a384d44  bti       c
+0xfffffff00a384d48  pacibsp   
+0xfffffff00a384d4c  stp       x29, x30, [sp, #-0x10]!
+0xfffffff00a384d50  mov       x29, sp
+0xfffffff00a384d54  adrp      x1, #0xfffffff007a17000
+0xfffffff00a384d58  add       x1, x1, #0x168   ; 0xfffffff007a17168
+0xfffffff00a384d5c  adrp      x2, #0xfffffff00b987000
+0xfffffff00a384d60  add       x2, x2, #0x4f8   ; 0xfffffff00b9874f8
+0xfffffff00a384d64  mov       w3, #0x1a8
+0xfffffff00a384d68  bl        #0xfffffff00a5543ec   ; 0xfffffff00a5543ec
+0xfffffff00a384d6c  adrp      x16, #0xfffffff00832a000
+0xfffffff00a384d70  add       x16, x16, #0x3b8   ; 0xfffffff00832a3b8
+0xfffffff00a384d74  add       x16, x16, #0x10   ; 0xfffffff00832a010
+0xfffffff00a384d78  mov       x17, x0
+0xfffffff00a384d7c  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384d80  pacda     x16, x17
+0xfffffff00a384d84  str       x16, [x0]
+0xfffffff00a384d88  ldp       x29, x30, [sp], #0x10
+0xfffffff00a384d8c  retab     
+0xfffffff00a384d90  bti       c
+0xfffffff00a384d94  pacibsp   
+0xfffffff00a384d98  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384d9c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384da0  add       x29, sp, #0x10
+0xfffffff00a384da4  adrp      x0, #0xfffffff00834e000
+0xfffffff00a384da8  add       x0, x0, #0x9a0   ; 0xfffffff00834e9a0
+0xfffffff00a384dac  mov       w1, #0x1a8
+0xfffffff00a384db0  bl        #0xfffffff00a55430c   ; 0xfffffff00a55430c
+0xfffffff00a384db4  mov       x19, x0
+0xfffffff00a384db8  adrp      x20, #0xfffffff00b986000
+0xfffffff00a384dbc  add       x20, x20, #0x700   ; 0xfffffff00b986700
+0xfffffff00a384dc0  mov       x1, x20
+0xfffffff00a384dc4  bl        #0xfffffff00a4cc994   ; 0xfffffff00a4cc994
+0xfffffff00a384dc8  adrp      x16, #0xfffffff008329000
+0xfffffff00a384dcc  add       x16, x16, #0xf88   ; 0xfffffff008329f88
+0xfffffff00a384dd0  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384dd4  mov       x17, x0
+0xfffffff00a384dd8  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384ddc  pacda     x16, x17
+0xfffffff00a384de0  str       x16, [x0]
+0xfffffff00a384de4  mov       x0, x20
+0xfffffff00a384de8  bl        #0xfffffff00a55493c   ; 0xfffffff00a55493c
+0xfffffff00a384dec  mov       x0, x19
+0xfffffff00a384df0  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384df4  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384df8  retab     
+0xfffffff00a384dfc  bti       c
+0xfffffff00a384e00  mov       x1, x0
+0xfffffff00a384e04  adrp      x0, #0xfffffff00834e000
+0xfffffff00a384e08  add       x0, x0, #0x9a0   ; 0xfffffff00834e9a0
+0xfffffff00a384e0c  b         #0xfffffff00a55430c   ; 0xfffffff00a55430c
+0xfffffff00a384e10  bti       c
+0xfffffff00a384e14  pacibsp   
+0xfffffff00a384e18  stp       x20, x19, [sp, #-0x20]!
+0xfffffff00a384e1c  stp       x29, x30, [sp, #0x10]
+0xfffffff00a384e20  add       x29, sp, #0x10
+0xfffffff00a384e24  mov       x19, x0
+0xfffffff00a384e28  adrp      x20, #0xfffffff00b986000
+0xfffffff00a384e2c  add       x20, x20, #0x700   ; 0xfffffff00b986700
+0xfffffff00a384e30  mov       x1, x20
+0xfffffff00a384e34  bl        #0xfffffff00a4cc994   ; 0xfffffff00a4cc994
+0xfffffff00a384e38  adrp      x16, #0xfffffff008329000
+0xfffffff00a384e3c  add       x16, x16, #0xf88   ; 0xfffffff008329f88
+0xfffffff00a384e40  add       x16, x16, #0x10   ; 0xfffffff008329010
+0xfffffff00a384e44  mov       x17, x0
+0xfffffff00a384e48  movk      x17, #0xcda1, lsl #48
+0xfffffff00a384e4c  pacda     x16, x17
+0xfffffff00a384e50  str       x16, [x0]
+0xfffffff00a384e54  mov       x0, x20
+0xfffffff00a384e58  bl        #0xfffffff00a55493c   ; 0xfffffff00a55493c
+0xfffffff00a384e5c  mov       x0, x19
+0xfffffff00a384e60  ldp       x29, x30, [sp, #0x10]
+0xfffffff00a384e64  ldp       x20, x19, [sp], #0x20
+0xfffffff00a384e68  retab     
+0xfffffff00a384e6c  bti       c
