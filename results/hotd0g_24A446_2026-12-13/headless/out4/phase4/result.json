@@ -1,0 +1,34 @@
+{
+  "apps" : [
+
+  ],
+  "bundle" : "com.sptm-lab.hotd0g",
+  "bundleRootGrant" : {
+    "detail" : "NSPOSIXErrorDomain 1 The operation couldn’t be completed. Operation not permitted",
+    "entries" : -1,
+    "ino" : 9903,
+    "ok" : false,
+    "path" : "\/private\/var\/containers\/Bundle\/Application",
+    "resolved" : "",
+    "stage" : "refused",
+    "tokenBytes" : 0,
+    "tokenClass" : "none",
+    "writable" : false
+  },
+  "connect" : {
+    "control" : "0 shortcuts",
+    "ok" : true,
+    "protocolReal" : 1,
+    "shortcutCount" : 0
+  },
+  "finished" : "2026-12-16T04:13:36Z",
+  "identity" : {
+    "build" : "24A446",
+    "bundleID" : "com.sptm-lab.hotd0g",
+    "machine" : "iPhone17,5",
+    "os" : "27.0.1",
+    "pid" : 9016,
+    "uid" : 501
+  },
+  "started" : "2026-12-16T04:13:31Z"
+}

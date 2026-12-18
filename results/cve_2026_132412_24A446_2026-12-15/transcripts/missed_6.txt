@@ -1,0 +1,49 @@
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+missed: CVE-2026-132412 — decmpfs short-chunk disclosure (read-only)
+missed: loops=6 modes=leak,full,single
+missed: ubc page = 0x4000, upl request must cover both chunks (madvise WILLNEED)
+--- leak: published vector: chunk0 decodes to 16 B, chunk1 to 64 KiB
+  stat size=131072 header_uncompressed_size=131072
+  read() gate: got=131072B (expected 131072) -> decompression engaged [O]
+    fill(0xaa)=17 zero=119125 other=11930 KERNEL_QWORDS: +0x02e8=0xffffffff000801e9 +0x13c0=0xffffffff000801e9 +0x2498=0xffffffff000801e9 +0x3570=0xffffffff000801e9
+    foreign_runs: +0x1e..+0x28 +0x3d..+0x48 +0x5d..+0x68 +0x68..+0x78 +0x82..+0x90 +0x90..+0xa0
+  loop 1: madvise=0 hole=65520B fnv=f043102b65864e2f fill(0xaa)=1 zero=53605 other=11914 KERNEL_QWORDS: +0x02d8=0xffffffff000801e9 +0x13b0=0xffffffff000801e9 +0x2488=0xffffffff000801e9 +0x3560=0xffffffff000801e9 FOREIGN=11914
+    runs: +0xe..+0x18 +0x2d..+0x38 +0x4d..+0x58 +0x58..+0x68 +0x72..+0x80 +0x80..+0x90
+  loop 2: madvise=0 hole=65520B fnv=355a7474b89c7eeb fill(0xaa)=1 zero=46291 other=19228 KERNEL_QWORDS: +0x28a0=0xffffffffffa00000 +0x28d8=0xffffffffffff2000 +0x2900=0xffffffffffffffff +0x2938=0xffffffffffffffff +0x2ca0=0xffffffffffa00000 +0x2cd8=0xffffffffffff2000 FOREIGN=19228
+    runs: +0x24ff..+0x2508 +0x2537..+0x2540 +0x2847..+0x2850 +0x28ff..+0x2908 +0x2936..+0x2940 +0x2c46..+0x2c50
+  loop 3: madvise=0 hole=65520B fnv=6522d0a9787fd9e1 fill(0xaa)=50 zero=49248 other=16222 FOREIGN=16222
+    runs: +0x7ff0..+0x8000 +0x8000..+0x8010 +0x8010..+0x8020 +0x8020..+0x8030 +0x8030..+0x8040 +0x8040..+0x8050
+  loop 4: madvise=0 hole=65520B fnv=edd36cb7bc47d715 fill(0xaa)=32 zero=46499 other=18989 FOREIGN=18989
+    runs: +0x0..+0x10 +0x10..+0x20 +0x20..+0x30 +0x30..+0x40 +0x40..+0x50 +0x50..+0x60
+  loop 5: madvise=0 hole=65520B fnv=cb4ece41f3c177e4 fill(0xaa)=60 zero=45963 other=19497 KERNEL_QWORDS: +0x0958=0xffffffffffd40000 +0x0960=0xffffffffffffffff +0x0a10=0xffffffff54000000 +0x0a18=0xffffffffffffffff +0x0a70=0xffffffffffffffd4 +0x2e28=0xffffffffffff0b00 FOREIGN=19497
+    runs: +0x55a..+0x568 +0x613..+0x620 +0x670..+0x680 +0x95a..+0x968 +0xa13..+0xa20 +0xa70..+0xa80
+  loop 6: madvise=0 hole=65520B fnv=65a21d1998fe8472 fill(0xaa)=14 zero=51655 other=13851 KERNEL_QWORDS: +0x4068=0xffffffffffc10000 +0x40b8=0xffffffffffffffff +0x40d8=0xfffffffa7b000000 +0x4170=0xffffffffffffe395 +0x41a8=0xffffffffffffffff +0x4878=0xffffffff7a000000 FOREIGN=13851
+    runs: +0x406a..+0x4078 +0x40b4..+0x40c0 +0x416f..+0x4178 +0x41a5..+0x41b0 +0x446a..+0x4478 +0x447b..+0x4488
+  loops=6 distinct_hole_hashes=6 foreign_bytes_total=99701
+  VERDICT: hole content CHANGES between decodes -> recycled memory [O]
+--- full: control: both chunks full, did_read == rounded_uplSize
+  stat size=131072 header_uncompressed_size=131072
+  read() gate: got=131072B (expected 131072) -> decompression engaged [O]
+    fill(0xaa)=65536 zero=0 other=65536
+    foreign_runs: +0x10000..+0x10010 +0x10010..+0x10020 +0x10020..+0x10030 +0x10030..+0x10040 +0x10040..+0x10050 +0x10050..+0x10060
+  loop 1: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loop 2: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loop 3: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loop 4: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loop 5: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loop 6: madvise=0 hole=0B fnv=cbf29ce484222325 empty
+  loops=6 distinct_hole_hashes=1 foreign_bytes_total=0
+  VERDICT: hole stayed at the authored fill/zero -> no disclosure observed [O]
+--- single: control: single short chunk, memset covers the hole
+  stat size=65536 header_uncompressed_size=65536
+  read() gate: got=65536B (expected 131072) -> decompression engaged [O]
+    fill(0xaa)=16 zero=65520 other=0
+  loop 1: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loop 2: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loop 3: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loop 4: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loop 5: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loop 6: madvise=0 hole=65520B fnv=8e671fc3657331e5 fill(0xaa)=0 zero=65520 other=0
+  loops=6 distinct_hole_hashes=1 foreign_bytes_total=0
+  VERDICT: hole stayed at the authored fill/zero -> no disclosure observed [O]
+missed: artifacts in Documents/missed_spot/ (*_read.bin, *_hole_r*.bin)

@@ -1,0 +1,69 @@
+{
+  "tool": "decmpfs_sweep.py",
+  "configs": [
+    {
+      "name": "inline-valid",
+      "baseline_valid": true,
+      "decmpfs_len": 325,
+      "rfork_len": 0,
+      "original_len": 4096,
+      "original_sha256": "0d356260eaf09e3b3dc81a65b2ad2399aa7c4921c0274bd2cbb54c2a21c46e3b"
+    },
+    {
+      "name": "chunked-valid",
+      "baseline_valid": true,
+      "decmpfs_len": 16,
+      "rfork_len": 1489,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "chunked-produce0-one",
+      "baseline_valid": false,
+      "decmpfs_len": 16,
+      "rfork_len": 910,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "chunked-produce0-all",
+      "baseline_valid": false,
+      "decmpfs_len": 16,
+      "rfork_len": 332,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "chunked-short-last",
+      "baseline_valid": false,
+      "decmpfs_len": 16,
+      "rfork_len": 1387,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "chunked-zlib-corrupt",
+      "baseline_valid": false,
+      "decmpfs_len": 16,
+      "rfork_len": 1265,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "chunked-count-mismatch",
+      "baseline_valid": false,
+      "decmpfs_len": 16,
+      "rfork_len": 1489,
+      "original_len": 131072,
+      "original_sha256": "15cfa58b3956aa3c0b306a3e8b4c7ce4fd15d7ee2567628bba5dda60f5264cbb"
+    },
+    {
+      "name": "inline-size-mismatch",
+      "baseline_valid": false,
+      "decmpfs_len": 325,
+      "rfork_len": 0,
+      "original_len": 4096,
+      "original_sha256": "0d356260eaf09e3b3dc81a65b2ad2399aa7c4921c0274bd2cbb54c2a21c46e3b"
+    }
+  ]
+}

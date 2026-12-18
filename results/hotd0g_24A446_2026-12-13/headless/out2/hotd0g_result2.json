@@ -1,0 +1,347 @@
+{
+  "bookmarkGrants" : [
+    {
+      "grant" : {
+        "after" : {
+          "entryCount" : -1,
+          "errnoValue" : 2,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "before" : {
+          "entryCount" : -1,
+          "errnoValue" : 2,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "error" : "lstat failed, errno=2 — UNTESTED, not denied",
+        "handle" : -1,
+        "ok" : false,
+        "stage" : "lstat",
+        "tokenBytes" : 0,
+        "tokenClass" : "none"
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 2,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Cookies\/Cookies.binarycookies",
+      "status" : {
+        "entryCount" : -1,
+        "errnoValue" : 2,
+        "exists" : false,
+        "gid" : 0,
+        "isDir" : false,
+        "listable" : 0,
+        "modeString" : "?????????",
+        "mtime" : 0,
+        "readable" : false,
+        "size" : 0,
+        "uid" : 0,
+        "writable" : false
+      }
+    },
+    {
+      "grant" : {
+        "after" : {
+          "entryCount" : -1,
+          "errnoValue" : 0,
+          "exists" : true,
+          "gid" : 501,
+          "isDir" : true,
+          "listable" : 0,
+          "modeString" : "drwxr-xr-x",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 224,
+          "uid" : 501,
+          "writable" : false
+        },
+        "before" : {
+          "entryCount" : -1,
+          "errnoValue" : 0,
+          "exists" : true,
+          "gid" : 501,
+          "isDir" : true,
+          "listable" : 0,
+          "modeString" : "drwxr-xr-x",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 224,
+          "uid" : 501,
+          "writable" : false
+        },
+        "error" : "NSPOSIXErrorDomain 1",
+        "handle" : -1,
+        "ok" : false,
+        "resolvedPath" : "",
+        "stage" : "no-token",
+        "tokenBytes" : 0,
+        "tokenClass" : "none"
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 1,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Cookies",
+      "status" : {
+        "entryCount" : -1,
+        "errnoValue" : 0,
+        "exists" : true,
+        "gid" : 501,
+        "isDir" : true,
+        "listable" : 0,
+        "modeString" : "drwxr-xr-x",
+        "mtime" : 0,
+        "readable" : false,
+        "size" : 224,
+        "uid" : 501,
+        "writable" : false
+      }
+    },
+    {
+      "grant" : {
+        "after" : {
+          "entryCount" : -1,
+          "errnoValue" : 1,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "before" : {
+          "entryCount" : -1,
+          "errnoValue" : 1,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "error" : "lstat failed, errno=1 — UNTESTED, not denied",
+        "handle" : -1,
+        "ok" : false,
+        "stage" : "lstat",
+        "tokenBytes" : 0,
+        "tokenClass" : "none"
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 20,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Safari\/History.db",
+      "status" : {
+        "entryCount" : -1,
+        "errnoValue" : 1,
+        "exists" : false,
+        "gid" : 0,
+        "isDir" : false,
+        "listable" : 0,
+        "modeString" : "?????????",
+        "mtime" : 0,
+        "readable" : false,
+        "size" : 0,
+        "uid" : 0,
+        "writable" : false
+      }
+    },
+    {
+      "grant" : {
+        "after" : {
+          "entryCount" : -1,
+          "errnoValue" : 1,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "before" : {
+          "entryCount" : -1,
+          "errnoValue" : 1,
+          "exists" : false,
+          "gid" : 0,
+          "isDir" : false,
+          "listable" : 0,
+          "modeString" : "?????????",
+          "mtime" : 0,
+          "readable" : false,
+          "size" : 0,
+          "uid" : 0,
+          "writable" : false
+        },
+        "error" : "lstat failed, errno=1 — UNTESTED, not denied",
+        "handle" : -1,
+        "ok" : false,
+        "stage" : "lstat",
+        "tokenBytes" : 0,
+        "tokenClass" : "none"
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 20,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Accounts\/Accounts3.sqlite",
+      "status" : {
+        "entryCount" : -1,
+        "errnoValue" : 1,
+        "exists" : false,
+        "gid" : 0,
+        "isDir" : false,
+        "listable" : 0,
+        "modeString" : "?????????",
+        "mtime" : 0,
+        "readable" : false,
+        "size" : 0,
+        "uid" : 0,
+        "writable" : false
+      }
+    }
+  ],
+  "bundle" : "com.sptm-lab.hotd0g",
+  "connect" : {
+    "control" : "0 shortcuts",
+    "ok" : true,
+    "protocolReal" : 1,
+    "shortcutCount" : 0
+  },
+  "containerRoot" : {
+    "entries" : [
+
+    ],
+    "errnoValue" : 1,
+    "ok" : false
+  },
+  "copy_accounts_head.bin" : {
+    "errno" : 1,
+    "ok" : false,
+    "path" : "\/private\/var\/mobile\/Library\/Accounts\/Accounts3.sqlite"
+  },
+  "copy_cookies_head.bin" : {
+    "errno" : 2,
+    "ok" : false,
+    "path" : "\/private\/var\/mobile\/Library\/Cookies\/Cookies.binarycookies"
+  },
+  "copy_sms_head.bin" : {
+    "errno" : 1,
+    "ok" : false,
+    "path" : "\/private\/var\/mobile\/Library\/SMS\/sms.db"
+  },
+  "finished" : "2026-12-16T03:44:46Z",
+  "identity" : {
+    "build" : "24A446",
+    "bundleID" : "com.sptm-lab.hotd0g",
+    "machine" : "iPhone17,5",
+    "os" : "27.0.1",
+    "pid" : 8768,
+    "uid" : 501
+  },
+  "log" : [
+    "dlopen VoiceShortcuts -> ok",
+    "dlopen LinkServices -> ok",
+    "dlopen LinkMetadata -> ok",
+    "dlopen WorkflowKit -> ok",
+    "dlopen FileProvider -> ok",
+    "interface built from REAL VCVoiceShortcutManagerXPCInterface",
+    "xpc_connect com.apple.siri.VoiceShortcuts.xpc -> resumed",
+    "CONTROL getVoiceShortcuts -> count=0 error=none",
+    "grant \/private\/var\/mobile\/Library\/Cookies\/Cookies.binarycookies",
+    "  BEFORE exists=0 readable=0 writable=0 listable=0 entries=-1 errno=2",
+    "  cannot lstat (errno=2) -> UNTESTED, bookmark cannot be built",
+    "grant \/private\/var\/mobile\/Library\/Cookies",
+    "  BEFORE exists=1 readable=0 writable=0 listable=0 entries=-1 errno=0",
+    "  bookmark built: 1180 B",
+    "  resolveBookmarkData -> wrapper=nil url=nil scope=0B error=NSPOSIXErrorDomain 1",
+    "grant \/private\/var\/mobile\/Library\/Safari\/History.db",
+    "  BEFORE exists=0 readable=0 writable=0 listable=0 entries=-1 errno=1",
+    "  cannot lstat (errno=1) -> UNTESTED, bookmark cannot be built",
+    "grant \/private\/var\/mobile\/Library\/Accounts\/Accounts3.sqlite",
+    "  BEFORE exists=0 readable=0 writable=0 listable=0 entries=-1 errno=1",
+    "  cannot lstat (errno=1) -> UNTESTED, bookmark cannot be built",
+    "grant \/private\/var\/mobile\/Library\/Mobile Documents",
+    "  BEFORE exists=1 readable=0 writable=0 listable=0 entries=-1 errno=0",
+    "  bookmark built: 1204 B",
+    "  resolveBookmarkData -> wrapper=FPSandboxingURLWrapper url=\/private\/var\/mobile\/Library\/Mobile Documents scope=216B error=none",
+    "  token class=read (216 B), sandbox_extension_consume -> 1",
+    "  AFTER  readable=1 writable=0 listable=1 entries=61",
+    "  >>> NEW ACCESS (was denied before the grant)"
+  ],
+  "neighbours" : [
+
+  ],
+  "photosRows" : [
+    {
+      "grant" : {
+        "error" : "path must be under \/private\/var\/mobile\/Media or \/private\/var\/mobile\/Containers",
+        "ok" : false
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 1,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Cookies"
+    },
+    {
+      "grant" : {
+        "error" : "path must be under \/private\/var\/mobile\/Media or \/private\/var\/mobile\/Containers",
+        "ok" : false
+      },
+      "list" : {
+        "entries" : [
+
+        ],
+        "errnoValue" : 1,
+        "ok" : false
+      },
+      "path" : "\/private\/var\/mobile\/Library\/Safari"
+    }
+  ],
+  "started" : "2026-12-16T03:44:46Z"
+}

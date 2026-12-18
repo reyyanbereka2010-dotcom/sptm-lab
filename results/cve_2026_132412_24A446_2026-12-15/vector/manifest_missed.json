@@ -1,0 +1,19 @@
+{
+ "configs": [
+  {
+   "name": "missed-leak",
+   "note": "CVE-2026-132412: chunk0 decodes to 16 B, chunk1 to 64 KiB; hole [16,65536)",
+   "baseline_valid": false
+  },
+  {
+   "name": "missed-full",
+   "note": "control: both chunks full 64 KiB; nothing may be uninitialised",
+   "baseline_valid": true
+  },
+  {
+   "name": "missed-single",
+   "note": "control: single 16-B chunk; memset must zero [16,65536)",
+   "baseline_valid": true
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+host: 27.2.1 26B131  fs: /
+leak (published vector):
+This system is patched. read() returned 0 (errno=0).
+  rc=1 bytes=0
+full (both chunks 64 KiB, control):
+  rc=0 bytes=65520
+single (one 16-B chunk, control):
+This system is patched. read() returned 0 (errno=0).
+  rc=1 bytes=0

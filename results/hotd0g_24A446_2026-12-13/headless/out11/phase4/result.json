@@ -1,0 +1,647 @@
+{
+  "bundle" : "com.sptm-lab.hotd0g",
+  "bundleFidGrants" : [
+    {
+      "appPath" : "\/private\/var\/containers\/Bundle\/Application\/E176028C-16F4-4A45-9091-92B66C157CA0\/IPADecrypt.app",
+      "bundleID" : "local.ipalab.app",
+      "grantApp" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1521049,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/E176028C-16F4-4A45-9091-92B66C157CA0\/IPADecrypt.app",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "grantDir" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1521137,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/E176028C-16F4-4A45-9091-92B66C157CA0",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "listAfter" : {
+        "entries" : {
+          "arrayCount" : 0
+        },
+        "errnoValue" : 1,
+        "ok" : false
+      }
+    },
+    {
+      "appPath" : "\/private\/var\/containers\/Bundle\/Application\/9F4CA962-91F2-4FAF-AA8D-2326E93F0EA3\/Capy.app",
+      "bundleID" : "ai.capy.app",
+      "grantApp" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1517073,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/9F4CA962-91F2-4FAF-AA8D-2326E93F0EA3\/Capy.app",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "grantDir" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1518771,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/9F4CA962-91F2-4FAF-AA8D-2326E93F0EA3",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "listAfter" : {
+        "entries" : {
+          "arrayCount" : 0
+        },
+        "errnoValue" : 1,
+        "ok" : false
+      }
+    },
+    {
+      "appPath" : "\/private\/var\/containers\/Bundle\/Application\/144FFFB1-4105-4FC6-BD6C-9140C2BC5991\/HollowKnight.app",
+      "bundleID" : "com.GLESign.HollowKnight",
+      "grantApp" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1411497,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/144FFFB1-4105-4FC6-BD6C-9140C2BC5991\/HollowKnight.app",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "grantDir" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1411927,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/144FFFB1-4105-4FC6-BD6C-9140C2BC5991",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "listAfter" : {
+        "entries" : {
+          "arrayCount" : 0
+        },
+        "errnoValue" : 1,
+        "ok" : false
+      }
+    },
+    {
+      "appPath" : "\/private\/var\/containers\/Bundle\/Application\/3FCDF768-93F8-4A4E-B596-D3EF678ED52D\/Keycaps.app",
+      "bundleID" : "com.superartwork.keycaps.beta",
+      "grantApp" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1197611,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/3FCDF768-93F8-4A4E-B596-D3EF678ED52D\/Keycaps.app",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "grantDir" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1205844,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/3FCDF768-93F8-4A4E-B596-D3EF678ED52D",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "listAfter" : {
+        "entries" : {
+          "arrayCount" : 0
+        },
+        "errnoValue" : 1,
+        "ok" : false
+      }
+    },
+    {
+      "appPath" : "\/private\/var\/containers\/Bundle\/Application\/6ADCA9E6-09F3-4D81-83BB-67258AE929B5\/Yab.app",
+      "bundleID" : "dev.serafim.fast.iphone",
+      "grantApp" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1414077,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/6ADCA9E6-09F3-4D81-83BB-67258AE929B5\/Yab.app",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "grantDir" : {
+        "detail" : "NSFileProviderErrorDomain -1005 The file doesn’t exist.",
+        "entries" : -1,
+        "ino" : 1414612,
+        "ok" : false,
+        "path" : "\/private\/var\/containers\/Bundle\/Application\/6ADCA9E6-09F3-4D81-83BB-67258AE929B5",
+        "resolved" : "",
+        "stage" : "refused",
+        "tokenBytes" : 0,
+        "tokenClass" : "none",
+        "writable" : false
+      },
+      "listAfter" : {
+        "entries" : {
+          "arrayCount" : 0
+        },
+        "errnoValue" : 1,
+        "ok" : false
+      }
+    }
+  ],
+  "bundleProbePath" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/probe.bin",
+  "connect" : {
+    "control" : "0 shortcuts",
+    "ok" : true,
+    "protocolReal" : 1,
+    "shortcutCount" : 0
+  },
+  "controls" : {
+    "full_readModel" : {
+      "cryptid" : 2,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmifull\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "full_readNull" : {
+      "cryptid" : 16,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmifull\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "full_readUnfree" : {
+      "cryptid" : 1,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmifull\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "probeReadNull" : {
+      "cryptid" : 16,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "selfExecNull" : {
+      "cryptid" : 16,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : true,
+      "len" : 16384,
+      "offset" : 0,
+      "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/hotd0g",
+      "prot" : 5,
+      "ret" : -1,
+      "size" : 261952,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "selfExecUnfree" : {
+      "cryptid" : 1,
+      "errnoText" : "Operation not permitted",
+      "execMap" : true,
+      "len" : 16384,
+      "offset" : 0,
+      "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/hotd0g",
+      "prot" : 5,
+      "ret" : -1,
+      "size" : 261952,
+      "stage" : "mremap-err",
+      "syscallErrno" : 1
+    },
+    "small_readModel" : {
+      "cryptid" : 2,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmiapp\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "small_readNull" : {
+      "cryptid" : 16,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmiapp\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    },
+    "small_readUnfree" : {
+      "cryptid" : 1,
+      "errnoText" : "Cannot allocate memory",
+      "execMap" : false,
+      "len" : 16384,
+      "offset" : 16384,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmiapp\/MiniMotorwaysIntro",
+      "prot" : 1,
+      "ret" : -1,
+      "size" : 88480,
+      "stage" : "mremap-err",
+      "syscallErrno" : 12
+    }
+  },
+  "execMapBundleProbe" : {
+    "errno" : 1,
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/probe.bin",
+    "ret" : -1
+  },
+  "execMapProbe" : {
+    "errno" : 1,
+    "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+    "ret" : -1
+  },
+  "execMapSelf" : {
+    "errno" : 0,
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/hotd0g",
+    "ret" : 0
+  },
+  "execMapSelfCopy" : {
+    "errno" : 1,
+    "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/selfcopy.bin",
+    "ret" : -1
+  },
+  "execMapStaged_full" : {
+    "errno" : 1,
+    "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmifull\/MiniMotorwaysIntro",
+    "ret" : -1
+  },
+  "execMapStaged_small" : {
+    "errno" : 1,
+    "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmiapp\/MiniMotorwaysIntro",
+    "ret" : -1
+  },
+  "finished" : "2026-12-16T04:35:55Z",
+  "identity" : {
+    "build" : "24A446",
+    "bundleID" : "com.sptm-lab.hotd0g",
+    "machine" : "iPhone17,5",
+    "os" : "27.0.1",
+    "pid" : 9080,
+    "uid" : 501
+  },
+  "probeFileStatus" : {
+    "entryCount" : -1,
+    "errnoValue" : 0,
+    "exists" : true,
+    "gid" : 501,
+    "isDir" : false,
+    "listable" : 0,
+    "modeString" : "-rwxr-xr-x",
+    "mtime" : 1793828053,
+    "readable" : true,
+    "size" : 88480,
+    "uid" : 501,
+    "writable" : true
+  },
+  "staged_full_exists" : true,
+  "staged_full_path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmifull\/MiniMotorwaysIntro",
+  "staged_small_exists" : true,
+  "staged_small_path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/mmiapp\/MiniMotorwaysIntro",
+  "started" : "2026-12-16T04:35:50Z",
+  "variants" : {
+    "bundle-exec" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mapErrno" : 1,
+      "mode" : "exec",
+      "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "bundle-model" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 2,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "model",
+      "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "bundle-rr" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "rr",
+      "path" : "\/private\/var\/containers\/Bundle\/Application\/3D84EEBC-2528-4F4E-88BA-8C6EA5B502AC\/hotd0g.app\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "exec" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mapErrno" : 1,
+      "mode" : "exec",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "jit" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mapErrno" : 22,
+      "mode" : "jit",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "model" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 2,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "model",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "model-pre" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 2,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "model-pre",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "protect" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "protect",
+      "mprotectErrno" : 13,
+      "mprotectRet" : -1,
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "rr" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "rr",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "rr-base" : {
+      "addrOffset" : 0,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 32768,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "rr-base",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    },
+    "rr-pre" : {
+      "addrOffset" : 16384,
+      "callCryptid" : 1,
+      "cipherZero" : 70,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "errnoText" : "Operation not permitted",
+      "len" : 16384,
+      "mach" : {
+        "cpusubtype" : 0,
+        "cputype" : 16777228,
+        "cryptid" : 1,
+        "cryptoff" : 16384,
+        "cryptsize" : 16384,
+        "hasCrypt" : true,
+        "magic" : "0xfeedfacf"
+      },
+      "mode" : "rr-pre",
+      "path" : "\/var\/mobile\/Containers\/Data\/Application\/BF0A6D07-65A5-4429-A4BD-27E2E616DD76\/Documents\/probe.bin",
+      "prefaultByte" : 20,
+      "prot" : 1,
+      "size" : 88480,
+      "stage" : "mremap_encrypted",
+      "syscallErrno" : 1,
+      "syscallRet" : -1
+    }
+  }
+}

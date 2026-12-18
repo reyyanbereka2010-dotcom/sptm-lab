@@ -1,0 +1,70 @@
+{
+  "bundle" : "com.sptm-lab.hotd0g",
+  "bundlePath" : "\/private\/var\/containers\/Bundle\/Application\/9B68859A-E16E-4438-A702-EA5D0F09FC2F\/hotd0g_unseal.app",
+  "finished" : "2026-12-16T04:52:20Z",
+  "scInfoFiles" : [
+    "MiniMotorwaysIntro.sinf",
+    "MiniMotorwaysIntro.supf",
+    "MiniMotorwaysIntro.supp",
+    "MiniMotorwaysIntro.supx",
+    "MiniMotorwaysIntro.v4.supp",
+    "MiniMotorwaysIntro.v5.supf",
+    "UnityFramework.sinf",
+    "UnityFramework.supf",
+    "UnityFramework.supp",
+    "UnityFramework.supx",
+    "UnityFramework.v4.supp",
+    "UnityFramework.v5.supf"
+  ],
+  "stagedFiles" : {
+    "MiniMotorwaysIntro" : true,
+    "UnityFramework" : true
+  },
+  "started" : "2026-12-16T04:52:19Z",
+  "targets" : {
+    "MiniMotorwaysIntro" : {
+      "cipherChanged" : true,
+      "cipherHead" : "14d8c807b4c73ed26f23d8efefcd45dc7c1cf0daf12fd7e8c1c618466575aa39",
+      "cpusubtype" : 0,
+      "cputype" : 16777228,
+      "cryptidOriginal" : 1,
+      "cryptidPatchErrno" : 2,
+      "cryptidPatchRet" : 4,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x4000",
+      "input" : "\/private\/var\/containers\/Bundle\/Application\/9B68859A-E16E-4438-A702-EA5D0F09FC2F\/hotd0g_unseal.app\/MiniMotorwaysIntro",
+      "magic" : "0xfeedfacf",
+      "name" : "MiniMotorwaysIntro",
+      "output" : "\/var\/mobile\/Containers\/Data\/Application\/81D8DF62-3E57-45FE-9917-A16977C2109D\/Documents\/phase5\/MiniMotorwaysIntro.decrypted",
+      "outputSha256" : "8be68370e9d06b7f5cd6b0626075b19cfba905c6dfe3b9ad73a5b7736817f559",
+      "plainHead" : "f657bda9f44f01a9fd7b02a9fd83009155000090a04240f9a2000094fd031daa",
+      "size" : 88480,
+      "stage" : "decrypted",
+      "syscallErrno" : 0,
+      "syscallRet" : 0,
+      "written" : 88480
+    },
+    "UnityFramework" : {
+      "cipherChanged" : true,
+      "cipherHead" : "ac48039e01e51fce488d09a9de9008460b5d99ff7464238753330c6b5e01b507",
+      "cpusubtype" : 0,
+      "cputype" : 16777228,
+      "cryptidOriginal" : 1,
+      "cryptidPatchErrno" : 2,
+      "cryptidPatchRet" : 4,
+      "cryptoff" : "0x4000",
+      "cryptsize" : "0x3ab0000",
+      "input" : "\/private\/var\/containers\/Bundle\/Application\/9B68859A-E16E-4438-A702-EA5D0F09FC2F\/hotd0g_unseal.app\/UnityFramework",
+      "magic" : "0xfeedfacf",
+      "name" : "UnityFramework",
+      "output" : "\/var\/mobile\/Containers\/Data\/Application\/81D8DF62-3E57-45FE-9917-A16977C2109D\/Documents\/phase5\/UnityFramework.decrypted",
+      "outputSha256" : "90d0d3842170f5f0465c3720bc64149888a020df204a9df3767e540ac98a2125",
+      "plainHead" : "0000000000000000000000000000000000000000000000000000000000000000",
+      "size" : 68347424,
+      "stage" : "decrypted",
+      "syscallErrno" : 0,
+      "syscallRet" : 0,
+      "written" : 68347424
+    }
+  }
+}
