@@ -1,5 +1,13 @@
 # TOCTOU in SPTM DART page retyping allows DMA access to a page during the GMMU drain window
 
+> **Branch note (2026-12-11 device-branch split):** This branch is
+> `ios-26.4.1-t8140-root-16e` for **iPhone 16e (`iPhone17,5` / `t8140`)**. The
+> SPTM 27.0.1/27.2 campaign scripts and tests referenced below live on
+> `ios-27.0.1-t8110-iphone14,6` (iPhone14,6 / `t8110`), and the raw
+> `sptm_27.*.{bin,im4p}` binary inputs were stripped during the split (commits
+> `6b57e8e5` / `6b9e06e4`; preserved at tag `pre-device-split-2026-12-11` /
+> `133fe0d2`). See `CLAUDE.md` and `STATUS.md` for current topology and state.
+
 ## Status and claim boundary
 
 This package is designed to audit a **suspected** timing property in Apple

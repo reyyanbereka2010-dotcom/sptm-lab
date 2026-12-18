@@ -136,3 +136,31 @@ lab/tmp_work/
 !/results/iosurface_osdata_uaf_console_2026-11-22/*.md
 # kernelcache binaries that crept into the tree
 **/kernelcache.release.*
+
+# ==== storage cleanup 2026-12-18: disk images & .analysis/ binary dumps ====
+# Rootfs / cryptex disk images (never commit; e.g. 141-10228-224.dmg*)
+*.dmg
+*.dmg.aea
+
+# Extracted dyld shared caches and Mach-O/disasm dumps under .analysis/
+# NOTE: Small helper scripts (.analysis/*.py, incl. annot_dis.py & trace_sb_sel.py)
+#       and text diffs (.analysis/disp/, .analysis/necp/, *.txt) stay unignored.
+# NOTE: glyph_24A446/ (76 files) and glyph_24B156/ (78 files) still have ~15 GiB
+#       tracked in the git index (.gitignore does not untrack them); glyph_host/
+#       has 1 tracked binary (9.9 MB). See docs/STORAGE_OFFLOAD_PLAN.md for the
+#       `git rm -r --cached` step before offloading.
+/.analysis/glyph_24A446/
+/.analysis/glyph_24B156/
+/.analysis/glyph_host/
+/.analysis/airtraffic/
+/.analysis/calendarfoundation/
+/.analysis/exclaves_indicator_*/
+/.analysis/fairplay_*/
+/.analysis/fpck/
+/.analysis/linkd/
+/.analysis/linsvc/
+/.analysis/sbx_mcm/
+/.analysis/springboard_target_*/
+# NOTE: Top-level openrig/, zlurp-clone/, and zlurp-crack/ are standalone projects
+#       with NO .git directory of their own — intentionally NOT ignored here so
+#       they are not silently hidden; see docs/STORAGE_OFFLOAD_PLAN.md to relocate.
