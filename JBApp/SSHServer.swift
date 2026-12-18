@@ -716,6 +716,14 @@ final class BuiltinShell: ShellLike {
                             (ipc_kmsg port descriptors) before each read,
                             leak-summary tail kernel-classified qwords from the
                             sweep journal (chain S2b export)
+          missed [LOOPS] [leak|full|single]
+                            CVE-2026-132412 ("Missed a Spot") reproduction: the
+                            published 2-chunk file whose first chunk decodes to
+                            16 B, driven through read() then mmap+madvise+
+                            msync(MS_INVALIDATE) so every loop decodes again and
+                            leaks a fresh 65520-B hole; `full` and `single` are
+                            the no-hole / correctly-zeroed controls. Raw dumps in
+                            Documents/missed_spot, journal missed_spot.log
           chain [quick|quick-noheic|full]
                             linked CVE chain: decmpfs leak + qltest shading +
                             fdleak sanity + lpheic (112621); quick-noheic skips
@@ -744,6 +752,12 @@ final class BuiltinShell: ShellLike {
                             classify the reply (invalid/timeout/dictionary/error).
                             The delivery half of the root-surface audit: a
                             resolvable name is not the same as an accepted send.
+          calzip [all|ctl|atk|abs [TARGET]|dotd|info]
+                            CalendarFoundation attachment-unzip probe: builds
+                            ZIP-slip archives in Documents, runs the live
+                            `_UnzipArchive` (BOMCopier {extractPKZip}) on them,
+                            and reports whether an entry landed outside the
+                            requested destination.
           env | echo ...    environment / echo
           exit              close the channel
         Root (uid 0) requires stage C's kernel-write ucred patch.
@@ -924,7 +938,12 @@ final class BuiltinShell: ShellLike {
         case "sbxread": out = cmdSandboxRead(args: Array(parts.dropFirst()))
         case "sbmcm": out = SandboxMCM.run(args: Array(parts.dropFirst()))
         case "sbmlist": out = SandboxPaths.run(args: Array(parts.dropFirst()))
+        case "calzip": out = CalendarZip.run(args: Array(parts.dropFirst()))
+        case "apps": out = SandboxMCM.run(args: ["apps"] + Array(parts.dropFirst()))
+        case "appipa": out = SandboxMCM.run(args: ["appipa"] + Array(parts.dropFirst()))
+        case "unseal": out = IPAUnseal.run(args: Array(parts.dropFirst()))
         case "decmpfs": out = cmdDecmpfs(args: Array(parts.dropFirst()))
+        case "missed": out = MissedSpot.run(args: Array(parts.dropFirst()))
         case "appendfile": out = cmdAppendFile(args: Array(parts.dropFirst()))
         case "cmop": out = cmdCMOp(args: Array(parts.dropFirst()))
         case "cmsweep": out = cmdCMSweep(args: Array(parts.dropFirst()))
@@ -938,6 +957,7 @@ final class BuiltinShell: ShellLike {
         case "shading": out = cmdShading(args: Array(parts.dropFirst()))
         case "112611": out = cmdShading112611()
         case "docdir": out = cmdDocDir(Array(parts.dropFirst()))
+        case "selfpath": out = cmdSelfPath(Array(parts.dropFirst()))
         case "pdfdraw": out = cmdPDFDraw(args: Array(parts.dropFirst()))
         case "pdfpreview": out = cmdPDFPreview(args: Array(parts.dropFirst()))
         case "chain":
@@ -2278,10 +2298,14 @@ final class BuiltinShell: ShellLike {
         let mode = args.first?.lowercased()
         let wantRoot = mode == "root"
         let reach = mode == "reach"
-        let kw = (mode).flatMap { ($0 == "root" || $0 == "reach") ? nil : $0 }
+        let full = mode == "full"
+        let kw = (mode).flatMap { ($0 == "root" || $0 == "reach" || $0 == "full") ? nil : $0 }
         struct Job {
             let user: String; let label: String; let prog: String
             let disabled: Bool; let mach: [String]
+            let argv: [String]; let env: [String: String]
+            let watch: [String]; let queues: [String]
+            let runAtLoad: Bool; let keepAlive: Bool
         }
         var jobs: [Job] = []
         var scanned = 0
@@ -2301,8 +2325,17 @@ final class BuiltinShell: ShellLike {
                    let first = pa.first { prog = first }
                 let disabled = (d["Disabled"] as? Bool) ?? false
                 let mach = (d["MachServices"] as? [String: Any]).map { Array($0.keys) } ?? []
+                let argv = (d["ProgramArguments"] as? [String]) ?? []
+                let env = (d["EnvironmentVariables"] as? [String: String]) ?? [:]
+                let watch = (d["WatchPaths"] as? [String]) ?? []
+                let queues = (d["QueueDirectories"] as? [String]) ?? []
+                let runAtLoad = (d["RunAtLoad"] as? Bool) ?? false
+                let keepAlive = (d["KeepAlive"] as? Bool) ?? false
                 jobs.append(Job(user: user, label: label, prog: prog,
-                                disabled: disabled, mach: mach.sorted()))
+                                disabled: disabled, mach: mach.sorted(),
+                                argv: argv, env: env,
+                                watch: watch, queues: queues,
+                                runAtLoad: runAtLoad, keepAlive: keepAlive))
             }
         }
         // Collapse the two dirs' duplicates on Label.
@@ -2366,6 +2399,30 @@ final class BuiltinShell: ShellLike {
         var shown = jobs.filter { wantRoot ? $0.user == "root" : true }
         if let kw = kw {
             shown = shown.filter { $0.label.lowercased().contains(kw) || $0.prog.lowercased().contains(kw) }
+        }
+        if full {
+            // Only the fields that decide "can my writable file reach this
+            // job": the argv beyond argv[0], the environment (DYLD_* is the
+            // code-execution key), and the path watchers. 656 jobs is one
+            // reply, so this stays compact.
+            var o = "daemons full: \(jobs.count) job(s)\n"
+            for j in shown.sorted(by: { ($0.user, $0.label) < ($1.user, $1.label) }) {
+                var line = "  \(j.user) \(j.label) prog=\(j.prog)"
+                if j.argv.count > 1 {
+                    line += " argv=[\(j.argv.dropFirst().joined(separator: " "))]"
+                }
+                if !j.env.isEmpty {
+                    line += " env={" + j.env.sorted { $0.key < $1.key }
+                        .map { "\($0.key)=\($0.value)" }.joined(separator: " ") + "}"
+                }
+                if !j.watch.isEmpty { line += " watch=[\(j.watch.joined(separator: " "))]" }
+                if !j.queues.isEmpty { line += " queue=[\(j.queues.joined(separator: " "))]" }
+                if j.runAtLoad { line += " RunAtLoad" }
+                if j.keepAlive { line += " KeepAlive" }
+                if j.disabled { line += " [disabled]" }
+                o += line + "\n"
+            }
+            return o
         }
         shown.sort { ($0.user, $0.label) < ($1.user, $1.label) }
         var out = "daemons: scanned \(scanned) plist(s), \(jobs.count) job(s)\n"
@@ -4154,6 +4211,12 @@ final class BuiltinShell: ShellLike {
             return DecmpfsSweep.groomOolSweep(times: gon)
                 .joined(separator: "\n") + "\n"
 
+        case "groom-isurf":
+            let gsn = args.count > 1 ? (Int(args[1]) ?? 3) : 3
+            let gsf = (args.count > 2 ? args[2] : "nofill") == "fill"
+            return DecmpfsSweep.groomSurfaceSweep(times: gsn, fill: gsf)
+                .joined(separator: "\n") + "\n"
+
         case "kptrswipe":
             return cmdKPtrSwipe(args: Array(args.dropFirst()))
         case "mapmem":
@@ -4242,6 +4305,20 @@ final class BuiltinShell: ShellLike {
 
     private func cmdDocDir(_ args: [String]) -> String {
         "container Documents: \(docDir)\njournal: \(docDir)/cg_journal.txt\n"
+    }
+
+    /// selfpath — print this process's own Bundle container path and the main
+    /// slice's cryptid. An app can always read its own bundle, so this resolves
+    /// the real Bundle container UUID (which differs from the Data UUID on some
+    /// installs) and shows whether our own binary is FairPlay-ciphertext.
+    private func cmdSelfPath(_ args: [String]) -> String {
+        var s = "bundle:   \(Bundle.main.bundlePath)\n"
+        s += "exec:     \(Bundle.main.executablePath ?? "?")\n"
+        s += "data:     \(docDir)\n"
+        if let exe = Bundle.main.executablePath {
+            s += "cryptid:  \(SandboxMCM.cryptidLine(exe))\n"
+        }
+        return s
     }
 
     // MARK: - pdfpreview (out-of-process render test)
@@ -12642,6 +12719,14 @@ final class BuiltinShell: ShellLike {
                           deep random fuzz of syscall N only
         ksysfuzz tone N [ITERS] [SEEDHEX]
                           deep random fuzz of mach trap N only
+        ksysfuzz exclaves COUNT
+                          exact trap-88 selector-0x1e one-shot; COUNT accepts
+                          decimal or 0x-prefixed hex and is passed unchanged
+        ksysfuzz indicator
+                          one-shot documented indicator/min-on-time API
+                          permission/argument-shape check
+        ksysfuzz indicator-raw
+                          raw selector-0x21 comparison only
         ksysfuzz fdprobe  list the descriptors the ioctl phase will drive
         ksysfuzz status   running=, cursor, errno histogram, oob/weak counts
         ksysfuzz stop     stop the running campaign
@@ -12782,6 +12867,37 @@ final class BuiltinShell: ShellLike {
             var buf = [CChar](repeating: 0, count: cap)
             let n = spby_kfuzz_fdprobe(&buf, cap)
             return "ksysfuzz fdprobe: \(n) descriptors\n" + String(cString: buf)
+        case "exclaves":
+            guard args.count >= 2 else {
+                return "usage: ksysfuzz exclaves <count-decimal-or-0x-hex>\n"
+            }
+            let raw = args[1]
+            let count: UInt64?
+            if raw.hasPrefix("0x") || raw.hasPrefix("0X") {
+                count = UInt64(raw.dropFirst(2), radix: 16)
+            } else {
+                count = UInt64(raw)
+            }
+            guard let count else {
+                return "ksysfuzz exclaves: invalid count '\(raw)'\n"
+            }
+            let path = docDir + "/exclaves_stats_probe.log"
+            let cap = 2048
+            var buf = [CChar](repeating: 0, count: cap)
+            _ = spby_exclaves_stats_probe(count, path, &buf, cap)
+            return String(cString: buf)
+        case "indicator":
+            let path = docDir + "/exclaves_indicator_api_probe.log"
+            let cap = 2048
+            var buf = [CChar](repeating: 0, count: cap)
+            _ = spby_exclaves_indicator_api_probe(path, &buf, cap)
+            return String(cString: buf)
+        case "indicator-raw":
+            let path = docDir + "/exclaves_indicator_raw_probe.log"
+            let cap = 2048
+            var buf = [CChar](repeating: 0, count: cap)
+            _ = spby_exclaves_indicator_probe(path, &buf, cap)
+            return String(cString: buf)
         case "one":
             guard args.count >= 2, let num = Int(args[1]) else {
                 return "usage: ksysfuzz one <sysno> [iters] [seedhex]\n"

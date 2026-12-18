@@ -1,9 +1,18 @@
-// KFuzz.c — on-device BSD syscall / sysctl / VFS-attribute fuzz campaign.
+/*
+ * [INPUT]: receives bounded syscall, mach-trap, and file-descriptor probe
+ *          requests; receives the exact T8140 Exclaves selector-0x1e count.
+ * [OUTPUT]: provides the detached fuzz campaign, its journals, and the
+ *           one-shot Exclaves probe receipt/result.
+ * [POS]: owns the device-side diagnostic engine. The exact Exclaves path is
+ *        separate from the generic fuzzer and does not claim kernel R/W.
+ */
+// KFuzz.c — on-device BSD syscall / mach-trap / VFS-attribute diagnostics.
 //
 // See KFuzz.h for the rationale and the oracle ladder.  This file is the
 // engine: a detached pthread that walks the 558-entry bsd_syscall_table (and a
 // hand-built sysctl/attrlist/proc_info corpus) with structured, canary-guarded
 // arguments, writing every call to a crash-surviving journal *before* it runs.
+// It also contains the separate exact Exclaves selector-0x1e one-shot path.
 //
 // Layout of a fuzz buffer (one 16 KiB page on this SoC):
 //
@@ -686,6 +695,187 @@ static int kfz_mach_trap(int trap, const uint64_t *a) {
                        "r"(x5), "r"(x6), "r"(x7), "r"(x16)
                      : "memory");
     return (int)(int32_t)x0;
+}
+
+static void kfz_receipt_write(int fd, const char *line) {
+    if (fd < 0 || !line) return;
+    size_t left = strlen(line);
+    const char *p = line;
+    while (left > 0) {
+        ssize_t n = write(fd, p, left);
+        if (n > 0) {
+            p += n;
+            left -= (size_t)n;
+        } else if (n < 0 && errno == EINTR) {
+            continue;
+        } else {
+            break;
+        }
+    }
+    (void)fsync(fd);
+}
+
+int spby_exclaves_stats_probe(uint64_t count, const char *receipt_path,
+                              char *out, size_t outlen) {
+    if (!receipt_path || !out || outlen == 0) return -1;
+
+    uint8_t request[0x20];
+    memset(request, 0, sizeof request);
+
+    const size_t aux_len = 0x4000;
+    uint8_t *aux = mmap(NULL, aux_len, PROT_READ | PROT_WRITE,
+                        MAP_ANON | MAP_PRIVATE, -1, 0);
+    if (aux == MAP_FAILED) {
+        int n = snprintf(out, outlen, "exclaves probe: mmap failed errno=%d\n", errno);
+        return n < 0 ? -1 : n;
+    }
+
+    uint64_t args[8] = {
+        0,                              // flags
+        0x1e000000ULL,                  // selector 0x1e in the packed word
+        (uint64_t)(uintptr_t)request,   // 0x20-byte request copied by kernel
+        (uint64_t)(uintptr_t)aux,       // required non-null arg[3]
+        (uint64_t)(uintptr_t)aux,       // auxiliary/context pointer
+        count,                          // record count
+        0,
+        0,
+    };
+
+    int fd = open(receipt_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0) {
+        char pre[512];
+        int n = snprintf(pre, sizeof pre,
+            "PRE trap=88 selector=0x1e count=0x%llx args=0,0x1e000000,"
+            "%p,%p,%p,0x%llx,0,0 request=32x00\n",
+            (unsigned long long)count, (void *)request, (void *)aux,
+            (void *)aux, (unsigned long long)count);
+        if (n > 0) kfz_receipt_write(fd, pre);
+    }
+
+    errno = 0;
+    int ret = kfz_mach_trap(88, args);
+    int saved_errno = errno;
+
+    if (fd >= 0) {
+        char post[256];
+        int n = snprintf(post, sizeof post,
+                         "POST ret=%d errno=%d\n", ret, saved_errno);
+        if (n > 0) kfz_receipt_write(fd, post);
+        close(fd);
+    }
+
+    int n = snprintf(out, outlen,
+                     "exclaves probe trap=88 selector=0x1e count=0x%llx "
+                     "ret=%d errno=%d receipt=%s\n",
+                     (unsigned long long)count, ret, saved_errno, receipt_path);
+    munmap(aux, aux_len);
+    return n < 0 ? -1 : n;
+}
+
+int spby_exclaves_indicator_probe(const char *receipt_path,
+                                  char *out, size_t outlen) {
+    if (!receipt_path || !out || outlen == 0) return -1;
+
+    // Selector 0x21 is the CVE-2026-145421 candidate.  Keep every other
+    // register word zero so this probe cannot describe a target, supply a
+    // duration, or provide a user pointer to the kernel.
+    uint64_t args[8] = {
+        0,
+        0x21000000ULL,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    };
+
+    int fd = open(receipt_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0) {
+        const char pre[] =
+            "PRE trap=88 selector=0x21 args=0,0x21000000,0,0,0,0,0,0 "
+            "payload=zero safety=non-state-bearing\n";
+        kfz_receipt_write(fd, pre);
+    }
+
+    errno = 0;
+    int ret = kfz_mach_trap(88, args);
+    int saved_errno = errno;
+
+    if (fd >= 0) {
+        char post[256];
+        int n = snprintf(post, sizeof post,
+                         "POST ret=%d errno=%d\n", ret, saved_errno);
+        if (n > 0) kfz_receipt_write(fd, post);
+        close(fd);
+    }
+
+    int n = snprintf(out, outlen,
+                     "exclaves indicator probe trap=88 selector=0x21 "
+                     "zero_args ret=%d errno=%d receipt=%s\n",
+                     ret, saved_errno, receipt_path);
+    return n < 0 ? -1 : n;
+}
+
+typedef int32_t (*kfz_indicator_api_fn)(uint32_t port, uint64_t flags,
+                                        uint64_t *camera_indicator,
+                                        uint64_t *mic_indicator,
+                                        uint64_t *faceid_indicator);
+
+int spby_exclaves_indicator_api_probe(const char *receipt_path,
+                                      char *out, size_t outlen) {
+    if (!receipt_path || !out || outlen == 0) return -1;
+
+    kfz_indicator_api_fn api =
+        (kfz_indicator_api_fn)dlsym(RTLD_DEFAULT,
+                                    "exclaves_indicator_min_on_time");
+    if (!api) {
+        int n = snprintf(out, outlen,
+                         "exclaves indicator API unavailable: errno=%d\n",
+                         errno);
+        return n < 0 ? -1 : n;
+    }
+
+    // The documented API is a read-only status query.  The three outputs are
+    // local scalars; no user pointer or state-bearing input is supplied.
+    uint64_t camera = 0;
+    uint64_t mic = 0;
+    uint64_t faceid = 0;
+
+    int fd = open(receipt_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd >= 0) {
+        const char pre[] =
+            "PRE api=exclaves_indicator_min_on_time port=0 flags=0 "
+            "outputs=local-u64x3 safety=read-only\n";
+        kfz_receipt_write(fd, pre);
+    }
+
+    errno = 0;
+    int32_t ret = api(0, 0, &camera, &mic, &faceid);
+    int saved_errno = errno;
+
+    if (fd >= 0) {
+        char post[320];
+        int n = snprintf(post, sizeof post,
+                         "POST ret=%d errno=%d camera=0x%llx mic=0x%llx "
+                         "faceid=0x%llx\n",
+                         ret, saved_errno,
+                         (unsigned long long)camera,
+                         (unsigned long long)mic,
+                         (unsigned long long)faceid);
+        if (n > 0) kfz_receipt_write(fd, post);
+        close(fd);
+    }
+
+    int n = snprintf(out, outlen,
+                     "exclaves indicator API probe "
+                     "ret=%d errno=%d camera=0x%llx mic=0x%llx "
+                     "faceid=0x%llx receipt=%s\n",
+                     ret, saved_errno,
+                     (unsigned long long)camera,
+                     (unsigned long long)mic,
+                     (unsigned long long)faceid, receipt_path);
+    return n < 0 ? -1 : n;
 }
 
 static int kfz_invoke(const kfz_call *c) {

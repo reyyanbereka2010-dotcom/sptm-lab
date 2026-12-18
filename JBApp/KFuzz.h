@@ -1,8 +1,16 @@
+/*
+ * [INPUT]: receives probe configuration from SSHServer and exposes the
+ *          device-side diagnostic buffers and journal paths.
+ * [OUTPUT]: declares the fuzz campaign controls, descriptor probe, and exact
+ *           T8140 Exclaves selector-0x1e and selector-0x21 diagnostic
+ *           entry points.
+ * [POS]: is the C interface between the Swift operator shell and KFuzz.c.
+ */
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
 
-// KFuzz — on-device BSD syscall / sysctl / VFS-attribute fuzz campaign.
+// KFuzz — on-device BSD syscall / mach-trap / VFS-attribute diagnostics.
 //
 // Why this exists: every static route to an app-reachable kernel write on
 // 24A446 came back negative (§150–§153).  The remaining blind spot is the
@@ -10,6 +18,9 @@
 // version delta cannot see into (a same-version bug is present in A and B
 // alike).  This drives that surface directly from the uid-501 app with
 // structured, canary-guarded arguments and a crash-surviving journal.
+// The Exclaves entry point is a separate, exact one-shot diagnostic.  It is
+// not part of the generic fuzzer and records a pre-call receipt before it
+// invokes mach trap #88.
 //
 // Oracles, weakest to strongest:
 //   * returned errno distribution (coverage sanity only)
@@ -30,6 +41,25 @@
 //   seed: xorshift64 seed (0 -> time derived)
 int spby_ksysfuzz_start(const char *journal_path, const char *mode,
                         int maxn, long iters, uint64_t seed);
+
+// Invoke the T8140 24A446 exclaves_stats selector-0x1e shape once.
+// `count` is passed unchanged as trap argument 5.  The request and auxiliary
+// buffers are local user mappings.  The receipt is fsync'd before the trap.
+// This is intentionally separate from the generic fuzzer because the generic
+// generator excludes trap 88 and never constructs this request shape.
+int spby_exclaves_stats_probe(uint64_t count, const char *receipt_path,
+                              char *out, size_t outlen);
+
+// Invoke mach trap #88 with the CVE-2026-145421 candidate selector 0x21 and
+// zero payload words.  This is a permission/argument-shape check only: it
+// does not pass a pointer, count, duration, or state-bearing request.
+int spby_exclaves_indicator_probe(const char *receipt_path,
+                                  char *out, size_t outlen);
+
+// Call Apple's exported indicator/min-on-time wrapper with its documented
+// non-state-changing ABI: null port, zero flags, and three local outputs.
+int spby_exclaves_indicator_api_probe(const char *receipt_path,
+                                      char *out, size_t outlen);
 
 // Stop the running campaign (idempotent).
 int spby_ksysfuzz_stop(void);

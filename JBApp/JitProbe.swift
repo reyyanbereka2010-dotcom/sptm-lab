@@ -5,7 +5,7 @@ import Foundation
 // is still present, so bind it by name. Without it the written instructions may
 // sit in a stale instruction cache and the call in section D tests nothing.
 @_silgen_name("sys_icache_invalidate")
-private func jitFlushICache(_ start: UnsafeMutableRawPointer?, _ len: Int)
+func jitFlushICache(_ start: UnsafeMutableRawPointer?, _ len: Int)
 
 /// [INPUT]: depends on Darwin (mmap, mprotect, sysctlbyname, getpid/getuid) and on
 ///          libdyld symbols resolved through dlsym on the rtld handle

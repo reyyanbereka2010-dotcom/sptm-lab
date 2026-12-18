@@ -19,10 +19,13 @@
 		36DE89C56D201AD0EEDDB9E5 /* SandboxProbes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E918360C5DC329CB424D8E6 /* SandboxProbes.swift */; };
 		3B054CF36A5C13502CEB9E60 /* BackgroundKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF237D2B6BD7DCD93DADA6C /* BackgroundKeepAlive.swift */; };
 		4F12A308119B6E46072494F5 /* ShadingSelftest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5418B3988608419382B349 /* ShadingSelftest.swift */; };
+		56DA695E877A562900F268A9 /* CalendarZipProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B781F1DE4F4579863647E8FE /* CalendarZipProbe.swift */; };
 		5A171575A3D4A736D380FDA5 /* ShellBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9F04311B9582013600745A /* ShellBridge.swift */; };
 		5CD4D2473C9D6326C345F945 /* McastRace.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28FC2A52F8DA675FDE9E86F /* McastRace.swift */; };
 		5EF681122C5D60FB6474EE1F /* ExploitCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE6FF666E6E1C5599EE4C1B /* ExploitCore.swift */; };
 		7934BA2321BA4989E8F90FB7 /* SSHServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE772F99D5FD68A779594907 /* SSHServer.swift */; };
+		853C4989AB7637CCB1D57650 /* MissedSpot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB28A5BD81759CE0CD444B6 /* MissedSpot.swift */; };
+		AA11B2C3D4E5F60718293A01 /* IPAUnseal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11B2C3D4E5F60718293A02 /* IPAUnseal.swift */; };
 		89B9827C937B62D83989CD40 /* Agent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568652CB0BC7A4E44C9E33E7 /* Agent.swift */; };
 		99735009C2DBE27337216CB8 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 2DCFD7445E0C304FD7AA75AC /* README.md */; };
 		9BB2BCC3F26992862BCA2954 /* PayloadExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB74B7B3D4FE9FCFA10C483 /* PayloadExecutor.swift */; };
@@ -50,6 +53,8 @@
 		015782461EEE273E17F670F3 /* SPBYHelper-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SPBYHelper-Bridging-Header.h"; sourceTree = "<group>"; };
 		02603640DDD82120BD412D8A /* LPHeicProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LPHeicProbe.swift; sourceTree = "<group>"; };
 		0588BE08E213B849A846AE4C /* FindingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindingsView.swift; sourceTree = "<group>"; };
+		0BB28A5BD81759CE0CD444B6 /* MissedSpot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissedSpot.swift; sourceTree = "<group>"; };
+		AA11B2C3D4E5F60718293A02 /* IPAUnseal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPAUnseal.swift; sourceTree = "<group>"; };
 		0F3FCAE14BAC03FAC1E9004C /* FaultTrap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FaultTrap.c; sourceTree = "<group>"; };
 		0F5418B3988608419382B349 /* ShadingSelftest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShadingSelftest.swift; sourceTree = "<group>"; };
 		21B8466E70D560B562B4938B /* KFuzzIoctls.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = KFuzzIoctls.h; sourceTree = "<group>"; };
@@ -76,6 +81,7 @@
 		A693C73B9F392B8CC86DE147 /* KRWRepeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRWRepeat.swift; sourceTree = "<group>"; };
 		AAF8364F6CB5483043F95A88 /* SvcSweepTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SvcSweepTable.swift; sourceTree = "<group>"; };
 		AC8DF29DB376873C2BCBF5E1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B781F1DE4F4579863647E8FE /* CalendarZipProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarZipProbe.swift; sourceTree = "<group>"; };
 		B81AD9BB43F9A91A1A6BD335 /* IOSurfaceRootTableA.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSurfaceRootTableA.swift; sourceTree = "<group>"; };
 		BB97AA1FB7FDA8F3D7990ADB /* NECPProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NECPProbe.swift; sourceTree = "<group>"; };
 		BC4AF63E5B80F994E235C9D4 /* WqPtrRace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WqPtrRace.swift; sourceTree = "<group>"; };
@@ -107,6 +113,7 @@
 				3014EF0AB20CD2DE617392D6 /* Assets.xcassets */,
 				9B5966C91575286CBE0C15B9 /* AstcProbe.swift */,
 				5DF237D2B6BD7DCD93DADA6C /* BackgroundKeepAlive.swift */,
+				B781F1DE4F4579863647E8FE /* CalendarZipProbe.swift */,
 				7C3E78F6CFC5BC8605D71F9F /* CampaignView.swift */,
 				FA685D7E5E2F86F7F7559CB1 /* ConsoleView.swift */,
 				AC8DF29DB376873C2BCBF5E1 /* ContentView.swift */,
@@ -133,6 +140,8 @@
 				A693C73B9F392B8CC86DE147 /* KRWRepeat.swift */,
 				02603640DDD82120BD412D8A /* LPHeicProbe.swift */,
 				E28FC2A52F8DA675FDE9E86F /* McastRace.swift */,
+				0BB28A5BD81759CE0CD444B6 /* MissedSpot.swift */,
+				AA11B2C3D4E5F60718293A02 /* IPAUnseal.swift */,
 				BB97AA1FB7FDA8F3D7990ADB /* NECPProbe.swift */,
 				7AB74B7B3D4FE9FCFA10C483 /* PayloadExecutor.swift */,
 				2DCFD7445E0C304FD7AA75AC /* README.md */,
@@ -244,6 +253,7 @@
 				E87FD6ED243D31F4480219F5 /* AppLog.swift in Sources */,
 				231E60DDB0C9A27ACF7ED281 /* AstcProbe.swift in Sources */,
 				3B054CF36A5C13502CEB9E60 /* BackgroundKeepAlive.swift in Sources */,
+				56DA695E877A562900F268A9 /* CalendarZipProbe.swift in Sources */,
 				AE22C6141F8782A45F30E112 /* CampaignView.swift in Sources */,
 				11C12FCE66B371AD60376870 /* ConsoleView.swift in Sources */,
 				A9EC929C58FD5301F8DC95DD /* ContentView.swift in Sources */,
@@ -263,6 +273,8 @@
 				BE5A5A4D7B34CD8354CEA5C0 /* KRWRepeat.swift in Sources */,
 				0B2AFDEC2A2360D6996ED027 /* LPHeicProbe.swift in Sources */,
 				5CD4D2473C9D6326C345F945 /* McastRace.swift in Sources */,
+				853C4989AB7637CCB1D57650 /* MissedSpot.swift in Sources */,
+				AA11B2C3D4E5F60718293A01 /* IPAUnseal.swift in Sources */,
 				F7721E278574A85E75EA176A /* NECPProbe.swift in Sources */,
 				9BB2BCC3F26992862BCA2954 /* PayloadExecutor.swift in Sources */,
 				7934BA2321BA4989E8F90FB7 /* SSHServer.swift in Sources */,

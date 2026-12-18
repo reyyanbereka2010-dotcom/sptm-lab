@@ -1,8 +1,5 @@
 import Foundation
 
-@_silgen_name("sys_icache_invalidate")
-private func sys_icache_invalidate(_ start: UnsafeRawPointer, _ size: vm_size_t)
-
 /// Runs stage-B ARM64 payloads delivered over the wire (same bytes as sptm_payload.py).
 enum PayloadExecutor {
 
@@ -52,7 +49,7 @@ enum PayloadExecutor {
             return Result(ok: false, x0: 0,
                           note: "mprotect RX failed errno=\(errno) (iOS blocks JIT; use in-app knock path)")
         }
-        sys_icache_invalidate(map, vm_size_t(mapLen))
+        jitFlushICache(map, mapLen)
 
         return scratch.withUnsafeMutableBytes { scratchRaw in
             guard let scratchBase = scratchRaw.baseAddress else {
