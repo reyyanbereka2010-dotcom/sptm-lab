@@ -1923,6 +1923,139 @@ final class BuiltinShell: ShellLike {
                                                recordsPtrRel: -760,
                                                recordVals: vals)
         }
+        if args.first == "fm22" {
+            // fm22 [BOUND] [COUNT] [sSLOT=VALHEX ...] [pSLOT=SRCSLOT ...]
+            // Post-loop RenderTriangleMesh probe: COUNT=2 exits the Type-5
+            // fill loop after the real mesh's two triangles and calls
+            // _RenderTriangleMesh with:
+            //   x0 = vertex buffer (6 entries), x1 = 6, x2 = out[95],
+            //   x3 = out[96] (triangle count), x4 = out[93] (component count).
+            // Defaults plant a valid 2-triangle index array in out[85..88],
+            // out[95] = &out[85], out[96] = 2, out[93] = 1, out[97] = &out[70].
+            var b: UInt64 = args.count > 1 ? (hex(args[1]) ?? 0x101) : 0x101
+            var c: Int = args.count > 2 ? (Int(hex(args[2]) ?? 2) ?? 2) : 2
+            var ov: [Int: UInt64] = [:]
+            var pov: [Int: Int] = [:]
+            ov[85] = 0x0000_0001_0000_0000   // triangle 0: indices 0,1
+            ov[86] = 0x0000_0000_0000_0002   // triangle 0: index 2, flag 0
+            ov[87] = 0x0000_0004_0000_0003   // triangle 1: indices 3,4
+            ov[88] = 0x0000_0000_0000_0005   // triangle 1: index 5, flag 0
+            ov[93] = 1                        // x4: component count (raw int)
+            ov[96] = UInt64(c)                // x3: triangle count / fill count
+            pov[95] = 85                      // x2: index-array pointer
+            pov[97] = 70                      // fake mesh pointer
+            for a in args.dropFirst(3) {
+                guard let eq = a.firstIndex(of: "=") else { continue }
+                let ks = String(a[..<eq])
+                let vs = String(a[a.index(after: eq)...])
+                if ks.hasPrefix("p") || ks.hasPrefix("P") {
+                    let n = String(ks.dropFirst())
+                    if let k = Int(n), let s = Int(vs) {
+                        pov[k] = s
+                    }
+                } else {
+                    if let k = Int(ks), let v = hex(vs) {
+                        ov[k] = v
+                    }
+                }
+            }
+            return ShadingSelftest.runFM2Write(bound: b, paramsSlot: 85,
+                                               count: c, fpOff: 0x970,
+                                               spanBytes: 0x4000, safeRecords: true,
+                                               ptrScale: 7,
+                                               slotOverrides: ov,
+                                               slotPtrOverrides: pov)
+        }
+        if args.first == "fm23" {
+            // fm23 [OUTS] [BOUND] [COUNT] [sSLOT=VALHEX ...] [pSLOT=SRCSLOT ...]
+            // Reduced-output variant of fm22: with OUTS=89 the vertex5
+            // CGFunction write stops at out[88], so out[89] (the saved
+            // CGContextRef loaded by the caller after _RenderTriangleMesh)
+            // and out[95..97] (real index-array pointer / count / mesh
+            // pointer) survive. Tests whether the count=2 post-renderer path
+            // can complete without clobbering the saved context pointer.
+            let outs: Int = args.count > 1 ? (Int(hex(args[1]) ?? 89) ?? 89) : 89
+            let b: UInt64 = args.count > 2 ? (hex(args[2]) ?? 0x101) : 0x101
+            let c: Int = args.count > 3 ? (Int(hex(args[3]) ?? 2) ?? 2) : 2
+            var ov: [Int: UInt64] = [:]
+            var pov: [Int: Int] = [:]
+            for a in args.dropFirst(4) {
+                guard let eq = a.firstIndex(of: "=") else { continue }
+                let ks = String(a[..<eq])
+                let vs = String(a[a.index(after: eq)...])
+                if ks.hasPrefix("p") || ks.hasPrefix("P") {
+                    let n = String(ks.dropFirst())
+                    if let k = Int(n), let s = Int(vs) {
+                        pov[k] = s
+                    }
+                } else {
+                    if let k = Int(ks), let v = hex(vs) {
+                        ov[k] = v
+                    }
+                }
+            }
+            return ShadingSelftest.runFM2Write(bound: b, paramsSlot: 85,
+                                               count: c, fpOff: 0x970,
+                                               spanBytes: 0x4000, safeRecords: true,
+                                               ptrScale: 7,
+                                               slotOverrides: ov,
+                                               slotPtrOverrides: pov,
+                                               functionOutputs: outs)
+        }
+        if args.first == "fm24" {
+            // fm24 [OUTS] [BOUND] [COUNT] [sK=VALHEX ...] [pK=SRC ...]
+            //      [dK=VALHEX ...] [direct=K,K,...] [norange]
+            // Generalisation of fm23 for high-output canary/register work:
+            //   sK=VAL  slot override (default C0=0,C1=VAL/P encoding)
+            //   dK=VAL  slot override via direct C0=VAL,C1=0 (carries huge
+            //           finite doubles such as the stack canary)
+            //   pK=SRC  slot override = address of slot SRC (fp-relative)
+            //   norange omit /Range so direct huge outputs are not clamped
+            let outs: Int = args.count > 1 ? (Int(hex(args[1]) ?? 118) ?? 118) : 118
+            let b: UInt64 = args.count > 2 ? (hex(args[2]) ?? 0x101) : 0x101
+            let c: Int = args.count > 3 ? (Int(hex(args[3]) ?? 2) ?? 2) : 2
+            var ov: [Int: UInt64] = [:]
+            var pov: [Int: Int] = [:]
+            var direct: Set<Int> = []
+            var omitRange = false
+            for a in args.dropFirst(4) {
+                if a == "norange" { omitRange = true; continue }
+                if a.hasPrefix("direct=") {
+                    for part in a.dropFirst(7).split(separator: ",") {
+                        if let k = Int(part) { direct.insert(k) }
+                    }
+                    continue
+                }
+                guard let eq = a.firstIndex(of: "=") else { continue }
+                let ks = String(a[..<eq])
+                let vs = String(a[a.index(after: eq)...])
+                if ks.hasPrefix("p") || ks.hasPrefix("P") {
+                    let n = String(ks.dropFirst())
+                    if let k = Int(n), let s = Int(vs) {
+                        pov[k] = s
+                    }
+                } else if ks.hasPrefix("d") || ks.hasPrefix("D") {
+                    let n = String(ks.dropFirst())
+                    if let k = Int(n), let v = hex(vs) {
+                        ov[k] = v
+                        direct.insert(k)
+                    }
+                } else {
+                    if let k = Int(ks), let v = hex(vs) {
+                        ov[k] = v
+                    }
+                }
+            }
+            return ShadingSelftest.runFM2Write(bound: b, paramsSlot: 85,
+                                               count: c, fpOff: 0x970,
+                                               spanBytes: 0x4000, safeRecords: true,
+                                               ptrScale: 7,
+                                               slotOverrides: ov,
+                                               slotPtrOverrides: pov,
+                                               functionOutputs: outs,
+                                               directC0Slots: direct,
+                                               omitRange: omitRange)
+        }
         if args.first == "fm21" {
             // fm21 V [BOUND] [CAP]        — plant out[95] = absolute V.
             // fm21 rel OFF [BOUND] [CAP]  — plant out[95] = leak + OFF, so the

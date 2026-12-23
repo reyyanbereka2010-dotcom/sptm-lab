@@ -106,3 +106,89 @@ out[36..44]=0x1934241a4; out[79]=0x3; out[80]=0x16cf75928; out[95]=0x150744014; 
 === alive after snapshot ===
 [spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
 alive
+=== fm11 count=1: shading fm11 101 1 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16cf76590 fp=0x16cf75c20 mesh=0x16cf75a38 recs=0x16cf759e8 src=0x16cf75928
+ FRAME fp=0x16cf75c20 s70=0 s74=0x1 s77=0 s79=0x101 s80=0x16cf759e8 s85=0x414243444546 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x3ff0000000000000 s94=0x3ff0000000000000 s95=0x16cf75ab0 s96=0x1 s97=0x16cf75a38 savedsp=0 canary=0x83e7cb2dec6a0028 s36=0x414243444546
+draw FAULTED sig=10 far=0x9fac37018 pc=0x1a3318950 lr=0x1a3318978 sp=0x16cf75680 drawfp=0x16cf75c20 fpoff=0 x0=0xde80000000000000 x1=0x1e70000000000000 x2=0x3ff0000000000000 x3=0x2e23c7400 x4=0x3ff0101010000000 x5=0x16cf75870 x6=0x1 x7=0 x8=0x36 x9=0x9fac37018 x10=0 x11=0x1 x12=0 x13=0x9fac37018 x14=0x9fac37018 x15=0x796b84fa6ab5fe59 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16cf75b80 x20=0x15072ac30 x21=0x16cf75830 x22=0x16cf75ad0 x23=0x16cf75680 x24=0 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 count=3: shading fm11 101 3 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16b8ae590 fp=0x16b8adc20 mesh=0x16b8ada38 recs=0x16b8ad9e8 src=0x16b8ad928
+ FRAME fp=0x16b8adc20 s70=0 s74=0x1 s77=0 s79=0x101 s80=0x16b8ad9e8 s85=0x414243444546 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x3ff0000000000000 s94=0x3ff0000000000000 s95=0x16b8adab0 s96=0x3 s97=0x16b8ada38 savedsp=0 canary=0x8f49b5a96dea0091 s36=0x414243444546
+draw FAULTED sig=10 far=0x9f0cbf018 pc=0x1a3318950 lr=0x1a3318978 sp=0x16b8ad680 drawfp=0x16b8adc20 fpoff=0 x0=0xde80000000000000 x1=0x1e70000000000000 x2=0x3ff0000000000000 x3=0x2e23c7400 x4=0x3ff0101010000000 x5=0x16b8ad870 x6=0x1 x7=0 x8=0x36 x9=0x9f0cbf018 x10=0 x11=0x1 x12=0 x13=0x9f0cbf018 x14=0x9f0cbf018 x15=0 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16b8adb80 x20=0x128f00620 x21=0x16b8ad830 x22=0x16b8adad0 x23=0x16b8ad680 x24=0 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 count=2: shading fm11 101 2 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fd12590 fp=0x16fd11c20 mesh=0x16fd11a38 recs=0x16fd119e8 src=0x16fd11928
+ FRAME fp=0x16fd11c20 s70=0xffffffff s74=0x1 s77=0 s79=0x101 s80=0x16fd119e8 s85=0x414243444546 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x3ff0000000000000 s94=0x3ff0000000000000 s95=0x16fd11ab0 s96=0x2 s97=0x16fd11a38 savedsp=0x3ff0000000000000 canary=0x1a1b9ceda8ef0061 s36=0x414243444546
+draw FAULTED sig=10 far=0x145b049238 pc=0x1a35c5738 lr=0x16fd11558 sp=0x16fd11450 drawfp=0x16fd11670 fpoff=0xfffffffffffffa50 x0=0x105538460 x1=0x100bbc2c8 x2=0x10 x3=0x100bbfee8 x4=0x105538460 x5=0x1 x6=0x16fd115a8 x7=0x16fd11580 x8=0 x9=0x4142 x10=0 x11=0x145b049230 x12=0xeaf000004bc046 x13=0x11 x14=0 x15=0x2963d8fef9c2a704 x16=0xeaf000004bc046 x17=0x105801380 x18=0 x19=0x16fd11b50 x20=0x16fd11b48 x21=0x3ff0000000000000 x22=0x2 x23=0x16fd11ab0 x24=0x16fd11680 x25=0x16fd11528 x26=0 x27=0x1 x28=0x16fd11500 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 count=5: shading fm11 101 5 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fbfa590 fp=0x16fbf9c20 mesh=0x16fbf9a38 recs=0x16fbf99e8 src=0x16fbf9928
+ FRAME fp=0x16fbf9c20 s70=0 s74=0x1 s77=0 s79=0x101 s80=0x16fbf99e8 s85=0x414243444546 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x3ff0000000000000 s94=0x3ff0000000000000 s95=0x16fbf9ab0 s96=0x5 s97=0x16fbf9a38 savedsp=0 canary=0x1a1b9ceda8ef0061 s36=0x414243444546
+draw FAULTED sig=10 far=0xa0e3d3018 pc=0x1a3318950 lr=0x1a3318978 sp=0x16fbf9680 drawfp=0x16fbf9c20 fpoff=0 x0=0xde80000000000000 x1=0x1e70000000000000 x2=0x3ff0000000000000 x3=0x2e23c7400 x4=0x3ff0101010000000 x5=0x16fbf9870 x6=0x16fbf963f x7=0 x8=0x36 x9=0xa0e3d3018 x10=0 x11=0x1 x12=0 x13=0xa0e3d3018 x14=0xa0e3d3018 x15=0 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16fbf9b80 x20=0x14bf1c3f0 x21=0x16fbf9830 x22=0x16fbf9ad0 x23=0x16fbf9680 x24=0 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 count=0 (BOUND=0x101, COUNT=0): shading fm11 101 0 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fbfa590 fp=0x16fbf9c20 mesh=0x16fbf9a38 recs=0x16fbf99e8 src=0x16fbf9928
+ FRAME fp=0x16fbf9c20 s70=0 s74=0x1 s77=0 s79=0x101 s80=0x16fbf99e8 s85=0x414243444546 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x3ff0000000000000 s94=0x3ff0000000000000 s95=0x16fbf9ab0 s96=0 s97=0x16fbf9a38 savedsp=0 canary=0x1a1b9ceda8ef0061 s36=0x414243444546
+draw FAULTED sig=10 far=0xa0e3d3018 pc=0x1a3318950 lr=0x1a3318978 sp=0x16fbf9680 drawfp=0x16fbf9c20 fpoff=0 x0=0xde80000000000000 x1=0x1e70000000000000 x2=0x3ff0000000000000 x3=0x2e23c7400 x4=0x3ff0101010000000 x5=0x16fbf9870 x6=0x1 x7=0 x8=0x36 x9=0xa0e3d3018 x10=0 x11=0x1 x12=0 x13=0xa0e3d3018 x14=0xa0e3d3018 x15=0x2963d8fea99b2624 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16fbf9b80 x20=0x14bf1d1f0 x21=0x16fbf9830 x22=0x16fbf9ad0 x23=0x16fbf9680 x24=0 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 BOUND=0 COUNT=1: shading fm11 0 1 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fd12590 fp=0x16fd11c20 mesh=0x16fd11a38 recs=0x16fd119e8 src=0x16fd11928
+ FRAME fp=0x16fd11c20 s70=0 s74=0x3ff0000000000000 s77=0x3ff0000000000000 s79=0x3ff0000000000000 s80=0x3ff0000000000000 s85=0x3ff0000000000000 s91=0 s92=0 s93=0 s94=0 s95=0 s96=0 s97=0 savedsp=0 canary=0x3ff0000000000000 s36=0x3ff0000000000000
+draw FAULTED sig=11 far=0x3c pc=0x1a33188e4 lr=0x1a3318978 sp=0x16fd11680 drawfp=0x16fd11c20 fpoff=0 x0=0x2e239a050 x1=0x2e23c73f0 x2=0x41d6f60300000 x3=0x2e23c7600 x4=0x3ff41d6f60200000 x5=0x10000000000000 x6=0x3ff0000000000000 x7=0 x8=0x16fd11c00 x9=0x1a1b9ceda8ef0061 x10=0x62 x11=0x618 x12=0x1 x13=0x10 x14=0x1550fba38 x15=0 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16fd11b80 x20=0x14bf1d880 x21=0x16fd118c0 x22=0x30 x23=0x16fd11680 x24=0 x25=0x3ff0000000000000 x26=0x9 x27=0x1 x28=0x3 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 BOUND=1 COUNT=1: shading fm11 1 1 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fbfa590 fp=0x16fbf9c20 mesh=0x16fbf9a38 recs=0x16fbf99e8 src=0x16fbf9928
+ FRAME fp=0x16fbf9c20 s70=0 s74=0x3ff0000000000000 s77=0x3ff0000000000000 s79=0x3ff0000000000000 s80=0x3ff0000000000000 s85=0x3ff0000000000000 s91=0 s92=0 s93=0 s94=0 s95=0 s96=0 s97=0 savedsp=0 canary=0x3ff0000000000000 s36=0x3ff0000000000000
+draw FAULTED sig=11 far=0x3c pc=0x1a33188e4 lr=0x1a3318978 sp=0x16fbf9680 drawfp=0x16fbf9c20 fpoff=0 x0=0x2e239a050 x1=0x2e23c73f0 x2=0x41c7a60300000 x3=0x2e23c7600 x4=0x3ff41c7a60200000 x5=0x10000000000000 x6=0x3ff0000000000000 x7=0 x8=0x16fbf9c00 x9=0x1a1b9ceda8ef0061 x10=0x62 x11=0x618 x12=0x1 x13=0x10 x14=0x1550baa78 x15=0 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16fbf9b80 x20=0x14bf1db20 x21=0x16fbf98c0 x22=0x30 x23=0x16fbf9680 x24=0 x25=0x3ff0000000000000 x26=0x9 x27=0x1 x28=0x3 — snapshot 2048 qwords below fp (unread 0)
+=== fm11 BOUND=2 COUNT=1: shading fm11 2 1 4000 970 ===
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16fd12590 fp=0x16fd11c20 mesh=0x16fd11a38 recs=0x16fd119e8 src=0x16fd11928
+ FRAME fp=0x16fd11c20 s70=0 s74=0x3ff0000000000000 s77=0x3ff0000000000000 s79=0x3ff0000000000000 s80=0x3ff0000000000000 s85=0x3ff0000000000000 s91=0 s92=0 s93=0 s94=0 s95=0 s96=0 s97=0 savedsp=0 canary=0x3ff0000000000000 s36=0x3ff0000000000000
+draw FAULTED sig=11 far=0x3c pc=0x1a33188e4 lr=0x1a3318978 sp=0x16fd11680 drawfp=0x16fd11c20 fpoff=0 x0=0x2e239a050 x1=0x2e23c73f0 x2=0x41d6f60300000 x3=0x2e23c7600 x4=0x3ff41d6f60200000 x5=0x10000000000000 x6=0x3ff0000000000000 x7=0 x8=0x16fd11c00 x9=0x1a1b9ceda8ef0061 x10=0x62 x11=0x618 x12=0x1 x13=0x10 x14=0x155198e78 x15=0x2963d8fea988ad64 x16=0x2e2399be0 x17=0x9d6 x18=0 x19=0x16fd11b80 x20=0x14bf1d810 x21=0x16fd118c0 x22=0x30 x23=0x16fd11680 x24=0 x25=0x3ff0000000000000 x26=0x9 x27=0x1 x28=0x3 — snapshot 2048 qwords below fp (unread 0)
+
+=== fm23 OUTS=89 without index plant ===
+$ shading fm23 59
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16b2d9360 fp=0x16b2d89f0 mesh=0x16b2d8808 recs=0x16b2d87b8 src=0x16b2d86f8
+ FRAME fp=0x16b2d89f0 s70=0 s74=0x1 s77=0 s79=0x101 s80=0x16b2d87b8 s85=0x414243444546 s91=0x16b2d8450 s92=0x16b2d8610 s93=0x2 s94=0x1599fd5e0 s95=0x16b2d8610 s96=0x2 s97=0x1599dcba0 savedsp=0x16b2d88a0 canary=0x1711440bb0b8009a s36=0x414243444546
+draw FAULTED sig=10 far=0x1366ad8458 pc=0x192bbd744 lr=0x16b2d8328 sp=0x16b2d8220 drawfp=0x16b2d8440 fpoff=0xfffffffffffffa50 x0=0x10a6d79c0 x1=0x1053097c8 x2=0x1c0 x3=0x10530c5e8 x4=0x10a6d79c0 x5=0x1 x6=0x16b2d8378 x7=0x16b2d8350 x8=0 x9=0x23f700000 x10=0x1366ad8450 x11=0x16b2d8450 x12=0xb70000040139c x13=0x3b8 x14=0 x15=0xd22efe2b0943df6f x16=0xb70000040139c x17=0x10566ad40 x18=0 x19=0x16b2d8920 x20=0x16b2d8918 x21=0x2 x22=0x2 x23=0x16b2d8610 x24=0x16b2d8450 x25=0x16b2d82f8 x26=0 x27=0x1 x28=0x16b2d82d0 — snapshot 2048 qwords below fp (unread 0)
+=== fm23 OUTS=89 valid index plant (bitmap build) ===
+$ shading fm23 59 101 2 7=0000000100000000 8=2 9=0000000400000003 10=5
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16c0dd010 fp=0x16c0dc6a0 mesh=0x16c0dc4b8 recs=0x16c0dc468 src=0x16c0dc3a8
+draw returned — SURVIVED
+bitmap: 200x200 bpr=224 bpp=8 bytes=44800 nonzero=169 bbox=(13,175)-(25,187) min=0 max=255 sum=43095 fnv=f313036c8ae2bc24
+bitmap png: /var/mobile/Containers/Data/Application/7151CAFB-785F-43CF-B0C4-A58F2D3B5E53/Documents/shading_bitmap.png (521 bytes)
+=== fm23 OUTS=89 valid index plant repeat ===
+$ shading fm23 59 101 2 7=0000000100000000 8=2 9=0000000400000003 10=5
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16bd95010 fp=0x16bd946a0 mesh=0x16bd944b8 recs=0x16bd94468 src=0x16bd943a8
+draw returned — SURVIVED
+bitmap: 200x200 bpr=224 bpp=8 bytes=44800 nonzero=169 bbox=(13,175)-(25,187) min=0 max=255 sum=43095 fnv=f313036c8ae2bc24
+bitmap png: /var/mobile/Containers/Data/Application/7151CAFB-785F-43CF-B0C4-A58F2D3B5E53/Documents/shading_bitmap.png (521 bytes)
+=== fm23 OUTS=89 degenerate-index control ===
+$ shading fm23 59 101 2 7=0 8=0 9=0 10=0
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16bfc5010 fp=0x16bfc46a0 mesh=0x16bfc44b8 recs=0x16bfc4468 src=0x16bfc43a8
+draw returned — SURVIVED
+bitmap: 200x200 bpr=224 bpp=8 bytes=44800 nonzero=0 bbox=(200,200)-(-1,-1) min=0 max=0 sum=0 fnv=628b1d4bb73e4f25
+bitmap png: /var/mobile/Containers/Data/Application/7151CAFB-785F-43CF-B0C4-A58F2D3B5E53/Documents/shading_bitmap.png (480 bytes)
+=== fm23 OUTS=89 out-of-bounds-index variant ===
+$ shading fm23 59 101 2 7=0000000100000000 8=2 9=0000000800000007 10=b 14=0 15=0 50=0
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16bead010 fp=0x16beac6a0 mesh=0x16beac4b8 recs=0x16beac468 src=0x16beac3a8
+draw returned — SURVIVED
+bitmap: 200x200 bpr=224 bpp=8 bytes=44800 nonzero=78 bbox=(13,176)-(24,187) min=0 max=255 sum=19890 fnv=cd40da722649211d
+bitmap png: /var/mobile/Containers/Data/Application/7151CAFB-785F-43CF-B0C4-A58F2D3B5E53/Documents/shading_bitmap.png (529 bytes)
+=== fm22 OUTS=98 default ===
+$ shading fm22
+[spby] /bin/sh unavailable (posix_spawn EPERM) — built-in interpreter active
+leak=0x16be21010 fp=0x16be206a0 mesh=0x16be204b8 recs=0x16be20468 src=0x16be203a8
+ FRAME fp=0x16be206a0 s70=0xffffffff s74=0x1 s77=0 s79=0x101 s80=0x16be20468 s85=0x100000000 s91=0x3ff0000000000000 s92=0x3ff0000000000000 s93=0x1 s94=0x3ff0000000000000 s95=0x16be20530 s96=0x2 s97=0x16be204b8 savedsp=0x3ff0000000000000 canary=0x6c97b004886800f6 s36=0x414243444546
+draw FAULTED sig=11 far=0x3ff0000000000010 pc=0x1927e3f84 lr=0x192910a24 sp=0x16be200e0 drawfp=0x16be200f0 fpoff=0xfffffffffffffa50 x0=0x3ff0000000000000 x1=0x16be1ff70 x2=0x1 x3=0x16be201d8 x4=0x16be20288 x5=0x16be201f8 x6=0x16be20028 x7=0x16be20000 x8=0x16be20650 x9=0x6c97b004886800f6 x10=0x144084364 x11=0x16be1fe68 x12=0x16be1fe7c x13=0x1 x14=0 x15=0xffffff x16=0xffffff x17=0xff x18=0 x19=0x3ff0000000000000 x20=0x150dd96c0 x21=0x16be20268 x22=0x1 x23=0x16be20100 x24=0x16be20530 x25=0x3ff0000000000000 x26=0x6 x27=0x1 x28=0x2 — snapshot 2048 qwords below fp (unread 0)
+=== shading_bitmap.png pull (valid-index run) ===
+pulled 521 bytes <- shading_bitmap.png -> /tmp/ai_shading_valid.png (1 chunk(s))
+/tmp/ai_shading_valid.png: PNG image data, 200 x 200, 8-bit grayscale, non-interlaced
+sha256 e96b0f3a9122b6d776c0e02a48d76ecac2e76463374c836e2de0ed0140f089cf
+local decode: 169 nonzero pixels, all value 255, bbox=(13,175)-(25,187)
