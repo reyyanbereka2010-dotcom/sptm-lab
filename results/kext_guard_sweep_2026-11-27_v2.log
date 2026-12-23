@@ -1,0 +1,140 @@
+[3/256] com.apple.AGXG14P: 8 guard-fns / 23 guards (1154 changed)
+[5/256] com.apple.AppleFSCompression.AppleFSCompressionTypeZlib: 5 guard-fns / 28 guards (33 changed)
+[10/256] com.apple.driver.ASIOKit: 4 guard-fns / 6 guards (59 changed)
+[21/256] com.apple.driver.AppleARMPlatform: 1 guard-fns / 1 guards (1208 changed)
+[23/256] com.apple.driver.AppleAVD: 2 guard-fns / 6 guards (1032 changed)
+[24/256] com.apple.driver.AppleAVE2: 9 guard-fns / 102 guards (2009 changed)
+[32/256] com.apple.driver.AppleBasebandM20: 2 guard-fns / 7 guards (442 changed)
+[33/256] com.apple.driver.AppleBasebandPCI: 1 guard-fns / 1 guards (1349 changed)
+[40/256] com.apple.driver.AppleBluetoothModule: 1 guard-fns / 3 guards (100 changed)
+[49/256] com.apple.driver.AppleDCP: 6 guard-fns / 10 guards (137 changed)
+[51/256] com.apple.driver.AppleDiagnosticDataAccessReadOnly: 1 guard-fns / 7 guards (25 changed)
+[53/256] com.apple.driver.AppleDiskImages2: 2 guard-fns / 2 guards (206 changed)
+[70/256] com.apple.driver.AppleFirmwareKit: 3 guard-fns / 3 guards (1522 changed)
+[75/256] com.apple.driver.AppleH11ANEInterface: 59 guard-fns / 196 guards (2844 changed)
+[85/256] com.apple.driver.AppleIDV: 1 guard-fns / 4 guards (109 changed)
+[88/256] com.apple.driver.AppleInputDeviceSupport: 3 guard-fns / 7 guards (555 changed)
+[93/256] com.apple.driver.AppleM2ScalerCSCDriver: 9 guard-fns / 18 guards (4871 changed)
+[96/256] com.apple.driver.AppleMesaSEPDriver: 2 guard-fns / 9 guards (283 changed)
+[99/256] com.apple.driver.AppleMobileDispH14P-DCP: 4 guard-fns / 6 guards (756 changed)
+[101/256] com.apple.driver.AppleMultiFunctionManager: 1 guard-fns / 3 guards (171 changed)
+[102/256] com.apple.driver.AppleMultitouchDriver: 2 guard-fns / 2 guards (369 changed)
+[105/256] com.apple.driver.AppleOLYHAL: 4 guard-fns / 4 guards (396 changed)
+[112/256] com.apple.driver.ApplePPMCPMS: 4 guard-fns / 42 guards (1198 changed)
+[114/256] com.apple.driver.ApplePearlSEPDriver: 4 guard-fns / 10 guards (482 changed)
+[126/256] com.apple.driver.AppleSEPCredentialManager: 2 guard-fns / 5 guards (737 changed)
+[127/256] com.apple.driver.AppleSEPKeyStore: 1 guard-fns / 1 guards (455 changed)
+[128/256] com.apple.driver.AppleSEPManager: 1 guard-fns / 1 guards (1768 changed)
+[130/256] com.apple.driver.AppleSMCWirelessCharger: 1 guard-fns / 5 guards (139 changed)
+[134/256] com.apple.driver.AppleSPU: 1 guard-fns / 1 guards (1223 changed)
+[140/256] com.apple.driver.AppleSmartBatteryManagerEmbedded: 5 guard-fns / 23 guards (464 changed)
+[147/256] com.apple.driver.AppleT8110CLPC: 4 guard-fns / 5 guards (824 changed)
+[148/256] com.apple.driver.AppleT8110DART: 3 guard-fns / 6 guards (109 changed)
+[154/256] com.apple.driver.AppleTypeCPhy: 1 guard-fns / 1 guards (148 changed)
+[159/256] com.apple.driver.AppleUSBDeviceNCM: 1 guard-fns / 2 guards (121 changed)
+[161/256] com.apple.driver.AppleUSBEthernetHost: 1 guard-fns / 1 guards (63 changed)
+[176/256] com.apple.driver.DiskImages.UDIFDiskImage: 5 guard-fns / 28 guards (90 changed)
+[180/256] com.apple.driver.IOAudioCodecs: 7 guard-fns / 25 guards (125 changed)
+[181/256] com.apple.driver.IODARTFamily: 2 guard-fns / 2 guards (228 changed)
+[184/256] com.apple.driver.RTBuddy: 21 guard-fns / 43 guards (1468 changed)
+[195/256] com.apple.driver.usb.AppleUSBXHCI: 1 guard-fns / 1 guards (508 changed)
+[196/256] com.apple.driver.usb.IOUSBHostHIDDevice: 1 guard-fns / 3 guards (54 changed)
+[201/256] com.apple.driver.usb.networking: 1 guard-fns / 10 guards (58 changed)
+[202/256] com.apple.filesystems.apfs: 27 guard-fns / 124 guards (1619 changed)
+[203/256] com.apple.filesystems.lifs: 7 guard-fns / 28 guards (335 changed)
+[204/256] com.apple.filesystems.tmpfs: 3 guard-fns / 4 guards (52 changed)
+[208/256] com.apple.iokit.IOAVFamily: 1 guard-fns / 6 guards (1401 changed)
+[212/256] com.apple.iokit.IOBiometricFamily: 5 guard-fns / 8 guards (301 changed)
+[215/256] com.apple.iokit.IODisplayPortFamily: 3 guard-fns / 7 guards (1071 changed)
+[216/256] com.apple.iokit.IOGPUFamily: 3 guard-fns / 6 guards (987 changed)
+[219/256] com.apple.iokit.IOHIDFamily: 15 guard-fns / 17 guards (1521 changed)
+[222/256] com.apple.iokit.IOMobileGraphicsFamily: 1 guard-fns / 1 guards (391 changed)
+[223/256] com.apple.iokit.IOMobileGraphicsFamily-DCP: 5 guard-fns / 9 guards (481 changed)
+[224/256] com.apple.iokit.IONVMeFamily: 1 guard-fns / 2 guards (1937 changed)
+[227/256] com.apple.iokit.IOPCIFamily: 1 guard-fns / 3 guards (417 changed)
+[229/256] com.apple.iokit.IOReportFamily: 3 guard-fns / 3 guards (48 changed)
+[230/256] com.apple.iokit.IOSCSIArchitectureModelFamily: 3 guard-fns / 7 guards (320 changed)
+[233/256] com.apple.iokit.IOSkywalkFamily: 12 guard-fns / 12 guards (1085 changed)
+[235/256] com.apple.iokit.IOStorageFamily: 3 guard-fns / 5 guards (286 changed)
+[237/256] com.apple.iokit.IOSurface: 1 guard-fns / 1 guards (634 changed)
+[238/256] com.apple.iokit.IOTimeSyncFamily: 5 guard-fns / 9 guards (943 changed)
+[239/256] com.apple.iokit.IOUSBDeviceFamily: 5 guard-fns / 6 guards (361 changed)
+[240/256] com.apple.iokit.IOUSBHostFamily: 11 guard-fns / 26 guards (1129 changed)
+[242/256] com.apple.iokit.IOUserEthernet: 1 guard-fns / 1 guards (91 changed)
+[243/256] com.apple.kec.Compression: 2 guard-fns / 2 guards (12 changed)
+[245/256] com.apple.kec.corecrypto: 9 guard-fns / 9 guards (939 changed)
+[247/256] com.apple.kernel: 151 guard-fns / 1440 guards (3715 changed)
+[252/256] com.apple.plugin.IOgPTPPlugin: 2 guard-fns / 2 guards (1147 changed)
+[256/256] com.apple.security.sandbox: 17 guard-fns / 40 guards (475 changed)
+
+=== ranking (guard-fns desc) ===
+ 151 fns  1440 guards   3715 changed  com.apple.kernel
+  59 fns   196 guards   2844 changed  com.apple.driver.AppleH11ANEInterface
+  27 fns   124 guards   1619 changed  com.apple.filesystems.apfs
+  21 fns    43 guards   1468 changed  com.apple.driver.RTBuddy
+  17 fns    40 guards    475 changed  com.apple.security.sandbox
+  15 fns    17 guards   1521 changed  com.apple.iokit.IOHIDFamily
+  12 fns    12 guards   1085 changed  com.apple.iokit.IOSkywalkFamily
+  11 fns    26 guards   1129 changed  com.apple.iokit.IOUSBHostFamily
+   9 fns   102 guards   2009 changed  com.apple.driver.AppleAVE2
+   9 fns    18 guards   4871 changed  com.apple.driver.AppleM2ScalerCSCDriver
+   9 fns     9 guards    939 changed  com.apple.kec.corecrypto
+   8 fns    23 guards   1154 changed  com.apple.AGXG14P
+   7 fns    28 guards    335 changed  com.apple.filesystems.lifs
+   7 fns    25 guards    125 changed  com.apple.driver.IOAudioCodecs
+   6 fns    10 guards    137 changed  com.apple.driver.AppleDCP
+   5 fns    28 guards     33 changed  com.apple.AppleFSCompression.AppleFSCompressionTypeZlib
+   5 fns    28 guards     90 changed  com.apple.driver.DiskImages.UDIFDiskImage
+   5 fns    23 guards    464 changed  com.apple.driver.AppleSmartBatteryManagerEmbedded
+   5 fns     9 guards    481 changed  com.apple.iokit.IOMobileGraphicsFamily-DCP
+   5 fns     9 guards    943 changed  com.apple.iokit.IOTimeSyncFamily
+   5 fns     8 guards    301 changed  com.apple.iokit.IOBiometricFamily
+   5 fns     6 guards    361 changed  com.apple.iokit.IOUSBDeviceFamily
+   4 fns    42 guards   1198 changed  com.apple.driver.ApplePPMCPMS
+   4 fns    10 guards    482 changed  com.apple.driver.ApplePearlSEPDriver
+   4 fns     6 guards     59 changed  com.apple.driver.ASIOKit
+   4 fns     6 guards    756 changed  com.apple.driver.AppleMobileDispH14P-DCP
+   4 fns     5 guards    824 changed  com.apple.driver.AppleT8110CLPC
+   4 fns     4 guards    396 changed  com.apple.driver.AppleOLYHAL
+   3 fns     7 guards    555 changed  com.apple.driver.AppleInputDeviceSupport
+   3 fns     7 guards   1071 changed  com.apple.iokit.IODisplayPortFamily
+   3 fns     7 guards    320 changed  com.apple.iokit.IOSCSIArchitectureModelFamily
+   3 fns     6 guards    109 changed  com.apple.driver.AppleT8110DART
+   3 fns     6 guards    987 changed  com.apple.iokit.IOGPUFamily
+   3 fns     5 guards    286 changed  com.apple.iokit.IOStorageFamily
+   3 fns     4 guards     52 changed  com.apple.filesystems.tmpfs
+   3 fns     3 guards   1522 changed  com.apple.driver.AppleFirmwareKit
+   3 fns     3 guards     48 changed  com.apple.iokit.IOReportFamily
+   2 fns     9 guards    283 changed  com.apple.driver.AppleMesaSEPDriver
+   2 fns     7 guards    442 changed  com.apple.driver.AppleBasebandM20
+   2 fns     6 guards   1032 changed  com.apple.driver.AppleAVD
+   2 fns     5 guards    737 changed  com.apple.driver.AppleSEPCredentialManager
+   2 fns     2 guards    206 changed  com.apple.driver.AppleDiskImages2
+   2 fns     2 guards    369 changed  com.apple.driver.AppleMultitouchDriver
+   2 fns     2 guards    228 changed  com.apple.driver.IODARTFamily
+   2 fns     2 guards     12 changed  com.apple.kec.Compression
+   2 fns     2 guards   1147 changed  com.apple.plugin.IOgPTPPlugin
+   1 fns    10 guards     58 changed  com.apple.driver.usb.networking
+   1 fns     7 guards     25 changed  com.apple.driver.AppleDiagnosticDataAccessReadOnly
+   1 fns     6 guards   1401 changed  com.apple.iokit.IOAVFamily
+   1 fns     5 guards    139 changed  com.apple.driver.AppleSMCWirelessCharger
+   1 fns     4 guards    109 changed  com.apple.driver.AppleIDV
+   1 fns     3 guards    100 changed  com.apple.driver.AppleBluetoothModule
+   1 fns     3 guards    171 changed  com.apple.driver.AppleMultiFunctionManager
+   1 fns     3 guards     54 changed  com.apple.driver.usb.IOUSBHostHIDDevice
+   1 fns     3 guards    417 changed  com.apple.iokit.IOPCIFamily
+   1 fns     2 guards    121 changed  com.apple.driver.AppleUSBDeviceNCM
+   1 fns     2 guards   1937 changed  com.apple.iokit.IONVMeFamily
+   1 fns     1 guards   1208 changed  com.apple.driver.AppleARMPlatform
+   1 fns     1 guards   1349 changed  com.apple.driver.AppleBasebandPCI
+   1 fns     1 guards    455 changed  com.apple.driver.AppleSEPKeyStore
+   1 fns     1 guards   1768 changed  com.apple.driver.AppleSEPManager
+   1 fns     1 guards   1223 changed  com.apple.driver.AppleSPU
+   1 fns     1 guards    148 changed  com.apple.driver.AppleTypeCPhy
+   1 fns     1 guards     63 changed  com.apple.driver.AppleUSBEthernetHost
+   1 fns     1 guards    508 changed  com.apple.driver.usb.AppleUSBXHCI
+   1 fns     1 guards    391 changed  com.apple.iokit.IOMobileGraphicsFamily
+   1 fns     1 guards    634 changed  com.apple.iokit.IOSurface
+   1 fns     1 guards     91 changed  com.apple.iokit.IOUserEthernet
+
+wrote ../../results/kext_guard_sweep_2026-11-27_v2.json

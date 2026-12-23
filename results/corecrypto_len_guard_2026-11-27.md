@@ -213,12 +213,21 @@ cd lab/kc
 one function from both images. Both expect `kernel-24A446.decompressed` and
 `kernel-24B119.decompressed` in `lab/kc/`.
 
-The full 256-kext ranking is in `kext_guard_sweep_2026-11-27.{json,log}`
+The original full 256-kext ranking is in `kext_guard_sweep_2026-11-27.{json,log}`
 (`com.apple.kernel` 83 guard-fns / 474 guards, `AppleH11ANEInterface` 41/72,
 `security.sandbox` 17/38, `apfs` 17/36, `RTBuddy` 16/29, `IOHIDFamily` 15/17,
-`IOSkywalkFamily` 12/12, `IOUSBHostFamily` 11/26, `kec.corecrypto` 9/9). That
-run used a fixed ±12 length window; `_v2` is the same sweep with the capped
-scaled window described above.
+`IOSkywalkFamily` 12/12, `IOUSBHostFamily` 11/26, `kec.corecrypto` 9/9).
+The original run used a fixed ±12 length window.
+
+The completed rerun is in
+`kext_guard_sweep_2026-11-27_v2.{json,log}`. It processed all 256 entries with
+the capped scaled window in `kext_guard_sweep.py` and produced no skip or error
+line. Its larger pairing window records more candidate matches: `com.apple.kernel`
+151/1440, `AppleH11ANEInterface` 59/196, `apfs` 27/124, and `RTBuddy` 21/43.
+The `corecrypto` total remains 9/9. Of those nine rows, the six rows at the
+offsets listed in section 1 retain the same added `cmp`/`b.ls` precondition.
+The other three rows have lower similarity and do not change this finding. The
+v2 output is a ranking artifact, not a vulnerability verdict.
 
 Two caveats on reading that ranking:
 
