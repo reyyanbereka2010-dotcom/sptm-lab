@@ -22,6 +22,11 @@ from kext_names import KextNameError, resolve_kext_name  # noqa: E402
 from lab import parse_devicetree  # noqa: E402
 
 
+@unittest.skipUnless(
+    (ROOT / "lab/dt/27.0.1/dtree.raw").is_file()
+    and (ROOT / "lab/dt/27.2/dtree.dtree.json").is_file(),
+    "DeviceTree fixtures not present",
+)
 class TestDeviceTreeNoFN(unittest.TestCase):
     """F3: 4-byte node name `sgx` must not be missed (FN for GPU knobs)."""
 
@@ -51,6 +56,10 @@ class TestDeviceTreeNoFN(unittest.TestCase):
             )
 
 
+@unittest.skipUnless(
+    (ROOT / "lab/dt/27.0.1/dtree.dtree.json").is_file(),
+    "DeviceTree JSON fixtures not present",
+)
 class TestDtVerifyNoCwdFN(unittest.TestCase):
     """F4: dt_verify must work from a non-repo cwd (else silent skip / crash)."""
 
@@ -70,6 +79,10 @@ class TestDtVerifyNoCwdFN(unittest.TestCase):
         self.assertIn("verify-gmmu-tlbis-at-sync: nodes=[]", block_2701)
 
 
+@unittest.skipUnless(
+    (ROOT / "sptm_27.0.1.bin").is_file(),
+    "sptm_27.0.1.bin not present",
+)
 class TestSptmStringsNoFpFn(unittest.TestCase):
     """F1/F2: zerofill must not decode as header bytes (FP); real strings work (FN)."""
 

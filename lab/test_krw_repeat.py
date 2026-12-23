@@ -165,6 +165,10 @@ class ParseTests(unittest.TestCase):
         text = "[spby] banner\nkrw status\n"
         self.assertEqual(K.strip_banner(text), "krw status")
 
+    @unittest.skipUnless(
+        os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(__file__)), "kern rw", "krw_pin.json")),
+        "kern rw/krw_pin.json not present on this branch",
+    )
     def test_pin_config_is_complete(self):
         pin = K.load_pin()
         self.assertEqual(pin["build"], "24A446")

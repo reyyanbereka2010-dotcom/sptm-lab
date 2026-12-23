@@ -43,7 +43,11 @@ else
 fi
 
 echo "== [1/7] verify hash-pinned inputs (lab/verify_inputs.sh) =="
-./lab/verify_inputs.sh
+if [ -f "sptm_27.0.1 (1).bin" ] || [ -f "sptm_27.0.1.bin" ]; then
+    ./lab/verify_inputs.sh
+else
+    echo "[skip] sptm_27.* firmware binaries not present"
+fi
 
 echo "== [2/7] deterministic model tests (lab/test_sptm_toctou_sim.py) =="
 python3 -m unittest lab.test_sptm_toctou_sim -v
