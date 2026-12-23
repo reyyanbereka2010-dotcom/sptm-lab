@@ -1,16 +1,18 @@
 # TOCTOU in SPTM DART page retyping allows DMA access to a page during the GMMU drain window
 
 > **Active target & branch note (2026-12-11 device-branch split):** This branch is
-> `ios-26.4.1-t8140-root-16e` (historical branch name), targeting **iPhone 16e
-> (`iPhone17,5`, `t8140` / A18, iOS 27.0.1 / `24A446`, `AiPhone`, UDID
-> `<DEVICE_UDID_16E>`)**. The document body below is the historical
-> SPTM/DART analysis package from the `iPhone14,6` (`t8110`) phase. Its
-> SPTM 27.0.1/27.2 campaign scripts and tests live on sibling/archived branch
-> `ios-27.0.1-t8110-iphone14,6` (iPhone14,6 / `t8110`), and the raw
-> `sptm_27.*.{bin,im4p}` binary inputs were stripped during the split (commits
-> `6b57e8e5` / `6b9e06e4`; preserved at tag `pre-device-split-2026-12-11` /
-> `133fe0d2`). See `CLAUDE.md`, `STATUS.md`, and `root16e/README.md` for
-> current topology and state.
+> `ios-26.4.1-t8140-root-16e`, targeting **iPhone 16e
+> (`iPhone17,5`, `t8140` / A18, iOS 27.0.1 / `24A446`)**. The document body below
+> is the historical SPTM/DART analysis package from the `iPhone14,6` (`t8110`)
+> phase. Its SPTM 27.0.1/27.2 campaign scripts and tests live on sibling/archived
+> branch `ios-27.0.1-t8110-iphone14,6` (iPhone14,6 / `t8110`), and the raw
+> `sptm_27.*.{bin,im4p}` binary inputs were stripped during the split. See
+> `STATUS.md` and `root16e/README.md` for current topology and state.
+>
+> **Building `JBApp` (`SPBYHelper`):** `JBApp/SPBYHelper.entitlements` includes
+> `com.apple.ane.iokit-user-access`, which standard provisioning profiles do not
+> grant; pass a stripped entitlements file via `CODE_SIGN_ENTITLEMENTS=...` or
+> compile host-only with `CODE_SIGNING_ALLOWED=NO xcodebuild -project SPBYHelper.xcodeproj -scheme SPBYHelper -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' build`.
 
 ## Status and claim boundary
 
